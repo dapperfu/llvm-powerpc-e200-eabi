@@ -235,6 +235,15 @@ static DecodeStatus DecodeSPERCRegisterClass(MCInst &Inst, uint64_t RegNo,
   return decodeRegisterClass(Inst, RegNo, SPERegs);
 }
 
+// rA = 0 is illegal in the SPE2 modify forms (SPE2PIM 3.2.3).
+static DecodeStatus
+DecodeSPERC_NOR0RegisterClass(MCInst &Inst, uint64_t RegNo, uint64_t Address,
+                              const MCDisassembler *Decoder) {
+  if (RegNo == 0)
+    return MCDisassembler::Fail;
+  return decodeRegisterClass(Inst, RegNo, SPERegs);
+}
+
 static DecodeStatus DecodeACCRCRegisterClass(MCInst &Inst, uint64_t RegNo,
                                              uint64_t Address,
                                              const MCDisassembler *Decoder) {
@@ -386,6 +395,29 @@ static DecodeStatus decodeDispSPE2Operand(MCInst &Inst, uint64_t Imm,
   uint64_t Disp = Imm & 0x1F;
   Inst.addOperand(MCOperand::createImm(Disp << 1));
   return MCDisassembler::Success;
+}
+
+// The SPE2 update forms: the displacement field holds the offset scaled
+// down by 1 << Shift, and 0 is illegal (SPE2PIM 3.2.2).
+template <unsigned Shift>
+static DecodeStatus decodeDispSPENZOperand(MCInst &Inst, uint64_t Imm,
+                                           int64_t Address,
+                                           const MCDisassembler *Decoder) {
+  uint64_t Disp = Imm & 0x1F;
+  if (Disp == 0)
+    return MCDisassembler::Fail;
+  Inst.addOperand(MCOperand::createImm(Disp << Shift));
+  return MCDisassembler::Success;
+}
+
+// An unsigned immediate that must not be 0 (SPE2 evxtrd, SPE2PIM p. 3-957).
+template <unsigned N>
+static DecodeStatus decodeUImmNZOperand(MCInst &Inst, uint64_t Imm,
+                                        int64_t Address,
+                                        const MCDisassembler *Decoder) {
+  if (Imm == 0)
+    return MCDisassembler::Fail;
+  return decodeUImmOperand<N>(Inst, Imm, Address, Decoder);
 }
 
 static DecodeStatus decodeVLESCI8Operand(MCInst &Inst, uint64_t Imm,

@@ -379,6 +379,13 @@ public:
   bool isU6ImmX4() const { return isUImm<6>() && (getImm() & 3) == 0; }
   bool isU7ImmX4() const { return isUImm<7>() && (getImm() & 3) == 0; }
   bool isU8ImmX8() const { return isUImm<8>() && (getImm() & 7) == 0; }
+  // SPE2 update-form displacements and the evxtrd offset, which must not
+  // be 0 (SPE2PIM 3.2.2, p. 3-957).
+  bool isU3ImmNZ() const { return isUImm<3>() && getImm() != 0; }
+  bool isU5ImmNZ() const { return isUImm<5>() && getImm() != 0; }
+  bool isU6ImmX2NZ() const { return isU6ImmX2() && getImm() != 0; }
+  bool isU7ImmX4NZ() const { return isU7ImmX4() && getImm() != 0; }
+  bool isU8ImmX8NZ() const { return isU8ImmX8() && getImm() != 0; }
 
   bool isU16Imm() const { return isExtImm<16>(/*Signed*/ false, 1); }
   bool isS16Imm() const { return isExtImm<16>(/*Signed*/ true, 1); }
@@ -429,6 +436,7 @@ public:
                                   (getImm() & 3) == 0); }
   bool isImmZero() const { return Kind == Immediate && getImm() == 0; }
   bool isRegNumber() const { return Kind == Immediate && isUInt<5>(getImm()); }
+  bool isRegNumberNZ() const { return isRegNumber() && getImm() != 0; }
   bool isACCRegNumber() const {
     return Kind == Immediate && isUInt<3>(getImm());
   }
@@ -599,6 +607,10 @@ public:
   void addRegSPERCOperands(MCInst &Inst, unsigned N) const {
     assert(N == 1 && "Invalid number of operands!");
     Inst.addOperand(MCOperand::createReg(SPERegs[getRegNum()]));
+  }
+
+  void addRegSPERC_NOR0Operands(MCInst &Inst, unsigned N) const {
+    addRegSPERCOperands(Inst, N);
   }
 
   void addRegACCRCOperands(MCInst &Inst, unsigned N) const {
