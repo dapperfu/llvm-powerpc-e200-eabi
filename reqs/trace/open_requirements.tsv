@@ -52,7 +52,6 @@ SRS046	C1,C2	too-much	object identity over all inputs; representative test only
 SRS047	C1,C2	baseline	MC symbol attributes
 SRS048	C1,C2	baseline	-g for assembly
 SRS053	C1,C2	too-much	round trip for every instruction; representative test only
-SRS056	C2	test	legal types test
 SRS058	C1,C2	baseline	type legalisation of i64
 SRS060	C2	test	global address forms test
 SRS061	C1	code	link VLE load/store selection
