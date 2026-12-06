@@ -12,7 +12,6 @@ IRS018	C1,C2	baseline	PPCMCAsmInfo comment/separator
 IRS019	C1,C2	test	round-trip compiler asm through llvm-mc
 IRS020	C1,C2	baseline	ELFObjectWriter header
 IRS023	C1,C2	baseline	PPCELFObjectWriter uses RELA
-IRS025	C2	test	section placement test
 IRS027	C1,C2	baseline	PPCRegisterInfo/CallingConv roles
 IRS028	C1	baseline	clang PPC32 TargetInfo type sizes
 IRS029	C1,C2	document	long double format plus safety manual statement
