@@ -9,7 +9,7 @@ IRS012	C1,C2	baseline	cl::PrintVersion
 IRS014	C1,C2	baseline	PPCAsmParser register parsing
 IRS016	C1,C2	baseline	AsmParser directives
 IRS018	C1,C2	baseline	PPCMCAsmInfo comment/separator
-IRS019	C1	test	round-trip compiler asm through llvm-mc
+IRS019	C1	baseline	Verified by ppc-e200-asm-output.c; C1 needs a link at the PowerPC instruction printer.
 IRS020	C1,C2	baseline	ELFObjectWriter header
 IRS023	C1,C2	baseline	PPCELFObjectWriter uses RELA
 IRS027	C1,C2	baseline	PPCRegisterInfo/CallingConv roles
@@ -21,7 +21,7 @@ IRS032	C1,C2	baseline	PPCFrameLowering
 IRS033	C1,C2	baseline	clang PPC32 va_list
 IRS034	C1,C2	baseline	RuntimeLibcalls names
 IRS035	C1,C2	baseline	Itanium C++ ABI
-IRS036	C1,C2	baseline	DWARF version defaults
+IRS036	C1,C2	code	DEFECT: the compiler defaults to DWARF 5; IRS036 requires DWARF 4 by default. Needs a driver default for the e200z4251n3.
 IRS037	C1,C2	baseline	PPC DWARF numbering in PPCRegisterInfo.td
 IRS038	C1,C2	baseline	AsmPrinter CFI sections
 IRS039	C1,C2	baseline	lld ScriptParser
@@ -29,7 +29,7 @@ IRS040	C1	test	demonstration image with boot header (plans/tools/e200_image_exam
 IRS041	C1,C2	baseline	llvm-objcopy srec/ihex/binary
 IRS042	C1,C2	baseline	lld MapFile
 IRS043	C1,C2	too-much	needs whole-image instruction audit; partly e200_image_check.py
-IRS044	C1	test	test no privileged instruction from C
+IRS044	C1	baseline	Verified by ppc-e200-no-privileged.c; C1 needs a link at instruction selection.
 IRS045	C1	document	machine state statement in start-up contract
 IRS047	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS048	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
@@ -71,7 +71,7 @@ SRS089	C1	baseline	PPCFrameLowering
 SRS091	C1,C2	baseline	prologue/epilogue
 SRS092	C1,C2	baseline	frame pointer
 SRS094	C1,C2	baseline	clang record layout
-SRS095	C1,C2	baseline	CFI emission
+SRS095	C1,C2	code	DEFECT: CIE code_alignment_factor is 4, so DW_CFA_advance_loc cannot express 2-byte VLE offsets (CFA change after e_stwu at 0x6 recorded at 0x8). Same fix and SRS171 trade-off as SRS149.
 SRS096	C1,C2	baseline	-fstack-usage
 SRS102	C1	too-much	needs acquirer benchmark programs
 SRS105	C1,C2	baseline	clang language modes
@@ -106,11 +106,11 @@ SRS145	C1,C2	baseline	llvm-objcopy
 SRS146	C1,C2	baseline	llvm-ar/nm/size/strip
 SRS147	C1,C2	baseline	llvm-symbolizer/addr2line
 SRS148	C1,C2	baseline	DWARF generation
-SRS149	C1,C2	test	line table min_inst_length 2 test
+SRS149	C1,C2	code	DEFECT: PPCMCAsmInfo sets MinInstAlignment 4, so the line table min_inst_length is 4 and 2-byte VLE offsets are truncated (lines at odd half-words lost, end_sequence short). Fix needs MinInstAlignment 2 for VLE; MCAsmInfo is per triple, not per CPU, so the fix changes bytes for other 32-bit PowerPC cores on the same triple (SRS171). Awaiting user decision.
 SRS152	C1,C2	baseline	output file removal on error
 SRS153	C1,C2	baseline	crash handling
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only
-SRS156	C1	test	reproducibility test
+SRS156	C1	baseline	Verified by ppc-e200-reproducible.c; C1 needs links at the baseline determinism code.
 SRS157	C1,C2	code	version with revision/config; runtime version symbol
 SRS158	C1,C2	baseline	-frecord-command-line
 SRS159	C1,C2	code	qualified-configuration driver mode
@@ -124,7 +124,7 @@ SRS166	C1	document	qualification kit
 SRS167	C1,C2	too-much	file/network access audit
 SRS168	C1	document	host demonstration
 SRS169	C1	document	analysis
-SRS170	C1,C2	test	baseline suite run record
+SRS170	C1,C2	document	Closed by a recorded run of the baseline regression suite against c1944abf9538 (only the known attr-availability-erroneous-diags.c failure, which fails on the baseline too).
 SRS171	C1,C2	too-much	output identity for every other processor
 SRS172	C1	document	inspection; trace_check
 SRS173	C1	document	inspection; build log
