@@ -248,6 +248,7 @@ llvm/test/tools/llvm-objdump/ELF/PowerPC/vle-sections.yaml	required	SRS144,SRS05
 llvm/test/tools/llvm-readobj/ELF/reloc-types-ppc.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/tools/llvm-readobj/ELF/section-arch-flags.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/tools/llvm-readobj/ELF/segment-ppc-vle-flag.test	required	SRS143,IRS021	Regression test for: Object and image inspection; VLE flags.	
+llvm/test/tools/obj2yaml/ELF/ppc-vle-flags.yaml	required	SRS143	Regression test for: Object and image inspection.	
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051	Disassembles sections that carry the VLE flag as VLE.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
 plans/tools/e200_image_example/link.ld	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
