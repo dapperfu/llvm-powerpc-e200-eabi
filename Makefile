@@ -6,7 +6,7 @@
 #                                 container; see "Windows installer" below
 #   make windows-toolchain-clean  remove the installer and the zip
 #
-# The package holds clang, lld, the LLVM binutils and the compiler-rt
+# The package holds clang, lld, lldb, the LLVM binutils and the compiler-rt
 # builtins for the e200 cores. It installs to /opt/e200-toolchain and
 # puts nothing else on the system except its copyright file, so
 # "dpkg -r powerpc-vle-llvm" removes it completely.
@@ -53,8 +53,10 @@ CMAKE ?= $(shell for c in cmake $(wildcard $(HOME)/.local/share/cmake-*/bin/cmak
 	  if [ "$$(printf '%s\n' $(CMAKE_MIN) $$v | sort -V | head -n1)" = $(CMAKE_MIN) ]; then \
 	    command -v $$c; break; fi; done)
 
-# What goes in the package: the compiler, the linker and the binutils.
-DEB_COMPONENTS := clang clang-resource-headers lld \
+# What goes in the package: the compiler, the linker, the debugger and the
+# binutils. lldb is built without Python, Lua, curses, libedit and libxml2 so
+# that it adds no run-time dependencies to the package.
+DEB_COMPONENTS := clang clang-resource-headers lld lldb \
 	llvm-ar llvm-ranlib llvm-nm llvm-objdump llvm-objcopy llvm-strip \
 	llvm-size llvm-readobj llvm-readelf llvm-strings llvm-cxxfilt \
 	llvm-symbolizer llvm-addr2line llvm-dwarfdump llvm-mc llc opt
@@ -85,7 +87,7 @@ deb:
 	$(CMAKE) -G Ninja -S $(ROOT)/llvm -B $(BUILD) \
 	  -DCMAKE_BUILD_TYPE=Release \
 	  -DCMAKE_INSTALL_PREFIX=$(DEB_LLVM_DIR) \
-	  -DLLVM_ENABLE_PROJECTS="clang;lld" \
+	  -DLLVM_ENABLE_PROJECTS="clang;lld;lldb" \
 	  -DLLVM_TARGETS_TO_BUILD=PowerPC \
 	  -DLLVM_DEFAULT_TARGET_TRIPLE=$(DEB_TRIPLE) \
 	  -DLLVM_ENABLE_ASSERTIONS=OFF \
@@ -95,6 +97,9 @@ deb:
 	  -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_DOCS=OFF \
 	  -DLLVM_ENABLE_BINDINGS=OFF -DLLVM_ENABLE_PLUGINS=OFF \
 	  -DCLANG_PLUGIN_SUPPORT=OFF \
+	  -DLLDB_ENABLE_PYTHON=OFF -DLLDB_ENABLE_LUA=OFF \
+	  -DLLDB_ENABLE_CURSES=OFF -DLLDB_ENABLE_LIBEDIT=OFF \
+	  -DLLDB_ENABLE_LIBXML2=OFF -DLLDB_INCLUDE_TESTS=OFF \
 	  -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_LIBEDIT=OFF \
 	  -DLLVM_ENABLE_LIBPFM=OFF \
 	  $(LINK_ARGS) $(DEB_CMAKE_ARGS)
@@ -126,7 +131,7 @@ deb:
 	  echo "Priority: optional"; \
 	  echo "Homepage: https://llvm.org/"; \
 	  echo "Description: LLVM toolchain for PowerPC e200 cores with VLE"; \
-	  echo " clang, lld and the LLVM binutils for bare-metal PowerPC EABI,"; \
+	  echo " clang, lld, lldb and the LLVM binutils for bare-metal PowerPC EABI,"; \
 	  echo " with the compiler-rt builtins for the NXP e200 cores in Book E"; \
 	  echo " and VLE encodings. Installed in $(DEB_PREFIX);"; \
 	  echo " the tools are in $(DEB_PREFIX)/bin as"; \
