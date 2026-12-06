@@ -573,14 +573,21 @@ void ScalarEnumerationTraits<ELFYAML::ELF_SHT>::enumeration(
   IO.enumFallback<Hex32>(Value);
 }
 
+// Implements: SRS143
 void ScalarBitSetTraits<ELFYAML::ELF_PF>::bitset(IO &IO,
                                                  ELFYAML::ELF_PF &Value) {
+  const auto *Object = static_cast<ELFYAML::Object *>(IO.getContext());
+  assert(Object && "The IO context is not initialized");
 #define BCase(X) IO.bitSetCase(Value, #X, ELF::X)
   BCase(PF_X);
   BCase(PF_W);
   BCase(PF_R);
+  if (Object->getMachine() == ELF::EM_PPC)
+    BCase(PF_PPC_VLE);
+#undef BCase
 }
 
+// Implements: SRS143
 void ScalarBitSetTraits<ELFYAML::ELF_SHF>::bitset(IO &IO,
                                                   ELFYAML::ELF_SHF &Value) {
   const auto *Object = static_cast<ELFYAML::Object *>(IO.getContext());
@@ -624,6 +631,9 @@ void ScalarBitSetTraits<ELFYAML::ELF_SHF>::bitset(IO &IO,
     BCase(SHF_MIPS_MERGE);
     BCase(SHF_MIPS_ADDR);
     BCase(SHF_MIPS_STRING);
+    break;
+  case ELF::EM_PPC:
+    BCase(SHF_PPC_VLE);
     break;
   case ELF::EM_X86_64:
     BCase(SHF_X86_64_LARGE);

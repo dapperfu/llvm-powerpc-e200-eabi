@@ -48,6 +48,7 @@ static void printName(raw_ostream &OS, StringRef Name) {
   OS << '"';
 }
 
+// Implements: IRS017
 static void printSwitchToSection(const MCAsmInfo &MAI, const MCSection &Section,
                                  uint32_t Subsection, const Triple &T,
                                  raw_ostream &OS) {
@@ -124,6 +125,9 @@ static void printSwitchToSection(const MCAsmInfo &MAI, const MCSection &Section,
   } else if (Arch == Triple::hexagon) {
     if (Flags & ELF::SHF_HEX_GPREL)
       OS << 's';
+  } else if (Arch == Triple::ppc) {
+    if (Flags & ELF::SHF_PPC_VLE)
+      OS << 'v';
   } else if (Arch == Triple::x86_64) {
     if (Flags & ELF::SHF_X86_64_LARGE)
       OS << 'l';

@@ -20,3 +20,15 @@ reference/EREFRM.pdf	document	SRS175	Applicable document EREF of SSS 2.1; the so
 reference/PowerISA_V2.07B.pdf	document	SRS175	Applicable document PowerISA of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/PPCEABI.pdf	document	SRS175	Applicable document PPCEABI of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
+llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
+llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/include/llvm/TargetParser/PPCTargetParser.def	required	SRS004	Registers the e200z4251n3 processor name with the target parser used by the driver.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/MC/MCAsmInfoELF.cpp	required	IRS017	Prints the section flag character that requests the VLE section flag.	
+llvm/lib/MC/MCParser/ELFAsmParser.cpp	required	IRS017	Parses the VLE section flag character in the .section directive.	
+llvm/lib/ObjectYAML/ELFYAML.cpp	required	SRS143	Names the VLE section and segment flags in the YAML form of target files used by the inspection utilities.	
+llvm/test/MC/ELF/section-flags-unknown.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/tools/llvm-readobj/ELF/reloc-types-ppc.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/tools/llvm-readobj/ELF/section-arch-flags.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051	Disassembles sections that carry the VLE flag as VLE.	
+llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	

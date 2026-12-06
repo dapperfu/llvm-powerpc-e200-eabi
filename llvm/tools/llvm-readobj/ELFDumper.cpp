@@ -1286,6 +1286,13 @@ constexpr EnumStringDef<unsigned, 2> ElfMipsSectionFlagsDefs[] = {
 constexpr auto ElfMipsSectionFlags =
     BUILD_ENUM_STRINGS(ElfMipsSectionFlagsDefs);
 
+// The GNU letter "V" follows NXP binutils 2.28 readelf; VLEPIM 2.2.2 defines
+// only the flag value.
+constexpr EnumStringDef<unsigned, 2> ElfPPCSectionFlagsDefs[] = {
+    ENUM_ENT(SHF_PPC_VLE, "V")};
+// Implements: SRS143
+constexpr auto ElfPPCSectionFlags = BUILD_ENUM_STRINGS(ElfPPCSectionFlagsDefs);
+
 constexpr EnumStringDef<unsigned, 2> ElfX86_64SectionFlagsDefs[] = {
     ENUM_ENT(SHF_X86_64_LARGE, "l")};
 constexpr auto ElfX86_64SectionFlags =
@@ -1321,6 +1328,10 @@ getSectionFlagsForTarget(unsigned EOSAbi, unsigned EMachine) {
     break;
   case EM_MIPS:
     for (const auto &Entry : EnumStrings(ElfMipsSectionFlags))
+      Ret.push_back(&Entry);
+    break;
+  case EM_PPC:
+    for (const auto &Entry : EnumStrings(ElfPPCSectionFlags))
       Ret.push_back(&Entry);
     break;
   case EM_X86_64:
@@ -1465,6 +1476,17 @@ constexpr EnumStringDef<unsigned, 2> ElfSegmentFlagsDefs[] = {
     ENUM_ENT_1(PF_R),
 };
 constexpr auto ElfSegmentFlags = BUILD_ENUM_STRINGS(ElfSegmentFlagsDefs);
+
+// PF_PPC_VLE marks segments of VLE code (VLE Programming Interface Manual,
+// Rev. 1, 2.2.2).
+constexpr EnumStringDef<unsigned, 2> ElfPPCSegmentFlagsDefs[] = {
+    ENUM_ENT_1(PF_X),
+    ENUM_ENT_1(PF_W),
+    ENUM_ENT_1(PF_R),
+    ENUM_ENT_1(PF_PPC_VLE),
+};
+constexpr auto ElfPPCSegmentFlags =
+    BUILD_ENUM_STRINGS(ElfPPCSegmentFlagsDefs);
 
 constexpr EnumStringDef<unsigned, 2> ElfHeaderMipsFlagsDefs[] = {
     ENUM_ENT(EF_MIPS_NOREORDER, "noreorder"),
@@ -8041,6 +8063,7 @@ void LLVMELFDumper<ELFT>::printProgramHeaders(
     printSectionMapping();
 }
 
+// Implements: SRS143
 template <class ELFT> void LLVMELFDumper<ELFT>::printProgramHeaders() {
   ListScope L(W, "ProgramHeaders");
 
@@ -8062,7 +8085,10 @@ template <class ELFT> void LLVMELFDumper<ELFT>::printProgramHeaders() {
     W.printHex("PhysicalAddress", Phdr.p_paddr);
     W.printNumber("FileSize", Phdr.p_filesz);
     W.printNumber("MemSize", Phdr.p_memsz);
-    W.printFlags("Flags", Phdr.p_flags, EnumStrings(ElfSegmentFlags));
+    W.printFlags("Flags", Phdr.p_flags,
+                 this->Obj.getHeader().e_machine == EM_PPC
+                     ? EnumStrings(ElfPPCSegmentFlags)
+                     : EnumStrings(ElfSegmentFlags));
     W.printNumber("Alignment", Phdr.p_align);
   }
 }
