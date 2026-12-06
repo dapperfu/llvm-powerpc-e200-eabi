@@ -3062,6 +3062,13 @@ static void RenderFloatingPointOptions(const ToolChain &TC, const Driver &D,
       !UseFrontendFPContractDefault || IsHLSL;
   if (!UseFrontendFPContractDefault)
     FPContract = "on";
+  // Implements: SRS084
+  // For the e200z4251n3 no transformation may change a floating-point result
+  // unless an option asks for it, so contraction is off by default. The
+  // options below that select contraction still override this.
+  if (!UseFrontendFPContractDefault && TC.getTriple().isPPC32() &&
+      getCPUName(D, Args, TC.getTriple()) == "e200z4251n3")
+    FPContract = "off";
   bool StrictFPModel = false;
   StringRef Float16ExcessPrecision = "";
   StringRef BFloat16ExcessPrecision = "";
