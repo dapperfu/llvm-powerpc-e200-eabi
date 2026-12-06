@@ -202,8 +202,17 @@ PPCELFMCAsmInfo::PPCELFMCAsmInfo(bool is64Bit, const Triple &T,
 
   DollarIsPC = true;
 
-  // Set up DWARF directives
-  MinInstAlignment = 4;
+  // Set up DWARF directives. The DWARF minimum_instruction_length and the CIE
+  // code alignment factor both come from MinInstAlignment, and MC divides
+  // every line and CFA address advance by it. Embedded 32-bit targets can run
+  // VLE code, whose 16-bit se_* instructions put addresses on 2-byte
+  // boundaries; a factor of 4 truncates those advances and places line rows
+  // and CFA rows 2 bytes early.
+  MinInstAlignment = (!is64Bit && T.isOSBinFormatELF() &&
+                      (T.getEnvironment() == Triple::EABI ||
+                       T.getEnvironment() == Triple::EABIHF))
+                         ? 2
+                         : 4;
 
   ZeroDirective = "\t.space\t";
   Data64bitsDirective = is64Bit ? "\t.quad\t" : nullptr;
