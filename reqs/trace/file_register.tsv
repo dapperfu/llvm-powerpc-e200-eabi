@@ -270,3 +270,4 @@ llvm/test/CodeGen/PowerPC/vle/Inputs/req-reserved-regs-full.ll	required		Checks 
 llvm/test/CodeGen/PowerPC/vle/req-register-classes.ll	required	SRS012,SRS013,SRS015	Checks 64-bit pairs in 32-bit registers, condition register field saves and no FPR/vector/64-bit register use.	
 llvm/test/CodeGen/PowerPC/vle/req-legal-types.ll	required	SRS056	Checks the legal value types: i32 and f32 in registers, narrow integers widened, f64 by calls.	
 llvm/test/CodeGen/PowerPC/vle/req-global-address.ll	required	SRS060	Checks the absolute high/low address forms for globals and functions.	
+llvm/test/CodeGen/PowerPC/vle/req-16bit-forms-off.ll	required	SRS100	Checks that -ppc-vle-16bit-forms=0 stops the optional 16-bit forms.	

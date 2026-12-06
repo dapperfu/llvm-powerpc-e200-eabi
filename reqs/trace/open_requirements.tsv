@@ -79,7 +79,6 @@ SRS092	C1,C2	baseline	frame pointer
 SRS094	C1,C2	baseline	clang record layout
 SRS095	C1,C2	baseline	CFI emission
 SRS096	C1,C2	baseline	-fstack-usage
-SRS100	C2	test	option disabling 16-bit forms test
 SRS102	C1	too-much	needs acquirer benchmark programs
 SRS105	C1,C2	baseline	clang language modes
 SRS106	C2	test	driver bare-metal test
