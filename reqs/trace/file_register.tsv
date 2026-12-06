@@ -288,3 +288,5 @@ lld/test/ELF/lto/ppc-e200-cpu.ll	required	SRS008	Checks that the linker's LTO ac
 clang/test/CodeGen/PowerPC/ppc-e200-asm-output.c	required	IRS019	Checks that the compiler's assembly output reassembles without diagnostics.	
 clang/test/CodeGen/PowerPC/ppc-e200-reproducible.c	required	SRS156	Checks that two builds in different directories give identical objects.	
 clang/test/CodeGen/PowerPC/ppc-e200-debug-same-code.c	required	SRS150	Checks that code and data are identical with and without -g.	
+clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
+clang/test/Driver/ppc-e200-dwarf-version.c	required	IRS036	Checks the default DWARF version for the e200z4251n3 and that options override it.	

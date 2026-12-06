@@ -21,7 +21,6 @@ IRS032	C1,C2	baseline	PPCFrameLowering
 IRS033	C1,C2	baseline	clang PPC32 va_list
 IRS034	C1,C2	baseline	RuntimeLibcalls names
 IRS035	C1,C2	baseline	Itanium C++ ABI
-IRS036	C1,C2	code	DEFECT: the compiler defaults to DWARF 5; IRS036 requires DWARF 4 by default. Needs a driver default for the e200z4251n3.
 IRS037	C1,C2	baseline	PPC DWARF numbering in PPCRegisterInfo.td
 IRS038	C1,C2	baseline	AsmPrinter CFI sections
 IRS039	C1,C2	baseline	lld ScriptParser

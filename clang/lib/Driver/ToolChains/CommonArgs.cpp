@@ -2470,6 +2470,12 @@ unsigned tools::getDwarfVersion(const ToolChain &TC,
         TC.getDriver().Diag(diag::err_drv_unsupported_opt_for_target)
             << GDwarfN->getSpelling() << TC.getTriple().str();
     }
+  // Implements: IRS036
+  // The e200z4251n3 toolchain interface defaults to DWARF 4; -gdwarf-5 and
+  // -fdebug-default-version still select another version.
+  if (DwarfVersion == 0 && TC.getTriple().isPPC32() &&
+      getCPUName(TC.getDriver(), Args, TC.getTriple()) == "e200z4251n3")
+    DwarfVersion = 4;
   if (DwarfVersion == 0) {
     DwarfVersion = TC.GetDefaultDwarfVersion();
     assert(DwarfVersion && "toolchain default DWARF version must be nonzero");
