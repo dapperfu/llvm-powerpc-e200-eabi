@@ -13,6 +13,7 @@
 #include "SyntheticSections.h"
 #include "Target.h"
 #include "Thunks.h"
+#include "llvm/ADT/StringSwitch.h"
 
 using namespace llvm;
 using namespace llvm::support::endian;
@@ -75,6 +76,58 @@ struct Got2Section : SyntheticSection {
 
 static uint16_t lo(uint32_t v) { return v; }
 static uint16_t ha(uint32_t v) { return (v + 0x8000) >> 16; }
+
+// Relocation fields of the VLE instructions (VLE Programming Interface Manual
+// (VLEPIM), Rev. 1, Table 2-2). Bit numbers are big-endian: bit 0 is the msb
+// of the instruction word.
+
+// split16a: the 5 msbs in bits 11-15 (the rA field) and the other 11 bits in
+// bits 21-31, as in e_lis and e_or2i.
+static void writeSplit16a(Ctx &ctx, uint8_t *loc, uint16_t v) {
+  uint32_t insn = read32(ctx, loc) & ~0x001F07FFu;
+  write32(ctx, loc, insn | (uint32_t(v >> 11) << 16) | (v & 0x7FF));
+}
+
+// split16d: the 5 msbs in bits 6-10 (the rD field) and the other 11 bits in
+// bits 21-31, as in e_add2is and e_cmp16i.
+static void writeSplit16d(Ctx &ctx, uint8_t *loc, uint16_t v) {
+  uint32_t insn = read32(ctx, loc) & ~0x03E007FFu;
+  write32(ctx, loc, insn | (uint32_t(v >> 11) << 21) | (v & 0x7FF));
+}
+
+// split20: the 4 msbs in bits 17-20, the next 5 bits in bits 11-15 and the
+// other 11 bits in bits 21-31. Bits 0-5 are the e_li opcode 011100 and bit 16
+// is 0; only rD (bits 6-10) is kept.
+static void writeSplit20(Ctx &ctx, uint8_t *loc, uint32_t v) {
+  uint32_t insn = read32(ctx, loc) & 0x03E00000u;
+  write32(ctx, loc,
+          insn | (0x1Cu << 26) | (((v >> 16) & 0xF) << 11) |
+              (((v >> 11) & 0x1F) << 16) | (v & 0x7FF));
+}
+
+// The small data areas of the EABI. A load or store reaches a small data
+// item at a signed 16-bit offset from a base register: r13 holds _SDA_BASE_
+// for .sdata and .sbss, r2 holds _SDA2_BASE_ for .sdata2 and .sbss2 (named
+// .PPC.EMB.sdata2 and .PPC.EMB.sbss2 in the Power Architecture 32-bit ABI
+// Supplement 1.0 Embedded, 4.8), and r0, read as 0, reaches .PPC.EMB.sdata0
+// and .PPC.EMB.sbss0 (PowerPC EABI, "Special Sections").
+static unsigned getSmallDataRegister(StringRef name) {
+  return StringSwitch<unsigned>(name)
+      .Cases({".sdata", ".sbss"}, 13)
+      .Cases({".sdata2", ".sbss2", ".PPC.EMB.sdata2", ".PPC.EMB.sbss2"}, 2)
+      .Cases({".PPC.EMB.sdata0", ".PPC.EMB.sbss0"}, 0)
+      .Default(~0u);
+}
+
+// Return the first output section of the small data area that register reg
+// (13 or 2) addresses. Its base lies 32 KB into it.
+// Implements: SRS119
+OutputSection *elf::getPPC32SmallDataSection(Ctx &ctx, unsigned reg) {
+  for (OutputSection *osec : ctx.outputSections)
+    if (getSmallDataRegister(osec->name) == reg)
+      return osec;
+  return nullptr;
+}
 
 static uint32_t readFromHalf16(Ctx &ctx, const uint8_t *loc) {
   return read32(ctx, ctx.arg.isLE ? loc : loc - 2);
@@ -325,6 +378,44 @@ void PPC::scanSectionImpl(InputSectionBase &sec, Relocs<RelTy> rels,
       rs.processR_PC(type, offset, addend, sym);
       continue;
 
+    // VLE relocations (VLEPIM Rev. 1, Table 2-4, and R_PPC_VLE_ADDR20 from the
+    // Power Architecture 32-bit ABI Supplement 1.0 Embedded, 4.13.5). There is
+    // no VLE PLT or thunk, so branches resolve directly.
+    case R_PPC_VLE_LO16A:
+    case R_PPC_VLE_LO16D:
+    case R_PPC_VLE_HI16A:
+    case R_PPC_VLE_HI16D:
+    case R_PPC_VLE_HA16A:
+    case R_PPC_VLE_HA16D:
+    case R_PPC_VLE_ADDR20:
+      expr = R_ABS;
+      break;
+    case R_PPC_VLE_REL8:
+    case R_PPC_VLE_REL15:
+    case R_PPC_VLE_REL24:
+      rs.processR_PC(type, offset, addend, sym);
+      continue;
+
+    // Small data relocations (PowerPC EABI Table 4-2, VLEPIM Rev. 1, Table
+    // 2-4). relocate() subtracts the base of the symbol's area.
+    case R_PPC_EMB_SDA21:
+    case R_PPC_VLE_SDA21:
+    case R_PPC_VLE_SDA21_LO:
+    case R_PPC_VLE_SDAREL_LO16A:
+    case R_PPC_VLE_SDAREL_LO16D:
+    case R_PPC_VLE_SDAREL_HI16A:
+    case R_PPC_VLE_SDAREL_HI16D:
+    case R_PPC_VLE_SDAREL_HA16A:
+    case R_PPC_VLE_SDAREL_HA16D:
+      if (ctx.arg.isPic) {
+        Err(ctx) << getErrorLoc(ctx, sec.content().data() + offset)
+                 << "relocation " << type
+                 << " cannot be used for position-independent output";
+        continue;
+      }
+      expr = R_ABS;
+      break;
+
     // GOT-generating relocation:
     case R_PPC_GOT16:
       expr = R_GOT_OFF;
@@ -432,6 +523,28 @@ static std::pair<RelType, uint64_t> fromDTPREL(RelType type, uint64_t val) {
   }
 }
 
+// For a small data relocation against sym, return the base register of its
+// small data area (Y in VLEPIM Table 2-3) and the area's base, or report an
+// error: "otherwise, the link fails" (PowerPC EABI, R_PPC_EMB_SDA21).
+static std::optional<std::pair<unsigned, uint64_t>>
+getSmallDataBase(Ctx &ctx, uint8_t *loc, const Relocation &rel) {
+  const OutputSection *osec = nullptr;
+  if (auto *d = dyn_cast<Defined>(rel.sym); d && d->section)
+    osec = d->section->getOutputSection();
+  unsigned reg = osec ? getSmallDataRegister(osec->name) : ~0u;
+  if (reg == ~0u) {
+    Err(ctx) << getErrorLoc(ctx, loc) << "relocation " << rel.type
+             << " against " << rel.sym
+             << ", which is not in a small data section";
+    return std::nullopt;
+  }
+  if (reg == 0)
+    return std::pair(0u, uint64_t(0));
+  return std::pair(reg, getPPC32SmallDataSection(ctx, reg)->addr + 0x8000);
+}
+
+// Implements: SRS116
+// Implements: SRS117
 void PPC::relocate(uint8_t *loc, const Relocation &rel, uint64_t val) const {
   RelType newType;
   std::tie(newType, val) = fromDTPREL(rel.type, val);
@@ -517,6 +630,95 @@ void PPC::relocate(uint8_t *loc, const Relocation &rel, uint64_t val) const {
     checkInt(ctx, loc, val, 26, rel);
     checkAlignment(ctx, loc, val, 4, rel);
     write32(ctx, loc, (read32(ctx, loc) & ~mask) | (val & mask));
+    break;
+  }
+  // VLE branches: (S + A - P) >> 1 in a bdh8, bdh15 or bdh24 field. The
+  // displacement is a halfword multiple and fits the field (VLEPIM Rev. 1,
+  // 2.2.3). VLEPIM asks the upper 7 bits of a 24-bit displacement to be
+  // equal, but the 24-bit BD24 field holds 25 bits of displacement, as e_b's
+  // +-16 MB range says (VLE Programming Environments Manual, Table 2-2).
+  case R_PPC_VLE_REL8:
+    checkInt(ctx, loc, val, 9, rel);
+    checkAlignment(ctx, loc, val, 2, rel);
+    write16(ctx, loc, (read16(ctx, loc) & ~0x00FFu) | ((val >> 1) & 0xFF));
+    break;
+  case R_PPC_VLE_REL15:
+    checkInt(ctx, loc, val, 16, rel);
+    checkAlignment(ctx, loc, val, 2, rel);
+    write32(ctx, loc, (read32(ctx, loc) & ~0x0000FFFEu) | (val & 0xFFFE));
+    break;
+  case R_PPC_VLE_REL24:
+    checkInt(ctx, loc, val, 25, rel);
+    checkAlignment(ctx, loc, val, 2, rel);
+    write32(ctx, loc, (read32(ctx, loc) & ~0x01FFFFFEu) | (val & 0x01FFFFFE));
+    break;
+  case R_PPC_VLE_LO16A:
+    writeSplit16a(ctx, loc, lo(val));
+    break;
+  case R_PPC_VLE_LO16D:
+    writeSplit16d(ctx, loc, lo(val));
+    break;
+  case R_PPC_VLE_HI16A:
+    writeSplit16a(ctx, loc, val >> 16);
+    break;
+  case R_PPC_VLE_HI16D:
+    writeSplit16d(ctx, loc, val >> 16);
+    break;
+  case R_PPC_VLE_HA16A:
+    writeSplit16a(ctx, loc, ha(val));
+    break;
+  case R_PPC_VLE_HA16D:
+    writeSplit16d(ctx, loc, ha(val));
+    break;
+  case R_PPC_VLE_ADDR20:
+    checkInt(ctx, loc, val, 20, rel);
+    writeSplit20(ctx, loc, val);
+    break;
+  // Y || (X + A), with X + A the offset from the area's base and Y its base
+  // register, in the low21 field (bits 11-31: rA and the D field). For the
+  // VLE forms with Y = 0, the instruction becomes e_li rD, X + A (split20),
+  // since e_add16i would read r0 (VLEPIM Rev. 1, Table 2-5).
+  case R_PPC_EMB_SDA21:
+  case R_PPC_VLE_SDA21:
+  case R_PPC_VLE_SDA21_LO: {
+    auto area = getSmallDataBase(ctx, loc, rel);
+    if (!area)
+      break;
+    uint64_t offset = val - area->second;
+    if (rel.type != R_PPC_VLE_SDA21_LO)
+      checkInt(ctx, loc, offset, 16, rel);
+    if (rel.type == R_PPC_EMB_SDA21 || area->first != 0)
+      write32(ctx, loc,
+              (read32(ctx, loc) & ~0x1FFFFFu) | (area->first << 16) |
+                  lo(offset));
+    else
+      writeSplit20(ctx, loc, SignExtend32<16>(lo(offset)));
+    break;
+  }
+  // #lo, #hi and #ha of X + A in a split16a or split16d field.
+  case R_PPC_VLE_SDAREL_LO16A:
+  case R_PPC_VLE_SDAREL_LO16D:
+  case R_PPC_VLE_SDAREL_HI16A:
+  case R_PPC_VLE_SDAREL_HI16D:
+  case R_PPC_VLE_SDAREL_HA16A:
+  case R_PPC_VLE_SDAREL_HA16D: {
+    auto area = getSmallDataBase(ctx, loc, rel);
+    if (!area)
+      break;
+    uint32_t offset = val - area->second;
+    uint16_t field = (rel.type == R_PPC_VLE_SDAREL_LO16A ||
+                      rel.type == R_PPC_VLE_SDAREL_LO16D)
+                         ? lo(offset)
+                     : (rel.type == R_PPC_VLE_SDAREL_HI16A ||
+                        rel.type == R_PPC_VLE_SDAREL_HI16D)
+                         ? offset >> 16
+                         : ha(offset);
+    if (rel.type == R_PPC_VLE_SDAREL_LO16A ||
+        rel.type == R_PPC_VLE_SDAREL_HI16A ||
+        rel.type == R_PPC_VLE_SDAREL_HA16A)
+      writeSplit16a(ctx, loc, field);
+    else
+      writeSplit16d(ctx, loc, field);
     break;
   }
   case R_PPC_TLSGD:
@@ -618,6 +820,88 @@ void PPC::relaxTlsIeToLe(uint8_t *loc, const Relocation &rel,
   default:
     llvm_unreachable("unsupported relocation for TLS IE to LE relaxation");
   }
+}
+
+namespace {
+// The merged .PPC.EMB.apuinfo note (VLE Programming Interface Manual, Rev. 1,
+// 2.2.1): one SHT_NOTE named "APUinfo" of type 2 whose descriptor is a list of
+// words, each an APU or extension identifier in the upper halfword and its
+// revision in the lower one.
+class PPC32APUInfoSection final : public SyntheticSection {
+public:
+  PPC32APUInfoSection(Ctx &ctx)
+      : SyntheticSection(ctx, ".PPC.EMB.apuinfo", SHT_NOTE, 0, 4) {}
+
+  size_t getSize() const override { return 20 + 4 * apus.size(); }
+  void writeTo(uint8_t *buf) override;
+
+  // Identifiers in order of first appearance, with the highest revision.
+  SmallVector<std::pair<uint16_t, uint16_t>, 0> apus;
+};
+} // namespace
+
+static constexpr char apuInfoName[] = "APUinfo";
+static constexpr uint32_t apuInfoType = 2;
+
+// Implements: SRS129
+void PPC32APUInfoSection::writeTo(uint8_t *buf) {
+  write32(ctx, buf, sizeof(apuInfoName));
+  write32(ctx, buf + 4, 4 * apus.size());
+  write32(ctx, buf + 8, apuInfoType);
+  memcpy(buf + 12, apuInfoName, sizeof(apuInfoName));
+  buf += 20;
+  for (auto [id, revision] : apus) {
+    write32(ctx, buf, uint32_t(id) << 16 | revision);
+    buf += 4;
+  }
+}
+
+// Linkers merge the .PPC.EMB.apuinfo sections of the input files into one,
+// keeping each identifier once with its highest revision, because a later
+// revision is assumed to be compatible with an earlier one (VLEPIM Rev. 1,
+// 2.2.1).
+void elf::mergePPC32APUInfoSections(Ctx &ctx) {
+  auto isAPUInfo = [](const InputSectionBase *s) {
+    return s->type == SHT_NOTE && s->name == ".PPC.EMB.apuinfo";
+  };
+  size_t place =
+      llvm::find_if(ctx.inputSections, isAPUInfo) - ctx.inputSections.begin();
+  if (place == ctx.inputSections.size())
+    return;
+
+  ctx.in.ppc32APUInfo = std::make_unique<PPC32APUInfoSection>(ctx);
+  auto &merged = static_cast<PPC32APUInfoSection &>(*ctx.in.ppc32APUInfo);
+  llvm::erase_if(ctx.inputSections, [&](InputSectionBase *sec) {
+    if (!isAPUInfo(sec))
+      return false;
+    ArrayRef<uint8_t> data = sec->content();
+    while (!data.empty()) {
+      if (data.size() < 20 || read32(ctx, data.data()) != sizeof(apuInfoName) ||
+          read32(ctx, data.data() + 8) != apuInfoType ||
+          memcmp(data.data() + 12, apuInfoName, sizeof(apuInfoName)) != 0) {
+        Err(ctx) << sec << ": invalid .PPC.EMB.apuinfo note";
+        break;
+      }
+      uint32_t descSize = read32(ctx, data.data() + 4);
+      if (descSize % 4 != 0 || descSize > data.size() - 20) {
+        Err(ctx) << sec << ": invalid .PPC.EMB.apuinfo note";
+        break;
+      }
+      for (size_t i = 0; i != descSize; i += 4) {
+        uint32_t word = read32(ctx, data.data() + 20 + i);
+        uint16_t id = word >> 16, revision = word & 0xFFFF;
+        auto *it = llvm::find_if(merged.apus,
+                                 [&](auto &apu) { return apu.first == id; });
+        if (it == merged.apus.end())
+          merged.apus.emplace_back(id, revision);
+        else
+          it->second = std::max(it->second, revision);
+      }
+      data = data.drop_front(20 + descSize);
+    }
+    return true;
+  });
+  ctx.inputSections.insert(ctx.inputSections.begin() + place, &merged);
 }
 
 void elf::setPPCTargetInfo(Ctx &ctx) { ctx.target.reset(new PPC(ctx)); }

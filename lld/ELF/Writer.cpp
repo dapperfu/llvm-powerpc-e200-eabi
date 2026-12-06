@@ -68,6 +68,7 @@ private:
   void finalizeSections();
   void checkExecuteOnly();
   void checkExecuteOnlyReport();
+  void checkPPCVLE();
   void setReservedSymbolSections();
 
   SmallVector<std::unique_ptr<PhdrEntry>, 0> createPhdrs();
@@ -140,6 +141,8 @@ static Defined *addOptionalRegular(Ctx &ctx, StringRef name, SectionBase *sec,
 
 // The linker is expected to define some symbols depending on
 // the linking result. This function defines such symbols.
+// Implements: SRS119
+// Implements: IRS026
 void elf::addReservedSymbols(Ctx &ctx) {
   if (ctx.arg.emachine == EM_MIPS) {
     auto addAbsolute = [&](StringRef name) {
@@ -168,9 +171,12 @@ void elf::addReservedSymbols(Ctx &ctx) {
     if (ctx.symtab->find("__gnu_local_gp"))
       ctx.sym.mipsLocalGp = addAbsolute("__gnu_local_gp");
   } else if (ctx.arg.emachine == EM_PPC) {
-    // glibc *crt1.o has a undefined reference to _SDA_BASE_. Since we don't
-    // support Small Data Area, define it arbitrarily as 0.
-    addOptionalRegular(ctx, "_SDA_BASE_", nullptr, 0, STV_HIDDEN);
+    // The small data area bases, defined in finalizeSections from the small
+    // data sections, or 0 without them. glibc *crt1.o refers to _SDA_BASE_.
+    ctx.sym.ppc32SdaBase =
+        addOptionalRegular(ctx, "_SDA_BASE_", nullptr, 0, STV_HIDDEN);
+    ctx.sym.ppc32Sda2Base =
+        addOptionalRegular(ctx, "_SDA2_BASE_", nullptr, 0, STV_HIDDEN);
   } else if (ctx.arg.emachine == EM_PPC64) {
     addPPC64SaveRestore(ctx);
   }
@@ -307,6 +313,7 @@ template <class ELFT> void Writer<ELFT>::run() {
   finalizeSections();
   checkExecuteOnly();
   checkExecuteOnlyReport();
+  checkPPCVLE();
 
   // If --compressed-debug-sections is specified, compress .debug_* sections.
   // Do it right now because it changes the size of output sections.
@@ -775,6 +782,14 @@ unsigned elf::getSectionRank(Ctx &ctx, OutputSection &osec) {
       rank |= 1;
   }
 
+  if (ctx.arg.emachine == EM_PPC) {
+    // .sdata and .sbss are addressed from one base, _SDA_BASE_, so keep them
+    // next to each other, as GNU ld does.
+    StringRef name = osec.name;
+    if (name == ".sdata" || (osec.type == SHT_NOBITS && name != ".sbss"))
+      rank |= 1;
+  }
+
   return rank;
 }
 
@@ -899,6 +914,22 @@ template <class ELFT> void Writer<ELFT>::setReservedSymbolSections() {
       ctx.sym.end1->section = last->lastSec;
     if (ctx.sym.end2)
       ctx.sym.end2->section = last->lastSec;
+  }
+
+  // The 32-bit PowerPC small data area bases lie 32 KB into their areas, so
+  // 64 KB of small data is in reach of a signed 16-bit offset (PowerPC EABI,
+  // "Special Sections"; Power Architecture 32-bit ABI Supplement 1.0
+  // Embedded, 4.8).
+  if (ctx.arg.emachine == EM_PPC) {
+    for (auto [sym, reg] : {std::pair(ctx.sym.ppc32SdaBase, 13u),
+                            std::pair(ctx.sym.ppc32Sda2Base, 2u)}) {
+      if (!sym)
+        continue;
+      if (OutputSection *sec = getPPC32SmallDataSection(ctx, reg)) {
+        sym->section = sec;
+        sym->value = 0x8000;
+      }
+    }
   }
 
   if (ctx.sym.bss) {
@@ -2100,6 +2131,14 @@ template <class ELFT> void Writer<ELFT>::finalizeSections() {
     }
     if (ctx.arg.emachine == EM_RISCV)
       addPhdrForSection(SHT_RISCV_ATTRIBUTES, PT_RISCV_ATTRIBUTES, PF_R);
+    // A segment that holds VLE code is marked PF_PPC_VLE (VLE Programming
+    // Interface Manual, Rev. 1, 2.2.2), also where PHDRS gives FLAGS or -N
+    // makes one segment.
+    if (ctx.arg.emachine == EM_PPC)
+      for (OutputSection *osec : ctx.outputSections)
+        if (osec->ptLoad && (osec->flags & SHF_PPC_VLE))
+          // Implements: SRS120
+          osec->ptLoad->p_flags |= PF_PPC_VLE;
     ctx.out.programHeaders->size = sizeof(Elf_Phdr) * ctx.phdrs.size();
 
     // Find the TLS segment. This happens before the section layout loop so that
@@ -2265,6 +2304,40 @@ template <class ELFT> void Writer<ELFT>::checkExecuteOnlyReport() {
           << purecodeFlagName << " flag set";
     }
   }
+}
+
+// VLE code (SHF_PPC_VLE) and Book E code use different instruction encodings.
+// The linker keeps them in separate output sections, and a segment marked
+// PF_PPC_VLE must not hold Book E code (VLE Programming Interface Manual,
+// Rev. 1, 2.2.2). Empty sections, such as the .text of a file without code,
+// hold no instructions of either kind.
+// Implements: SRS121
+template <class ELFT> void Writer<ELFT>::checkPPCVLE() {
+  if (ctx.arg.emachine != EM_PPC)
+    return;
+  SmallVector<InputSection *, 0> storage;
+  for (OutputSection *osec : ctx.outputSections) {
+    if (!(osec->flags & SHF_EXECINSTR))
+      continue;
+    const InputSection *vle = nullptr, *bookE = nullptr;
+    for (InputSection *sec : getInputSections(*osec, storage)) {
+      if (!(sec->flags & SHF_EXECINSTR) || sec->getSize() == 0)
+        continue;
+      if (sec->flags & SHF_PPC_VLE)
+        vle = sec;
+      else
+        bookE = sec;
+    }
+    if (vle && bookE)
+      Err(ctx) << "cannot place VLE code " << vle << " and Book E code "
+               << bookE << " in the same output section " << osec->name;
+  }
+  for (OutputSection *osec : ctx.outputSections)
+    if (osec->ptLoad && (osec->ptLoad->p_flags & PF_PPC_VLE) &&
+        (osec->flags & SHF_EXECINSTR) && !(osec->flags & SHF_PPC_VLE) &&
+        osec->size != 0)
+      Err(ctx) << "cannot place Book E code in " << osec->name
+               << " into a PF_PPC_VLE segment";
 }
 
 // The linker is expected to define SECNAME_start and SECNAME_end
@@ -2970,6 +3043,14 @@ static void fillTrap(std::array<uint8_t, 4> trapInstr, uint8_t *i,
 // boundary. Even though it is not required by any standard, it is in general
 // a good thing to do for security reasons.
 template <class ELFT> void Writer<ELFT>::writeTrapInstr() {
+  // PF_PPC_VLE segments get se_illegal (0x0000), as OutputSection::getFiller
+  // gives VLE sections: the gaps can start at a halfword.
+  auto trapInstr = [&](const PhdrEntry &p) -> std::array<uint8_t, 4> {
+    if (ctx.arg.emachine == EM_PPC && (p.p_flags & PF_PPC_VLE))
+      return {0, 0, 0, 0};
+    return ctx.target->trapInstr;
+  };
+
   // Fill gaps between consecutive sections in the same executable segment.
   OutputSection *prev = nullptr;
   for (OutputSection *sec : ctx.outputSections) {
@@ -2977,7 +3058,7 @@ template <class ELFT> void Writer<ELFT>::writeTrapInstr() {
     if (!p || !(p->p_flags & PF_X))
       continue;
     if (prev && prev->ptLoad == p)
-      fillTrap(ctx.target->trapInstr,
+      fillTrap(trapInstr(*p),
                ctx.bufferStart + alignDown(prev->offset + prev->size, 4),
                ctx.bufferStart + sec->offset);
     prev = sec;
@@ -2987,7 +3068,7 @@ template <class ELFT> void Writer<ELFT>::writeTrapInstr() {
   for (std::unique_ptr<PhdrEntry> &p : ctx.phdrs)
     if (p->p_type == PT_LOAD && (p->p_flags & PF_X))
       fillTrap(
-          ctx.target->trapInstr,
+          trapInstr(*p),
           ctx.bufferStart + alignDown(p->firstSec->offset + p->p_filesz, 4),
           ctx.bufferStart + alignToPowerOf2(p->firstSec->offset + p->p_filesz,
                                             ctx.arg.maxPageSize));

@@ -20,6 +20,12 @@ reference/EREFRM.pdf	document	SRS175	Applicable document EREF of SSS 2.1; the so
 reference/PowerISA_V2.07B.pdf	document	SRS175	Applicable document PowerISA of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/PPCEABI.pdf	document	SRS175	Applicable document PPCEABI of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
+lld/ELF/Config.h	required	SRS129,SRS119	Linker state for the small data areas and the merged APU information.	
+lld/ELF/Driver.cpp	required	SRS129	Creates the merged APU information section.	
+lld/ELF/OutputSections.cpp	required	SRS120,SRS124	Fills gaps in VLE code with a defined instruction and propagates the VLE flag.	
+lld/ELF/Target.h	required	SRS129,SRS119	Declares the PowerPC small data and APU information entry points.	
+lld/ELF/Writer.cpp	required	SRS119,IRS026,SRS120,SRS121	Defines _SDA_BASE_ and _SDA2_BASE_ and keeps VLE code in VLE-flagged segments.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names

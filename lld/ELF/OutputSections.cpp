@@ -40,6 +40,7 @@ using namespace llvm::ELF;
 using namespace lld;
 using namespace lld::elf;
 
+// Implements: SRS120
 uint32_t OutputSection::getPhdrFlags() const {
   uint32_t ret = 0;
   bool purecode =
@@ -51,6 +52,11 @@ uint32_t OutputSection::getPhdrFlags() const {
     ret |= PF_W;
   if (flags & SHF_EXECINSTR)
     ret |= PF_X;
+  // Segments that hold VLE code are marked PF_PPC_VLE (VLE Programming
+  // Interface Manual, Rev. 1, 2.2.2). As a flag, it also keeps VLE sections
+  // out of segments with Book E code.
+  if (ctx.arg.emachine == EM_PPC && (flags & SHF_PPC_VLE))
+    ret |= PF_PPC_VLE;
   return ret;
 }
 
@@ -879,6 +885,7 @@ void OutputSection::sortInitFini() {
   sort([](InputSectionBase *s) { return getPriority(s->name); });
 }
 
+// Implements: SRS124
 std::array<uint8_t, 4> OutputSection::getFiller(Ctx &ctx) {
   if (filler)
     return *filler;
@@ -894,6 +901,12 @@ std::array<uint8_t, 4> OutputSection::getFiller(Ctx &ctx) {
   }
   if (ctx.arg.relocatable && ctx.arg.emachine == EM_LOONGARCH)
     return {0, 0, 0x40, 0x03};
+  // VLE code is a sequence of halfwords, so a gap can start in the middle of
+  // the Book E trap word, and half of it is not a VLE instruction. se_illegal
+  // (0x0000) raises a program interrupt at any halfword (VLE Programming
+  // Environments Manual, ch. 3, se_illegal).
+  if (ctx.arg.emachine == EM_PPC && (flags & SHF_PPC_VLE))
+    return {0, 0, 0, 0};
   return ctx.target->trapInstr;
 }
 

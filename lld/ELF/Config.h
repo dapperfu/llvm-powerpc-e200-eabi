@@ -650,6 +650,8 @@ struct InStruct {
   std::unique_ptr<SymtabShndxSection> symTabShndx;
   std::unique_ptr<SyntheticSection> hexagonAttributes;
   std::unique_ptr<SyntheticSection> riscvAttributes;
+  // Implements: SRS129
+  std::unique_ptr<SyntheticSection> ppc32APUInfo;
   std::unique_ptr<SyntheticSection> dynDbg;
   std::unique_ptr<SyntheticSection> dynDbgNote;
 };
@@ -707,6 +709,11 @@ struct Ctx : CommonLinkerContext {
 
     // __global_pointer$ for RISC-V.
     Defined *riscvGlobalPointer;
+
+    // _SDA_BASE_ and _SDA2_BASE_, the small data area bases of 32-bit PowerPC.
+    // Implements: SRS119
+    Defined *ppc32SdaBase;
+    Defined *ppc32Sda2Base;
 
     // __rel{,a}_iplt_{start,end} symbols.
     Defined *relaIpltStart;
