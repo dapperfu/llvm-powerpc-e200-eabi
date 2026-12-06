@@ -107,7 +107,6 @@ SRS146	C1,C2	baseline	llvm-ar/nm/size/strip
 SRS147	C1,C2	baseline	llvm-symbolizer/addr2line
 SRS148	C1,C2	baseline	DWARF generation
 SRS149	C1,C2	test	line table min_inst_length 2 test
-SRS150	C2	test	-g vs no -g code identity test
 SRS152	C1,C2	baseline	output file removal on error
 SRS153	C1,C2	baseline	crash handling
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only

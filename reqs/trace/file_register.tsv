@@ -37,7 +37,7 @@ clang/lib/Driver/ToolChains/Arch/PPC.cpp	required	IRS004,SRS083	Selects embedded
 clang/lib/Driver/ToolChains/Arch/PPC.h	required	IRS004	Selects embedded or all-software floating point for the processor.	
 clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
 clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
-clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084	Passes the target options, including the small data options, to the compiler.	
+clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150	Passes the target options, including the small data options, to the compiler.	
 clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
 clang/test/CodeGen/PowerPC/ppc-sfvarargs.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 clang/test/CodeGen/PowerPC/ppc32-sdata.c	required	SRS071,IRS005	Regression test for: Small data areas; Small data options.	SRS187: runs only under e200z4, none of which a requirement names
@@ -287,3 +287,4 @@ llvm/test/MC/PowerPC/vle/req-tools-cpu.s	required	SRS008	Checks that llc, llvm-m
 lld/test/ELF/lto/ppc-e200-cpu.ll	required	SRS008	Checks that the linker's LTO accepts the e200z4251n3 and emits VLE code.	
 clang/test/CodeGen/PowerPC/ppc-e200-asm-output.c	required	IRS019	Checks that the compiler's assembly output reassembles without diagnostics.	
 clang/test/CodeGen/PowerPC/ppc-e200-reproducible.c	required	SRS156	Checks that two builds in different directories give identical objects.	
+clang/test/CodeGen/PowerPC/ppc-e200-debug-same-code.c	required	SRS150	Checks that code and data are identical with and without -g.	

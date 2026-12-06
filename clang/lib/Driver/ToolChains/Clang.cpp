@@ -5130,8 +5130,15 @@ renderDebugOptions(const ToolChain &TC, const Driver &D, const llvm::Triple &T,
     CmdArgs.push_back("-generate-arange-section");
   }
 
-  Args.addOptInFlag(CmdArgs, options::OPT_fforce_dwarf_frame,
-                    options::OPT_fno_force_dwarf_frame);
+  // Implements: SRS150
+  // For the e200z4251n3 the call frame information is always emitted in
+  // .debug_frame, so that -g adds no CFI instruction that would split a
+  // scheduling region and change the generated code.
+  if (Args.hasFlag(options::OPT_fforce_dwarf_frame,
+                   options::OPT_fno_force_dwarf_frame,
+                   T.isPPC32() &&
+                       getCPUName(D, Args, T) == "e200z4251n3"))
+    CmdArgs.push_back("-fforce-dwarf-frame");
 
   bool EnableTypeUnits = false;
   if (Args.hasFlag(options::OPT_fdebug_types_section,
