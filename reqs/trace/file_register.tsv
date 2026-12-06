@@ -54,6 +54,7 @@ compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save a
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/ppc/restgpr.S	required	SRS133	Register save and restore functions that compiler-generated code calls.	
 compiler-rt/lib/builtins/ppc/savegpr.S	required	SRS133	Register save and restore functions that compiler-generated code calls.	
+docs/.gitignore	tooling	SSS040	Keeps the StrictDoc cache and stamp out of the committed HTML.	
 lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
 lld/ELF/Config.h	required	SRS129,SRS119	Linker state for the small data areas and the merged APU information.	
 lld/ELF/Driver.cpp	required	SRS129	Creates the merged APU information section.	
