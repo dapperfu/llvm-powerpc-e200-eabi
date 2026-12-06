@@ -29,7 +29,7 @@ IRS040	C1	test	demonstration image with boot header (plans/tools/e200_image_exam
 IRS041	C1,C2	baseline	llvm-objcopy srec/ihex/binary
 IRS042	C1,C2	baseline	lld MapFile
 IRS043	C1,C2	too-much	needs whole-image instruction audit; partly e200_image_check.py
-IRS044	C1,C2	test	test no privileged instruction from C
+IRS044	C1	test	test no privileged instruction from C
 IRS045	C1	document	machine state statement in start-up contract
 IRS047	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS048	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
