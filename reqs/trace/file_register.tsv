@@ -16,3 +16,4 @@ reqs/trace/admission_plan.tsv	tooling	SSS040	Per-file admission decision for eve
 reference/VLEPEM.pdf	document	SRS175	Applicable document VLEPEM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/VLEPIM.pdf	document	SRS175	Applicable document VLEPIM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/e200Z4.pdf	document	SRS175	Applicable document e200z4RM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/EREFRM.pdf	document	SRS175	Applicable document EREF of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
