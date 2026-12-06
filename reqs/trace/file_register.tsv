@@ -12,3 +12,4 @@ reqs/irs/IRS001.sdoc	tooling	SSS040	Interface requirements that code and tests o
 reqs/stp/STP001.sdoc	tooling	SSS040	Test plan for qualifying the SRS and IRS requirements.	
 reqs/std/STD001.sdoc	tooling	SSS040	Test cases; every test on this branch realises one of them.	
 docs/requirements_html/	document	SSS040	Generated StrictDoc HTML of the requirements, including the traceability matrix; never edited by hand.	
+reqs/trace/admission_plan.tsv	tooling	SSS040	Per-file admission decision for every file of the source branch: the requirement that admits it, or the reason it is left behind.	
