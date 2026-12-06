@@ -259,5 +259,6 @@ plans/tools/e200_image_example/run.sh	tooling	IRS040,SRS142	Minimal image that p
 plans/tools/e200_image_example/startup.S	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
 plans/tools/e200_isa_audit.py	tooling	SRS026	Compares the defined instruction set against the manual tables to show nothing unimplemented is available.	
 plans/tools/gen_vle_shared.py	tooling	SRS021	Generates PPCVLESharedInstrs.def from the VLEPEM shared-instruction list.	Its optional second input, plans/spe2-encodings.tsv, is excluded, so a regenerated table lacks the SPE2 rows and the link comment of the committed one
+plans/tools/mpc5744p_access_rules.tsv	tooling	SRS109	Access-width rules of the device registers, read by the image checker.	
 .gitignore	tooling	SRS178	Keeps the package written by make deb out of version control.	
 Makefile	tooling	SRS178	Builds the tools, runtime library variants and headers into one install tree and packages it; restored at the user's request so a .deb can be generated.	SRS178, SRS179: installs under the fixed prefix /opt/e200-toolchain rather than a tree that can be moved, and writes no SHA-256 manifest; its windows-toolchain target refers to the excluded utils/e200-windows
