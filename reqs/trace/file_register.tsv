@@ -29,7 +29,7 @@ clang/lib/AST/FormatString.cpp	required	SRS103	Makes the standard-header types a
 clang/lib/AST/JSONNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/AST/TextNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/AST/TypePrinter.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
-clang/lib/Basic/Targets/PPC.cpp	required	SRS104,IRS011	Target features, predefined macros and type properties of the processor in the front end.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/Basic/Targets/PPC.cpp	required	SRS104,IRS011,SRS007,SRS107	Target features, predefined macros and type properties of the processor in the front end.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103	Target features, predefined macros and type properties of the processor in the front end.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/CodeGen/CodeGenModule.cpp	required	SRS083,IRS005	Records the floating-point choice of the processor on the module.	
 clang/lib/Driver/ToolChain.cpp	required	SRS108	Computes the runtime library variant flags from the processor, VLE and floating-point option.	
@@ -275,3 +275,4 @@ llvm/test/CodeGen/PowerPC/vle/req-soft-float.ll	required	SRS083	Checks that soft
 clang/test/Driver/ppc-e200-soft-float.c	required	SRS083	Checks that -msoft-float turns off hard float for the e200z4251n3.	
 clang/test/Driver/ppc-e200-baremetal.c	required	SRS106	Checks that the driver uses ld.lld and the toolchain runtime directory and runs no GCC tool.	
 clang/test/CodeGen/PowerPC/ppc-e200-sections.c	required	IRS025	Checks the section of each kind of code and data, with and without small data.	
+clang/test/Driver/ppc-e200-contradictory-features.c	required	SRS007,SRS107	Checks the rejection of options that contradict the e200z4251n3 processor model.	

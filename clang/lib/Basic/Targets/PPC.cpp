@@ -556,6 +556,49 @@ static bool ppcUserFeaturesCheck(DiagnosticsEngine &Diags,
   return !Found;
 }
 
+/// Reject an option that contradicts the e200z4251n3 processor model: the
+/// core is VLE only, and an option may not enable a hardware feature that the
+/// processor model does not imply (MPC5744P RM, Rev. 6, ch. 14 and 15).
+/// Options that select code generation choices rather than hardware stay
+/// allowed.
+///
+/// \param Diags      receives the error.
+/// \param Triple     the target triple; a 64-bit one is rejected.
+/// \param CPU        the processor named by -mcpu.
+/// \param Defaults   the features the processor model implies.
+/// \param FeaturesVec the features the options request, as +name or -name.
+/// \return false after reporting an error, true otherwise.
+// Implements: SRS007
+// Implements: SRS107
+static bool
+e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
+                         StringRef CPU, const llvm::StringMap<bool> &Defaults,
+                         const std::vector<std::string> &FeaturesVec) {
+  if (llvm::PPC::normalizeCPUName(CPU) != "e200z4251n3")
+    return true;
+  // The core has 32-bit general-purpose registers only.
+  if (Triple.isArch64Bit()) {
+    Diags.Report(diag::err_opt_not_valid_on_target) << ("-mcpu=" + CPU).str();
+    return false;
+  }
+  static const char *const CodeGenChoices[] = {"longcall", "secure-plt",
+                                               "hard-float"};
+  for (const std::string &Feature : FeaturesVec) {
+    StringRef Name = StringRef(Feature).drop_front();
+    bool Enables = Feature[0] == '+';
+    bool Contradicts = Enables ? !Defaults.lookup(Name) &&
+                                     !llvm::is_contained(CodeGenChoices, Name)
+                               : Name == "vle";
+    if (Contradicts) {
+      Diags.Report(diag::err_opt_not_valid_with_opt)
+          << ((Enables ? "-m" : "-mno-") + Name).str()
+          << ("-mcpu=" + CPU).str();
+      return false;
+    }
+  }
+  return true;
+}
+
 bool PPCTargetInfo::initFeatureMap(
     llvm::StringMap<bool> &Features, DiagnosticsEngine &Diags, StringRef CPU,
     const std::vector<std::string> &FeaturesVec) const {
@@ -573,6 +616,10 @@ bool PPCTargetInfo::initFeatureMap(
   }
 
   if (!ppcUserFeaturesCheck(Diags, FeaturesVec))
+    return false;
+
+  if (FeaturesOpt &&
+      !e200z4251n3FeaturesCheck(Diags, TheTriple, CPU, Features, FeaturesVec))
     return false;
 
   // VLE code is big-endian only: fetching VLE instructions from a
