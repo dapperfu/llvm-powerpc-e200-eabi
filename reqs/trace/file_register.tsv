@@ -48,6 +48,7 @@ clang/test/Driver/ppc-features.cpp	build-dependency	SRS170	Baseline test whose e
 clang/test/Driver/ppc-msdata.c	required	IRS005	Regression test for: Small data options.	
 clang/test/Headers/stdint.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 clang/test/Misc/target-invalid-cpu-note/powerpc.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/Preprocessor/ppc-e200.c	required	IRS011,SRS104	Regression test for: Predefined macros; Predefined macros.	SRS187: also runs under e200z4
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/ppc/restgpr.S	required	SRS133	Register save and restore functions that compiler-generated code calls.	
