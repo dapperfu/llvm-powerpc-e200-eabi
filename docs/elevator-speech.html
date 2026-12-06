@@ -187,16 +187,16 @@
 <h2>Installed base</h2>
 <div class="grid">
   <div class="card">
-    <div class="stat">5M+</div>
-    <div class="stat-label">MPC5500-family MCUs reported shipped to automotive OEMs (Freescale statement; primary source still to be pinned down). The first million was announced in December 2006.</div>
+    <div class="stat">100M+</div>
+    <div class="stat-label">Freescale Power Architecture automotive MCUs shipped to date (2010 company presentation). This covers all Power Architecture parts, not only e200, so it is an upper bound for e200. The MPC5500 family alone passed one million in December 2006, and 30M+ Power Architecture powertrain MCUs shipped in 2007.</div>
   </div>
   <div class="card">
     <div class="stat">Not published</div>
-    <div class="stat-label">A cumulative count across the MPC55xx, MPC56xx, MPC57xx and MPC564xL e200 families. We have not guessed one. This is the first number to get from NXP before this case goes to a funding body.</div>
+    <div class="stat-label">A cumulative e200-only count across the MPC55xx, MPC56xx, MPC57xx and MPC564xL families. ST describes its SPC56 and SPC5 parts only as deployed in "millions" of vehicles. We have not guessed a figure, and this is the number to get from NXP and ST.</div>
   </div>
 </div>
 <div class="callout">
-  <strong>In space:</strong> we found no public record of an e200-based part flying. The PowerPC parts with flight heritage, such as the RAD750 and RAD5500, use other cores. Installed base in space is therefore zero in public sources, and we will not estimate it.
+  <strong>In space:</strong> we found no public record of an e200-based part flying. The NXP MPC5777M datasheet specifies -40 to 125 °C with no radiation qualification, and the space PowerPC parts with flight heritage (RAD750, P2020 Space, RAD5500) use other cores. Installed base in space is zero in public sources, and we will not estimate it.
 </div>
 
 <h2>Where we are</h2>
@@ -219,6 +219,11 @@
   <p class="sources">Sources:</p>
   <ul class="sources">
     <li><a href="https://www.chron.com/news/article/BW-Freescale-Ships-One-Million-MPC5500-Family-1565790.php">Freescale ships one million MPC5500-family MCUs (2006)</a></li>
+    <li><a href="https://www.fierceelectronics.com/components/freescale-reaches-powertrain-milestone">Freescale reaches powertrain milestone (100M Power Architecture MCUs; 30M in 2007)</a></li>
+    <li><a href="https://www.nxp.com/docs/en/supporting-information/WBNR_FTF10_AUT_F0814_PDF.pdf">Freescale, MCU products for automotive applications (FTF 2010): 100M+ shipped to date</a></li>
+    <li><a href="https://www.eenewseurope.com/en/stmicroelectronics-extends-longevity-for-automotive-microcontrollers-2/">STMicroelectronics extends SPC56 longevity ("millions" deployed)</a></li>
+    <li><a href="https://www.nxp.com/docs/en/data-sheet/MPC5777M.pdf">NXP MPC5777M datasheet (operating range, no radiation rating)</a></li>
+    <li><a href="https://arxiv.org/pdf/2405.18135">Bringing Rust to safety-critical systems in space (PowerPC space parts: RAD750, P2020)</a></li>
     <li><a href="https://www.nxp.com/docs/en/white-paper/E200CORELCNWP.pdf">NXP, e200 core family white paper</a></li>
     <li><a href="https://design-reuse.com/news/15544/freescale-opens-licensing-power-architecture-e200-core-through-ipextreme.html">Freescale opens e200 licensing through IPextreme (2007)</a></li>
     <li><a href="https://www.digikey.at/en/ptm/n/nxp-semiconductors/mpc55xx-pitchpak-family/tutorial?slide=15">NXP MPC55xx tutorial, VLE introduction</a></li>
