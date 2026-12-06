@@ -1,0 +1,164 @@
+uid	gaps	disposition	note
+IRS001	C1,C2	baseline	clang Triple/driver target selection
+IRS002	C1	code	add -mcpu=mpc5744p alias
+IRS006	C1,C2	baseline	clang driver -O options
+IRS007	C1,C2	baseline	llc/llvm-mc -mtriple/-mcpu/-mattr
+IRS008	C1,C2	baseline	lld option parsing
+IRS009	C1,C2	baseline	tool exit status
+IRS010	C1,C2	baseline	SourceMgr/clang diagnostic format
+IRS012	C1,C2	baseline	cl::PrintVersion
+IRS014	C1,C2	baseline	PPCAsmParser register parsing
+IRS016	C1,C2	baseline	AsmParser directives
+IRS018	C1,C2	baseline	PPCMCAsmInfo comment/separator
+IRS019	C1,C2	test	round-trip compiler asm through llvm-mc
+IRS020	C1,C2	baseline	ELFObjectWriter header
+IRS023	C1,C2	baseline	PPCELFObjectWriter uses RELA
+IRS025	C2	test	section placement test
+IRS027	C1,C2	baseline	PPCRegisterInfo/CallingConv roles
+IRS028	C1	baseline	clang PPC32 TargetInfo type sizes
+IRS029	C1,C2	document	long double format plus safety manual statement
+IRS030	C1,C2	baseline	clang record layout
+IRS031	C1,C2	baseline	CC_PPC32_SVR4 soft-float paths
+IRS032	C1,C2	baseline	PPCFrameLowering
+IRS033	C1,C2	baseline	clang PPC32 va_list
+IRS034	C1,C2	baseline	RuntimeLibcalls names
+IRS035	C1,C2	baseline	Itanium C++ ABI
+IRS036	C1,C2	baseline	DWARF version defaults
+IRS037	C1,C2	baseline	PPC DWARF numbering in PPCRegisterInfo.td
+IRS038	C1,C2	baseline	AsmPrinter CFI sections
+IRS039	C1,C2	baseline	lld ScriptParser
+IRS040	C1	test	demonstration image with boot header (plans/tools/e200_image_example)
+IRS041	C1,C2	baseline	llvm-objcopy srec/ihex/binary
+IRS042	C1,C2	baseline	lld MapFile
+IRS043	C1,C2	too-much	needs whole-image instruction audit; partly e200_image_check.py
+IRS044	C1,C2	test	test no privileged instruction from C
+IRS045	C1	document	machine state statement in start-up contract
+IRS047	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+IRS048	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+IRS049	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS003	C1	baseline	PPC subtarget, EM_PPC
+SRS007	C1,C2	code	diagnose contradictory features for e200z4251n3
+SRS008	C1,C2	test	tool registration test across tools
+SRS009	C1,C2	baseline	clang/llvm PPC32 data layout
+SRS010	C1,C2	baseline	per-function target-cpu attribute
+SRS012	C2	test	register definition test
+SRS013	C2	test	CR field / SPR test
+SRS015	C2	test	no FPR/VR allocation test
+SRS017	C2	test	reserved r1/r2/r13 test
+SRS018	C1,C2	baseline	DWARF numbering in td
+SRS029	C1	document	inspection of single TableGen source
+SRS038	C2	test	local reference resolution test
+SRS039	C1	code	link existing branch relaxation or add
+SRS041	C1,C2	baseline	generic AsmParser directives
+SRS044	C1,C2	baseline	ELF header from MC
+SRS046	C1,C2	too-much	object identity over all inputs; representative test only
+SRS047	C1,C2	baseline	MC symbol attributes
+SRS048	C1,C2	baseline	-g for assembly
+SRS053	C1,C2	too-much	round trip for every instruction; representative test only
+SRS056	C2	test	legal types test
+SRS058	C1,C2	baseline	type legalisation of i64
+SRS060	C2	test	global address forms test
+SRS061	C1	code	link VLE load/store selection
+SRS062	C1	code	link VLE compare selection
+SRS063	C1	code	link VLE branch selection
+SRS066	C1,C2	baseline	SelectionDAG memcpy lowering
+SRS067	C1	code	link atomic lowering
+SRS068	C1,C2	baseline	generic intrinsic lowering
+SRS069	C1,C2	baseline	PPC32 vaarg lowering
+SRS070	C1,C2	baseline	PPC inline asm constraints
+SRS072	C1	code	diagnose PIC/TLS for e200
+SRS074	C1,C2	code	diagnose time-base read etc.
+SRS075	C1,C2	too-much	equal behaviour across -O levels needs execution testing
+SRS076	C1,C2	baseline	LTO pipeline
+SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
+SRS082	C1,C2	baseline	fptosi semantics
+SRS083	C2	test	-msoft-float test
+SRS084	C1	baseline	clang -ffp-contract default
+SRS085	C1,C2	baseline	no SPEFSCR writes
+SRS086	C1,C2	baseline	CC_PPC32_SVR4
+SRS087	C1,C2	baseline	RetCC_PPC
+SRS088	C1,C2	baseline	CSR_SVR432
+SRS089	C1	baseline	PPCFrameLowering
+SRS091	C1,C2	baseline	prologue/epilogue
+SRS092	C1,C2	baseline	frame pointer
+SRS094	C1,C2	baseline	clang record layout
+SRS095	C1,C2	baseline	CFI emission
+SRS096	C1,C2	baseline	-fstack-usage
+SRS100	C2	test	option disabling 16-bit forms test
+SRS102	C1	too-much	needs acquirer benchmark programs
+SRS105	C1,C2	baseline	clang language modes
+SRS106	C2	test	driver bare-metal test
+SRS107	C2	test	target option rejection test
+SRS109	C1,C2	baseline	volatile codegen
+SRS110	C1,C2	baseline	section/aligned/weak/used attributes
+SRS111	C1,C2	baseline	Sema inline asm checks
+SRS112	C1	baseline	Itanium ABI
+SRS113	C1,C2	baseline	EH tables
+SRS114	C1,C2	baseline	clang freestanding headers
+SRS115	C1,C2	baseline	lld input handling
+SRS118	C1,C2	baseline	lld unknown relocation error
+SRS122	C1,C2	baseline	lld scripts
+SRS123	C1,C2	baseline	lld region overflow
+SRS125	C1,C2	baseline	lld --gc-sections
+SRS126	C1,C2	baseline	lld -Map
+SRS127	C1,C2	too-much	needs VLE range-extension thunks or diagnostic test
+SRS128	C1,C2	baseline	lld symbol errors
+SRS130	C1,C2	baseline	lld ELF header
+SRS131	C1,C2	baseline	lld init_array
+SRS132	C1,C2	baseline	lld debug sections/--strip-debug
+SRS133	C2	test	runtime completeness check
+SRS134	C2	test	runtime built for e200z4251n3 check
+SRS135	C1,C2	test	undefined-symbol check on runtime archive
+SRS136	C1,C2	too-much	exhaustive integer helper validation
+SRS137	C1,C2	too-much	IEC 60559 helper validation needs test vectors
+SRS138	C1	document	variant list inspection
+SRS139	C1	document	re-entrancy analysis
+SRS140	C1	document	stack use document
+SRS141	C1,C2	too-much	libunwind build for target not packaged
+SRS142	C1	document	start-up contract document
+SRS145	C1,C2	baseline	llvm-objcopy
+SRS146	C1,C2	baseline	llvm-ar/nm/size/strip
+SRS147	C1,C2	baseline	llvm-symbolizer/addr2line
+SRS148	C1,C2	baseline	DWARF generation
+SRS149	C1,C2	test	line table min_inst_length 2 test
+SRS150	C1,C2	test	-g vs no -g code identity test
+SRS152	C1,C2	baseline	output file removal on error
+SRS153	C1,C2	baseline	crash handling
+SRS155	C1,C2	too-much	every unsupported construct; representative tests only
+SRS156	C1,C2	test	reproducibility test
+SRS157	C1,C2	code	version with revision/config; runtime version symbol
+SRS158	C1,C2	baseline	-frecord-command-line
+SRS159	C1,C2	code	qualified-configuration driver mode
+SRS160	C1	document	analysis
+SRS161	C1,C2	too-much	determined padding over all outputs
+SRS162	C1,C2	baseline	malformed input errors
+SRS163	C1,C2	document	depends on safety manual limitation list
+SRS164	C1	document	safety manual
+SRS165	C1	document	known defect list
+SRS166	C1	document	qualification kit
+SRS167	C1,C2	too-much	file/network access audit
+SRS168	C1	document	host demonstration
+SRS169	C1	document	analysis
+SRS170	C1,C2	test	baseline suite run record
+SRS171	C1,C2	too-much	output identity for every other processor
+SRS172	C1	document	inspection; trace_check
+SRS173	C1	document	inspection; build log
+SRS174	C1	document	inspection
+SRS175	C1	document	inspection; register sources
+SRS176	C1	document	inspection
+SRS177	C1	document	inspection; trace_check
+SRS178	C1	code	relocatable install tree (Makefile fixed prefix)
+SRS179	C1	code	SHA-256 manifest in package
+SRS180	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS181	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS182	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS183	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS184	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS185	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS186	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS187	C1,C2	code	remove or justify other-core processors (z0..z7)
+SRS188	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS189	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS190	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources

@@ -23,6 +23,20 @@ Coverage rules (errors with --strict, otherwise reported as open):
   C2  a current SRS or IRS requirement qualified by Test has no "Verifies:"
       comment.
 
+Accounting rules (always errors):
+
+  A1  an open requirement (C1 or C2) has no row in
+      reqs/trace/open_requirements.tsv saying how it will be closed;
+  A2  a row there names a requirement that is no longer open, or names the
+      wrong gaps, or uses an unknown disposition.
+
+open_requirements.tsv columns: uid  gaps  disposition  note. Dispositions:
+baseline (unmodified LLVM provides it; needs a link and a test), test (code is
+linked; needs a test), code (needs new code), blocked-source (needs a source
+document that is not in reference/), document (closed by a document or a
+process record, not by code), too-much (feasible but large; the note says
+what partial evidence is planned).
+
 Register columns, tab separated, with a header line:
 
   path  class  uids  justification  deviation
@@ -50,6 +64,7 @@ import check_reqs  # noqa: E402  (reuses the .sdoc parser)
 # Verifies: SRS172
 
 BASELINE = "ac97c618880d96084bdfedb0f87ef6f4be3030d6"
+DISPOSITIONS = ("baseline", "test", "code", "blocked-source", "document", "too-much")
 CLASSES = ("required", "build-dependency", "tooling", "document")
 LINK = re.compile(r"\b(Implements|Verifies): ((?:SSS|SRS|IRS|STD)\d+)\b")
 
@@ -182,6 +197,27 @@ def main(argv):
         if by_uid[uid]["test"] and uid not in verifies:
             opened.append("C2 %s: no Verifies comment" % uid)
 
+    gaps = {}
+    for line in opened:
+        gaps.setdefault(line.split()[1].rstrip(":"), []).append(line.split()[0])
+    accounted = {}
+    with open(os.path.join(reqs_dir, "trace", "open_requirements.tsv"), encoding="utf-8") as handle:
+        for line in handle.read().split("\n")[1:]:
+            if line:
+                cells = line.split("\t")
+                accounted[cells[0]] = cells
+                if len(cells) != 4 or cells[2] not in DISPOSITIONS:
+                    errors.append("A2 %s: bad row" % cells[0])
+                elif cells[0] not in gaps:
+                    errors.append("A2 %s: accounted for but no longer open" % cells[0])
+                elif cells[1] != ",".join(sorted(gaps[cells[0]])):
+                    errors.append("A2 %s: open gaps are %s" % (cells[0], ",".join(sorted(gaps[cells[0]]))))
+    for uid in sorted(set(gaps) - set(accounted)):
+        errors.append("A1 %s: open but not accounted for" % uid)
+    tally = {}
+    for cells in accounted.values():
+        tally[cells[2]] = tally.get(cells[2], 0) + 1
+
     if "--matrix" in flags:
         for uid in sorted(by_uid):
             if check_reqs.series(uid) in ("SRS", "IRS"):
@@ -191,6 +227,7 @@ def main(argv):
     for line in errors + (opened if strict else []):
         sys.stderr.write("trace_check: %s\n" % line)
     deviations = sum(1 for row in rows if row[4].strip())
+    print("trace_check: open by disposition: " + ", ".join("%s %d" % (k, tally[k]) for k in DISPOSITIONS if k in tally))
     print(
         "trace_check: %d files, %d register rows, %d errors, %d open requirements, "
         "%d deviations" % (len(changed), len(rows), len(errors), len(opened), deviations)

@@ -262,3 +262,4 @@ plans/tools/gen_vle_shared.py	tooling	SRS021	Generates PPCVLESharedInstrs.def fr
 plans/tools/mpc5744p_access_rules.tsv	tooling	SRS109	Access-width rules of the device registers, read by the image checker.	
 .gitignore	tooling	SRS178	Keeps the package written by make deb out of version control.	
 Makefile	tooling	SRS178	Builds the tools, runtime library variants and headers into one install tree and packages it; restored at the user's request so a .deb can be generated.	SRS178, SRS179: installs under the fixed prefix /opt/e200-toolchain rather than a tree that can be moved, and writes no SHA-256 manifest; its windows-toolchain target refers to the excluded utils/e200-windows
+reqs/trace/open_requirements.tsv	tooling	SRS172,SSS040	States for each requirement still without a code or test link how it will be closed, so that no requirement is left open without a record.	
