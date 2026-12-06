@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>e200 // LLVM for the Security Crowd</title>
-<meta name="description" content="Security elevator speech: why an open LLVM toolchain for e200 and VLE belongs in the hands of defenders and researchers.">
+<meta name="description" content="Security elevator speech: why an open LLVM toolchain for e200 and VLE belongs in the hands of blue, red and purple teams.">
 <style>
   :root {
     --bg: #0a0d0b;
@@ -15,6 +15,8 @@
     --amber: #ffb000;
     --cyan: #39d0ff;
     --magenta: #ff4fd8;
+    --red: #ff5c5c;
+    --violet: #b58cff;
     --rule: #1f2b23;
     --bar: #050706;
   }
@@ -45,8 +47,6 @@
     box-shadow: 0 0 18px rgba(57,255,136,0.12) inset;
     white-space: pre; overflow-x: auto; color: var(--green); font-size: 13px; line-height: 1.25;
   }
-  .prompt { color: var(--green); }
-  .prompt::before { content: "$ "; color: var(--amber); }
   h1 { font-size: 22px; color: var(--green); margin: 0 0 4px; letter-spacing: 0.02em; }
   h2 { font-size: 16px; color: var(--amber); margin: 30px 0 10px; text-transform: lowercase; }
   h2::before { content: "# "; color: var(--muted); }
@@ -61,16 +61,22 @@
   .card h3 { margin: 0 0 6px; font-size: 14px; color: var(--cyan); }
   .card p, .card li { font-size: 14px; }
   .card ul { margin: 4px 0 0; padding-left: 18px; }
-  .flag { display: inline-block; border: 1px solid; padding: 0 6px; font-size: 12px; margin-right: 4px; }
-  .flag.def { color: var(--green); border-color: var(--green); }
-  .flag.res { color: var(--cyan); border-color: var(--cyan); }
-  .flag.both { color: var(--amber); border-color: var(--amber); }
-  .flag.warn { color: var(--magenta); border-color: var(--magenta); }
-  table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: 13.5px; }
+  .flag {
+    display: inline-block; border: 1px solid; padding: 0 6px; font-size: 12px;
+    margin-right: 4px; white-space: nowrap; line-height: 1.5;
+  }
+  .flag.blue   { color: var(--cyan);   border-color: var(--cyan); }
+  .flag.red    { color: var(--red);    border-color: var(--red); }
+  .flag.purple { color: var(--violet); border-color: var(--violet); }
+  .flag.ok      { color: var(--green);  border-color: var(--green); }
+  .flag.partial { color: var(--amber);  border-color: var(--amber); }
+  .flag.warn    { color: var(--magenta); border-color: var(--magenta); }
+  .legend { font-size: 13px; color: var(--muted); margin: 8px 0 10px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: 13.5px; table-layout: fixed; }
   th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid var(--rule); }
   th { color: var(--amber); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
-  td.tool { color: var(--green); white-space: nowrap; }
-  .score td:first-child { color: var(--muted); width: 36px; }
+  th.team, td.team { width: 96px; }
+  td.tool { color: var(--green); }
   ul.log { list-style: none; padding: 0; margin: 0; }
   ul.log li { padding: 4px 0 4px 14px; position: relative; }
   ul.log li::before { content: ">"; position: absolute; left: 0; color: var(--green); }
@@ -87,10 +93,10 @@
     main { padding: 16px 14px 44px; }
     .banner { font-size: 10px; }
     table, thead, tbody, tr, th, td { display: block; }
+    table { table-layout: auto; }
     thead { display: none; }
     tr { border-bottom: 1px solid var(--rule); padding: 6px 0; }
-    td { border: 0; padding: 2px 0; }
-    td.tool { white-space: normal; }
+    td { border: 0; padding: 2px 0; width: auto; }
   }
   @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
 </style>
@@ -115,41 +121,46 @@
 </pre>
 
 <h1>Your ECU has a compiler you cannot read.</h1>
-<p class="tagline">Security elevator speech · for defenders, researchers, fuzzers, and anyone who has ever dumped flash and wondered what the toolchain did to it.</p>
+<p class="tagline">Security elevator speech · for blue teams, red teams, purple teams, and anyone who has ever dumped flash and wondered what the toolchain did to it.</p>
 
 <section class="pitch" aria-label="Elevator speech">
-  <p><strong>30 seconds:</strong> e200 cores run in cars, gateways and safety controllers. Their VLE instruction set is shipped with a vendor compiler built on an old GCC line and little public evidence. We are building an open, clean-room LLVM backend for VLE. The whole LLVM stack gives defenders and researchers sanitizers, fuzzing, static analysis, debugger, binary inspection and reproducible builds on the same code, and every encoding is traced to a reference manual.</p>
+  <p><strong>30 seconds:</strong> e200 cores run in cars, gateways and safety controllers. Their VLE instruction set ships with a vendor compiler built on an old GCC line and little public assurance evidence. We are building an open, clean-room LLVM backend for VLE. The whole LLVM stack gives blue teams sanitizers, static analysis, and reproducible builds; gives red teams fuzzing, disassembly and debug symbols; and gives purple teams one set of evidence both sides can reproduce. Every encoding is traced to a reference manual.</p>
 </section>
 
 <h2>whoami</h2>
-<p>The audience here has spent years on the host side of LLVM: libFuzzer, ASan, UBSan, clang-tidy, lldb, llvm-objdump. Embedded targets have been a second-class citizen, with vendor toolchains that nobody can audit. That gap is where bugs live, and it is where an open toolchain changes the economics.</p>
+<p>The audience has spent years on the host side of LLVM: libFuzzer, ASan, UBSan, clang-tidy, lldb, llvm-objdump. Embedded targets have been second-class, with vendor toolchains nobody can audit. That gap is where bugs live, and an open toolchain changes the economics for both sides of the exercise.</p>
 
 <h2>cat problem.txt</h2>
 <ul class="log">
-  <li>Automotive and industrial e200 firmware is mostly closed. You get a binary, a vendor compiler you cannot audit, and no source-level story for what the optimizer did.</li>
-  <li>Defensive teams cannot build hardened images reproducibly on the same toolchain they use to test. Flags drift between the vendor build and the lab build.</li>
-  <li>Researchers analysing e200 ECUs need a disassembler, an assembler and debug info that understand VLE. Today they reverse-engineer the encoding by hand.</li>
-  <li>Hardware fault-injection and bootloader work is published regularly (see sources). Better defensive builds and faster analysis tooling raise the cost on both sides, and that cost belongs to the defenders.</li>
+  <li>Automotive and industrial e200 firmware is mostly closed. You get a binary, a vendor compiler you cannot audit, and no source-level account of what the optimizer did.</li>
+  <li>Blue teams cannot rebuild hardened images from source with the same toolchain they use for testing. Flags drift between the vendor build and the lab build.</li>
+  <li>Red teams and vulnerability researchers reversing e200 ECUs need a disassembler, an assembler and debug info that understand VLE. Today the encoding is worked out by hand.</li>
+  <li>Fault-injection and bootloader research is published regularly (see sources). Better defensive builds and faster analysis tooling raise the cost of attack, and purple-team exercises are how that cost is measured.</li>
 </ul>
 
 <h2>ls /usr/llvm/bin --security</h2>
-<p>Every tool below is upstream LLVM or LLVM-adjacent and licensed Apache 2.0 with LLVM exceptions. Target support is noted. VLE-specific pieces are in development in this project.</p>
+<p>Every tool below is upstream LLVM or LLVM-adjacent, licensed Apache 2.0 with LLVM exceptions. Target support is noted. VLE-specific pieces are still in development in this project.</p>
+<p class="legend">
+  <span class="flag blue">BLUE</span> defense: prevent, harden, detect ·
+  <span class="flag red">RED</span> offense-side research: vulnerability discovery, fuzzing, reverse engineering, within authorized scope ·
+  <span class="flag purple">PURPLE</span> shared evidence that both teams reproduce
+</p>
 <table>
-  <thead><tr><th>Tool</th><th>Why the security crowd cares</th><th>Audience</th></tr></thead>
+  <thead><tr><th>Tool</th><th>Why it matters</th><th class="team">Team</th></tr></thead>
   <tbody>
-    <tr><td class="tool">clang</td><td>Reproducible, inspectable compiler for the target. Warnings become errors with <code>-Wall -Wextra -Werror</code>. Hardening options (<code>-fstack-protector-strong</code>, <code>-ftrivial-auto-var-init=zero</code>) are where the target supports them.</td><td><span class="flag both">both</span></td></tr>
-    <tr><td class="tool">UBSan trap mode</td><td><code>-fsanitize=undefined -fsanitize-trap=undefined</code> turns overflow, bad shifts and invalid casts into traps on bare metal, with no runtime library to trust.</td><td><span class="flag def">defend</span></td></tr>
-    <tr><td class="tool">ASan, MSan, UBSan (host)</td><td>Memory and undefined-behaviour bugs in the parsers, signal handlers and tooling that touch firmware on the host.</td><td><span class="flag res">research</span></td></tr>
-    <tr><td class="tool">libFuzzer (compiler-rt)</td><td>Coverage-guided fuzzing of host-side firmware parsers, bootloader image checks and protocol stacks, built with the same compiler as the target code.</td><td><span class="flag res">research</span></td></tr>
-    <tr><td class="tool">llvm-cov, llvm-profdata, -fcoverage-mcdc</td><td>Coverage feedback for fuzzing and MC/DC evidence for defensive test campaigns. On-target profiling needs a dump hook.</td><td><span class="flag both">both</span></td></tr>
-    <tr><td class="tool">clang-tidy, Clang Static Analyzer</td><td>Path-sensitive and rule-based checks for null dereference, bad divisions, leaks and bugprone patterns, run on every change.</td><td><span class="flag def">defend</span></td></tr>
-    <tr><td class="tool">llvm-mc</td><td>Assembler and disassembler. The PowerPC disassembler lets researchers decode firmware. VLE decoding is in progress here.</td><td><span class="flag res">research</span></td></tr>
-    <tr><td class="tool">llvm-objdump, llvm-readelf, llvm-nm, llvm-size, llvm-dwarfdump, llvm-symbolizer</td><td>Triage of released images: sections, the VLE section flag, symbols, debug info and crash addresses, with the same tools on every platform.</td><td><span class="flag both">both</span></td></tr>
-    <tr><td class="tool">lldb</td><td>Scriptable debugger with a remote stub for on-target sessions. The project's preferred debugger.</td><td><span class="flag both">both</span></td></tr>
-    <tr><td class="tool">lld</td><td>Deterministic links with explicit memory maps, so an image can be rebuilt bit for bit from source.</td><td><span class="flag def">defend</span></td></tr>
-    <tr><td class="tool">llvm-ar, llvm-strip, llvm-objcopy</td><td>Build hygiene: archive, strip and convert images without GNU binutils in the release path.</td><td><span class="flag def">defend</span></td></tr>
-    <tr><td class="tool">compiler-rt builtins</td><td>Target helper routines without a GCC runtime, so the code you audit is the code that ships.</td><td><span class="flag def">defend</span></td></tr>
-    <tr><td class="tool">one toolchain, host and target</td><td>Same front end, IR and diagnostics for the fuzz harness and the ECU image. Bugs found on the host are reproducible on the target build.</td><td><span class="flag both">both</span></td></tr>
+    <tr><td class="tool">clang</td><td>Inspectable compiler; the same flags on every build. Warnings become errors with <code>-Wall -Wextra -Werror</code>. Hardening options (<code>-fstack-protector-strong</code>, <code>-ftrivial-auto-var-init=zero</code>) are used where the target supports them.</td><td class="team"><span class="flag purple">PURPLE</span></td></tr>
+    <tr><td class="tool">UBSan trap mode</td><td><code>-fsanitize=undefined -fsanitize-trap=undefined</code> turns overflow, bad shifts and invalid casts into traps on bare metal, with no runtime library to trust.</td><td class="team"><span class="flag blue">BLUE</span></td></tr>
+    <tr><td class="tool">ASan, MSan, UBSan (host)</td><td>Memory-safety and undefined-behavior bugs in the parsers, signal handlers and tooling that touch firmware on the host.</td><td class="team"><span class="flag red">RED</span></td></tr>
+    <tr><td class="tool">libFuzzer (compiler-rt)</td><td>Coverage-guided fuzzing of host-side firmware parsers, bootloader image checks and protocol stacks, built with the same compiler as the target code.</td><td class="team"><span class="flag red">RED</span></td></tr>
+    <tr><td class="tool">llvm-cov, llvm-profdata, -fcoverage-mcdc</td><td>Coverage feedback for fuzzing, and MC/DC evidence for defensive test campaigns. On-target profiling needs a dump hook.</td><td class="team"><span class="flag purple">PURPLE</span></td></tr>
+    <tr><td class="tool">clang-tidy, Clang Static Analyzer</td><td>Path-sensitive and rule-based checks for null dereference, bad divisions, leaks and bugprone patterns, run on every change.</td><td class="team"><span class="flag blue">BLUE</span></td></tr>
+    <tr><td class="tool">llvm-mc</td><td>Assembler and disassembler. The PowerPC disassembler lets red teams decode firmware. VLE decoding is in progress here.</td><td class="team"><span class="flag red">RED</span></td></tr>
+    <tr><td class="tool">llvm-objdump, llvm-readelf, llvm-nm, llvm-size, llvm-dwarfdump, llvm-symbolizer</td><td>Triage of released images: sections, the VLE section flag, symbols, debug info and crash addresses, with the same tools on every platform.</td><td class="team"><span class="flag purple">PURPLE</span></td></tr>
+    <tr><td class="tool">lldb</td><td>Scriptable debugger with a remote stub for on-target sessions. The project's preferred debugger.</td><td class="team"><span class="flag purple">PURPLE</span></td></tr>
+    <tr><td class="tool">lld</td><td>Deterministic links with explicit memory maps, a precondition for bit-for-bit reproducible images.</td><td class="team"><span class="flag blue">BLUE</span></td></tr>
+    <tr><td class="tool">llvm-ar, llvm-strip, llvm-objcopy</td><td>Build hygiene: archive, strip and convert images without GNU binutils in the release path.</td><td class="team"><span class="flag blue">BLUE</span></td></tr>
+    <tr><td class="tool">compiler-rt builtins</td><td>Target helper routines without a GCC runtime, so the code that is audited is the code that ships.</td><td class="team"><span class="flag blue">BLUE</span></td></tr>
+    <tr><td class="tool">one toolchain, host and target</td><td>Same front end, IR and diagnostics for the fuzz harness and the ECU image. A crash found on the host reproduces on the target build when the same compiler and flags are used.</td><td class="team"><span class="flag purple">PURPLE</span></td></tr>
   </tbody>
 </table>
 
@@ -157,16 +168,16 @@
 <p>Where e200-class parts are deployed today, with the strength of each claim. A claim is "confirmed" only where a current distributor, vendor or peer-reviewed source states it. Nothing here names a specific vehicle without a source.</p>
 <div class="grid">
   <div class="card">
-    <h3>ST SPC58 C-line <span class="flag def">active, automotive grade</span></h3>
+    <h3>ST SPC58 C-line <span class="flag ok">active, automotive grade</span></h3>
     <ul>
       <li>Dual e200z4 cores with VLE, up to 2 × 180 MHz</li>
-      <li>Ethernet, CAN FD and a hardware security module</li>
+      <li>Ethernet, CAN FD and a hardware security module (HSM)</li>
       <li>Listed as active and automotive grade at distributors (confirmed listing)</li>
       <li>Target: body, gateway and security-relevant domains (ST brochure, about 7 years old)</li>
     </ul>
   </div>
   <div class="card">
-    <h3>NXP MPC5777C <span class="flag both">listed applications</span></h3>
+    <h3>NXP MPC5777C <span class="flag partial">listed applications</span></h3>
     <ul>
       <li>Two e200z7 cores, up to 300 MHz, 8 MB flash, 512 kB SRAM</li>
       <li>NXP lists battery management, EV traction inverters, HVAC and motorcycle ECUs</li>
@@ -175,7 +186,7 @@
     </ul>
   </div>
   <div class="card">
-    <h3>NXP MPC5744P <span class="flag both">in market, vehicle not named</span></h3>
+    <h3>NXP MPC5744P <span class="flag partial">in market, vehicle not named</span></h3>
     <ul>
       <li>Two e200z4 cores in delayed lockstep, up to 200 MHz; the e200z4 cores run VLE only</li>
       <li>NXP targets electric power steering, braking and stability, radar and safety domains at ASIL D</li>
@@ -184,26 +195,26 @@
     </ul>
   </div>
   <div class="card">
-    <h3>MPC5748G gateway <span class="flag warn">researched in production</span></h3>
+    <h3>MPC5748G gateway <span class="flag warn">published research, deployed part</span></h3>
     <ul>
       <li>Published fault-injection research (ESCAR 2023) against a gateway ECU in a production vehicle</li>
-      <li>The same work discusses JTAG lock and boot-path behaviour on MPC57xx-class parts</li>
+      <li>The same work discusses JTAG lock and boot-path behavior on MPC57xx-class parts</li>
       <li>Tool-vendor compatibility lists name several car makes using SPC5748G-family parts. That is not a teardown.</li>
     </ul>
   </div>
 </div>
-<p><span class="flag warn">not used here</span> A dual-core domain-controller product from a Shenzhen supplier appeared in one search. We could not verify it, so it is excluded.</p>
+<p><span class="flag warn">excluded</span> A dual-core domain-controller product from a Shenzhen supplier appeared in one search. We could not verify it, so it is not listed here.</p>
 
 <h2>what this page is not</h2>
-<p>This page does not describe attacks, does not give fault-injection parameters and does not explain how to defeat lock or boot protections. Those are covered by the cited research, and the cited research is the right place to read them. The point of this project is the defensive side: to make images that resist those attacks, to test them under fault and fuzz campaigns, and to publish the tools so that the people who find problems can prove them in an open toolchain.</p>
+<p>This page does not describe attacks, does not give fault-injection parameters and does not explain how to defeat lock or boot protections. Those are covered by the cited research, and that research is the right place to read them. The project's side of this is blue-team work: build images that resist those attacks, test them under fault and fuzz campaigns, and publish the tools so that red teams can prove findings in an open toolchain.</p>
 
 <h2>what we want from you</h2>
 <div class="ask">
   <ul class="log">
-    <li><b>Break the VLE backend.</b> Fuzz the assembler and disassembler against the requirements, and report where encodings disagree with the manuals.</li>
+    <li><b>Red-team the VLE backend.</b> Fuzz the assembler and disassembler against the requirements, and report where encodings disagree with the manuals.</li>
     <li><b>Review the requirements.</b> The <a href="requirements_html/html/index.html">requirements index</a> is open. Missing security requirements are the most useful feedback.</li>
-    <li><b>Set a disclosure policy.</b> Tell us how findings in the toolchain or the reference images should reach maintainers.</li>
-    <li><b>Lend hardware or a lab.</b> On-target fault-injection tests against our own builds, under an authorized test plan.</li>
+    <li><b>Publish a coordinated vulnerability disclosure (CVD) policy</b> with a named PSIRT contact, so findings in the toolchain or reference images reach maintainers first.</li>
+    <li><b>Run a purple-team exercise.</b> Lend hardware or a lab for fault-injection tests against our own builds, under signed rules of engagement.</li>
   </ul>
 </div>
 
