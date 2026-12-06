@@ -41,6 +41,7 @@ static const CPUInfo *getCPUInfoByName(StringRef CPU) {
   return nullptr;
 }
 
+// Implements: IRS002
 StringRef normalizeCPUName(StringRef CPUName) {
   // Clang/LLVM does not actually support code generation
   // for the 405 CPU. However, there are uses of this CPU ID
@@ -55,6 +56,8 @@ StringRef normalizeCPUName(StringRef CPUName) {
       .Case("G4", "g4")
       .Case("G4+", "g4+")
       .Case("8548", "e500")
+      // The MPC5744P device name selects its core (IRS002).
+      .Case("mpc5744p", "e200z4251n3")
       .Case("ppc970", "970")
       .Case("G5", "g5")
       .Case("ppca2", "a2")

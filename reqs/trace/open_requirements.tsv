@@ -1,6 +1,5 @@
 uid	gaps	disposition	note
 IRS001	C1,C2	baseline	clang Triple/driver target selection
-IRS002	C1	code	add -mcpu=mpc5744p alias
 IRS006	C1,C2	baseline	clang driver -O options
 IRS007	C1,C2	baseline	llc/llvm-mc -mtriple/-mcpu/-mattr
 IRS008	C1,C2	baseline	lld option parsing
