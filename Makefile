@@ -19,10 +19,13 @@
 # directory has the same tools under their plain names; keep that one out
 # of PATH.
 #
-# The tools are linked statically (DEB_STATIC=ON), so the package has no
-# dependencies and runs on any Debian based system of the build
-# architecture. With DEB_STATIC=OFF only libstdc++ is linked statically and
-# the package depends on the C library version of the build host.
+# The clang, lld and binutils tools are linked statically (DEB_STATIC=ON).
+# lldb cannot be linked statically, because liblldb is always a shared
+# library. lldb and liblldb.so are therefore linked dynamically, the package
+# ships liblldb.so, and it depends on the C library, the C++ standard library
+# and libgcc_s of the build host. With DEB_STATIC=OFF only libstdc++ is
+# linked statically and the package depends on the C library version of the
+# build host.
 
 DEB_NAME    ?= powerpc-vle-llvm
 DEB_PREFIX  ?= /opt/e200-toolchain
@@ -54,8 +57,9 @@ CMAKE ?= $(shell for c in cmake $(wildcard $(HOME)/.local/share/cmake-*/bin/cmak
 	    command -v $$c; break; fi; done)
 
 # What goes in the package: the compiler, the linker, the debugger and the
-# binutils. lldb is built without Python, Lua, curses, libedit and libxml2 so
-# that it adds no run-time dependencies to the package.
+# binutils. lldb is built without Python, Lua, curses, libedit and libxml2, so
+# its run-time libraries are the C library, the C++ standard library, libgcc_s
+# and liblldb.so, which the package ships.
 DEB_COMPONENTS := clang clang-resource-headers lld lldb \
 	llvm-ar llvm-ranlib llvm-nm llvm-objdump llvm-objcopy llvm-strip \
 	llvm-size llvm-readobj llvm-readelf llvm-strings llvm-cxxfilt \
@@ -66,7 +70,9 @@ space := $(empty) $(empty)
 ifeq ($(DEB_STATIC),ON)
 LINK_ARGS := -DLLVM_BUILD_STATIC=ON -DZLIB_USE_STATIC_LIBS=ON \
 	-DLLVM_USE_STATIC_ZSTD=ON
-DEB_DEPENDS :=
+# lldb needs these libraries of the build host; the versions are the installed
+# ones. Deferred (=) so that dpkg-query runs only in the deb recipe.
+DEB_DEPENDS = libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libstdc++6 (>= $(shell dpkg-query -W -f='$${Version}\n' libstdc++6 | head -n1)), libgcc-s1 (>= $(shell dpkg-query -W -f='$${Version}\n' libgcc-s1 | head -n1))
 else
 LINK_ARGS := -DLLVM_STATIC_LINK_CXX_STDLIB=ON
 DEB_DEPENDS := libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //'))

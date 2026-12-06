@@ -27,6 +27,13 @@ set(LLDB_DRIVER_LINK_LIBS
   liblldb
 )
 
+# liblldb is always a shared library, so the driver cannot be linked -static
+# with it. LLVM_BUILD_STATIC adds -static to the linker flags of every
+# executable; remove it here so that the driver links liblldb.so.
+if(LLVM_BUILD_STATIC)
+  string(REPLACE "-static" "" CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS}")
+endif()
+
 add_lldb_tool(lldb
   Driver.cpp
   Platform.cpp
