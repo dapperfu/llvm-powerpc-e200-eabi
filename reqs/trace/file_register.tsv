@@ -201,6 +201,7 @@ llvm/test/MC/Disassembler/PowerPC/spe-opcode4.txt	required	SRS052	Regression tes
 llvm/test/MC/Disassembler/PowerPC/vle-16-c-r-rr.txt	required	SRS049,SRS050	Regression test for: Instruction decoding; Instruction length.	
 llvm/test/MC/Disassembler/PowerPC/vle-16-imm-sd4.txt	required	SRS049,SRS050	Regression test for: Instruction decoding; Instruction length.	
 llvm/test/MC/Disassembler/PowerPC/vle-32-d-sci8-m-x.txt	required	SRS049,SRS050	Regression test for: Instruction decoding; Instruction length.	
+llvm/test/MC/Disassembler/PowerPC/vle-32-i16-li20.txt	required	SRS049,SRS050	Regression test for: Instruction decoding; Instruction length.	
 llvm/test/MC/ELF/section-flags-unknown.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/MC/PowerPC/ppc32-tls.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/MC/PowerPC/ppc64-encoding-spe.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
