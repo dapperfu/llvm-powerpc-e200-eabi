@@ -45,6 +45,7 @@ clang/test/CodeGenCXX/ppc-eabi-mangle.cpp	required	SRS112	Regression test for: C
 clang/test/Driver/baremetal-multilib-ppc-e200.yaml	required	SRS108	Regression test for: Runtime library selection.	SRS187: also runs under e200z1, e200z4
 clang/test/Driver/ppc-e200.c	required	IRS002,IRS003,IRS004	Regression test for: Processor option; VLE option; Floating-point options.	SRS187: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
 clang/test/Driver/ppc-features.cpp	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/Driver/ppc-msdata.c	required	IRS005	Regression test for: Small data options.	
 clang/test/Headers/stdint.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 clang/test/Misc/target-invalid-cpu-note/powerpc.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
