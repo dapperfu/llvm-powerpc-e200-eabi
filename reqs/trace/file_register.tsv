@@ -266,7 +266,7 @@ reqs/trace/open_requirements.tsv	tooling	SRS172,SSS040	States for each requireme
 llvm/lib/TargetParser/PPCTargetParser.cpp	required	IRS002	Maps the MPC5744P device name to its core so that -mcpu=mpc5744p selects the e200z4251n3.	
 clang/test/Driver/ppc-mpc5744p-cpu.c	required	IRS002	Checks that -mcpu=mpc5744p selects the same core and macros as -mcpu=e200z4251n3.	
 llvm/test/CodeGen/PowerPC/vle/req-reserved-regs.ll	required	SRS017	Checks that r1, r2 and r13 are never allocated.	
-llvm/test/CodeGen/PowerPC/vle/Inputs/req-reserved-regs-full.ll	required		Checks that r1, r2 and r13 are never allocated.	
+llvm/test/CodeGen/PowerPC/vle/Inputs/req-reserved-regs-full.ll	build-dependency	SRS017	Input of req-reserved-regs.ll; a fixture carries no link comment.	
 llvm/test/CodeGen/PowerPC/vle/req-register-classes.ll	required	SRS012,SRS013,SRS015	Checks 64-bit pairs in 32-bit registers, condition register field saves and no FPR/vector/64-bit register use.	
 llvm/test/CodeGen/PowerPC/vle/req-legal-types.ll	required	SRS056	Checks the legal value types: i32 and f32 in registers, narrow integers widened, f64 by calls.	
 llvm/test/CodeGen/PowerPC/vle/req-global-address.ll	required	SRS060	Checks the absolute high/low address forms for globals and functions.	
