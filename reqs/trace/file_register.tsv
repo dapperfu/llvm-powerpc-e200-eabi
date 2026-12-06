@@ -222,6 +222,7 @@ llvm/test/MC/PowerPC/spe-e200.s	required	SRS022	Regression test for: Scalar sing
 llvm/test/MC/PowerPC/vle-esc.s	required	SRS023	Regression test for: Core-specific instructions.	SRS187: also runs under e200z4
 llvm/test/MC/PowerPC/vle/section-flag-change.s	required	IRS017	Regression test for: VLE section notation.	
 llvm/test/MC/PowerPC/vle/section-flag.s	required	IRS017,SRS042,IRS021	Regression test for: VLE section notation; VLE section marking; VLE flags.	
+llvm/test/MC/PowerPC/vle/vle-16-c-r-rr-invalid.s	required	SRS033,SRS034,SRS016	Regression test for: Operand range checking; Register checking of 16-bit forms; Register classes of the 16-bit forms.	
 llvm/test/tools/llvm-readobj/ELF/reloc-types-ppc.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/tools/llvm-readobj/ELF/section-arch-flags.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051	Disassembles sections that carry the VLE flag as VLE.	
