@@ -273,3 +273,4 @@ llvm/test/CodeGen/PowerPC/vle/req-global-address.ll	required	SRS060	Checks the a
 llvm/test/CodeGen/PowerPC/vle/req-16bit-forms-off.ll	required	SRS100	Checks that -ppc-vle-16bit-forms=0 stops the optional 16-bit forms.	
 llvm/test/CodeGen/PowerPC/vle/req-soft-float.ll	required	SRS083	Checks that soft float emits no embedded floating-point instruction.	
 clang/test/Driver/ppc-e200-soft-float.c	required	SRS083	Checks that -msoft-float turns off hard float for the e200z4251n3.	
+clang/test/Driver/ppc-e200-baremetal.c	required	SRS106	Checks that the driver uses ld.lld and the toolchain runtime directory and runs no GCC tool.	
