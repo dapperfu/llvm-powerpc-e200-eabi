@@ -42,9 +42,6 @@ SRS007	C1,C2	code	diagnose contradictory features for e200z4251n3
 SRS008	C1,C2	test	tool registration test across tools
 SRS009	C1,C2	baseline	clang/llvm PPC32 data layout
 SRS010	C1,C2	baseline	per-function target-cpu attribute
-SRS012	C2	test	register definition test
-SRS013	C2	test	CR field / SPR test
-SRS015	C2	test	no FPR/VR allocation test
 SRS018	C1,C2	baseline	DWARF numbering in td
 SRS029	C1	document	inspection of single TableGen source
 SRS038	C2	test	local reference resolution test

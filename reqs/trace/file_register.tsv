@@ -267,3 +267,4 @@ llvm/lib/TargetParser/PPCTargetParser.cpp	required	IRS002	Maps the MPC5744P devi
 clang/test/Driver/ppc-mpc5744p-cpu.c	required	IRS002	Checks that -mcpu=mpc5744p selects the same core and macros as -mcpu=e200z4251n3.	
 llvm/test/CodeGen/PowerPC/vle/req-reserved-regs.ll	required	SRS017	Checks that r1, r2 and r13 are never allocated.	
 llvm/test/CodeGen/PowerPC/vle/Inputs/req-reserved-regs-full.ll	required		Checks that r1, r2 and r13 are never allocated.	
+llvm/test/CodeGen/PowerPC/vle/req-register-classes.ll	required	SRS012,SRS013,SRS015	Checks 64-bit pairs in 32-bit registers, condition register field saves and no FPR/vector/64-bit register use.	
