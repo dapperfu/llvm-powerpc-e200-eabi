@@ -281,3 +281,4 @@ clang/test/Driver/ppc-e200-fp-contract.c	required	SRS084	Checks that contraction
 docs/.nojekyll	tooling	SSS040	Makes GitHub Pages serve docs/requirements_html, the published traceability matrix, without Jekyll dropping its _static directory.	
 README.md	document	SSS040	Links the published requirements and traceability matrix from the repository front page.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content. Beyond the links, it carries a project description.
 docs/elevator-speech.html	document	SSS040	Project overview page linked from README.md.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content.
+llvm/test/MC/PowerPC/vle/req-local-refs.s	required	SRS038	Checks that branches within a section resolve at assembly time and others get relocations.	

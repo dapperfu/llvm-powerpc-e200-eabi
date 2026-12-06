@@ -37,12 +37,11 @@ IRS049	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other s
 IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS003	C1	baseline	PPC subtarget, EM_PPC
-SRS008	C1,C2	test	tool registration test across tools
+SRS008	C2	test	tool registration test across tools
 SRS009	C1,C2	baseline	clang/llvm PPC32 data layout
 SRS010	C1,C2	baseline	per-function target-cpu attribute
 SRS018	C1,C2	baseline	DWARF numbering in td
 SRS029	C1	document	inspection of single TableGen source
-SRS038	C2	test	local reference resolution test
 SRS039	C1	code	link existing branch relaxation or add
 SRS041	C1,C2	baseline	generic AsmParser directives
 SRS044	C1,C2	baseline	ELF header from MC
@@ -109,7 +108,7 @@ SRS146	C1,C2	baseline	llvm-ar/nm/size/strip
 SRS147	C1,C2	baseline	llvm-symbolizer/addr2line
 SRS148	C1,C2	baseline	DWARF generation
 SRS149	C1,C2	test	line table min_inst_length 2 test
-SRS150	C1,C2	test	-g vs no -g code identity test
+SRS150	C2	test	-g vs no -g code identity test
 SRS152	C1,C2	baseline	output file removal on error
 SRS153	C1,C2	baseline	crash handling
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only
