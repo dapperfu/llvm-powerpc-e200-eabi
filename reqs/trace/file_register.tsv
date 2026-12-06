@@ -251,6 +251,7 @@ llvm/test/tools/llvm-readobj/ELF/segment-ppc-vle-flag.test	required	SRS143,IRS02
 llvm/test/tools/obj2yaml/ELF/ppc-vle-flags.yaml	required	SRS143	Regression test for: Object and image inspection.	
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051	Disassembles sections that carry the VLE flag as VLE.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
+plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138	Builds the runtime library variants for the processor with the toolchain itself.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 plans/tools/e200_image_example/link.ld	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
 plans/tools/e200_image_example/main.c	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
 plans/tools/e200_image_example/run.sh	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	SSS038: also drives or compares against NXP GCC when it is present
