@@ -236,6 +236,7 @@ llvm/test/MC/PowerPC/vle/vle-e200z4-z7.s	required	SRS023	Regression test for: Co
 llvm/test/MC/PowerPC/vle/vle-mode.s	required	SRS001,SRS002,SRS035	Regression test for: VLE is the only mode for the MPC5744P; Mode is per target; Non-VLE mnemonics rejected in VLE code.	
 llvm/test/MC/PowerPC/vle/vle-pic-relocs.s	required	SRS037	Regression test for: Symbolic operands.	
 llvm/test/MC/PowerPC/vle/vle-relocs-invalid.s	required	SRS045	Regression test for: Relocation emission.	
+llvm/test/MC/PowerPC/vle/vle-relocs.s	required	SRS045,IRS022	Regression test for: Relocation emission; Relocation types.	
 llvm/test/tools/llvm-readobj/ELF/reloc-types-ppc.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/tools/llvm-readobj/ELF/section-arch-flags.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051	Disassembles sections that carry the VLE flag as VLE.	
