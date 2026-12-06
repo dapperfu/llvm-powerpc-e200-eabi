@@ -63,6 +63,7 @@ lld/ELF/Target.h	required	SRS129,SRS119	Declares the PowerPC small data and APU 
 lld/ELF/Writer.cpp	required	SRS119,IRS026,SRS120,SRS121	Defines _SDA_BASE_ and _SDA2_BASE_ and keeps VLE code in VLE-flagged segments.	
 lld/test/ELF/ppc32-apuinfo.s	required	SRS129,IRS024	Regression test for: APU information merging; APU information section.	
 lld/test/ELF/ppc32-sda.s	required	SRS119,IRS026	Regression test for: Small data areas; Small data base symbols.	
+lld/test/ELF/ppc32-vle-fill.s	required	SRS124	Regression test for: Defined fill.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
