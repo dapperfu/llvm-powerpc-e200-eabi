@@ -1,3 +1,0 @@
-<div class="document">
-<p>All code that the toolchain generates, assembles, links or disassembles for the MPC5743R SHALL use the 16-bit and 32-bit VLE encodings defined in VLEPEM and Book VLE of PowerISA. The compiler SHALL NOT generate an instruction that the e200z425n3 does not implement, including a non-VLE Book E encoding, an SPE instruction, a floating-point register instruction, a vector instruction, a double-precision embedded floating-point instruction and a time base access.</p>
-</div>

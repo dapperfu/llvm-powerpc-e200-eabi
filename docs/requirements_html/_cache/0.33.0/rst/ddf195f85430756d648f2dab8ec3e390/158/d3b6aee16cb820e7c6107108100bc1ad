@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL assemble every 32-bit VLE instruction with boundary operand values, compare the bytes with independently derived values, and disassemble them.</p>
-</div>

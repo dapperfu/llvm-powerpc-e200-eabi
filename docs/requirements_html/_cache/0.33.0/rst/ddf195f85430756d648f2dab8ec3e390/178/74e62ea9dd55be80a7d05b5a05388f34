@@ -1,3 +1,0 @@
-<div class="document">
-<p>The software SHALL provide the optimiser with a cost model of the e200z4251n3 pipeline taken from e200z4RM, and the correctness of generated code SHALL NOT depend on that model.</p>
-</div>

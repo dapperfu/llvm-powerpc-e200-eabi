@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: Every negative test returns nonzero and leaves no output file, including when a previous output file existed.</p>
-</div>

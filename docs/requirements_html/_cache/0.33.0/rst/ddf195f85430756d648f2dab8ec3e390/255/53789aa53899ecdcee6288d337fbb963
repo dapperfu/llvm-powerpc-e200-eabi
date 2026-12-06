@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL translate each read and each write of a volatile-qualified object of scalar type into exactly one load or store instruction of the object's width, in source order, and SHALL NOT add, remove, merge, split, widen or narrow such accesses.</p>
-</div>

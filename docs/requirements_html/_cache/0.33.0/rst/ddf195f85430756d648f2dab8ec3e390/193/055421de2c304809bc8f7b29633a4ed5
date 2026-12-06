@@ -1,3 +1,0 @@
-<div class="document">
-<p>Compiled code that uses embedded floating-point instructions SHALL require only that the machine state register bit that enables them is set, and this SHALL be stated in the start-up contract.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The addition of the MPC5744P target SHALL NOT change the behaviour of the baseline LLVM toolchain for any other target.</p>
-</div>

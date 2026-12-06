@@ -1,3 +1,0 @@
-<div class="document">
-<p>Compiler-generated code SHALL call runtime functions only by the names and with the signatures of the LLVM compiler runtime interface for 64-bit integer arithmetic, floating-point arithmetic, comparison and conversion, and atomic operations, and the standard C functions memcpy, memmove, memset and memcmp.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>When optimising for size, the register allocator SHALL prefer the registers that the 16-bit forms can encode.</p>
-</div>

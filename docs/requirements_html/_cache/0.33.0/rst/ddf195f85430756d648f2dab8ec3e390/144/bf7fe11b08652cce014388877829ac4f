@@ -1,3 +1,0 @@
-<div class="document">
-<p>The linker SHALL apply every relocation type of the IRS relocation table with the calculation and the field encoding that PPC32ABI-EMB defines.</p>
-</div>

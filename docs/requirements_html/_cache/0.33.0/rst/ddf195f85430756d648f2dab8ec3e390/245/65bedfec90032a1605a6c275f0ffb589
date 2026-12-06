@@ -1,3 +1,0 @@
-<div class="document">
-<p>Arguments and return values SHALL be passed as PPC32ABI-EMB specifies for a processor without floating-point registers: floating-point values in general-purpose registers, 64-bit values in register pairs, and aggregates by the rules of PPCEABI.</p>
-</div>

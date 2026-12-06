@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL implement the target-independent intrinsics of the intermediate representation for bit manipulation, overflow-checked arithmetic, saturating arithmetic, trap, return address, frame address, stack save and restore, and variable-sized stack allocation.</p>
-</div>

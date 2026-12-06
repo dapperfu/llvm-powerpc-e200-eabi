@@ -1,3 +1,0 @@
-<div class="document">
-<p>When C++ exception handling is used, the toolchain SHALL supply the unwinding library that it needs.</p>
-</div>

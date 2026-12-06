@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL compare objects produced directly by the compiler with objects assembled from its assembly output, and re-assemble the disassembly of every encoding test.</p>
-</div>

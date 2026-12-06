@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL ensure that every branch it emits reaches its target, by replacing a conditional branch whose target is out of range with an inverted branch around an unconditional branch.</p>
-</div>

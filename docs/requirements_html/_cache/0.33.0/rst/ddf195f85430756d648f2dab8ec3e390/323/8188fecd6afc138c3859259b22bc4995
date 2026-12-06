@@ -1,3 +1,0 @@
-<div class="document">
-<p>The software SHALL define the machine state register moves, the external interrupt enable instructions, the special-purpose register moves, the return-from-interrupt instructions for each interrupt class of the core, the wait instruction and the cache and synchronisation instructions that MPC5744PRM lists as implemented.</p>
-</div>

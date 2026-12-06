@@ -1,3 +1,0 @@
-<div class="document">
-<p>The toolchain SHALL NOT produce an output file when it has detected an error, and SHALL terminate with a failing exit status in that case.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler SHALL report an error for an operand value that is outside the range, or does not meet the alignment, of its field, and SHALL NOT truncate or round it.</p>
-</div>

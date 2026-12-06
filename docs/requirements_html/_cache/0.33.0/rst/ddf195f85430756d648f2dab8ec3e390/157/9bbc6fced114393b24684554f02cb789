@@ -1,3 +1,0 @@
-<div class="document">
-<p>The target implementation SHALL follow the structure, conventions and test practices of the LLVM project, so that it can be maintained across LLVM releases.</p>
-</div>

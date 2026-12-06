@@ -1,3 +1,0 @@
-<div class="document">
-<p>The tools SHALL build with the host compiler versions that the baseline LLVM release supports and SHALL run on a 64-bit x86 Linux host.</p>
-</div>

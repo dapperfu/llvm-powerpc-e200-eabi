@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler driver SHALL accept the target options of the IRS and SHALL report an error for a target option that it does not implement for this processor.</p>
-</div>

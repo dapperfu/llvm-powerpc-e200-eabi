@@ -1,3 +1,0 @@
-<div class="document">
-<p>The linker SHALL make a call or branch reach a target that is outside the range of its instruction by a range-extension sequence, or SHALL report an error.</p>
-</div>

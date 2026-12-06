@@ -1,3 +1,0 @@
-<div class="document">
-<p>The runtime library SHALL NOT depend on an operating system, on a C library or on any symbol it does not define, except the block memory functions of the IRS.</p>
-</div>

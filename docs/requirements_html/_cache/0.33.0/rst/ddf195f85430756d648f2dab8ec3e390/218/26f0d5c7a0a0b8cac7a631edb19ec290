@@ -1,3 +1,0 @@
-<div class="document">
-<p>For a branch written without an explicit size prefix choice, and for every branch the compiler emits, the assembler SHALL select the shortest encoding whose range reaches the target, and the selection SHALL terminate.</p>
-</div>

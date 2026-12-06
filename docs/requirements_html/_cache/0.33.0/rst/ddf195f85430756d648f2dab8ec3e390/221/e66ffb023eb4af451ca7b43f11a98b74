@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: A table drawn from MPC5746RRM lists every implemented instruction of the core; each row other than an SSS054 instruction assembles to the documented encoding and disassembles back.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>Generated code SHALL NOT change the rounding mode or the exception enable bits of the embedded floating-point status and control register.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: Block operations of each size from 0 to 64 bytes and one large size execute correctly, including unaligned operands.</p>
-</div>

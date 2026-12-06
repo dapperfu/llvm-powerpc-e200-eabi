@@ -1,3 +1,0 @@
-<div class="document">
-<p>The software SHALL report an error and SHALL NOT write an output file when the requested processor names a device that no system requirement names.</p>
-</div>

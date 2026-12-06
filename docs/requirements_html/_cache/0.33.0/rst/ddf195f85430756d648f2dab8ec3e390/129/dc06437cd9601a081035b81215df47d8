@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL scan the code of all compiled test programs for writes to reserved registers and for any use of absent registers.</p>
-</div>

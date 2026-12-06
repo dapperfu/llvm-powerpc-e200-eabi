@@ -1,3 +1,0 @@
-<div class="document">
-<p>Every requirement of this specification that is verified by test SHALL have regression tests in the test format of the LLVM project, placed with the tests of the component they exercise.</p>
-</div>

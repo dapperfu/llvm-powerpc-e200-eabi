@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL execute the IEC 60559 single-precision test vectors for each operation and comparison, including special operands, with the default floating-point option.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler driver SHALL select the e200z425n3 processor for the option <tt class="docutils literal"><span class="pre">-mcpu=e200z425n3</span></tt> and for the alias <tt class="docutils literal"><span class="pre">-mcpu=mpc5743r</span></tt>.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>With EFPU2 enabled, the code generator SHALL select embedded floating-point instructions for single-precision addition, subtraction, multiplication, division, negation, absolute value, square root, comparison and conversion to and from 32-bit integers, wherever the instruction gives the result that ISO/IEC 9899 requires.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL compile, for each 16-bit instruction, an operation whose operands fit and one whose operands do not, with flags live and dead, with 16-bit selection enabled and disabled.</p>
-</div>

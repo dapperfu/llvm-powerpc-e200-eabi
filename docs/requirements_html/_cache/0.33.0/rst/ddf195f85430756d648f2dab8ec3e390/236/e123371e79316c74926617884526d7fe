@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: Tests in which the condition register or the carry bit is live across a candidate instruction keep the correct value; the executable tests give identical results with 16-bit selection on and off.</p>
-</div>

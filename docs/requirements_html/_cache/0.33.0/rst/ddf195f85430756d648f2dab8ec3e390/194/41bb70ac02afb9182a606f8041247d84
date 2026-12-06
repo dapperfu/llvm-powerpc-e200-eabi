@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL select signed and unsigned comparisons against registers and immediates, SHALL produce a comparison result as an integer value, and SHALL select a value on a condition.</p>
-</div>

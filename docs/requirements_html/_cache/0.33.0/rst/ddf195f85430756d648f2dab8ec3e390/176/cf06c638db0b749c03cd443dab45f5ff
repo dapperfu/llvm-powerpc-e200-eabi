@@ -1,3 +1,0 @@
-<div class="document">
-<p>Each tool SHALL treat an internal consistency failure as an error: it SHALL print a message that identifies the failure, return a nonzero exit status and leave no output file.</p>
-</div>

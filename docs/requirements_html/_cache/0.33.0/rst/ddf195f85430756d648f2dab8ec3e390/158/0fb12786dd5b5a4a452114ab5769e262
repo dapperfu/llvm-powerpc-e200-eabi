@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL emit only instructions that are available with the selected processor and features, at every optimisation level and for every input.</p>
-</div>

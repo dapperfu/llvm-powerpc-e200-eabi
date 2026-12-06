@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Demonstration. Acceptance: A build with the default set compiles for the MPC5744P with no target option; a build without the PowerPC target has no trace of the feature.</p>
-</div>

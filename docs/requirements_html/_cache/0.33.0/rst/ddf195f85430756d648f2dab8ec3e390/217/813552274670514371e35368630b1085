@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL select the e200z425n3 by <tt class="docutils literal"><span class="pre">-mcpu=e200z425n3</span></tt> and by <tt class="docutils literal"><span class="pre">-mcpu=mpc5743r</span></tt> in each tool, list the supported processors, and compare the reported feature set with the set MPC5746RRM documents for the core.</p>
-</div>

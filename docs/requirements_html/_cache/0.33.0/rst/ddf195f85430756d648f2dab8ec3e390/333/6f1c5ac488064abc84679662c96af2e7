@@ -1,3 +1,0 @@
-<div class="document">
-<p>The signal processing extension of either core is not available to programs until a document that publishes its encodings is cited by a requirement. Position-independent code and thread-local storage are not offered, because the embedded ABI excludes them. Code built for one device is not a substitute for code built for the other.</p>
-</div>

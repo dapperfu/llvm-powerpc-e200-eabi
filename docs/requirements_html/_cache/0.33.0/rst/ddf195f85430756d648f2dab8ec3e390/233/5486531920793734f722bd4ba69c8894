@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler and the instruction printer SHALL use the mnemonics and the operand order that VLEPEM, EREF, e200z4RM and MPC5744PRM give for each instruction, with the prefix <tt class="docutils literal">se_</tt> for 16-bit and <tt class="docutils literal">e_</tt> for 32-bit VLE instructions.</p>
-</div>

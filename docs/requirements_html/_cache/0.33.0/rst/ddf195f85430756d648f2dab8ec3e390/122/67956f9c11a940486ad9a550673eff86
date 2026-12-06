@@ -1,3 +1,0 @@
-<div class="document">
-<p>The disassembler SHALL determine whether an instruction is 2 or 4 bytes long from its primary opcode as VLEPEM specifies.</p>
-</div>

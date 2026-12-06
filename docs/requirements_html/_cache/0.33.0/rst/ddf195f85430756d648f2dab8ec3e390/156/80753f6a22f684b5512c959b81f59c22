@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler SHALL accept symbol expressions with the operand modifiers of the IRS in every instruction field for which PPC32ABI-EMB defines a relocation.</p>
-</div>

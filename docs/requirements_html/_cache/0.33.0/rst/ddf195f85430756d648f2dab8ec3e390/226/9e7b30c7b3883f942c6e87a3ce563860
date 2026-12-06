@@ -1,3 +1,0 @@
-<div class="document">
-<p>The standalone code generator and the standalone assembler SHALL select the target with <tt class="docutils literal"><span class="pre">-mtriple</span></tt>, the processor with <tt class="docutils literal"><span class="pre">-mcpu</span></tt> and features with <tt class="docutils literal"><span class="pre">-mattr</span></tt>; the disassembly utility SHALL accept <tt class="docutils literal"><span class="pre">--mcpu</span></tt> and <tt class="docutils literal"><span class="pre">--mattr</span></tt>.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL NOT allocate, save or restore floating-point registers, vector registers or the upper halves of 64-bit general-purpose registers for this processor.</p>
-</div>

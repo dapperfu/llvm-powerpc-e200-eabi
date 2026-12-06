@@ -1,3 +1,0 @@
-<div class="document">
-<p>The software SHALL define the register classes that the 16-bit VLE instruction forms can encode: the primary set of r0 to r7 and r24 to r31, and the alternate set of r8 to r23 reachable only through the alternate-register move instructions.</p>
-</div>

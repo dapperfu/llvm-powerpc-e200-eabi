@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler SHALL align VLE instructions to 2 bytes and SHALL fill alignment padding in a VLE code section with VLE no-operation instructions.</p>
-</div>

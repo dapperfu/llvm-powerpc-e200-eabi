@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL execute expressions that are sensitive to contraction, reassociation and rounding mode at every optimisation level and read the floating-point control register before and after.</p>
-</div>

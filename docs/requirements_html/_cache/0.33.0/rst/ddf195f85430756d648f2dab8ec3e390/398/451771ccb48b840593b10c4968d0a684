@@ -1,3 +1,0 @@
-<div class="document">
-<p>This Software Requirements Specification applies to the software of the LLVM toolchain for the NXP MPC5744P and MPC5743R: the changes and additions to the LLVM compiler infrastructure that add the e200z4251n3 core of the MPC5744P and the e200z425n3 core of the MPC5743R, and the Variable-Length Encoding (VLE) instruction set of each, as targets. Further devices are added only as SSS044 requires.</p>
-</div>

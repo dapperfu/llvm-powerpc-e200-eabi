@@ -1,3 +1,0 @@
-<div class="document">
-<p>The linker SHALL report an error for a relocation type that it does not implement.</p>
-</div>

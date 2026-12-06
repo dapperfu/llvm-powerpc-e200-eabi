@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL allocate and release a stack frame so that, at every instruction boundary, the stack pointer is aligned, the back chain is valid and no live data lies below the stack pointer.</p>
-</div>

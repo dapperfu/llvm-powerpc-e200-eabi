@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL implement every instruction that MPC5746RRM lists as implemented by the e200z425n3 core of the MPC5743R, with the encoding, operands and effects that the applicable documents give, except an instruction whose encoding no applicable document publishes. That exception is SSS054.</p>
-</div>

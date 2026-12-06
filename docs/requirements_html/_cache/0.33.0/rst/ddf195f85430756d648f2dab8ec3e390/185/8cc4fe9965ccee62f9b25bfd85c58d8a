@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL assemble and disassemble every shared Book E instruction, embedded floating-point instruction, core-specific instruction and system instruction that the core implements.</p>
-</div>

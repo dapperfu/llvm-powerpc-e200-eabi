@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL compile and execute loads of constants at each immediate boundary and references to global objects by each addressing form.</p>
-</div>

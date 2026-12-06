@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler, the disassembler, the instruction printer and the code generator SHALL take the encoding and syntax of each instruction from one shared definition.</p>
-</div>

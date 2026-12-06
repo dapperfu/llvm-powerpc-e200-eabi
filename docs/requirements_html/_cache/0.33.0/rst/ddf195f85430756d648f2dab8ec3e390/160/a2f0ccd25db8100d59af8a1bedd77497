@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL compile and execute loads and stores of each width, extension and addressing form at displacement boundaries, and block operations of each size.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler driver SHALL select the 32-bit big-endian PowerPC embedded target for the target triple <tt class="docutils literal"><span class="pre">powerpc-unknown-eabi</span></tt> and for any triple with architecture <tt class="docutils literal">powerpc</tt> and environment <tt class="docutils literal">eabi</tt>.</p>
-</div>

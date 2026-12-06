@@ -1,3 +1,0 @@
-<div class="document">
-<p>Compiled code SHALL use r1 as the stack pointer, r2 as the read-only small data base, r13 as the small data base, r3 to r10 for arguments, r3 and r4 for return values, r0 and r3 to r12 as volatile registers, r14 to r31 as nonvolatile registers, r31 as the frame pointer when one is needed, condition register fields 2 to 4 as nonvolatile, and the link register, count register, fixed-point exception register and the other condition register fields as volatile.</p>
-</div>

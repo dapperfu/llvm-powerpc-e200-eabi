@@ -1,3 +1,0 @@
-<div class="document">
-<p>The front end SHALL implement the Itanium C++ ABI for name mangling, object layout and virtual dispatch, with exception handling and run-time type information each separately disableable.</p>
-</div>

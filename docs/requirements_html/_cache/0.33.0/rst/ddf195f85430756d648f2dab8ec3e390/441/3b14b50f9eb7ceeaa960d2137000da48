@@ -1,3 +1,0 @@
-<div class="document">
-<p>The toolchain SHALL support a device if and only if a requirement of this specification names that device, the reference manual that is its authority, and the full name of its main application core. A mention of a device in a note, a comment, a test or an example SHALL NOT make that device supported. The MPC5744P is named by SSS002, with MPC5744PRM and the e200z4251n3. The MPC5743R is named by SSS045, with MPC5746RRM and the e200z425n3.</p>
-</div>

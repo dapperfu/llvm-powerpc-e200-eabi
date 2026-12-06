@@ -1,3 +1,0 @@
-<div class="document">
-<p>The implementation SHALL be derived only from the applicable documents listed in section 2 and from the baseline LLVM release, and SHALL NOT be derived from the source code of any other toolchain for the same instruction set.</p>
-</div>

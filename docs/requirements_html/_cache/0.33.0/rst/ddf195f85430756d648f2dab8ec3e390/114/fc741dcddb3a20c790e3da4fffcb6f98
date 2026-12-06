@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler SHALL write a relocatable ELF object with the class, byte order, machine type and flags of the IRS.</p>
-</div>

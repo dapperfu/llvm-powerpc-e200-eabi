@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL examine the header, section flags, relocation sections and APU information of objects with and without VLE code and embedded floating-point code.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The toolchain SHALL link relocatable object files and archives into an executable image whose memory layout is under the control of the user.</p>
-</div>

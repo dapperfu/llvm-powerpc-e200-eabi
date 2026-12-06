@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: Both spellings select the e200z425n3 and produce the same output, which differs in processor identity from <tt class="docutils literal"><span class="pre">-mcpu=e200z4251n3</span></tt>.</p>
-</div>

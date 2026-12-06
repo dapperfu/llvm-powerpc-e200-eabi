@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL honour the processor and features recorded on each function of a module, including when modules are combined at link time.</p>
-</div>

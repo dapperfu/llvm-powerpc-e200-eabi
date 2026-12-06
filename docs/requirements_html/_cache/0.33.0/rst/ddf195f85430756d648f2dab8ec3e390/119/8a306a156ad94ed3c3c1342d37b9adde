@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler SHALL report an error when a 16-bit instruction is written with a register that its field cannot encode.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The C types SHALL have these sizes and alignments in bytes: char 1 and 1, unsigned by default; short 2 and 2; int, long and pointers 4 and 4; long long 8 and 8; float 4 and 4 in IEC 60559 binary32 format; double 8 and 8 in IEC 60559 binary64 format. All multi-byte types SHALL be stored most significant byte first.</p>
-</div>

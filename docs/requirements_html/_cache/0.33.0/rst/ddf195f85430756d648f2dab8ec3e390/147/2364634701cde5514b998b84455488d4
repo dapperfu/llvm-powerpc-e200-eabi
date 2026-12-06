@@ -1,3 +1,0 @@
-<div class="document">
-<p>The linker SHALL collect constructor and destructor entries into contiguous arrays in priority order and SHALL define the symbols that bound them.</p>
-</div>

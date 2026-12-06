@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL decode every executable section of every compiled test program, of the randomly generated programs and of the runtime library with a decoder limited to the documented instruction set, and inject an unavailable instruction into the code generator.</p>
-</div>

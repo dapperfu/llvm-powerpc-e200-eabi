@@ -1,3 +1,0 @@
-<div class="document">
-<p>The text that the disassembler prints for an instruction SHALL assemble to the bytes it was decoded from.</p>
-</div>

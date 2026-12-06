@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL implement the ISO C types float and double for the MPC5744P, using the single-precision embedded floating-point instructions of the core where they give the required result and software routines otherwise.</p>
-</div>

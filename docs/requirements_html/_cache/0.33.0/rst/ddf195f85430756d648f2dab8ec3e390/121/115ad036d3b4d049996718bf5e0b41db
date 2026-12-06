@@ -1,3 +1,0 @@
-<div class="document">
-<p>The software SHALL map every register that can hold a variable or a saved value to its DWARF register number of the IRS.</p>
-</div>

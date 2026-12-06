@@ -1,3 +1,0 @@
-<div class="document">
-<p>This Operational Concept Description applies to the LLVM toolchain for the NXP MPC5744P and MPC5743R microcontrollers: a C and C++ cross-development toolchain, built on the LLVM compiler infrastructure. Further devices are added one at a time when a requirement names them.</p>
-</div>

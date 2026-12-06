@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL report, on request, the stack frame size of every function it compiles and whether that size is static or dynamic.</p>
-</div>

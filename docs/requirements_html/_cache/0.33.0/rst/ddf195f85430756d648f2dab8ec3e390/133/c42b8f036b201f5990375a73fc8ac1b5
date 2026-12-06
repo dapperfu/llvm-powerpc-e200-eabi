@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler and the linker SHALL record, on request, their version and the options used in a non-loaded section of the output file.</p>
-</div>

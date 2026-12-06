@@ -1,3 +1,0 @@
-<div class="document">
-<p>Single-precision arithmetic SHALL give the results that IEC 60559 specifies in round-to-nearest mode for NaN, infinite and subnormal operands and for results that overflow or underflow, by software handling where the embedded floating-point instruction gives another result.</p>
-</div>

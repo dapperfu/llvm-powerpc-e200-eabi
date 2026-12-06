@@ -1,3 +1,0 @@
-<div class="document">
-<p>The floating-point helper functions SHALL return the result that IEC 60559 specifies in round-to-nearest mode for every operand.</p>
-</div>

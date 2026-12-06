@@ -1,3 +1,0 @@
-<div class="document">
-<p>A tool meets input it cannot translate. It reports the location and the reason, returns a failing status and leaves no output file, so that an automated build cannot continue with a wrong or stale result.</p>
-</div>

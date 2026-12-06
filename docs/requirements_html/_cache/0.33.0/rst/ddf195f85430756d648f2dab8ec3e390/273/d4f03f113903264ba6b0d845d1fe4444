@@ -1,3 +1,0 @@
-<div class="document">
-<p>The safety requirements of section 3.7 take precedence. Among the capabilities, the instruction set definition, the assembler and the check of emitted instructions are the most critical, because an error there can produce an image that the core cannot execute as intended.</p>
-</div>

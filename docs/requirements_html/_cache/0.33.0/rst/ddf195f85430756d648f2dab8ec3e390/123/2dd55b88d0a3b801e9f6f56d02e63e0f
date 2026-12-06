@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL compare the reported stack size of each test function and runtime function with the frame size in its code.</p>
-</div>

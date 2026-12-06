@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL place eligible objects in the small data areas and SHALL access them relative to the base registers, as PPCEABI specifies, under the control of the options of the IRS.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL select direct calls, indirect calls through the count register or link register, and returns through the link register.</p>
-</div>

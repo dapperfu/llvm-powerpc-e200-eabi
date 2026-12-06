@@ -1,3 +1,0 @@
-<div class="document">
-<p>Statement and branch coverage of the source code added or changed for this specification SHALL be measured over the suite, with a target of 100 percent, and each uncovered item SHALL be covered by an added test, justified in the report or removed.</p>
-</div>

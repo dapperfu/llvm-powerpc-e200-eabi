@@ -1,3 +1,0 @@
-<div class="document">
-<p>The processor and its features SHALL be available in the compiler driver, the standalone code generator, the standalone assembler, the disassembler, the linker and the link-time optimiser of a default build.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The APU information SHALL be in a section named <tt class="docutils literal">.PPC.EMB.apuinfo</tt> in the note format of PPC32ABI-EMB, with the APU identifiers and revisions that VLEPIM and PPC32ABI-EMB assign.</p>
-</div>

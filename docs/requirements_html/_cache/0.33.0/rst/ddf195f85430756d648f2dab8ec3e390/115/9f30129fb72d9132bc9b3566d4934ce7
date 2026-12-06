@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL dump the predefined macros of the e200z425n3 with default floating point and with <tt class="docutils literal"><span class="pre">-msoft-float</span></tt>.</p>
-</div>

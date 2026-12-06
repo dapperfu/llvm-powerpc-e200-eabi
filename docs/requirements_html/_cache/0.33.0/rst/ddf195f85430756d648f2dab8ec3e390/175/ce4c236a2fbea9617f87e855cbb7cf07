@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL perform each access to a volatile-qualified object exactly as many times, in the same order and with the same access width as the source program specifies.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>Each tool SHALL write diagnostics to the standard error stream in the form of file name, line, column where known, severity and message, with the severities <tt class="docutils literal">error</tt>, <tt class="docutils literal">warning</tt> and <tt class="docutils literal">note</tt>.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: A file with a VLE section and a non-VLE section is decoded correctly with no option; a raw binary is decoded as VLE when the processor is given.</p>
-</div>

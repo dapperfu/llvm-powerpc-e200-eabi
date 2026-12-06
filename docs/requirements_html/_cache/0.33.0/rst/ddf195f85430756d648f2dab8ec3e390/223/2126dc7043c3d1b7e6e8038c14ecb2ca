@@ -1,3 +1,0 @@
-<div class="document">
-<p>No tool SHALL open a network connection, start a program other than a documented toolchain component, or read a file that is not named on its command line, reachable by a documented search path or part of its installation.</p>
-</div>

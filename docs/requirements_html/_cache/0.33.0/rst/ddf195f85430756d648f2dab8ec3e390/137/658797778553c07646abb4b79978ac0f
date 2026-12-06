@@ -1,3 +1,0 @@
-<div class="document">
-<p>The linker SHALL relocate and preserve debug information sections, and SHALL remove them on request without changing any loaded section.</p>
-</div>

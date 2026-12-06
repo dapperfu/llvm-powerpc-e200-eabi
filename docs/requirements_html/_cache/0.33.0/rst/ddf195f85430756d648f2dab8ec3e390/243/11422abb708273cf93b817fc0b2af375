@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL link a program that references every helper, list the undefined symbols and writable sections of the library, execute boundary and randomised tests of each integer helper, and call each helper again from an interrupt of itself.</p>
-</div>

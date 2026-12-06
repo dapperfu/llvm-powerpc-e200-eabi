@@ -1,3 +1,0 @@
-<div class="document">
-<p>Compiled code SHALL assume only the start-up contract, and SHALL NOT assume an operating system, a file system or a particular memory map.</p>
-</div>

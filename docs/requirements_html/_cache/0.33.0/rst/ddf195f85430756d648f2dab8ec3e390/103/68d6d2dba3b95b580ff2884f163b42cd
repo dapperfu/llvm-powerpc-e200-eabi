@@ -1,3 +1,0 @@
-<div class="document">
-<p>Generated code SHALL NOT execute code from the stack or from a data section and SHALL NOT modify code.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler SHALL provide a section flag character in the <tt class="docutils literal">.section</tt> directive that requests the VLE section flag, and the compiler SHALL emit it for every code section.</p>
-</div>

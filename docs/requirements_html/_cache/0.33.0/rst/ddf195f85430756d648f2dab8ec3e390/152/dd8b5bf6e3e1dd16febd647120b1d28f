@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL request each excluded code model, each operation without hardware support and each unsupported construct, attribute, builtin and option.</p>
-</div>

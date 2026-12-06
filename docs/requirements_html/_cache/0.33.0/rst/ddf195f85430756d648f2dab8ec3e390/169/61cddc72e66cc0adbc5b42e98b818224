@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL compile reads, writes and compound assignments of volatile objects of each width at each optimisation level and count the accesses in the generated code.</p>
-</div>

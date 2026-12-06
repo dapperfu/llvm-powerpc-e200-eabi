@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL compile and execute every integer operation on 8-bit, 16-bit, 32-bit and 64-bit operands over boundary values, and check the instructions generated.</p>
-</div>

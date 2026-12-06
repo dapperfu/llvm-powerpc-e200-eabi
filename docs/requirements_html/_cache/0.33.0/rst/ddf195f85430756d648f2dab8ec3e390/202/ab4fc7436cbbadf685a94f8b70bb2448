@@ -1,3 +1,0 @@
-<div class="document">
-<p>The baseline LLVM release supports 32-bit PowerPC processors with the Book E encoding. It has no support for VLE. A device that executes only VLE cannot run any code that the baseline release produces.</p>
-</div>

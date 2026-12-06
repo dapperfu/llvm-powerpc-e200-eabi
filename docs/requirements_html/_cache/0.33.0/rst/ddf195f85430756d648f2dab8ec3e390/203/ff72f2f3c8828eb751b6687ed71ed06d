@@ -1,3 +1,0 @@
-<div class="document">
-<p>The front end SHALL use the type sizes, alignments, signedness and floating-point formats of the IRS binary interface, and the predefined limit macros and the freestanding headers SHALL agree with them.</p>
-</div>

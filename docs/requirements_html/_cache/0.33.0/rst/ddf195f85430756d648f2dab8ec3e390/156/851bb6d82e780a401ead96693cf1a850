@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: Compile-time assertions on every limit macro and on the size, alignment and signedness of every standard type hold.</p>
-</div>

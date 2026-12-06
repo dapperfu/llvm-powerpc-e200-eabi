@@ -1,3 +1,0 @@
-<div class="document">
-<p>Every delivered item SHALL be under configuration management with a unique version, and each release SHALL be reproducible from its tagged source with a recorded host toolchain.</p>
-</div>

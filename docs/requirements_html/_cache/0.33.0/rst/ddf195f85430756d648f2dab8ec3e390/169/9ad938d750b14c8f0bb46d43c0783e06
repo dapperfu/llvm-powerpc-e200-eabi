@@ -1,3 +1,0 @@
-<div class="document">
-<p>The disassembler SHALL report a byte sequence that is not a defined instruction as data, SHALL continue at the next 2-byte boundary, and SHALL NOT terminate abnormally.</p>
-</div>

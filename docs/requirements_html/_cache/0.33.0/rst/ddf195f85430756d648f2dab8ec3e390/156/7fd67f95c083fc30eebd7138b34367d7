@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL link with undefined and duplicate symbols, with calls just inside and outside the branch range, and with debug information kept and removed.</p>
-</div>

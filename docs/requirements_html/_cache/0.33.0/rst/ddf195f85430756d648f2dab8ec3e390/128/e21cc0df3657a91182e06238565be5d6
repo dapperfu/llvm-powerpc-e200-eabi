@@ -1,3 +1,0 @@
-<div class="document">
-<p>The toolchain SHALL include a runtime support library that provides every helper routine that compiler-generated code can call.</p>
-</div>

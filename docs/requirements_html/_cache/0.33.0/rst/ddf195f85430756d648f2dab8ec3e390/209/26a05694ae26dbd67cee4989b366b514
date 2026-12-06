@@ -1,3 +1,0 @@
-<div class="document">
-<p>Encoding tests are run as each group of instructions is completed. Code generation and execution tests are run as each capability of the SRS is completed. The complete suite is run on every release candidate.</p>
-</div>

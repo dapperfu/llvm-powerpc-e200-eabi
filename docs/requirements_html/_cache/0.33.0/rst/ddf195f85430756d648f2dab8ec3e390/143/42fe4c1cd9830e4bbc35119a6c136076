@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL generate code with the same observable behaviour at the optimisation levels of the IRS for no optimisation, speed and size.</p>
-</div>

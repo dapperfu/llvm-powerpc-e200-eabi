@@ -1,3 +1,0 @@
-<div class="document">
-<p>The toolchain SHALL disassemble object files and executable images that contain target code into assembly language text that the assembler accepts.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL issue a diagnostic wherever it knowingly translates a construct in a way that the safety manual lists as a limitation.</p>
-</div>

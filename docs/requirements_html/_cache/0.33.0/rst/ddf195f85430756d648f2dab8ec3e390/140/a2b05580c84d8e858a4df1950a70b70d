@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL implement copying, moving and setting of memory blocks with inline code or with calls to the functions of the IRS.</p>
-</div>

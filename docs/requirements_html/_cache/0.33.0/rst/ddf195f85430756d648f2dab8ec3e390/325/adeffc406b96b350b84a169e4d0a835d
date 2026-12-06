@@ -1,3 +1,0 @@
-<div class="document">
-<p>Each requirement names its qualification method in its comment: Test (T), Demonstration (D), Analysis (A) or Inspection (I), as defined in MIL-STD-498. Tests that execute generated code run on the hardware of the device under test, or on an instruction set simulator whose behaviour has been validated against that hardware.</p>
-</div>

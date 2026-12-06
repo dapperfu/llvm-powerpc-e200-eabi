@@ -1,3 +1,0 @@
-<div class="document">
-<p>Each tool SHALL produce bit-identical output for identical input contents, options and tool version, independent of the time, the host name, the user, the process environment, the directory of the build when path mapping is used, the number of parallel jobs and the order of memory allocation.</p>
-</div>

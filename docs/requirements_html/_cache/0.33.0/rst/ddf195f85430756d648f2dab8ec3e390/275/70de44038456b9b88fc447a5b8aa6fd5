@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL assemble and disassemble every instruction MPC5746RRM lists as implemented by the e200z425n3, except an instruction excluded by SSS054, and SHALL reject every other instruction of the architecture, including each LSP mnemonic, when that processor is selected.</p>
-</div>

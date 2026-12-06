@@ -1,3 +1,0 @@
-<div class="document">
-<p>The toolchain SHALL generate, assemble and link code that conforms to PPCEABI and to PPC32ABI-EMB for a VLE, embedded floating-point processor.</p>
-</div>

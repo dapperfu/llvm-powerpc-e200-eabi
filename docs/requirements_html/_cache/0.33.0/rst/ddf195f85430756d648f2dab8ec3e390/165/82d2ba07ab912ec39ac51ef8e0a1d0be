@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler driver SHALL accept <tt class="docutils literal"><span class="pre">-mvle</span></tt> as an option that selects VLE encoding, and SHALL report an error for <tt class="docutils literal"><span class="pre">-mno-vle</span></tt> when the processor is the e200z4251n3.</p>
-</div>

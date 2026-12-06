@@ -1,3 +1,0 @@
-<div class="document">
-<p>Each tool SHALL return a nonzero exit status and SHALL leave no output file, complete or partial, when it reports an error.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The toolchain SHALL produce and accept relocatable object files that conform to the object file format of PPC32ABI-EMB, so that conforming objects from another conforming tool can be linked with its own.</p>
-</div>

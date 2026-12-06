@@ -1,3 +1,0 @@
-<div class="document">
-<p>The suite SHALL include randomly generated, well-defined C programs whose results are compared across all optimisation levels and against a reference execution, with the generator seed recorded.</p>
-</div>

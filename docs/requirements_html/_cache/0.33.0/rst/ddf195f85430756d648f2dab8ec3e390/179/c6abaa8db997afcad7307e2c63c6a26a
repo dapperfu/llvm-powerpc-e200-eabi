@@ -1,3 +1,0 @@
-<div class="document">
-<p>Pass criterion: The added processors are exactly the e200z4251n3 and the e200z425n3; the unnamed device fails with an error and produces no output file. Verifies: SRS187, SRS188.</p>
-</div>

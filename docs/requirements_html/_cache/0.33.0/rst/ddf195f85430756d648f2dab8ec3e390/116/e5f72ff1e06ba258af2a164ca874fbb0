@@ -1,3 +1,0 @@
-<div class="document">
-<p>The runtime library SHALL define every function of the IRS runtime interface that compiler-generated code can call.</p>
-</div>

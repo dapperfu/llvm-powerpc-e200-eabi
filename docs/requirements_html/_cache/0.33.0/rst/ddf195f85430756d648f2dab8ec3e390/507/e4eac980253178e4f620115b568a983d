@@ -1,3 +1,0 @@
-<div class="document">
-<p>A further device SHALL be added only by one new requirement in this specification. That requirement SHALL name the device, the reference manual and its revision, the full name of the main application core, whether that core executes VLE encodings, Book E encodings or both, and each difference in instructions, registers or boot header from a device that is already supported. Until that requirement exists, the toolchain SHALL reject every request to select that device and SHALL NOT generate code for it.</p>
-</div>

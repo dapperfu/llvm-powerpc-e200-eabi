@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: Unwinding from a breakpoint at each instruction of the frame test functions recovers the caller's registers.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL select loads and stores of 8, 16 and 32 bits, with sign and zero extension on load, using the displacement, indexed and update addressing forms of VLE.</p>
-</div>

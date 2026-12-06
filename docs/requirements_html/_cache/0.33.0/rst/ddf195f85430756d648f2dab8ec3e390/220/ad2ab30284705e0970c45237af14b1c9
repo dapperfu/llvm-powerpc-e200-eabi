@@ -1,3 +1,0 @@
-<div class="document">
-<p>The linker SHALL accept linker scripts in the language of the IRS that define memory regions, assign sections to regions, set separate load and run addresses, keep named sections, define symbols and set the entry point.</p>
-</div>

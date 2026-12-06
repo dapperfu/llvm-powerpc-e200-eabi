@@ -1,3 +1,0 @@
-<div class="document">
-<p>In VLE mode the assembler SHALL report an error for an instruction that has no VLE encoding and is not shared with VLE.</p>
-</div>

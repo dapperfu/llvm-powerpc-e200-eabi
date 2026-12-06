@@ -1,3 +1,0 @@
-<div class="document">
-<p>The suite SHALL contain self-checking programs that are compiled, linked and executed on the target test environment at every optimisation level and with every floating-point option.</p>
-</div>

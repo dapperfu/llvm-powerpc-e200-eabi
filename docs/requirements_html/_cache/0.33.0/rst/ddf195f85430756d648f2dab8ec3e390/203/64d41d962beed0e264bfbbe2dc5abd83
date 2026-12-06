@@ -1,3 +1,0 @@
-<div class="document">
-<p>Tests that execute generated code SHALL run on MPC5744P hardware, or on an instruction set simulator for which a recorded comparison against the hardware covers every instruction that the tests execute.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>Selecting one supported device SHALL NOT change the instructions, registers or features selected for another supported device. An image built for a device SHALL contain only instructions that the reference manual of that device lists as implemented by its main application core.</p>
-</div>

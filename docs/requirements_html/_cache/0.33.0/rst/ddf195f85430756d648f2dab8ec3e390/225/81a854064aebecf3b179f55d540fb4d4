@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL implement VLE: all code that the toolchain generates, assembles, links or disassembles for the MPC5744P SHALL use the 16-bit and 32-bit VLE instruction encodings defined in VLEPEM and Book VLE of PowerISA.</p>
-</div>

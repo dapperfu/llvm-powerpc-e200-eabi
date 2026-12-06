@@ -1,3 +1,0 @@
-<div class="document">
-<p>Every test failure SHALL be recorded and SHALL be either corrected and retested or entered in the known defect list, and an expected result SHALL NOT be changed to make a failing test pass without a recorded and approved justification.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL accept inline assembly that uses the target instruction set, with register, immediate and memory operand constraints and with clobber lists.</p>
-</div>

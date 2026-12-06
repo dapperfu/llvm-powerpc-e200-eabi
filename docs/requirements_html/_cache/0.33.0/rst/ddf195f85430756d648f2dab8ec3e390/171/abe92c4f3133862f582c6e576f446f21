@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler SHALL emit, for each unresolved reference, the relocation type that PPC32ABI-EMB defines for the instruction field and modifier, with the symbol and addend.</p>
-</div>

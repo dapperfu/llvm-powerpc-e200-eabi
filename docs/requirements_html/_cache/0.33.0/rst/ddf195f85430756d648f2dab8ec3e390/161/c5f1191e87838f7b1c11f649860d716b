@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL provide optimisation levels for no optimisation, for speed and for size, and SHALL preserve the meaning of the source program at every level.</p>
-</div>

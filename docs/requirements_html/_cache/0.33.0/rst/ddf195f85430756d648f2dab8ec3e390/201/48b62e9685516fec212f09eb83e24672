@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL run the baseline regression suite, compare outputs for other processors with the baseline, and check formatting, warnings, licence headers and requirement identifiers in code and tests.</p>
-</div>

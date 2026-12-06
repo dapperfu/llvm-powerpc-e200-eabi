@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler SHALL accept general-purpose registers as <tt class="docutils literal">r0</tt> to <tt class="docutils literal">r31</tt>, with an optional <tt class="docutils literal">%</tt> prefix, and as plain numbers; condition register fields as <tt class="docutils literal">cr0</tt> to <tt class="docutils literal">cr7</tt>; and special-purpose registers by number.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The capabilities of section 3.2 are ordered as a development sequence. Sections 3.2.1 to 3.2.5 can be completed and verified without a code generator. Sections 3.2.6 to 3.2.9 depend on them. Sections 3.2.10 to 3.2.14 depend on the code generator and can proceed in parallel with one another.</p>
-</div>

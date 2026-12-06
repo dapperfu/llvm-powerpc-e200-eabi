@@ -1,3 +1,0 @@
-<div class="document">
-<p>The code generator SHALL lay out each stack frame as the IRS binary interface specifies, with the back chain word, the link register save word and the stack alignment.</p>
-</div>

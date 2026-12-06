@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL provide an option under which it emits no embedded floating-point instruction and implements all floating-point operations with calls to the runtime library.</p>
-</div>

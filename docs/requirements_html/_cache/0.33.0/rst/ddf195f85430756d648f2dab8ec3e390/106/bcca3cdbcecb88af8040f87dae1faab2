@@ -1,3 +1,0 @@
-<div class="document">
-<p>The linker SHALL report an error for an undefined strong reference and for a duplicate strong definition.</p>
-</div>

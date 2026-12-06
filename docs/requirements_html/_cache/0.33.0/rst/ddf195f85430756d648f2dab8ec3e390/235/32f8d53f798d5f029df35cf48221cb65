@@ -1,3 +1,0 @@
-<div class="document">
-<p>The toolchain SHALL be delivered as one relocatable installation tree that contains the tools, the runtime library, the compiler headers, the documentation, the licence texts and a manifest with a cryptographic checksum of every file.</p>
-</div>

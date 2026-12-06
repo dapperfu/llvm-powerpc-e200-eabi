@@ -1,3 +1,0 @@
-<div class="document">
-<p>The assembler SHALL emit the APU information section of PPC32ABI-EMB with one entry for each APU whose instructions the object uses.</p>
-</div>

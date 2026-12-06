@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: References to objects in each small data area resolve with the correct base register and offset; a reference to a symbol outside every small data area is rejected.</p>
-</div>

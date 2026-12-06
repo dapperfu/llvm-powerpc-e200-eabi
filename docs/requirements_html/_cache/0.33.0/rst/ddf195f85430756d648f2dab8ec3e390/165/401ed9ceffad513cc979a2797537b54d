@@ -1,3 +1,0 @@
-<div class="document">
-<p>The compiler SHALL report an error for every source construct, attribute, builtin and option that it does not implement for this processor, and SHALL NOT ignore it.</p>
-</div>

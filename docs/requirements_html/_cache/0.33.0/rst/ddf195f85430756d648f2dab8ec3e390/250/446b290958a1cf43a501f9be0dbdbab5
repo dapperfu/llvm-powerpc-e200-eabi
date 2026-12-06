@@ -1,3 +1,0 @@
-<div class="document">
-<p>The software adds the e200z4251n3 core of the NXP MPC5744P and the e200z425n3 core of the NXP MPC5743R, and the Variable-Length Encoding instruction set of each, to the LLVM compiler infrastructure. Further devices are added only as SSS044 requires.</p>
-</div>

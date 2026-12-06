@@ -1,3 +1,0 @@
-<div class="document">
-<p>Qualification method: Test. Acceptance: Inline assembly with each constraint kind assembles and executes correctly, and clobbered registers are preserved around it.</p>
-</div>

@@ -1,3 +1,0 @@
-<div class="document">
-<p>The test SHALL run every negative test, inject an internal failure in each tool, and feed each tool a corpus of malformed inputs, with a previous output file present.</p>
-</div>
