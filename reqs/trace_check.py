@@ -63,7 +63,7 @@ import check_reqs  # noqa: E402  (reuses the .sdoc parser)
 # Verifies: SRS177
 # Verifies: SRS172
 
-BASELINE = "ac97c618880d96084bdfedb0f87ef6f4be3030d6"
+BASELINE = "c1944abf953892ec5638af838bf6694ab4d8865e"
 DISPOSITIONS = ("baseline", "test", "code", "blocked-source", "document", "too-much")
 CLASSES = ("required", "build-dependency", "tooling", "document")
 LINK = re.compile(r"\b(Implements|Verifies): ((?:SSS|SRS|IRS|STD)\d+)\b")

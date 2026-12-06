@@ -277,3 +277,7 @@ clang/test/Driver/ppc-e200-baremetal.c	required	SRS106	Checks that the driver us
 clang/test/CodeGen/PowerPC/ppc-e200-sections.c	required	IRS025	Checks the section of each kind of code and data, with and without small data.	
 clang/test/Driver/ppc-e200-contradictory-features.c	required	SRS007,SRS107	Checks the rejection of options that contradict the e200z4251n3 processor model.	
 clang/test/Driver/ppc-e200-fp-contract.c	required	SRS084	Checks that contraction is off by default for the e200z4251n3 and that options still select it.	
+.nojekyll	tooling	SSS040	Makes GitHub Pages serve the published requirements HTML, whose _static directory Jekyll would otherwise drop.	
+docs/.nojekyll	tooling	SSS040	Makes GitHub Pages serve docs/requirements_html, the published traceability matrix, without Jekyll dropping its _static directory.	
+README.md	document	SSS040	Links the published requirements and traceability matrix from the repository front page.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content. Beyond the links, it carries a project description.
+docs/elevator-speech.html	document	SSS040	Project overview page linked from README.md.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content.
