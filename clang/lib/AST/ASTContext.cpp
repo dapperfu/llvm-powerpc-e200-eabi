@@ -10858,7 +10858,12 @@ bool ASTContext::areCompatibleVectorTypes(QualType FirstVec,
       Second->getVectorKind() != VectorKind::SveFixedLengthData &&
       Second->getVectorKind() != VectorKind::SveFixedLengthPredicate &&
       !isRVVFixedLengthVectorKind(First->getVectorKind()) &&
-      !isRVVFixedLengthVectorKind(Second->getVectorKind()))
+      !isRVVFixedLengthVectorKind(Second->getVectorKind()) &&
+      // __ev64_opaque__ stands for any SPE type (SPE2PIM 2.2.1), so it is not
+      // the GCC vector of its element type. Sema converts it to and from the
+      // other SPE types (SPE2PIM 2.2.3.2).
+      First->getVectorKind() != VectorKind::PPCSPEOpaque &&
+      Second->getVectorKind() != VectorKind::PPCSPEOpaque)
     return true;
 
   // In OpenCL, treat half and _Float16 vector types as compatible.
@@ -13771,6 +13776,13 @@ QualType ASTContext::getLeastIntTypeForBitwidth(unsigned DestWidth,
                                                 unsigned Signed) const {
   return getFromTargetType(
       getTargetInfo().getLeastIntTypeByWidth(DestWidth, Signed));
+}
+
+// Implements: SRS103
+QualType ASTContext::getFastIntTypeForBitwidth(unsigned DestWidth,
+                                               unsigned Signed) const {
+  return getFromTargetType(
+      getTargetInfo().getFastIntTypeByWidth(DestWidth, Signed));
 }
 
 /// getRealTypeForBitwidth -

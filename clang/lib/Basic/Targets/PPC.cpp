@@ -63,9 +63,18 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
       HasFutureVector = true;
     } else if (Feature == "+pcrelative-memops") {
       HasPCRelativeMemops = true;
-    } else if (Feature == "+spe" || Feature == "+efpu2") {
+    } else if (Feature == "+vle") {
+      HasVLE = true;
+    } else if (Feature == "+efp-scalar-only") {
+      HasOnlyScalarEFP = true;
+    } else if (Feature == "+spe" || Feature == "+efpu2" ||
+               Feature == "+spe2") {
       HasStrictFP = false;
       HasSPE = true;
+      // SPE2PIM 3.7.1. Like SPE, SPE2 has no predefined macro of its own:
+      // SPE2PIM 2.2.5 names only __SPE__.
+      if (Feature == "+spe2")
+        HasSPE2 = true;
       LongDoubleWidth = LongDoubleAlign = 64;
       LongDoubleFormat = &llvm::APFloat::IEEEdouble();
     } else if (Feature == "+frsqrte") {
@@ -284,6 +293,8 @@ static void defineXLCompatMacros(MacroBuilder &Builder) {
 
 /// PPCTargetInfo::getTargetDefines - Return a set of the PowerPC-specific
 /// #defines that are not tied to a specific subtarget.
+// Implements: SRS104
+// Implements: IRS011
 void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
                                      MacroBuilder &Builder) const {
 
@@ -394,8 +405,14 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
     Builder.defineMacro("_ARCH_PWR11");
   if (ArchDefs & ArchDefineA2)
     Builder.defineMacro("_ARCH_A2");
-  if (ArchDefs & ArchDefineE500)
+  // e200 cores implement msync but not lwsync, like e500 (e200z4 RM 3.6).
+  if (ArchDefs & (ArchDefineE500 | ArchDefineE200))
     Builder.defineMacro("__NO_LWSYNC__");
+  // GCC compatibility: NXP GCC 4.9.4 defines __PPCE200Z<n>__ for each core.
+  // It has no -mcpu for the MPC57xx e200z4 variants such as the e200z4251n3
+  // and builds for them with -mcpu=e200z4, so they define __PPCE200Z4__.
+  if (ArchDefs & ArchDefineE200)
+    Builder.defineMacro("__PPC" + StringRef(CPU).take_front(6).upper() + "__");
   if (ArchDefs & ArchDefineFuture)
     Builder.defineMacro("_ARCH_PWR_FUTURE");
 
@@ -403,8 +420,14 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
     Builder.defineMacro("__VEC__", "10206");
     Builder.defineMacro("__ALTIVEC__");
   }
-  if (HasSPE)
+  // A core with only the scalar embedded floating point has no SPE APU.
+  if (HasSPE && !HasOnlyScalarEFP)
     Builder.defineMacro("__SPE__");
+  // GCC compatibility: NXP GCC 4.9.4 defines both macros for -mvle.
+  if (HasVLE) {
+    Builder.defineMacro("__VLE__");
+    Builder.defineMacro("__PPCVLE__");
+  }
   if (HasSPE || FloatABI == SoftFloat)
     Builder.defineMacro("__NO_FPRS__");
   if (FloatABI == SoftFloat) {
@@ -542,11 +565,29 @@ bool PPCTargetInfo::initFeatureMap(
   std::optional<llvm::StringMap<bool>> FeaturesOpt =
       llvm::PPC::getPPCDefaultTargetFeatures(TheTriple,
                                              llvm::PPC::normalizeCPUName(CPU));
-  if (FeaturesOpt)
+  if (FeaturesOpt) {
     Features = FeaturesOpt.value();
+    // A core with no floating-point unit at all, such as e200z1, is soft-float.
+    if (!Features.lookup("hard-float"))
+      Features["hard-float"] = false;
+  }
 
   if (!ppcUserFeaturesCheck(Diags, FeaturesVec))
     return false;
+
+  // VLE code is big-endian only: fetching VLE instructions from a
+  // little-endian page is an instruction storage interrupt (VLE Programming
+  // Environments Manual, Rev. 0, 2.5.5).
+  if (TheTriple.isLittleEndian()) {
+    if (llvm::is_contained(FeaturesVec, "+vle")) {
+      Diags.Report(diag::err_opt_not_valid_on_target) << "-mvle";
+      return false;
+    }
+    if (Features.lookup("vle") && !llvm::is_contained(FeaturesVec, "-vle")) {
+      Diags.Report(diag::err_opt_not_valid_on_target) << ("-mcpu=" + CPU).str();
+      return false;
+    }
+  }
 
   if (!(ArchDefs & ArchDefinePwr7) && (ArchDefs & ArchDefinePpcgr) &&
       llvm::is_contained(FeaturesVec, "+float128")) {
@@ -617,7 +658,10 @@ bool PPCTargetInfo::hasFeature(StringRef Feature) const {
       .Case("power9-vector", HasP9Vector)
       .Case("power10-vector", HasP10Vector)
       .Case("pcrelative-memops", HasPCRelativeMemops)
+      .Case("hard-float", FloatABI == HardFloat)
       .Case("spe", HasSPE)
+      .Case("spe2", HasSPE2)
+      .Case("vle", HasVLE)
       .Case("mma", HasMMA)
       .Case("rop-protect", HasROPProtect)
       .Case("quadword-atomics", HasQuadwordAtomics)
@@ -628,7 +672,8 @@ bool PPCTargetInfo::hasFeature(StringRef Feature) const {
 void PPCTargetInfo::setFeatureEnabled(llvm::StringMap<bool> &Features,
                                       StringRef Name, bool Enabled) const {
   if (Enabled) {
-    if (Name == "efpu2")
+    // SPE2 (SPE2PIM 3.7.1) includes the SPE 1.1 instructions.
+    if (Name == "efpu2" || Name == "spe2")
       Features["spe"] = true;
     // If we're enabling any of the vsx based features then enable vsx and
     // altivec. We'll diagnose any problems later.
@@ -656,7 +701,7 @@ void PPCTargetInfo::setFeatureEnabled(llvm::StringMap<bool> &Features,
       Features[Name] = true;
   } else {
     if (Name == "spe")
-      Features["efpu2"] = false;
+      Features["efpu2"] = Features["spe2"] = false;
     // If we're disabling altivec, hard-float, or vsx go ahead and disable all
     // of the vsx features.
     if ((Name == "altivec") || (Name == "vsx") || (Name == "hard-float")) {

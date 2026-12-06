@@ -59,6 +59,8 @@ public:
   CXXStdlibType GetDefaultCXXStdlibType() const override;
 
   RuntimeLibType GetDefaultRuntimeLibType() const override;
+  // Implements: SRS106
+  const char *getDefaultLinker() const override;
 
   UnwindLibType GetUnwindLibType(const llvm::opt::ArgList &Args) const override;
 

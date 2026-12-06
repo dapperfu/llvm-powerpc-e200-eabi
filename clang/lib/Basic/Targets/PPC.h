@@ -47,7 +47,8 @@ class LLVM_LIBRARY_VISIBILITY PPCTargetInfo : public TargetInfo {
     ArchDefinePwr11 = 1 << 15,
     ArchDefineFuture = 1 << 16,
     ArchDefineA2 = 1 << 17,
-    ArchDefineE500 = 1 << 18
+    ArchDefineE500 = 1 << 18,
+    ArchDefineE200 = 1 << 19
   } ArchDefineTypes;
 
   ArchDefineTypes ArchDefs = ArchDefineNone;
@@ -66,6 +67,12 @@ class LLVM_LIBRARY_VISIBILITY PPCTargetInfo : public TargetInfo {
   bool HasHTM = false;
   bool HasP9Vector = false;
   bool HasSPE = false;
+  // The SPE2 instructions of SPE2PIM 3.7.1, which include all of SPE 1.1.
+  bool HasSPE2 = false;
+  // Only the scalar embedded floating point of SPE (FeatureOnlyScalarEFP).
+  bool HasOnlyScalarEFP = false;
+  // Implements: SRS104
+  bool HasVLE = false;
   bool HasFrsqrte = false;
   bool HasFrsqrtes = false;
   bool HasP10Vector = false;
@@ -170,6 +177,9 @@ public:
                         ArchDefinePwr6 | ArchDefinePwr5x | ArchDefinePwr5 |
                         ArchDefinePwr4 | ArchDefinePpcgr | ArchDefinePpcsq)
               .Cases({"8548", "e500"}, ArchDefineE500)
+              .Cases({"e200z1", "e200z3", "e200z4", "e200z4251n3", "e200z6",
+                      "e200z7"},
+                     ArchDefineE200)
               .Default(ArchDefineNone);
     }
     return CPUKnown;
@@ -391,6 +401,11 @@ public:
 };
 
 class LLVM_LIBRARY_VISIBILITY PPC32TargetInfo : public PPCTargetInfo {
+  // The embedded ABI (powerpc*-*-eabi): Power Architecture 32-bit ABI
+  // Supplement 1.0 Embedded, 6.1.3, "Types Defined In Standard Header".
+  // Implements: SRS103
+  bool IsEABI = false;
+
 public:
   PPC32TargetInfo(const llvm::Triple &Triple, const TargetOptions &Opts)
       : PPCTargetInfo(Triple, Opts) {
@@ -403,6 +418,22 @@ public:
       SizeType = UnsignedInt;
       PtrDiffType = SignedInt;
       IntPtrType = SignedInt;
+      break;
+    case llvm::Triple::UnknownOS:
+      if (Triple.getEnvironment() != llvm::Triple::EABI &&
+          Triple.getEnvironment() != llvm::Triple::EABIHF)
+        break;
+      // ABI 6.1.3: ptrdiff_t, size_t, intptr_t and uintptr_t are int and
+      // unsigned int; wchar_t is long and wint_t unsigned int. The 32-bit
+      // exact- and least-width types are long (see getIntTypeByWidth).
+      IsEABI = true;
+      SizeType = UnsignedInt;
+      PtrDiffType = SignedInt;
+      IntPtrType = SignedInt;
+      WCharType = SignedLong;
+      WIntType = UnsignedInt;
+      // char32_t has the type of uint_least32_t (C11 7.28).
+      Char32Type = UnsignedLong;
       break;
     case llvm::Triple::AIX:
       SizeType = UnsignedLong;
@@ -433,6 +464,30 @@ public:
 
   std::pair<unsigned, unsigned> hardwareInterferenceSizes() const override {
     return std::make_pair(32, 32);
+  }
+
+  // EABI (ABI 6.1.3): int32_t and int_least32_t are long, uint32_t and
+  // uint_least32_t unsigned long.
+  IntType getIntTypeByWidth(unsigned BitWidth, bool IsSigned) const override {
+    if (IsEABI && BitWidth == 32)
+      return IsSigned ? SignedLong : UnsignedLong;
+    return PPCTargetInfo::getIntTypeByWidth(BitWidth, IsSigned);
+  }
+
+  IntType getLeastIntTypeByWidth(unsigned BitWidth,
+                                 bool IsSigned) const override {
+    if (IsEABI && BitWidth == 32)
+      return IsSigned ? SignedLong : UnsignedLong;
+    return PPCTargetInfo::getLeastIntTypeByWidth(BitWidth, IsSigned);
+  }
+
+  // EABI (ABI 6.1.3): int_fast8_t, int_fast16_t and int_fast32_t are int,
+  // the unsigned ones unsigned int.
+  IntType getFastIntTypeByWidth(unsigned BitWidth,
+                                bool IsSigned) const override {
+    if (IsEABI && BitWidth <= 32)
+      return IsSigned ? SignedInt : UnsignedInt;
+    return PPCTargetInfo::getFastIntTypeByWidth(BitWidth, IsSigned);
   }
 };
 

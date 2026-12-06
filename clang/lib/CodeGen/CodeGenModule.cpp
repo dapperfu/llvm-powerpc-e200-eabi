@@ -114,6 +114,7 @@ static CGCXXABI *createCXXABI(CodeGenModule &CGM) {
 }
 
 static std::unique_ptr<TargetCodeGenInfo>
+// Implements: SRS083
 createTargetCodeGenInfo(CodeGenModule &CGM) {
   const TargetInfo &Target = CGM.getTarget();
   const llvm::Triple &Triple = Target.getTriple();
@@ -190,13 +191,15 @@ createTargetCodeGenInfo(CodeGenModule &CGM) {
     if (Triple.isOSAIX())
       return createAIXTargetCodeGenInfo(CGM, /*Is64Bit=*/false);
 
-    bool IsSoftFloat =
-        CodeGenOpts.FloatABI == "soft" || Target.hasFeature("spe");
+    bool IsSoftFloat = CodeGenOpts.FloatABI == "soft" ||
+                       Target.hasFeature("spe") ||
+                       !Target.hasFeature("hard-float");
     return createPPC32TargetCodeGenInfo(CGM, IsSoftFloat);
   }
   case llvm::Triple::ppcle: {
-    bool IsSoftFloat =
-        CodeGenOpts.FloatABI == "soft" || Target.hasFeature("spe");
+    bool IsSoftFloat = CodeGenOpts.FloatABI == "soft" ||
+                       Target.hasFeature("spe") ||
+                       !Target.hasFeature("hard-float");
     return createPPC32TargetCodeGenInfo(CGM, IsSoftFloat);
   }
   case llvm::Triple::ppc64:
@@ -2154,9 +2157,15 @@ void CodeGenModule::EmitOpenCLMetadata() {
   }
 }
 
+// Implements: IRS005
 void CodeGenModule::EmitBackendOptionsMetadata(
     const CodeGenOptions &CodeGenOpts) {
   if (getTriple().isRISCV()) {
+    getModule().addModuleFlag(llvm::Module::Min, "SmallDataLimit",
+                              CodeGenOpts.SmallDataLimit);
+  }
+  // 32-bit PowerPC EABI small data (-msdata=eabi -G N).
+  if (getTriple().isPPC32() && CodeGenOpts.SmallDataLimit) {
     getModule().addModuleFlag(llvm::Module::Min, "SmallDataLimit",
                               CodeGenOpts.SmallDataLimit);
   }

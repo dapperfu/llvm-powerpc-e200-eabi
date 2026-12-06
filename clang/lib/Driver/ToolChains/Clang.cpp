@@ -2009,6 +2009,8 @@ void Clang::AddMIPSTargetArgs(const ArgList &Args,
   }
 }
 
+// Implements: IRS005
+// Implements: SRS107
 void Clang::AddPPCTargetArgs(const ArgList &Args,
                              ArgStringList &CmdArgs) const {
   const Driver &D = getToolChain().getDriver();
@@ -2078,7 +2080,26 @@ void Clang::AddPPCTargetArgs(const ArgList &Args,
   if (!Args.hasFlag(options::OPT_mred_zone, options::OPT_mno_red_zone, true))
     CmdArgs.push_back("-disable-red-zone");
 
-  ppc::FloatABI FloatABI = ppc::getPPCFloatABI(D, Args);
+  // Small data (32-bit EABI, as GCC's -msdata=eabi): objects of at most -G
+  // bytes (8 by default) go in .sdata, .sbss and .sdata2 and are addressed
+  // from r13 and r2. -G alone changes nothing, as in GCC.
+  if (T.isPPC32() && T.isOSBinFormatELF()) {
+    Arg *G = Args.getLastArg(options::OPT_G);
+    if (G)
+      G->claim();
+    if (Arg *A = Args.getLastArg(options::OPT_msdata_EQ)) {
+      StringRef V = A->getValue();
+      if (V == "eabi") {
+        CmdArgs.push_back("-msmall-data-limit");
+        CmdArgs.push_back(G ? G->getValue() : "8");
+      } else if (V != "none") {
+        D.Diag(diag::err_drv_unsupported_option_argument)
+            << A->getSpelling() << V;
+      }
+    }
+  }
+
+  ppc::FloatABI FloatABI = ppc::getPPCFloatABI(D, T, Args);
   if (FloatABI == ppc::FloatABI::Soft) {
     // Floating point operations and argument passing are soft.
     CmdArgs.push_back("-msoft-float");

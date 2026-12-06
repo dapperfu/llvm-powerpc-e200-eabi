@@ -20,6 +20,29 @@ reference/EREFRM.pdf	document	SRS175	Applicable document EREF of SSS 2.1; the so
 reference/PowerISA_V2.07B.pdf	document	SRS175	Applicable document PowerISA of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/PPCEABI.pdf	document	SRS175	Applicable document PPCEABI of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+clang/include/clang/AST/ASTContext.h	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/include/clang/AST/TypeBase.h	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/include/clang/Basic/TargetInfo.h	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/include/clang/Options/Options.td	required	IRS003,IRS005	Defines the -mvle driver option.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/AST/ASTContext.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/AST/FormatString.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/lib/AST/JSONNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/AST/TextNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/AST/TypePrinter.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/Basic/Targets/PPC.cpp	required	SRS104,IRS011	Target features, predefined macros and type properties of the processor in the front end.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103	Target features, predefined macros and type properties of the processor in the front end.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/CodeGen/CodeGenModule.cpp	required	SRS083,IRS005	Records the floating-point choice of the processor on the module.	
+clang/lib/Driver/ToolChain.cpp	required	SRS108	Computes the runtime library variant flags from the processor, VLE and floating-point option.	
+clang/lib/Driver/ToolChains/Arch/PPC.cpp	required	IRS004,SRS083	Selects embedded or all-software floating point for the processor.	
+clang/lib/Driver/ToolChains/Arch/PPC.h	required	IRS004	Selects embedded or all-software floating point for the processor.	
+clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
+clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
+clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107	Passes the target options, including the small data options, to the compiler.	
+clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/test/CodeGen/PowerPC/ppc-sfvarargs.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/Driver/ppc-features.cpp	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/Headers/stdint.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/Misc/target-invalid-cpu-note/powerpc.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
 lld/ELF/Config.h	required	SRS129,SRS119	Linker state for the small data areas and the merged APU information.	
 lld/ELF/Driver.cpp	required	SRS129	Creates the merged APU information section.	
