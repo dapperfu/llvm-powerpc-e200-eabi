@@ -214,6 +214,21 @@ namespace llvm {
 
     bool hasSPE() const;
 
+    /// With SPE, the 64-bit SPE vector types are legal; other vector types
+    /// keep the calling-convention breakdown into one value per element.
+    MVT getRegisterTypeForCallingConv(LLVMContext &Context, CallingConv::ID CC,
+                                      EVT VT) const override;
+    unsigned getNumRegistersForCallingConv(LLVMContext &Context,
+                                           CallingConv::ID CC,
+                                           EVT VT) const override;
+    unsigned getVectorTypeBreakdownForCallingConv(
+        LLVMContext &Context, CallingConv::ID CC, EVT VT, EVT &IntermediateVT,
+        unsigned &NumIntermediates, MVT &RegisterVT) const override;
+
+    /// Reading a word of an SPE vector built from scalars uses the scalar
+    /// rather than an evmergehi.
+    bool aggressivelyPreferBuildVectorSources(EVT VecVT) const override;
+
     MVT getScalarShiftAmountTy(const DataLayout &, EVT) const override {
       return MVT::i32;
     }
@@ -689,13 +704,21 @@ namespace llvm {
         const SmallVectorImpl<ISD::InputArg> &Ins, const Function *CallerFunc,
         bool isCalleeExternalSymbol) const;
 
+    bool IsEligibleForSibCall_32SVR4(
+        CallingConv::ID CalleeCC, CallingConv::ID CallerCC, const CallBase *CB,
+        bool isVarArg, const SmallVectorImpl<ISD::OutputArg> &Outs,
+        const Function *CallerFunc, MachineFunction &MF) const;
+
+    /// \p MF is the caller's machine function; without it (when asked from
+    /// IR) no 32-bit SVR4 sibling call is assumed.
     bool isEligibleForTCO(const GlobalValue *CalleeGV, CallingConv::ID CalleeCC,
                           CallingConv::ID CallerCC, const CallBase *CB,
                           bool isVarArg,
                           const SmallVectorImpl<ISD::OutputArg> &Outs,
                           const SmallVectorImpl<ISD::InputArg> &Ins,
                           const Function *CallerFunc,
-                          bool isCalleeExternalSymbol) const;
+                          bool isCalleeExternalSymbol,
+                          MachineFunction *MF = nullptr) const;
 
     SDValue EmitTailCallLoadFPAndRetAddr(SelectionDAG &DAG, int SPDiff,
                                          SDValue Chain, SDValue &LROpOut,
@@ -712,6 +735,11 @@ namespace llvm {
     SDValue LowerGlobalTLSAddressAIX(SDValue Op, SelectionDAG &DAG) const;
     SDValue LowerGlobalTLSAddressLinux(SDValue Op, SelectionDAG &DAG) const;
     SDValue LowerGlobalAddress(SDValue Op, SelectionDAG &DAG) const;
+    /// Whether \p GV lives in an EABI small data area (-msdata=eabi).
+    // Implements: SRS071
+    bool isSmallDataGlobal(const GlobalValue *GV) const;
+    bool selectSmallDataAddress(SDValue N, SDValue &Disp, SDValue &Base,
+                                SelectionDAG &DAG) const;
     SDValue LowerJumpTable(SDValue Op, SelectionDAG &DAG) const;
     SDValue LowerSETCC(SDValue Op, SelectionDAG &DAG) const;
     SDValue LowerBR_CC(SDValue Op, SelectionDAG &DAG) const;

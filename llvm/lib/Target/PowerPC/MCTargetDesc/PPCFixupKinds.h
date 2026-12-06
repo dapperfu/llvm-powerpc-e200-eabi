@@ -15,6 +15,7 @@
 
 namespace llvm {
 namespace PPC {
+// Implements: SRS045
 enum Fixups {
   // 24-bit PC relative relocation for direct branches like 'b' and 'bl'.
   fixup_ppc_br24 = FirstTargetFixupKind,
@@ -60,6 +61,32 @@ enum Fixups {
   /// A 16-bit fixup corresponding to lo16(_foo) with implied 3 zero bits for
   /// instrs like 'lxv'. Produces the same relocation as fixup_ppc_half16ds.
   fixup_ppc_half16dq,
+
+  /// A VLE split16a field: the high 5 bits of a 16-bit value in instruction
+  /// bits 11:15 and the low 11 bits in bits 21:31, as in e_lis and e_or2i
+  /// (VLEPIM Rev. 1, Figure 2-2 and Table 2-2).
+  fixup_ppc_vle_split16a,
+
+  /// A VLE split16d field: the high 5 bits in bits 6:10 and the low 11 bits
+  /// in bits 21:31, as in e_add2i. and e_cmp16i (VLEPIM Rev. 1, Figure 2-2).
+  fixup_ppc_vle_split16d,
+
+  /// The low21 field (bits 11:31) of e_add16i for the VLE small-data
+  /// relocations R_PPC_VLE_SDA21 and R_PPC_VLE_SDA21_LO (VLEPIM Rev. 1,
+  /// Table 2-2 and Table 2-5).
+  fixup_ppc_vle_sda21,
+
+  /// The low21 field (bits 11:31: rA and the displacement or immediate) of a
+  /// D-form load, store or addi for R_PPC_EMB_SDA21 (PowerPC EABI v1.0,
+  /// Table 4-2; Power.org 32-bit ABI Supplement 1.0 - Embedded, 4.13.6).
+  fixup_ppc_emb_sda21,
+
+  /// The PC-relative halfword displacements of the VLE branches: BD8 (bits
+  /// 8:15 of a 16-bit instruction), BD15 (bits 16:30) and BD24 (bits 7:30)
+  /// (VLEPIM Rev. 1, Figure 2-2 and Table 2-4).
+  fixup_ppc_vle_rel8,
+  fixup_ppc_vle_rel15,
+  fixup_ppc_vle_rel24,
 
   // Marker
   LastTargetFixupKind,

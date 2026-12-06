@@ -144,3 +144,5 @@ include "PPCScheduleA2.td"
 include "PPCScheduleE500.td"
 include "PPCScheduleE500mc.td"
 include "PPCScheduleE5500.td"
+// Implements: SRS011
+include "PPCScheduleE200z4.td"

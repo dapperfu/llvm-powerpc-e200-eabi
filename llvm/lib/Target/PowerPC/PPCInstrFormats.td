@@ -58,6 +58,11 @@ class I<bits<6> opcode, dag OOL, dag IOL, string asmstr, InstrItinClass itin>
   bits<1> MemriOp = 0;
   let TSFlags{10} = MemriOp;
 
+  // Indicate that this is a Variable-Length Encoding (VLE) instruction, one of
+  // the e_ and se_ instructions of PPCInstrVLE.td.
+  bits<1> VLE = 0;
+  let TSFlags{11} = VLE;
+
   // Fields used for relation models.
   string BaseName = "";
 
@@ -713,6 +718,37 @@ class XForm_24<bits<6> opcode, bits<10> xo, dag OOL, dag IOL, string asmstr,
   let Inst{16...20} = 0;
   let Inst{21...30} = xo;
   let Inst{31}    = 0;
+}
+
+// XFX-form dnh: DUI in bits 6:10 and the 10-bit DUIS in bits 11:20 (Power ISA
+// 2.07B, dnh).
+// Implements: SRS023
+class XFXForm_DUI<bits<6> opcode, bits<10> xo, dag OOL, dag IOL, string asmstr,
+                  InstrItinClass itin>
+  : I<opcode, OOL, IOL, asmstr, itin> {
+  bits<5> DUI;
+  bits<10> DUIS;
+
+  let Inst{6...10}  = DUI;
+  let Inst{11...20} = DUIS;
+  let Inst{21...30} = xo;
+  let Inst{31}      = 0;
+}
+
+// X-form wait of the EREF (Wait category): WC in bits 9:10 and WH in bit 11.
+// Implements: SRS024
+class XForm_wait_WCWH<bits<6> opcode, bits<10> xo, dag OOL, dag IOL,
+                      string asmstr, InstrItinClass itin>
+  : I<opcode, OOL, IOL, asmstr, itin> {
+  bits<2> WC;
+  bits<1> WH;
+
+  let Inst{6...8}   = 0;
+  let Inst{9...10}  = WC;
+  let Inst{11}      = WH;
+  let Inst{12...20} = 0;
+  let Inst{21...30} = xo;
+  let Inst{31}      = 0;
 }
 
 class XForm_24_sync<bits<6> opcode, bits<10> xo, dag OOL, dag IOL,

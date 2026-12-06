@@ -12,6 +12,7 @@
 #include "PPCInstrInfo.h"
 #include "TargetInfo/PowerPCTargetInfo.h"
 #include "llvm/ADT/Twine.h"
+#include "llvm/MC/MCCodeEmitter.h"
 #include "llvm/MC/MCContext.h"
 #include "llvm/MC/MCExpr.h"
 #include "llvm/MC/MCInst.h"
@@ -102,6 +103,8 @@ struct PPCOperand;
 
 class PPCAsmParser : public MCTargetAsmParser {
   const bool IsPPC64;
+  // Encodes Book E instructions to check whether VLE code may use them.
+  std::unique_ptr<MCCodeEmitter> CodeEmitter;
 
   void Warning(SMLoc L, const Twine &Msg) { getParser().Warning(L, Msg); }
 
@@ -133,6 +136,9 @@ class PPCAsmParser : public MCTargetAsmParser {
 
   void processInstruction(MCInst &Inst, const OperandVector &Ops);
 
+  bool isAvailableInVLE(const MCInst &Inst);
+  unsigned checkTargetMatchPredicate(MCInst &Inst) override;
+
   /// @name Auto-generated Match Functions
   /// {
 
@@ -141,6 +147,9 @@ class PPCAsmParser : public MCTargetAsmParser {
 
   /// }
 
+  enum PPCMatchResultTy {
+    Match_NotAvailableInVLE = FIRST_TARGET_MATCH_RESULT_TY,
+  };
 
 public:
   PPCAsmParser(const MCSubtargetInfo &STI, MCAsmParser &,
@@ -351,9 +360,13 @@ public:
   }
 
   bool isToken() const override { return Kind == Token; }
-  bool isImm() const override {
-    return Kind == Immediate || Kind == Expression;
-  }
+  // The generic immediate class (plain Operand<i32>, as in the SPR field of
+  // mtspr) is encoded by PPCMCCodeEmitter::getMachineOpValue, which has no
+  // fixup, so a symbol there ("mtspr CTR, 1") is an invalid operand rather
+  // than an encoder abort.
+  bool isImm() const override { return Kind == Immediate; }
+  // The symbol of a TLS call, encoded as a fixup by getTLSCallEncoding.
+  bool isTLSCallSym() const { return Kind == Expression; }
 
   template <uint64_t N> bool isUImm() const {
     return Kind == Immediate && isUInt<N>(getImm());
@@ -361,9 +374,18 @@ public:
   template <uint64_t N> bool isSImm() const {
     return Kind == Immediate && isInt<N>(getImm());
   }
+  bool isU5ImmX2() const { return isUImm<5>() && (getImm() & 1) == 0; }
   bool isU6ImmX2() const { return isUImm<6>() && (getImm() & 1) == 0; }
+  bool isU6ImmX4() const { return isUImm<6>() && (getImm() & 3) == 0; }
   bool isU7ImmX4() const { return isUImm<7>() && (getImm() & 3) == 0; }
   bool isU8ImmX8() const { return isUImm<8>() && (getImm() & 7) == 0; }
+  // SPE2 update-form displacements and the evxtrd offset, which must not
+  // be 0 (SPE2PIM 3.2.2, p. 3-957).
+  bool isU3ImmNZ() const { return isUImm<3>() && getImm() != 0; }
+  bool isU5ImmNZ() const { return isUImm<5>() && getImm() != 0; }
+  bool isU6ImmX2NZ() const { return isU6ImmX2() && getImm() != 0; }
+  bool isU7ImmX4NZ() const { return isU7ImmX4() && getImm() != 0; }
+  bool isU8ImmX8NZ() const { return isU8ImmX8() && getImm() != 0; }
 
   bool isU16Imm() const { return isExtImm<16>(/*Signed*/ false, 1); }
   bool isS16Imm() const { return isExtImm<16>(/*Signed*/ true, 1); }
@@ -414,6 +436,7 @@ public:
                                   (getImm() & 3) == 0); }
   bool isImmZero() const { return Kind == Immediate && getImm() == 0; }
   bool isRegNumber() const { return Kind == Immediate && isUInt<5>(getImm()); }
+  bool isRegNumberNZ() const { return isRegNumber() && getImm() != 0; }
   bool isACCRegNumber() const {
     return Kind == Immediate && isUInt<3>(getImm());
   }
@@ -446,6 +469,38 @@ public:
 
   bool isEvenRegNumber() const { return isRegNumber() && (getImm() & 1) == 0; }
 
+  // GPRs that the 16-bit VLE formats can name (VLEPEM Table A-1): RX, RY and
+  // RZ name GPR0-GPR7 and GPR24-GPR31, ARX and ARY name GPR8-GPR23.
+  // Implements: SRS034
+  bool isVLEGPRNumber() const {
+    return isRegNumber() && (getImm() < 8 || getImm() >= 24);
+  }
+  bool isVLEAltGPRNumber() const {
+    return isRegNumber() && getImm() >= 8 && getImm() < 24;
+  }
+  // BI32 names a bit of CR0-CR3 and BI16 a bit of CR0 (VLEPEM 2.3.2).
+  bool isVLECRBitNumber() const { return isCRBitNumber() && getCRBit() < 16; }
+  bool isVLECR0BitNumber() const { return isCRBitNumber() && getCRBit() < 4; }
+  // BD8, BD15 and BD24 hold signed halfword displacements (VLEPEM Table 3-2).
+  template <unsigned Width> bool isVLEBranchTarget() const {
+    if (Kind == Expression)
+      return true;
+    return Kind == Immediate && (getImm() & 1) == 0 &&
+           isInt<Width + 1>(getImm());
+  }
+  // BF32 and BI32 name CR0-CR3 (VLEPEM 2.3.1.1, Table A-1).
+  bool isVLECCRegNumber() const { return isCCRegNumber() && getCCReg() < 4; }
+  // An SCI8 operand is a 32-bit value that F, SCL and UI8 can represent
+  // (VLEPEM Table 3-2).
+  bool isVLESCI8() const {
+    return Kind == Immediate && (isInt<32>(getImm()) || isUInt<32>(getImm())) &&
+           PPC::encodeVLESCI8(getImm()).has_value();
+  }
+  // OIM5 is an immediate in the range 1-32 (VLEPEM Table 3-2).
+  bool isVLEOImm5() const {
+    return Kind == Immediate && getImm() >= 1 && getImm() <= 32;
+  }
+
   bool isCRBitMask() const {
     return Kind == Immediate && isUInt<8>(getImm()) &&
            llvm::has_single_bit<uint32_t>(getImm());
@@ -461,6 +516,14 @@ public:
   void addRegGPRCOperands(MCInst &Inst, unsigned N) const {
     assert(N == 1 && "Invalid number of operands!");
     Inst.addOperand(MCOperand::createReg(RRegs[getRegNum()]));
+  }
+
+  void addRegVLEGPRCOperands(MCInst &Inst, unsigned N) const {
+    addRegGPRCOperands(Inst, N);
+  }
+
+  void addRegVLEAltGPRCOperands(MCInst &Inst, unsigned N) const {
+    addRegGPRCOperands(Inst, N);
   }
 
   void addRegGPRC_NOR0Operands(MCInst &Inst, unsigned N) const {
@@ -547,6 +610,10 @@ public:
     Inst.addOperand(MCOperand::createReg(SPERegs[getRegNum()]));
   }
 
+  void addRegSPERC_NOR0Operands(MCInst &Inst, unsigned N) const {
+    addRegSPERCOperands(Inst, N);
+  }
+
   void addRegACCRCOperands(MCInst &Inst, unsigned N) const {
     assert(N == 1 && "Invalid number of operands!");
     Inst.addOperand(MCOperand::createReg(ACCRegs[getACCReg()]));
@@ -600,6 +667,10 @@ public:
   void addRegCRRCOperands(MCInst &Inst, unsigned N) const {
     assert(N == 1 && "Invalid number of operands!");
     Inst.addOperand(MCOperand::createReg(CRRegs[getCCReg()]));
+  }
+
+  void addRegVLECRRCOperands(MCInst &Inst, unsigned N) const {
+    addRegCRRCOperands(Inst, N);
   }
 
   void addCRBitMaskOperands(MCInst &Inst, unsigned N) const {
@@ -656,6 +727,14 @@ public:
     // Create an MCOperand using the static helper function.
     MCOperand Op = MCOperand::createExpr(getExpr());
     addNegOperand(Inst, Op, Ctx);
+  }
+
+  void addVLEBranchTargetOperands(MCInst &Inst, unsigned N) const {
+    assert(N == 1 && "Invalid number of operands!");
+    if (Kind == Immediate)
+      Inst.addOperand(MCOperand::createImm(getImm() / 2));
+    else
+      Inst.addOperand(MCOperand::createExpr(getExpr()));
   }
 
   void addBranchTargetOperands(MCInst &Inst, unsigned N) const {
@@ -977,6 +1056,119 @@ void PPCAsmParser::processInstruction(MCInst &Inst,
     Inst = TmpInst;
     break;
   }
+  // VLE simplified mnemonics (VLEPIM Rev. 1, Appendix A and Table A-23).
+  case PPC::E_ROTRWI:
+  case PPC::E_CLRRWI:
+  case PPC::E_EXTLWI:
+  case PPC::E_EXTRWI:
+  case PPC::E_CLRLSLWI: {
+    // e_rlwinm rA, rS, SH, MB, ME.
+    int64_t X = Inst.getOperand(2).getImm();
+    int64_t Y = Opcode == PPC::E_ROTRWI || Opcode == PPC::E_CLRRWI
+                    ? 0
+                    : Inst.getOperand(3).getImm();
+    int64_t SH, MB, ME;
+    switch (Opcode) {
+    case PPC::E_ROTRWI: // e_rotrwi rA,rS,n: e_rlwinm rA,rS,32-n,0,31
+      SH = 32 - X, MB = 0, ME = 31;
+      break;
+    case PPC::E_CLRRWI: // e_clrrwi rA,rS,n: e_rlwinm rA,rS,0,0,31-n
+      SH = 0, MB = 0, ME = 31 - X;
+      break;
+    case PPC::E_EXTLWI: // e_extlwi rA,rS,n,b: e_rlwinm rA,rS,b,0,n-1
+      SH = Y, MB = 0, ME = X - 1;
+      break;
+    case PPC::E_EXTRWI: // e_extrwi rA,rS,n,b: e_rlwinm rA,rS,b+n,32-n,31
+      SH = Y + X, MB = 32 - X, ME = 31;
+      break;
+    default: // e_clrlslwi rA,rS,b,n: e_rlwinm rA,rS,n,b-n,31-n
+      SH = Y, MB = X - Y, ME = 31 - Y;
+      break;
+    }
+    MCInst TmpInst;
+    TmpInst.setOpcode(PPC::E_RLWINM);
+    TmpInst.addOperand(Inst.getOperand(0));
+    TmpInst.addOperand(Inst.getOperand(1));
+    TmpInst.addOperand(MCOperand::createImm(SH & 31));
+    TmpInst.addOperand(MCOperand::createImm(MB & 31));
+    TmpInst.addOperand(MCOperand::createImm(ME & 31));
+    Inst = TmpInst;
+    break;
+  }
+  case PPC::E_INSLWI:
+  case PPC::E_INSRWI: {
+    // e_inslwi rA,rS,n,b: e_rlwimi rA,rS,32-b,b,b+n-1
+    // e_insrwi rA,rS,n,b: e_rlwimi rA,rS,32-(b+n),b,b+n-1
+    int64_t N = Inst.getOperand(2).getImm();
+    int64_t B = Inst.getOperand(3).getImm();
+    int64_t SH = Opcode == PPC::E_INSLWI ? 32 - B : 32 - (B + N);
+    MCInst TmpInst;
+    TmpInst.setOpcode(PPC::E_RLWIMI);
+    TmpInst.addOperand(Inst.getOperand(0));
+    TmpInst.addOperand(Inst.getOperand(0));
+    TmpInst.addOperand(Inst.getOperand(1));
+    TmpInst.addOperand(MCOperand::createImm(SH & 31));
+    TmpInst.addOperand(MCOperand::createImm(B));
+    TmpInst.addOperand(MCOperand::createImm(B + N - 1));
+    Inst = TmpInst;
+    break;
+  }
+  case PPC::E_SUB16I:
+  case PPC::E_SUBI:
+  case PPC::E_SUBIC:
+  case PPC::E_SUBIC_rec: {
+    // The add immediate instruction with the value negated (VLEPIM A.2.1).
+    MCInst TmpInst;
+    TmpInst.setOpcode(Opcode == PPC::E_SUB16I  ? PPC::E_ADD16I
+                      : Opcode == PPC::E_SUBI  ? PPC::E_ADDI
+                      : Opcode == PPC::E_SUBIC ? PPC::E_ADDIC
+                                               : PPC::E_ADDIC_rec);
+    TmpInst.addOperand(Inst.getOperand(0));
+    TmpInst.addOperand(Inst.getOperand(1));
+    addNegOperand(TmpInst, Inst.getOperand(2), getContext());
+    Inst = TmpInst;
+    break;
+  }
+  case PPC::E_SUB2I_rec:
+  case PPC::E_SUB2IS: {
+    MCInst TmpInst;
+    TmpInst.setOpcode(Opcode == PPC::E_SUB2I_rec ? PPC::E_ADD2I_rec
+                                                 : PPC::E_ADD2IS);
+    TmpInst.addOperand(Inst.getOperand(0));
+    TmpInst.addOperand(Inst.getOperand(0));
+    addNegOperand(TmpInst, Inst.getOperand(1), getContext());
+    Inst = TmpInst;
+    break;
+  }
+  case PPC::E_CMPWI:
+  case PPC::E_CMPLWI: {
+    // CR0 uses e_cmp16i and e_cmpl16i, the other fields e_cmpi and e_cmpli
+    // (VLEPIM A.6, Table A-18).
+    MCInst TmpInst;
+    bool IsSigned = Opcode == PPC::E_CMPWI;
+    if (Inst.getOperand(0).getReg() == PPC::CR0) {
+      TmpInst.setOpcode(IsSigned ? PPC::E_CMP16I : PPC::E_CMPL16I);
+    } else {
+      TmpInst.setOpcode(IsSigned ? PPC::E_CMPI : PPC::E_CMPLI);
+      TmpInst.addOperand(Inst.getOperand(0));
+    }
+    TmpInst.addOperand(Inst.getOperand(1));
+    TmpInst.addOperand(Inst.getOperand(2));
+    Inst = TmpInst;
+    break;
+  }
+  case PPC::E_LA: {
+    // e_la rD,d(rA): e_add16i rD,rA,d (VLEPIM A.9.2). e_add16i reads r0, not
+    // 0, when rA is 0.
+    MCInst TmpInst;
+    TmpInst.setOpcode(PPC::E_ADD16I);
+    TmpInst.addOperand(Inst.getOperand(0));
+    MCRegister RA = Inst.getOperand(2).getReg();
+    TmpInst.addOperand(MCOperand::createReg(RA == PPC::ZERO ? PPC::R0 : RA));
+    TmpInst.addOperand(Inst.getOperand(1));
+    Inst = TmpInst;
+    break;
+  }
   case PPC::EXTLWI:
   case PPC::EXTLWI_rec: {
     MCInst TmpInst;
@@ -1280,14 +1472,74 @@ static std::string PPCMnemonicSpellCheck(StringRef S, const FeatureBitset &FBS,
 // is expected by the instruction. Returns true if the memory operand syntax is
 // valid; otherwise, returns false.
 static bool validateMemOp(const OperandVector &Operands, bool isMemriOp) {
+  // The base register is the fourth parsed operand ("lwz 3, 0(4)"), or the
+  // third when D(RA) is the only operand (VLE "e_lmvgprw 0(1)").
+  size_t BaseIdx = Operands.size() == 3 ? 2 : 3;
   for (size_t idx = 0; idx < Operands.size(); ++idx) {
     const PPCOperand &Op = static_cast<const PPCOperand &>(*Operands[idx]);
-    if (Op.isMemOpBase() != (idx == 3 && isMemriOp))
+    if (Op.isMemOpBase() != (idx == BaseIdx && isMemriOp))
       return false;
   }
   return true;
 }
 
+// In VLE code, an instruction must be a VLE instruction or a Book E
+// instruction whose encoding VLE keeps (VLEPEM 2.2.1 and Table B-3). As with
+// GNU as -mvle, the others are rejected.
+// Implements: SRS035
+bool PPCAsmParser::isAvailableInVLE(const MCInst &Inst) {
+  if (!CodeEmitter)
+    CodeEmitter.reset(createPPCMCCodeEmitter(MII, getContext()));
+  return PPC::isAvailableInVLE(Inst, MII, *CodeEmitter, getSTI());
+}
+
+// Operand constraints of the VLE simplified mnemonics that the operand classes
+// cannot express (VLEPIM Rev. 1, Table A-23, A.2.1 and A.6).
+static bool isValidVLEPseudo(const MCInst &Inst) {
+  auto Imm = [&](unsigned I) { return Inst.getOperand(I).getImm(); };
+  auto IsConst = [&](unsigned I) { return Inst.getOperand(I).isImm(); };
+  switch (Inst.getOpcode()) {
+  default:
+    return true;
+  case PPC::E_EXTLWI: // n > 0
+    return Imm(2) > 0;
+  case PPC::E_EXTRWI: // n > 0, and the field ends within the word
+  case PPC::E_INSLWI:
+  case PPC::E_INSRWI:
+    return Imm(2) > 0 && Imm(2) + Imm(3) <= 32;
+  case PPC::E_CLRLSLWI: // n <= b
+    return Imm(3) <= Imm(2);
+  case PPC::E_SUB16I:
+    return !IsConst(2) || isInt<16>(-Imm(2));
+  case PPC::E_SUB2I_rec:
+  case PPC::E_SUB2IS:
+    return !IsConst(1) || isInt<16>(-Imm(1));
+  case PPC::E_SUBI:
+  case PPC::E_SUBIC:
+  case PPC::E_SUBIC_rec:
+    // The negated value must have an SCI8 encoding (VLEPEM Table 3-2).
+    return IsConst(2) && PPC::encodeVLESCI8(-Imm(2)).has_value();
+  case PPC::E_CMPWI:
+  case PPC::E_CMPLWI: {
+    bool IsSigned = Inst.getOpcode() == PPC::E_CMPWI;
+    if (Inst.getOperand(0).getReg() == PPC::CR0)
+      return !IsConst(2) || (IsSigned ? isInt<16>(Imm(2)) : isUInt<16>(Imm(2)));
+    return IsConst(2) && PPC::encodeVLESCI8(Imm(2)).has_value();
+  }
+  }
+}
+
+// Implements: SRS035
+unsigned PPCAsmParser::checkTargetMatchPredicate(MCInst &Inst) {
+  if (!isValidVLEPseudo(Inst))
+    return Match_InvalidOperand;
+  if (getSTI().hasFeature(PPC::FeatureVLE) && !isAvailableInVLE(Inst))
+    return Match_NotAvailableInVLE;
+  return Match_Success;
+}
+
+// Implements: SRS031
+// Implements: SRS033
 bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
                                            OperandVector &Operands,
                                            MCStreamer &Out, uint64_t &ErrorInfo,
@@ -1301,11 +1553,15 @@ bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
       return Error(IDLoc, "invalid operand for instruction");
     // Post-process instructions (typically extended mnemonics)
     processInstruction(Inst, Operands);
+    if (getSTI().hasFeature(PPC::FeatureVLE) && !isAvailableInVLE(Inst))
+      return Error(IDLoc, "instruction is not available in VLE code");
     Inst.setLoc(IDLoc);
     Out.emitInstruction(Inst, getSTI());
     return false;
   case Match_MissingFeature:
     return Error(IDLoc, "instruction use requires an option to be enabled");
+  case Match_NotAvailableInVLE:
+    return Error(IDLoc, "instruction is not available in VLE code");
   case Match_MnemonicFail: {
     FeatureBitset FBS = ComputeAvailableFeatures(getSTI().getFeatureBits());
     std::string Suggestion = PPCMnemonicSpellCheck(
@@ -1602,14 +1858,20 @@ bool PPCAsmParser::parseInstruction(ParseInstructionInfo &Info, StringRef Name,
                                     SMLoc NameLoc, OperandVector &Operands) {
   // The first operand is the token for the instruction name.
   // If the next character is a '+' or '-', we need to add it to the
-  // instruction name, to match what TableGen is doing.
+  // instruction name, to match what TableGen is doing. Only a sign written
+  // right after the mnemonic is a branch hint ("beq+"); after a space it
+  // starts an operand, as in "e_stmvgprw -8(1)".
+  auto IsHintSuffix = [&] {
+    return getTok().getLoc().getPointer() ==
+           NameLoc.getPointer() + Name.size();
+  };
   std::string NewOpcode;
-  if (parseOptionalToken(AsmToken::Plus)) {
+  if (IsHintSuffix() && parseOptionalToken(AsmToken::Plus)) {
     NewOpcode = std::string(Name);
     NewOpcode += '+';
     Name = NewOpcode;
   }
-  if (parseOptionalToken(AsmToken::Minus)) {
+  if (IsHintSuffix() && parseOptionalToken(AsmToken::Minus)) {
     NewOpcode = std::string(Name);
     NewOpcode += '-';
     Name = NewOpcode;

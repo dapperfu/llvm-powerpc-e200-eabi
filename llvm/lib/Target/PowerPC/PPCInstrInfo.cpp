@@ -2136,6 +2136,16 @@ bool PPCInstrInfo::foldImmediate(MachineInstr &UseMI, MachineInstr &DefMI,
   return Changed;
 }
 
+// Implements: SRS073
+bool PPCInstrInfo::isPredicable(const MachineInstr &MI) const {
+  // The predicable instructions are branches to LR and CTR, whose VLE forms
+  // se_blr and se_bctr are unconditional (VLE Programming Environments
+  // Manual, Rev. 0, 2.3.2 and Table B-3).
+  if (Subtarget.hasVLE())
+    return false;
+  return TargetInstrInfo::isPredicable(MI);
+}
+
 static bool MBBDefinesCTR(MachineBasicBlock &MBB) {
   for (MachineInstr &MI : MBB)
     if (MI.definesRegister(PPC::CTR, /*TRI=*/nullptr) ||
@@ -3060,6 +3070,7 @@ PPCInstrInfo::getSerializableDirectMachineOperandTargetFlags() const {
       {MO_TPREL_PCREL_FLAG, "ppc-tprel-pcrel"},
       {MO_TLS_PCREL_FLAG, "ppc-tls-pcrel"},
       {MO_GOT_PCREL_FLAG, "ppc-got-pcrel"},
+      {MO_SDA21, "ppc-sda21"},
   };
   return ArrayRef(TargetFlags);
 }
@@ -3141,6 +3152,23 @@ bool PPCInstrInfo::expandPostRAPseudo(MachineInstr &MI) const {
   auto DL = MI.getDebugLoc();
 
   switch (MI.getOpcode()) {
+  case PPC::SPE_CRBIT: {
+    // rD = CR bit 4 * crN + Bit as 0 or 1: copy the field into rD (mfocrf
+    // leaves it in place), rotate that bit to bit 31 and clear the rest.
+    Register Dst = MI.getOperand(0).getReg();
+    const MachineOperand &CR = MI.getOperand(1);
+    unsigned Bit = 4 * getRegisterInfo().getEncodingValue(CR.getReg()) +
+                   MI.getOperand(2).getImm();
+    BuildMI(MBB, MI, DL, get(PPC::MFOCRF), Dst)
+        .addReg(CR.getReg(), getKillRegState(CR.isKill()));
+    BuildMI(MBB, MI, DL, get(PPC::RLWINM), Dst)
+        .addReg(Dst, RegState::Kill)
+        .addImm((Bit + 1) % 32)
+        .addImm(31)
+        .addImm(31);
+    MI.eraseFromParent();
+    return true;
+  }
   case PPC::BUILD_UACC: {
     MCRegister ACC = MI.getOperand(0).getReg();
     MCRegister UACC = MI.getOperand(1).getReg();
@@ -3299,13 +3327,15 @@ bool PPCInstrInfo::expandPostRAPseudo(MachineInstr &MI) const {
 
     // FIXME: Maybe we can expand it in 'PowerPC Expand Atomic' pass.
   case PPC::CFENCE:
-  case PPC::CFENCE8: {
+  case PPC::CFENCE8:
+  case PPC::CFENCE_VLE: {
     auto Val = MI.getOperand(0).getReg();
     unsigned CmpOp = Subtarget.isPPC64() ? PPC::CMPD : PPC::CMPW;
-    BuildMI(MBB, MI, DL, get(CmpOp), PPC::CR7).addReg(Val).addReg(Val);
+    Register CR = MI.getOpcode() == PPC::CFENCE_VLE ? PPC::CR0 : PPC::CR7;
+    BuildMI(MBB, MI, DL, get(CmpOp), CR).addReg(Val).addReg(Val);
     BuildMI(MBB, MI, DL, get(PPC::CTRL_DEP))
         .addImm(PPC::PRED_NE_MINUS)
-        .addReg(PPC::CR7)
+        .addReg(CR)
         .addImm(1);
     MI.setDesc(get(PPC::ISYNC));
     MI.removeOperand(1);
@@ -4423,6 +4453,35 @@ bool PPCInstrInfo::instrHasImmForm(unsigned Opc, bool IsVFReg,
       break;
     }
     break;
+  }
+
+  // In VLE code, the update forms become D8-form instructions with an 8-bit
+  // displacement (VLE Programming Environments Manual, Rev. 0, ch. 3). The VLE
+  // forms of the compares and of addic and subfic hold only an SCI8 immediate,
+  // or a 16-bit one for CR0, so once registers are allocated they cannot
+  // always be converted; before then PPCVLEPrepare rewrites them.
+  if (Subtarget.hasVLE()) {
+    switch (III.ImmOpcode) {
+    case PPC::LBZU:
+    case PPC::LHZU:
+    case PPC::LHAU:
+    case PPC::LWZU:
+    case PPC::STBU:
+    case PPC::STHU:
+    case PPC::STWU:
+      III.ImmWidth = 8;
+      break;
+    case PPC::CMPWI:
+    case PPC::CMPLWI:
+    case PPC::ADDIC:
+    case PPC::ADDIC_rec:
+    case PPC::SUBFIC:
+      if (PostRA)
+        return false;
+      break;
+    default:
+      break;
+    }
   }
   return true;
 }

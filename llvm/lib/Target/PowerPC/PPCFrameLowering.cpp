@@ -518,6 +518,19 @@ PPCFrameLowering::findScratchRegister(MachineBasicBlock *MBB,
   return true;
 }
 
+/// Return true if the prologue cannot allocate a frame of \p NegFrameSize
+/// (negative) bytes with the immediate store-with-update form, so it uses the
+/// indexed form with the size in a register. stwu and stdu take a 16-bit
+/// displacement; VLE's e_stwu takes an 8-bit one (VLE Programming
+/// Environments Manual, Rev. 0, D8 form).
+// Implements: SRS093
+static bool isLargeFrameUpdate(const PPCSubtarget &Subtarget,
+                               int64_t NegFrameSize) {
+  if (Subtarget.hasVLE())
+    return !isInt<8>(NegFrameSize);
+  return !isInt<16>(NegFrameSize);
+}
+
 // We need a scratch register for spilling LR and for spilling CR. By default,
 // we use two scratch registers to hide latency. However, if only one scratch
 // register is available, we can adjust for that by not overlapping the spill
@@ -532,7 +545,7 @@ PPCFrameLowering::twoUniqueScratchRegsRequired(MachineBasicBlock *MBB) const {
   bool HasBP = RegInfo->hasBasePointer(MF);
   unsigned FrameSize = determineFrameLayout(MF);
   int NegFrameSize = -FrameSize;
-  bool IsLargeFrame = !isInt<16>(NegFrameSize);
+  bool IsLargeFrame = isLargeFrameUpdate(Subtarget, NegFrameSize);
   MachineFrameInfo &MFI = MF.getFrameInfo();
   Align MaxAlign = MFI.getMaxAlign();
   bool HasRedZone = Subtarget.isPPC64() || !Subtarget.isSVR4ABI();
@@ -720,7 +733,8 @@ void PPCFrameLowering::emitPrologue(MachineFunction &MF,
 
   // Frames of 32KB & larger require special handling because they cannot be
   // indexed into with a simple STDU/STWU/STD/STW immediate offset operand.
-  bool isLargeFrame = !isInt<16>(NegFrameSize);
+  // In VLE code, so do frames of 128 bytes and larger.
+  bool isLargeFrame = isLargeFrameUpdate(Subtarget, NegFrameSize);
 
   // Check if we can move the stack update instruction (stdu) down the prologue
   // past the callee saves. Hopefully this will avoid the situation where the
@@ -1229,6 +1243,7 @@ void PPCFrameLowering::emitPrologue(MachineFunction &MF,
   }
 }
 
+// Implements: SRS090
 void PPCFrameLowering::inlineStackProbe(MachineFunction &MF,
                                         MachineBasicBlock &PrologMBB) const {
   bool isPPC64 = Subtarget.isPPC64();
@@ -1282,7 +1297,9 @@ void PPCFrameLowering::inlineStackProbe(MachineFunction &MF,
         .addCFIIndex(CFIIndex);
   };
   // Subroutine to determine if we can use the Imm as part of d-form.
-  auto CanUseDForm = [](int64_t Imm) { return isInt<16>(Imm) && Imm % 4 == 0; };
+  auto CanUseDForm = [&](int64_t Imm) {
+    return !isLargeFrameUpdate(Subtarget, Imm) && Imm % 4 == 0;
+  };
   // Subroutine to materialize the Imm into TempReg.
   auto MaterializeImm = [&](MachineBasicBlock &MBB,
                             MachineBasicBlock::iterator MBBI, int64_t Imm,
@@ -1360,7 +1377,11 @@ void PPCFrameLowering::inlineStackProbe(MachineFunction &MF,
     // FIXME: We only support NegProbeSize materializable by DForm currently.
     // When HasBP && HasRedzone, we can use xform if we have an additional idle
     // register.
-    NegProbeSize = std::max(NegProbeSize, -((int64_t)1 << 15));
+    // In VLE code the D form is e_stwu with an 8-bit displacement, so probe
+    // at most every 128 bytes there.
+    NegProbeSize =
+        std::max(NegProbeSize,
+                 Subtarget.hasVLE() ? -((int64_t)1 << 7) : -((int64_t)1 << 15));
     assert(isInt<16>(NegProbeSize) &&
            "NegProbeSize should be materializable by DForm");
     Register CRReg = PPC::CR0;

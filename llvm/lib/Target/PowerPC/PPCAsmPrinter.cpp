@@ -26,6 +26,7 @@
 #include "PPCSubtarget.h"
 #include "PPCTargetMachine.h"
 #include "TargetInfo/PowerPCTargetInfo.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SetVector.h"
 #include "llvm/ADT/Statistic.h"
@@ -44,11 +45,13 @@
 #include "llvm/CodeGen/StackMaps.h"
 #include "llvm/CodeGen/TargetLoweringObjectFileImpl.h"
 #include "llvm/IR/DataLayout.h"
+#include "llvm/IR/DiagnosticInfo.h"
 #include "llvm/IR/GlobalValue.h"
 #include "llvm/IR/GlobalVariable.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/PatternMatch.h"
 #include "llvm/MC/MCAsmInfo.h"
+#include "llvm/MC/MCCodeEmitter.h"
 #include "llvm/MC/MCContext.h"
 #include "llvm/MC/MCDirectives.h"
 #include "llvm/MC/MCExpr.h"
@@ -80,6 +83,7 @@
 #include <cstdint>
 #include <memory>
 #include <new>
+#include <optional>
 
 using namespace llvm;
 using namespace llvm::XCOFF;
@@ -152,6 +156,9 @@ protected:
   // non-TOC-based local-exec variables.
   MapVector<const GlobalValue *, uint64_t> TLSVarsToAddressMapping;
 
+  /// Encodes Book E instructions for the VLE check in EmitToStreamer.
+  std::unique_ptr<MCCodeEmitter> VLECodeEmitter;
+
 public:
   explicit PPCAsmPrinter(TargetMachine &TM,
                          std::unique_ptr<MCStreamer> Streamer, char &ID)
@@ -175,12 +182,28 @@ public:
   bool doInitialization(Module &M) override {
     if (!TOC.empty())
       TOC.clear();
+    ModuleHasVLE.reset();
+    SectionIsVLE.clear();
     return AsmPrinter::doInitialization(M);
   }
 
   const MCExpr *symbolWithSpecifier(const MCSymbol *S,
                                     PPCMCExpr::Specifier Kind);
   void emitInstruction(const MachineInstr *MI) override;
+
+  /// Whether the module has a VLE function; computed on first use.
+  std::optional<bool> ModuleHasVLE;
+  /// Whether each code section so far holds VLE code.
+  DenseMap<const MCSection *, bool> SectionIsVLE;
+
+  /// Mark the section of \p MF as holding VLE code (SHF_PPC_VLE) if it does,
+  /// and diagnose a section that would hold both VLE and non-VLE code.
+  void markVLESection(const MachineFunction &MF);
+
+  /// Emit \p Inst. In VLE code, first check that it is a VLE instruction or
+  /// a Book E instruction that VLE keeps, so that code generation never puts
+  /// a Book E-only instruction into a VLE section (VLEPEM 2.2.1).
+  void EmitToStreamer(MCStreamer &S, const MCInst &Inst);
 
   /// This function is for PrintAsmOperand and PrintAsmMemoryOperand,
   /// invoked by EmitMSInlineAsmStr and EmitGCCInlineAsmStr only.
@@ -201,6 +224,7 @@ public:
                                            int64_t Offset);
   bool runOnMachineFunction(MachineFunction &MF) override {
     Subtarget = &MF.getSubtarget<PPCSubtarget>();
+    markVLESection(MF);
     bool Changed = AsmPrinter::runOnMachineFunction(MF);
     emitXRayTable();
     return Changed;
@@ -815,6 +839,60 @@ const MCExpr *PPCAsmPrinter::symbolWithSpecifier(const MCSymbol *S,
   return MCSymbolRefExpr::create(S, Spec, OutContext);
 }
 
+// Sections that hold VLE code are marked SHF_PPC_VLE (VLEPIM Rev. 1, 2.2.2).
+// The ELF streamer marks a section when it receives an instruction, which is
+// too late for the section directive of assembly output. Mark the function's
+// section before AsmPrinter switches to it, so the directive carries the flag
+// ("axv", as GCC prints it) and reassembling it does not change the flags.
+//
+// SHF_PPC_VLE applies to the whole section, so VLE and non-VLE code must not
+// share one. PPC64LinuxTargetObjectFile gives a function whose VLE mode
+// differs from the module's its own section; an explicit section attribute
+// can still put both kinds of function in one section, which is an error.
+// Implements: IRS017
+void PPCAsmPrinter::markVLESection(const MachineFunction &MF) {
+  if (MF.front().isBeginSection())
+    return;
+  if (!TM.getTargetTriple().isOSBinFormatELF())
+    return;
+  const Function &F = MF.getFunction();
+  if (!ModuleHasVLE)
+    ModuleHasVLE = any_of(*F.getParent(), [&](const Function &G) {
+      return !G.isDeclaration() &&
+             static_cast<const PPCSubtarget *>(TM.getSubtargetImpl(G))
+                 ->hasVLE();
+    });
+  if (!*ModuleHasVLE)
+    return;
+  auto *Sec = static_cast<MCSectionELF *>(
+      getObjFileLowering().SectionForGlobal(&F, TM));
+  bool IsVLE = Subtarget->hasVLE();
+  auto [It, Inserted] = SectionIsVLE.try_emplace(Sec, IsVLE);
+  if (!Inserted && It->second != IsVLE)
+    F.getContext().diagnose(DiagnosticInfoUnsupported(
+        F,
+        Twine("section '") + Sec->getName() + "' would hold both VLE and " +
+            "non-VLE code; a section is either VLE or not (SHF_PPC_VLE)",
+        DiagnosticLocation(F.getSubprogram())));
+  if (IsVLE)
+    Sec->setFlags(Sec->getFlags() | ELF::SHF_PPC_VLE);
+}
+
+// Implements: SRS154
+void PPCAsmPrinter::EmitToStreamer(MCStreamer &S, const MCInst &Inst) {
+  if (Subtarget && Subtarget->hasVLE()) {
+    const MCInstrInfo &MII = *TM.getMCInstrInfo();
+    if (!VLECodeEmitter)
+      VLECodeEmitter.reset(createPPCMCCodeEmitter(MII, OutContext));
+    if (!PPC::isAvailableInVLE(Inst, MII, *VLECodeEmitter, *Subtarget))
+      OutContext.reportError(
+          SMLoc(), "instruction " + MII.getName(Inst.getOpcode()) +
+                       (MF ? " in function " + MF->getName() : Twine()) +
+                       " is not available in VLE code");
+  }
+  AsmPrinter::EmitToStreamer(S, Inst);
+}
+
 /// EmitInstruction -- Print out a single PowerPC MI in Darwin syntax to
 /// the current output stream.
 ///
@@ -972,12 +1050,14 @@ void PPCAsmPrinter::emitInstruction(const MachineInstr *MI) {
     // L1$pb:
     MCSymbol *PICBase = MF->getPICBaseSymbol();
 
-    // Emit 'bcl 20,31,.+4' so the link stack is not corrupted.
-    EmitToStreamer(*OutStreamer,
-                   MCInstBuilder(PPC::BCLalways)
-                       // FIXME: We would like an efficient form for this, so we
-                       // don't have to do a lot of extra uniquing.
-                       .addExpr(MCSymbolRefExpr::create(PICBase, OutContext)));
+    // Emit 'bcl 20,31,.+4' so the link stack is not corrupted. VLE has no
+    // bcl; e_bl is its branch and link (VLEPEM 2.3.2).
+    EmitToStreamer(
+        *OutStreamer,
+        MCInstBuilder(Subtarget->hasVLE() ? PPC::E_BL : PPC::BCLalways)
+            // FIXME: We would like an efficient form for this, so we
+            // don't have to do a lot of extra uniquing.
+            .addExpr(MCSymbolRefExpr::create(PICBase, OutContext)));
 
     // Emit the label.
     OutStreamer->emitLabel(PICBase);
@@ -1673,12 +1753,16 @@ void PPCAsmPrinter::emitInstruction(const MachineInstr *MI) {
     break;
   }
   case PPC::PseudoEIEIO: {
-    EmitToStreamer(
-        *OutStreamer,
-        MCInstBuilder(PPC::ORI).addReg(PPC::X2).addReg(PPC::X2).addImm(0));
-    EmitToStreamer(
-        *OutStreamer,
-        MCInstBuilder(PPC::ORI).addReg(PPC::X2).addReg(PPC::X2).addImm(0));
+    // In VLE code, ori 2,2,0 is e_ori 2,2,0 (VLEPEM ch. 3).
+    MCInst Ori =
+        Subtarget->hasVLE()
+            ? MCInstBuilder(PPC::E_ORI)
+                  .addReg(PPC::R2)
+                  .addReg(PPC::R2)
+                  .addImm(0)
+            : MCInstBuilder(PPC::ORI).addReg(PPC::X2).addReg(PPC::X2).addImm(0);
+    EmitToStreamer(*OutStreamer, Ori);
+    EmitToStreamer(*OutStreamer, Ori);
     EmitToStreamer(*OutStreamer, MCInstBuilder(PPC::EnforceIEIO));
     return;
   }

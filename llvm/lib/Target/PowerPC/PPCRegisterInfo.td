@@ -312,6 +312,8 @@ def GPRC32 : PPCNonAllocatableRegisterClass<[i32,f32], 32,
 /// Register classes
 // Allocate volatiles first
 // then nonvolatiles in reverse order since stmw/lmw save from rN to r31
+// Implements: SRS012
+// Implements: SRS098
 def GPRC : PPCGPRRegisterClass<[i32,f32], 32,
              (add (sequence "R%u", 2, 12),
                   (sequence "R%u", 30, 13),
@@ -323,7 +325,15 @@ def GPRC : PPCGPRRegisterClass<[i32,f32], 32,
              // https://www.ibm.com/docs/en/ssw_aix_72/assembler/assembler_pdf.pdf.
              // This also helps setting the correct `NumOfGPRsSaved' in traceback table.
              (add (sequence "R%u", 2, 12),
-                  (sequence "R%u", 31, 13), R0, R1, FP, BP)>;
+                  (sequence "R%u", 31, 13), R0, R1, FP, BP),
+             // In VLE code, the registers that the 16-bit instructions can
+             // name come first: GPR0-GPR7 and GPR24-GPR31 (VLE Programming
+             // Environments Manual, Rev. 0, Table A-1). Volatiles come before
+             // nonvolatiles (RegisterClassInfo moves unused callee-saved
+             // registers last in any case), and nonvolatiles run from R31
+             // down so that the saved registers stay contiguous for e_stmw.
+             (add (sequence "R%u", 3, 7), R0, (sequence "R%u", 8, 12),
+                  (sequence "R%u", 31, 13), R2, R1, FP, BP)>;
 
 def G8RC : PPCGPRRegisterClass<[i64], 64,
              (add (sequence "X%u", 2, 12),
@@ -333,7 +343,9 @@ def G8RC : PPCGPRRegisterClass<[i64], 64,
              // put it at the end of the list.
              (add (sub G8RC, X2), X2),
              (add (sequence "X%u", 2, 12),
-                  (sequence "X%u", 31, 13), X0, X1, FP8, BP8)>;
+                  (sequence "X%u", 31, 13), X0, X1, FP8, BP8),
+             // VLE is 32-bit only.
+             (add G8RC)>;
 
 // For some instructions r0 is special (representing the value 0 instead of
 // the value in the r0 register), and we use these register subclasses to
@@ -344,7 +356,10 @@ def GPRC_NOR0 : PPCGPRRegisterClass<[i32,f32], 32,
                   // put it at the end of the list.
                   (add (sub GPRC_NOR0, R2), R2),
                   (add (sequence "R%u", 2, 12),
-                       (sequence "R%u", 31, 13), R1, FP, BP, ZERO)>;
+                       (sequence "R%u", 31, 13), R1, FP, BP, ZERO),
+                  // VLE: as for GPRC.
+                  (add (sequence "R%u", 3, 12), (sequence "R%u", 31, 13), R2,
+                       R1, FP, BP, ZERO)>;
 
 def G8RC_NOX0 : PPCGPRRegisterClass<[i64], 64,
                   (add (sub G8RC, X0), ZERO8),
@@ -352,12 +367,20 @@ def G8RC_NOX0 : PPCGPRRegisterClass<[i64], 64,
                   // put it at the end of the list.
                   (add (sub G8RC_NOX0, X2), X2),
                   (add (sequence "X%u", 2, 12),
-                       (sequence "X%u", 31, 13), X1, FP8, BP8, ZERO8)>;
+                       (sequence "X%u", 31, 13), X1, FP8, BP8, ZERO8),
+                  (add G8RC_NOX0)>;
 
-def SPERC : PPCRegisterClass<[f64], 64,
+// The 64-bit GPRs of the SPE hold f64 (efd*) and the 64-bit SPE vector types
+// (SPE2PIM 2.2.1).
+def SPERC : PPCRegisterClass<[f64, v2i32, v4i16, v8i8, v1i64, v2f32], 64,
               (add (sequence "S%u", 2, 12),
                    (sequence "S%u", 30, 13),
                    S31, S0, S1)>;
+// rA of the SPE2 modify-form loads and stores: all 64 bits are used (mode,
+// offset and length in a0:31, the index in a32:63) and rA = 0 is illegal
+// (SPE2PIM 3.2.3).
+def SPERC_NOR0 : PPCRegisterClass<[f64, v2i32, v4i16, v8i8, v1i64, v2f32], 64,
+                   (sub SPERC, S0)>;
 
 // Allocate volatiles first, then non-volatiles in reverse order. With the SVR4
 // ABI the size of the Floating-point register save area is determined by the
@@ -424,19 +447,59 @@ def CRBITRC : PPCRegisterClassWithSize<[i1], 32,
        CR7LT, CR7GT, CR7EQ, CR7UN,
        CR1LT, CR1GT, CR1EQ, CR1UN,
        CR0LT, CR0GT, CR0EQ, CR0UN), 32> {
+  // The second order is for VLE, whose branch conditionals test only bits of
+  // CR0-CR3 (BI32; VLE Programming Environments Manual, Rev. 0, 2.3.2).
   let AltOrders = [(sub CRBITRC, CR2LT, CR2GT, CR2EQ, CR2UN, CR3LT, CR3GT,
-                        CR3EQ, CR3UN, CR4LT, CR4GT, CR4EQ, CR4UN)];
+                        CR3EQ, CR3UN, CR4LT, CR4GT, CR4EQ, CR4UN),
+                   (add CR0LT, CR0GT, CR0EQ, CR0UN, CR1LT, CR1GT, CR1EQ, CR1UN,
+                        CR2LT, CR2GT, CR2EQ, CR2UN, CR3LT, CR3GT, CR3EQ,
+                        CR3UN)];
   let AltOrderSelect = [{
+    if (MF.getSubtarget<PPCSubtarget>().hasVLE())
+      return 2;
     return MF.getSubtarget<PPCSubtarget>().isELFv2ABI() &&
            MF.getInfo<PPCFunctionInfo>()->isNonVolatileCRDisabled();
   }];
 }
 
+// GPRs that the 16-bit VLE formats can name. The RX, RY and RZ fields name
+// GPR0-GPR7 and GPR24-GPR31, and the ARX and ARY ("alternate") fields name
+// GPR8-GPR23 (VLE Programming Environments Manual, Rev. 0, Table A-1).
+// Implements: SRS016
+def VLEGPRC : PPCRegisterClass<[i32], 32,
+                               (add (sequence "R%u", 0, 7),
+                                    (sequence "R%u", 24, 31))>;
+def VLEAltGPRC : PPCRegisterClass<[i32], 32, (sequence "R%u", 8, 23)>;
+
+// CR fields that the 32-bit VLE compare and branch instructions can name: BF32
+// and BI32 address CR0-CR3 (VLE Programming Environments Manual, Rev. 0,
+// 2.3.1.1 and Table A-1).
+def VLECRRC : PPCRegisterClass<[i32], 32, (add CR0, CR1, CR2, CR3)>;
+
+// CR bits that VLE branch conditionals can test: BI32 names a bit of CR0-CR3
+// and BI16 a bit of CR0 (VLE Programming Environments Manual, Rev. 0, 2.3.2
+// and Table A-1).
+def VLECRBITRC : PPCRegisterClassWithSize<[i1], 32,
+                                          (add CR0LT, CR0GT, CR0EQ, CR0UN,
+                                               CR1LT, CR1GT, CR1EQ, CR1UN,
+                                               CR2LT, CR2GT, CR2EQ, CR2UN,
+                                               CR3LT, CR3GT, CR3EQ, CR3UN),
+                                          32>;
+def VLECR0BITRC : PPCRegisterClassWithSize<[i1], 32,
+                                           (add CR0LT, CR0GT, CR0EQ, CR0UN),
+                                           32>;
+
+// Implements: SRS013
 def CRRC : PPCRegisterClass<[i32], 32,
   (add CR0, CR1, CR5, CR6,
        CR7, CR2, CR3, CR4)> {
-  let AltOrders = [(sub CRRC, CR2, CR3, CR4)];
+  // The second order is for VLE, whose compares with an immediate and branch
+  // conditionals name only CR0-CR3 (BF32 and BI32; VLE Programming
+  // Environments Manual, Rev. 0, 2.3.2 and Table A-1).
+  let AltOrders = [(sub CRRC, CR2, CR3, CR4), (add CR0, CR1, CR2, CR3)];
   let AltOrderSelect = [{
+    if (MF.getSubtarget<PPCSubtarget>().hasVLE())
+      return 2;
     return MF.getSubtarget<PPCSubtarget>().isELFv2ABI() &&
            MF.getInfo<PPCFunctionInfo>()->isNonVolatileCRDisabled();
   }];
@@ -488,6 +551,7 @@ defm G8RC : PPCRegOperand<"isRegNumber">;
 defm GPRC_NOR0 : PPCRegOperand<"isRegNumber">;
 defm G8RC_NOX0 : PPCRegOperand<"isRegNumber">;
 defm SPERC : PPCRegOperand<"isRegNumber">;
+defm SPERC_NOR0 : PPCRegOperand<"isRegNumberNZ">;
 defm F8RC : PPCRegOperand<"isRegNumber">;
 defm F4RC : PPCRegOperand<"isRegNumber">;
 defm FpRC : PPCRegOperand<"isEvenRegNumber", "fpairrc">;
@@ -498,6 +562,43 @@ defm VSFRC : PPCRegOperand<"isVSRegNumber">;
 defm SPILLTOVSRRC : PPCRegOperand<"isVSRegNumber">;
 defm VSSRC : PPCRegOperand<"isVSRegNumber">;
 defm CRBITRC : PPCRegOperand<"isCRBitNumber">;
+
+// The 16-bit VLE register fields are 4 bits wide, so these operands need their
+// own encoders (VLE Programming Environments Manual, Rev. 0, Table A-1).
+def PPCRegVLEGPRCAsmOperand : AsmOperandClass {
+  let Name = "RegVLEGPRC"; let PredicateMethod = "isVLEGPRNumber";
+}
+def vlegprc : RegisterOperand<VLEGPRC> {
+  let ParserMatchClass = PPCRegVLEGPRCAsmOperand;
+  let EncoderMethod = "getVLEGPREncoding";
+}
+def PPCRegVLECRRCAsmOperand : AsmOperandClass {
+  let Name = "RegVLECRRC"; let PredicateMethod = "isVLECCRegNumber";
+}
+def vlecrrc : RegisterOperand<VLECRRC> {
+  let ParserMatchClass = PPCRegVLECRRCAsmOperand;
+}
+def PPCRegVLECRBITRCAsmOperand : AsmOperandClass {
+  let Name = "RegVLECRBITRC"; let PredicateMethod = "isVLECRBitNumber";
+  let RenderMethod = "addRegCRBITRCOperands";
+}
+def vlecrbitrc : RegisterOperand<VLECRBITRC> {
+  let ParserMatchClass = PPCRegVLECRBITRCAsmOperand;
+}
+def PPCRegVLECR0BITRCAsmOperand : AsmOperandClass {
+  let Name = "RegVLECR0BITRC"; let PredicateMethod = "isVLECR0BitNumber";
+  let RenderMethod = "addRegCRBITRCOperands";
+}
+def vlecr0bitrc : RegisterOperand<VLECR0BITRC> {
+  let ParserMatchClass = PPCRegVLECR0BITRCAsmOperand;
+}
+def PPCRegVLEAltGPRCAsmOperand : AsmOperandClass {
+  let Name = "RegVLEAltGPRC"; let PredicateMethod = "isVLEAltGPRNumber";
+}
+def vlealtgprc : RegisterOperand<VLEAltGPRC> {
+  let ParserMatchClass = PPCRegVLEAltGPRCAsmOperand;
+  let EncoderMethod = "getVLEAltGPREncoding";
+}
 defm CRRC : PPCRegOperand<"isCCRegNumber">;
 defm G8pRC : PPCRegOperand<"isEvenRegNumber">;
 
@@ -593,6 +694,21 @@ def spe2dis : Operand<iPTR> {   // SPE displacement where the imm is 2-aligned.
   let MIOperandInfo = (ops dispSPE2:$imm, ptr_rc_nor0:$reg);
   let OperandType = "OPERAND_MEMORY";
 }
+def spe1dis : Operand<iPTR> {   // SPE2 byte access: unscaled 5-bit displacement.
+  let PrintMethod = "printMemRegImm";
+  let MIOperandInfo = (ops dispSPE1:$imm, ptr_rc_nor0:$reg);
+  let OperandType = "OPERAND_MEMORY";
+}
+// The SPE2 update forms, whose displacement must not be 0.
+class SPEDisNZ<Operand disp> : Operand<iPTR> {
+  let PrintMethod = "printMemRegImm";
+  let MIOperandInfo = (ops disp:$imm, ptr_rc_nor0:$reg);
+  let OperandType = "OPERAND_MEMORY";
+}
+def spe1disnz : SPEDisNZ<dispSPE1NZ>;
+def spe2disnz : SPEDisNZ<dispSPE2NZ>;
+def spe4disnz : SPEDisNZ<dispSPE4NZ>;
+def spe8disnz : SPEDisNZ<dispSPE8NZ>;
 
 // A single-register address. This is used with the SjLj
 // pseudo-instructions which translates to LD/LWZ.  These instructions requires

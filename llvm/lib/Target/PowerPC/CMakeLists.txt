@@ -57,6 +57,11 @@ add_llvm_target(PowerPCCodeGen
   PPCTargetTransformInfo.cpp
   PPCTOCRegDeps.cpp
   PPCTLSDynamicCall.cpp
+  PPCVLEBaseSelect.cpp
+  # Implements: SRS151
+  PPCVLEConversion.cpp
+  PPCVLEPrepare.cpp
+  PPCVLESizeReduction.cpp
   PPCVSXWACCCopy.cpp
   PPCReduceCRLogicals.cpp
   PPCVSXFMAMutate.cpp

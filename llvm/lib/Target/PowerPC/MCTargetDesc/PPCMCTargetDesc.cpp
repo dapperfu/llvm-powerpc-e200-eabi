@@ -19,6 +19,7 @@
 #include "PPCTargetStreamer.h"
 #include "PPCXCOFFStreamer.h"
 #include "TargetInfo/PowerPCTargetInfo.h"
+#include "llvm/ADT/STLExtras.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/StringRef.h"
 #include "llvm/BinaryFormat/ELF.h"
@@ -30,6 +31,8 @@
 #include "llvm/MC/MCELFObjectWriter.h"
 #include "llvm/MC/MCELFStreamer.h"
 #include "llvm/MC/MCExpr.h"
+#include "llvm/MC/MCFixup.h"
+#include "llvm/MC/MCInst.h"
 #include "llvm/MC/MCInstrAnalysis.h"
 #include "llvm/MC/MCInstrInfo.h"
 #include "llvm/MC/MCRegisterInfo.h"
@@ -44,10 +47,13 @@
 #include "llvm/Option/LibraryOptions.h"
 #include "llvm/Support/Casting.h"
 #include "llvm/Support/Compiler.h"
+#include "llvm/Support/Endian.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/FormattedStream.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/TargetParser/Triple.h"
+#include <bitset>
+#include <optional>
 
 using namespace llvm;
 
@@ -124,6 +130,71 @@ const char *PPC::stripRegisterPrefix(const char *RegName) {
 /// The operand number argument will be useful when we need to extend this
 /// to instructions that use both Altivec and VSX numbering (for different
 /// operands).
+// SCI8: UI8 is shifted left by 8 * SCL bits and every other bit of the 32-bit
+// value is F (VLEPEM Table 3-2). As GNU as does, take the smallest SCL that
+// works.
+std::optional<unsigned> PPC::encodeVLESCI8(uint32_t Value) {
+  for (unsigned SCL = 0; SCL < 4; ++SCL) {
+    unsigned Shift = 8 * SCL;
+    uint32_t ByteMask = UINT32_C(0xFF) << Shift;
+    uint32_t Rest = Value & ~ByteMask;
+    unsigned UI8 = (Value >> Shift) & 0xFF;
+    if (Rest == 0)
+      return SCL << 8 | UI8;
+    if (Rest == ~ByteMask)
+      return 1 << 10 | SCL << 8 | UI8;
+  }
+  return std::nullopt;
+}
+
+// Implements: SRS021
+bool PPC::isVLESharedInstr(uint32_t Insn) {
+  struct SharedInstr {
+    uint32_t Opcode;
+    uint32_t Mask;
+  };
+  static constexpr SharedInstr SharedInstrs[] = {
+#define PPC_VLE_SHARED(Form, Opcode, Mask, Mnemonic) {Opcode, Mask},
+#include "PPCVLESharedInstrs.def"
+  };
+  return llvm::any_of(SharedInstrs, [Insn](const SharedInstr &I) {
+    return (Insn & I.Mask) == I.Opcode;
+  });
+}
+
+// Implements: SRS035
+bool PPC::isAvailableInVLE(const MCInst &Inst, const MCInstrInfo &MCII,
+                           MCCodeEmitter &Emitter,
+                           const MCSubtargetInfo &STI) {
+  const MCInstrDesc &Desc = MCII.get(Inst.getOpcode());
+  if (Desc.TSFlags & PPCII::VLE)
+    return true;
+  // Pseudo-instructions and zero-size instructions emit no code of their
+  // own: the asm parser expands pseudos and checks the result, and the ones
+  // codegen emits print as comments.
+  if (Desc.isPseudo() || Desc.getSize() == 0)
+    return true;
+  if (Desc.getSize() != 4)
+    return false;
+
+  SmallVector<char, 4> Code;
+  SmallVector<MCFixup, 4> Fixups;
+  Emitter.encodeInstruction(Inst, Code, Fixups, STI);
+  uint32_t Insn = support::endian::read32(
+      Code.data(), STI.getTargetTriple().isLittleEndian()
+                       ? llvm::endianness::little
+                       : llvm::endianness::big);
+  return isVLESharedInstr(Insn);
+}
+
+uint32_t PPC::decodeVLESCI8(unsigned Field) {
+  bool F = (Field >> 10) & 1;
+  unsigned Shift = 8 * ((Field >> 8) & 3);
+  uint32_t ByteMask = UINT32_C(0xFF) << Shift;
+  uint32_t Value = (Field & 0xFF) << Shift;
+  return F ? Value | ~ByteMask : Value;
+}
+
 MCRegister PPC::getRegNumForOperand(const MCInstrDesc &Desc, MCRegister Reg,
                                     unsigned OpNo) {
   int16_t regClass = Desc.operands()[OpNo].RegClass;
@@ -329,6 +400,8 @@ public:
     // Clear the set of symbols that needs to be updated so the streamer can
     // be reused without issues.
     UpdateOther.clear();
+
+    static_cast<PPCELFStreamer &>(Streamer).emitAPUInfo();
   }
 
 private:
@@ -453,9 +526,203 @@ static MCInstPrinter *createPPCMCInstPrinter(const Triple &T,
 namespace {
 
 class PPCMCInstrAnalysis : public MCInstrAnalysis {
+  // 32-bit code builds an absolute address in two instructions: a high half
+  // (lis, addis, oris, e_lis, e_add2is, e_or2is) and a low half that is added
+  // or ORed in, or used as a displacement:
+  //   e_lis r3, sym@ha  /  e_add16i r3, r3, sym@l
+  //   lis r3, sym@ha    /  lwz r4, sym@l(r3)
+  // GPRState holds the values built that way, so that the low half can be
+  // evaluated to the address. Small constants (li, e_li) are not tracked.
+  uint32_t GPRState[32] = {};
+  std::bitset<32> GPRValid;
+
+  static bool isGPR(MCRegister Reg) {
+    return Reg.id() >= PPC::R0 && Reg.id() <= PPC::R31;
+  }
+
+  void setGPRState(MCRegister Reg, std::optional<uint32_t> Value) {
+    if (!isGPR(Reg))
+      return;
+    unsigned Index = Reg.id() - PPC::R0;
+    GPRValid[Index] = Value.has_value();
+    if (Value)
+      GPRState[Index] = *Value;
+  }
+
+  std::optional<uint32_t> getGPRState(MCRegister Reg) const {
+    if (!isGPR(Reg) || !GPRValid[Reg.id() - PPC::R0])
+      return std::nullopt;
+    return GPRState[Reg.id() - PPC::R0];
+  }
+
+  static bool isPPC32(const MCSubtargetInfo *STI) {
+    return STI && STI->getTargetTriple().isPPC32();
+  }
+
+  struct AddressStep {
+    MCRegister Def;
+    uint32_t Value;
+    // The instruction adds or ORs a low half (or a small offset) into a
+    // tracked value, so its result is worth printing.
+    bool IsLowHalf;
+  };
+
+  // The value that an address-building instruction writes, if it is a high
+  // half or its source register is tracked. The operand orders are those of
+  // the MCInst, with tied sources (e_add2is, e_or2i, se_addi) present.
+  std::optional<AddressStep> evaluateAddressStep(const MCInst &Inst) const {
+    auto Op = [&](unsigned I) -> const MCOperand & {
+      return Inst.getOperand(I);
+    };
+    auto Combine = [&](unsigned Src, bool IsLowHalf,
+                       auto Fn) -> std::optional<AddressStep> {
+      if (!Op(0).isReg() || !Op(Src).isReg() || !Op(Src + 1).isImm())
+        return std::nullopt;
+      std::optional<uint32_t> V = getGPRState(Op(Src).getReg());
+      if (!V)
+        return std::nullopt;
+      return AddressStep{Op(0).getReg(),
+                         Fn(*V, static_cast<uint32_t>(Op(Src + 1).getImm())),
+                         IsLowHalf};
+    };
+    auto Add = [](uint32_t A, uint32_t B) { return A + B; };
+    auto Or = [](uint32_t A, uint32_t B) { return A | B; };
+    auto AddHi = [](uint32_t A, uint32_t B) { return A + (B << 16); };
+    auto OrHi = [](uint32_t A, uint32_t B) { return A | (B << 16); };
+
+    switch (Inst.getOpcode()) {
+    default:
+      return std::nullopt;
+    // lis rD, SI; e_lis rD, UI (VLEPEM ch. 3).
+    case PPC::LIS:
+    case PPC::E_LIS:
+      if (!Op(0).isReg() || !Op(1).isImm())
+        return std::nullopt;
+      return AddressStep{Op(0).getReg(),
+                         static_cast<uint32_t>(Op(1).getImm()) << 16, false};
+    // addis rD, rA, SI with rA = 0 is lis.
+    case PPC::ADDIS:
+      if (Op(1).isReg() && Op(1).getReg() == PPC::ZERO && Op(2).isImm())
+        return AddressStep{Op(0).getReg(),
+                           static_cast<uint32_t>(Op(2).getImm()) << 16, false};
+      return Combine(1, false, AddHi);
+    case PPC::ORIS:
+      return Combine(1, false, OrHi);
+    // e_add2is rA, SI and e_or2is rD, UI update their register.
+    case PPC::E_ADD2IS:
+      return Combine(1, false, AddHi);
+    case PPC::E_OR2IS:
+      return Combine(1, false, OrHi);
+    // addi rD, rA, SI; e_add16i rD, rA, SI; e_addi rD, rA, SCI8.
+    case PPC::ADDI:
+    case PPC::E_ADD16I:
+    case PPC::E_ADDI:
+      return Combine(1, true, Add);
+    // ori rA, rS, UI; e_ori rA, rS, SCI8; e_or2i rD, UI.
+    case PPC::ORI:
+    case PPC::E_ORI:
+    case PPC::E_OR2I:
+      return Combine(1, true, Or);
+    // se_addi rX, OIMM and se_subi rX, OIMM.
+    case PPC::SE_ADDI:
+      return Combine(1, true, Add);
+    case PPC::SE_SUBI:
+      return Combine(1, true, [](uint32_t A, uint32_t B) { return A - B; });
+    // Register copies: se_mr, se_mtar, se_mfar, and mr (or rA, rS, rS).
+    case PPC::SE_MR:
+    case PPC::SE_MTAR:
+    case PPC::SE_MFAR:
+      if (std::optional<uint32_t> V = getGPRState(Op(1).getReg()))
+        return AddressStep{Op(0).getReg(), *V, false};
+      return std::nullopt;
+    case PPC::OR:
+      if (Op(1).getReg() != Op(2).getReg())
+        return std::nullopt;
+      if (std::optional<uint32_t> V = getGPRState(Op(1).getReg()))
+        return AddressStep{Op(0).getReg(), *V, false};
+      return std::nullopt;
+    }
+  }
+
 public:
   explicit PPCMCInstrAnalysis(const MCInstrInfo *Info)
       : MCInstrAnalysis(Info) {}
+
+  void resetState() override { GPRValid.reset(); }
+
+  void updateState(const MCInst &Inst, const MCSubtargetInfo *STI,
+                   uint64_t Addr) override {
+    if (!isPPC32(STI))
+      return;
+    // The next instruction may be a branch target reached with other values,
+    // and a callee may change any volatile register.
+    if (isTerminator(Inst) || isCall(Inst)) {
+      resetState();
+      return;
+    }
+    if (std::optional<AddressStep> Step = evaluateAddressStep(Inst)) {
+      setGPRState(Step->Def, Step->Value);
+      return;
+    }
+
+    const MCInstrDesc &Desc = Info->get(Inst.getOpcode());
+    for (unsigned I = 0, E = Desc.getNumDefs(); I != E; ++I)
+      if (Inst.getOperand(I).isReg())
+        setGPRState(Inst.getOperand(I).getReg(), std::nullopt);
+    for (MCPhysReg Reg : Desc.implicit_defs())
+      setGPRState(Reg, std::nullopt);
+
+    switch (Inst.getOpcode()) {
+    // lmw and e_lmw load rD through r31.
+    case PPC::LMW:
+    case PPC::E_LMW:
+      if (isGPR(Inst.getOperand(0).getReg()))
+        for (unsigned Reg = Inst.getOperand(0).getReg().id(); Reg <= PPC::R31;
+             ++Reg)
+          setGPRState(Reg, std::nullopt);
+      break;
+    // e_lmvgprw loads r0 and r3-r12 (e200z4 RM 3.15, Table 3-4).
+    case PPC::E_LMVGPRW:
+      setGPRState(PPC::R0, std::nullopt);
+      for (unsigned Reg = PPC::R3; Reg <= PPC::R12; ++Reg)
+        setGPRState(Reg, std::nullopt);
+      break;
+    }
+  }
+
+  // Returns the address that a low-half instruction completes, or the
+  // effective address of a D, D8 or SD4 form access whose base register holds
+  // a tracked value. llvm-objdump prints it with the symbol it falls in.
+  std::optional<uint64_t>
+  evaluateMemoryOperandAddress(const MCInst &Inst, const MCSubtargetInfo *STI,
+                               uint64_t Addr, uint64_t Size) const override {
+    if (!isPPC32(STI))
+      return std::nullopt;
+    if (std::optional<AddressStep> Step = evaluateAddressStep(Inst))
+      return Step->IsLowHalf ? std::optional<uint64_t>(Step->Value)
+                             : std::nullopt;
+
+    // memri, vlememd8 and vlememsd4 are (displacement, base register) pairs.
+    // The disassembler keeps the D form's 16-bit field as decoded, unsigned
+    // (dispRI has no decoder method), and the printer sign-extends it; D8 is
+    // already signed and SD4 is small and positive. All three fit in 16 bits.
+    const MCInstrDesc &Desc = Info->get(Inst.getOpcode());
+    ArrayRef<MCOperandInfo> Ops = Desc.operands();
+    for (unsigned I = 0, E = std::min<unsigned>(Ops.size(),
+                                                Inst.getNumOperands());
+         I + 1 < E; ++I) {
+      if (Ops[I].OperandType != MCOI::OPERAND_MEMORY)
+        continue;
+      const MCOperand &Disp = Inst.getOperand(I);
+      const MCOperand &Base = Inst.getOperand(I + 1);
+      if (!Disp.isImm() || !Base.isReg())
+        return std::nullopt;
+      if (std::optional<uint32_t> V = getGPRState(Base.getReg()))
+        return static_cast<uint32_t>(*V + SignExtend64<16>(Disp.getImm()));
+      return std::nullopt;
+    }
+    return std::nullopt;
+  }
 
   bool evaluateBranch(const MCInst &Inst, uint64_t Addr, uint64_t Size,
                       uint64_t &Target) const override {
@@ -464,7 +731,11 @@ public:
         Info->get(Inst.getOpcode()).operands()[NumOps - 1].OperandType !=
             MCOI::OPERAND_PCREL)
       return false;
-    Target = Addr + Inst.getOperand(NumOps - 1).getImm() * Size;
+    // VLE branch displacements count halfwords (VLEPEM Table 3-2); the others
+    // count words.
+    uint64_t Scale =
+        Info->get(Inst.getOpcode()).TSFlags & PPCII::VLE ? 2 : Size;
+    Target = Addr + Inst.getOperand(NumOps - 1).getImm() * Scale;
     return true;
   }
 };

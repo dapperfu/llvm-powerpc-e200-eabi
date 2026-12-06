@@ -51,6 +51,13 @@ class ModulePass;
   FunctionPass *createPPCBoolRetToIntPass();
   FunctionPass *createPPCPreEmitPeepholePass();
   FunctionPass *createPPCExpandAtomicPseudoPass();
+  FunctionPass *createPPCVLEBaseSelectPass();
+  FunctionPass *createPPCVLEConversionPass();
+  // Implements: SRS097
+  FunctionPass *createPPCVLESizeReductionPass();
+  /// Whether PPCVLESizeReduction runs (-ppc-vle-16bit-forms).
+  bool isPPCVLESizeReductionEnabled();
+  FunctionPass *createPPCVLEPreparePass();
   FunctionPass *createPPCCTRLoopsPass();
   ModulePass *createPPCPrepareIFuncsOnAIXPass();
   void LowerPPCMachineInstrToMCInst(const MachineInstr *MI, MCInst &OutMI,
@@ -76,6 +83,10 @@ class ModulePass;
   void initializePPCTLSDynamicCallPass(PassRegistry &);
   void initializePPCMIPeepholePass(PassRegistry&);
   void initializePPCExpandAtomicPseudoPass(PassRegistry &);
+  void initializePPCVLEBaseSelectPass(PassRegistry &);
+  void initializePPCVLEConversionPass(PassRegistry &);
+  void initializePPCVLESizeReductionPass(PassRegistry &);
+  void initializePPCVLEPreparePass(PassRegistry &);
   void initializePPCCTRLoopsPass(PassRegistry &);
   void initializePPCDAGToDAGISelLegacyPass(PassRegistry &);
   void initializePPCPrepareIFuncsOnAIXPass(PassRegistry &);
@@ -212,6 +223,11 @@ class ModulePass;
 
     /// MO_GOT_PCREL_FLAG = MO_PCREL_FLAG | MO_GOT_FLAG
     MO_GOT_PCREL_FLAG,
+
+    /// MO_SDA21 - symbol@sda21: the address of small data from base 0, which
+    /// the linker replaces with r13, r2 or r0 (PowerPC EABI, R_PPC_EMB_SDA21;
+    /// VLE: R_PPC_VLE_SDA21).
+    MO_SDA21,
   };
   } // end namespace PPCII
 

@@ -28,6 +28,8 @@
 #include <cstdint>
 using namespace llvm;
 
+// Implements: SRS038
+// Implements: SRS040
 static uint64_t adjustFixupValue(MCContext &Ctx, const MCFixup &Fixup,
                                  unsigned Kind, uint64_t Value,
                                  const MCValue &Target, StringRef SecName,
@@ -61,6 +63,21 @@ static uint64_t adjustFixupValue(MCContext &Ctx, const MCFixup &Fixup,
     }
   };
 
+  // VLE branch displacements are in halfwords (VLEPIM Rev. 1, Table 2-4).
+  auto checkVLEBrFixup = [&](unsigned Bits) {
+    int64_t SVal = int64_t(Value);
+    if ((Value & 1) != 0) {
+      Ctx.reportError(Fixup.getLoc(), "branch target not a multiple of two (" +
+                                          Twine(SVal) + ")");
+      return;
+    }
+    if (!isIntN(Bits + 1, Value))
+      Ctx.reportError(Fixup.getLoc(), "branch target out of range (" +
+                                          Twine(SVal) + " not between " +
+                                          Twine(minIntN(Bits) * 2) + " and " +
+                                          Twine(maxIntN(Bits) * 2) + ")");
+  };
+
   switch (Kind) {
   default:
     llvm_unreachable("Unknown fixup kind!");
@@ -90,6 +107,25 @@ static uint64_t adjustFixupValue(MCContext &Ctx, const MCFixup &Fixup,
   case PPC::fixup_ppc_pcrel34:
   case PPC::fixup_ppc_imm34:
     return Value & 0x3ffffffff;
+  // VLE split fields (VLEPIM Rev. 1, Figure 2-2). Instruction bits 6:10 are
+  // value bits 21:25, bits 11:15 are value bits 16:20, and bits 21:31 are
+  // value bits 0:10.
+  case PPC::fixup_ppc_vle_split16a:
+    return ((Value >> 11) & 0x1f) << 16 | (Value & 0x7ff);
+  case PPC::fixup_ppc_vle_split16d:
+    return ((Value >> 11) & 0x1f) << 21 | (Value & 0x7ff);
+  case PPC::fixup_ppc_vle_sda21:
+  case PPC::fixup_ppc_emb_sda21:
+    return Value & 0x1fffff;
+  case PPC::fixup_ppc_vle_rel8:
+    checkVLEBrFixup(8);
+    return (Value >> 1) & 0xff;
+  case PPC::fixup_ppc_vle_rel15:
+    checkVLEBrFixup(15);
+    return Value & 0xfffe;
+  case PPC::fixup_ppc_vle_rel24:
+    checkVLEBrFixup(24);
+    return Value & 0x1fffffe;
   }
 }
 
@@ -100,6 +136,7 @@ static unsigned getFixupKindNumBytes(unsigned Kind) {
   case FK_Data_1:
     return 1;
   case FK_Data_2:
+  case PPC::fixup_ppc_vle_rel8:
   case PPC::fixup_ppc_half16:
   case PPC::fixup_ppc_half16ds:
   case PPC::fixup_ppc_half16dq:
@@ -110,6 +147,12 @@ static unsigned getFixupKindNumBytes(unsigned Kind) {
   case PPC::fixup_ppc_br24:
   case PPC::fixup_ppc_br24abs:
   case PPC::fixup_ppc_br24_notoc:
+  case PPC::fixup_ppc_vle_split16a:
+  case PPC::fixup_ppc_vle_split16d:
+  case PPC::fixup_ppc_vle_sda21:
+  case PPC::fixup_ppc_emb_sda21:
+  case PPC::fixup_ppc_vle_rel15:
+  case PPC::fixup_ppc_vle_rel24:
     return 4;
   case PPC::fixup_ppc_pcrel32:
   case PPC::fixup_ppc_imm32:
@@ -172,8 +215,19 @@ public:
     }
   }
 
+  // Implements: SRS036
   bool writeNopData(raw_ostream &OS, uint64_t Count,
                     const MCSubtargetInfo *STI) const override {
+    // VLE code is halfword aligned and is padded with se_nop (se_or 0, 0;
+    // VLEPIM Rev. 1, Table A-23), as GNU as -mvle does. An odd byte, which can
+    // only follow data, is zero.
+    if (STI && STI->hasFeature(PPC::FeatureVLE)) {
+      OS.write_zeros(Count % 2);
+      for (uint64_t I = 0; I != Count / 2; ++I)
+        support::endian::write<uint16_t>(OS, 0x4400, Endian);
+      return true;
+    }
+
     uint64_t NumNops = Count / 4;
     for (uint64_t i = 0; i != NumNops; ++i)
       support::endian::write<uint32_t>(OS, 0x60000000, Endian);
@@ -200,7 +254,15 @@ MCFixupKindInfo PPCAsmBackend::getFixupKindInfo(MCFixupKind Kind) const {
       {"fixup_ppc_imm32", 0, 32, 0},
       {"fixup_ppc_pcrel34", 0, 34, 0},
       {"fixup_ppc_imm34", 0, 34, 0},
-      {"fixup_ppc_nofixup", 0, 0, 0}};
+      {"fixup_ppc_nofixup", 0, 0, 0},
+      {"fixup_ppc_half16dq", 0, 14, 0},
+      {"fixup_ppc_vle_split16a", 0, 32, 0},
+      {"fixup_ppc_vle_split16d", 0, 32, 0},
+      {"fixup_ppc_vle_sda21", 0, 32, 0},
+      {"fixup_ppc_emb_sda21", 0, 32, 0},
+      {"fixup_ppc_vle_rel8", 8, 8, 0},
+      {"fixup_ppc_vle_rel15", 16, 15, 0},
+      {"fixup_ppc_vle_rel24", 7, 24, 0}};
   const static MCFixupKindInfo InfosLE[PPC::NumTargetFixupKinds] = {
       // name                    offset  bits  flags
       {"fixup_ppc_br24", 2, 24, 0},
@@ -214,7 +276,15 @@ MCFixupKindInfo PPCAsmBackend::getFixupKindInfo(MCFixupKind Kind) const {
       {"fixup_ppc_imm32", 0, 32, 0},
       {"fixup_ppc_pcrel34", 0, 34, 0},
       {"fixup_ppc_imm34", 0, 34, 0},
-      {"fixup_ppc_nofixup", 0, 0, 0}};
+      {"fixup_ppc_nofixup", 0, 0, 0},
+      {"fixup_ppc_half16dq", 2, 14, 0},
+      {"fixup_ppc_vle_split16a", 0, 32, 0},
+      {"fixup_ppc_vle_split16d", 0, 32, 0},
+      {"fixup_ppc_vle_sda21", 0, 32, 0},
+      {"fixup_ppc_emb_sda21", 0, 32, 0},
+      {"fixup_ppc_vle_rel8", 8, 8, 0},
+      {"fixup_ppc_vle_rel15", 16, 15, 0},
+      {"fixup_ppc_vle_rel24", 7, 24, 0}};
   // clang-format on
 
   // Fixup kinds from .reloc directive are like R_PPC_NONE/R_PPC64_NONE. They

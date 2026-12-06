@@ -301,6 +301,12 @@ def PPCxsminc : SDNode<"PPCISD::XSMINC", SDT_PPCFPMinMax, []>;
 def PPChi       : SDNode<"PPCISD::Hi", SDTIntBinOp, []>;
 def PPClo       : SDNode<"PPCISD::Lo", SDTIntBinOp, []>;
 
+// The address of a global in the EABI small data areas: sym@sda21 from base
+// 0, which the linker replaces with r13 (.sdata, .sbss), r2 (.sdata2) or r0.
+// Unlike PPClo it is not an offset from another register.
+// Implements: SRS071
+def PPCsda21    : SDNode<"PPCISD::SDA21", SDTIntUnaryOp, []>;
+
 // GPRC = TOC_ENTRY GA, TOC
 // Loads the entry for GA from the TOC, where the TOC base is given by
 // the last operand.
@@ -1620,7 +1626,9 @@ def SETFLM : PPCCustomInserterPseudo<(outs f8rc:$FRT), (ins f8rc:$FLM),
                     "#SETFLM", [(set f64:$FRT, (int_ppc_setflm f8rc:$FLM))]>;
 }
 
-let isBarrier = 1, hasSideEffects = 1, Defs = [RM] in
+// FENCE is a compiler barrier with no instruction; Size = 0 keeps the
+// integrated assembler from emitting it.
+let isBarrier = 1, hasSideEffects = 1, Defs = [RM], Size = 0 in
 def FENCE : PPCEmitTimePseudo<(outs), (ins), "#FENCE", []>;
 
 let Defs = [LR] in
@@ -1854,19 +1862,26 @@ let isCall = 1, PPC970_Unit = 7, Defs = [LR, RM], isCodeGenOnly = 1 in {
   }
 }
 
-let isCall = 1, isTerminator = 1, isReturn = 1, isBarrier = 1, Uses = [RM] in
+// The epilogue puts the tail branch (TAILB, TAILBCTR, TAILBA) in front of the
+// TCRETURN, which stays behind and prints as a comment. It emits no bytes:
+// Size = 0 keeps a zero word out of the object file after the branch (and out
+// of VLE code, where it is not an instruction).
+let isCall = 1, isTerminator = 1, isReturn = 1, isBarrier = 1, Uses = [RM],
+    Size = 0 in
 def TCRETURNdi :PPCEmitTimePseudo< (outs),
                         (ins calltarget:$dst, i32imm:$offset),
                  "#TC_RETURNd $dst $offset",
                  []>;
 
 
-let isCall = 1, isTerminator = 1, isReturn = 1, isBarrier = 1, Uses = [RM] in
+let isCall = 1, isTerminator = 1, isReturn = 1, isBarrier = 1, Uses = [RM],
+    Size = 0 in
 def TCRETURNai :PPCEmitTimePseudo<(outs), (ins abscalltarget:$func, i32imm:$offset),
                  "#TC_RETURNa $func $offset",
                  [(PPCtc_return (i32 imm:$func), imm:$offset)]>;
 
-let isCall = 1, isTerminator = 1, isReturn = 1, isBarrier = 1, Uses = [RM] in
+let isCall = 1, isTerminator = 1, isReturn = 1, isBarrier = 1, Uses = [RM],
+    Size = 0 in
 def TCRETURNri : PPCEmitTimePseudo<(outs), (ins CTRRC:$dst, i32imm:$offset),
                  "#TC_RETURNr $dst $offset",
                  []>;
@@ -2031,6 +2046,25 @@ def ICBT  : XForm_icbt<31, 22, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr),
                        "icbt $CT, $addr", IIC_LdStLoad>, Requires<[HasICBT]>;
 def ICBTLS : XForm_icbt<31, 486, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr),
                        "icbtls $CT, $addr", IIC_LdStLoad>, Requires<[HasICBT]>;
+
+// Data cache locking (Power ISA 2.07B Book III-E 6.11.2.3, Category:
+// Embedded.Cache Locking; EREF 2.0 dcbtls, dcbtstls, dcblc). The e200z4,
+// e200z6 and e200z7 RMs list them (e200z4 RM Table 3-2, e200z6 RM Table 4-3,
+// e200z7 RM Table 9-9), and they keep their encoding in VLE code (VLEPEM
+// Table B-3).
+def DCBLC    : XForm_icbt<31, 390, (outs),
+                          (ins u4imm:$CT, (memrr $RA, $RB):$addr),
+                          "dcblc $CT, $addr", IIC_LdStStore>,
+               Requires<[IsBookE]>;
+// Implements: SRS024
+def DCBTLS   : XForm_icbt<31, 166, (outs),
+                          (ins u4imm:$CT, (memrr $RA, $RB):$addr),
+                          "dcbtls $CT, $addr", IIC_LdStLoad>,
+               Requires<[IsBookE]>;
+def DCBTSTLS : XForm_icbt<31, 134, (outs),
+                          (ins u4imm:$CT, (memrr $RA, $RB):$addr),
+                          "dcbtstls $CT, $addr", IIC_LdStLoad>,
+               Requires<[IsBookE]>;
 
 def : Pat<(int_ppc_dcbt xoaddr:$dst),
           (DCBT 0, xoaddr:$dst)>;
@@ -3056,6 +3090,14 @@ def MFCR : XFXForm_3<31, 19, (outs gprc:$RT), (ins),
 
 def MCRXRX : X_BF3<31, 576, (outs crrc:$BF), (ins),
                    "mcrxrx $BF", IIC_BrMCRX>, Requires<[IsISA3_0]>;
+
+// Move to CR from XER: copies XER[SO,OV,CA] into CR field BF and clears them
+// (Book E 1.0, mcrxr; Power ISA 2.07B Book I 3.3.17.1, Category: Embedded).
+// Every e200 core implements it (e200z4 RM Table 3-5 and the other e200 RMs'
+// instruction indexes).
+let Uses = [XER, CARRY], Defs = [XER, CARRY] in
+def MCRXR : X_BF3<31, 512, (outs crrc:$BF), (ins),
+                  "mcrxr $BF", IIC_BrMCRX>, Requires<[IsBookE]>;
 } // hasSideEffects = 0
 
 def : InstAlias<"mtcr $rA", (MTCRF 255, gprc:$rA)>;
@@ -3228,6 +3270,17 @@ def : InstAlias<"sub $rA, $rB, $rC", (SUBF gprc:$rA, gprc:$rC, gprc:$rB)>;
 def : InstAlias<"sub. $rA, $rB, $rC", (SUBF_rec gprc:$rA, gprc:$rC, gprc:$rB)>;
 def : InstAlias<"subc $rA, $rB, $rC", (SUBFC gprc:$rA, gprc:$rC, gprc:$rB)>;
 def : InstAlias<"subc. $rA, $rB, $rC", (SUBFC_rec gprc:$rA, gprc:$rC, gprc:$rB)>;
+// The overflow forms of sub and subc (VLEPIM Table A-2, sub[o][.] and
+// subc[o][.]). They are only accepted: subfo and subfco keep their own names
+// when printed.
+def : InstAlias<"subo $rA, $rB, $rC",
+                (SUBFO gprc:$rA, gprc:$rC, gprc:$rB), 0>;
+def : InstAlias<"subo. $rA, $rB, $rC",
+                (SUBFO_rec gprc:$rA, gprc:$rC, gprc:$rB), 0>;
+def : InstAlias<"subco $rA, $rB, $rC",
+                (SUBFCO gprc:$rA, gprc:$rC, gprc:$rB), 0>;
+def : InstAlias<"subco. $rA, $rB, $rC",
+                (SUBFCO_rec gprc:$rA, gprc:$rC, gprc:$rB), 0>;
 
 // A-Form instructions.  Most of the instructions executed in the FPU are of
 // this type.
@@ -3466,6 +3519,8 @@ def : Pat<(int_ppc_mffsl), (MFFSL)>;
 // Hi and Lo for Darwin Global Addresses.
 def : Pat<(PPChi tglobaladdr:$in, 0), (LIS tglobaladdr:$in)>;
 def : Pat<(PPClo tglobaladdr:$in, 0), (LI tglobaladdr:$in)>;
+// la rD, sym@sda21(0) (PowerPC EABI 4.8; R_PPC_EMB_SDA21).
+def : Pat<(i32 (PPCsda21 tglobaladdr:$in)), (LA (i32 ZERO), tglobaladdr:$in)>;
 def : Pat<(PPChi tconstpool:$in, 0), (LIS tconstpool:$in)>;
 def : Pat<(PPClo tconstpool:$in, 0), (LI tconstpool:$in)>;
 def : Pat<(PPChi tjumptable:$in, 0), (LIS tjumptable:$in)>;
@@ -3751,6 +3806,8 @@ def Msk8Imm : ImmLeaf<i32, [{ return isUInt<8>(Imm); }]>;
 
 // Prefixed instructions may require access to the above defs at a later
 // time so we include this after the def.
+include "PPCInstrVLE.td"
+include "PPCInstrE200.td"
 include "PPCInstrP10.td"
 include "PPCInstrFutureMMA.td"
 include "PPCInstrFuture.td"
@@ -4518,7 +4575,21 @@ def ICBI : XForm_1a<31, 982, (outs), (ins (memrr $RA, $RB):$addr),
                     "icbi $addr", IIC_LdStICBI, []>;
 
 def WAIT : XForm_24_sync<31, 30, (outs), (ins u2imm:$L),
-                         "wait $L", IIC_LdStLoad, []>;
+                         "wait $L", IIC_LdStLoad, []>,
+           Requires<[NotBookEWait]>;
+
+// dnh of the Enhanced Debug category (Power ISA 2.07B, dnh; e200z4 RM 3.11.1).
+// Implements: SRS023
+let hasSideEffects = 1 in
+def DNH : XFXForm_DUI<19, 198, (outs), (ins u5imm:$DUI, u10imm:$DUIS),
+                      "dnh $DUI, $DUIS", IIC_BrB>, Requires<[HasDNH]>;
+
+// wait of the EREF Wait category: extended opcode 62 (EREF, wait; e200z4 RM
+// 3.13, where WC and WH are reserved).
+// Implements: SRS024
+def WAITBookE : XForm_wait_WCWH<31, 62, (outs), (ins u2imm:$WC, u1imm:$WH),
+                                "wait $WC, $WH", IIC_LdStLoad>,
+                Requires<[HasBookEWait]>;
 
 def MBAR : XForm_mbar<31, 854, (outs), (ins u5imm:$MO),
                          "mbar $MO", IIC_LdStLoad>, Requires<[IsBookE]>;
@@ -4805,9 +4876,12 @@ def : InstAlias<"msync", (SYNC 0), 0>, Requires<[HasSYNC]>;
 def : InstAlias<"lwsync", (SYNC 1)>, Requires<[HasSYNC]>;
 def : InstAlias<"ptesync", (SYNC 2)>, Requires<[HasSYNC]>;
 
+let Predicates = [NotBookEWait] in {
 def : InstAlias<"wait", (WAIT 0)>;
 def : InstAlias<"waitrsv", (WAIT 1)>;
 def : InstAlias<"waitimpl", (WAIT 2)>;
+}
+def : InstAlias<"wait", (WAITBookE 0, 0)>, Requires<[HasBookEWait]>;
 
 def : InstAlias<"mbar", (MBAR 0)>, Requires<[IsBookE]>;
 
@@ -4934,6 +5008,101 @@ foreach SPRG = 0-3 in {
   def : InstAlias<"mtsprg "#SPRG#", $RT", (MTSPR !add(SPRG, 272), gprc:$RT)>;
   def : InstAlias<"mtsprg"#SPRG#" $RT", (MTSPR !add(SPRG, 272), gprc:$RT)>;
 }
+
+// SPR simplified mnemonics of the e200 cores (VLEPIM A.8): mt<spr> rS is
+// mtspr <n>,rS and mf<spr> rD is mfspr rD,<n>. The names and numbers are those
+// of Table 2-15 "Special Purpose Registers" in the e200z1, e200z4 and e200z7
+// RMs (the e200z1 table is a subset; IVOR35 and L1FINV0 are e200z7 only), and
+// EREF 2.0 Table 3-2 gives the same numbers for the registers it defines.
+// Registers that Table 2-15 marks read-only get only the mf form. The aliases
+// are not used for printing (EmitPriority 0). Names LLVM already maps are left
+// alone: mtesr/mfesr, mtdear/mfdear and mttcr/mftcr are the PPC4xx SPRs 980,
+// 981 and 986 below rather than ESR (62), DEAR (61) and TCR (340), and
+// mtsprg4-7 and mfsprg4-7 are above.
+// Implements: SRS014
+multiclass E200SPRAlias<string name, int spr> {
+  def : InstAlias<"mt"#name#" $Rx", (MTSPR spr, gprc:$Rx), 0>;
+  def : InstAlias<"mf"#name#" $Rx", (MFSPR gprc:$Rx, spr), 0>;
+}
+class E200SPRReadAlias<string name, int spr>
+  : InstAlias<"mf"#name#" $Rx", (MFSPR gprc:$Rx, spr), 0>;
+
+defm : E200SPRAlias<"pid0", 48>;
+defm : E200SPRAlias<"decar", 54>;
+defm : E200SPRAlias<"csrr0", 58>;
+defm : E200SPRAlias<"csrr1", 59>;
+defm : E200SPRAlias<"ivpr", 63>;
+defm : E200SPRAlias<"usprg0", 256>;
+defm : E200SPRAlias<"pir", 286>;   // Read-only on the e200z1.
+defm : E200SPRAlias<"dbsr", 304>;  // mtspr clears the bits set in rS.
+foreach N = 0-2 in
+  defm : E200SPRAlias<"dbcr"#N, !add(N, 308)>;
+foreach N = 1-4 in
+  defm : E200SPRAlias<"iac"#N, !add(N, 311)>;
+foreach N = 1-2 in {
+  defm : E200SPRAlias<"dac"#N, !add(N, 315)>;
+  defm : E200SPRAlias<"dvc"#N, !add(N, 317)>;
+}
+defm : E200SPRAlias<"tsr", 336>;   // mtspr clears the bits set in rS.
+foreach N = 0-15 in
+  defm : E200SPRAlias<"ivor"#N, !add(N, 400)>;
+foreach N = 32-35 in
+  defm : E200SPRAlias<"ivor"#N, !add(N, 496)>;
+def : E200SPRReadAlias<"l1cfg0", 515>;
+def : E200SPRReadAlias<"l1cfg1", 516>;
+defm : E200SPRAlias<"dbcr3", 561>;
+defm : E200SPRAlias<"dbcnt", 562>;
+defm : E200SPRAlias<"dbcr4", 563>;
+defm : E200SPRAlias<"dbcr5", 564>;
+foreach N = 5-8 in
+  defm : E200SPRAlias<"iac"#N, !add(N, 560)>;
+def : E200SPRReadAlias<"dberc0", 569>;
+defm : E200SPRAlias<"mcsrr0", 570>;
+defm : E200SPRAlias<"mcsrr1", 571>;
+defm : E200SPRAlias<"mcsr", 572>;  // mtspr clears the bits set in rS.
+defm : E200SPRAlias<"mcar", 573>;
+defm : E200SPRAlias<"dsrr0", 574>;
+defm : E200SPRAlias<"dsrr1", 575>;
+defm : E200SPRAlias<"ddam", 576>;
+defm : E200SPRAlias<"dbcr6", 603>;
+defm : E200SPRAlias<"sprg8", 604>;
+defm : E200SPRAlias<"sprg9", 605>;
+foreach N = [0, 1, 2, 3, 4, 6] in
+  defm : E200SPRAlias<"mas"#N, !add(N, 624)>;
+def : E200SPRReadAlias<"tlb0cfg", 688>;
+def : E200SPRReadAlias<"tlb1cfg", 689>;
+defm : E200SPRAlias<"l1finv1", 959>;
+defm : E200SPRAlias<"devent", 975>;
+defm : E200SPRAlias<"hid0", 1008>;
+defm : E200SPRAlias<"hid1", 1009>;
+defm : E200SPRAlias<"l1csr0", 1010>;
+defm : E200SPRAlias<"l1csr1", 1011>;
+// MMUCSR0 (e200z4 RM 2.4.17 and Figure 1-2), which Table 2-15 lists as MMUCSR.
+defm : E200SPRAlias<"mmucsr0", 1012>;
+defm : E200SPRAlias<"mmucsr", 1012>;
+defm : E200SPRAlias<"bucsr", 1013>;
+def : E200SPRReadAlias<"mmucfg", 1015>;
+defm : E200SPRAlias<"l1finv0", 1016>;
+def : E200SPRReadAlias<"svr", 1023>;
+
+// Registers of the MPC57xx e200z4 cores that the tables above lack (MPC5744P
+// RM, Rev. 6, Figures 15-1 and 15-3, 15.9.7 and 15.9.8). The configuration
+// registers are read-only. Figure 15-1 gives SIR as SPR 992 and Figure 15-3
+// as 962; 992 is used.
+def : E200SPRReadAlias<"tir", 446>;
+defm : E200SPRAlias<"npidr", 517>;
+foreach N = 3-4 in
+  defm : E200SPRAlias<"dac"#N, !add(N, 589)>;
+defm : E200SPRAlias<"dbcr7", 596>;
+defm : E200SPRAlias<"dbcr8", 597>;
+defm : E200SPRAlias<"ddear", 600>;
+foreach N = 1-2 in
+  defm : E200SPRAlias<"dvc"#N#"u", !add(N, 600)>;
+defm : E200SPRAlias<"edbrac0", 638>;
+def : E200SPRReadAlias<"mpu0cfg", 692>;
+def : E200SPRReadAlias<"dmemcfg0", 694>;
+def : E200SPRReadAlias<"sir", 992>;
+defm : E200SPRAlias<"mpu0csr0", 1014>;
 
 def : InstAlias<"mfasr $RT", (MFSPR gprc:$RT, 280)>;
 def : InstAlias<"mtasr $RT", (MTSPR 280, gprc:$RT)>;

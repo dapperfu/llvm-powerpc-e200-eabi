@@ -20,12 +20,14 @@
 #include "llvm/Support/MathExtras.h"
 #include <cstdint>
 #include <memory>
+#include <optional>
 
 namespace llvm {
 
 class MCAsmBackend;
 class MCCodeEmitter;
 class MCContext;
+class MCInst;
 class MCInstrDesc;
 class MCInstrInfo;
 class MCObjectTargetWriter;
@@ -49,6 +51,27 @@ const char *stripRegisterPrefix(const char *RegName);
 /// operands).
 MCRegister getRegNumForOperand(const MCInstrDesc &Desc, MCRegister Reg,
                                unsigned OpNo);
+
+/// Return the 11-bit F || SCL || UI8 field of a VLE SCI8 immediate that
+/// encodes \p Value, or std::nullopt if there is none (VLEPEM Table 3-2).
+std::optional<unsigned> encodeVLESCI8(uint32_t Value);
+
+/// Return the 32-bit value of the VLE SCI8 field \p Field (VLEPEM Table 3-2).
+uint32_t decodeVLESCI8(unsigned Field);
+
+/// Return true if the 32-bit Book E instruction word \p Insn has the same
+/// encoding in VLE code, that is, it is one of the non-VLE rows of VLEPEM
+/// Table B-3.
+// Implements: SRS021
+bool isVLESharedInstr(uint32_t Insn);
+
+/// Return true if \p Inst may appear in VLE code: it is a VLE instruction, or
+/// a 32-bit Book E instruction that VLE keeps with the same encoding (VLEPEM
+/// 2.2.1 and Table B-3). \p Emitter encodes the Book E instructions for the
+/// check.
+// Implements: SRS035
+bool isAvailableInVLE(const MCInst &Inst, const MCInstrInfo &MCII,
+                      MCCodeEmitter &Emitter, const MCSubtargetInfo &STI);
 
 } // namespace PPC
 
@@ -170,7 +193,10 @@ enum {
   /// This instruction produced a zero extended result.
   ZExt32To64 = 0x1 << (NewDef_Shift + 3),
   /// This instruction takes a register+immediate memory operand.
-  MemriOp = 0x1 << (NewDef_Shift + 4)
+  MemriOp = 0x1 << (NewDef_Shift + 4),
+  /// This is a Variable-Length Encoding (VLE) instruction: one of the e_ and
+  /// se_ instructions of the VLE Programming Environments Manual.
+  VLE = 0x1 << (NewDef_Shift + 5)
 };
 } // end namespace PPCII
 

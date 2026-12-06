@@ -47,6 +47,9 @@ static void addFixup(SmallVectorImpl<MCFixup> &Fixups, uint32_t Offset,
   case PPC::fixup_ppc_brcond14:
   case PPC::fixup_ppc_pcrel34:
   case PPC::fixup_ppc_pcrel32:
+  case PPC::fixup_ppc_vle_rel8:
+  case PPC::fixup_ppc_vle_rel15:
+  case PPC::fixup_ppc_vle_rel24:
     PCRel = true;
   }
   Fixups.push_back(MCFixup::create(Offset, Value, Kind, PCRel));
@@ -211,6 +214,112 @@ PPCMCCodeEmitter::getVSRpEvenEncoding(const MCInst &MI, unsigned OpNo,
   return RegBits;
 }
 
+// The RX, RY and RZ fields of the 16-bit VLE formats encode GPR0-GPR7 as 0-7
+// and GPR24-GPR31 as 8-15 (VLEPEM Table A-1).
+// Implements: SRS027
+unsigned PPCMCCodeEmitter::getVLEGPREncoding(const MCInst &MI, unsigned OpNo,
+                                             SmallVectorImpl<MCFixup> &Fixups,
+                                             const MCSubtargetInfo &STI) const {
+  assert(MI.getOperand(OpNo).isReg() && "Operand should be a register");
+  unsigned Reg = getMachineOpValue(MI, MI.getOperand(OpNo), Fixups, STI);
+  assert((Reg < 8 || (Reg >= 24 && Reg < 32)) &&
+         "Register not encodable in a 16-bit VLE instruction");
+  return Reg < 8 ? Reg : Reg - 16;
+}
+
+// The ARX and ARY fields of the 16-bit VLE formats encode GPR8-GPR23 as 0-15
+// (VLEPEM Table A-1).
+unsigned
+PPCMCCodeEmitter::getVLEAltGPREncoding(const MCInst &MI, unsigned OpNo,
+                                       SmallVectorImpl<MCFixup> &Fixups,
+                                       const MCSubtargetInfo &STI) const {
+  assert(MI.getOperand(OpNo).isReg() && "Operand should be a register");
+  unsigned Reg = getMachineOpValue(MI, MI.getOperand(OpNo), Fixups, STI);
+  assert(Reg >= 8 && Reg < 24 && "Register is not an alternate VLE register");
+  return Reg - 8;
+}
+
+// Return the @sda21 or @sda21@l specifier of a small-data operand, or
+// PPC::S_None.
+static uint16_t getSDA21Specifier(const MCExpr *Expr) {
+  if (const auto *Bin = dyn_cast<MCBinaryExpr>(Expr))
+    Expr = Bin->getLHS();
+  if (const auto *SRE = dyn_cast<MCSymbolRefExpr>(Expr)) {
+    uint16_t Spec = getSpecifier(SRE);
+    if (Spec == PPC::S_SDA21 || Spec == PPC::S_SDA21_LO)
+      return Spec;
+  }
+  return PPC::S_None;
+}
+
+// A VLE branch target: the displacement field holds halfwords (VLEPEM
+// Table 3-2).
+template <MCFixupKind Fixup>
+unsigned
+PPCMCCodeEmitter::getVLEBranchEncoding(const MCInst &MI, unsigned OpNo,
+                                       SmallVectorImpl<MCFixup> &Fixups,
+                                       const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  if (MO.isImm())
+    return getMachineOpValue(MI, MO, Fixups, STI);
+  addFixup(Fixups, 0, MO.getExpr(), Fixup);
+  return 0;
+}
+
+// The SI operand of e_add16i takes the usual 16-bit relocations at bits 16:31,
+// and the VLE small-data relocations R_PPC_VLE_SDA21[_LO], which cover the
+// low21 field (bits 11:31, so rA as well) from the start of the instruction
+// (VLEPIM Rev. 1, Table 2-2, Table 2-5 and the note after it).
+uint64_t
+PPCMCCodeEmitter::getVLEAdd16IImmEncoding(const MCInst &MI, unsigned OpNo,
+                                          SmallVectorImpl<MCFixup> &Fixups,
+                                          const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  if (MO.isExpr() && getSDA21Specifier(MO.getExpr()) != PPC::S_None) {
+    addFixup(Fixups, 0, MO.getExpr(), PPC::fixup_ppc_vle_sda21);
+    return 0;
+  }
+  return getImmEncoding<PPC::fixup_ppc_half16>(MI, OpNo, Fixups, STI);
+}
+
+// Implements: SRS027
+unsigned
+PPCMCCodeEmitter::getVLESCI8Encoding(const MCInst &MI, unsigned OpNo,
+                                     SmallVectorImpl<MCFixup> &Fixups,
+                                     const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  assert(MO.isImm() && "Expecting an immediate SCI8 operand");
+  std::optional<unsigned> Field = PPC::encodeVLESCI8(MO.getImm());
+  assert(Field && "Value has no SCI8 encoding");
+  return *Field;
+}
+
+// OIM5 holds an immediate in the range 1-32 encoded as 0-31 (VLEPEM
+// Table 3-2).
+unsigned
+PPCMCCodeEmitter::getVLEOImm5Encoding(const MCInst &MI, unsigned OpNo,
+                                      SmallVectorImpl<MCFixup> &Fixups,
+                                      const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  assert(MO.isImm() && MO.getImm() >= 1 && MO.getImm() <= 32 &&
+         "Invalid OIM5 operand");
+  return MO.getImm() - 1;
+}
+
+// SD4 holds a displacement scaled by the size of the access (VLEPEM
+// Table 3-2).
+// Implements: SRS027
+template <unsigned Shift>
+unsigned
+PPCMCCodeEmitter::getVLEDispSD4Encoding(const MCInst &MI, unsigned OpNo,
+                                        SmallVectorImpl<MCFixup> &Fixups,
+                                        const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  assert(MO.isImm() && "Expecting an immediate SD4 displacement");
+  assert((isShiftedUInt<4, Shift>(MO.getImm())) && "Invalid SD4 displacement");
+  return MO.getImm() >> Shift;
+}
+
 template <MCFixupKind Fixup>
 uint64_t PPCMCCodeEmitter::getImmEncoding(const MCInst &MI, unsigned OpNo,
                                           SmallVectorImpl<MCFixup> &Fixups,
@@ -219,6 +328,17 @@ uint64_t PPCMCCodeEmitter::getImmEncoding(const MCInst &MI, unsigned OpNo,
   assert(!MO.isReg() && "Not expecting a register for this operand.");
   if (MO.isImm())
     return getMachineOpValue(MI, MO, Fixups, STI);
+
+  // addi rD, rA, sym@sda21 (also written li and la) takes R_PPC_EMB_SDA21
+  // (PowerPC EABI v1.0, Table 4-2), which covers rA and the immediate.
+  unsigned Opcode = MI.getOpcode();
+  if (Fixup == PPC::fixup_ppc_half16 &&
+      (Opcode == PPC::ADDI || Opcode == PPC::ADDI8 || Opcode == PPC::LI ||
+       Opcode == PPC::LI8 || Opcode == PPC::LA || Opcode == PPC::LA8) &&
+      getSDA21Specifier(MO.getExpr()) != PPC::S_None) {
+    addFixup(Fixups, 0, MO.getExpr(), PPC::fixup_ppc_emb_sda21);
+    return 0;
+  }
 
   uint32_t Offset = 0;
   if (Fixup == PPC::fixup_ppc_half16)
@@ -235,6 +355,15 @@ unsigned PPCMCCodeEmitter::getDispRIEncoding(const MCInst &MI, unsigned OpNo,
   const MCOperand &MO = MI.getOperand(OpNo);
   if (MO.isImm())
     return getMachineOpValue(MI, MO, Fixups, STI) & 0xFFFF;
+
+  // A small-data load or store: R_PPC_EMB_SDA21 covers rA and the
+  // displacement from the start of the instruction (PowerPC EABI v1.0,
+  // Table 4-2). VLE D-form loads and stores use it too (VLEPIM Rev. 1, note
+  // after Table 2-5).
+  if (getSDA21Specifier(MO.getExpr()) != PPC::S_None) {
+    addFixup(Fixups, 0, MO.getExpr(), PPC::fixup_ppc_emb_sda21);
+    return 0;
+  }
 
   // Add a fixup for the displacement field.
   addFixup(Fixups, IsLittleEndian ? 0 : 2, MO.getExpr(), PPC::fixup_ppc_half16);
@@ -478,6 +607,7 @@ getMachineOpValue(const MCInst &MI, const MCOperand &MO,
   return MO.getImm();
 }
 
+// Implements: SRS032
 void PPCMCCodeEmitter::encodeInstruction(const MCInst &MI,
                                          SmallVectorImpl<char> &CB,
                                          SmallVectorImpl<MCFixup> &Fixups,
@@ -490,6 +620,10 @@ void PPCMCCodeEmitter::encodeInstruction(const MCInst &MI,
       IsLittleEndian ? llvm::endianness::little : llvm::endianness::big;
   switch (Size) {
   case 0:
+    break;
+  case 2:
+    // A 16-bit VLE instruction (VLEPEM A.1).
+    support::endian::write<uint16_t>(CB, Bits, E);
     break;
   case 4:
     support::endian::write<uint32_t>(CB, Bits, E);

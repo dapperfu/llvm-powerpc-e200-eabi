@@ -85,6 +85,8 @@ public:
   /// @{
   bool useColdCCForColdCall(Function &F) const override;
   bool enableAggressiveInterleaving(bool LoopHasReductions) const override;
+  // Implements: SRS081
+  bool haveFastSqrt(Type *Ty) const override;
   TTI::MemCmpExpansionOptions
   enableMemCmpExpansion(bool OptSize, bool IsZeroCmp) const override;
   bool enableInterleavedAccessVectorization() const override;

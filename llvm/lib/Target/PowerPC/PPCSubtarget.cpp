@@ -121,6 +121,13 @@ void PPCSubtarget::initSubtargetFeatures(StringRef CPU, StringRef TuneCPU,
   // Determine endianness.
   IsLittleEndian = TM.isLittleEndian();
 
+  // VLE instructions execute only from big-endian pages (VLE Programming
+  // Environments Manual, Rev. 0, 2.5.5).
+  // Implements: IRS046
+  if (HasVLE && IsLittleEndian)
+    report_fatal_error("VLE is only supported for big-endian targets.\n",
+                       false);
+
   if (HasAIXSmallLocalExecTLS || HasAIXSmallLocalDynamicTLS) {
     if (!getTargetTriple().isOSAIX() || !IsPPC64)
       report_fatal_error("The aix-small-local-[exec|dynamic]-tls attribute is "

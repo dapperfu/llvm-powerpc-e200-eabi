@@ -78,6 +78,10 @@ LLVMInitializePowerPCTarget() {
   initializePPCLowerMASSVEntriesPass(PR);
   initializePPCGenScalarMASSEntriesPass(PR);
   initializePPCExpandAtomicPseudoPass(PR);
+  initializePPCVLEBaseSelectPass(PR);
+  initializePPCVLEConversionPass(PR);
+  initializePPCVLEPreparePass(PR);
+  initializePPCVLESizeReductionPass(PR);
   initializeGlobalISel(PR);
   initializePPCCTRLoopsPass(PR);
   initializePPCDAGToDAGISelLegacyPass(PR);
@@ -463,7 +467,16 @@ void PPCPassConfig::addMachineSSAOptimization() {
   }
 }
 
+// Implements: SRS097
 void PPCPassConfig::addPreRegAlloc() {
+  // Choose base registers so that VLE loads and stores fit the 16-bit forms
+  // PPCVLESizeReduction selects after register allocation.
+  if (getOptLevel() != CodeGenOptLevel::None)
+    addPass(createPPCVLEBaseSelectPass());
+  // Rewrite the Book E instructions that need virtual registers to become VLE
+  // ones; PPCVLEConversion converts the rest after register allocation.
+  addPass(createPPCVLEPreparePass());
+
   if (getOptLevel() != CodeGenOptLevel::None) {
     insertPass(CLOpts.schedule_vsx_fma_mutation_early
                    ? &TwoAddressInstructionPassID
@@ -490,11 +503,18 @@ void PPCPassConfig::addPreEmitPass() {
     addPass(createPPCEarlyReturnPass());
 }
 
+// Implements: SRS097
 void PPCPassConfig::addPreEmitPass2() {
   // Schedule the expansion of AMOs at the last possible moment, avoiding the
   // possibility for other passes to break the requirements for forward
   // progress in the LL/SC block.
   addPass(createPPCExpandAtomicPseudoPass());
+  // Rewrite Book E instructions as VLE ones once nothing else creates Book E
+  // instructions; branch selection needs the final instructions and sizes.
+  addPass(createPPCVLEConversionPass());
+  // Then use the 16-bit VLE forms where the operands fit; branch selection
+  // picks the 16-bit branches.
+  addPass(createPPCVLESizeReductionPass());
   // Must run branch selection immediately preceding the asm printer.
   addPass(createPPCBranchSelectionPass());
 }

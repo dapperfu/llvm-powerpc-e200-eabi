@@ -37,6 +37,8 @@ PPCELFObjectWriter::PPCELFObjectWriter(bool Is64Bit, uint8_t OSABI)
                             Is64Bit ?  ELF::EM_PPC64 : ELF::EM_PPC,
                             /*HasRelocationAddend*/ true) {}
 
+// Implements: SRS045
+// Implements: IRS022
 unsigned PPCELFObjectWriter::getRelocType(const MCFixup &Fixup,
                                           const MCValue &Target,
                                           bool IsPCRel) const {
@@ -123,6 +125,19 @@ unsigned PPCELFObjectWriter::getRelocType(const MCFixup &Fixup,
     case PPC::fixup_ppc_brcond14:
     case PPC::fixup_ppc_brcond14abs:
       Type = ELF::R_PPC_REL14;
+      break;
+    // VLE branches (VLEPIM Rev. 1, Table 2-4).
+    case PPC::fixup_ppc_vle_rel8:
+    case PPC::fixup_ppc_vle_rel15:
+    case PPC::fixup_ppc_vle_rel24:
+      if (Spec != PPC::S_None) {
+        reportError(Loc, "unsupported relocation type");
+        break;
+      }
+      Type = Fixup.getKind() == PPC::fixup_ppc_vle_rel8 ? ELF::R_PPC_VLE_REL8
+             : Fixup.getKind() == PPC::fixup_ppc_vle_rel15
+                 ? ELF::R_PPC_VLE_REL15
+                 : ELF::R_PPC_VLE_REL24;
       break;
     case PPC::fixup_ppc_half16:
       switch (Spec) {
@@ -403,6 +418,78 @@ unsigned PPCELFObjectWriter::getRelocType(const MCFixup &Fixup,
         break;
       case PPC::S_GOT_DTPREL_LO:
         Type = ELF::R_PPC64_GOT_DTPREL16_LO_DS;
+        break;
+      }
+      break;
+    // VLE relocations (VLEPIM Rev. 1, Table 2-4).
+    case PPC::fixup_ppc_vle_split16a:
+      switch (Spec) {
+      default:
+        reportError(Loc, "unsupported relocation type");
+        break;
+      case PPC::S_LO:
+        Type = ELF::R_PPC_VLE_LO16A;
+        break;
+      case PPC::S_HI:
+        Type = ELF::R_PPC_VLE_HI16A;
+        break;
+      case PPC::S_HA:
+        Type = ELF::R_PPC_VLE_HA16A;
+        break;
+      case PPC::S_SDAREL_LO:
+        Type = ELF::R_PPC_VLE_SDAREL_LO16A;
+        break;
+      case PPC::S_SDAREL_HI:
+        Type = ELF::R_PPC_VLE_SDAREL_HI16A;
+        break;
+      case PPC::S_SDAREL_HA:
+        Type = ELF::R_PPC_VLE_SDAREL_HA16A;
+        break;
+      }
+      break;
+    case PPC::fixup_ppc_vle_split16d:
+      switch (Spec) {
+      default:
+        reportError(Loc, "unsupported relocation type");
+        break;
+      case PPC::S_LO:
+        Type = ELF::R_PPC_VLE_LO16D;
+        break;
+      case PPC::S_HI:
+        Type = ELF::R_PPC_VLE_HI16D;
+        break;
+      case PPC::S_HA:
+        Type = ELF::R_PPC_VLE_HA16D;
+        break;
+      case PPC::S_SDAREL_LO:
+        Type = ELF::R_PPC_VLE_SDAREL_LO16D;
+        break;
+      case PPC::S_SDAREL_HI:
+        Type = ELF::R_PPC_VLE_SDAREL_HI16D;
+        break;
+      case PPC::S_SDAREL_HA:
+        Type = ELF::R_PPC_VLE_SDAREL_HA16D;
+        break;
+      }
+      break;
+    // EABI small-data relocation (PowerPC EABI v1.0, Table 4-2).
+    case PPC::fixup_ppc_emb_sda21:
+      if (Spec != PPC::S_SDA21) {
+        reportError(Loc, "unsupported relocation type");
+        break;
+      }
+      Type = ELF::R_PPC_EMB_SDA21;
+      break;
+    case PPC::fixup_ppc_vle_sda21:
+      switch (Spec) {
+      default:
+        reportError(Loc, "unsupported relocation type");
+        break;
+      case PPC::S_SDA21:
+        Type = ELF::R_PPC_VLE_SDA21;
+        break;
+      case PPC::S_SDA21_LO:
+        Type = ELF::R_PPC_VLE_SDA21_LO;
         break;
       }
       break;

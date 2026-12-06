@@ -23,6 +23,7 @@
 #include "PPCSelectionDAGInfo.h"
 #include "PPCSubtarget.h"
 #include "PPCTargetMachine.h"
+#include "PPCTargetObjectFile.h"
 #include "llvm/ADT/APFloat.h"
 #include "llvm/ADT/APInt.h"
 #include "llvm/ADT/APSInt.h"
@@ -61,6 +62,7 @@
 #include "llvm/IR/DataLayout.h"
 #include "llvm/IR/DebugLoc.h"
 #include "llvm/IR/DerivedTypes.h"
+#include "llvm/IR/DiagnosticInfo.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/GlobalValue.h"
 #include "llvm/IR/IRBuilder.h"
@@ -121,6 +123,15 @@ static void signExtendOperandIfUnknown(MachineInstr &MI, MachineBasicBlock *BB,
 // slightly under 32KB.
 constexpr uint64_t AIXSmallTlsPolicySizeLimit = 32751;
 
+/// Return true if \p VT is one of the 64-bit SPE vector types held in SPERC.
+static bool isSPEVectorType(EVT VT) {
+  return VT == MVT::v2i32 || VT == MVT::v4i16 || VT == MVT::v8i8 ||
+         VT == MVT::v1i64 || VT == MVT::v2f32;
+}
+
+// Implements: SRS056
+// Implements: SRS077
+// Implements: SRS079
 PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
                                      const PPCSubtarget &STI)
     : TargetLowering(TM, STI), Subtarget(STI) {
@@ -139,8 +150,9 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
   if (!useSoftFloat()) {
     if (hasSPE()) {
       addRegisterClass(MVT::f32, &PPC::GPRCRegClass);
-      // EFPU2 APU only supports f32
-      if (!Subtarget.hasEFPU2())
+      // The single-precision embedded floating-point units (SPFP APU, EFPU2)
+      // only support f32.
+      if (!Subtarget.hasSPFP())
         addRegisterClass(MVT::f64, &PPC::SPERCRegClass);
     } else {
       addRegisterClass(MVT::f32, &PPC::F4RCRegClass);
@@ -404,6 +416,25 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
       !(Subtarget.hasFRSQRTES() && Subtarget.hasFRES()))
     setOperationAction(ISD::FSQRT, MVT::f32, Expand);
 
+  // EFPU2 has single-precision square root, minimum and maximum (e200z4 RM
+  // efssqrt, efsmin, efsmax). efsmin and efsmax return the non-NaN operand
+  // and order -0.0 below +0.0, as minnum/maxnum and minimumnum/maximumnum
+  // do; special values otherwise follow the embedded floating-point rules,
+  // as for the other efs* instructions.
+  if (Subtarget.hasEFPU2()) {
+    setOperationAction(ISD::FSQRT, MVT::f32, Legal);
+    setOperationAction(ISD::STRICT_FSQRT, MVT::f32, Legal);
+    setOperationAction(ISD::FMINNUM, MVT::f32, Legal);
+    setOperationAction(ISD::FMAXNUM, MVT::f32, Legal);
+    setOperationAction(ISD::FMINIMUMNUM, MVT::f32, Legal);
+    setOperationAction(ISD::FMAXIMUMNUM, MVT::f32, Legal);
+  }
+  // llvm.fmuladd may or may not round the product, like efsmadd (EB689; the
+  // e200 manuals do not say which), so it maps to the multiply-add
+  // instructions. llvm.fma requires a single rounding and stays a call.
+  if (Subtarget.hasEFPMulAdd())
+    setOperationAction(ISD::FMULADD, MVT::f32, Legal);
+
   if (Subtarget.hasFCPSGN()) {
     setOperationAction(ISD::FCOPYSIGN, MVT::f64, Legal);
     setOperationAction(ISD::FCOPYSIGN, MVT::f32, Legal);
@@ -540,6 +571,24 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
     setOperationAction(ISD::BITCAST, MVT::i32, Expand);
     setOperationAction(ISD::BITCAST, MVT::i64, Expand);
     setOperationAction(ISD::BITCAST, MVT::f64, Expand);
+  }
+
+  // With SPE an f32 and an i32 share the GPRs, so a bit cast between them is
+  // a register copy.
+  if (Subtarget.hasSPE()) {
+    setOperationAction(ISD::BITCAST, MVT::f32, Legal);
+    setOperationAction(ISD::BITCAST, MVT::i32, Legal);
+    // efsctsi rounds in the current rounding mode and saturates (e200z4 RM,
+    // efsctsi), which is what lrintf does for values in range.
+    setOperationAction(ISD::LRINT, MVT::f32, Legal);
+  }
+  // EFPU2 converts between half and single precision (e200z4 RM, efscfh and
+  // efscth). Like the other efs* instructions they follow the embedded
+  // floating-point rules: a half NaN or infinity becomes the largest single,
+  // a half denormal becomes zero.
+  if (Subtarget.hasEFPU2()) {
+    setOperationAction(ISD::FP16_TO_FP, MVT::f32, Legal);
+    setOperationAction(ISD::FP_TO_FP16, MVT::f32, Legal);
   }
 
   // We cannot sextinreg(i1).  Expand to shifts.
@@ -1443,7 +1492,17 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
   // The default minimum of largest number in a BitTest cluster is 3.
   setMinimumBitTestCmps(Subtarget.getCLOpts().min_bit_test_cmps);
 
-  setMinFunctionAlignment(Align(4));
+  // VLE instructions and branch targets are halfword-aligned (VLE Programming
+  // Environments Manual, Rev. 0, 2.2.1 and 2.3.2), so a VLE function needs only
+  // 2-byte alignment. Functions optimized for size get that; the others keep
+  // 4 bytes, as NXP GCC does at -O2, so that a function starts on a fetch
+  // word of the e200 cores.
+  if (Subtarget.hasVLE()) {
+    setMinFunctionAlignment(Align(2));
+    setPrefFunctionAlignment(Align(4));
+  } else {
+    setMinFunctionAlignment(Align(4));
+  }
   setMinCmpXchgSizeInBits(Subtarget.hasPartwordAtomics() ? 8 : 32);
 
   auto CPUDirective = Subtarget.getCPUDirective();
@@ -1474,6 +1533,37 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
     setSchedulingPreference(Sched::Source);
   else
     setSchedulingPreference(Sched::Hybrid);
+
+  // The SPE operates on 64-bit vectors held in the 64-bit GPRs (SPE2PIM 2.2.1;
+  // Power.org 32-bit ABI ATR-SPE). Its operations are reached through
+  // intrinsics; the generic vector operations are expanded, as for the Mips
+  // DSP vectors in GPRs. Only big-endian element numbering is modelled: word 0
+  // is the upper word (SPE2PIM Figure 4-1).
+  // Cores with only scalar embedded floating point have 32-bit GPRs, so none
+  // of these types is legal there.
+  if (Subtarget.hasSPEVector() && !Subtarget.isLittleEndian()) {
+    for (MVT VT : {MVT::v2i32, MVT::v4i16, MVT::v8i8, MVT::v1i64, MVT::v2f32}) {
+      addRegisterClass(VT, &PPC::SPERCRegClass);
+      for (unsigned Opc = 0; Opc < ISD::BUILTIN_OP_END; ++Opc)
+        setOperationAction(Opc, VT, Expand);
+      setOperationAction({ISD::LOAD, ISD::STORE, ISD::BITCAST, ISD::UNDEF,
+                          ISD::POISON, ISD::FREEZE},
+                         VT, Legal);
+      for (MVT InnerVT : MVT::fixedlen_vector_valuetypes()) {
+        setTruncStoreAction(VT, InnerVT, Expand);
+        setLoadExtAction(ISD::SEXTLOAD, VT, InnerVT, Expand);
+        setLoadExtAction(ISD::ZEXTLOAD, VT, InnerVT, Expand);
+        setLoadExtAction(ISD::EXTLOAD, VT, InnerVT, Expand);
+      }
+    }
+    // Words are built with evmergelo and read through the low word or
+    // evmergehi; a variable element index goes through memory.
+    for (MVT VT : {MVT::v2i32, MVT::v2f32}) {
+      setOperationAction(ISD::BUILD_VECTOR, VT, Legal);
+      setOperationAction(ISD::EXTRACT_VECTOR_ELT, VT, Custom);
+      setOperationAction(ISD::INSERT_VECTOR_ELT, VT, Custom);
+    }
+  }
 
   computeRegisterProperties(STI.getRegisterInfo());
 
@@ -1634,6 +1724,48 @@ bool PPCTargetLowering::useSoftFloat() const {
 
 bool PPCTargetLowering::hasSPE() const {
   return Subtarget.hasSPE();
+}
+
+/// Return true if \p VT is a vector that, with SPE, is passed one element per
+/// value: every vector type other than the 64-bit SPE vectors. That is how they
+/// were passed before the SPE vector types became legal, and making those
+/// types legal must not change how wider vectors are passed.
+static bool isSPEScalarizedCCVector(const PPCSubtarget &ST, EVT VT) {
+  return ST.hasSPE() && VT.isFixedLengthVector() && !isSPEVectorType(VT);
+}
+
+MVT PPCTargetLowering::getRegisterTypeForCallingConv(LLVMContext &Context,
+                                                     CallingConv::ID CC,
+                                                     EVT VT) const {
+  if (isSPEScalarizedCCVector(Subtarget, VT))
+    return getRegisterType(Context, VT.getVectorElementType());
+  return TargetLowering::getRegisterTypeForCallingConv(Context, CC, VT);
+}
+
+unsigned PPCTargetLowering::getNumRegistersForCallingConv(LLVMContext &Context,
+                                                          CallingConv::ID CC,
+                                                          EVT VT) const {
+  if (isSPEScalarizedCCVector(Subtarget, VT))
+    return VT.getVectorNumElements() *
+           getNumRegisters(Context, VT.getVectorElementType());
+  return TargetLowering::getNumRegistersForCallingConv(Context, CC, VT);
+}
+
+bool PPCTargetLowering::aggressivelyPreferBuildVectorSources(EVT VecVT) const {
+  return Subtarget.hasSPEVector() && isSPEVectorType(VecVT);
+}
+
+unsigned PPCTargetLowering::getVectorTypeBreakdownForCallingConv(
+    LLVMContext &Context, CallingConv::ID CC, EVT VT, EVT &IntermediateVT,
+    unsigned &NumIntermediates, MVT &RegisterVT) const {
+  if (isSPEScalarizedCCVector(Subtarget, VT)) {
+    IntermediateVT = VT.getVectorElementType();
+    NumIntermediates = VT.getVectorNumElements();
+    RegisterVT = getRegisterType(Context, IntermediateVT);
+    return NumIntermediates * getNumRegisters(Context, IntermediateVT);
+  }
+  return TargetLowering::getVectorTypeBreakdownForCallingConv(
+      Context, CC, VT, IntermediateVT, NumIntermediates, RegisterVT);
 }
 
 bool PPCTargetLowering::preferIncOfAddToSubOfNot(EVT VT) const {
@@ -2495,9 +2627,16 @@ static bool provablyDisjointOr(SelectionDAG &DAG, const SDValue &N) {
 bool PPCTargetLowering::SelectAddressEVXRegReg(SDValue N, SDValue &Base,
                                                SDValue &Index,
                                                SelectionDAG &DAG) const {
+  // evldd/evstdd take a 5-bit displacement scaled by 8 (SPEPEM: EA = (rA|0) +
+  // EXTZ(UIMM*8)); a constant offset that fits stays in that form, and any
+  // other added offset uses the indexed form.
+  if (DAG.isBaseWithConstantOffset(N) &&
+      isShiftedUInt<5, 3>(cast<ConstantSDNode>(N.getOperand(1))->getSExtValue()))
+    return false;
   for (SDNode *U : N->users()) {
     if (MemSDNode *Memop = dyn_cast<MemSDNode>(U)) {
-      if (Memop->getMemoryVT() == MVT::f64) {
+      if (Memop->getMemoryVT() == MVT::f64 ||
+          isSPEVectorType(Memop->getMemoryVT())) {
           Base = N.getOperand(0);
           Index = N.getOperand(1);
           return true;
@@ -2618,6 +2757,28 @@ static void fixupFuncForFI(SelectionDAG &DAG, int FrameIdx, EVT VT) {
 /// a signed 16-bit displacement [r+imm], and if it is not better
 /// represented as reg+reg.  If \p EncodingAlignment is non-zero, only accept
 /// displacements that are multiples of that value.
+/// Small data: the address of a small-data global, plus a 16-bit constant, is
+/// sym+C@sda21 from base 0 (D-form loads, stores and la only).
+// Implements: SRS071
+bool PPCTargetLowering::selectSmallDataAddress(SDValue N, SDValue &Disp,
+                                               SDValue &Base,
+                                               SelectionDAG &DAG) const {
+  SDValue SDA = N;
+  int16_t Offset = 0;
+  if (N.getOpcode() == ISD::ADD &&
+      N.getOperand(0).getOpcode() == PPCISD::SDA21 &&
+      isIntS16Immediate(N.getOperand(1), Offset))
+    SDA = N.getOperand(0);
+  if (SDA.getOpcode() != PPCISD::SDA21)
+    return false;
+  const auto *GA = cast<GlobalAddressSDNode>(SDA.getOperand(0));
+  Disp = DAG.getTargetGlobalAddress(GA->getGlobal(), SDLoc(N),
+                                    N.getValueType(), GA->getOffset() + Offset,
+                                    PPCII::MO_SDA21);
+  Base = DAG.getRegister(PPC::ZERO, N.getValueType());
+  return true;
+}
+
 bool PPCTargetLowering::SelectAddressRegImm(
     SDValue N, SDValue &Disp, SDValue &Base, SelectionDAG &DAG,
     MaybeAlign EncodingAlignment) const {
@@ -2632,6 +2793,9 @@ bool PPCTargetLowering::SelectAddressRegImm(
   // If this can be more profitably realized as r+r, fail.
   if (SelectAddressRegReg(N, Disp, Base, DAG, EncodingAlignment))
     return false;
+
+  if (!EncodingAlignment && selectSmallDataAddress(N, Disp, Base, DAG))
+    return true; // [sym@sda21 + 0]
 
   if (N.getOpcode() == ISD::ADD) {
     int16_t imm = 0;
@@ -2955,6 +3119,31 @@ bool PPCTargetLowering::getPreIndexedAddressParts(SDNode *N, SDValue &Base,
 //  LowerOperation implementation
 //===----------------------------------------------------------------------===//
 
+/// Return true if 32-bit code reaches a symbol position-independently: through
+/// the PIC base and the GOT (or .got2), or with a call through the PLT.
+///
+/// VLE code cannot. The Power Architecture 32-bit ABI Supplement 1.0 Embedded
+/// defines the GOT and PLT relocations only for Book E fields (Table 4-9: the
+/// R_PPC_GOT16 forms are half16; R_PPC_PLTREL24, and R_PPC_LOCAL24PC for the
+/// GOT pointer, are low24, bits 6-29 of the Book E branch). None of the VLE
+/// relocations 216-233 refers to the GOT or the PLT, and the BD24 field of
+/// e_bl is bits 7-30 (VLEPEM, e_bl). The ABI also gives EABI files
+/// absolute load addresses (5.3) and excludes the secure PLT (B.2). So in VLE
+/// code this diagnoses the access and returns false: the absolute address is
+/// used instead, and nothing else reports the Book E PIC sequence.
+static bool usePICAccess(SelectionDAG &DAG, const SDLoc &DL,
+                         const PPCSubtarget &Subtarget) {
+  if (!DAG.getTarget().isPositionIndependent())
+    return false;
+  if (!Subtarget.hasVLE())
+    return true;
+  DAG.getContext()->diagnose(DiagnosticInfoUnsupported(
+      DAG.getMachineFunction().getFunction(),
+      "position-independent code is not supported in VLE code",
+      DL.getDebugLoc()));
+  return false;
+}
+
 /// Return true if we should reference labels using a PICBase, set the HiOpFlags
 /// and LoOpFlags to the target MO flags.
 static void getLabelAccessInfo(bool IsPIC, const PPCSubtarget &Subtarget,
@@ -3034,7 +3223,7 @@ SDValue PPCTargetLowering::LowerConstantPool(SDValue Op,
   }
 
   unsigned MOHiFlag, MOLoFlag;
-  bool IsPIC = isPositionIndependent();
+  bool IsPIC = usePICAccess(DAG, SDLoc(CP), Subtarget);
   getLabelAccessInfo(IsPIC, Subtarget, MOHiFlag, MOLoFlag);
 
   if (IsPIC && Subtarget.isSVR4ABI()) {
@@ -3122,7 +3311,7 @@ SDValue PPCTargetLowering::LowerJumpTable(SDValue Op, SelectionDAG &DAG) const {
   }
 
   unsigned MOHiFlag, MOLoFlag;
-  bool IsPIC = isPositionIndependent();
+  bool IsPIC = usePICAccess(DAG, SDLoc(JT), Subtarget);
   getLabelAccessInfo(IsPIC, Subtarget, MOHiFlag, MOLoFlag);
 
   if (IsPIC && Subtarget.isSVR4ABI()) {
@@ -3161,13 +3350,13 @@ SDValue PPCTargetLowering::LowerBlockAddress(SDValue Op,
   }
 
   // 32-bit position-independent ELF stores the BlockAddress in the .got.
-  if (Subtarget.is32BitELFABI() && isPositionIndependent())
+  bool IsPIC = usePICAccess(DAG, SDLoc(BASDN), Subtarget);
+  if (Subtarget.is32BitELFABI() && IsPIC)
     return getTOCEntry(
         DAG, SDLoc(BASDN),
         DAG.getTargetBlockAddress(BA, PtrVT, BASDN->getOffset()));
 
   unsigned MOHiFlag, MOLoFlag;
-  bool IsPIC = isPositionIndependent();
   getLabelAccessInfo(IsPIC, Subtarget, MOHiFlag, MOLoFlag);
   SDValue TgtBAHi = DAG.getTargetBlockAddress(BA, PtrVT, 0, MOHiFlag);
   SDValue TgtBALo = DAG.getTargetBlockAddress(BA, PtrVT, 0, MOLoFlag);
@@ -3176,6 +3365,17 @@ SDValue PPCTargetLowering::LowerBlockAddress(SDValue Op,
 
 SDValue PPCTargetLowering::LowerGlobalTLSAddress(SDValue Op,
                                               SelectionDAG &DAG) const {
+  // The VLE relocations have no TLS forms for the split immediate fields
+  // (VLEPIM Rev. 1, Table 2-4), and the embedded ABI, which VLE belongs to,
+  // does not support TLS (Power Architecture 32-bit ABI Supplement 1.0
+  // Embedded, B.2).
+  if (Subtarget.hasVLE()) {
+    DAG.getContext()->diagnose(DiagnosticInfoUnsupported(
+        DAG.getMachineFunction().getFunction(),
+        "thread-local storage is not supported in VLE code",
+        SDLoc(Op).getDebugLoc()));
+    return DAG.getUNDEF(Op.getValueType());
+  }
   if (Subtarget.isAIXABI())
     return LowerGlobalTLSAddressAIX(Op, DAG);
 
@@ -3500,6 +3700,18 @@ SDValue PPCTargetLowering::LowerGlobalTLSAddressLinux(SDValue Op,
   llvm_unreachable("Unknown TLS model!");
 }
 
+// Implements: SRS071
+bool PPCTargetLowering::isSmallDataGlobal(const GlobalValue *GV) const {
+  if (Subtarget.isPPC64() || !Subtarget.isSVR4ABI() ||
+      getTargetMachine().isPositionIndependent())
+    return false;
+  const GlobalObject *GO = GV->getAliaseeObject();
+  const auto *TLOF = static_cast<const PPC64LinuxTargetObjectFile *>(
+      getTargetMachine().getObjFileLowering());
+  return GO && TLOF->isGlobalInSmallSection(GO, getTargetMachine());
+}
+
+// Implements: SRS060
 SDValue PPCTargetLowering::LowerGlobalAddress(SDValue Op,
                                               SelectionDAG &DAG) const {
   EVT PtrVT = Op.getValueType();
@@ -3531,7 +3743,7 @@ SDValue PPCTargetLowering::LowerGlobalAddress(SDValue Op,
   }
 
   unsigned MOHiFlag, MOLoFlag;
-  bool IsPIC = isPositionIndependent();
+  bool IsPIC = usePICAccess(DAG, DL, Subtarget);
   getLabelAccessInfo(IsPIC, Subtarget, MOHiFlag, MOLoFlag, GV);
 
   if (IsPIC && Subtarget.isSVR4ABI()) {
@@ -3541,12 +3753,79 @@ SDValue PPCTargetLowering::LowerGlobalAddress(SDValue Op,
     return getTOCEntry(DAG, DL, GA);
   }
 
+  // Small data (-msdata=eabi): one instruction, sym@sda21 from base 0, reaches
+  // the global; the linker supplies r13, r2 or r0 (PowerPC EABI 4.8).
+  if (isSmallDataGlobal(GV)) {
+    SDValue GA = DAG.getTargetGlobalAddress(GV, DL, PtrVT, GSDN->getOffset(),
+                                            PPCII::MO_SDA21);
+    return DAG.getNode(PPCISD::SDA21, DL, PtrVT, GA);
+  }
+
   SDValue GAHi =
     DAG.getTargetGlobalAddress(GV, DL, PtrVT, GSDN->getOffset(), MOHiFlag);
   SDValue GALo =
     DAG.getTargetGlobalAddress(GV, DL, PtrVT, GSDN->getOffset(), MOLoFlag);
 
   return LowerLabelRef(GAHi, GALo, IsPIC, DAG);
+}
+
+/// Return true when an efscmp* instruction alone gives the result of the
+/// compare. The instructions order zeros and infinities as IEEE 754 does
+/// (+0 = -0) and treat a NaN as a number (e200z4 RM, efscmplt), so they are
+/// exact when no operand can be a NaN or the predicate does not care.
+static bool isSPECompareExact(SDValue LHS, SDValue RHS, ISD::CondCode CC,
+                              SDNodeFlags Flags, SelectionDAG &DAG) {
+  if (Flags.hasNoNaNs() || ISD::getUnorderedFlavor(CC) == 2)
+    return true;
+  if (CC == ISD::SETO || CC == ISD::SETUO)
+    return false;
+  return DAG.isKnownNeverNaN(LHS) && DAG.isKnownNeverNaN(RHS);
+}
+
+/// Compare two f32 values held in GPRs (SPE, EFPU2) as IEEE 754 does, without
+/// a library call: an efscmp* instruction for the ordering, and an integer
+/// test of the bits of each operand that may be a NaN. An ordered predicate
+/// is the compare AND "no operand is a NaN"; an unordered one is the compare
+/// OR "an operand is a NaN".
+// Implements: SRS080
+static SDValue lowerSPEF32Compare(SDValue LHS, SDValue RHS, ISD::CondCode CC,
+                                  EVT VT, const SDLoc &dl,
+                                  SelectionDAG &DAG) {
+  bool Ordered = ISD::getUnorderedFlavor(CC) == 0;
+  SDValue Res;
+  if (CC != ISD::SETO && CC != ISD::SETUO) {
+    // The same predicate without its NaN part: SETOLT and SETULT -> SETLT.
+    ISD::CondCode NoNaNCC = ISD::CondCode((unsigned(CC) & 7) | 16);
+    SDNodeFlags NoNaN;
+    NoNaN.setNoNaNs(true);
+    Res = DAG.getNode(ISD::SETCC, dl, VT, LHS, RHS, DAG.getCondCode(NoNaNCC),
+                      NoNaN);
+  }
+  // A NaN has all exponent bits and some fraction bit set: its bits without
+  // the sign are above those of infinity, so "infinity - bits" is negative.
+  // The differences of both operands are ORed and tested once; a test per
+  // operand would take a third CR field, and VLE code has only CR0 and CR1
+  // free of the four it can name.
+  SDValue Inf = DAG.getConstant(0x7F800000, dl, MVT::i32);
+  SDValue Diff;
+  for (SDValue V : {LHS, RHS}) {
+    if (DAG.isKnownNeverNaN(V) || (V == LHS && Diff))
+      continue;
+    SDValue Bits = DAG.getNode(ISD::AND, dl, MVT::i32,
+                               DAG.getBitcast(MVT::i32, V),
+                               DAG.getConstant(0x7FFFFFFF, dl, MVT::i32));
+    SDValue D = DAG.getNode(ISD::SUB, dl, MVT::i32, Inf, Bits);
+    Diff = Diff ? DAG.getNode(ISD::OR, dl, MVT::i32, Diff, D) : D;
+  }
+  if (Diff) {
+    SDValue Test = DAG.getSetCC(dl, VT, Diff, DAG.getConstant(0, dl, MVT::i32),
+                                Ordered ? ISD::SETGE : ISD::SETLT);
+    Res = Res ? DAG.getNode(Ordered ? ISD::AND : ISD::OR, dl, VT, Res, Test)
+              : Test;
+  }
+  if (!Res) // SETO or SETUO of values that are never NaN
+    Res = DAG.getBoolConstant(Ordered, dl, VT, MVT::f32);
+  return Res;
 }
 
 SDValue PPCTargetLowering::LowerSETCC(SDValue Op, SelectionDAG &DAG) const {
@@ -3559,7 +3838,16 @@ SDValue PPCTargetLowering::LowerSETCC(SDValue Op, SelectionDAG &DAG) const {
   EVT LHSVT = LHS.getValueType();
   SDLoc dl(Op);
 
-  // Soften the setcc with libcall if it is fp128 or it is SPE and fp32/fp64.
+  if (Subtarget.hasSPE() && !IsStrict &&
+      (LHSVT == MVT::f32 || LHSVT == MVT::f64)) {
+    if (isSPECompareExact(LHS, RHS, CC, Flags, DAG))
+      return Op;
+    if (LHSVT == MVT::f32)
+      return lowerSPEF32Compare(LHS, RHS, CC, Op.getValueType(), dl, DAG);
+  }
+
+  // Soften the setcc with libcall if it is fp128 or it is SPE and fp32/fp64
+  // (strict compares, and f64 compares that may see a NaN).
   if (LHSVT == MVT::f128 ||
       (Subtarget.hasSPE() && (LHSVT == MVT::f32 || LHSVT == MVT::f64) &&
        (!Flags.hasNoNaNs() || !Flags.hasNoInfs()))) {
@@ -3639,9 +3927,18 @@ SDValue PPCTargetLowering::LowerBR_CC(SDValue Op, SelectionDAG &DAG) const {
   EVT LHSVT = LHS.getValueType();
   SDLoc dl(Op);
 
-  if ((LHSVT == MVT::f32 || LHSVT == MVT::f64) && Flags.hasNoNaNs() &&
-      Flags.hasNoInfs())
+  if ((LHSVT == MVT::f32 || LHSVT == MVT::f64) &&
+      isSPECompareExact(LHS, RHS, CC, Flags, DAG))
     return Op;
+
+  if (LHSVT == MVT::f32) {
+    EVT CCVT =
+        getSetCCResultType(DAG.getDataLayout(), *DAG.getContext(), LHSVT);
+    SDValue Cond = lowerSPEF32Compare(LHS, RHS, CC, CCVT, dl, DAG);
+    return DAG.getNode(ISD::BR_CC, dl, Op.getValueType(), Chain,
+                       DAG.getCondCode(ISD::SETNE), Cond,
+                       DAG.getConstant(0, dl, CCVT), Dest);
+  }
 
   softenSetCCOperands(DAG, LHSVT, LHS, RHS, CC, dl, LHS, RHS);
 
@@ -4224,6 +4521,14 @@ SDValue PPCTargetLowering::LowerFormalArguments_32SVR4(
         case MVT::v2i64:
         case MVT::f128:
           RC = &PPC::VRRCRegClass;
+          break;
+        // SPE 64-bit vectors arrive in one 64-bit GPR (ATR-SPE).
+        case MVT::v2i32:
+        case MVT::v4i16:
+        case MVT::v8i8:
+        case MVT::v1i64:
+        case MVT::v2f32:
+          RC = &PPC::SPERCRegClass;
           break;
       }
 
@@ -5030,6 +5335,85 @@ bool PPCTargetLowering::IsEligibleForTailCallOptimization_64SVR4(
   return true;
 }
 
+// Without -tailcallopt, fastcc passes arguments, returns values and preserves
+// registers as the C convention does on 32-bit SVR4. coldcc returns values
+// and preserves registers differently, so it is paired only with itself.
+static bool areCallingConvEligibleForSibCall_32SVR4(CallingConv::ID CallerCC,
+                                                    CallingConv::ID CalleeCC) {
+  auto IsCOrFast = [](CallingConv::ID CC) {
+    return CC == CallingConv::C || CC == CallingConv::Fast;
+  };
+  if (IsCOrFast(CallerCC) && IsCOrFast(CalleeCC))
+    return true;
+  return CallerCC == CallingConv::Cold && CalleeCC == CallingConv::Cold;
+}
+
+/// Check whether a call in tail position can be a sibling call on the 32-bit
+/// SVR4 ABI, including the embedded EABI. The callee then runs on the
+/// caller's incoming stack: the epilogue removes the caller's frame and
+/// restores LR and the nonvolatile registers, and the call becomes a branch
+/// (b, bctr, or e_b and se_bctr in VLE code) that leaves LR pointing to the
+/// caller's caller.
+// Implements: SRS065
+bool PPCTargetLowering::IsEligibleForSibCall_32SVR4(
+    CallingConv::ID CalleeCC, CallingConv::ID CallerCC, const CallBase *CB,
+    bool isVarArg, const SmallVectorImpl<ISD::OutputArg> &Outs,
+    const Function *CallerFunc, MachineFunction &MF) const {
+  if (!Subtarget.getCLOpts().sco)
+    return false;
+
+  // A variadic callee needs CR bit 6 set or cleared before the branch to say
+  // whether floating-point arguments are in registers; not supported yet.
+  if (isVarArg)
+    return false;
+
+  // PIC calls go through the PLT, and with the secure PLT the call stub
+  // addresses the GOT through r30, which the epilogue restores before the
+  // branch. Only non-PIC code makes sibling calls for now. (VLE code is
+  // always non-PIC.)
+  if (isPositionIndependent())
+    return false;
+
+  if (!areCallingConvEligibleForSibCall_32SVR4(CallerCC, CalleeCC))
+    return false;
+
+  // The callee must preserve every register that the caller's own caller
+  // expects to be preserved.
+  const PPCRegisterInfo *TRI = Subtarget.getRegisterInfo();
+  if (CallerCC != CalleeCC &&
+      !TRI->regmaskSubsetEqual(TRI->getCallPreservedMask(MF, CallerCC),
+                               TRI->getCallPreservedMask(MF, CalleeCC)))
+    return false;
+
+  // A byval argument is copied into the caller's frame, which a sibling call
+  // removes. The static chain (nest) is passed in r11, which the epilogue
+  // may use as a scratch register.
+  if (any_of(Outs, [](const ISD::OutputArg &OA) {
+        return OA.Flags.isByVal() || OA.Flags.isNest();
+      }))
+    return false;
+
+  // As on 64-bit SVR4, a caller with byval parameters is not supported.
+  if (any_of(CallerFunc->args(),
+             [](const Argument &A) { return A.hasByValAttr(); }))
+    return false;
+
+  // Arguments that do not fit in r3-r10 and f1-f8 go into the parameter area
+  // at 8(r1). For a sibling call that is the caller's incoming parameter
+  // area, so allow it only when the caller passes its own arguments
+  // unchanged: they are already where the callee expects them.
+  SmallVector<CCValAssign, 16> ArgLocs;
+  CCState CCInfo(CalleeCC, isVarArg, MF, ArgLocs, CallerFunc->getContext());
+  unsigned LinkageSize = Subtarget.getFrameLowering()->getLinkageSize();
+  CCInfo.AllocateStack(LinkageSize, Align(4));
+  CCInfo.AnalyzeCallOperands(Outs, CC_PPC32_SVR4);
+  if (CCInfo.getStackSize() > LinkageSize &&
+      !(CB && hasSameArgumentList(CallerFunc, *CB)))
+    return false;
+
+  return true;
+}
+
 /// IsEligibleForTailCallOptimization - Check whether the call is eligible
 /// for tail call optimization. Targets which want to do tail call
 /// optimization should implement this function.
@@ -5068,6 +5452,11 @@ bool PPCTargetLowering::IsEligibleForTailCallOptimization(
 static SDNode *isBLACompatibleAddress(SDValue Op, SelectionDAG &DAG) {
   ConstantSDNode *C = dyn_cast<ConstantSDNode>(Op);
   if (!C) return nullptr;
+
+  // VLE branch targets are relative to the branch; there is no absolute form
+  // (VLE Programming Environments Manual, Rev. 0, Table 2-2).
+  if (DAG.getSubtarget<PPCSubtarget>().hasVLE())
+    return nullptr;
 
   int Addr = C->getZExtValue();
   if ((Addr & 3) != 0 ||  // Low 2 bits are implicitly zero.
@@ -5424,10 +5813,12 @@ static SDValue transformCallee(const SDValue &Callee, SelectionDAG &DAG,
   // The PLT is only used in 32-bit ELF PIC mode.  Attempting to use the PLT in
   // a static relocation model causes some versions of GNU LD (2.17.50, at
   // least) to force BSS-PLT, instead of secure-PLT, even if all objects are
-  // built with secure-PLT.
-  bool UsePlt =
-      Subtarget.is32BitELFABI() && !isLocalCallee() &&
-      Subtarget.getTargetMachine().getRelocationModel() == Reloc::PIC_;
+  // built with secure-PLT. VLE code has no PLT calls: usePICAccess diagnoses
+  // them, so ask only for a direct call.
+  auto UsePlt = [&]() {
+    return Subtarget.is32BitELFABI() && !isLocalCallee() &&
+           usePICAccess(DAG, dl, Subtarget);
+  };
 
   const auto getAIXFuncEntryPointSymbolSDNode = [&](const GlobalValue *GV) {
     const TargetMachine &TM = Subtarget.getTargetMachine();
@@ -5448,7 +5839,7 @@ static SDValue transformCallee(const SDValue &Callee, SelectionDAG &DAG,
       return getAIXFuncEntryPointSymbolSDNode(GV);
     }
     return DAG.getTargetGlobalAddress(GV, dl, Callee.getValueType(), 0,
-                                      UsePlt ? PPCII::MO_PLT : 0);
+                                      UsePlt() ? PPCII::MO_PLT : 0);
   }
 
   if (ExternalSymbolSDNode *S = dyn_cast<ExternalSymbolSDNode>(Callee)) {
@@ -5476,7 +5867,7 @@ static SDValue transformCallee(const SDValue &Callee, SelectionDAG &DAG,
       SymName = getExternalFunctionEntryPointSymbol(SymName)->getName().data();
     }
     return DAG.getTargetExternalSymbol(SymName, Callee.getValueType(),
-                                       UsePlt ? PPCII::MO_PLT : 0);
+                                       UsePlt() ? PPCII::MO_PLT : 0);
   }
 
   // No transformation needed.
@@ -5757,10 +6148,11 @@ SDValue PPCTargetLowering::FinishCall(
             Callee.getOpcode() == ISD::TargetExternalSymbol ||
             Callee.getOpcode() == ISD::TargetGlobalAddress ||
             isa<ConstantSDNode>(Callee) ||
-            (CFlags.IsIndirect && Subtarget.isUsingPCRelativeCalls())) &&
+            (CFlags.IsIndirect && (Subtarget.isUsingPCRelativeCalls() ||
+                                   Subtarget.is32BitELFABI()))) &&
            "Expecting a global address, external symbol, absolute value, "
            "register or an indirect tail call when PC Relative calls are "
-           "used.");
+           "used or on 32-bit SVR4.");
     // PC Relative calls also use TC_RETURN as the way to mark tail calls.
     assert(CallOpc == PPCISD::TC_RETURN &&
            "Unexpected call opcode for a tail call.");
@@ -5818,7 +6210,7 @@ bool PPCTargetLowering::isEligibleForTCO(
     CallingConv::ID CallerCC, const CallBase *CB, bool isVarArg,
     const SmallVectorImpl<ISD::OutputArg> &Outs,
     const SmallVectorImpl<ISD::InputArg> &Ins, const Function *CallerFunc,
-    bool isCalleeExternalSymbol) const {
+    bool isCalleeExternalSymbol, MachineFunction *MF) const {
   if (Subtarget.useLongCalls() && !(CB && CB->isMustTailCall()))
     return false;
 
@@ -5826,9 +6218,16 @@ bool PPCTargetLowering::isEligibleForTCO(
     return IsEligibleForTailCallOptimization_64SVR4(
         CalleeGV, CalleeCC, CallerCC, CB, isVarArg, Outs, Ins, CallerFunc,
         isCalleeExternalSymbol);
-  else
-    return IsEligibleForTailCallOptimization(CalleeGV, CalleeCC, CallerCC,
-                                             isVarArg, Ins);
+
+  // With -tailcallopt, 32-bit SVR4 keeps guaranteed tail calls between fastcc
+  // functions only. Otherwise calls in tail position may be sibling calls.
+  if (Subtarget.is32BitELFABI() &&
+      !getTargetMachine().Options.GuaranteedTailCallOpt)
+    return MF && IsEligibleForSibCall_32SVR4(CalleeCC, CallerCC, CB, isVarArg,
+                                             Outs, CallerFunc, *MF);
+
+  return IsEligibleForTailCallOptimization(CalleeGV, CalleeCC, CallerCC,
+                                           isVarArg, Ins);
 }
 
 SDValue
@@ -5856,7 +6255,7 @@ PPCTargetLowering::LowerCall(TargetLowering::CallLoweringInfo &CLI,
 
     isTailCall =
         isEligibleForTCO(GV, CallConv, CallerCC, CB, isVarArg, Outs, Ins,
-                         &(MF.getFunction()), IsCalleeExternalSymbol);
+                         &(MF.getFunction()), IsCalleeExternalSymbol, &MF);
     if (isTailCall) {
       ++NumTailCalls;
       if (!getTargetMachine().Options.GuaranteedTailCallOpt)
@@ -5868,7 +6267,10 @@ PPCTargetLowering::LowerCall(TargetLowering::CallLoweringInfo &CLI,
       // of a function pointer) or it may be a register copy (to move the
       // address of the callee from a function parameter into a virtual
       // register). It may also be an ExternalSymbolSDNode (ex memcopy).
+      // 32-bit SVR4 sibling calls may likewise be indirect, to an external
+      // symbol or to an absolute address.
       assert((Subtarget.isUsingPCRelativeCalls() ||
+              Subtarget.is32BitELFABI() ||
               isa<GlobalAddressSDNode>(Callee)) &&
              "Callee should be an llvm::Function object.");
 
@@ -5922,6 +6324,11 @@ SDValue PPCTargetLowering::LowerCall_32SVR4(
   const CallingConv::ID CallConv = CFlags.CallConv;
   const bool IsVarArg = CFlags.IsVarArg;
   const bool IsTailCall = CFlags.IsTailCall;
+  // A sibling call runs the callee on the caller's incoming stack: no call
+  // frame is set up and no argument is stored, since the eligibility check
+  // allows stack arguments only when they are already in place.
+  const bool IsSibCall =
+      IsTailCall && !getTargetMachine().Options.GuaranteedTailCallOpt;
 
   assert((CallConv == CallingConv::C ||
           CallConv == CallingConv::Cold ||
@@ -6000,11 +6407,13 @@ SDValue PPCTargetLowering::LowerCall_32SVR4(
 
   // Calculate by how many bytes the stack has to be adjusted in case of tail
   // call optimization.
-  int SPDiff = CalculateTailCallSPDiff(DAG, IsTailCall, NumBytes);
+  int SPDiff =
+      IsSibCall ? 0 : CalculateTailCallSPDiff(DAG, IsTailCall, NumBytes);
 
   // Adjust the stack pointer for the new arguments...
   // These operations are automatically eliminated by the prolog/epilog pass
-  Chain = DAG.getCALLSEQ_START(Chain, NumBytes, 0, dl);
+  if (!IsSibCall)
+    Chain = DAG.getCALLSEQ_START(Chain, NumBytes, 0, dl);
   SDValue CallSeqStart = Chain;
 
   // Load the return address and frame pointer so it can be moved somewhere else
@@ -6034,6 +6443,7 @@ SDValue PPCTargetLowering::LowerCall_32SVR4(
     ISD::ArgFlagsTy Flags = Outs[RealArgIdx].Flags;
 
     if (Flags.isByVal()) {
+      assert(!IsSibCall && "Sibling calls do not pass byval arguments");
       // Argument is an aggregate which is passed by value, thus we need to
       // create a copy of it in the local variable space of the current stack
       // frame (which is the stack frame of the caller) and pass the address of
@@ -6103,7 +6513,7 @@ SDValue PPCTargetLowering::LowerCall_32SVR4(
 
         MemOpChains.push_back(
             DAG.getStore(Chain, dl, Arg, PtrOff, MachinePointerInfo()));
-      } else {
+      } else if (!IsSibCall) {
         // Calculate and remember argument location.
         CalculateTailCallArgDest(DAG, MF, false, Arg, SPDiff, LocMemOffset,
                                  TailCallArguments);
@@ -6134,7 +6544,7 @@ SDValue PPCTargetLowering::LowerCall_32SVR4(
     InGlue = Chain.getValue(1);
   }
 
-  if (IsTailCall)
+  if (IsTailCall && !IsSibCall)
     PrepareTailCall(DAG, InGlue, Chain, dl, SPDiff, NumBytes, LROp, FPOp,
                     TailCallArguments);
 
@@ -11603,7 +12013,9 @@ SDValue PPCTargetLowering::LowerINTRINSIC_VOID(SDValue Op,
       // ordering?
       Val = DAG.getNode(ISD::TRUNCATE, DL, MVT::i64, Val);
     }
-    unsigned Opcode = Subtarget.isPPC64() ? PPC::CFENCE8 : PPC::CFENCE;
+    unsigned Opcode = Subtarget.isPPC64()  ? PPC::CFENCE8
+                      : Subtarget.hasVLE() ? PPC::CFENCE_VLE
+                                           : PPC::CFENCE;
     return SDValue(
         DAG.getMachineNode(
             Opcode, DL, MVT::Other,
@@ -12840,6 +13252,7 @@ SDValue PPCTargetLowering::LowerUCMP(SDValue Op, SelectionDAG &DAG) const {
 //   rlwinm     LT, r, 29, 31, 31  (extract LT bit from CR7)
 //   rlwinm     GT, r, 30, 31, 31  (extract GT bit from CR7)
 //   subf       result, LT, GT     (GT - LT = -1/0/1)
+// VLE code uses CR0 instead of CR7, so the rotates are 1 and 2.
 SDValue PPCTargetLowering::LowerSCMP(SDValue Op, SelectionDAG &DAG) const {
   SDLoc DL(Op);
   SDValue LHS = Op.getOperand(0);
@@ -12863,36 +13276,45 @@ SDValue PPCTargetLowering::LowerSCMP(SDValue Op, SelectionDAG &DAG) const {
   unsigned CmpOpc = Is64BitCmp ? PPC::CMPD : PPC::CMPW;
   SDValue Cmp = SDValue(DAG.getMachineNode(CmpOpc, DL, MVT::i32, LHS, RHS), 0);
 
-  // Move comparison result to CR7 to have known bit positions
-  SDValue CR7Reg = DAG.getRegister(PPC::CR7, MVT::i32);
+  // Move comparison result to a fixed CR field to have known bit positions.
+  // That is CR7, except in VLE code: a compare whose second operand is a
+  // constant becomes e_cmpi, which names only CR0-CR3, or e_cmp16i, which
+  // names only CR0 (VLE Programming Environments Manual, Rev. 0, 2.3.1.1 and
+  // e_cmp in ch. 3), so VLE code uses CR0.
+  bool UseCR0 = Subtarget.hasVLE();
+  unsigned CRField = UseCR0 ? 0 : 7;
+  SDValue CRReg = DAG.getRegister(UseCR0 ? PPC::CR0 : PPC::CR7, MVT::i32);
   SDValue InGlue; // Null incoming glue
   SDValue CopyToReg =
-      DAG.getCopyToReg(DAG.getEntryNode(), DL, CR7Reg, Cmp, InGlue);
+      DAG.getCopyToReg(DAG.getEntryNode(), DL, CRReg, Cmp, InGlue);
   SDValue Glue = CopyToReg.getValue(1);
 
-  // Use MFOCRF to read CR7
+  // Use MFOCRF to read the CR field
   unsigned MFOCRFOpc = Use64BitOps ? PPC::MFOCRF8 : PPC::MFOCRF;
   EVT MFVT = Use64BitOps ? MVT::i64 : MVT::i32;
   SDValue MFOCRF =
-      SDValue(DAG.getMachineNode(MFOCRFOpc, DL, MFVT, CR7Reg, Glue), 0);
+      SDValue(DAG.getMachineNode(MFOCRFOpc, DL, MFVT, CRReg, Glue), 0);
 
-  // CR7 bits in the result (after MFOCRF):
-  // Bit 28: LT
-  // Bit 29: GT
-  // Bit 30: EQ
-  // Bit 31: SO
+  // Bits of CR field n in the result (after MFOCRF), 28-31 for CR7:
+  // Bit 4n:     LT
+  // Bit 4n + 1: GT
+  // Bit 4n + 2: EQ
+  // Bit 4n + 3: SO
 
   // Extract LT and GT bits using RLWINM
   unsigned RLWinmOpc = Use64BitOps ? PPC::RLWINM8 : PPC::RLWINM;
 
-  // Extract LT bit (Bit 28 -> Rotate Left 29 to move to bit 31, then mask)
-  SDValue LTOps[] = {MFOCRF, DAG.getTargetConstant(29, DL, MVT::i32),
+  // Extract LT bit (Bit 4n -> Rotate Left 4n + 1 to move to bit 31, then mask)
+  SDValue LTOps[] = {MFOCRF,
+                     DAG.getTargetConstant(4 * CRField + 1, DL, MVT::i32),
                      DAG.getTargetConstant(31, DL, MVT::i32),
                      DAG.getTargetConstant(31, DL, MVT::i32)};
   SDValue LTBit = SDValue(DAG.getMachineNode(RLWinmOpc, DL, MFVT, LTOps), 0);
 
-  // Extract GT bit (Bit 29 -> Rotate Left 30 to move to bit 31, then mask)
-  SDValue GTOps[] = {MFOCRF, DAG.getTargetConstant(30, DL, MVT::i32),
+  // Extract GT bit (Bit 4n + 1 -> Rotate Left 4n + 2 to move to bit 31, then
+  // mask)
+  SDValue GTOps[] = {MFOCRF,
+                     DAG.getTargetConstant(4 * CRField + 2, DL, MVT::i32),
                      DAG.getTargetConstant(31, DL, MVT::i32),
                      DAG.getTargetConstant(31, DL, MVT::i32)};
   SDValue GTBit = SDValue(DAG.getMachineNode(RLWinmOpc, DL, MFVT, GTOps), 0);
@@ -12915,6 +13337,15 @@ SDValue PPCTargetLowering::LowerSCMP(SDValue Op, SelectionDAG &DAG) const {
 /// LowerOperation - Provide custom lowering hooks for some operations.
 ///
 SDValue PPCTargetLowering::LowerOperation(SDValue Op, SelectionDAG &DAG) const {
+  // SPE: a word of a v2i32 or v2f32 at a constant index is selected directly;
+  // a variable index is expanded through memory.
+  if ((Op.getOpcode() == ISD::EXTRACT_VECTOR_ELT ||
+       Op.getOpcode() == ISD::INSERT_VECTOR_ELT) &&
+      Subtarget.hasSPE() && isSPEVectorType(Op.getOperand(0).getValueType())) {
+    unsigned IdxOp = Op.getOpcode() == ISD::EXTRACT_VECTOR_ELT ? 1 : 2;
+    return isa<ConstantSDNode>(Op.getOperand(IdxOp)) ? Op : SDValue();
+  }
+
   switch (Op.getOpcode()) {
   default:
     llvm_unreachable("Wasn't expecting to be able to lower this!");
@@ -19872,6 +20303,12 @@ bool PPCTargetLowering::useLoadStackGuardNode(const Module &M) const {
 TargetLowering::FPImmAction
 PPCTargetLowering::getFPImmAction(const APFloat &Imm, EVT VT,
                                   bool ForCodeSize) const {
+  // The embedded floating-point instructions keep an f32 in a GPR (SPE
+  // Programming Environments Manual, Rev. 0, 5.1), so its bits are built
+  // like any 32-bit integer constant, without a load.
+  if (Subtarget.hasSPE() && VT == MVT::f32)
+    return FPImmAction::Bitcast;
+
   if (!VT.isSimple() || !Subtarget.hasVSX())
     return FPImmAction::ConstantPool;
 
@@ -20434,8 +20871,8 @@ SDValue PPCTargetLowering::combineFMALike(SDNode *N,
 }
 
 bool PPCTargetLowering::mayBeEmittedAsTailCall(const CallInst *CI) const {
-  // Only duplicate to increase tail-calls for the 64bit SysV ABIs.
-  if (!Subtarget.is64BitELFABI())
+  // Only duplicate to increase tail-calls for the SysV ABIs.
+  if (!Subtarget.is64BitELFABI() && !Subtarget.is32BitELFABI())
     return false;
 
   // If not a tail call then no need to proceed.
@@ -20453,8 +20890,15 @@ bool PPCTargetLowering::mayBeEmittedAsTailCall(const CallInst *CI) const {
   if (!Callee || Callee->isVarArg())
     return false;
 
-  // Make sure the callee and caller calling conventions are eligible for tco.
   const Function *Caller = CI->getParent()->getParent();
+  // 32-bit SVR4 makes sibling calls in non-PIC code only (see
+  // IsEligibleForSibCall_32SVR4); -tailcallopt keeps fastcc tail calls only.
+  if (Subtarget.is32BitELFABI())
+    return !TM.Options.GuaranteedTailCallOpt && !TM.isPositionIndependent() &&
+           areCallingConvEligibleForSibCall_32SVR4(Caller->getCallingConv(),
+                                                   CI->getCallingConv());
+
+  // Make sure the callee and caller calling conventions are eligible for tco.
   if (!areCallingConvEligibleForTCO_64SVR4(Caller->getCallingConv(),
                                            CI->getCallingConv()))
       return false;
@@ -20905,6 +21349,9 @@ PPC::AddrMode PPCTargetLowering::SelectOptimalAddrMode(const SDNode *Parent,
 
   // Get the optimal address mode based on the Flags.
   PPC::AddrMode Mode = getAddrModeForFlags(Flags);
+
+  if (Mode == PPC::AM_DForm && selectSmallDataAddress(N, Disp, Base, DAG))
+    return Mode;
 
   // If the address mode is DS-Form or DQ-Form, check if the FI is aligned.
   // Select an X-Form load if it is not.

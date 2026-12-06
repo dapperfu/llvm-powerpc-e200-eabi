@@ -30,6 +30,7 @@ def Directive970 : Directive<"PPC::DIR_970">;
 def Directive32  : Directive<"PPC::DIR_32">;
 def Directive64  : Directive<"PPC::DIR_64">;
 def DirectiveA2  : Directive<"PPC::DIR_A2">;
+def DirectiveE200   : Directive<"PPC::DIR_E200">;
 def DirectiveE500   : Directive<"PPC::DIR_E500">;
 def DirectiveE500mc : Directive<"PPC::DIR_E500mc">;
 def DirectiveE5500  : Directive<"PPC::DIR_E5500">;
@@ -81,9 +82,52 @@ def FeatureAltivec   : SubtargetFeature<"altivec","HasAltivec", "true",
 def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
                                         "Enable SPE instructions",
                                         [FeatureHardFloat]>;
+// The single-precision embedded floating-point APU (SPFP APU) of the e200z3
+// and e200z6: the scalar and vector single-precision instructions, without the
+// double-precision efd* ones (e200z3 RM 5.10.4, Table 107; e200z6 RM 3.6.4,
+// Table 3-6). Double precision is then soft-float.
+def FeatureSPFP : SubtargetFeature<"spfp", "HasSPFP", "true",
+                    "Enable only single-precision SPE embedded floating point "
+                    "(no efd* instructions)",
+                    [FeatureSPE]>;
+// The embedded floating-point multiply-add instructions efsmadd, efsmsub,
+// efsnmadd, efsnmsub and their vector forms evfsmadd, evfsmsub, evfsnmadd and
+// evfsnmsub: on the e200z3 and on the e200z6 cores with VLE (EB689, Rev. 0,
+// Tables 1 and 2; e200z3 RM Table 3), and part of EFPU2.
+def FeatureEFPMulAdd : SubtargetFeature<"efp-madd", "HasEFPMulAdd", "true",
+                         "Enable the embedded floating-point multiply-add "
+                         "instructions",
+                         [FeatureSPE]>;
+// Embedded Floating-Point Unit, version 2 (EFPU2) of the e200z4 and e200z7:
+// single precision only, with the multiply-add instructions and the
+// additions of e200z4 RM Tables 6-16 and 6-17 (min, max, square root,
+// half-precision conversions and the vector add/subtract and multiply
+// variants). The e200z759n3 RM ch. 5 and the e200z7 RM ch. 5 have the same
+// opcode tables.
+// Implements: SRS005
 def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
                                         "Enable Embedded Floating-Point APU 2 instructions",
-                                        [FeatureSPE]>;
+                                        [FeatureSPFP, FeatureEFPMulAdd]>;
+// SPE2, the SPE 2.1 of the e200z760n3 (e200z7 RM ch. 6): the SPE 1.1
+// instructions plus the byte and doubleword forms, dot products, modify-form
+// loads and stores and the rest of SPE2PIM 3.7.1 (PPCInstrSPE2.td). NXP GCC
+// spells it -mspe2.
+def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
+                                   "Enable SPE2 instructions",
+                                   [FeatureSPE]>;
+// The embedded floating point of the MPC57xx e200z4 cores, which have 32-bit
+// GPRs and no SPE APU: the scalar single-precision efs* instructions of EFPU2
+// only, without brinc, the SPE vector (ev*) instructions or efd* (AN4802,
+// Rev. 0, Table 3: 32x32 GPRs, scalar floating point; MPC5744P RM, Rev. 6,
+// 14.3 and Table 15-6). Code generation keeps single precision in the GPRs as
+// with SPE, but the 64-bit SPE vector types are not legal.
+// Implements: SRS026
+def FeatureOnlyScalarEFP : SubtargetFeature<"efp-scalar-only",
+                             "HasOnlyScalarEFP", "true",
+                             "Has only the scalar single-precision embedded "
+                             "floating-point instructions (no SPE vector or "
+                             "efd* instructions)",
+                             [FeatureSPFP]>;
 def FeatureMFOCRF    : SubtargetFeature<"mfocrf","HasMFOCRF", "true",
                                         "Enable the MFOCRF instruction">;
 def FeatureFSqrt     : SubtargetFeature<"fsqrt","HasFSQRT", "true",
@@ -118,6 +162,7 @@ def FeatureFPRND     : SubtargetFeature<"fprnd", "HasFPRND", "true",
 def FeatureFPCVT     : SubtargetFeature<"fpcvt", "HasFPCVT", "true",
   "Enable fc[ft]* (unsigned and single-precision) and lfiwzx instructions",
                                         [FeatureFPU]>;
+// Implements: SRS005
 def FeatureISEL      : SubtargetFeature<"isel","HasISEL", "true",
                                         "Enable the isel instruction">;
 def FeatureBPERMD    : SubtargetFeature<"bpermd", "HasBPERMD", "true",
@@ -138,6 +183,59 @@ def FeatureMSYNC     : SubtargetFeature<"msync", "HasOnlyMSYNC", "true",
                               [FeatureBookE]>;
 def FeatureE500      : SubtargetFeature<"e500", "IsE500", "true",
                                         "Enable E500/E500mc instructions">;
+// The Variable-Length Encoding (VLE) category: the 16- and 32-bit e_ and se_
+// instructions of the VLE Programming Environments Manual (VLEPEM), Rev. 0.
+// Code is generated in VLE when this is set, as with GCC's -mvle. Selecting a
+// core that can run VLE pages does not set it, because those cores also run
+// Book E pages (VLEPEM 2.2).
+// VLE extends Book E implementations (VLE Programming Interface Manual, Rev. 1,
+// ch. 3), so it implies Book E.
+// Implements: SRS005
+def FeatureVLE       : SubtargetFeature<"vle", "HasVLE", "true",
+                         "Enable Variable-Length Encoding (VLE) instructions",
+                         [FeatureBookE]>;
+// The Volatile Context Save/Restore category of the e200z4 and e200z7: the VLE
+// e_lmv* and e_stmv* instructions (e200z4 RM 3.15; e200z7 RM 3.14).
+def FeatureVolatileContext : SubtargetFeature<"volatile-context",
+                               "HasVolatileContext", "true",
+                               "Enable the VLE volatile context save and "
+                               "restore instructions">;
+// The Debug Notify Halt instructions dnh, e_dnh and se_dnh of the Enhanced
+// Debug category (e200z4 RM 3.11.1; e200z7 RM 3.10.1; Power ISA 2.07B, dnh).
+def FeatureDNH       : SubtargetFeature<"dnh", "HasDNH", "true",
+                         "Enable the Debug Notify Halt instructions">;
+// The 32-bit VLE system call e_sc (Power ISA 2.07B Book VLE 4.3), which
+// VLEPEM Rev. 0 and the e200z1-z7 RMs do not have; the MPC57xx e200z4251n3
+// lists it (MPC5744P RM, Rev. 6, Table 15-5).
+// Implements: SRS005
+def FeatureVLESC     : SubtargetFeature<"vle-esc", "HasVLESC", "true",
+                         "Enable the 32-bit VLE system call e_sc",
+                         [FeatureVLE]>;
+// The core memory protection unit (MPU) of the MPC57xx e200z4 cores, which
+// replaces the MMU: mpure, mpuwe and mpusync read, write and synchronize its
+// region descriptors through the MAS registers (MPC5744P RM, Rev. 6, 15.9.2 to
+// 15.9.5).
+def FeatureMPU       : SubtargetFeature<"mpu", "HasMPU", "true",
+                         "Enable the e200 core MPU instructions mpure, mpuwe "
+                         "and mpusync",
+                         [FeatureBookE]>;
+// The Decorated Storage category: loads and stores that send a decoration
+// (rA) with the address (rB) to the device, and the notify dsn (Power ISA
+// 2.07B Book II ch. 8; EREF 2.0 4.6.1.2.9). The MPC57xx e200z4 cores issue
+// them to the Decorated Storage Memory Controller (MPC5744P RM, Rev. 6,
+// ch. 34).
+// Implements: SRS005
+def FeatureDecoratedStorage : SubtargetFeature<"decorated-storage",
+                         "HasDecoratedStorage", "true",
+                         "Enable the decorated storage instructions",
+                         [FeatureBookE]>;
+// The cache-bypass decorated loads and stores l[bhw]dcbx and st[bhw]dcbx of
+// the MPC57xx e200z4 cores (MPC5744P RM, Rev. 6, 34.1, Table 34-1), which the
+// Power ISA and the EREF do not define.
+def FeatureDecoratedCacheBypass : SubtargetFeature<"decorated-cache-bypass",
+                         "HasDecoratedCacheBypass", "true",
+                         "Enable the cache-bypass decorated loads and stores",
+                         [FeatureDecoratedStorage]>;
 def FeatureSecurePlt : SubtargetFeature<"secure-plt","IsSecurePlt", "true",
                                         "Enable secure plt mode">;
 def FeaturePPC4xx    : SubtargetFeature<"ppc4xx", "IsPPC4xx", "true",
@@ -388,6 +486,47 @@ def IsPPC4xx  : Predicate<"Subtarget->isPPC4xx()">;
 def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
 def HasSPE  : Predicate<"Subtarget->hasSPE()">;
+// SPE.Embedded Float Scalar Double (efd*), which single-precision units lack.
+def HasSPEFloatDouble : Predicate<"!Subtarget->hasSPFP()">,
+                        AssemblerPredicate<(all_of (none_of FeatureSPFP))>;
+// brinc and the SPE vector instructions, including the vector floating-point
+// ones, which cores with only scalar embedded floating point lack.
+def HasSPEVector : Predicate<"!Subtarget->hasOnlyScalarEFP()">,
+                   AssemblerPredicate<(all_of (none_of FeatureOnlyScalarEFP))>;
+def HasEFPMulAdd : Predicate<"Subtarget->hasEFPMulAdd()">,
+                   AssemblerPredicate<(all_of FeatureEFPMulAdd), "efp-madd">;
+def HasEFPU2 : Predicate<"Subtarget->hasEFPU2()">,
+               AssemblerPredicate<(all_of FeatureEFPU2), "efpu2">;
+def HasSPE2 : Predicate<"Subtarget->hasSPE2()">,
+              AssemblerPredicate<(all_of FeatureSPE2), "spe2">;
+// CR bits are allocatable (i1 in CRBITRC); PPCTargetMachine turns them on
+// from -O2.
+def UseCRBits : Predicate<"Subtarget->useCRBits()">;
+def NoCRBits : Predicate<"!Subtarget->useCRBits()">;
+// Implements: SRS002
+def HasVLE  : Predicate<"Subtarget->hasVLE()">,
+              AssemblerPredicate<(all_of FeatureVLE), "vle">;
+def NotVLE  : Predicate<"!Subtarget->hasVLE()">;
+def HasVolatileContext : Predicate<"Subtarget->hasVolatileContext()">,
+    AssemblerPredicate<(all_of FeatureVolatileContext), "volatile-context">;
+def HasDNH  : Predicate<"Subtarget->hasDNH()">,
+              AssemblerPredicate<(all_of FeatureDNH), "dnh">;
+def HasVLESC : Predicate<"Subtarget->hasVLESC()">,
+               AssemblerPredicate<(all_of FeatureVLESC), "vle-esc">;
+def HasMPU  : Predicate<"Subtarget->hasMPU()">,
+              AssemblerPredicate<(all_of FeatureMPU), "mpu">;
+def HasDecoratedStorage : Predicate<"Subtarget->hasDecoratedStorage()">,
+    AssemblerPredicate<(all_of FeatureDecoratedStorage), "decorated-storage">;
+def HasDecoratedCacheBypass : Predicate<"Subtarget->hasDecoratedCacheBypass()">,
+    AssemblerPredicate<(all_of FeatureDecoratedCacheBypass),
+                       "decorated-cache-bypass">;
+// Book E and Power ISA 3.0 define different wait instructions: extended opcode
+// 62 with WC and WH in the EREF (Wait category) and the e200 reference manuals,
+// and extended opcode 30 with L in Power ISA 3.0.
+def HasBookEWait : Predicate<"Subtarget->isBookE()">,
+                   AssemblerPredicate<(all_of FeatureBookE), "booke">;
+def NotBookEWait : Predicate<"!Subtarget->isBookE()">,
+                   AssemblerPredicate<(all_of (none_of FeatureBookE))>;
 def HasICBT : Predicate<"Subtarget->hasICBT()">;
 def HasPartwordAtomics : Predicate<"Subtarget->hasPartwordAtomics()">;
 def HasQuadwordAtomics : Predicate<"Subtarget->hasQuadwordAtomics()">;

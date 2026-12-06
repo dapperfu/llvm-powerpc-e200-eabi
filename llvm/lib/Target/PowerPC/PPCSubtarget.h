@@ -68,6 +68,7 @@ enum {
   DIR_750,
   DIR_970,
   DIR_A2,
+  DIR_E200,
   DIR_E500,
   DIR_E500mc,
   DIR_E5500,
@@ -207,6 +208,11 @@ public:
   // isLittleEndian - True if generating little-endian code
   bool isLittleEndian() const { return IsLittleEndian; }
 
+  /// Return true if the SPE APU's 64-bit vector instructions and registers are
+  /// available: SPE without FeatureOnlyScalarEFP, whose cores have 32-bit GPRs.
+  // Implements: SRS015
+  bool hasSPEVector() const { return HasSPE && !HasOnlyScalarEFP; }
+
 // Getters for SubtargetFeatures defined in tablegen.
 #define GET_SUBTARGETINFO_MACRO(ATTRIBUTE, DEFAULT, GETTER)                    \
   bool GETTER() const { return ATTRIBUTE; }
@@ -341,6 +347,9 @@ public:
       return 1;
     if (isAIXABI())
       return 2;
+    // Implements: SRS098
+    if (hasVLE())
+      return 3;
     return 0;
   }
 

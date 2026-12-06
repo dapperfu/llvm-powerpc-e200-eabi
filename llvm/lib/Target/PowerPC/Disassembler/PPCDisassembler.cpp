@@ -73,6 +73,15 @@ static DecodeStatus decodeCondBrTarget(MCInst &Inst, unsigned Imm,
   return MCDisassembler::Success;
 }
 
+// VLE branch displacements are signed halfword counts (VLEPEM Table 3-2).
+template <unsigned Width>
+static DecodeStatus decodeVLEBranchTarget(MCInst &Inst, unsigned Imm,
+                                          uint64_t /*Address*/,
+                                          const MCDisassembler * /*Decoder*/) {
+  Inst.addOperand(MCOperand::createImm(SignExtend32<Width>(Imm)));
+  return MCDisassembler::Success;
+}
+
 static DecodeStatus decodeDirectBrTarget(MCInst &Inst, unsigned Imm,
                                          uint64_t /*Address*/,
                                          const MCDisassembler * /*Decoder*/) {
@@ -96,6 +105,26 @@ static DecodeStatus decodeRegisterClass(MCInst &Inst, uint64_t RegNo,
 static DecodeStatus DecodeCRRCRegisterClass(MCInst &Inst, uint64_t RegNo,
                                             uint64_t Address,
                                             const MCDisassembler *Decoder) {
+  return decodeRegisterClass(Inst, RegNo, CRRegs);
+}
+
+// BI32 names a bit of CR0-CR3 and BI16 a bit of CR0 (VLEPEM Table A-1).
+static DecodeStatus
+DecodeVLECRBITRCRegisterClass(MCInst &Inst, uint64_t RegNo, uint64_t Address,
+                              const MCDisassembler *Decoder) {
+  return decodeRegisterClass(Inst, RegNo, CRBITRegs);
+}
+
+static DecodeStatus
+DecodeVLECR0BITRCRegisterClass(MCInst &Inst, uint64_t RegNo, uint64_t Address,
+                               const MCDisassembler *Decoder) {
+  return decodeRegisterClass(Inst, RegNo, CRBITRegs);
+}
+
+// BF32 names CR0-CR3 (VLEPEM Table A-1).
+static DecodeStatus DecodeVLECRRCRegisterClass(MCInst &Inst, uint64_t RegNo,
+                                               uint64_t Address,
+                                               const MCDisassembler *Decoder) {
   return decodeRegisterClass(Inst, RegNo, CRRegs);
 }
 
@@ -161,6 +190,21 @@ static DecodeStatus DecodeGPRCRegisterClass(MCInst &Inst, uint64_t RegNo,
   return decodeRegisterClass(Inst, RegNo, RRegs);
 }
 
+// The RX, RY and RZ fields of the 16-bit VLE formats encode GPR0-GPR7 as 0-7
+// and GPR24-GPR31 as 8-15 (VLEPEM Table A-1).
+static DecodeStatus DecodeVLEGPRCRegisterClass(MCInst &Inst, uint64_t RegNo,
+                                               uint64_t Address,
+                                               const MCDisassembler *Decoder) {
+  return decodeRegisterClass(Inst, RegNo < 8 ? RegNo : RegNo + 16, RRegs);
+}
+
+// The ARX and ARY fields encode GPR8-GPR23 as 0-15 (VLEPEM Table A-1).
+static DecodeStatus
+DecodeVLEAltGPRCRegisterClass(MCInst &Inst, uint64_t RegNo, uint64_t Address,
+                              const MCDisassembler *Decoder) {
+  return decodeRegisterClass(Inst, RegNo + 8, RRegs);
+}
+
 static DecodeStatus
 DecodeGPRC_NOR0RegisterClass(MCInst &Inst, uint64_t RegNo, uint64_t Address,
                              const MCDisassembler *Decoder) {
@@ -188,6 +232,15 @@ DecodeG8RC_NOX0RegisterClass(MCInst &Inst, uint64_t RegNo, uint64_t Address,
 static DecodeStatus DecodeSPERCRegisterClass(MCInst &Inst, uint64_t RegNo,
                                              uint64_t Address,
                                              const MCDisassembler *Decoder) {
+  return decodeRegisterClass(Inst, RegNo, SPERegs);
+}
+
+// rA = 0 is illegal in the SPE2 modify forms (SPE2PIM 3.2.3).
+static DecodeStatus
+DecodeSPERC_NOR0RegisterClass(MCInst &Inst, uint64_t RegNo, uint64_t Address,
+                              const MCDisassembler *Decoder) {
+  if (RegNo == 0)
+    return MCDisassembler::Fail;
   return decodeRegisterClass(Inst, RegNo, SPERegs);
 }
 
@@ -344,6 +397,56 @@ static DecodeStatus decodeDispSPE2Operand(MCInst &Inst, uint64_t Imm,
   return MCDisassembler::Success;
 }
 
+// The SPE2 update forms: the displacement field holds the offset scaled
+// down by 1 << Shift, and 0 is illegal (SPE2PIM 3.2.2).
+template <unsigned Shift>
+static DecodeStatus decodeDispSPENZOperand(MCInst &Inst, uint64_t Imm,
+                                           int64_t Address,
+                                           const MCDisassembler *Decoder) {
+  uint64_t Disp = Imm & 0x1F;
+  if (Disp == 0)
+    return MCDisassembler::Fail;
+  Inst.addOperand(MCOperand::createImm(Disp << Shift));
+  return MCDisassembler::Success;
+}
+
+// An unsigned immediate that must not be 0 (SPE2 evxtrd, SPE2PIM p. 3-957).
+template <unsigned N>
+static DecodeStatus decodeUImmNZOperand(MCInst &Inst, uint64_t Imm,
+                                        int64_t Address,
+                                        const MCDisassembler *Decoder) {
+  if (Imm == 0)
+    return MCDisassembler::Fail;
+  return decodeUImmOperand<N>(Inst, Imm, Address, Decoder);
+}
+
+static DecodeStatus decodeVLESCI8Operand(MCInst &Inst, uint64_t Imm,
+                                         int64_t Address,
+                                         const MCDisassembler *Decoder) {
+  Inst.addOperand(
+      MCOperand::createImm(SignExtend64<32>(PPC::decodeVLESCI8(Imm & 0x7FF))));
+  return MCDisassembler::Success;
+}
+
+// OIM5 holds an immediate in the range 1-32 encoded as 0-31 (VLEPEM
+// Table 3-2).
+static DecodeStatus decodeVLEOImm5Operand(MCInst &Inst, uint64_t Imm,
+                                          int64_t Address,
+                                          const MCDisassembler *Decoder) {
+  Inst.addOperand(MCOperand::createImm((Imm & 0x1F) + 1));
+  return MCDisassembler::Success;
+}
+
+// SD4 holds a displacement scaled by the size of the access (VLEPEM
+// Table 3-2).
+template <unsigned Shift>
+static DecodeStatus decodeVLEDispSD4Operand(MCInst &Inst, uint64_t Imm,
+                                            int64_t Address,
+                                            const MCDisassembler *Decoder) {
+  Inst.addOperand(MCOperand::createImm((Imm & 0xF) << Shift));
+  return MCDisassembler::Success;
+}
+
 static DecodeStatus decodeCRBitMOperand(MCInst &Inst, uint64_t Imm,
                                         int64_t Address,
                                         const MCDisassembler *Decoder) {
@@ -359,6 +462,10 @@ static DecodeStatus decodeCRBitMOperand(MCInst &Inst, uint64_t Imm,
 
 #include "PPCGenDisassemblerTables.inc"
 
+// Implements: SRS049
+// Implements: SRS050
+// Implements: SRS051
+// Implements: SRS052
 DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
                                              ArrayRef<uint8_t> Bytes,
                                              uint64_t Address,
@@ -386,6 +493,22 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
     }
   }
 
+  // VLE instructions are 2 or 4 bytes long, big-endian, and halfword aligned
+  // (VLEPEM 1.1, A.1).
+  if (STI.hasFeature(PPC::FeatureVLE)) {
+    if (Bytes.size() < 2) {
+      Size = 0;
+      return MCDisassembler::Fail;
+    }
+    uint16_t HalfWord = support::endian::read16be(Bytes.data());
+    DecodeStatus Result =
+        decodeInstruction(DecoderTableVLE16, MI, HalfWord, Address, this, STI);
+    if (Result != MCDisassembler::Fail) {
+      Size = 2;
+      return Result;
+    }
+  }
+
   // Get the four bytes of the instruction.
   Size = 4;
   if (Bytes.size() < 4) {
@@ -396,11 +519,29 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
   // Read the instruction in the proper endianness.
   uint64_t Inst = ReadFunc(Bytes.data());
 
+  if (STI.hasFeature(PPC::FeatureVLE)) {
+    DecodeStatus Result =
+        decodeInstruction(DecoderTableVLE32, MI, Inst, Address, this, STI);
+    if (Result != MCDisassembler::Fail)
+      return Result;
+    // Other than the VLE instructions, VLE code has only the Book E
+    // instructions whose encoding it keeps (VLEPEM 2.2.1 and Table B-3).
+    if (!PPC::isVLESharedInstr(Inst))
+      return MCDisassembler::Fail;
+  }
+
   if (STI.hasFeature(PPC::FeatureSPE)) {
     DecodeStatus result =
         decodeInstruction(DecoderTableSPE32, MI, Inst, Address, this, STI);
     if (result != MCDisassembler::Fail)
       return result;
+    // The rest of primary opcode 4 is Vector (AltiVec) and Legacy Integer
+    // Multiply-Accumulate, which share the opcode with SPE and so are not on
+    // a core that has it (Power ISA 2.07B, Figure 1 "Category Listing", note
+    // 1). Without this, an SPE word the core lacks, such as a vector one on a
+    // scalar-only EFPU2 core, would decode as an AltiVec instruction.
+    if ((Inst >> 26) == 4)
+      return MCDisassembler::Fail;
   }
 
   return decodeInstruction(DecoderTable32, MI, Inst, Address, this, STI);
