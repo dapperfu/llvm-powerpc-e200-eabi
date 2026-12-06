@@ -41,3 +41,4 @@ f:
         e_bl    f
         se_b    .Lloop
         .cfi_endproc
+# Verifies: SRS149

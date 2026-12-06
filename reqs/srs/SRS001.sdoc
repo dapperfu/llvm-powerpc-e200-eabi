@@ -1,7 +1,7 @@
 [DOCUMENT]
 TITLE: MPC5744P and MPC5743R LLVM Toolchain: Software Requirements Specification
-VERSION: 1.1
-DATE: 2026-12-05
+VERSION: 1.2
+DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
 
@@ -2431,6 +2431,167 @@ RELATIONS:
   VALUE: SSS014
 - TYPE: Parent
   VALUE: SSS024
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 3.2.15 Debugging, analysis and security tools
+
+[REQUIREMENT]
+UID: SRS191
+TITLE: Debugger instruction decoding
+STATEMENT: >>>
+The debugger SHALL decode, display and name every instruction of the Book E and VLE instruction sets of each supported processor, in its 16-bit and 32-bit VLE forms, with the mnemonic and operands that the disassembler prints for the same encoding.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: For each supported processor, the debugger's display of every encoding of the instruction sets equals the disassembler's output for that encoding, and an encoding is reported as reserved only where the manual defines it as reserved.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS055
+
+[REQUIREMENT]
+UID: SRS192
+TITLE: Debugger registers
+STATEMENT: >>>
+The debugger SHALL display and modify, by name and by number, the general-purpose, condition, link, count, exception, machine state and special-purpose registers of each supported processor, and SHALL NOT offer a register that the processor does not implement.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each register of the register model of each supported processor can be read and written, and a register that is absent from a processor is rejected for it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS055
+
+[REQUIREMENT]
+UID: SRS193
+TITLE: Debugger breakpoints and stepping
+STATEMENT: >>>
+The debugger SHALL set software and hardware breakpoints on 16-bit and 32-bit VLE instructions, SHALL single-step one instruction at a time, and SHALL report the address of the next instruction after each step, including after a taken or not-taken branch.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: A breakpoint on a 16-bit instruction and one on a 32-bit VLE instruction each stop execution at that instruction, and stepping through a sequence with taken and not-taken branches reports each address in order.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS055
+
+[REQUIREMENT]
+UID: SRS194
+TITLE: Debugger frame unwinding
+STATEMENT: >>>
+The debugger SHALL unwind the call stack of VLE code using the call frame information that the compiler emits, and SHALL report the caller of each frame, with its return address.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: A backtrace taken in a function three calls deep lists each caller in order with its correct return address.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS055
+
+[REQUIREMENT]
+UID: SRS195
+TITLE: Debugger connection and symbols
+STATEMENT: >>>
+The debugger SHALL connect to a target, to the emulator of SSS058 or to a debug probe through the GDB remote serial protocol, and SHALL load the symbols and debug information of an image with no target connected.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The debugger connects to the emulator, reads a variable of a test image by its symbol, and loads the symbols of the same image with no target connected.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS055
+
+[REQUIREMENT]
+UID: SRS196
+TITLE: Fuzz drivers
+STATEMENT: >>>
+The toolchain SHALL provide a fuzz driver for each tool named in SSS056 that feeds the tool the inputs of its interface, SHALL record the seed of each run, and SHALL save the input of each crash, hang or sanitizer report so that the report can be reproduced from that input.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Two runs with the same seed generate the same inputs, and a crash that is introduced on purpose is saved and reproduced from the saved input.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS056
+
+[REQUIREMENT]
+UID: SRS197
+TITLE: Control-flow report
+STATEMENT: >>>
+The control-flow analysis tool SHALL report, for each function of a linked image, its basic blocks, its direct calls and branches with their targets, and its indirect calls, indirect branches and returns, and SHALL mark as unresolved each target that it cannot determine statically.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The report for a test image matches the expected blocks, and an indirect branch through a computed address is marked as unresolved.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS057
+
+[REQUIREMENT]
+UID: SRS198
+TITLE: Emulator execution
+STATEMENT: >>>
+The emulator SHALL execute every instruction of the Book E and VLE instruction sets of each supported processor with the effect that the reference manual defines, and SHALL take the exception that the manual defines for an encoding that the processor does not implement.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The emulator passes the instruction tests for each supported processor, and an encoding that the processor does not implement takes the defined exception.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS058
+
+[REQUIREMENT]
+UID: SRS199
+TITLE: Differential check of encodings
+STATEMENT: >>>
+The differential check SHALL, for every encoding of the instruction sets of each supported processor, compare the result of the assembler, of the disassembler and of the emulator, and SHALL report each encoding on which they disagree together with the three results.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The check reports no disagreement on the qualification set, and reports a disagreement that a disassembler table entry changed on purpose produces.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS059
+
+[REQUIREMENT]
+UID: SRS200
+TITLE: Image verification
+STATEMENT: >>>
+The integrity tool SHALL compute the SHA-256 checksum of each file and each section of an image, and SHALL report each one whose checksum differs from the value in the manifest of SRS179.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: An unmodified image verifies, and an image with one changed byte is reported with the name of its section.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS060
+
+[REQUIREMENT]
+UID: SRS201
+TITLE: Sanitizer builds
+STATEMENT: >>>
+The host tools SHALL build with address and undefined-behaviour sanitizers enabled from the same build configuration, and their test suites SHALL run with no sanitizer report.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The sanitized qualification test suite completes with no sanitizer report, and an out-of-bounds access introduced on purpose is reported.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS061
+
+[REQUIREMENT]
+UID: SRS202
+TITLE: Image comparison
+STATEMENT: >>>
+The comparison tool SHALL report every function of two linked images whose code differs, and within each such function every instruction that differs, with its address in each image.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Two images that differ in one instruction report that function and that instruction at both addresses.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS062
 
 [[/SECTION]]
 

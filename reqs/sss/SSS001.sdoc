@@ -1,7 +1,7 @@
 [DOCUMENT]
 TITLE: MPC5744P and MPC5743R LLVM Toolchain: System/Subsystem Specification
-VERSION: 1.1
-DATE: 2026-12-05
+VERSION: 1.2
+DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
 
@@ -408,6 +408,86 @@ An instruction that a supported device's reference manual lists as implemented, 
 <<<
 COMMENT: >>>
 Qualification method: Test. Acceptance: No LSP mnemonic is accepted by the assembler or emitted by the compiler for either processor, and the disassembler does not print an LSP mnemonic for either processor.
+<<<
+
+[REQUIREMENT]
+UID: SSS055
+TITLE: Debugger for Book E and VLE
+STATEMENT: >>>
+The toolchain SHALL include a debugger that understands the Book E and VLE instruction sets, the registers and the debug facilities of every processor that the toolchain supports, and SHALL cover the full range of their instructions, registers and encodings as the reference manual of each processor defines them.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: For each supported processor, the debugger decodes, displays, steps and inspects every instruction, register and debug facility that the manual defines, and the qualification tests of its child requirements pass.
+<<<
+
+[REQUIREMENT]
+UID: SSS056
+TITLE: Fuzz testing of input readers
+STATEMENT: >>>
+The toolchain SHALL include a fuzzer that drives every tool that reads untrusted input, namely the assembler, the disassembler, the object and archive readers, the linker, the binary utilities and the debugger, with generated and mutated inputs.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: A seeded fuzzing campaign of the stated duration completes with no crash, hang or sanitizer report, and a defect injected on purpose is found.
+<<<
+
+[REQUIREMENT]
+UID: SSS057
+TITLE: Control-flow analysis of images
+STATEMENT: >>>
+The toolchain SHALL include a tool that analyses a linked image for security review and reports the basic blocks, the control transfers and the resolved targets of every function in the image.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The report for a test image lists the expected blocks and targets, and each indirect transfer that the tool cannot resolve is listed as unresolved.
+<<<
+
+[REQUIREMENT]
+UID: SSS058
+TITLE: Instruction-level emulator
+STATEMENT: >>>
+The toolchain SHALL include an emulator of each supported processor that executes its instruction sets as its reference manual defines them and that presents its registers and memory to a remote debugger.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The emulator runs the instruction tests of its child requirement with the results the manual defines, and the debugger of SSS055 reads and writes its registers and memory.
+<<<
+
+[REQUIREMENT]
+UID: SSS059
+TITLE: Differential encoding check
+STATEMENT: >>>
+The toolchain SHALL include a tool that checks, for every encoding of the instruction sets of the supported processors, that the assembler, the disassembler and the emulator agree on its meaning.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The check reports no disagreement on the qualification set, and reports a disagreement that is introduced on purpose.
+<<<
+
+[REQUIREMENT]
+UID: SSS060
+TITLE: Image integrity verification
+STATEMENT: >>>
+The toolchain SHALL include a tool that verifies a linked image against its manifest and reports each file or section whose contents do not match the manifest.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: An unmodified image verifies, and an image with one changed byte is reported with the name of the section that holds it.
+<<<
+
+[REQUIREMENT]
+UID: SSS061
+TITLE: Sanitized host tools
+STATEMENT: >>>
+The host tools of the toolchain SHALL build and pass their tests with address and undefined-behaviour sanitizers enabled.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The sanitized build passes the qualification test suite with no sanitizer report, and an access outside the bounds of an array introduced on purpose is reported.
+<<<
+
+[REQUIREMENT]
+UID: SSS062
+TITLE: Image comparison
+STATEMENT: >>>
+The toolchain SHALL include a tool that compares two linked images and reports the functions and instructions that differ between them.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Two images that differ in one instruction report that function and that instruction, with its address in each image.
 <<<
 
 [[/SECTION]]

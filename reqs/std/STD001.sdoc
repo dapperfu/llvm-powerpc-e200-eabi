@@ -1,7 +1,7 @@
 [DOCUMENT]
 TITLE: MPC5744P and MPC5743R LLVM Toolchain: Software Test Description
-VERSION: 1.1
-DATE: 2026-12-05
+VERSION: 1.2
+DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
 
@@ -1358,6 +1358,167 @@ RELATIONS:
   VALUE: SRS189
 - TYPE: Parent
   VALUE: SRS190
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 4.13 Debugging, analysis and security tools
+
+[REQUIREMENT]
+UID: STD069
+TITLE: Debugger decoding of every encoding
+STATEMENT: >>>
+The test SHALL decode every encoding of the Book E and VLE instruction sets of each supported processor with the debugger and with the disassembler, and SHALL compare the two displays.
+<<<
+COMMENT: >>>
+Pass criterion: The displays are identical for every encoding, and reserved encodings are reported as reserved. Verifies: SRS191.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS191
+
+[REQUIREMENT]
+UID: STD070
+TITLE: Debugger register access
+STATEMENT: >>>
+The test SHALL read and write every register of the register model of each supported processor through the debugger, and SHALL attempt the same for a register that the processor does not implement.
+<<<
+COMMENT: >>>
+Pass criterion: Each implemented register round-trips a test value, and each absent register is rejected. Verifies: SRS192.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS192
+
+[REQUIREMENT]
+UID: STD071
+TITLE: Debugger breakpoints and stepping
+STATEMENT: >>>
+The test SHALL set a breakpoint on a 16-bit and on a 32-bit VLE instruction and SHALL step through a sequence that contains taken and not-taken branches.
+<<<
+COMMENT: >>>
+Pass criterion: Each breakpoint stops at its instruction, and each step reports the expected next address. Verifies: SRS193.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS193
+
+[REQUIREMENT]
+UID: STD072
+TITLE: Debugger backtrace
+STATEMENT: >>>
+The test SHALL stop in a function that is three calls deep and SHALL request a backtrace.
+<<<
+COMMENT: >>>
+Pass criterion: The backtrace lists each caller in order with the expected return address. Verifies: SRS194.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS194
+
+[REQUIREMENT]
+UID: STD073
+TITLE: Debugger connection and offline symbols
+STATEMENT: >>>
+The test SHALL connect the debugger to the emulator, read a variable by its symbol, and then load the symbols of the same image with no target connected.
+<<<
+COMMENT: >>>
+Pass criterion: The variable has the value the program set, and the symbols load offline. Verifies: SRS195.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS195
+
+[REQUIREMENT]
+UID: STD074
+TITLE: Fuzz driver reproducibility
+STATEMENT: >>>
+The test SHALL run each fuzz driver twice with the same seed, and SHALL run one driver with a crash that is introduced on purpose.
+<<<
+COMMENT: >>>
+Pass criterion: Both runs generate the same inputs, and the saved input reproduces the crash. Verifies: SRS196.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS196
+
+[REQUIREMENT]
+UID: STD075
+TITLE: Control-flow report of a test image
+STATEMENT: >>>
+The test SHALL run the control-flow analysis on a test image that has known blocks and an indirect branch through a computed address.
+<<<
+COMMENT: >>>
+Pass criterion: The blocks and targets match the expected report, and the computed branch is marked unresolved. Verifies: SRS197.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS197
+
+[REQUIREMENT]
+UID: STD076
+TITLE: Emulator instruction tests
+STATEMENT: >>>
+The test SHALL run the instruction tests of each supported processor on the emulator and SHALL execute one encoding that the processor does not implement.
+<<<
+COMMENT: >>>
+Pass criterion: Every test result matches the manual, and the unimplemented encoding takes the defined exception. Verifies: SRS198.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS198
+
+[REQUIREMENT]
+UID: STD077
+TITLE: Differential check with an injected disagreement
+STATEMENT: >>>
+The test SHALL run the differential check over the qualification set, and SHALL run it again with one disassembler table entry changed on purpose.
+<<<
+COMMENT: >>>
+Pass criterion: The first run reports no disagreement and the second reports the changed encoding. Verifies: SRS199.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS199
+
+[REQUIREMENT]
+UID: STD078
+TITLE: Image verification with a changed byte
+STATEMENT: >>>
+The test SHALL verify an unmodified image against its manifest, and SHALL verify a copy with one byte changed.
+<<<
+COMMENT: >>>
+Pass criterion: The unmodified image verifies, and the copy is reported with the name of the changed section. Verifies: SRS200.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS200
+
+[REQUIREMENT]
+UID: STD079
+TITLE: Sanitized test suite
+STATEMENT: >>>
+The test SHALL build the host tools with address and undefined-behaviour sanitizers and SHALL run the qualification test suite, and SHALL run one test that makes an out-of-bounds access on purpose.
+<<<
+COMMENT: >>>
+Pass criterion: The suite completes with no report, and the deliberate access is reported. Verifies: SRS201.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS201
+
+[REQUIREMENT]
+UID: STD080
+TITLE: Image comparison of a one-instruction change
+STATEMENT: >>>
+The test SHALL compare two images that differ in one instruction.
+<<<
+COMMENT: >>>
+Pass criterion: The report names the function and the instruction, with both addresses. Verifies: SRS202.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS202
 
 [[/SECTION]]
 

@@ -105,7 +105,7 @@ SRS145	C1,C2	baseline	llvm-objcopy
 SRS146	C1,C2	baseline	llvm-ar/nm/size/strip
 SRS147	C1,C2	baseline	llvm-symbolizer/addr2line
 SRS148	C1,C2	baseline	DWARF generation
-SRS149	C1,C2	code	DEFECT: PPCMCAsmInfo sets MinInstAlignment 4, so the line table min_inst_length is 4 and 2-byte VLE offsets are truncated (lines at odd half-words lost, end_sequence short). Fix needs MinInstAlignment 2 for VLE; MCAsmInfo is per triple, not per CPU, so the fix changes bytes for other 32-bit PowerPC cores on the same triple (SRS171). Awaiting user decision.
+SRS149	C1	code	DEFECT: PPCMCAsmInfo sets MinInstAlignment 4, so the line table min_inst_length is 4 and 2-byte VLE offsets are truncated (lines at odd half-words lost, end_sequence short). Fix needs MinInstAlignment 2 for VLE; MCAsmInfo is per triple, not per CPU, so the fix changes bytes for other 32-bit PowerPC cores on the same triple (SRS171). Awaiting user decision.
 SRS152	C1,C2	baseline	output file removal on error
 SRS153	C1,C2	baseline	crash handling
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only
@@ -144,3 +144,15 @@ SRS187	C1,C2	code	remove or justify other-core processors (z0..z7)
 SRS188	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS189	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS190	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS191	C1,C2	code	debugger VLE and Book E decoding
+SRS192	C1,C2	code	debugger register model
+SRS193	C1,C2	code	debugger breakpoints and stepping
+SRS194	C1,C2	code	debugger frame unwinding
+SRS195	C1,C2	code	debugger GDB remote connection
+SRS196	C1,C2	code	fuzz drivers
+SRS197	C1,C2	code	control-flow report
+SRS198	C1,C2	code	instruction-level emulator
+SRS199	C1,C2	code	differential encoding check
+SRS200	C1,C2	code	image SHA-256 verification
+SRS201	C1,C2	code	sanitizer builds of host tools
+SRS202	C1,C2	code	image comparison tool
