@@ -1,0 +1,3 @@
+<div class="document">
+<p>Every requirement that calls for an error or a diagnostic SHALL have a test that provokes it and checks the diagnostic, the exit status and the absence of output.</p>
+</div>

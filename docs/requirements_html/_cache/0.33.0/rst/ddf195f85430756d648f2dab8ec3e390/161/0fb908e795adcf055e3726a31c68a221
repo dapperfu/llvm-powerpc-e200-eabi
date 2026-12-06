@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler driver SHALL accept <tt class="docutils literal"><span class="pre">-msdata=none</span></tt>, <tt class="docutils literal"><span class="pre">-msdata=eabi</span></tt> and <tt class="docutils literal"><span class="pre">-G</span></tt> followed by a byte count to control placement of objects in the small data areas.</p>
+</div>

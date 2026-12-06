@@ -1,0 +1,3 @@
+<div class="document">
+<p>The toolchain is a set of command line tools installed on a development host. The user selects one supported processor, on the command line or by build configuration. From then on every tool works in VLE for that processor: the compiler emits only instructions that processor's reference manual lists as implemented, the assembler accepts only such instructions, and the linker refuses to build an image that contains anything else.</p>
+</div>

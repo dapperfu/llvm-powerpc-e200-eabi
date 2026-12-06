@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL remove, on request, the input sections that are not reachable from the entry point or from a kept section, and SHALL NOT remove a section that is reachable.</p>
+</div>

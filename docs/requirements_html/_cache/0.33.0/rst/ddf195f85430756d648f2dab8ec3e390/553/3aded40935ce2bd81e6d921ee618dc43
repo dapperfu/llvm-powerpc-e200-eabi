@@ -1,0 +1,3 @@
+<div class="document">
+<p>The software is organised by the steps needed to add an instruction set to LLVM: identify the target and its features; describe its registers; describe its instructions; assemble and disassemble them; select them from the compiler's intermediate representation; implement the binary interface; exploit the short encodings; configure the C and C++ front end and driver; link; supply the runtime library; adapt the binary utilities; and emit debug information. Each step is a capability in section 3.2 and can be planned and measured as one unit of work.</p>
+</div>

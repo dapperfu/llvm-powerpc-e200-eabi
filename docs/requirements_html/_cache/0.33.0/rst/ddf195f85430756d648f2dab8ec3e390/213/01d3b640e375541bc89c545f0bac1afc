@@ -1,0 +1,3 @@
+<div class="document">
+<p>Every test case uses the installed toolchain under test on the reference host. Test cases marked as executing use the target test environment of the Software Test Plan. No test case needs another cross toolchain.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Test. Acceptance: For each 16-bit instruction, a test whose operands fit generates the 16-bit form and a test whose operands do not fit generates the 32-bit form.</p>
+</div>

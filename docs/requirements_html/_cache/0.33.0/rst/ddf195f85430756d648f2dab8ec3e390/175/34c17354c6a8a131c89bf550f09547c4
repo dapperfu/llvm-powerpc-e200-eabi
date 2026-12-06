@@ -1,0 +1,3 @@
+<div class="document">
+<p>A section that contains VLE instructions SHALL have the flag SHF_PPC_VLE (0x10000000), and a segment that contains such a section SHALL have the flag PF_PPC_VLE (0x10000000).</p>
+</div>

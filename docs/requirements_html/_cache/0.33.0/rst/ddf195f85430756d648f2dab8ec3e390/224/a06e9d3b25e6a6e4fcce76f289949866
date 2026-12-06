@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL accept the linker script commands MEMORY, SECTIONS, ENTRY, PROVIDE, KEEP, ASSERT, AT, ALIGN, FILL, SORT, symbol assignment and the location counter, with the meaning that the baseline LLVM linker documents.</p>
+</div>

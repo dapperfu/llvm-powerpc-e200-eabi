@@ -1,0 +1,3 @@
+<div class="document">
+<p>The toolchain SHALL be buildable with the MPC5744P target as its default target, by build configuration alone and without source changes.</p>
+</div>

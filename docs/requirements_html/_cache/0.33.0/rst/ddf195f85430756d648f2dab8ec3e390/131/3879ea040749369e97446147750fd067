@@ -1,0 +1,3 @@
+<div class="document">
+<p>Pass criterion: The shortest reaching form is chosen, local targets carry no relocation, and an unreachable target gives an error.</p>
+</div>

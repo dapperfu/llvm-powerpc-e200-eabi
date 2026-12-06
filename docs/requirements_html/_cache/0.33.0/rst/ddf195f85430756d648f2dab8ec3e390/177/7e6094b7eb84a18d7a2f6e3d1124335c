@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Test. Acceptance: Each operation executes correctly over boundary values, including carries across the word boundary and shift counts of 0, 31, 32 and 63.</p>
+</div>

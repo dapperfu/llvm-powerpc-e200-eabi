@@ -1,0 +1,3 @@
+<div class="document">
+<p>Each release of the toolchain SHALL be delivered with a list of the known defects of that release and, for each defect, the conditions under which it occurs and a way to avoid or detect it.</p>
+</div>

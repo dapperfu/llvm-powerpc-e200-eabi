@@ -1,0 +1,3 @@
+<div class="document">
+<p>Option and directive spellings follow the conventions of the baseline LLVM release, so that existing build systems for the architecture need no new vocabulary.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The safety manual SHALL state the qualified host, processor, options and language modes; the implementation-defined behaviour that ISO/IEC 9899 and ISO/IEC 14882 require to be documented; the deviations from IEC 60559; the start-up contract; the stack use of the runtime library; and every known limitation.</p>
+</div>

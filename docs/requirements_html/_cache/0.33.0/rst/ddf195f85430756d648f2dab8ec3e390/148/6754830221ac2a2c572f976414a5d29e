@@ -1,0 +1,3 @@
+<div class="document">
+<p>The type va_list SHALL have the layout that SVR4ABI-PPC specifies, used as PPC32ABI-EMB specifies for a processor without floating-point registers.</p>
+</div>

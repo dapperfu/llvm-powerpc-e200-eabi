@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Test. Acceptance: A table drawn from MPC5744PRM lists every implemented instruction; each row assembles to the documented encoding and disassembles back.</p>
+</div>

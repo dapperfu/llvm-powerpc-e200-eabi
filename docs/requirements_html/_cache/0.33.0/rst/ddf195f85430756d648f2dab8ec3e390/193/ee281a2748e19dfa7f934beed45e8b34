@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Test. Acceptance: A call just inside the range links directly; a call just outside it links through an extension or is rejected, and in the first case executes correctly.</p>
+</div>

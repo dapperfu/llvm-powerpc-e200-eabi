@@ -1,0 +1,3 @@
+<div class="document">
+<p>The front end SHALL check the register names, constraints and clobbers of inline assembly against the registers of the processor and SHALL report an error for one that does not exist.</p>
+</div>

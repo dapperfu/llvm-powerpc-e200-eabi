@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL generate correct frame allocation and correct addressing of locals for a frame of any size up to 2 GiB less one alignment unit.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL implement atomic load, store, exchange, compare-exchange and read-modify-write operations on 8-bit, 16-bit and 32-bit objects with the load-and-reserve and store-conditional instructions of the core, and on larger objects with calls to the functions of the IRS.</p>
+</div>

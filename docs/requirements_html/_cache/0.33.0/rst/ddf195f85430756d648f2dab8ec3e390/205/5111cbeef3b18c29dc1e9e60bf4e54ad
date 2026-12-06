@@ -1,0 +1,3 @@
+<div class="document">
+<p>For an operation of the intermediate representation that needs hardware the core does not have, including a read of the time base, the compiler SHALL call a documented runtime function or report an error.</p>
+</div>

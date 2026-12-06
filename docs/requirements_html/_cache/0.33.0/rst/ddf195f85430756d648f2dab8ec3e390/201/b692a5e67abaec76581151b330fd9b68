@@ -1,0 +1,3 @@
+<div class="document">
+<p>The demonstration SHALL build an image with start-up code written from the documentation alone, place the boot header by script, convert the image and start it on the hardware with two memory layouts.</p>
+</div>

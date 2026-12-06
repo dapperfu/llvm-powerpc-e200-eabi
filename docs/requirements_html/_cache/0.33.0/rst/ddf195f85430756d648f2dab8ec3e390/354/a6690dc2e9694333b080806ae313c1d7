@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler SHALL place code in <tt class="docutils literal">.text</tt>, read-only data in <tt class="docutils literal">.rodata</tt>, initialised data in <tt class="docutils literal">.data</tt>, zero-initialised data in <tt class="docutils literal">.bss</tt>, small data in <tt class="docutils literal">.sdata</tt> and <tt class="docutils literal">.sbss</tt>, read-only small data in <tt class="docutils literal">.sdata2</tt> and <tt class="docutils literal">.sbss2</tt>, and constructor and destructor pointers in <tt class="docutils literal">.init_array</tt> and <tt class="docutils literal">.fini_array</tt>, unless the source names another section.</p>
+</div>

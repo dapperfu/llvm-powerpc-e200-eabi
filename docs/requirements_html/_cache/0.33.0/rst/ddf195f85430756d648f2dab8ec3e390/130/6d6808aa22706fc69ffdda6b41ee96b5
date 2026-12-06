@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL set the VLE flag on each output section that contains VLE code and on each segment that contains such a section.</p>
+</div>

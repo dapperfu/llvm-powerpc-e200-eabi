@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler driver SHALL link the variant of the runtime library that matches the selected processor and floating-point option.</p>
+</div>

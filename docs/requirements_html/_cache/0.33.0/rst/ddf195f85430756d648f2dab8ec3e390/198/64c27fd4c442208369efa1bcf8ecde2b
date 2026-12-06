@@ -1,0 +1,3 @@
+<div class="document">
+<p>It SHALL be possible, with a linker script and source attributes alone, to place the boot header that MPC5744PRM specifies at its required flash address, followed by the address of the entry point.</p>
+</div>

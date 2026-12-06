@@ -1,0 +1,3 @@
+<div class="document">
+<p>The type long double SHALL have the format that PPC32ABI-EMB specifies for embedded processors, and the safety manual SHALL state it.</p>
+</div>

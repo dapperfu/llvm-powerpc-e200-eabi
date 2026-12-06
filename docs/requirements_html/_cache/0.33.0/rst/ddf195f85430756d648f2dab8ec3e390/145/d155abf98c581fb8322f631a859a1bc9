@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler SHALL generate a line table in which every instruction address maps to a source line and the minimum instruction length is 2 bytes.</p>
+</div>

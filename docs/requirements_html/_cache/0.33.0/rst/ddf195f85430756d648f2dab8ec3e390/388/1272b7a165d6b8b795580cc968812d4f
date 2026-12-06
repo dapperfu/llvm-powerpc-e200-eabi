@@ -1,0 +1,3 @@
+<div class="document">
+<p>Devices other than the MPC5744P and the MPC5743R are not part of this revision. Each later device is added by its own requirement and is not supported before that requirement exists. The signal processing extension, an operating system port, a C library and a debugger are not part of this system. The MPC5743R lock-step core and its boot-only Core 1 are not processors the user selects.</p>
+</div>

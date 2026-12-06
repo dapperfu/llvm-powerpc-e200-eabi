@@ -1,0 +1,12 @@
+<div class="document">
+<p>The software has these external interfaces.</p>
+<ul class="simple">
+<li>Command line interface: between the user or build system and each tool.</li>
+<li>Assembly language interface: the source language of the assembler and the output language of the compiler and disassembler.</li>
+<li>Object file interface: relocatable and executable files exchanged between the assembler, the linker, the utilities and other conforming tools.</li>
+<li>Binary interface: the conventions between separately compiled functions and between compiled code and the runtime library.</li>
+<li>Debug information interface: between the toolchain and debuggers.</li>
+<li>Linker script and image interface: between the user, the linker and device programming tools.</li>
+<li>Hardware interface: between generated code and the e200z4251n3 core.</li>
+</ul>
+</div>

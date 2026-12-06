@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL define the small data base symbols and SHALL resolve small-data relocations, including the insertion of the base register number, as PPCEABI and PPC32ABI-EMB specify.</p>
+</div>

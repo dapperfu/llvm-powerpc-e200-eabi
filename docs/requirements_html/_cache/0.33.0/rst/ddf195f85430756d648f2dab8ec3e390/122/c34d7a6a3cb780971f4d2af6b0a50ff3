@@ -1,0 +1,3 @@
+<div class="document">
+<p>The test SHALL compile and execute inline assembly with each constraint and clobber kind and with invalid register names.</p>
+</div>

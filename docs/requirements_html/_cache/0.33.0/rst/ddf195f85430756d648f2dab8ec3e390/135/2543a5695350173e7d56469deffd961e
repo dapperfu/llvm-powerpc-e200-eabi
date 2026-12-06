@@ -1,0 +1,3 @@
+<div class="document">
+<p>The test SHALL examine the header, section flags, segment flags and APU information of linked images, and link a non-VLE code section.</p>
+</div>

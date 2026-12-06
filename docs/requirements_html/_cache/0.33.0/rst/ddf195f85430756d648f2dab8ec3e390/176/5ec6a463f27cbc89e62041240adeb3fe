@@ -1,0 +1,3 @@
+<div class="document">
+<p>Floating-point comparisons SHALL give the results that ISO/IEC 9899 specifies for every pair of operands, including NaN, infinities, zeros of either sign and subnormal values.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The assembler SHALL resolve at assembly time each reference whose value is known within the section, and SHALL emit a relocation for each other reference.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The link map SHALL be a text file that lists, in address order, each output section with its load address, run address and size, each contributing input section with its file, and each global symbol.</p>
+</div>

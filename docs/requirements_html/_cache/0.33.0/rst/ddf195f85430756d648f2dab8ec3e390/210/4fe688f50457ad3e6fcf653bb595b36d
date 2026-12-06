@@ -1,0 +1,3 @@
+<div class="document">
+<p>The tools run on a Linux host, in interactive use and in automated builds. An image runs on the device it was built for, without an operating system, started from reset by start-up code that the user supplies.</p>
+</div>

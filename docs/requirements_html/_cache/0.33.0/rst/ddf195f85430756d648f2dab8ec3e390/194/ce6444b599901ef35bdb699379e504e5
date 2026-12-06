@@ -1,0 +1,3 @@
+<div class="document">
+<p>The tools SHALL read only the inputs named on the command line or reachable from them by documented search rules, SHALL write only the outputs requested, and SHALL NOT open network connections.</p>
+</div>

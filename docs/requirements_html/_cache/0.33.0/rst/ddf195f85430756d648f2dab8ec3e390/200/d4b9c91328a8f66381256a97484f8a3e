@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Test. Acceptance: An interrupt injected at each instruction of prologue and epilogue test functions, whose handler uses the stack, leaves the interrupted function's data intact.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>Pass criterion: Errors are as specified, far calls work or are rejected, and loaded contents are identical with and without debug information.</p>
+</div>

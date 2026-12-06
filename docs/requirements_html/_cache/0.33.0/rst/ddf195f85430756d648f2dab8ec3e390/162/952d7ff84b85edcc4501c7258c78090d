@@ -1,0 +1,3 @@
+<div class="document">
+<p>Pass criterion: The header bytes and address match MPC5746RRM and AN5234, and the image reaches the entry point on the chosen platform. Verifies: IRS050, SSS051.</p>
+</div>

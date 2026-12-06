@@ -1,0 +1,3 @@
+<div class="document">
+<p>An instruction that a supported device's reference manual lists as implemented, and for which no applicable document publishes an encoding, SHALL NOT be defined, assembled, disassembled or generated. This includes the Lightweight Signal Processing instructions of the e200z4251n3 and of the e200z425n3. Those instructions SHALL be added only by a later requirement that cites a document which publishes their encodings.</p>
+</div>

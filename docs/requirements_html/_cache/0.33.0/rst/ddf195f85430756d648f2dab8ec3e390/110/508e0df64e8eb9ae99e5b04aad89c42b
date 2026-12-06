@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL merge the APU information sections of its inputs into one section without duplicate entries.</p>
+</div>

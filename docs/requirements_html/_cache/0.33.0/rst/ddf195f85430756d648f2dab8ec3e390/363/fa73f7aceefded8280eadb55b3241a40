@@ -1,0 +1,3 @@
+<div class="document">
+<p>It SHALL be possible, with a linker script and source attributes alone, to place the boot header that MPC5746RRM specifies for the MPC5743R at the flash address that manual requires, followed by the address of the entry point. The header SHALL be the one that selects Core 0 as the application core, as AN5234 requires, and SHALL NOT be the MPC5744P boot header.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The suite SHALL contain, for every instruction form, an assembly test and a disassembly test whose expected bytes were derived from the applicable documents independently of the implementation, covering the minimum, the maximum and each single-bit value of every operand field.</p>
+</div>

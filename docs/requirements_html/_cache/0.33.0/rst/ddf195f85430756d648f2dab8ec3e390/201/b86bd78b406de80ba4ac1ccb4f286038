@@ -1,0 +1,3 @@
+<div class="document">
+<p>The inspection utilities SHALL display the headers, sections, segments, symbols, relocations and APU information of target files, with the VLE flags and every relocation type of the IRS shown by name.</p>
+</div>

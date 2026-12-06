@@ -1,0 +1,3 @@
+<div class="document">
+<p>The software SHALL define the condition register with its eight 4-bit fields and their individual bits, the link register, the count register and the fixed-point exception register with its carry bit.</p>
+</div>

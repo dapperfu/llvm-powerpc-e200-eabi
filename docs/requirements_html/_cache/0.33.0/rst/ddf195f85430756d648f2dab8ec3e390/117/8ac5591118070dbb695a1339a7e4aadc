@@ -1,0 +1,3 @@
+<div class="document">
+<p>Pass criterion: Each output equals the expected output and each converted image reads back to the loadable contents.</p>
+</div>

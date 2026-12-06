@@ -1,0 +1,3 @@
+<div class="document">
+<p>Each tool SHALL report every input that it cannot translate correctly as an error that identifies the input location and the reason.</p>
+</div>

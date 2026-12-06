@@ -1,0 +1,3 @@
+<div class="document">
+<p>The software SHALL provide the optimiser with a cost model of the e200z425n3 pipeline taken from the timing data in MPC5746RRM, or from e200z4RM where MPC5746RRM defers the core timing to that manual. The correctness of generated code SHALL NOT depend on that model.</p>
+</div>

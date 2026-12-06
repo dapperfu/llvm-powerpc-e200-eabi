@@ -1,0 +1,3 @@
+<div class="document">
+<p>The software SHALL cite, on each instruction and register definition, the document and location that specify it. A definition used for both the e200z4251n3 and the e200z425n3 SHALL cite MPC5744PRM and MPC5746RRM and SHALL be used for both only when SSS050 allows one definition. A definition on which the two manuals differ SHALL be selected only for the processor whose manual specifies it.</p>
+</div>

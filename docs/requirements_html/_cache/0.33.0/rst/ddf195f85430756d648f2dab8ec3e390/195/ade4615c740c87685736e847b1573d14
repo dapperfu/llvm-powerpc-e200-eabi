@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler driver SHALL provide an option that makes it report an error for any option, language mode or processor that is not in the qualified configuration list delivered with the toolchain.</p>
+</div>

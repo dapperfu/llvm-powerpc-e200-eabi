@@ -1,0 +1,3 @@
+<div class="document">
+<p>A simulator used for testing SHALL stop with a failure on any instruction that MPC5744PRM does not list as implemented by the core.</p>
+</div>

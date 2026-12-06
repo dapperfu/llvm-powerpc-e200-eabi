@@ -1,0 +1,3 @@
+<div class="document">
+<p>Relocatable files SHALL carry relocations in sections of type SHT_RELA with explicit addends.</p>
+</div>

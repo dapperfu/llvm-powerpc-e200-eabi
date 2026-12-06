@@ -1,0 +1,3 @@
+<div class="document">
+<p>The disassembler SHALL print the target address of each branch, the symbol at that address where one exists, and the relocations that apply to each instruction of a relocatable file.</p>
+</div>

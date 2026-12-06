@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL implement every double-precision operation, and every conversion to or from double precision, with calls to the runtime library, and SHALL hold double-precision values in pairs of general-purpose registers.</p>
+</div>

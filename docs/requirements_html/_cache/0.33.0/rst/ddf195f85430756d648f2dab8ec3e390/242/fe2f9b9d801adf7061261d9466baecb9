@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL treat 32-bit integers and, with EFPU2, 32-bit floating-point values as register values, SHALL widen narrower integers, SHALL split 64-bit integers into two registers, and SHALL reduce every other value type to these.</p>
+</div>

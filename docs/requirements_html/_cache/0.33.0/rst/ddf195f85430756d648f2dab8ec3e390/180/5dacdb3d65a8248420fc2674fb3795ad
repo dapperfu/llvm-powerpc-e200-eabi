@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler driver SHALL use embedded single-precision floating-point instructions by default for the processor and SHALL select all-software floating point for <tt class="docutils literal"><span class="pre">-msoft-float</span></tt>.</p>
+</div>

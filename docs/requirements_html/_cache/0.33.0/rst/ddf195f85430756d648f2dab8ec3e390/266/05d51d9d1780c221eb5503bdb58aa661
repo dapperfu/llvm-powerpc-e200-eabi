@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler SHALL NOT generate an instruction that the e200z4251n3 core does not implement, including non-VLE Book E encodings, floating-point register instructions, vector instructions, double-precision embedded floating-point instructions and time base accesses.</p>
+</div>

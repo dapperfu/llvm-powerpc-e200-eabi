@@ -1,0 +1,3 @@
+<div class="document">
+<p>Each tool SHALL report a malformed input file as an error and SHALL NOT terminate abnormally or produce an output file from it.</p>
+</div>

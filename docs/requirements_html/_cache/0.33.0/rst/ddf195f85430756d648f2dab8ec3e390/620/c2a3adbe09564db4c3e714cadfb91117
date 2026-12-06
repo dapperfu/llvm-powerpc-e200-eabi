@@ -1,0 +1,3 @@
+<div class="document">
+<p>The MPC5744P and the MPC5743R are microcontrollers for safety-related automotive and industrial control. The MPC5744P main core, the e200z4251n3, and the MPC5743R main application core, the e200z425n3, are 32-bit big-endian Power Architecture cores that execute only the Variable-Length Encoding (VLE) instruction set, a re-encoding of the Book E instruction set in 16-bit and 32-bit instructions. The toolchain lets developers of software for a supported device compile, assemble, link and inspect their programs with LLVM-based tools. The two cores are selected separately. They are not treated as the same processor.</p>
+</div>

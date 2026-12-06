@@ -1,0 +1,3 @@
+<div class="document">
+<p>The assembler SHALL accept the operand modifiers <tt class="docutils literal">&#64;l</tt>, <tt class="docutils literal">&#64;h</tt>, <tt class="docutils literal">&#64;ha</tt>, <tt class="docutils literal">&#64;sdarel</tt> and <tt class="docutils literal">&#64;sda21</tt> on symbol expressions, and SHALL map each modifier and instruction field to the relocation type that PPC32ABI-EMB assigns to that combination.</p>
+</div>

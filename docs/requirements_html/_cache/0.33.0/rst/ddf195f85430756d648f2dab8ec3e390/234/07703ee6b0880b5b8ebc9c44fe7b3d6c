@@ -1,0 +1,3 @@
+<div class="document">
+<p>Pass criterion: Each implemented instruction round-trips to its documented encoding, and each excluded instruction is rejected by the assembler and is not printed by the disassembler. Verifies: SSS046, SSS047, SSS054, SRS183, IRS051.</p>
+</div>

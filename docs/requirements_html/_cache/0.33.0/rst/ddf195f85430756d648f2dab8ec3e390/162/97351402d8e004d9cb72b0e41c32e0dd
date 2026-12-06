@@ -1,0 +1,3 @@
+<div class="document">
+<p>The disassembler SHALL decode a section as VLE when the section or its segment carries the VLE flag, or when the user selects a VLE processor, and not otherwise.</p>
+</div>

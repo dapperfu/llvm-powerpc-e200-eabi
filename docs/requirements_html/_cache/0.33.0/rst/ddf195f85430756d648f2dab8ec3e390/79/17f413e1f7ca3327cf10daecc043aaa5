@@ -1,0 +1,3 @@
+<div class="document">
+<p>Each tool SHALL print its version identification for the option <tt class="docutils literal"><span class="pre">--version</span></tt>.</p>
+</div>

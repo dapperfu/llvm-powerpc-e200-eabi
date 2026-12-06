@@ -1,0 +1,3 @@
+<div class="document">
+<p>Each tool SHALL print, on request, a version that includes the source revision and the build configuration, and the runtime library SHALL contain the same identification.</p>
+</div>

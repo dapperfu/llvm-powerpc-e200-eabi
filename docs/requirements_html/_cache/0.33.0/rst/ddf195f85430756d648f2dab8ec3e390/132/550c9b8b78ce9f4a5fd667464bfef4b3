@@ -1,0 +1,3 @@
+<div class="document">
+<p>The assembler SHALL report an error for a resolved branch whose target is outside the range of the longest encoding of that branch.</p>
+</div>

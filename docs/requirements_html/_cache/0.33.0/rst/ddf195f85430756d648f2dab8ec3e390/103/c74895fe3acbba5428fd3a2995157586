@@ -1,0 +1,3 @@
+<div class="document">
+<p>The test SHALL assemble, for each operand kind, values just outside each limit and a misaligned value.</p>
+</div>

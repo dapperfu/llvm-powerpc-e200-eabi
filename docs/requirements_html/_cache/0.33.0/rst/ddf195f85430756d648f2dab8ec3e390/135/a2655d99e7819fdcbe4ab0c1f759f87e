@@ -1,0 +1,3 @@
+<div class="document">
+<p>When exception handling is enabled, the compiler SHALL emit the unwind tables and exception tables that the toolchain's unwinder uses.</p>
+</div>

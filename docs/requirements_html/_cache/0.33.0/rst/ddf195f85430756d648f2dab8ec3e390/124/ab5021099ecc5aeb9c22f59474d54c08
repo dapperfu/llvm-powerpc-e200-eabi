@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL fill every gap inside an output section with a value that is defined by default and that the user can set.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The software SHALL define each immediate, displacement and branch-target operand kind of the VLE instruction formats in VLEPEM with its width, signedness, scaling, alignment and field placement.</p>
+</div>

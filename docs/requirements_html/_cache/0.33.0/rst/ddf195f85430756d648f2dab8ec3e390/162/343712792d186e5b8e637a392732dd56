@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler SHALL NOT generate a privileged instruction from C or C++ code; privileged instructions SHALL arise only from assembly language written by the user.</p>
+</div>

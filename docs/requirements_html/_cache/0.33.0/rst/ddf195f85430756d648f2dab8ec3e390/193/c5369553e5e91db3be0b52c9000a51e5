@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL use the frame pointer register of the IRS binary interface in a function that allocates stack space of variable size or that is compiled with frame pointers requested.</p>
+</div>

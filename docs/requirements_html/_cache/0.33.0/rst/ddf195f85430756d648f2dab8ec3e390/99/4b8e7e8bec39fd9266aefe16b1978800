@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL define <tt class="docutils literal">_SDA_BASE_</tt> and <tt class="docutils literal">_SDA2_BASE_</tt> with the values that PPCEABI specifies.</p>
+</div>

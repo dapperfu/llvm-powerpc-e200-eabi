@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler SHALL lay out scalar types, structures, unions, arrays, bit-fields and enumerations with the sizes and alignments of the IRS binary interface.</p>
+</div>

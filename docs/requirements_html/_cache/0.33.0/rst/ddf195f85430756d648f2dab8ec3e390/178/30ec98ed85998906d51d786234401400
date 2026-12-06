@@ -1,0 +1,3 @@
+<div class="document">
+<p>The front end SHALL implement attributes and pragmas that place an object or function in a named section, set its alignment, mark it weak, mark it used and prevent its inlining.</p>
+</div>

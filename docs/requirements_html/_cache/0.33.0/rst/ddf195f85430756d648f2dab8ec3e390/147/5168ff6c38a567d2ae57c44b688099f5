@@ -1,0 +1,3 @@
+<div class="document">
+<p>The test SHALL record the commands the driver constructs for compile, assemble and link on a host with another cross toolchain on the search path.</p>
+</div>

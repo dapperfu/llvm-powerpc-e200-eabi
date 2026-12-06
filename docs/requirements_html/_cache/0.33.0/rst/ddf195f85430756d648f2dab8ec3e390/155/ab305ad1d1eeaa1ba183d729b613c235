@@ -1,0 +1,3 @@
+<div class="document">
+<p>The toolchain SHALL produce debugging information in DWARF format that describes the source lines, types, variables and call frames of the generated code.</p>
+</div>

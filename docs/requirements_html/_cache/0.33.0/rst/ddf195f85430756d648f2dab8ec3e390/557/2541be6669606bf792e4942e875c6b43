@@ -1,0 +1,3 @@
+<div class="document">
+<p>ABI: application binary interface. CR: condition register. CTR: count register. DWARF: the debugging information format of that name. EABI: embedded application binary interface. EFPU2: embedded floating-point unit, version 2. ELF: executable and linking format. GPR: general-purpose register. LR: link register. LSP: lightweight signal processing. LTO: link-time optimisation. MPU: memory protection unit. MSR: machine state register. SDA: small data area. SPR: special-purpose register. VLE: variable-length encoding. XER: fixed-point exception register.</p>
+</div>

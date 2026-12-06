@@ -1,0 +1,3 @@
+<div class="document">
+<p>When optimising, the code generator SHALL emit the 16-bit form of an instruction whenever VLEPEM provides one that has the same effect for the operation, operand values and registers.</p>
+</div>

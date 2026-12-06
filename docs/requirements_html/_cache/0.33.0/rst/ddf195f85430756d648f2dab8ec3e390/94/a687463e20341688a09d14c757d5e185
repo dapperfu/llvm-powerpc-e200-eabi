@@ -1,0 +1,3 @@
+<div class="document">
+<p>Pass criterion: Each source access is one instruction of the declared width, in source order.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>MPC5744PRM states that the e200z4251n3 implements the Lightweight Signal Processing (LSP) extension, and AN4658 states that the e200z425n3 of the MPC5743R implements it as well. None of the applicable documents publishes the encodings of the LSP instructions. SSS054 excludes them until a later requirement cites a document that publishes the encodings.</p>
+</div>

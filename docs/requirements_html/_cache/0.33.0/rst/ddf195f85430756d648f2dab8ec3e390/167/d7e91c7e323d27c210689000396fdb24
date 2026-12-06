@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler SHALL use the 16-bit VLE encodings to reduce code size wherever an operation can be expressed in a 16-bit instruction without changing program behaviour.</p>
+</div>

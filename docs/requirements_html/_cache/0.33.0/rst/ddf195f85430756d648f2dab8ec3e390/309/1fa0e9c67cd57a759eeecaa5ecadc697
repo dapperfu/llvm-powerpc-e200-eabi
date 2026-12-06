@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler SHALL implement the target instruction set: every instruction that MPC5744PRM lists as implemented by the e200z4251n3 core SHALL be defined with its encoding, operands and effects, with the exception recorded in the Notes section for instructions whose encoding no applicable document publishes.</p>
+</div>

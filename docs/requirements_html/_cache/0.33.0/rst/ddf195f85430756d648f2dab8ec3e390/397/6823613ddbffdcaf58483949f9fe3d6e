@@ -1,0 +1,3 @@
+<div class="document">
+<p>The toolchain SHALL use the relocation types of PPC32ABI-EMB with their numbers, fields and calculations: the VLE types R_PPC_VLE_REL8 (216) to R_PPC_VLE_SDAREL_HA16D (232) and R_PPC_VLE_ADDR20 (233); the embedded types R_PPC_EMB_NADDR32 (101) to R_PPC_EMB_RELSDA (116); and the base types R_PPC_ADDR32, R_PPC_ADDR16, R_PPC_ADDR16_LO, R_PPC_ADDR16_HI, R_PPC_ADDR16_HA, R_PPC_REL32 and R_PPC_NONE.</p>
+</div>

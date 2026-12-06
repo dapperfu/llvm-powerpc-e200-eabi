@@ -1,0 +1,3 @@
+<div class="document">
+<p>The software SHALL describe the target data layout to the optimiser as big-endian with 32-bit pointers and with the type sizes and alignments of the IRS binary interface.</p>
+</div>

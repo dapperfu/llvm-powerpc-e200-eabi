@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler SHALL translate freestanding programs written in ISO C as defined by ISO/IEC 9899:1990, 1999, 2011 and 2018 into code for the MPC5744P.</p>
+</div>

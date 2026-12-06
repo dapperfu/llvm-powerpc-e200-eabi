@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL select VLE instructions for 32-bit integer addition, subtraction, multiplication, signed and unsigned division and remainder, negation, bitwise operations, shifts, rotates, bit-field insertion and extraction, sign and zero extension, leading-zero count and byte reversal.</p>
+</div>

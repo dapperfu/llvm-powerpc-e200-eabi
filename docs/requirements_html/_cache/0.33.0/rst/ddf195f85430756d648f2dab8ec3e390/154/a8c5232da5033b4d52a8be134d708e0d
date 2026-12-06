@@ -1,0 +1,3 @@
+<div class="document">
+<p>The suite SHALL contain tests that check the instructions generated for each operation of the compiler's intermediate representation and each value type.</p>
+</div>

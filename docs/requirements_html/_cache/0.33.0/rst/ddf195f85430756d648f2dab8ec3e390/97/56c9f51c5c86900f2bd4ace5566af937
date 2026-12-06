@@ -1,0 +1,3 @@
+<div class="document">
+<p>The toolchain SHALL produce bit-identical output for identical inputs, options and tool version.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The assembler SHALL mark every section into which it assembles a VLE instruction with the VLE section flag of PPC32ABI-EMB.</p>
+</div>

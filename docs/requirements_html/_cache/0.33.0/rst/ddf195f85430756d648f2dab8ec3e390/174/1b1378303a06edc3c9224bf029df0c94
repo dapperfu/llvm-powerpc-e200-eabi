@@ -1,0 +1,3 @@
+<div class="document">
+<p>When optimising for size, the code generator SHALL use the multiple-word load and store instructions for saving and restoring registers where they make the function smaller.</p>
+</div>

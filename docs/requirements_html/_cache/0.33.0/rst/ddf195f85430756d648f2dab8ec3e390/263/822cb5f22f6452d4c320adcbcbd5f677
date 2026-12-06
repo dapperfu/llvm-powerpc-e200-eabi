@@ -1,0 +1,3 @@
+<div class="document">
+<p>A developer compiles C sources with the processor selected, links them with a linker script that describes the flash and RAM of the device and places the boot header, converts the image to S-record form and programs the device. The application starts from reset.</p>
+</div>

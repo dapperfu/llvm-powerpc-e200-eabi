@@ -1,0 +1,3 @@
+<div class="document">
+<p>Pass criterion: Encodable combinations give the documented bytes and unencodable ones give an error.</p>
+</div>

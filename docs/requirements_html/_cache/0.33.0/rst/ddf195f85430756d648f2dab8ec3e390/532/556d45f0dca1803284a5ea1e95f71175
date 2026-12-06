@@ -1,0 +1,3 @@
+<div class="document">
+<p>The automotive safety integrity level or safety integrity level of the software developed with the toolchain, and the resulting tool confidence level, are determined by the safety plan of the user of the toolchain. Until the acquirer states them, the most demanding case is assumed: a tool whose malfunction can introduce an error into safety-related software of the highest integrity level and whose errors are not assumed to be detected by other measures. No statement in this document is a claim of compliance with any standard.</p>
+</div>

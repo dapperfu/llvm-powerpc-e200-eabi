@@ -1,0 +1,3 @@
+<div class="document">
+<p>The software SHALL define the memory protection unit instructions, the decorated storage instructions, the cache-bypass storage instructions, the debug notify halt instructions, the volatile-context multiple load and store instructions and the VLE system call instruction, as MPC5744PRM and e200z4RM define them for the core.</p>
+</div>

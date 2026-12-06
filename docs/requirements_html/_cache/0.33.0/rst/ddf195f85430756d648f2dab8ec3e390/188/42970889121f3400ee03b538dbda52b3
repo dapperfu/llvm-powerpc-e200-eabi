@@ -1,0 +1,3 @@
+<div class="document">
+<p>Every instruction in an image built for the e200z425n3 SHALL be one that MPC5746RRM lists as implemented by that core, in VLE encoding, and SHALL NOT be an instruction excluded by SSS054.</p>
+</div>

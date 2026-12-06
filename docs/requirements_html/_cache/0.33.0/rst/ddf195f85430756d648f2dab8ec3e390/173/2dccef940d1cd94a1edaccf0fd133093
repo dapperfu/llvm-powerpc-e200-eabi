@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Test. Acceptance: Each operation with register and immediate operands generates the expected instructions and executes correctly over boundary values.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>Call frame information for debuggers SHALL be in the <tt class="docutils literal">.debug_frame</tt> section, and SHALL also be in <tt class="docutils literal">.eh_frame</tt> when C++ exception handling is enabled.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL write, on request, a map that gives the address and size of every output section, input section and global symbol.</p>
+</div>

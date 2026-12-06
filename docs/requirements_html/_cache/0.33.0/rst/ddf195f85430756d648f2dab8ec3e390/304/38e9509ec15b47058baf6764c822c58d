@@ -1,0 +1,3 @@
+<div class="document">
+<p>Section 4 states the test cases. Each test case names the SRS and IRS requirements it verifies as its parents, and its comment states the pass criterion. A test case is a family of individual tests; the individual tests are files in the test suite, each of which carries the identifier of its test case.</p>
+</div>

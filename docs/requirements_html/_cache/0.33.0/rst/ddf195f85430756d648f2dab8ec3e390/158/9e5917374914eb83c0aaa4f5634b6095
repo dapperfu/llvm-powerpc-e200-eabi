@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL accept the emulation name <tt class="docutils literal">elf32ppc</tt>, a script with <tt class="docutils literal"><span class="pre">-T</span></tt>, a map file with <tt class="docutils literal"><span class="pre">-Map</span></tt>, the entry symbol with <tt class="docutils literal"><span class="pre">-e</span></tt>, and <tt class="docutils literal"><span class="pre">--gc-sections</span></tt>.</p>
+</div>

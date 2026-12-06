@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Test. Acceptance: Caller and callee tests for every argument class and every register and stack position pass, including against hand-written assembly callees.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL select unconditional branches, conditional branches on any condition register bit that VLE branch instructions can test, counted loops, indirect branches and jump tables.</p>
+</div>

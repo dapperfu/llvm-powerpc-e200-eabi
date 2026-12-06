@@ -1,0 +1,3 @@
+<div class="document">
+<p>For the e200z4251n3 processor the compiler SHALL predefine <tt class="docutils literal">__powerpc__</tt>, <tt class="docutils literal">__PPC__</tt>, <tt class="docutils literal">__BIG_ENDIAN__</tt>, <tt class="docutils literal">__ELF__</tt>, <tt class="docutils literal">__VLE__</tt> and <tt class="docutils literal">__NO_FPRS__</tt>; SHALL predefine <tt class="docutils literal">_SOFT_FLOAT</tt> only with all-software floating point; and SHALL NOT predefine <tt class="docutils literal">__powerpc64__</tt>, <tt class="docutils literal">__ALTIVEC__</tt> or <tt class="docutils literal">__SPE__</tt>.</p>
+</div>

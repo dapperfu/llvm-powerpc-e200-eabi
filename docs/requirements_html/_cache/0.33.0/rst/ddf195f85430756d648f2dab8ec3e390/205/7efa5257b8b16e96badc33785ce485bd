@@ -1,0 +1,3 @@
+<div class="document">
+<p>For the e200z425n3 processor the software SHALL NOT make available any instruction that MPC5746RRM does not list as implemented by the core, and SHALL NOT make available an instruction excluded by SSS054.</p>
+</div>

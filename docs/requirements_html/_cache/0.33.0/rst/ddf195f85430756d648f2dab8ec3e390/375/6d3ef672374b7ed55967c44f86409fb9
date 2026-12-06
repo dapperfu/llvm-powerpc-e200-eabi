@@ -1,0 +1,3 @@
+<div class="document">
+<p>A requirement of this specification that states behaviour for the MPC5744P SHALL apply to a program built for the MPC5743R, except the choice of processor, the reference manual, the implemented-instruction list and the boot header. Those four for the MPC5743R are the e200z425n3, MPC5746RRM, the list MPC5746RRM gives for that core, and the boot header MPC5746RRM specifies.</p>
+</div>

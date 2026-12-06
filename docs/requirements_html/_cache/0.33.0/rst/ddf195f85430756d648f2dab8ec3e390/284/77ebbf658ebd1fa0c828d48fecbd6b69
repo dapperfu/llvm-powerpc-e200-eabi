@@ -1,0 +1,3 @@
+<div class="document">
+<p>The demonstration SHALL build an image whose boot header is the MPC5743R header from MPC5746RRM, at the flash address that manual requires, selecting Core 0, and SHALL start that image from reset on MPC5743R hardware or record that the platform is a simulator qualified under STP019.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL reserve the stack pointer r1 and the small data base registers r2 and r13 from allocation.</p>
+</div>

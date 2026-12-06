@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL pass arguments in registers and on the stack as the IRS binary interface specifies for integers, pointers, 64-bit integers, floating-point values, aggregates and variable arguments.</p>
+</div>

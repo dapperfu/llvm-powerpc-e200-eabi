@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL emit call frame information that is correct at every instruction of every function.</p>
+</div>

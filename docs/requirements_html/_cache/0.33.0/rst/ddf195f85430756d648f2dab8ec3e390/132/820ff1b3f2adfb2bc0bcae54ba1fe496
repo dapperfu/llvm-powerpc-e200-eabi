@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Test. Acceptance: <tt class="docutils literal"><span class="pre">-mvle</span></tt> is accepted with no change of output for the processor; <tt class="docutils literal"><span class="pre">-mno-vle</span></tt> is rejected.</p>
+</div>

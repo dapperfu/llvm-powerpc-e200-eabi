@@ -1,0 +1,3 @@
+<div class="document">
+<p>Every runtime library function that compiler-generated code can call implicitly SHALL be re-entrant and SHALL NOT use writable static storage.</p>
+</div>

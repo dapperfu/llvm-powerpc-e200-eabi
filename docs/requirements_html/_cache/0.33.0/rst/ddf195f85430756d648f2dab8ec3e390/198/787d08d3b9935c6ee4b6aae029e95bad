@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL replace a 32-bit instruction by a 16-bit instruction only when both have the same effect on every register, condition register field and status bit that is read afterwards.</p>
+</div>

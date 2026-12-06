@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL report an error that names the relocation, the symbol and the input section when a relocated value does not fit its field or does not meet its alignment, and SHALL NOT truncate the value.</p>
+</div>

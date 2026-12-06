@@ -1,0 +1,3 @@
+<div class="document">
+<p>Tests that execute code generated for the MPC5743R SHALL run on MPC5743R hardware, or on an instruction set simulator for which a recorded comparison against that hardware covers every instruction that the tests execute.</p>
+</div>

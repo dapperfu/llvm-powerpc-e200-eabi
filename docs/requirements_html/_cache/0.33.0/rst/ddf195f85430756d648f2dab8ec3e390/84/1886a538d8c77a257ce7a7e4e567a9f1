@@ -1,0 +1,3 @@
+<div class="document">
+<p>Conversion of a floating-point value to an integer type SHALL truncate toward zero.</p>
+</div>

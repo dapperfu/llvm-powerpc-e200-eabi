@@ -1,0 +1,3 @@
+<div class="document">
+<p>Where MPC5744PRM and MPC5746RRM specify the same mnemonic, encoding, operands and effects for an instruction or a register, one definition SHALL satisfy both devices and SHALL cite both documents and the locations they use. Where the documents differ, the software SHALL provide the definition each document specifies and SHALL select that definition from the processor in use.</p>
+</div>

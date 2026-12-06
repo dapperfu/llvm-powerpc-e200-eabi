@@ -1,0 +1,3 @@
+<div class="document">
+<p>The test SHALL assemble and disassemble every general-purpose register, condition register field and documented special-purpose register in every register spelling, and every 16-bit form with every register.</p>
+</div>

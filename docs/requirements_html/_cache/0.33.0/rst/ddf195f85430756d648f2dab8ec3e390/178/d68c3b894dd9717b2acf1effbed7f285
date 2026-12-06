@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Analysis. Acceptance: The library objects have no writable data section, and a test that interrupts each helper and calls it again from the handler passes.</p>
+</div>

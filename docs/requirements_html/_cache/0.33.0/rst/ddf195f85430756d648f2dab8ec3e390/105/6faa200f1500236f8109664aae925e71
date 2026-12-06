@@ -1,0 +1,3 @@
+<div class="document">
+<p>The compiler SHALL generate DWARF version 4 by default and version 5 on request, in 32-bit DWARF format.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The software SHALL define one separately selectable subtarget feature for each of: VLE encoding; scalar single-precision embedded floating point (EFPU2); the core memory protection unit instructions; the decorated storage instructions; the cache-bypass storage instructions; the conditional select instruction; and the VLE system call instruction.</p>
+</div>

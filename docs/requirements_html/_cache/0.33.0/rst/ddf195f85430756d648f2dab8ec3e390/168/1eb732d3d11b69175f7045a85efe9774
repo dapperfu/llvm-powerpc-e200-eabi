@@ -1,0 +1,3 @@
+<div class="document">
+<p>The test SHALL compile modules that record the processor, combine them at link time without a processor option, and compare the module data layout with the type table.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>Qualification method: Analysis. Acceptance: No language feature of the qualified configuration generates a trampoline or a write to a code section; the qualification programs run with the memory protection unit set to forbid both.</p>
+</div>

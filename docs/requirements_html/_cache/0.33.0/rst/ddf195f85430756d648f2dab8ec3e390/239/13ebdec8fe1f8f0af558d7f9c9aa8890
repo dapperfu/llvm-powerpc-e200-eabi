@@ -1,0 +1,3 @@
+<div class="document">
+<p>The software SHALL provide a selectable processor for each main application core that a system requirement names, and SHALL NOT add a processor for any other device. The cores named at this revision are the e200z4251n3 and the e200z425n3.</p>
+</div>

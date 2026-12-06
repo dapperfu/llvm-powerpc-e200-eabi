@@ -1,0 +1,3 @@
+<div class="document">
+<p>Each tool SHALL exit with status 0 when it completes without error and with a nonzero status otherwise.</p>
+</div>

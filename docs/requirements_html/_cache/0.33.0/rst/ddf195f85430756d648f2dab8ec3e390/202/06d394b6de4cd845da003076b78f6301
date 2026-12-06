@@ -1,0 +1,3 @@
+<div class="document">
+<p>A developer writes start-up code and interrupt entry code in assembly language with VLE mnemonics, including system instructions. The assembler rejects any instruction that the core does not implement.</p>
+</div>

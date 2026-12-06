@@ -1,0 +1,3 @@
+<div class="document">
+<p>Each instruction definition SHALL record the registers it reads and writes implicitly, whether it reads or writes memory, whether it is a branch, call, return or trap, and whether it has other side effects.</p>
+</div>

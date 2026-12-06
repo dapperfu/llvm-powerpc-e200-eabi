@@ -1,0 +1,3 @@
+<div class="document">
+<p>Pass criterion: No word outside the set and no privileged instruction is found, and the injected fault stops compilation.</p>
+</div>

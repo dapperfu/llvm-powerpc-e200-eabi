@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL implement 64-bit integer addition, subtraction, multiplication, comparison, shifts and bitwise operations with inline instruction sequences, and 64-bit division and remainder with calls to the runtime library.</p>
+</div>

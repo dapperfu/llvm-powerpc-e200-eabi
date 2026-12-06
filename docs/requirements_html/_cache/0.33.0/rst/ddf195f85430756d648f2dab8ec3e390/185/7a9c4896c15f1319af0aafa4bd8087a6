@@ -1,0 +1,3 @@
+<div class="document">
+<p>For the MPC5744P the compiler driver SHALL use the toolchain's own assembler, linker and runtime library by default, and SHALL NOT search for or invoke components of another toolchain.</p>
+</div>

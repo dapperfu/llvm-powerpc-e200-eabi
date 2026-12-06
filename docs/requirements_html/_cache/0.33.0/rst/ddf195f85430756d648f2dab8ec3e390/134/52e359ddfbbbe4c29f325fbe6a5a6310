@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL accept relocatable objects and archives in the object format of the IRS, including sections that carry the VLE flag.</p>
+</div>

@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL emit code that saves each nonvolatile register a function uses and the link register when the function makes a call, and restores them before return.</p>
+</div>

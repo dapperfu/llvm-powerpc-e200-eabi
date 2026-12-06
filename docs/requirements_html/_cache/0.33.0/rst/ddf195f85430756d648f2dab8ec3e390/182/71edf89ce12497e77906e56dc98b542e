@@ -1,0 +1,3 @@
+<div class="document">
+<p>The test SHALL compile and execute conditional and unconditional branches, counted loops, switch statements, direct and indirect calls, and functions sized around each branch range.</p>
+</div>

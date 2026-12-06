@@ -1,0 +1,3 @@
+<div class="document">
+<p>Without an explicit option, the compiler SHALL NOT apply a transformation that changes the value of a floating-point result, including contraction of a multiplication and an addition into one operation.</p>
+</div>

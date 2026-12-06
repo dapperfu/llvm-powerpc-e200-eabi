@@ -1,0 +1,3 @@
+<div class="document">
+<p>The stack SHALL grow toward lower addresses, the stack pointer SHALL be aligned to 8 bytes at all times as PPCEABI requires, the word at the stack pointer SHALL hold the back chain, and the word above it SHALL be the link register save word of the caller's frame.</p>
+</div>

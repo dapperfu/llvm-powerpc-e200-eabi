@@ -1,0 +1,3 @@
+<div class="document">
+<p>The code generator SHALL form the address of any global object or function with an absolute high and low part, or relative to a small data base register when the object is in a small data area.</p>
+</div>

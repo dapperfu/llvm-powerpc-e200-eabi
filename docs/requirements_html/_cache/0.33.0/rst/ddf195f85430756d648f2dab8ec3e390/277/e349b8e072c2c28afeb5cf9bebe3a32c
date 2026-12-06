@@ -1,0 +1,3 @@
+<div class="document">
+<p>Object and executable files SHALL be ELF files of class ELFCLASS32 and data encoding ELFDATA2MSB with machine type EM_PPC (20), of type ET_REL for relocatable and ET_EXEC for executable files, with the processor-specific flags that PPC32ABI-EMB specifies for embedded objects.</p>
+</div>

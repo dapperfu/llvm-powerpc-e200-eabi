@@ -1,0 +1,3 @@
+<div class="document">
+<p>The assembler SHALL treat <tt class="docutils literal">#</tt> as the start of a comment, <tt class="docutils literal">;</tt> as a statement separator, and a name followed by <tt class="docutils literal">:</tt> as a label.</p>
+</div>

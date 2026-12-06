@@ -1,0 +1,3 @@
+<div class="document">
+<p>The toolchain SHALL deliver an executable image as an ELF file, and SHALL convert it to Motorola S-record with 32-bit addresses, to Intel HEX and to raw binary.</p>
+</div>

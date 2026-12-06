@@ -1,0 +1,3 @@
+<div class="document">
+<p>The linker SHALL report an error when the contents assigned to a memory region exceed its length.</p>
+</div>
