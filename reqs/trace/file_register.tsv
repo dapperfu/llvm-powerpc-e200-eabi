@@ -286,3 +286,4 @@ clang/test/CodeGen/PowerPC/ppc-e200-no-privileged.c	required	IRS044	Checks that 
 llvm/test/MC/PowerPC/vle/req-tools-cpu.s	required	SRS008	Checks that llc, llvm-mc and llvm-objdump accept the e200z4251n3.	
 lld/test/ELF/lto/ppc-e200-cpu.ll	required	SRS008	Checks that the linker's LTO accepts the e200z4251n3 and emits VLE code.	
 clang/test/CodeGen/PowerPC/ppc-e200-asm-output.c	required	IRS019	Checks that the compiler's assembly output reassembles without diagnostics.	
+clang/test/CodeGen/PowerPC/ppc-e200-reproducible.c	required	SRS156	Checks that two builds in different directories give identical objects.	

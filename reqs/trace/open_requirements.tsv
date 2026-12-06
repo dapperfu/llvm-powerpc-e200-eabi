@@ -111,7 +111,7 @@ SRS150	C2	test	-g vs no -g code identity test
 SRS152	C1,C2	baseline	output file removal on error
 SRS153	C1,C2	baseline	crash handling
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only
-SRS156	C1,C2	test	reproducibility test
+SRS156	C1	test	reproducibility test
 SRS157	C1,C2	code	version with revision/config; runtime version symbol
 SRS158	C1,C2	baseline	-frecord-command-line
 SRS159	C1,C2	code	qualified-configuration driver mode
