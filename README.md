@@ -44,3 +44,22 @@ chat](https://discord.gg/xS7Z362),
 
 The LLVM project has adopted a [code of conduct](https://llvm.org/docs/CodeOfConduct.html) for
 participants to all modes of communication within the project.
+
+## Prompt Engineer Challenge
+
+Anyone who would like to may take part. Fork the mainline LLVM project
+([llvm/llvm-project](https://github.com/llvm/llvm-project)) and use the reference
+files in this repository, plus any reference material you hold under NDA, to
+develop your own fork of an e200 and VLE toolchain. Build it, test it, and show
+what it can and cannot do.
+
+- **Competition.** Entries are judged on traced encodings, measured code size
+  on the DEVKIT-MPC5744P image, and tests that pass and fail for the right
+  reasons.
+- **Engineering, not prompting alone.** Generated code earns no credit by
+  itself. Show the requirements, the verification, and the gaps you measured.
+- **Push the definition.** If you find a better way to meet a requirement, or a
+  requirement that is wrong, say so.
+
+Share your fork and results with the project. Nothing here is a compliance claim
+for any entry.
