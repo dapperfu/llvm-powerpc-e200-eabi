@@ -45,7 +45,6 @@ SRS010	C1,C2	baseline	per-function target-cpu attribute
 SRS012	C2	test	register definition test
 SRS013	C2	test	CR field / SPR test
 SRS015	C2	test	no FPR/VR allocation test
-SRS017	C2	test	reserved r1/r2/r13 test
 SRS018	C1,C2	baseline	DWARF numbering in td
 SRS029	C1	document	inspection of single TableGen source
 SRS038	C2	test	local reference resolution test

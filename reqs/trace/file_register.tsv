@@ -265,3 +265,5 @@ Makefile	tooling	SRS178	Builds the tools, runtime library variants and headers i
 reqs/trace/open_requirements.tsv	tooling	SRS172,SSS040	States for each requirement still without a code or test link how it will be closed, so that no requirement is left open without a record.	
 llvm/lib/TargetParser/PPCTargetParser.cpp	required	IRS002	Maps the MPC5744P device name to its core so that -mcpu=mpc5744p selects the e200z4251n3.	
 clang/test/Driver/ppc-mpc5744p-cpu.c	required	IRS002	Checks that -mcpu=mpc5744p selects the same core and macros as -mcpu=e200z4251n3.	
+llvm/test/CodeGen/PowerPC/vle/req-reserved-regs.ll	required	SRS017	Checks that r1, r2 and r13 are never allocated.	
+llvm/test/CodeGen/PowerPC/vle/Inputs/req-reserved-regs-full.ll	required		Checks that r1, r2 and r13 are never allocated.	
