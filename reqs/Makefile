@@ -19,7 +19,7 @@ PORT ?= 5111
 EXPORT := cd $(ROOT) && $(STRICTDOC) export $(REQS) --config $(REQS)/strictdoc_config.py
 
 .PHONY: strictdoc-help strictdoc-init strictdoc-validate strictdoc-generate \
-        strictdoc-export strictdoc-serve strictdoc-tree clean
+        strictdoc-export strictdoc-serve strictdoc-tree strictdoc-trace clean
 
 strictdoc-help:
 	@echo "make strictdoc-init      create the virtual environment, install StrictDoc and the pre-commit hook"
@@ -27,6 +27,7 @@ strictdoc-help:
 	@echo "make strictdoc-generate  generate HTML into $(OUT)"
 	@echo "make strictdoc-export    export $(EXPORT_FORMATS) into $(OUT)"
 	@echo "make strictdoc-serve     start the StrictDoc web server on port $(PORT)"
+	@echo "make strictdoc-trace     fail unless every requirement is linked from code and from a test"
 	@echo "make strictdoc-tree      show the document tree with requirement counts"
 	@echo "make clean               remove the generated output"
 	@echo
@@ -46,6 +47,7 @@ strictdoc-init:
 # project rules (UID form, MIL-STD-498 parent links, orphans, test coverage).
 strictdoc-validate:
 	$(PYTHON) -I $(REQS)/check_reqs.py $(REQS)
+	$(PYTHON) $(REQS)/trace_check.py $(REQS)
 	tmp="$$(mktemp -d)"; \
 	$(EXPORT) --formats=json --output-dir "$$tmp" >"$$tmp/log" 2>&1; rc=$$?; \
 	[ $$rc -eq 0 ] || cat "$$tmp/log"; \
@@ -62,6 +64,11 @@ strictdoc-export:
 strictdoc-serve:
 	cd $(ROOT) && $(STRICTDOC) server $(REQS) --config $(REQS)/strictdoc_config.py \
 	    --output-path $(OUT) --port $(PORT)
+
+# Fails while any SRS or IRS requirement lacks an Implements or Verifies
+# comment. strictdoc-validate reports the same requirements as open.
+strictdoc-trace:
+	$(PYTHON) $(REQS)/trace_check.py --strict $(REQS)
 
 strictdoc-tree:
 	@$(PYTHON) -I $(REQS)/check_reqs.py --tree $(REQS)

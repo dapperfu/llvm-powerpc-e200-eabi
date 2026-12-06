@@ -1,0 +1,14 @@
+path	class	uids	justification	deviation
+reqs/strictdoc_config.py	tooling	SSS040	Enables the StrictDoc traceability screens that produce the traceability matrix SSS040 calls for.	
+reqs/check_reqs.py	tooling	SSS040	Checks that every SRS and IRS requirement has an STD test case and every SSS requirement a child.	
+reqs/Makefile	tooling	SSS040,SSS041	Repeatable validate, generate and export steps for the requirements work product.	
+reqs/pre-commit	tooling	SSS041	Rejects a commit of requirement changes that do not validate.	
+reqs/trace_check.py	tooling	SRS177,SRS172,SSS040	Searches every file for requirement link comments and fails on a file without a requirement or a requirement without a file.	
+reqs/trace/file_register.tsv	tooling	SSS040	The file side of the traceability matrix: one justification per file that differs from the baseline.	
+reqs/ocd/OCD001.sdoc	tooling	SSS040	Operational concept that the SSS requirements are derived from.	
+reqs/sss/SSS001.sdoc	tooling	SSS040	System requirements; parent of every SRS and IRS requirement.	
+reqs/srs/SRS001.sdoc	tooling	SSS040	Software requirements that code and tests on this branch link to.	
+reqs/irs/IRS001.sdoc	tooling	SSS040	Interface requirements that code and tests on this branch link to.	
+reqs/stp/STP001.sdoc	tooling	SSS040	Test plan for qualifying the SRS and IRS requirements.	
+reqs/std/STD001.sdoc	tooling	SSS040	Test cases; every test on this branch realises one of them.	
+docs/requirements_html/	document	SSS040	Generated StrictDoc HTML of the requirements, including the traceability matrix; never edited by hand.	
