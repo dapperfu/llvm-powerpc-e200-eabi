@@ -214,6 +214,7 @@ llvm/test/MC/PowerPC/e200-decorated.s	required	SRS023	Regression test for: Core-
 llvm/test/MC/PowerPC/e200-mpu.s	required	SRS023	Regression test for: Core-specific instructions.	SRS187: also runs under e200z4
 llvm/test/MC/PowerPC/e200z4251n3-efp.s	required	SRS022	Regression test for: Scalar single-precision embedded floating point.	SRS187: also runs under e200z4
 llvm/test/MC/PowerPC/e200z4251n3-registers.s	required	SRS014	Regression test for: Special-purpose registers by number and name.	
+llvm/test/MC/PowerPC/ppc32-eabi-sda21.s	required	SRS045,IRS015	Regression test for: Relocation emission; Operand modifiers.	
 llvm/test/MC/PowerPC/ppc32-tls.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/MC/PowerPC/ppc64-encoding-spe.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/tools/llvm-readobj/ELF/reloc-types-ppc.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
