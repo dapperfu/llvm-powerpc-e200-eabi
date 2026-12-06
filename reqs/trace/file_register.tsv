@@ -19,3 +19,4 @@ reference/e200Z4.pdf	document	SRS175	Applicable document e200z4RM of SSS 2.1; th
 reference/EREFRM.pdf	document	SRS175	Applicable document EREF of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/PowerISA_V2.07B.pdf	document	SRS175	Applicable document PowerISA of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/PPCEABI.pdf	document	SRS175	Applicable document PPCEABI of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
