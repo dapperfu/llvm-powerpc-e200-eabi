@@ -67,7 +67,6 @@ SRS075	C1,C2	too-much	equal behaviour across -O levels needs execution testing
 SRS076	C1,C2	baseline	LTO pipeline
 SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
 SRS082	C1,C2	baseline	fptosi semantics
-SRS083	C2	test	-msoft-float test
 SRS084	C1	baseline	clang -ffp-contract default
 SRS085	C1,C2	baseline	no SPEFSCR writes
 SRS086	C1,C2	baseline	CC_PPC32_SVR4

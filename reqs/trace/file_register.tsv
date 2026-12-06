@@ -271,3 +271,4 @@ llvm/test/CodeGen/PowerPC/vle/req-register-classes.ll	required	SRS012,SRS013,SRS
 llvm/test/CodeGen/PowerPC/vle/req-legal-types.ll	required	SRS056	Checks the legal value types: i32 and f32 in registers, narrow integers widened, f64 by calls.	
 llvm/test/CodeGen/PowerPC/vle/req-global-address.ll	required	SRS060	Checks the absolute high/low address forms for globals and functions.	
 llvm/test/CodeGen/PowerPC/vle/req-16bit-forms-off.ll	required	SRS100	Checks that -ppc-vle-16bit-forms=0 stops the optional 16-bit forms.	
+llvm/test/CodeGen/PowerPC/vle/req-soft-float.ll	required	SRS083	Checks that soft float emits no embedded floating-point instruction.	
