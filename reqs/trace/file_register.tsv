@@ -13,3 +13,4 @@ reqs/stp/STP001.sdoc	tooling	SSS040	Test plan for qualifying the SRS and IRS req
 reqs/std/STD001.sdoc	tooling	SSS040	Test cases; every test on this branch realises one of them.	
 docs/requirements_html/	document	SSS040	Generated StrictDoc HTML of the requirements, including the traceability matrix; never edited by hand.	
 reqs/trace/admission_plan.tsv	tooling	SSS040	Per-file admission decision for every file of the source branch: the requirement that admits it, or the reason it is left behind.	
+reference/VLEPEM.pdf	document	SRS175	Applicable document VLEPEM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
