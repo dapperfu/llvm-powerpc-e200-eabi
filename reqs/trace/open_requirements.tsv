@@ -9,7 +9,7 @@ IRS012	C1,C2	baseline	cl::PrintVersion
 IRS014	C1,C2	baseline	PPCAsmParser register parsing
 IRS016	C1,C2	baseline	AsmParser directives
 IRS018	C1,C2	baseline	PPCMCAsmInfo comment/separator
-IRS019	C1,C2	test	round-trip compiler asm through llvm-mc
+IRS019	C1	test	round-trip compiler asm through llvm-mc
 IRS020	C1,C2	baseline	ELFObjectWriter header
 IRS023	C1,C2	baseline	PPCELFObjectWriter uses RELA
 IRS027	C1,C2	baseline	PPCRegisterInfo/CallingConv roles
