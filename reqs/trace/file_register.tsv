@@ -112,7 +112,7 @@ llvm/lib/Target/PowerPC/PPCInstrVLE.td	required	SRS019,SRS020,SRS027,SRS028,SRS0
 llvm/lib/Target/PowerPC/PPCInstrVSX.td	build-dependency	SRS012	Follows a register class change in PPCRegisterInfo.td; TableGen fails without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCMCInstLower.cpp	required	SRS071	Lowers small-data operands to their relocation modifiers.	
 llvm/lib/Target/PowerPC/PPCOperands.td	required	SRS033	Defines the immediate, displacement and branch-target operand kinds of the VLE formats.	SSS040: also carries vector SPE or SPE2 content that no requirement names
-llvm/lib/Target/PowerPC/PPCProcessors.td	required	SRS004,SRS006,SRS001	Defines the e200z4251n3 processor model and the features it implies.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCProcessors.td	required	SRS004,SRS006,SRS001,SRS008	Defines the e200z4251n3 processor model and the features it implies.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 llvm/lib/Target/PowerPC/PPCRegisterClasses.td	required	SRS098	Register classes that the 16-bit VLE forms can encode.	
 llvm/lib/Target/PowerPC/PPCRegisterInfo.cpp	required	SRS017,SRS098	Reserved registers and the registers the core lacks; confirm the UIDs when the file is read for linking.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCRegisterInfo.td	required	SRS012,SRS098,SRS016,SRS013	Defines the general-purpose, condition and special registers and the 16-bit register sets.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -283,3 +283,4 @@ README.md	document	SSS040	Links the published requirements and traceability matr
 docs/elevator-speech.html	document	SSS040	Project overview page linked from README.md.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content.
 llvm/test/MC/PowerPC/vle/req-local-refs.s	required	SRS038	Checks that branches within a section resolve at assembly time and others get relocations.	
 clang/test/CodeGen/PowerPC/ppc-e200-no-privileged.c	required	IRS044	Checks that representative C code produces no privileged instruction.	
+llvm/test/MC/PowerPC/vle/req-tools-cpu.s	required	SRS008	Checks that llc, llvm-mc and llvm-objdump accept the e200z4251n3.	

@@ -37,7 +37,6 @@ IRS049	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other s
 IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS003	C1	baseline	PPC subtarget, EM_PPC
-SRS008	C2	test	tool registration test across tools
 SRS009	C1,C2	baseline	clang/llvm PPC32 data layout
 SRS010	C1,C2	baseline	per-function target-cpu attribute
 SRS018	C1,C2	baseline	DWARF numbering in td

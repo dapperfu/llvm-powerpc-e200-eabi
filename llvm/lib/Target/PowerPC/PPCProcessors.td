@@ -123,6 +123,7 @@ def : ProcessorModel<"e200z4", NoSchedModel,
 // Implements: SRS004
 // Implements: SRS006
 // Implements: SRS001
+// Implements: SRS008
 def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
