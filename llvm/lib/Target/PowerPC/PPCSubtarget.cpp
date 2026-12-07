@@ -52,9 +52,18 @@ PPCSubtarget &PPCSubtarget::initializeSubtargetDependencies(StringRef CPU,
 PPCSubtarget::PPCSubtarget(const Triple &TT, StringRef CPU, StringRef TuneCPU,
                            StringRef FS, StringRef ABIName,
                            const PPCTargetMachine &TM)
-    : PPCGenSubtargetInfo(TT, CPU, TuneCPU, FS), CLOpts(TM.getCLOpts()),
+    // The cover spelling selects the one e200z760 model before feature
+    // lookup. A family name is not rewritten.
+    // Implements: SRS213
+    // Implements: IRS057
+    : PPCGenSubtargetInfo(
+          TT, PPC::exactE200z760Spelling(CPU),
+          TuneCPU.empty() ? TuneCPU : PPC::exactE200z760Spelling(TuneCPU), FS),
+      CLOpts(TM.getCLOpts()),
       TargetABI(PPCTargetMachine::computeABI(TT, ABIName)), TM(TM),
-      FrameLowering(initializeSubtargetDependencies(CPU, TuneCPU, FS)),
+      FrameLowering(initializeSubtargetDependencies(
+          PPC::exactE200z760Spelling(CPU),
+          TuneCPU.empty() ? TuneCPU : PPC::exactE200z760Spelling(TuneCPU), FS)),
       InstrInfo(*this), TLInfo(TM, *this) {
   TSInfo = std::make_unique<PPCSelectionDAGInfo>();
 
@@ -80,6 +89,11 @@ void PPCSubtarget::initializeEnvironment() {
 
 void PPCSubtarget::initSubtargetFeatures(StringRef CPU, StringRef TuneCPU,
                                          StringRef FS) {
+  // Implements: SRS213
+  // Implements: IRS057
+  CPU = PPC::exactE200z760Spelling(CPU);
+  if (!TuneCPU.empty())
+    TuneCPU = PPC::exactE200z760Spelling(TuneCPU);
   // Determine default and user specified characteristics
   std::string CPUName = std::string(CPU);
   if (CPUName.empty() || CPU == "generic") {

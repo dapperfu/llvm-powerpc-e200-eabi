@@ -26,10 +26,6 @@
 // RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z6,SPE \
 // RUN:     --implicit-check-not=_SOFT_FLOAT --implicit-check-not=VLE__
 // RUN: %clang_cc1 -E -dM -ffreestanding -triple=powerpc-unknown-eabi \
-// RUN:   -target-cpu e200z7 < /dev/null | \
-// RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z7,SPE \
-// RUN:     --implicit-check-not=_SOFT_FLOAT --implicit-check-not=VLE__
-// RUN: %clang_cc1 -E -dM -ffreestanding -triple=powerpc-unknown-eabi \
 // RUN:   -target-cpu e200z4 -target-feature +vle < /dev/null | \
 // RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z4,VLE,SPE \
 // RUN:     --implicit-check-not=_SOFT_FLOAT
@@ -44,7 +40,6 @@
 // Z3: #define __PPCE200Z3__ 1
 // Z4: #define __PPCE200Z4__ 1
 // Z6: #define __PPCE200Z6__ 1
-// Z7: #define __PPCE200Z7__ 1
 // VLE: #define __PPCVLE__ 1
 // SPE: #define __SPE__ 1
 // VLE: #define __VLE__ 1

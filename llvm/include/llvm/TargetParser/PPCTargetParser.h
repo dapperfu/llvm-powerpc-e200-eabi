@@ -36,8 +36,14 @@ LLVM_ABI StringRef getNormalizedPPCTuneCPU(const Triple &T,
                                            StringRef CPUName = "");
 
 // For PPC, there are some cpu names for same CPU, like pwr10 and power10,
-// normalize them.
+// normalize them. This is not used for the e200z760 cover spelling.
 LLVM_ABI StringRef normalizeCPUName(StringRef CPUName);
+
+// e200z760 and e200z760n3 are one core. The match is the whole string.
+// Family names and prefixes are returned unchanged.
+// Implements: SRS213
+// Implements: IRS057
+LLVM_ABI StringRef exactE200z760Spelling(StringRef CPU);
 
 LLVM_ABI std::optional<llvm::StringMap<bool>>
 getPPCDefaultTargetFeatures(const Triple &T, StringRef CPUName);

@@ -72,19 +72,12 @@ def : ProcessorModel<"g5", G5Model,
                    FeatureFRES, FeatureFRSQRTE,
                    Feature64BitSupport /*, Feature64BitRegs */,
                    FeatureMFTB, DeprecatedDST]>;
-// e200 cores. Each feature list follows the "Instruction Model" chapter of the
-// core's reference manual (RM). All of them are 32-bit Book E cores without the
-// classic floating-point, string or 64-bit instructions ("Unsupported
-// Instructions" in each RM). They implement isel, use msync/mbar rather than
-// sync/lwsync ("Memory Synchronization and Reservation Instructions"), and read
-// the time base through mfspr (TBL is SPR 268).
-// The embedded floating-point units are single precision only; there are no
-// efd* instructions (FeatureSPFP). The e200z3 and e200z6 have the SPE APU with
-// the single-precision floating-point APU; the e200z4 and e200z7 have SPE 1.1
-// with EFPU2. The e200z760n3 SPE is version 2.1 (e200z7 RM ch. 6), a superset
-// of SPE 1.1 (FeatureSPE2). The e200z759n3 has SPE 1.1 only (AN4175 sec. 4),
-// so code for it is built with -mattr=-spe2.
-// FeatureVLE is not implied: the cores also execute Book E pages.
+// e200 cores. Each feature list follows that core's reference manual. The
+// family models e200z1, e200z3, e200z4 and e200z6 are those family manuals.
+// The name e200z7 is not a processor. None of these is the e200z760 or the
+// e200z759n3. A family name is not rewritten to either full core, and neither
+// full core is a copy of a family feature list. FeatureVLE stays off on the
+// family models because those cores also execute Book E pages.
 
 // e200z1 Power Architecture Core RM, Rev. 0: Table 3-1, 3.6, 3.9.1. No
 // floating-point unit, so code is soft-float.
@@ -146,6 +139,39 @@ def : ProcessorModel<"e200z4204n3", NoSchedModel,
 // Implements: SRS206
 def : ProcessorModel<"e200z210n3", NoSchedModel,
                   [DirectiveE200, FeatureVLEEncoding]>;
+// The e200z759n3 of e200z759n3CRM, Rev. 2 (January 2015),
+// reference/e200z759CRM-2.pdf. Chapter 1 (printed pages 23-24, PDF pages
+// 21-22): 32-bit PowerISA 2.06, the VLE category, a 64-bit GPR file, EFPU2,
+// and SPE 1.1. Chapter 6 (printed page 261, PDF page 259) is SPE version 1.1,
+// not SPE 2.1. Register model (printed page 33, PDF page 31): thirty-two
+// 64-bit GPRs; Book E integer instructions use the low 32 bits; no classic
+// FPRs. Chapter 3: ISEL (3.9), msync, enhanced reservations, debug notify
+// halt (3.10.1) and volatile context save/restore (3.14). No other spelling
+// selects this core. This is not the e200z4 family model.
+// Implements: SRS214
+// Implements: SRS216
+def : ProcessorModel<"e200z759n3", NoSchedModel,
+                  [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
+                   FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
+                   FeaturePartwordAtomic, FeatureDNH, FeatureVolatileContext,
+                   FeatureGPR64File]>;
+// The e200z760 of e200z760RM, Rev. 2 (06/2012). The cover (PDF page 1) names
+// the supported core e200z760n3. That spelling is this one model and is not
+// another processor. Chapter 1 (printed page 1-2, PDF page 45): a 32-bit
+// Power ISA core and the VLE category. Register model (printed page 2-4, PDF
+// page 63): thirty-two 64-bit GPRs, no classic FPRs, embedded integer
+// instructions use the low 32 bits. Chapter 5 (printed page 5-1, PDF page
+// 160): EFPU2. Chapter 6 (printed pages 6-1 and 6-2, PDF pages 274-275): SPE
+// version 2.1 and the 64-bit register file. Chapter 3: isel (3.9), msync
+// (3.5), enhanced reservations (3.13), debug notify halt (3.10.1) and
+// volatile context save/restore (3.14). This is not the e200z7 family model.
+// Implements: SRS213
+// Implements: SRS215
+def : ProcessorModel<"e200z760", NoSchedModel,
+                  [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
+                   FeatureMSYNC, FeatureMFTB, FeatureEFPU2, FeatureSPE2,
+                   FeaturePartwordAtomic, FeatureDNH, FeatureVolatileContext,
+                   FeatureGPR64File]>;
 // e200z6 PowerPC Core RM, Rev. 0: Table 3-1, 3.3, 3.6.1, 3.6.3, 3.6.4. SPE
 // APU and single-precision scalar and vector embedded floating point. This
 // manual does not describe VLE. The multiply-add instructions are only on the
@@ -153,15 +179,6 @@ def : ProcessorModel<"e200z210n3", NoSchedModel,
 def : ProcessorModel<"e200z6", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP]>;
-// e200z7 Power Architecture Core RM (e200z760): 3.1, 3.5, 3.8, 3.9, 3.13.
-// Embedded floating-point unit (ch. 5), SPE 2.1 (ch. 6), the enhanced
-// reservations, Debug Notify Halt (3.10.1) and Volatile Context Save/Restore
-// (3.14).
-def : ProcessorModel<"e200z7", NoSchedModel,
-                  [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
-                   FeatureMFTB, FeatureEFPU2, FeatureSPE2,
-                   FeaturePartwordAtomic, FeatureDNH,
-                   FeatureVolatileContext]>;
 def : ProcessorModel<"e500", PPCE500Model,
                   [DirectiveE500,
                    FeatureICBT, FeatureBookE,

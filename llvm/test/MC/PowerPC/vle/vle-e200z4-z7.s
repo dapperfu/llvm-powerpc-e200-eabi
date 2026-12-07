@@ -4,7 +4,7 @@
 
 # RUN: llvm-mc -triple=powerpc -mcpu=e200z4 -mattr=+vle -show-encoding %s | \
 # RUN:   FileCheck %s
-# RUN: llvm-mc -triple=powerpc -mcpu=e200z7 -mattr=+vle -show-encoding %s | \
+# RUN: llvm-mc -triple=powerpc -mcpu=e200z760 -mattr=+vle -show-encoding %s | \
 # RUN:   FileCheck %s
 # RUN: llvm-mc -triple=powerpc -mcpu=e200z4 -mattr=+vle -filetype=obj %s | \
 # RUN:   llvm-objdump -d --mcpu=e200z4 --mattr=+vle --no-show-raw-insn - | \

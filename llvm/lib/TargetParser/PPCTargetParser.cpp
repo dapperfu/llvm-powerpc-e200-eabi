@@ -83,6 +83,18 @@ StringRef normalizeCPUName(StringRef CPUName) {
       .Default(CPUName);
 }
 
+// Implements: SRS213
+// Implements: IRS057
+StringRef exactE200z760Spelling(StringRef CPU) {
+  // e200z760RM, Rev. 2, cover (PDF page 1): the manual supports e200z760n3.
+  // That cover name and e200z760 are one processor. The comparison is the
+  // whole string, so e200z7, e200z759, e200z4, and e200z760n3 with any extra
+  // or missing character stay as they were written.
+  if (CPU == "e200z760n3")
+    return "e200z760";
+  return CPU;
+}
+
 void fillValidCPUList(SmallVectorImpl<StringRef> &Values) {
   for (const auto &C : PPCCPUInfo)
     Values.emplace_back(C.Name);
@@ -94,7 +106,7 @@ void fillValidTuneCPUList(SmallVectorImpl<StringRef> &Values) {
 }
 
 bool isValidCPU(StringRef CPU) {
-  const CPUInfo *Info = getCPUInfoByName(CPU);
+  const CPUInfo *Info = getCPUInfoByName(exactE200z760Spelling(CPU));
   if (!Info)
     return false;
   return true;
@@ -108,7 +120,12 @@ StringRef getNormalizedPPCTargetCPU(const Triple &T, StringRef CPUName) {
         return CPU;
     }
 
-    StringRef CPU = normalizeCPUName(CPUName);
+    // normalizeCPUName is the high-level rewriter (power7, mpc5744p). The
+    // e200z760 cover spelling is an exact full-string match after that, not
+    // a case in that rewriter.
+    // Implements: SRS213
+    // Implements: IRS057
+    StringRef CPU = exactE200z760Spelling(normalizeCPUName(CPUName));
     if (CPU != "generic" && CPU != "native")
       return CPU;
   }
@@ -131,6 +148,10 @@ StringRef getNormalizedPPCTuneCPU(const Triple &T, StringRef CPUName) {
 
 std::optional<StringMap<bool>> getPPCDefaultTargetFeatures(const Triple &T,
                                                            StringRef CPU) {
+  // The feature table names the one e200z760 model, not the cover spelling.
+  // Implements: SRS213
+  // Implements: IRS057
+  CPU = exactE200z760Spelling(CPU);
   std::optional<StringMap<bool>> FeaturesOpt =
       getCPUDefaultTargetFeatures(CPU, BasicPPCSubTypeKV, BasicPPCFeatureKV);
 

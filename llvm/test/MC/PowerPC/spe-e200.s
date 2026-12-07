@@ -1,6 +1,6 @@
 # RUN: llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z4 --show-encoding %s \
 # RUN:   | FileCheck %s
-# RUN: llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z7 --show-encoding %s \
+# RUN: llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z760 --show-encoding %s \
 # RUN:   | FileCheck %s
 # RUN: llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
 # RUN:   --show-encoding %s | FileCheck %s

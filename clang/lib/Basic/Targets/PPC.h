@@ -18,6 +18,7 @@
 #include "clang/Basic/TargetOptions.h"
 #include "llvm/ADT/StringSwitch.h"
 #include "llvm/Support/Compiler.h"
+#include "llvm/TargetParser/PPCTargetParser.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace clang {
@@ -113,6 +114,11 @@ public:
   bool isValidClonesFeatureName(StringRef Name) const override;
 
   bool setCPU(StringRef Name) override {
+    // The cover spelling is the one e200z760 model. This is not the
+    // high-level CPU rewriter, and it does not accept a family prefix.
+    // Implements: SRS213
+    // Implements: IRS057
+    Name = llvm::PPC::exactE200z760Spelling(Name);
     bool CPUKnown = isValidCPUName(Name);
     if (CPUKnown) {
       CPU = Name;
@@ -182,7 +188,8 @@ public:
                         ArchDefinePwr4 | ArchDefinePpcgr | ArchDefinePpcsq)
               .Cases({"8548", "e500"}, ArchDefineE500)
               .Cases({"e200z1", "e200z3", "e200z4", "e200z4251n3",
-                      "e200z4204n3", "e200z210n3", "e200z6", "e200z7"},
+                      "e200z4204n3", "e200z210n3", "e200z759n3", "e200z760",
+                      "e200z6"},
                      ArchDefineE200)
               .Default(ArchDefineNone);
     }

@@ -8,7 +8,7 @@
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 -show-encoding %s | \
 # RUN:   FileCheck %s
-# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z7 -mattr=+vle \
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z760 -mattr=+vle \
 # RUN:   -show-encoding %s | FileCheck %s
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z6 -filetype=obj %s | \
 # RUN:   llvm-objdump -d --no-show-raw-insn - | FileCheck %s --check-prefix=DIS

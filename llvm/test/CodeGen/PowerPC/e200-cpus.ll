@@ -10,7 +10,7 @@
 ; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,PART
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z6 < %s 2>&1 | \
 ; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,NOPART
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z7 < %s 2>&1 | \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z760 < %s 2>&1 | \
 ; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,PART
 
 ; CHECK-NOT: is not a recognized processor
@@ -50,8 +50,8 @@ define double @dadd(double %a, double %b) {
   ret double %r
 }
 
-; e200z4 and e200z7 implement the enhanced reservations lbarx/stbcx.
-; (e200z4 RM 3.14, e200z7 RM 3.13).
+; e200z4 and e200z760 implement the enhanced reservations lbarx/stbcx.
+; (e200z4 RM 3.14, e200z760RM 3.13).
 define i8 @cmpxchg8(ptr %p, i8 %old, i8 %new) {
 ; CHECK-LABEL: cmpxchg8:
 ; PART:        lbarx

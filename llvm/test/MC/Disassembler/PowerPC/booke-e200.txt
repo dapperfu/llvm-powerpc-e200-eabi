@@ -4,7 +4,7 @@
 
 # RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z4 %s | \
 # RUN:   FileCheck %s
-# RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z7 \
+# RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z760 \
 # RUN:   -mattr=+vle %s | FileCheck %s
 
 # CHECK: mcrxr 2

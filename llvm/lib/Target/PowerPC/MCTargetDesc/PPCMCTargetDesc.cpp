@@ -51,6 +51,7 @@
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/FormattedStream.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/TargetParser/PPCTargetParser.h"
 #include "llvm/TargetParser/Triple.h"
 #include <bitset>
 #include <cstdlib>
@@ -266,6 +267,22 @@ static MCSubtargetInfo *createPPCMCSubtargetInfo(const Triple &TT,
               "for the MPC5748G\n";
     exit(1);
   }
+  // Exact names. e200z760 and e200z759n3 share the first six characters with
+  // these strings and are different processors (e200z760RM cover, PDF page 1;
+  // e200z759n3CRM chapter 1, printed page 23, PDF page 21).
+  // Implements: SRS217
+  // Implements: IRS058
+  // Implements: IRS059
+  if (CPU == "e200z7" || CPU == "e200z759") {
+    errs() << "error: '" << CPU
+           << "' is not a processor. The cores are named e200z760 and "
+              "e200z759n3\n";
+    exit(1);
+  }
+  // The cover spelling is the one e200z760 model. e200z7 is not rewritten.
+  // Implements: SRS213
+  // Implements: IRS057
+  CPU = PPC::exactE200z760Spelling(CPU);
   ppcNoteELFCPU(CPU);
 
   // Set some default feature to MC layer.

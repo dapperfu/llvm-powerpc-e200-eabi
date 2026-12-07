@@ -425,8 +425,14 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // and builds for them with -mcpu=e200z4, so they define __PPCE200Z4__.
   // The six-character prefix is the e200z1/e200z3/e200z4 family macro NXP GCC
   // defines. The MPC5748G configurations are not those cores.
+  // e200z760 and e200z759n3 both begin with the six characters e200z7. That
+  // prefix is the family macro, not these cores (e200z760RM cover, PDF page
+  // 1; e200z759n3CRM chapter 1, printed page 23, PDF page 21).
+  // Implements: SRS213
+  // Implements: SRS214
+  // Implements: SRS217
   if ((ArchDefs & ArchDefineE200) && CPU != "e200z4204n3" &&
-      CPU != "e200z210n3")
+      CPU != "e200z210n3" && CPU != "e200z760" && CPU != "e200z759n3")
     Builder.defineMacro("__PPC" + StringRef(CPU).take_front(6).upper() + "__");
   if (ArchDefs & ArchDefineFuture)
     Builder.defineMacro("_ARCH_PWR_FUTURE");

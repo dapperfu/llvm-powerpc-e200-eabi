@@ -4,7 +4,7 @@
 ; RUN:   | FileCheck %s --check-prefixes=CHECK,SINGLE
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z6 < %s \
 ; RUN:   | FileCheck %s --check-prefixes=CHECK,SINGLE
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z7 < %s \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z760 < %s \
 ; RUN:   | FileCheck %s --check-prefixes=CHECK,SINGLE
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle < %s \
 ; RUN:   | FileCheck %s --check-prefixes=CHECK,SINGLE

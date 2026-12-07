@@ -39,6 +39,19 @@ const char *ppc::getPPCAsmModeForCPU(StringRef Name) {
 void ppc::getPPCTargetFeatures(const Driver &D, const llvm::Triple &Triple,
                                const ArgList &Args,
                                std::vector<StringRef> &Features) {
+  // Exact processor names. A shared prefix is not a core: e200z760 is not
+  // e200z7, and e200z759n3 is not e200z759 (e200z760RM cover, PDF page 1;
+  // e200z759n3CRM chapter 1, printed page 23, PDF page 21).
+  // Implements: SRS217
+  // Implements: IRS058
+  // Implements: IRS059
+  std::string CPU = getCPUName(D, Args, Triple);
+  if (CPU == "e200z7" || CPU == "e200z759") {
+    std::string Opt = "-mcpu=" + CPU;
+    D.Diag(diag::err_drv_unsupported_opt_for_target) << Opt << Triple.str();
+    return;
+  }
+
   if (Triple.getSubArch() == llvm::Triple::PPCSubArch_spe)
     Features.push_back("+spe");
 
