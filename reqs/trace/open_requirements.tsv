@@ -32,6 +32,7 @@ IRS044	C1	baseline	Verified by ppc-e200-no-privileged.c; C1 needs a link at inst
 IRS045	C1	document	machine state statement in start-up contract
 IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+IRS060	C2	test	core 0 boot header is linked; no test file carries a Verifies comment
 SRS003	C1	baseline	PPC subtarget, EM_PPC
 SRS009	C1,C2	baseline	clang/llvm PPC32 data layout
 SRS010	C1,C2	baseline	per-function target-cpu attribute
@@ -152,3 +153,8 @@ SRS201	C1,C2	code	sanitizer builds of host tools
 SRS202	C1,C2	code	image comparison tool
 SRS218	C1	code	e200z760 and e200z759n3 do not change the four previously named cores
 SRS219	C1,C2	code	named cores are the four previous cores plus e200z760 and e200z759n3
+SRS224	C2	test	multicore Makefile is linked; no test file carries a Verifies comment
+SRS225	C2	test	each core processor is named in the Makefile; no test file carries a Verifies comment
+SRS226	C2	test	linker scripts place the data-sheet windows; no test file carries a Verifies comment
+SRS227	C2	test	startup initialises data and starts the other cores; no test file carries a Verifies comment
+SRS228	C2	test	Makefile rebuilds one core and merges the flash file; no test file carries a Verifies comment
