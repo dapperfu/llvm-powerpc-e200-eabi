@@ -14,6 +14,9 @@ TableGen record, so aliases do not matter) with the table's mnemonic:
   booke       "Instructions Sorted by Mnemonic" of the e200z1, e200z3, e200z4,
               e200z6, e200z759n3 and e200z760n3 RMs (Book E rows), each word
               also re-assembled with llvm-mc
+  z6          the e200z6 booke index (section 3.9) plus Tables 3-5 and 3-6.
+              Those two tables publish mnemonics and syntax, not opcode bits,
+              so each row is assembled and the encoding is disassembled
   vlepem      VLEPEM Table B-2, VLE and shared rows, in VLE mode (-mcpu=e200z4)
   spepem      SPEPEM Table B-1 (-mcpu=e500, which has the double-precision
               instructions)
@@ -119,6 +122,19 @@ KNOWN = {
         'mfdcrx': 'Table 112 lists it, Table 100 says unsupported',
         'mtdcrx': 'Table 112 lists it, Table 100 says unsupported',
         'evmwlsmi': 'e200z3 RM typo for evmwlumi ("Low Unsigned, Modulo, Integer")',
+    },
+    # Table 3-5 typesetting. The indexed evstwwex row and the corrected forms
+    # are still assembled and decoded; only the printed name is the exception.
+    'z6': {
+        'evstwwex': ('e200z6 RM Table 3-5 prints evstwwex for the D-form row '
+                     '(syntax rS,d(rA)); the odd pair is evstwwo/evstwwox, so '
+                     'that instruction is evstwwe'),
+        'evaddsmiaaw': ('e200z6 RM Table 3-5 prints rD,rA,rB for evaddsmiaaw; '
+                        'evaddssiaaw, evaddumiaaw, and evaddusiaaw on the same '
+                        'page are rD,rA, and the instruction is evaddsmiaaw rD,rA'),
+        'evmwlsmi': ('e200z6 RM Table 3-5 prints evmwlsmi for "Vector Multiply '
+                     'Word Low Unsigned, Modulo, Integer"; the description is '
+                     'unsigned and the instruction is evmwlumi'),
     },
 }
 # VLEPEM Table B-2 copies the efd* opcodes into the efs* rows (the VLE shared
@@ -232,36 +248,42 @@ def booke_word(prim, ext, fill):
     return w
 
 
-def check_booke(args, rec, rep):
+def check_booke_one(args, rec, rep, core):
+    """One Book E mnemonic index. core is a key of BOOKE."""
+    doc, s, e, cpu, attrs = BOOKE[core]
+    rows = list(booke_rows(text(args, doc), s, e))
     fp = re.compile(r'^(f[a-z]|lf|stf|mcrfs|mffs|mtfs)')
-    for core, (doc, s, e, cpu, attrs) in BOOKE.items():
-        rows = list(booke_rows(text(args, doc), s, e))
 
-        def one(r):
-            mn, prim, ext = r
-            first = None
-            for fill in FILLS:
-                w = booke_word(prim, ext, fill)
-                op, txt = decode(args, w, 4, cpu, attrs)
-                if not op:
-                    continue
-                if rec.get(op) == mn:
-                    enc = assemble(args, txt, cpu, attrs)
-                    good = enc.startswith('error') is False and (
-                        not all(re.fullmatch(r'0x[0-9a-f]{2}', x) for x in enc.split(',')) or
-                        int(''.join(x[2:] for x in enc.split(',')), 16) == w)
-                    if good:
-                        return (mn, True, '')
-                    first = first or (mn, False, '%08x %s re-assembles as [%s]' % (w, txt, enc))
-                else:
-                    first = first or (mn, False, '%08x decodes as %s (%s)' % (w, op, txt))
-            return first or (mn, False, 'no fill decodes')
-        res = pmap(one, rows)
-        known = dict(KNOWN['booke'])
-        for r in res:
-            if fp.match(r[0]):
-                known[r[0]] = FP
-        rep.check('booke %s (%s%s)' % (core, cpu, ' ' + attrs if attrs else ''), res, known)
+    def one(r):
+        mn, prim, ext = r
+        first = None
+        for fill in FILLS:
+            w = booke_word(prim, ext, fill)
+            op, txt = decode(args, w, 4, cpu, attrs)
+            if not op:
+                continue
+            if rec.get(op) == mn:
+                enc = assemble(args, txt, cpu, attrs)
+                good = enc.startswith('error') is False and (
+                    not all(re.fullmatch(r'0x[0-9a-f]{2}', x) for x in enc.split(',')) or
+                    int(''.join(x[2:] for x in enc.split(',')), 16) == w)
+                if good:
+                    return (mn, True, '')
+                first = first or (mn, False, '%08x %s re-assembles as [%s]' % (w, txt, enc))
+            else:
+                first = first or (mn, False, '%08x decodes as %s (%s)' % (w, op, txt))
+        return first or (mn, False, 'no fill decodes')
+    res = pmap(one, rows)
+    known = dict(KNOWN['booke'])
+    for r in res:
+        if fp.match(r[0]):
+            known[r[0]] = FP
+    rep.check('booke %s (%s%s)' % (core, cpu, ' ' + attrs if attrs else ''), res, known)
+
+
+def check_booke(args, rec, rep):
+    for core in BOOKE:
+        check_booke_one(args, rec, rep, core)
 
 
 # --- vlepem ----------------------------------------------------------------
@@ -665,9 +687,102 @@ def check_mpc5744p(args, rec, rep):
         rep.check('mpc5744p %s' % name, pmap(one, rows), KNOWN['spepem'])
 
 
+# --- e200z6 Tables 3-5 and 3-6 ----------------------------------------------
+# Operand syntax of those tables. They publish no opcode bits. A description
+# sometimes runs up to the mnemonic with a single space, so the mnemonic is
+# the instruction-shaped word immediately before the syntax.
+Z6_SYN = r'(?:r[DASB]|cr[DS]|UIMM|SIMM|d\(rA\))'
+Z6_TAIL = Z6_SYN + r'(?:,(?:' + Z6_SYN + r'))*'
+Z6_ROW = re.compile(r'([a-z][a-z0-9]*)\s+(' + Z6_TAIL + r')\s*$')
+Z6_ROW2 = re.compile(r'([a-z][a-z0-9]*)\s+([a-z][a-z0-9]*)\s+(' + Z6_TAIL + r')\s*$')
+
+
+def z6_mnemonic(name):
+    return name == 'brinc' or name.startswith('ev') or name.startswith('efs')
+
+
+def z6_asm(mn, syntax):
+    """Assembly line for one table row. Registers are small constants."""
+    s = syntax.replace('d(rA)', '0(4)')
+    for src, dst in (('UIMM', '1'), ('SIMM', '1'), ('crD', '0'), ('crS', '0'),
+                     ('rD', '3'), ('rS', '3'), ('rA', '4'), ('rB', '5')):
+        s = re.sub(r'\b%s\b' % src, dst, s)
+    return '%s %s' % (mn, s)
+
+
+def z6_roundtrip(args, line):
+    """(record mnemonic or None, detail) of assembling line for e200z6."""
+    enc = assemble(args, line, 'e200z6')
+    parts = [p.strip() for p in enc.split(',')]
+    if enc.startswith('error') or not all(re.fullmatch(r'0x[0-9a-fA-F]{2}', p) for p in parts):
+        return None, line + ' -> ' + enc
+    word = int(''.join(p[2:] for p in parts), 16)
+    op, txt = decode(args, word, len(parts), 'e200z6')
+    return op, '%s -> %s (%s)' % (line, op, txt)
+
+
+def z6_table_rows(body):
+    """(mnemonic, syntax) from a Table 3-5 or 3-6 body."""
+    rows = []
+    for line in body.split('\n'):
+        two = Z6_ROW2.search(line)
+        if two and z6_mnemonic(two.group(1)) and z6_mnemonic(two.group(2)):
+            rows.append((two.group(1), two.group(3)))
+            rows.append((two.group(2), two.group(3)))
+            continue
+        one = Z6_ROW.search(line)
+        if one and z6_mnemonic(one.group(1)):
+            rows.append((one.group(1), one.group(2)))
+    return rows
+
+
+def z6_bodies(src):
+    """Table 3-5 and Table 3-6 text, past the table of contents."""
+    lines = src.split('\n')
+    # The first body heading. Later pages repeat it with "(continued)".
+    i5 = next(k for k, line in enumerate(lines)
+              if k > 2000 and 'Table 3-5. SPE APU Vector Instructions' in line
+              and '....' not in line)
+    i6 = next(k for k, line in enumerate(lines)
+              if k > i5 and 'Table 3-6. Vector and Scalar SPFP' in line and '....' not in line)
+    i7 = next(k for k, line in enumerate(lines)
+              if k > i6 and line.strip().startswith('3.6.4.1'))
+    return '\n'.join(lines[i5:i6]), '\n'.join(lines[i6:i7])
+
+
+def check_z6(args, rec, rep):
+    """e200z6 RM section 3.9 and Tables 3-5 and 3-6."""
+    check_booke_one(args, rec, rep, 'z6')
+    src = text(args, 'Z6RM')
+    b5, b6 = z6_bodies(src)
+    rows = z6_table_rows(b5) + z6_table_rows(b6)
+    # The misprinted D-form row denotes evstwwe. Check that name as well.
+    if ('evstwwe', 'rS,d(rA)') not in rows:
+        rows.append(('evstwwe', 'rS,d(rA)'))
+
+    def corrected(printed, line, expect):
+        """Printed table name is wrong. The corrected line must decode."""
+        op, detail = z6_roundtrip(args, line)
+        if rec.get(op) == expect:
+            return (printed, False, '%s decodes' % expect)
+        return (expect, False, 'printed %s; corrected form failed: %s' % (printed, detail))
+
+    def one(item):
+        mn, syntax = item
+        if mn == 'evstwwex' and 'd(rA)' in syntax:
+            return corrected('evstwwex', z6_asm('evstwwe', syntax), 'evstwwe')
+        if mn == 'evaddsmiaaw' and 'rB' in syntax:
+            return corrected('evaddsmiaaw', 'evaddsmiaaw 3, 4', 'evaddsmiaaw')
+        if mn == 'evmwlsmi':
+            return corrected('evmwlsmi', z6_asm('evmwlumi', syntax), 'evmwlumi')
+        op, detail = z6_roundtrip(args, z6_asm(mn, syntax))
+        return (mn, rec.get(op) == mn, detail)
+    rep.check('e200z6 RM Tables 3-5 and 3-6', pmap(one, rows), KNOWN['z6'])
+
+
 CHECKS = {'booke': check_booke, 'vlepem': check_vlepem, 'spepem': check_spepem,
           'efpu-spe': check_efpu_spe, 'z3-full': check_z3_full, 'simplified': check_simplified,
-          'mpc5744p': check_mpc5744p, 'gnu16': check_gnu16}
+          'mpc5744p': check_mpc5744p, 'gnu16': check_gnu16, 'z6': check_z6}
 
 
 def main():
