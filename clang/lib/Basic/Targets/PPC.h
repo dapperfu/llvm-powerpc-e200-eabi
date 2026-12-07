@@ -73,6 +73,10 @@ class LLVM_LIBRARY_VISIBILITY PPCTargetInfo : public TargetInfo {
   bool HasOnlyScalarEFP = false;
   // Implements: SRS104
   bool HasVLE = false;
+  // VLE encoding of an MPC5748G configuration. No Book E, no instruction.
+  // Implements: SRS205
+  // Implements: SRS206
+  bool HasVLEEncoding = false;
   bool HasFrsqrte = false;
   bool HasFrsqrtes = false;
   bool HasP10Vector = false;
@@ -177,8 +181,8 @@ public:
                         ArchDefinePwr6 | ArchDefinePwr5x | ArchDefinePwr5 |
                         ArchDefinePwr4 | ArchDefinePpcgr | ArchDefinePpcsq)
               .Cases({"8548", "e500"}, ArchDefineE500)
-              .Cases({"e200z1", "e200z3", "e200z4", "e200z4251n3", "e200z6",
-                      "e200z7"},
+              .Cases({"e200z1", "e200z3", "e200z4", "e200z4251n3",
+                      "e200z4204n3", "e200z210n3", "e200z6", "e200z7"},
                      ArchDefineE200)
               .Default(ArchDefineNone);
     }

@@ -112,9 +112,14 @@ void PPCSubtarget::initSubtargetFeatures(StringRef CPU, StringRef TuneCPU,
     report_fatal_error(
         "SPE and traditional floating point cannot both be enabled.\n", false);
 
-  // If not SPE, set standard FPU
+  // If not SPE, set standard FPU. An MPC5748G configuration has neither the
+  // classic FPU nor an instruction list yet (reference/MPC5748G.md).
+  // Implements: SRS205
+  // Implements: SRS206
   if (!HasSPE)
     HasFPU = true;
+  if (hasVLEEncoding())
+    HasFPU = false;
 
   StackAlignment = getPlatformStackAlignment();
 

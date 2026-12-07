@@ -130,6 +130,22 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                    FeatureOnlyScalarEFP, FeaturePartwordAtomic, FeatureDNH,
                    FeatureVolatileContext, FeatureVLESC, FeatureMPU,
                    FeatureDecoratedCacheBypass]>;
+// MPC5748G Core 0 and Core 1 (AN4802 Rev. 0, Table 2 and Table 3; MPC5748GDS
+// Rev. 6, Features and Figure 1). Dual issue, 32-bit GPRs, VLE, no Book E,
+// no signal processing, scalar single-precision floating point. No instruction
+// is enabled: reference/MPC5748G.md does not record the MPC5748GRM list.
+// The generic e200z4 model above is a different machine and is not this one.
+// Implements: SRS203
+// Implements: SRS211
+// Implements: SRS205
+def : ProcessorModel<"e200z4204n3", NoSchedModel,
+                  [DirectiveE200, FeatureVLEEncoding, FeatureHardFloat]>;
+// MPC5748G Core 2 (AN4802 Rev. 0, Table 2 and Table 3). Single issue, 32-bit
+// GPRs, VLE, no Book E, no signal processing, no hardware floating point.
+// Implements: SRS204
+// Implements: SRS206
+def : ProcessorModel<"e200z210n3", NoSchedModel,
+                  [DirectiveE200, FeatureVLEEncoding]>;
 // e200z6 PowerPC Core RM, Rev. 0: Table 3-1, 3.3, 3.6.1, 3.6.3, 3.6.4. SPE
 // APU and single-precision scalar and vector embedded floating point. This
 // manual does not describe VLE. The multiply-add instructions are only on the

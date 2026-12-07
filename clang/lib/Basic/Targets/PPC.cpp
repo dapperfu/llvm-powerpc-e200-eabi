@@ -65,6 +65,11 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
       HasPCRelativeMemops = true;
     } else if (Feature == "+vle") {
       HasVLE = true;
+    } else if (Feature == "+vle-encoding") {
+      // MPC5748G: VLE is the encoding. Book E and its mnemonics stay off.
+      // Implements: SRS205
+      // Implements: SRS206
+      HasVLEEncoding = true;
     } else if (Feature == "+efp-scalar-only") {
       HasOnlyScalarEFP = true;
     } else if (Feature == "+spe" || Feature == "+efpu2" ||
@@ -95,6 +100,13 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
     // TODO: Finish this list and add an assert that we've handled them
     // all.
   }
+
+  // The e200z210n3 has no hardware floating-point unit (AN4802 Rev. 0,
+  // Table 3).
+  // Implements: SRS206
+  // Implements: IRS056
+  if (CPU == "e200z210n3")
+    FloatABI = SoftFloat;
 
   return true;
 }
@@ -411,7 +423,10 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // GCC compatibility: NXP GCC 4.9.4 defines __PPCE200Z<n>__ for each core.
   // It has no -mcpu for the MPC57xx e200z4 variants such as the e200z4251n3
   // and builds for them with -mcpu=e200z4, so they define __PPCE200Z4__.
-  if (ArchDefs & ArchDefineE200)
+  // The six-character prefix is the e200z1/e200z3/e200z4 family macro NXP GCC
+  // defines. The MPC5748G configurations are not those cores.
+  if ((ArchDefs & ArchDefineE200) && CPU != "e200z4204n3" &&
+      CPU != "e200z210n3")
     Builder.defineMacro("__PPC" + StringRef(CPU).take_front(6).upper() + "__");
   if (ArchDefs & ArchDefineFuture)
     Builder.defineMacro("_ARCH_PWR_FUTURE");
@@ -424,11 +439,20 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   if (HasSPE && !HasOnlyScalarEFP)
     Builder.defineMacro("__SPE__");
   // GCC compatibility: NXP GCC 4.9.4 defines both macros for -mvle.
-  if (HasVLE) {
+  // An MPC5748G configuration is VLE and has no classic floating-point
+  // registers (AN4802 Rev. 0, Table 3). Its endianness is not recorded in
+  // reference/MPC5748G.md, so neither endian macro is defined.
+  // Implements: IRS055
+  // Implements: IRS056
+  if (HasVLE || HasVLEEncoding) {
     Builder.defineMacro("__VLE__");
     Builder.defineMacro("__PPCVLE__");
   }
-  if (HasSPE || FloatABI == SoftFloat)
+  if (HasVLEEncoding) {
+    Builder.undefineMacro("__BIG_ENDIAN__");
+    Builder.undefineMacro("__LITTLE_ENDIAN__");
+  }
+  if (HasSPE || HasVLEEncoding || FloatABI == SoftFloat)
     Builder.defineMacro("__NO_FPRS__");
   if (FloatABI == SoftFloat) {
     Builder.defineMacro("_SOFT_FLOAT");
@@ -709,6 +733,7 @@ bool PPCTargetInfo::hasFeature(StringRef Feature) const {
       .Case("spe", HasSPE)
       .Case("spe2", HasSPE2)
       .Case("vle", HasVLE)
+      .Case("vle-encoding", HasVLEEncoding)
       .Case("mma", HasMMA)
       .Case("rop-protect", HasROPProtect)
       .Case("quadword-atomics", HasQuadwordAtomics)

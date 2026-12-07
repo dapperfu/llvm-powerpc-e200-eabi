@@ -1,6 +1,6 @@
 [DOCUMENT]
-TITLE: MPC5744P and MPC5743R LLVM Toolchain: System/Subsystem Specification
-VERSION: 1.2
+TITLE: MPC5744P, MPC5743R and MPC5748G LLVM Toolchain: System/Subsystem Specification
+VERSION: 1.3
 DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
@@ -13,7 +13,7 @@ TITLE: 1.1 Identification
 
 [TEXT]
 STATEMENT: >>>
-This System/Subsystem Specification applies to the LLVM toolchain for the NXP MPC5744P and MPC5743R microcontrollers. It is a C and C++ cross-development toolchain, built on the LLVM compiler infrastructure, that produces executable images for the main application core of each supported device. The MPC5744P main core is an e200z4251n3. The MPC5743R main application core is an e200z425n3. Both are 32-bit big-endian Power Architecture cores that execute only the Variable-Length Encoding (VLE) instruction set. Further devices are added one at a time, each by its own requirement, as SSS043 and SSS044 require.
+This System/Subsystem Specification applies to the LLVM toolchain for the NXP MPC5744P, MPC5743R and MPC5748G microcontrollers. It is a C and C++ cross-development toolchain, built on the LLVM compiler infrastructure, that produces executable images for the main application core of each supported device. The MPC5744P main core is an e200z4251n3. The MPC5743R main application core is an e200z425n3. Both are 32-bit big-endian Power Architecture cores that execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G has two selectable processor configurations, the e200z4204n3 and the e200z210n3, each named in full. A family name such as e200z4 does not select either of them. MPC5748GREF records the public description of that device and the documents still required. Further devices are added one at a time, each by its own requirement, as SSS043 and SSS044 require.
 <<<
 
 [[/SECTION]]
@@ -70,6 +70,12 @@ The documents below are the only technical sources for the target. Where a requi
 - ISO 26262-8:2018, Clause 11: Confidence in the use of software tools.
 - IEC 61508-3:2010, 7.4.4: Requirements for support tools, including programming languages.
 - MIL-STD-498: Software Development and Documentation.
+- MPC5748GDS: NXP Semiconductors, MPC5748G Microcontroller Data Sheet, Document Number MPC5748G, Rev. 6, 11/2018.
+- MPC5748GRM: NXP Semiconductors, MPC5748G Reference Manual, Document Number MPC5748GRM. The revision is the NXP PDF that MPC5748GREF records. Until that record exists, this manual is the authority by document number and is not cited by a chapter.
+- AN4802: Freescale Semiconductor, AN4802, Qorivva MPC57xx e200zx Core Differences, Rev. 0, 10/2013. It gives the full configuration names of the MPC5748G cores and the feature columns for device revision 1.
+- AN5293: NXP Semiconductors, AN5293, Pretended Networking on MPC5748G, Rev. 0, 06/2016. It uses the short core names and identifies the security module as an e200z0-based HSM.
+- AN4830: Freescale Semiconductor, AN4830, MPC574xG MCUs Cookbook, Rev. 1, 06/2015. It corroborates the e200z4204 configuration string and that Core 0 starts the other cores. It is not an instruction-set authority.
+- MPC5748GREF: reference/MPC5748G.md in this repository. It records the public description of the MPC5748G and the documents still required. It is not an authority for an encoding.
 - LLVM Project documentation: The LLVM Target-Independent Code Generator; Writing an LLVM Backend; LLVM Coding Standards; LLVM Testing Infrastructure Guide.
 <<<
 
@@ -488,6 +494,46 @@ The toolchain SHALL include a tool that compares two linked images and reports t
 <<<
 COMMENT: >>>
 Qualification method: Test. Acceptance: Two images that differ in one instruction report that function and that instruction, with its address in each image.
+<<<
+
+[REQUIREMENT]
+UID: SSS063
+TITLE: MPC5748G as a supported device
+STATEMENT: >>>
+The toolchain SHALL provide the MPC5748G as a supported device, with MPC5748GRM as its authority at the revision MPC5748GREF records once the NXP PDF is obtained. The toolchain SHALL provide two selectable processors for that device: the e200z4204n3, which AN4802 Table 2 assigns to Core 0 and to Core 1, and the e200z210n3, which AN4802 Table 2 assigns to Core 2. The toolchain SHALL treat Book E as not supported on either processor, as AN4802 Table 3 records, and SHALL treat VLE as the encoding MPC5748GDS states for both. The toolchain SHALL treat the e200z4204n3 as dual-issue, with 32-bit general-purpose registers, with no signal-processing extension and with scalar single-precision floating point, as AN4802 Table 3 and the SPFP-APU label of MPC5748GDS Figure 1 record. The toolchain SHALL treat the e200z210n3 as single-issue, with 32-bit general-purpose registers, with no signal-processing extension and with no hardware floating point, as AN4802 Table 3 records. The toolchain SHALL NOT generate, assemble or disassemble an instruction for either processor by copying a feature of the generic e200z4 core, including a Book E encoding, an SPE instruction or a time base access. The implemented-instruction list of each processor SHALL be the list MPC5748GRM gives, and until MPC5748GREF records that list the toolchain SHALL NOT add an instruction for either processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each tool accepts e200z4204n3 and e200z210n3 and reports them as different processors. The reported features match the columns named in this statement. No instruction is added for either processor beyond that record in MPC5748GREF.
+<<<
+
+[REQUIREMENT]
+UID: SSS064
+TITLE: A family name is not a processor
+STATEMENT: >>>
+The toolchain SHALL NOT select a processor for the name e200z4, e200z2, e200z420, e200z210, e200Z4, e200Z2 or mpc5748g, and SHALL NOT treat any of those names as an alias of the e200z4204n3, the e200z210n3, the e200z4251n3 or the e200z425n3. A Make variable and a CMake cache variable that select the processor for an MPC5748G image, including the runtime library, SHALL be set to e200z4204n3 or to e200z210n3. When that variable is unset, empty, or set to a name this requirement rejects, the build SHALL fail and SHALL NOT produce an image, and the build SHALL NOT supply e200z4 as a default. The baseline processor named e200z4 SHALL keep the meaning the baseline LLVM release gives it and SHALL NOT be rewritten into an MPC57xx core. The aliases ``-mcpu=mpc5744p`` and ``-mcpu=mpc5743r`` SHALL remain, because each names exactly one main application core.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each rejected spelling fails on the driver and on the standalone tools, with no output file. A Make variable and a CMake cache variable with no full core name fail the build. ``-mcpu=mpc5744p`` and ``-mcpu=mpc5743r`` still select the cores IRS002 and IRS047 name. The baseline e200z4 output is unchanged.
+<<<
+
+[REQUIREMENT]
+UID: SSS065
+TITLE: Modules and sister parts that are not processors
+STATEMENT: >>>
+The toolchain SHALL NOT provide a target processor for the MPC5748G hardware security module, for a lock-step checker of the MPC5748G, or for the MPC5746G, the MPC5747G, the MPC5747C or the MPC5748C. AN4802 Table 2 records no lock-step core for the MPC5748G. AN5293 describes the security module as an e200z0-based HSM and does not give a full core configuration name.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: A request for the hardware security module, for a lock-step checker, or for any of those four part numbers fails with an error and produces no output file.
+<<<
+
+[REQUIREMENT]
+UID: SSS066
+TITLE: One MPC5748G configuration does not stand for another
+STATEMENT: >>>
+The toolchain SHALL reject a link that combines a relocatable object recorded as e200z4204n3 with a relocatable object recorded as e200z210n3, and SHALL NOT write an output file for that link. The addition of the MPC5748G processors SHALL NOT change the behaviour of the toolchain for the MPC5744P, for the MPC5743R or for any processor of the baseline LLVM release.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The mixed link fails and leaves no output file. Recorded outputs for the e200z4251n3, the e200z425n3 and a baseline processor match the outputs from before the MPC5748G processors were added.
 <<<
 
 [[/SECTION]]

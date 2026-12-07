@@ -141,6 +141,19 @@ ppc::FloatABI ppc::getPPCFloatABI(const Driver &D, const llvm::Triple &Triple,
       ABI = ppc::FloatABI::Hard;
   }
 
+  // The e200z210n3 has no hardware floating-point unit (AN4802 Rev. 0,
+  // Table 3). A request for one is an error.
+  // Implements: SRS206
+  // Implements: IRS056
+  if (getCPUName(D, Args, Triple) == "e200z210n3" &&
+      ABI == ppc::FloatABI::Hard) {
+    std::string Which = "-mhard-float";
+    if (Arg *A = Args.getLastArg(options::OPT_mfloat_abi_EQ))
+      Which = A->getAsString(Args);
+    D.Diag(diag::err_drv_argument_not_allowed_with)
+        << Which << "-mcpu=e200z210n3";
+  }
+
   return ABI;
 }
 

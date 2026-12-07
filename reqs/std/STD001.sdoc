@@ -1,6 +1,6 @@
 [DOCUMENT]
-TITLE: MPC5744P and MPC5743R LLVM Toolchain: Software Test Description
-VERSION: 1.2
+TITLE: MPC5744P, MPC5743R and MPC5748G LLVM Toolchain: Software Test Description
+VERSION: 1.3
 DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
@@ -13,7 +13,7 @@ TITLE: 1.1 Identification
 
 [TEXT]
 STATEMENT: >>>
-This Software Test Description applies to the qualification testing of the LLVM toolchain software for the NXP MPC5744P and MPC5743R.
+This Software Test Description applies to the qualification testing of the LLVM toolchain software for the NXP MPC5744P, MPC5743R and MPC5748G.
 <<<
 
 [[/SECTION]]
@@ -23,7 +23,7 @@ TITLE: 1.2 System overview
 
 [TEXT]
 STATEMENT: >>>
-The software adds the e200z4251n3 core of the NXP MPC5744P and the e200z425n3 core of the NXP MPC5743R, and the Variable-Length Encoding instruction set of each, to the LLVM compiler infrastructure. Further devices are added only as SSS044 requires.
+The software adds the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G, and the Variable-Length Encoding instruction set of each, to the LLVM compiler infrastructure. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Further devices are added only as SSS044 requires.
 <<<
 
 [[/SECTION]]
@@ -45,7 +45,7 @@ TITLE: 2 Referenced documents
 
 [TEXT]
 STATEMENT: >>>
-The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498 and the LLVM Project documentation.
+The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF and the LLVM Project documentation.
 <<<
 
 [[/SECTION]]
@@ -1519,6 +1519,157 @@ Pass criterion: The report names the function and the instruction, with both add
 RELATIONS:
 - TYPE: Parent
   VALUE: SRS202
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 4.14 MPC5748G
+
+[REQUIREMENT]
+UID: STD081
+TITLE: e200z4204n3 processor selection
+STATEMENT: >>>
+The test SHALL select the e200z4204n3 by ``-mcpu=e200z4204n3`` in each tool, list the supported processors, and compare the reported feature set with the exclusions SRS205 states. The test SHALL also request ``-mcpu=mpc5748g`` and ``-mcpu=e200z4`` with that selection in view.
+<<<
+COMMENT: >>>
+Pass criterion: The full name is accepted and reported as a different processor from the e200z4251n3, the e200z425n3 and the e200z210n3. The reported features enable VLE and disable Book E, SPE, LSP, classic floating-point registers, vector floating point and 64-bit general-purpose registers. The two rejected spellings fail and leave no output file. No mnemonic is required that MPC5748GREF does not yet record. Verifies: SRS203, SRS205, IRS052.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS203
+- TYPE: Parent
+  VALUE: SRS205
+- TYPE: Parent
+  VALUE: IRS052
+
+[REQUIREMENT]
+UID: STD082
+TITLE: e200z210n3 processor selection
+STATEMENT: >>>
+The test SHALL select the e200z210n3 by ``-mcpu=e200z210n3`` in each tool, list the supported processors, and compare the reported feature set with the exclusions SRS206 states. The test SHALL request hardware floating point together with that processor.
+<<<
+COMMENT: >>>
+Pass criterion: The full name is accepted and reported as a different processor from the e200z4204n3. The reported features enable VLE and disable Book E, SPE, LSP, hardware floating point, classic floating-point registers, vector floating point and 64-bit general-purpose registers. The hardware-floating-point request fails. No mnemonic is required that MPC5748GREF does not yet record. Verifies: SRS204, SRS206, IRS053.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS204
+- TYPE: Parent
+  VALUE: SRS206
+- TYPE: Parent
+  VALUE: IRS053
+
+[REQUIREMENT]
+UID: STD083
+TITLE: MPC5748G instructions that are not yet listed
+STATEMENT: >>>
+The test SHALL assemble an SPE mnemonic and a non-VLE Book E encoding for the e200z4204n3 and for the e200z210n3, and SHALL assemble one mnemonic that e200z4RM defines and that MPC5748GREF does not record as implemented for that processor.
+<<<
+COMMENT: >>>
+Pass criterion: Each assembly fails, and the compiler emits none of those instructions. Verifies: SRS205, SRS206.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS205
+- TYPE: Parent
+  VALUE: SRS206
+
+[REQUIREMENT]
+UID: STD084
+TITLE: MPC5748G predefined macros
+STATEMENT: >>>
+The test SHALL dump the predefined macros of the e200z4204n3 with default floating point and with ``-msoft-float``, and the predefined macros of the e200z210n3.
+<<<
+COMMENT: >>>
+Pass criterion: Each dump equals the list IRS055 or IRS056 states for that processor and option, including the absence of ``__BIG_ENDIAN__`` and ``__LITTLE_ENDIAN__`` while MPC5748GREF does not record the endianness. Verifies: IRS055, IRS056.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS055
+- TYPE: Parent
+  VALUE: IRS056
+
+[REQUIREMENT]
+UID: STD085
+TITLE: Rejected family names
+STATEMENT: >>>
+The test SHALL request each of e200z4, e200z2, e200z420, e200z210, e200Z4, e200Z2 and mpc5748g as the processor of the compiler driver, the standalone code generator, the standalone assembler and the disassembly utility.
+<<<
+COMMENT: >>>
+Pass criterion: Each request fails with an error and leaves no output file. Output for the baseline processor named e200z4 is the baseline output. Verifies: SRS207, IRS054.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS207
+- TYPE: Parent
+  VALUE: IRS054
+
+[REQUIREMENT]
+UID: STD086
+TITLE: Make and CMake require a full core name
+STATEMENT: >>>
+The test SHALL build an MPC5748G image, including the runtime library, from Make and from CMake with the processor unset, set empty, set to e200z4, set to e200z4204n3 and set to e200z210n3.
+<<<
+COMMENT: >>>
+Pass criterion: The unset, empty and e200z4 builds fail and leave no image. Each full name is accepted, and neither build description supplies e200z4 as a default. Verifies: SRS208.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS208
+
+[REQUIREMENT]
+UID: STD087
+TITLE: Security module and sister parts are rejected
+STATEMENT: >>>
+The test SHALL request a processor for the MPC5748G hardware security module, for an MPC5748G lock-step checker, and for the MPC5746G, the MPC5747G, the MPC5747C and the MPC5748C.
+<<<
+COMMENT: >>>
+Pass criterion: Each request fails with an error and leaves no output file. Verifies: SRS209.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS209
+
+[REQUIREMENT]
+UID: STD088
+TITLE: Mixed MPC5748G configurations are not linked
+STATEMENT: >>>
+The test SHALL link a relocatable object recorded as e200z4204n3 with a relocatable object recorded as e200z210n3.
+<<<
+COMMENT: >>>
+Pass criterion: The link fails and leaves no output file. Verifies: SRS210.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS210
+
+[REQUIREMENT]
+UID: STD089
+TITLE: MPC5748G support leaves other processors unchanged
+STATEMENT: >>>
+The test SHALL compare e200z4251n3, e200z425n3 and baseline-processor outputs with the outputs recorded before the MPC5748G processors were added.
+<<<
+COMMENT: >>>
+Pass criterion: The compared outputs match. Verifies: SRS211.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS211
+
+[REQUIREMENT]
+UID: STD090
+TITLE: Supported processors include both MPC5748G configurations
+STATEMENT: >>>
+The test SHALL list the processors added beyond the baseline LLVM release, and SHALL request a device name that no system requirement names.
+<<<
+COMMENT: >>>
+Pass criterion: The added processors are exactly the e200z4251n3, the e200z425n3, the e200z4204n3 and the e200z210n3. The unnamed device fails with an error and produces no output file. Verifies: SRS212.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS212
+- TYPE: Parent
+  VALUE: STD067
 
 [[/SECTION]]
 

@@ -1544,6 +1544,14 @@ bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
                                            OperandVector &Operands,
                                            MCStreamer &Out, uint64_t &ErrorInfo,
                                            bool MatchingInlineAsm) {
+  // MPC5748GREF has not recorded an implemented-instruction list, so neither
+  // configuration may assemble a mnemonic. Directives and labels still parse.
+  // Implements: SRS205
+  // Implements: SRS206
+  if (getSTI().hasFeature(PPC::FeatureVLEEncoding))
+    return Error(IDLoc, "no instruction is recorded for this processor in "
+                        "reference/MPC5748G.md");
+
   MCInst Inst;
   const PPCInstrInfo *TII = static_cast<const PPCInstrInfo *>(&MII);
 

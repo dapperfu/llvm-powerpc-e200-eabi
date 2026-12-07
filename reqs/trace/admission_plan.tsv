@@ -20,8 +20,8 @@ clang/lib/AST/JSONNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names th
 clang/lib/AST/TextNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/AST/Type.cpp	excluded		Trial build showed no admitted file needs it; it only serves the vector SPE types.	
 clang/lib/AST/TypePrinter.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
-clang/lib/Basic/Targets/PPC.cpp	required	SRS104,IRS011	Target features, predefined macros and type properties of the processor in the front end.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
-clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103	Target features, predefined macros and type properties of the processor in the front end.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/Basic/Targets/PPC.cpp	required	SRS104,IRS011	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/CodeGen/CodeGenModule.cpp	required	SRS083,IRS005	Records the floating-point choice of the processor on the module.	
 clang/lib/CodeGen/TargetBuiltins/PPC.cpp	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 clang/lib/CodeGen/Targets/PPC.cpp	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
@@ -47,12 +47,12 @@ clang/test/CodeGen/PowerPC/builtins-ppc-spe2.c	excluded		Vector SPE / SPE2 progr
 clang/test/CodeGen/PowerPC/ppc-sfvarargs.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 clang/test/CodeGen/PowerPC/ppc-spe-types.c	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 clang/test/CodeGen/PowerPC/ppc-spe2-feature.c	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
-clang/test/CodeGen/PowerPC/ppc32-sdata.c	required	SRS071,IRS005	Regression test for: Small data areas; Small data options.	SRS187: runs only under e200z4, none of which a requirement names
+clang/test/CodeGen/PowerPC/ppc32-sdata.c	required	SRS071,IRS005	Regression test for: Small data areas; Small data options.	SRS212: runs only under e200z4, none of which a requirement names
 clang/test/CodeGen/PowerPC/ppc32-spe-vector-abi.c	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 clang/test/CodeGenCXX/ppc-eabi-mangle.cpp	required	SRS112	Regression test for: C++ binary interface.	
 clang/test/CodeGenCXX/ppc-spe-mangle.cpp	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
-clang/test/Driver/baremetal-multilib-ppc-e200.yaml	required	SRS108	Regression test for: Runtime library selection.	SRS187: also runs under e200z1, e200z4
-clang/test/Driver/ppc-e200.c	required	IRS002,IRS003,IRS004	Regression test for: Processor option; VLE option; Floating-point options.	SRS187: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
+clang/test/Driver/baremetal-multilib-ppc-e200.yaml	required	SRS108	Regression test for: Runtime library selection.	SRS212: also runs under e200z1, e200z4
+clang/test/Driver/ppc-e200.c	required	IRS002,IRS003,IRS004	Regression test for: Processor option; VLE option; Floating-point options.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
 clang/test/Driver/ppc-features.cpp	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 clang/test/Driver/ppc-msdata.c	required	IRS005	Regression test for: Small data options.	
 clang/test/Headers/ppc-spe-ops.c	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
@@ -60,7 +60,7 @@ clang/test/Headers/ppc-spe.c	excluded		Vector SPE / SPE2 programming interface; 
 clang/test/Headers/ppc-spe2-ops.c	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 clang/test/Headers/stdint.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 clang/test/Misc/target-invalid-cpu-note/powerpc.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
-clang/test/Preprocessor/ppc-e200.c	required	IRS011,SRS104	Regression test for: Predefined macros; Predefined macros.	SRS187: also runs under e200z4
+clang/test/Preprocessor/ppc-e200.c	required	IRS011,SRS104	Regression test for: Predefined macros; Predefined macros.	SRS212: also runs under e200z4
 clang/test/Preprocessor/ppc-eabi-types.c	required	SRS103,IRS028	Regression test for: Target type properties; Scalar types.	
 clang/test/Sema/builtins-ppc-spe-range.c	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 clang/test/Sema/builtins-ppc-spe2-range.c	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
@@ -87,7 +87,7 @@ lld/test/ELF/ppc32-vle-sections.s	required	SRS120,IRS021,SRS121	Regression test 
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
-llvm/include/llvm/TargetParser/PPCTargetParser.def	required	SRS004	Registers the e200z4251n3 processor name with the target parser used by the driver.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/include/llvm/TargetParser/PPCTargetParser.def	required	SRS004	Registers the e200z4251n3 processor name with the target parser used by the driver.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 llvm/lib/MC/MCAsmInfoELF.cpp	required	IRS017	Prints the section flag character that requests the VLE section flag.	
 llvm/lib/MC/MCParser/ELFAsmParser.cpp	required	IRS017	Parses the VLE section flag character in the .section directive.	
 llvm/lib/ObjectYAML/ELFYAML.cpp	required	SRS143	Names the VLE section and segment flags in the YAML form of target files used by the inspection utilities.	
@@ -113,7 +113,7 @@ llvm/lib/Target/PowerPC/PPCAsmPrinter.cpp	required	IRS017,SRS154	Checks each ins
 llvm/lib/Target/PowerPC/PPCBranchSelector.cpp	required	SRS097,SRS064	Replaces out-of-range VLE conditional branches with an inverted branch around an unconditional branch.	
 llvm/lib/Target/PowerPC/PPCCallingConv.td	build-dependency	SRS086	PPCISelLowering.cpp refers to the calling-convention entries added here.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCEarlyReturn.cpp	required	SRS073	Keeps conditional returns, which VLE cannot encode, out of VLE code.	
-llvm/lib/Target/PowerPC/PPCFeatures.td	required	SRS005,SRS026,SRS002	Defines the VLE, EFPU2, MPU, decorated storage, cache-bypass, isel and VLE system call features.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCFeatures.td	required	SRS005,SRS026,SRS002	Defines the VLE, EFPU2, MPU, decorated storage, cache-bypass, isel and VLE system call features.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCFrameLowering.cpp	required	SRS093,SRS090	Allocates and probes VLE stack frames beyond the range of the short allocation forms.	
 llvm/lib/Target/PowerPC/PPCISelDAGToDAG.cpp	build-dependency	SRS061	Selection code that the patterns of PPCInstrSPE.td call; confirm the dependency by trial build before committing.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCISelLowering.cpp	required	SRS056,SRS077,SRS079,SRS071,SRS060,SRS080,SRS065	Lowers operations for VLE and EFPU2: legal types, addresses, comparisons, calls, atomics, small data and floating point.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -124,13 +124,13 @@ llvm/lib/Target/PowerPC/PPCInstrFormats.td	required	SRS023,SRS024	Defines the VL
 llvm/lib/Target/PowerPC/PPCInstrInfo.cpp	required	SRS073	Target hooks that keep code generation to available instructions in VLE code.	
 llvm/lib/Target/PowerPC/PPCInstrInfo.h	required	SRS073	Declares the hooks of PPCInstrInfo.cpp.	
 llvm/lib/Target/PowerPC/PPCInstrInfo.td	required	SRS071,SRS024,SRS023,SRS014	Shared instruction definitions: the Book E instructions usable in VLE mode and the system instructions.	
-llvm/lib/Target/PowerPC/PPCInstrSPE.td	required	SRS022	Defines the scalar single-precision embedded floating-point instructions.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCInstrSPE.td	required	SRS022	Defines the scalar single-precision embedded floating-point instructions.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCInstrSPE2.td	build-dependency	SRS022	Included by PPCInstrSPE.td; TableGen fails without it.	SRS026, SSS040: defines SPE2 instructions that the e200z4251n3 does not implement and no requirement names; SRS175, SSS054: its SPE2 encodings come from a black-box probe of the NXP assembler, not from an applicable document
 llvm/lib/Target/PowerPC/PPCInstrVLE.td	required	SRS019,SRS020,SRS027,SRS028,SRS030,SRS025	Defines every 16-bit and 32-bit VLE instruction, its operands, effects and simplified mnemonics.	
 llvm/lib/Target/PowerPC/PPCInstrVSX.td	build-dependency	SRS012	Follows a register class change in PPCRegisterInfo.td; TableGen fails without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCMCInstLower.cpp	required	SRS071	Lowers small-data operands to their relocation modifiers.	
 llvm/lib/Target/PowerPC/PPCOperands.td	required	SRS033	Defines the immediate, displacement and branch-target operand kinds of the VLE formats.	SSS040: also carries vector SPE or SPE2 content that no requirement names
-llvm/lib/Target/PowerPC/PPCProcessors.td	required	SRS004,SRS006,SRS001	Defines the e200z4251n3 processor model and the features it implies.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCProcessors.td	required	SRS004,SRS006,SRS001	Defines the e200z4251n3 processor model and the features it implies.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 llvm/lib/Target/PowerPC/PPCRegisterClasses.td	required	SRS098	Register classes that the 16-bit VLE forms can encode.	
 llvm/lib/Target/PowerPC/PPCRegisterInfo.cpp	required	SRS017,SRS098	Reserved registers and the registers the core lacks; confirm the UIDs when the file is read for linking.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCRegisterInfo.td	required	SRS012,SRS098,SRS016,SRS013	Defines the general-purpose, condition and special registers and the 16-bit register sets.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -142,13 +142,13 @@ llvm/lib/Target/PowerPC/PPCScheduleP7.td	build-dependency	SRS019	Itinerary refer
 llvm/lib/Target/PowerPC/PPCScheduleP8.td	build-dependency	SRS019	Itinerary references renamed by the instruction definition changes; TableGen fails without them.	
 llvm/lib/Target/PowerPC/PPCScheduleP9.td	build-dependency	SRS019	Itinerary references renamed by the instruction definition changes; TableGen fails without them.	
 llvm/lib/Target/PowerPC/PPCSubtarget.cpp	required	IRS046	Reports an error for contradictory feature selections such as VLE on a little-endian target.	
-llvm/lib/Target/PowerPC/PPCSubtarget.h	required	SRS015,SRS098	Subtarget feature accessors.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCSubtarget.h	required	SRS015,SRS098	Subtarget feature accessors.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 llvm/lib/Target/PowerPC/PPCTargetMachine.cpp	required	SRS097	Adds the VLE passes to the code generation pipeline and the option that disables 16-bit selection.	
 llvm/lib/Target/PowerPC/PPCTargetObjectFile.cpp	required	SRS071,IRS025	Places objects in the small data sections and keeps VLE code in VLE-flagged sections.	
 llvm/lib/Target/PowerPC/PPCTargetObjectFile.h	required	SRS071	Places objects in the small data sections and keeps VLE code in VLE-flagged sections.	
 llvm/lib/Target/PowerPC/PPCTargetParserDef.td	required	SRS011	Attaches the pipeline model to the processor definition.	
-llvm/lib/Target/PowerPC/PPCTargetTransformInfo.cpp	required	SRS081,SRS011	Optimiser tuning for the core.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
-llvm/lib/Target/PowerPC/PPCTargetTransformInfo.h	required	SRS081	Optimiser tuning for the core.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCTargetTransformInfo.cpp	required	SRS081,SRS011	Optimiser tuning for the core.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCTargetTransformInfo.h	required	SRS081	Optimiser tuning for the core.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 llvm/lib/Target/PowerPC/PPCVLEBaseSelect.cpp	required	SRS097,SRS059	Chooses base registers and constants so that 16-bit load, store and load-immediate forms apply.	
 llvm/lib/Target/PowerPC/PPCVLEConversion.cpp	required	SRS057,SRS073	Converts selected Book E instructions to their VLE equivalents after register allocation.	
 llvm/lib/Target/PowerPC/PPCVLEPrepare.cpp	required	SRS059	Prepares constants for the shortest VLE load-immediate sequence.	
@@ -156,15 +156,15 @@ llvm/lib/Target/PowerPC/PPCVLESizeReduction.cpp	required	SRS100,SRS101,SRS097,SR
 llvm/test/CodeGen/PowerPC/2008-03-05-RegScavengerAssert.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/O0-pipeline.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/O3-pipeline.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
-llvm/test/CodeGen/PowerPC/e200-cpus.ll	required	SRS004	Regression test for: Processor model.	SRS187: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
+llvm/test/CodeGen/PowerPC/e200-cpus.ll	required	SRS004	Regression test for: Processor model.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
 llvm/test/CodeGen/PowerPC/e200-efp-compare.ll	required	SRS080	Regression test for: Comparisons with NaN operands.	
-llvm/test/CodeGen/PowerPC/e200-efp-gpr.ll	required	SRS078	Regression test for: Floating-point values in general-purpose registers.	SRS187: also runs under e200z3
-llvm/test/CodeGen/PowerPC/e200-efp-madd.ll	required	SRS084	Regression test for: No value-changing floating-point transformations by default.	SRS187: runs only under e200z3, e200z4, e200z6, none of which a requirement names
-llvm/test/CodeGen/PowerPC/e200-efpu2.ll	required	SRS077	Regression test for: Single-precision operations.	SRS187: runs only under e200z4, e200z6, e200z7, none of which a requirement names
-llvm/test/CodeGen/PowerPC/e200-spe-float.ll	required	SRS077,SRS079	Regression test for: Single-precision operations; Double-precision operations.	SRS187: runs only under e200z3, e200z4, e200z6, e200z7, e500, none of which a requirement names
-llvm/test/CodeGen/PowerPC/e200z4251n3.ll	required	SRS004,SRS006,SRS005,SRS001	Regression test for: Processor model; Features implied by the processor; Subtarget features; VLE is the only mode for the MPC5744P.	SRS187: also runs under e200z4
+llvm/test/CodeGen/PowerPC/e200-efp-gpr.ll	required	SRS078	Regression test for: Floating-point values in general-purpose registers.	SRS212: also runs under e200z3
+llvm/test/CodeGen/PowerPC/e200-efp-madd.ll	required	SRS084	Regression test for: No value-changing floating-point transformations by default.	SRS212: runs only under e200z3, e200z4, e200z6, none of which a requirement names
+llvm/test/CodeGen/PowerPC/e200-efpu2.ll	required	SRS077	Regression test for: Single-precision operations.	SRS212: runs only under e200z4, e200z6, e200z7, none of which a requirement names
+llvm/test/CodeGen/PowerPC/e200-spe-float.ll	required	SRS077,SRS079	Regression test for: Single-precision operations; Double-precision operations.	SRS212: runs only under e200z3, e200z4, e200z6, e200z7, e500, none of which a requirement names
+llvm/test/CodeGen/PowerPC/e200z4251n3.ll	required	SRS004,SRS006,SRS005,SRS001	Regression test for: Processor model; Features implied by the processor; Subtarget features; VLE is the only mode for the MPC5744P.	SRS212: also runs under e200z4
 llvm/test/CodeGen/PowerPC/fast-isel-cmp-imm.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
-llvm/test/CodeGen/PowerPC/fence-obj.ll	required	SRS067	Regression test for: Atomic operations.	SRS187: runs only under e500, pwr8, none of which a requirement names; SRS171 to be checked: exercises a change that reaches processors other than the e200z4251n3
+llvm/test/CodeGen/PowerPC/fence-obj.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e500, pwr8, none of which a requirement names; SRS171 to be checked: exercises a change that reaches processors other than the e200z4251n3
 llvm/test/CodeGen/PowerPC/fma-assoc.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/fp-strict-conv-spe.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/fp-strict-fcmp-spe.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
@@ -173,8 +173,8 @@ llvm/test/CodeGen/PowerPC/inline-asm-physical-fpr-spe.ll	build-dependency	SRS170
 llvm/test/CodeGen/PowerPC/legalize-invert-br_cc.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/milicode32.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/nomerge.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
-llvm/test/CodeGen/PowerPC/ppc32-sdata.ll	required	SRS071	Regression test for: Small data areas.	SRS187: runs only under e200z4, e500, none of which a requirement names
-llvm/test/CodeGen/PowerPC/ppc32-sibcall.ll	required	SRS065	Regression test for: Calls and returns.	SRS187: runs only under e500, none of which a requirement names; SRS171 to be checked: exercises a change that reaches processors other than the e200z4251n3
+llvm/test/CodeGen/PowerPC/ppc32-sdata.ll	required	SRS071	Regression test for: Small data areas.	SRS212: runs only under e200z4, e500, none of which a requirement names
+llvm/test/CodeGen/PowerPC/ppc32-sibcall.ll	required	SRS065	Regression test for: Calls and returns.	SRS212: runs only under e500, none of which a requirement names; SRS171 to be checked: exercises a change that reaches processors other than the e200z4251n3
 llvm/test/CodeGen/PowerPC/pr55463.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/register-pressure.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/spe-frame-base-offset.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
@@ -184,42 +184,42 @@ llvm/test/CodeGen/PowerPC/spe-vector.ll	excluded		Vector SPE / SPE2 programming 
 llvm/test/CodeGen/PowerPC/spe.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/spe2-intrinsics.ll	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 llvm/test/CodeGen/PowerPC/stack-no-redzone.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
-llvm/test/CodeGen/PowerPC/vle/absolute-call.ll	required	SRS065	Regression test for: Calls and returns.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/atomics.ll	required	SRS067	Regression test for: Atomic operations.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/base-select.ll	required	SRS097	Regression test for: Selection of 16-bit instructions.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/branch-select.ll	required	SRS064	Regression test for: Branch reach within a function.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/cfence-sched.ll	required	SRS067	Regression test for: Atomic operations.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/codegen.ll	required	SRS057,SRS061	Regression test for: Integer arithmetic and logic; Loads and stores.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/cr-fields.ll	required	SRS063	Regression test for: Branches.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/early-return.ll	required	SRS073	Regression test for: Only available instructions are emitted.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/eieio.ll	required	SRS067	Regression test for: Atomic operations.	SRS187: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/absolute-call.ll	required	SRS065	Regression test for: Calls and returns.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/atomics.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/base-select.ll	required	SRS097	Regression test for: Selection of 16-bit instructions.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/branch-select.ll	required	SRS064	Regression test for: Branch reach within a function.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/cfence-sched.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/codegen.ll	required	SRS057,SRS061	Regression test for: Integer arithmetic and logic; Loads and stores.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/cr-fields.ll	required	SRS063	Regression test for: Branches.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/early-return.ll	required	SRS073	Regression test for: Only available instructions are emitted.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/eieio.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e200z4, none of which a requirement names
 llvm/test/CodeGen/PowerPC/vle/fallthrough-branch.ll	required	SRS063	Regression test for: Branches.	
-llvm/test/CodeGen/PowerPC/vle/fence.ll	required	SRS067	Regression test for: Atomic operations.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/frame.ll	required	SRS089,SRS093	Regression test for: Stack frame layout; Large stack frames.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/function-align.ll	required	SRS036	Regression test for: Alignment and padding of code.	SRS187: also runs under e200z4
-llvm/test/CodeGen/PowerPC/vle/little-endian.ll	required	IRS046	Regression test for: Byte order.	SRS187: also runs under e200z4
-llvm/test/CodeGen/PowerPC/vle/mixed-vle-sections.ll	required	IRS017	Regression test for: VLE section notation.	SRS187: also runs under e200z4
-llvm/test/CodeGen/PowerPC/vle/no-predication.mir	required	SRS073	Regression test for: Only available instructions are emitted.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/not-in-vle.ll	required	SRS154	Regression test for: Check of emitted instructions.	SRS187: runs only under e200z1, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/pic.ll	required	SRS072	Regression test for: Unsupported code models.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/regalloc-hints.ll	required	SRS098	Regression test for: Register preference for 16-bit forms.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/scmp-ucmp.ll	required	SRS062	Regression test for: Comparison and selection.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/section-flags.ll	required	IRS017	Regression test for: VLE section notation.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/sibcall.ll	required	SRS065	Regression test for: Calls and returns.	SRS187: also runs under e200z4
-llvm/test/CodeGen/PowerPC/vle/size-reduction.ll	required	SRS097,SRS099,SRS101	Regression test for: Selection of 16-bit instructions; 16-bit selection preserves effects; Multiple-register save and restore.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/stack-probe.ll	required	SRS090	Regression test for: Stack frame validity at every instruction.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/tls.ll	required	SRS072	Regression test for: Unsupported code models.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/vle-base-select.mir	required	SRS097	Regression test for: Selection of 16-bit instructions.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/vle-branch-select.mir	required	SRS064	Regression test for: Branch reach within a function.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/vle-conversion.mir	required	SRS057	Regression test for: Integer arithmetic and logic.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir	required	SRS059	Regression test for: Constant materialisation.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir	required	SRS099	Regression test for: 16-bit selection preserves effects.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/MC/Disassembler/PowerPC/booke-e200.txt	required	SRS049,SRS024	Regression test for: Instruction decoding; System instructions.	SRS187: runs only under e200z4, e200z7, none of which a requirement names
-llvm/test/MC/Disassembler/PowerPC/e200-decorated.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS187: also runs under e200z4
-llvm/test/MC/Disassembler/PowerPC/e200-mpu.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS187: also runs under e200z4
+llvm/test/CodeGen/PowerPC/vle/fence.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/frame.ll	required	SRS089,SRS093	Regression test for: Stack frame layout; Large stack frames.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/function-align.ll	required	SRS036	Regression test for: Alignment and padding of code.	SRS212: also runs under e200z4
+llvm/test/CodeGen/PowerPC/vle/little-endian.ll	required	IRS046	Regression test for: Byte order.	SRS212: also runs under e200z4
+llvm/test/CodeGen/PowerPC/vle/mixed-vle-sections.ll	required	IRS017	Regression test for: VLE section notation.	SRS212: also runs under e200z4
+llvm/test/CodeGen/PowerPC/vle/no-predication.mir	required	SRS073	Regression test for: Only available instructions are emitted.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/not-in-vle.ll	required	SRS154	Regression test for: Check of emitted instructions.	SRS212: runs only under e200z1, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/pic.ll	required	SRS072	Regression test for: Unsupported code models.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/regalloc-hints.ll	required	SRS098	Regression test for: Register preference for 16-bit forms.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/scmp-ucmp.ll	required	SRS062	Regression test for: Comparison and selection.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/section-flags.ll	required	IRS017	Regression test for: VLE section notation.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/sibcall.ll	required	SRS065	Regression test for: Calls and returns.	SRS212: also runs under e200z4
+llvm/test/CodeGen/PowerPC/vle/size-reduction.ll	required	SRS097,SRS099,SRS101	Regression test for: Selection of 16-bit instructions; 16-bit selection preserves effects; Multiple-register save and restore.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/stack-probe.ll	required	SRS090	Regression test for: Stack frame validity at every instruction.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/tls.ll	required	SRS072	Regression test for: Unsupported code models.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-base-select.mir	required	SRS097	Regression test for: Selection of 16-bit instructions.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-branch-select.mir	required	SRS064	Regression test for: Branch reach within a function.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-conversion.mir	required	SRS057	Regression test for: Integer arithmetic and logic.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir	required	SRS059	Regression test for: Constant materialisation.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir	required	SRS099	Regression test for: 16-bit selection preserves effects.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/Disassembler/PowerPC/booke-e200.txt	required	SRS049,SRS024	Regression test for: Instruction decoding; System instructions.	SRS212: runs only under e200z4, e200z7, none of which a requirement names
+llvm/test/MC/Disassembler/PowerPC/e200-decorated.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4
+llvm/test/MC/Disassembler/PowerPC/e200-mpu.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4
 llvm/test/MC/Disassembler/PowerPC/ppc64-encoding-e500.txt	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
-llvm/test/MC/Disassembler/PowerPC/spe-e200.txt	required	SRS049,SRS022	Regression test for: Instruction decoding; Scalar single-precision embedded floating point.	SRS187: runs only under e200z3, e200z4, none of which a requirement names
-llvm/test/MC/Disassembler/PowerPC/spe-opcode4.txt	required	SRS052	Regression test for: Undecodable input.	SRS187: runs only under e200z4, e500, g4, none of which a requirement names
+llvm/test/MC/Disassembler/PowerPC/spe-e200.txt	required	SRS049,SRS022	Regression test for: Instruction decoding; Scalar single-precision embedded floating point.	SRS212: runs only under e200z3, e200z4, none of which a requirement names
+llvm/test/MC/Disassembler/PowerPC/spe-opcode4.txt	required	SRS052	Regression test for: Undecodable input.	SRS212: runs only under e200z4, e500, g4, none of which a requirement names
 llvm/test/MC/Disassembler/PowerPC/spe2-invalid.txt	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 llvm/test/MC/Disassembler/PowerPC/spe2.txt	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 llvm/test/MC/Disassembler/PowerPC/vle-16-c-r-rr.txt	required	SRS049,SRS050	Regression test for: Instruction decoding; Instruction length.	
@@ -229,24 +229,24 @@ llvm/test/MC/Disassembler/PowerPC/vle-32-i16-li20.txt	required	SRS049,SRS050	Reg
 llvm/test/MC/Disassembler/PowerPC/vle-branches.txt	required	SRS049,SRS055	Regression test for: Instruction decoding; Branch targets and relocations.	
 llvm/test/MC/Disassembler/PowerPC/vle-mode.txt	required	SRS051	Regression test for: Selection of VLE decoding.	
 llvm/test/MC/ELF/section-flags-unknown.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
-llvm/test/MC/PowerPC/booke-dnh.s	required	SRS023	Regression test for: Core-specific instructions.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/MC/PowerPC/booke-e200-spr.s	required	SRS014	Regression test for: Special-purpose registers by number and name.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/MC/PowerPC/booke-e200.s	required	SRS024	Regression test for: System instructions.	SRS187: runs only under e200z4, e200z6, e200z7, none of which a requirement names
-llvm/test/MC/PowerPC/booke-wait.s	required	SRS024	Regression test for: System instructions.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/MC/PowerPC/branch-hint-suffix.s	required	SRS031	Regression test for: Instruction parsing.	SRS187: runs only under e200z4, none of which a requirement names
-llvm/test/MC/PowerPC/e200-decorated.s	required	SRS023	Regression test for: Core-specific instructions.	SRS187: also runs under e200z4
-llvm/test/MC/PowerPC/e200-mpu.s	required	SRS023	Regression test for: Core-specific instructions.	SRS187: also runs under e200z4
-llvm/test/MC/PowerPC/e200z4251n3-efp.s	required	SRS022	Regression test for: Scalar single-precision embedded floating point.	SRS187: also runs under e200z4
+llvm/test/MC/PowerPC/booke-dnh.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/booke-e200-spr.s	required	SRS014	Regression test for: Special-purpose registers by number and name.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/booke-e200.s	required	SRS024	Regression test for: System instructions.	SRS212: runs only under e200z4, e200z6, e200z7, none of which a requirement names
+llvm/test/MC/PowerPC/booke-wait.s	required	SRS024	Regression test for: System instructions.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/branch-hint-suffix.s	required	SRS031	Regression test for: Instruction parsing.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/e200-decorated.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: also runs under e200z4
+llvm/test/MC/PowerPC/e200-mpu.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: also runs under e200z4
+llvm/test/MC/PowerPC/e200z4251n3-efp.s	required	SRS022	Regression test for: Scalar single-precision embedded floating point.	SRS212: also runs under e200z4
 llvm/test/MC/PowerPC/e200z4251n3-registers.s	required	SRS014	Regression test for: Special-purpose registers by number and name.	
 llvm/test/MC/PowerPC/ppc32-eabi-sda21.s	required	SRS045,IRS015	Regression test for: Relocation emission; Operand modifiers.	
 llvm/test/MC/PowerPC/ppc32-tls.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/MC/PowerPC/ppc64-encoding-spe.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
-llvm/test/MC/PowerPC/spe-e200-invalid.s	required	SRS026	Regression test for: Unimplemented instructions are unavailable.	SRS187: runs only under e200z3, e200z4, e200z6, e500, none of which a requirement names
-llvm/test/MC/PowerPC/spe-e200.s	required	SRS022	Regression test for: Scalar single-precision embedded floating point.	SRS187: runs only under e200z4, e200z7, none of which a requirement names
+llvm/test/MC/PowerPC/spe-e200-invalid.s	required	SRS026	Regression test for: Unimplemented instructions are unavailable.	SRS212: runs only under e200z3, e200z4, e200z6, e500, none of which a requirement names
+llvm/test/MC/PowerPC/spe-e200.s	required	SRS022	Regression test for: Scalar single-precision embedded floating point.	SRS212: runs only under e200z4, e200z7, none of which a requirement names
 llvm/test/MC/PowerPC/spe-full-reg-names.s	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 llvm/test/MC/PowerPC/spe2-invalid.s	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 llvm/test/MC/PowerPC/spe2.s	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
-llvm/test/MC/PowerPC/vle-esc.s	required	SRS023	Regression test for: Core-specific instructions.	SRS187: also runs under e200z4
+llvm/test/MC/PowerPC/vle-esc.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: also runs under e200z4
 llvm/test/MC/PowerPC/vle/section-flag-change.s	required	IRS017	Regression test for: VLE section notation.	
 llvm/test/MC/PowerPC/vle/section-flag.s	required	IRS017,SRS042,IRS021	Regression test for: VLE section notation; VLE section marking; VLE flags.	
 llvm/test/MC/PowerPC/vle/vle-16-c-r-rr-invalid.s	required	SRS033,SRS034,SRS016	Regression test for: Operand range checking; Register checking of 16-bit forms; Register classes of the 16-bit forms.	
@@ -258,17 +258,17 @@ llvm/test/MC/PowerPC/vle/vle-32-d-sci8-m-x.s	required	SRS020,SRS032,SRS027	Regre
 llvm/test/MC/PowerPC/vle/vle-32-i16-li20.s	required	SRS020,SRS032	Regression test for: 32-bit VLE instructions; Instruction encoding.	
 llvm/test/MC/PowerPC/vle/vle-branches-invalid.s	required	SRS040	Regression test for: Unreachable branch targets.	
 llvm/test/MC/PowerPC/vle/vle-branches.s	required	SRS039	Regression test for: Branch size selection.	
-llvm/test/MC/PowerPC/vle/vle-const-field-invalid.s	required	SRS033	Regression test for: Operand range checking.	SRS187: runs only under e200z4, e500, none of which a requirement names
-llvm/test/MC/PowerPC/vle/vle-e200z4-z7.s	required	SRS023	Regression test for: Core-specific instructions.	SRS187: runs only under e200z3, e200z4, e200z7, none of which a requirement names
+llvm/test/MC/PowerPC/vle/vle-const-field-invalid.s	required	SRS033	Regression test for: Operand range checking.	SRS212: runs only under e200z4, e500, none of which a requirement names
+llvm/test/MC/PowerPC/vle/vle-e200z4-z7.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: runs only under e200z3, e200z4, e200z7, none of which a requirement names
 llvm/test/MC/PowerPC/vle/vle-mode.s	required	SRS001,SRS002,SRS035	Regression test for: VLE is the only mode for the MPC5744P; Mode is per target; Non-VLE mnemonics rejected in VLE code.	
 llvm/test/MC/PowerPC/vle/vle-pic-relocs.s	required	SRS037	Regression test for: Symbolic operands.	
 llvm/test/MC/PowerPC/vle/vle-relocs-invalid.s	required	SRS045	Regression test for: Relocation emission.	
 llvm/test/MC/PowerPC/vle/vle-relocs.s	required	SRS045,IRS022	Regression test for: Relocation emission; Relocation types.	
-llvm/test/MC/PowerPC/vle/vle-reservations.s	required	SRS021	Regression test for: Instructions shared with Book E.	SRS187: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/vle/vle-reservations.s	required	SRS021	Regression test for: Instructions shared with Book E.	SRS212: runs only under e200z4, none of which a requirement names
 llvm/test/MC/PowerPC/vle/vle-sections.s	required	SRS042,SRS043,IRS024	Regression test for: VLE section marking; APU information; APU information section.	
 llvm/test/MC/PowerPC/vle/vle-simplified.s	required	SRS025,SRS054	Regression test for: Simplified mnemonics; Printing of simplified mnemonics.	
-llvm/test/Transforms/LoopVectorize/PowerPC/e200-interleave.ll	required	SRS011	Regression test for: Processor cost model.	SRS187: also runs under e200z4
-llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/e200-sqrt.ll	required	SRS081	Regression test for: Special operands and results.	SRS187: runs only under e200z4, none of which a requirement names
+llvm/test/Transforms/LoopVectorize/PowerPC/e200-interleave.ll	required	SRS011	Regression test for: Processor cost model.	SRS212: also runs under e200z4
+llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/e200-sqrt.ll	required	SRS081	Regression test for: Special operands and results.	SRS212: runs only under e200z4, none of which a requirement names
 llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/lit.local.cfg	build-dependency	SRS077	Enables the PowerPC tests of this directory; e200-sqrt.ll does not run without it.	
 llvm/test/tools/llvm-objdump/ELF/PowerPC/address-pairs.yaml	required	SRS055	Regression test for: Branch targets and relocations.	
 llvm/test/tools/llvm-objdump/ELF/PowerPC/vle-sections.yaml	required	SRS144,SRS051	Regression test for: Disassembly utility; Selection of VLE decoding.	
@@ -308,7 +308,7 @@ plans/qemu-mpc5744p.md	excluded		Development notes that record existing work, me
 plans/spe2-encodings.tsv	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 plans/spe2pim-index.tsv	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 plans/spe2pim.md	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
-plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138	Builds the runtime library variants for the processor with the toolchain itself.	SRS187: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138	Builds the runtime library variants for the processor with the toolchain itself.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 plans/tools/check_spe2_probe.py	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 plans/tools/check_spe2pim_syntax.py	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 plans/tools/e200_devkit_check.sh	excluded		Runs against a board project outside this repository; no requirement names that project.	

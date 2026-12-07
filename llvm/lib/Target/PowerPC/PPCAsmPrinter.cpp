@@ -897,6 +897,19 @@ void PPCAsmPrinter::EmitToStreamer(MCStreamer &S, const MCInst &Inst) {
 /// the current output stream.
 ///
 void PPCAsmPrinter::emitInstruction(const MachineInstr *MI) {
+  // Neither MPC5748G configuration has a recorded instruction list, so the
+  // compiler emits none of them.
+  // Implements: SRS205
+  // Implements: SRS206
+  if (Subtarget->hasVLEEncoding()) {
+    // reportError sets MCContext::hadError so the object-size check does not
+    // abort, and llc then refuses to keep the output file.
+    OutStreamer->getContext().reportError(
+        SMLoc(), "no instruction is recorded for this processor in "
+                 "reference/MPC5748G.md");
+    return;
+  }
+
   PPC_MC::verifyInstructionPredicates(MI->getOpcode(),
                                       getSubtargetInfo().getFeatureBits());
 

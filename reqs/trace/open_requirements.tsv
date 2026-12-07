@@ -140,7 +140,6 @@ SRS183	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other s
 SRS184	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS185	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS186	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
-SRS187	C1,C2	code	remove or justify other-core processors (z0..z7)
 SRS188	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS189	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS190	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
@@ -156,3 +155,4 @@ SRS199	C1,C2	code	differential encoding check
 SRS200	C1,C2	code	image SHA-256 verification
 SRS201	C1,C2	code	sanitizer builds of host tools
 SRS202	C1,C2	code	image comparison tool
+SRS212	C1,C2	code	named cores are e200z4251n3, e200z425n3, e200z4204n3 and e200z210n3; other e200 family processors still need a justification

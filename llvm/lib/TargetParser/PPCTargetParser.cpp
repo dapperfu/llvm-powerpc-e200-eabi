@@ -59,6 +59,10 @@ StringRef normalizeCPUName(StringRef CPUName) {
       .Case("8548", "e500")
       // The MPC5744P device name selects its core (IRS002).
       .Case("mpc5744p", "e200z4251n3")
+      // mpc5748g is not a processor. The MPC5748G configurations are
+      // e200z4204n3 and e200z210n3 (AN4802 Rev. 0, Table 2).
+      // Implements: SRS207
+      // Implements: IRS052
       .Case("ppc970", "970")
       .Case("G5", "g5")
       .Case("ppca2", "a2")

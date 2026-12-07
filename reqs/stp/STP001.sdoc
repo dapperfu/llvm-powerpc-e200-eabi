@@ -1,7 +1,7 @@
 [DOCUMENT]
-TITLE: MPC5744P and MPC5743R LLVM Toolchain: Software Test Plan
-VERSION: 1.1
-DATE: 2026-12-05
+TITLE: MPC5744P, MPC5743R and MPC5748G LLVM Toolchain: Software Test Plan
+VERSION: 1.2
+DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
 
@@ -13,7 +13,7 @@ TITLE: 1.1 Identification
 
 [TEXT]
 STATEMENT: >>>
-This Software Test Plan applies to the qualification testing of the LLVM toolchain software for the NXP MPC5744P and MPC5743R against its Software Requirements Specification and Interface Requirements Specification.
+This Software Test Plan applies to the qualification testing of the LLVM toolchain software for the NXP MPC5744P, MPC5743R and MPC5748G against its Software Requirements Specification and Interface Requirements Specification.
 <<<
 
 [[/SECTION]]
@@ -23,7 +23,7 @@ TITLE: 1.2 System overview
 
 [TEXT]
 STATEMENT: >>>
-The software adds the e200z4251n3 core of the NXP MPC5744P and the e200z425n3 core of the NXP MPC5743R, and the Variable-Length Encoding instruction set of each, to the LLVM compiler infrastructure. Further devices are added only as SSS044 requires.
+The software adds the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G, and the Variable-Length Encoding instruction set of each, to the LLVM compiler infrastructure. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Further devices are added only as SSS044 requires.
 <<<
 
 [[/SECTION]]
@@ -45,7 +45,7 @@ TITLE: 2 Referenced documents
 
 [TEXT]
 STATEMENT: >>>
-The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498 and the LLVM Project documentation.
+The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF and the LLVM Project documentation.
 <<<
 
 [[/SECTION]]
@@ -123,6 +123,36 @@ RELATIONS:
   VALUE: SSS047
 - TYPE: Parent
   VALUE: SSS054
+
+[REQUIREMENT]
+UID: STP021
+TITLE: MPC5748G target test environment
+STATEMENT: >>>
+Tests that execute code generated for the MPC5748G SHALL run on MPC5748G hardware, or on an instruction set simulator for which a recorded comparison against that hardware covers every instruction that the tests execute. Until MPC5748GREF records the implemented-instruction list from MPC5748GRM, an executed test SHALL be limited to the exclusions SSS063 states.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: The test report names the platform of each executed MPC5748G test and, for a simulator, the comparison record. An executed test does not depend on a mnemonic MPC5748GREF does not yet record.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS063
+
+[REQUIREMENT]
+UID: STP022
+TITLE: MPC5748G cores and rejected names are in the suite
+STATEMENT: >>>
+The test suite SHALL cover the e200z4204n3 and the e200z210n3 as separate processors, SHALL include a negative test for each name SSS064 rejects, SHALL include a negative test for each part and module SSS065 excludes, and SHALL include a test that a Make variable and a CMake cache variable with no full core name fail.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: The traceability matrix maps those tests to SSS064, SSS065 and SSS066.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS064
+- TYPE: Parent
+  VALUE: SSS065
+- TYPE: Parent
+  VALUE: SSS066
 
 [[/SECTION]]
 

@@ -53,6 +53,7 @@
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/TargetParser/Triple.h"
 #include <bitset>
+#include <cstdlib>
 #include <optional>
 
 using namespace llvm;
@@ -240,8 +241,33 @@ static MCRegisterInfo *createPPCMCRegisterInfo(const Triple &TT) {
   return X;
 }
 
+// Names that do not identify one instruction set. The generic e200z4 model
+// stays the e200z4 reference-manual core and is not in this list.
+// Implements: SRS207
+// Implements: SRS209
+// Implements: IRS054
+static bool isRejectedE200Name(StringRef CPU) {
+  return CPU == "e200z2" || CPU == "e200z420" || CPU == "e200z210" ||
+         CPU == "e200Z4" || CPU == "e200Z2" || CPU == "mpc5748g" ||
+         CPU == "MPC5748G" || CPU == "mpc5746g" || CPU == "MPC5746G" ||
+         CPU == "mpc5747g" || CPU == "MPC5747G" || CPU == "mpc5747c" ||
+         CPU == "MPC5747C" || CPU == "mpc5748c" || CPU == "MPC5748C" ||
+         CPU == "hsm" || CPU == "HSM" || CPU == "e200z0" ||
+         CPU == "lockstep" || CPU == "lock-step";
+}
+
 static MCSubtargetInfo *createPPCMCSubtargetInfo(const Triple &TT,
                                                  StringRef CPU, StringRef FS) {
+  if (isRejectedE200Name(CPU)) {
+    // exit rather than abort: the tools must fail before they open an output
+    // file, and a test treats a signal as a crash.
+    errs() << "error: '" << CPU
+           << "' is not a processor: use e200z4204n3 or e200z210n3 "
+              "for the MPC5748G\n";
+    exit(1);
+  }
+  ppcNoteELFCPU(CPU);
+
   // Set some default feature to MC layer.
   std::string FullFS = std::string(FS);
 
@@ -401,6 +427,8 @@ public:
     // be reused without issues.
     UpdateOther.clear();
 
+    static_cast<PPCELFStreamer &>(Streamer).setELFCPU(ppcCurrentELFCPU());
+    static_cast<PPCELFStreamer &>(Streamer).emitCPURecord();
     static_cast<PPCELFStreamer &>(Streamer).emitAPUInfo();
   }
 

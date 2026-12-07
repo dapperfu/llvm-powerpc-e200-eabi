@@ -1,7 +1,7 @@
 [DOCUMENT]
-TITLE: MPC5744P and MPC5743R LLVM Toolchain: Interface Requirements Specification
-VERSION: 1.1
-DATE: 2026-12-05
+TITLE: MPC5744P, MPC5743R and MPC5748G LLVM Toolchain: Interface Requirements Specification
+VERSION: 1.2
+DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
 
@@ -13,7 +13,7 @@ TITLE: 1.1 Identification
 
 [TEXT]
 STATEMENT: >>>
-This Interface Requirements Specification applies to the external interfaces of the LLVM toolchain software for the NXP MPC5744P and MPC5743R.
+This Interface Requirements Specification applies to the external interfaces of the LLVM toolchain software for the NXP MPC5744P, MPC5743R and MPC5748G.
 <<<
 
 [[/SECTION]]
@@ -23,7 +23,7 @@ TITLE: 1.2 System overview
 
 [TEXT]
 STATEMENT: >>>
-The toolchain translates C, C++ and assembly language source into executable images for the e200z4251n3 core of the NXP MPC5744P and the e200z425n3 core of the NXP MPC5743R. Both cores execute only the Variable-Length Encoding (VLE) instruction set. Its interfaces are those through which users, build systems, other tools, debuggers and the processor itself meet its inputs and outputs. Further devices are added only as SSS044 requires.
+The toolchain translates C, C++ and assembly language source into executable images for the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G. The MPC5744P and MPC5743R cores execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Make and CMake are interfaces of this specification: each build of an MPC5748G image names the full core. Its interfaces are those through which users, build systems, other tools, debuggers and the processor itself meet its inputs and outputs. Further devices are added only as SSS044 requires.
 <<<
 
 [[/SECTION]]
@@ -45,7 +45,7 @@ TITLE: 2 Referenced documents
 
 [TEXT]
 STATEMENT: >>>
-The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498 and the LLVM Project documentation.
+The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF and the LLVM Project documentation.
 <<<
 
 [[/SECTION]]
@@ -68,7 +68,8 @@ The software has these external interfaces.
 - Binary interface: the conventions between separately compiled functions and between compiled code and the runtime library.
 - Debug information interface: between the toolchain and debuggers.
 - Linker script and image interface: between the user, the linker and device programming tools.
-- Hardware interface: between generated code and the e200z4251n3 core.
+- Hardware interface: between generated code and the e200z4251n3 core, the e200z425n3 core, the e200z4204n3 configuration and the e200z210n3 configuration.
+- Build description interface: between Make and CMake and the processor selected for an MPC5748G image.
 <<<
 
 [[/SECTION]]
@@ -282,6 +283,81 @@ RELATIONS:
   VALUE: SRS180
 - TYPE: Parent
   VALUE: SSS049
+
+[REQUIREMENT]
+UID: IRS052
+TITLE: MPC5748G main-core processor option
+STATEMENT: >>>
+The compiler driver SHALL select the e200z4204n3 processor for the option ``-mcpu=e200z4204n3`` and SHALL NOT accept another spelling as an alias of that processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: That spelling selects the e200z4204n3. ``-mcpu=mpc5748g`` and ``-mcpu=e200z4`` do not.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS203
+- TYPE: Parent
+  VALUE: SSS063
+
+[REQUIREMENT]
+UID: IRS053
+TITLE: MPC5748G peripheral-core processor option
+STATEMENT: >>>
+The compiler driver SHALL select the e200z210n3 processor for the option ``-mcpu=e200z210n3`` and SHALL NOT accept another spelling as an alias of that processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: That spelling selects the e200z210n3, and the output differs in processor identity from ``-mcpu=e200z4204n3``.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS204
+- TYPE: Parent
+  VALUE: SSS063
+
+[REQUIREMENT]
+UID: IRS054
+TITLE: Ambiguous processor names are rejected
+STATEMENT: >>>
+The compiler driver, the standalone code generator, the standalone assembler and the disassembly utility SHALL report an error and SHALL NOT write an output file when the processor name is e200z4, e200z2, e200z420, e200z210, e200Z4, e200Z2 or mpc5748g.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each tool rejects each spelling and leaves no output file.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS207
+- TYPE: Parent
+  VALUE: SSS064
+
+[REQUIREMENT]
+UID: IRS055
+TITLE: Predefined macros for the e200z4204n3
+STATEMENT: >>>
+For the e200z4204n3 processor the compiler SHALL predefine ``__powerpc__``, ``__PPC__``, ``__ELF__``, ``__VLE__`` and ``__NO_FPRS__``; SHALL predefine ``_SOFT_FLOAT`` only when all-software floating point is selected; and SHALL NOT predefine ``__powerpc64__``, ``__ALTIVEC__`` or ``__SPE__``. The compiler SHALL predefine an endian macro for this processor only after MPC5748GREF records the endianness MPC5748GRM states, and until then SHALL NOT predefine ``__BIG_ENDIAN__`` or ``__LITTLE_ENDIAN__`` for this processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The macro dump equals this list for default floating point and for ``-msoft-float``.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS205
+- TYPE: Parent
+  VALUE: SSS063
+
+[REQUIREMENT]
+UID: IRS056
+TITLE: Predefined macros for the e200z210n3
+STATEMENT: >>>
+For the e200z210n3 processor the compiler SHALL predefine ``__powerpc__``, ``__PPC__``, ``__ELF__``, ``__VLE__``, ``__NO_FPRS__`` and ``_SOFT_FLOAT``; SHALL report an error for an option that selects hardware floating point; and SHALL NOT predefine ``__powerpc64__``, ``__ALTIVEC__`` or ``__SPE__``. The compiler SHALL predefine an endian macro for this processor only after MPC5748GREF records the endianness MPC5748GRM states, and until then SHALL NOT predefine ``__BIG_ENDIAN__`` or ``__LITTLE_ENDIAN__`` for this processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The macro dump equals this list, and a request for hardware floating point is rejected.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS206
+- TYPE: Parent
+  VALUE: SSS063
 
 [[/SECTION]]
 
