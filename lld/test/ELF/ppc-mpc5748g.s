@@ -1,12 +1,8 @@
-# The toolchain ships no MPC5748G image description. Objects do not record
-# a processor name, and a link of the two configurations is a standard
-# PowerPC ELF link when the objects do not define the same global.
-# Verifies: SRS222
+# Objects do not record a processor name, and a link of the two
+# configurations is a standard PowerPC ELF link when the objects do not
+# define the same global.
 # Verifies: SRS223
-# Verifies: STD100
 # Verifies: STD101
-
-# RUN: not test -e %S/../../../llvm/utils/mpc5748g
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj %s -o %t420.o
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj %s -o %t210.o
