@@ -108,13 +108,28 @@ def FeatureEFPMulAdd : SubtargetFeature<"efp-madd", "HasEFPMulAdd", "true",
 def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
                                         "Enable Embedded Floating-Point APU 2 instructions",
                                         [FeatureSPFP, FeatureEFPMulAdd]>;
-// SPE2, the SPE 2.1 of the e200z760n3 (e200z7 RM ch. 6): the SPE 1.1
-// instructions plus the byte and doubleword forms, dot products, modify-form
-// loads and stores and the rest of SPE2PIM 3.7.1 (PPCInstrSPE2.td). NXP GCC
-// spells it -mspe2.
+// SPE version 2.1 of the e200z760 (e200z760RM, Rev. 2, chapter 6, printed
+// page 6-1, PDF page 274): the SPE 1.1 instructions plus the byte and
+// doubleword forms, dot products, modify-form loads and stores and the rest
+// of SPE2PIM 3.7.1 (PPCInstrSPE2.td). NXP GCC spells it -mspe2. The
+// e200z759n3 implements SPE 1.1 and does not set this feature
+// (e200z759n3CRM, Rev. 2, chapter 6, printed page 261, PDF page 259). The
+// e200z4 family model is not that core.
+// Implements: SRS215
+// Implements: SRS216
 def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
                                    "Enable SPE2 instructions",
                                    [FeatureSPE]>;
+// Thirty-two 64-bit general-purpose registers. Integer instructions use the
+// low 32 bits. e200z760RM, Rev. 2, printed page 2-4 (PDF page 63) and printed
+// page 6-2 (PDF page 275). e200z759n3CRM, Rev. 2, printed page 24 (PDF page
+// 22) and printed page 33 (PDF page 31). This is not the 64-bit PowerPC
+// target (Feature64Bit): the machine stays 32-bit. The e200z4 family model
+// does not set this feature.
+// Implements: SRS215
+// Implements: SRS216
+def FeatureGPR64File : SubtargetFeature<"gpr64", "HasGPR64File", "true",
+                         "Thirty-two 64-bit general-purpose registers">;
 // The embedded floating point of the MPC57xx e200z4 cores, which have 32-bit
 // GPRs and no SPE APU: the scalar single-precision efs* instructions of EFPU2
 // only, without brinc, the SPE vector (ev*) instructions or efd* (AN4802,
