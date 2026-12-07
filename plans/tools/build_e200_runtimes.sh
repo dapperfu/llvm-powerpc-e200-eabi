@@ -22,7 +22,10 @@ RUNTIMES=$BUILD/lib/clang-runtimes
 TRIPLE=powerpc-unknown-eabi
 
 # variant  cpu  vle  float ABI (the core's default: e200z1 has no FPU). The
-# e200z4251n3 (MPC5744P) is VLE only, so -mcpu implies -mvle there.
+# e200z4251n3 (MPC5744P) is VLE only, so -mcpu implies -mvle there. The
+# e200z760 and the e200z759n3 implement the VLE category (e200z760RM printed
+# page 1-2, PDF page 45; e200z759n3CRM printed pages 23-24, PDF pages 21-22),
+# so -mcpu implies -mvle. The name e200z7 is not a variant.
 VARIANTS="
 e200z1      e200z1 no  soft
 e200z1-vle  e200z1 yes soft
@@ -32,8 +35,8 @@ e200z4      e200z4 no  hard
 e200z4-vle  e200z4 yes hard
 e200z4251n3 e200z4251n3 yes hard
 e200z6      e200z6 no  hard
-e200z7      e200z7 no  hard
-e200z7-vle  e200z7 yes hard
+e200z759n3  e200z759n3 yes hard
+e200z760    e200z760 yes hard
 "
 
 mkdir -p "$WORK" "$RUNTIMES"
