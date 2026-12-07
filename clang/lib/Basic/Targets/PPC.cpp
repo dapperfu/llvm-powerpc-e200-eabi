@@ -428,11 +428,15 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // e200z760 and e200z759n3 both begin with the six characters e200z7. That
   // prefix is the family macro, not these cores (e200z760RM cover, PDF page
   // 1; e200z759n3CRM chapter 1, printed page 23, PDF page 21).
+  // e200z425n3 begins with the six characters e200z4. That prefix is the
+  // family macro, not the MPC5743R core (AN4658, as recorded in SSS001).
   // Implements: SRS213
   // Implements: SRS214
   // Implements: SRS217
+  // Implements: IRS049
   if ((ArchDefs & ArchDefineE200) && CPU != "e200z4204n3" &&
-      CPU != "e200z210n3" && CPU != "e200z760" && CPU != "e200z759n3")
+      CPU != "e200z210n3" && CPU != "e200z760" && CPU != "e200z759n3" &&
+      CPU != "e200z425n3")
     Builder.defineMacro("__PPC" + StringRef(CPU).take_front(6).upper() + "__");
   if (ArchDefs & ArchDefineFuture)
     Builder.defineMacro("_ARCH_PWR_FUTURE");
@@ -586,11 +590,13 @@ static bool ppcUserFeaturesCheck(DiagnosticsEngine &Diags,
   return !Found;
 }
 
-/// Reject an option that contradicts the e200z4251n3 processor model: the
-/// core is VLE only, and an option may not enable a hardware feature that the
-/// processor model does not imply (MPC5744P RM, Rev. 6, ch. 14 and 15).
-/// Options that select code generation choices rather than hardware stay
-/// allowed.
+/// Reject an option that contradicts a VLE-only scalar embedded-floating-point
+/// processor. The e200z4251n3 is that core of the MPC5744P (MPC5744P RM,
+/// Rev. 6, ch. 14 and 15). The e200z425n3 is that core of the MPC5743R
+/// (AN4658, as recorded in SSS001; SSS047). Each check uses that processor's
+/// own feature set. An option may not enable a hardware feature the model
+/// does not imply, and it may not disable VLE. Options that select code
+/// generation choices rather than hardware stay allowed.
 ///
 /// \param Diags      receives the error.
 /// \param Triple     the target triple; a 64-bit one is rejected.
@@ -600,12 +606,16 @@ static bool ppcUserFeaturesCheck(DiagnosticsEngine &Diags,
 /// \return false after reporting an error, true otherwise.
 // Implements: SRS007
 // Implements: SRS107
+// Implements: SRS182
+// Implements: IRS048
 static bool
 e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
                          StringRef CPU, const llvm::StringMap<bool> &Defaults,
                          const std::vector<std::string> &FeaturesVec) {
-  if (llvm::PPC::normalizeCPUName(CPU) != "e200z4251n3")
+  StringRef Canon = llvm::PPC::normalizeCPUName(CPU);
+  if (Canon != "e200z4251n3" && Canon != "e200z425n3")
     return true;
+  CPU = Canon;
   // The core has 32-bit general-purpose registers only.
   if (Triple.isArch64Bit()) {
     Diags.Report(diag::err_opt_not_valid_on_target) << ("-mcpu=" + CPU).str();

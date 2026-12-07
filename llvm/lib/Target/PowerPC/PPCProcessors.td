@@ -123,6 +123,18 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                    FeatureOnlyScalarEFP, FeaturePartwordAtomic, FeatureDNH,
                    FeatureVolatileContext, FeatureVLESC, FeatureMPU,
                    FeatureDecoratedCacheBypass]>;
+// The e200z425n3 of the MPC5743R. AN4658, Rev. 2.0, as recorded in SSS001,
+// identifies that core as VLE only, with no Book E encodings and no SPE, and
+// with the LSP extension. reference/MPC5748G.md section 5 records the same
+// core as 32-bit, dual-issue, and scalar embedded floating point. LSP
+// encodings are unpublished (SSS054), so they are not enabled. The time base
+// is not a feature SSS047 allows this core to generate. This is not the
+// e200z4251n3 and not the e200z4 family model. The pipeline cost model waits
+// on MPC5746RRM.
+// Implements: SRS180
+def : ProcessorModel<"e200z425n3", NoSchedModel,
+                  [DirectiveE200, FeatureVLE, FeatureEFPU2,
+                   FeatureOnlyScalarEFP]>;
 // MPC5748G Core 0 and Core 1 (AN4802 Rev. 0, Table 2 and Table 3; MPC5748GDS
 // Rev. 6, Features and Figure 1). Dual issue, 32-bit GPRs, VLE, no Book E,
 // no signal processing, scalar single-precision floating point. No instruction

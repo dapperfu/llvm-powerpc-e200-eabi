@@ -187,7 +187,7 @@ public:
                         ArchDefinePwr6 | ArchDefinePwr5x | ArchDefinePwr5 |
                         ArchDefinePwr4 | ArchDefinePpcgr | ArchDefinePpcsq)
               .Cases({"8548", "e500"}, ArchDefineE500)
-              .Cases({"e200z1", "e200z3", "e200z4", "e200z4251n3",
+              .Cases({"e200z1", "e200z3", "e200z4", "e200z4251n3", "e200z425n3",
                       "e200z4204n3", "e200z210n3", "e200z759n3", "e200z760",
                       "e200z6"},
                      ArchDefineE200)
