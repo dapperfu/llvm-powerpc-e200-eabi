@@ -1,40 +1,28 @@
-# The two MPC5748G configurations are not linked together.
-# A build with no full core name produces no image.
-# Verifies: SRS208
-# Verifies: SRS210
-# Verifies: STD086
-# Verifies: STD088
+# The toolchain ships no MPC5748G image description. Objects do not record
+# a processor name, and a link of the two configurations is a standard
+# PowerPC ELF link when the objects do not define the same global.
+# Verifies: SRS222
+# Verifies: SRS223
+# Verifies: STD100
+# Verifies: STD101
+
+# RUN: not test -e %S/../../../llvm/utils/mpc5748g
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj %s -o %t420.o
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj %s -o %t210.o
-# RUN: ld.lld -m elf32ppc -e _start %t420.o -o %t420
-# RUN: not ld.lld -m elf32ppc -e _start %t420.o %t210.o -o %t.mix
-# RUN: not test -f %t.mix
+# RUN: llvm-readobj -S %t420.o | FileCheck %s --check-prefix=NOCPU
+# RUN: llvm-readobj -S %t210.o | FileCheck %s --check-prefix=NOCPU
+# NOCPU-NOT: .e200.cpu
 
-# RUN: rm -rf %t && mkdir %t
-# RUN: not make -f %S/../../../llvm/utils/mpc5748g/image.mk -C %t image
-# RUN: not test -f %t/image.elf
-# RUN: not make -f %S/../../../llvm/utils/mpc5748g/image.mk -C %t E200_CPU= image
-# RUN: not test -f %t/image.elf
-# RUN: not make -f %S/../../../llvm/utils/mpc5748g/image.mk -C %t E200_CPU=e200z4 image
-# RUN: not test -f %t/image.elf
-# RUN: make -f %S/../../../llvm/utils/mpc5748g/image.mk -C %t E200_CPU=e200z4204n3 MC=llvm-mc LD=ld.lld image
-# RUN: test -f %t/image.elf
-# RUN: rm -f %t/image.elf %t/start.o
-# RUN: make -f %S/../../../llvm/utils/mpc5748g/image.mk -C %t E200_CPU=e200z210n3 MC=llvm-mc LD=ld.lld image
-# RUN: test -f %t/image.elf
-
-# RUN: not cmake -S %S/../../../llvm/utils/mpc5748g -B %t/unset
-# RUN: not cmake -S %S/../../../llvm/utils/mpc5748g -B %t/empty -DE200_CPU=
-# RUN: not cmake -S %S/../../../llvm/utils/mpc5748g -B %t/z4 -DE200_CPU=e200z4 -DMC=llvm-mc -DLD=ld.lld
-# RUN: not test -f %t/z4/image.elf
-# RUN: cmake -S %S/../../../llvm/utils/mpc5748g -B %t/ok -DE200_CPU=e200z4204n3 -DMC=llvm-mc -DLD=ld.lld
-# RUN: cmake --build %t/ok
-# RUN: test -f %t/ok/image.elf
-# RUN: cmake -S %S/../../../llvm/utils/mpc5748g -B %t/ok2 -DE200_CPU=e200z210n3 -DMC=llvm-mc -DLD=ld.lld
-# RUN: cmake --build %t/ok2
-# RUN: test -f %t/ok2/image.elf
+# RUN: echo '.text; .globl core_z4; core_z4: se_blr' | llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj -o %t.z4.o
+# RUN: echo '.text; .globl core_z2; core_z2: se_blr' | llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj -o %t.z2.o
+# RUN: ld.lld -m elf32ppc -e core_z4 %t.z4.o %t.z2.o -o %t.mix
+# RUN: test -f %t.mix
 
 	.text
-	.globl _start
-_start:
+	.globl from_z4
+from_z4:
+	se_blr
+	.globl from_z2
+from_z2:
+	se_blr

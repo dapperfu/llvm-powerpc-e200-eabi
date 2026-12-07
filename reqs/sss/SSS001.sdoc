@@ -581,6 +581,32 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SSS063
 
+[REQUIREMENT]
+UID: SSS071
+TITLE: The toolchain does not describe an MPC5748G image
+STATEMENT: >>>
+The toolchain SHALL NOT select a processor for the name e200z4, e200z2, e200z420, e200z210, e200Z4, e200Z2 or mpc5748g, and SHALL NOT treat any of those names as an alias of the e200z4204n3, the e200z210n3, the e200z4251n3 or the e200z425n3. The toolchain SHALL NOT provide a Make description or a CMake description of an MPC5748G image, and SHALL NOT require a toolchain build variable to name that image's processor. The baseline processor named e200z4 SHALL keep the meaning the baseline LLVM release gives it and SHALL NOT be rewritten into an MPC57xx core. The aliases ``-mcpu=mpc5744p`` and ``-mcpu=mpc5743r`` SHALL remain, because each names exactly one main application core.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each rejected spelling fails on the driver and on the standalone tools, with no output file. The toolchain contains no Make or CMake description of an MPC5748G image. ``-mcpu=mpc5744p`` and ``-mcpu=mpc5743r`` still select the cores IRS002 and IRS047 name. The baseline e200z4 output is unchanged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS064
+
+[REQUIREMENT]
+UID: SSS072
+TITLE: A link does not record which MPC5748G configuration an object used
+STATEMENT: >>>
+The toolchain SHALL NOT record an MPC5748G processor name in a relocatable object in order to reject a later link, and SHALL NOT reject a link because one object was built for e200z4204n3 and another for e200z210n3. Each link SHALL be a standard PowerPC ELF link of the objects the user passes. The addition of the MPC5748G processors SHALL NOT change the behaviour of the toolchain for the MPC5744P, for the MPC5743R or for any processor of the baseline LLVM release.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: An object built for either processor has no processor-name note. A link of the two objects that do not define the same global writes an output file. Recorded outputs for the e200z4251n3, the e200z425n3 and a baseline processor match the outputs from before the MPC5748G processors were added.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS066
+
 [[/SECTION]]
 
 [[SECTION]]

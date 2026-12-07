@@ -16,6 +16,8 @@
 # Verifies: STD089
 # Verifies: STD098
 # Verifies: STD099
+# Verifies: SRS223
+# Verifies: STD101
 
 # RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=help < /dev/null 2>&1 \
 # RUN:   | FileCheck %s --check-prefix=HELP
@@ -23,12 +25,12 @@
 # HELP-DAG: e200z210n3
 # HELP-DAG: {{ e200z4 - Select the e200z4 processor}}
 
-# A label is accepted. The object records the processor.
+# A label is accepted. The object does not record the processor.
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj %s -o %t420.o
-# RUN: llvm-readobj -S %t420.o | FileCheck %s --check-prefix=SEC
+# RUN: llvm-readobj -S %t420.o | FileCheck %s --check-prefix=NOCPU
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj %s -o %t210.o
-# RUN: llvm-readobj -S %t210.o | FileCheck %s --check-prefix=SEC
-# SEC: Name: .e200.cpu
+# RUN: llvm-readobj -S %t210.o | FileCheck %s --check-prefix=NOCPU
+# NOCPU-NOT: .e200.cpu
 
 # VLE integer instructions assemble and disassemble for both cores.
 # RUN: llvm-objdump -d --mcpu=e200z4204n3 --no-show-raw-insn %t420.o | FileCheck %s --check-prefix=DIS

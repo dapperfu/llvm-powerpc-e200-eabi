@@ -15,16 +15,11 @@
 
 #include "llvm/MC/MCELFStreamer.h"
 #include <memory>
-#include <string>
 
 namespace llvm {
 
 class MCAsmBackend;
 
-/// The processor createPPCMCSubtargetInfo just built. One compilation uses
-/// one CPU. Implements: SRS210
-void ppcNoteELFCPU(StringRef CPU);
-StringRef ppcCurrentELFCPU();
 class MCCodeEmitter;
 class MCContext;
 class MCSubtargetInfo;
@@ -37,8 +32,6 @@ class PPCELFStreamer : public MCELFStreamer {
   SMLoc LastLabelLoc;
   // Set once a VLE instruction has been emitted.
   bool HasVLECode = false;
-  // Processor name of this object, when it is an MPC5748G configuration.
-  std::string ELFCPU;
 
 public:
   PPCELFStreamer(MCContext &Context, std::unique_ptr<MCAsmBackend> MAB,
@@ -47,17 +40,12 @@ public:
 
   void emitInstruction(const MCInst &Inst, const MCSubtargetInfo &STI) override;
 
-  /// Remember the processor so finish() can record it in the object.
-  /// Implements: SRS210
-  void setELFCPU(StringRef CPU) { ELFCPU = CPU.str(); }
-
   // EmitLabel updates LastLabel and LastLabelLoc when a new label is emitted.
   void emitLabel(MCSymbol *Symbol, SMLoc Loc = SMLoc()) override;
 
   // Emit the .PPC.EMB.apuinfo section if any VLE code was emitted.
   // Implements: SRS043
   void emitAPUInfo();
-  void emitCPURecord();
 
 private:
   void emitPrefixedInstruction(const MCInst &Inst, const MCSubtargetInfo &STI);

@@ -68,7 +68,7 @@ lld/ELF/Config.h	required	SRS129,SRS119	Linker state for the small data areas an
 lld/ELF/Driver.cpp	required	SRS129	Creates the merged APU information section.	
 lld/ELF/OutputSections.cpp	required	SRS120,SRS124	Fills gaps in VLE code with a defined instruction and propagates the VLE flag.	
 lld/ELF/Target.h	required	SRS129,SRS119	Declares the PowerPC small data and APU information entry points.	
-lld/ELF/Writer.cpp	required	SRS119,IRS026,SRS120,SRS121,SRS210	Defines _SDA_BASE_ and _SDA2_BASE_ and keeps VLE code in VLE-flagged segments.	
+lld/ELF/Writer.cpp	required	SRS119,IRS026,SRS120,SRS121,SRS222,SRS223	Defines _SDA_BASE_ and _SDA2_BASE_ and keeps VLE code in VLE-flagged segments. A link of the two MPC5748G processors is a standard PowerPC ELF link, and the toolchain ships no image description for that part.	
 lld/test/ELF/ppc32-apuinfo.s	required	SRS129,IRS024	Regression test for: APU information merging; APU information section.	
 lld/test/ELF/ppc32-sda.s	required	SRS119,IRS026	Regression test for: Small data areas; Small data base symbols.	
 lld/test/ELF/ppc32-vle-fill.s	required	SRS124	Regression test for: Defined fill.	
@@ -86,8 +86,8 @@ llvm/lib/Target/PowerPC/CMakeLists.txt	required	SRS151	Adds the VLE code generat
 llvm/lib/Target/PowerPC/Disassembler/PPCDisassembler.cpp	required	SRS049,SRS050,SRS051,SRS052	Decodes 16-bit and 32-bit VLE instructions and selects their length from the primary opcode.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCAsmBackend.cpp	required	SRS038,SRS040,SRS036	Applies VLE fixups, pads VLE code with VLE no-operations and relaxes VLE branches.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFObjectWriter.cpp	required	SRS045,IRS022	Maps each VLE fixup and modifier to its PPC32ABI-EMB relocation type.	
-llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.cpp	required	SRS043,IRS024,SRS042,SRS210	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
-llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.h	required	SRS043,SRS210	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.cpp	required	SRS043,IRS024,SRS042	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.h	required	SRS043	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCFixupKinds.h	required	SRS045	Declares the fixup kinds of the VLE instruction fields.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.cpp	required	SRS054,IRS013,SRS055	Prints VLE instructions, their simplified mnemonics and branch targets.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.h	required	SRS055,SRS054	Prints VLE instructions, their simplified mnemonics and branch targets.	
@@ -95,7 +95,7 @@ llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.cpp	required	SRS037,IRS015	Def
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.h	required	SRS037	Defines the operand modifiers accepted on VLE instruction fields.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.cpp	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.h	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
-llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.cpp	required	SRS021,SRS035,SRS207,SRS209,IRS054,IRS057,IRS058,IRS059,SRS213,SRS217	Restricts VLE code to VLE instructions and the Book E instructions shared with VLE.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.cpp	required	SRS021,SRS035,SRS207,SRS209,IRS054,IRS057,IRS058,IRS059,SRS213,SRS217,SRS223	Restricts VLE code to VLE instructions and the Book E instructions shared with VLE. The object writer does not record an MPC5748G processor name.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.h	required	SRS021,SRS035	Restricts VLE code to VLE instructions and the Book E instructions shared with VLE.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCVLESharedInstrs.def	required	SRS021	Table of the Book E instructions that VLEPEM lists as shared with VLE.	SRS175, SSS054: its SPE2 encodings come from a black-box probe of the NXP assembler, not from an applicable document
 llvm/lib/Target/PowerPC/PPC.h	required	SRS097	Declares the VLE code generation passes.	
@@ -259,6 +259,7 @@ llvm/test/tools/llvm-readobj/ELF/segment-ppc-vle-flag.test	required	SRS143,IRS02
 llvm/test/tools/obj2yaml/ELF/ppc-vle-flags.yaml	required	SRS143	Regression test for: Object and image inspection.	
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051	Disassembles sections that carry the VLE flag as VLE.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
+plans/mpc5748g-independent-cores.md	document	SSS071,SSS072	Records that each MPC5748G core is one compiler invocation and that the application build owns the image.	
 plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138	Builds the runtime library variants for the processor with the toolchain itself.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 plans/tools/e200_image_check.py	tooling	IRS043,IRS040	Checks that every instruction of an image is implemented by the core and that the boot header is in place.	SSS038: has modes that compare against images built by NXP GCC
 plans/tools/e200_image_example/link.ld	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
@@ -304,15 +305,12 @@ docs/fork-vs-mainline.html	document	SSS040	Comparison of this fork with mainline
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 human.md	document	SSS040	Empty file reserved for human commentary.	No requirement asks for this file. It is empty and is not a requirement carrier.
 lldb/tools/driver/CMakeLists.txt	tooling	SSS040	Drops -static from the lldb driver link when LLVM_BUILD_STATIC is set, so the driver can link the shared liblldb.	No requirement asks for this host-build workaround.
-llvm/utils/mpc5748g/CMakeLists.txt	required	SRS208	CMake description that accepts only e200z4204n3 or e200z210n3 for an MPC5748G image.	
-llvm/utils/mpc5748g/image.mk	required	SRS208	Make description that accepts only e200z4204n3 or e200z210n3 for an MPC5748G image.	
-llvm/utils/mpc5748g/start.S	required	SRS208	MPC5748G image containing one VLE return, assembled for e200z4204n3 or e200z210n3.	
 clang/test/Driver/ppc-mpc5748g.c	required	IRS052,IRS053,IRS054,SRS207,SRS221,STD085,STD089,STD097	Driver test for the two MPC5748G core names, hard float on Core 2, and rejected spellings.	STD097 also requires e200z760 and e200z759n3 in the processor list; this file does not select those cores yet
 clang/test/Preprocessor/ppc-mpc5748g.c	required	IRS055,IRS056,STD084	Checks the predefined macros of the e200z4204n3 and the e200z210n3.	
-llvm/test/MC/PowerPC/mpc5748g.s	required	SRS203,SRS204,SRS207,SRS209,SRS211,SRS220,SRS221,IRS054,STD081,STD082,STD083,STD085,STD089,STD098,STD099	Assembler and tool test for both MPC5748G cores, rejected names, and the unchanged e200z4 model.	
+llvm/test/MC/PowerPC/mpc5748g.s	required	SRS203,SRS204,SRS207,SRS209,SRS211,SRS220,SRS221,IRS054,STD081,STD082,STD083,STD085,STD089,STD098,STD099,SRS223,STD101	Assembler and tool test for both MPC5748G cores, rejected names, the unchanged e200z4 model, and the absence of a processor-name note.	
 llvm/test/CodeGen/PowerPC/mpc5748g.ll	required	SRS220,SRS221,STD098,STD099	Code generator emits VLE for both MPC5748G cores, scalar efsadd on e200z4204n3, and a soft-float call on e200z210n3.	
 llvm/test/CodeGen/PowerPC/mpc5748g-empty.ll	required	STD081	Empty module that names an MPC5748G core and emits no instruction.	
-lld/test/ELF/ppc-mpc5748g.s	required	SRS208,SRS210,STD086,STD088	Linker rejects a mix of the two MPC5748G cores, and Make and CMake require a full core name.	
+lld/test/ELF/ppc-mpc5748g.s	required	SRS222,SRS223,STD100,STD101	The toolchain image directory is absent, objects carry no processor-name note, and a link of the two MPC5748G cores writes an output file.	
 .ci/monolithic-linux.sh	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 clang/docs/LanguageExtensions.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 clang/lib/CIR/CodeGen/CIRGenStmtOpenMP.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
@@ -1227,3 +1225,33 @@ openmp/device/include/DeviceTypes.h	build-dependency	SSS037	Differs from the pin
 openmp/device/src/Tasking.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 reference/e200z6RM-0.pdf	document	SSS040	e200z6 PowerPC Core Reference Manual, Rev. 0, stored in reference/.	No requirement names this manual as an authority.
 utils/bazel/llvm-project-overlay/lld/test/BUILD.bazel	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/lib/Sema/SemaExpr.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/lib/StaticAnalyzer/Checkers/CallAndMessageChecker.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/lib/StaticAnalyzer/Checkers/GenericTaintChecker.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/lib/StaticAnalyzer/Checkers/LocalizationChecker.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/lib/StaticAnalyzer/Checkers/SmartPtrModeling.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/lib/StaticAnalyzer/Checkers/cert/InvalidPtrChecker.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/test/CodeGenCUDA/host-used-device-var.cu	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+lld/test/ELF/riscv-pcrel-hilo-error-sections.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+lld/test/ELF/riscv-pcrel-hilo-error.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+lldb/unittests/Host/SocketTest.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/include/llvm/Target/GlobalISel/Combine.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/AMDGPU/AsmParser/AMDGPUAsmParser.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/RISCV/RISCVFrameLowering.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/RISCV/RISCVFrameLowering.h	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Transforms/Scalar/CallSiteSplitting.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Transforms/Utils/ScalarEvolutionExpander.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/CodeGen/AMDGPU/GlobalISel/combine-inttoptr-ptrtoint.mir	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/CodeGen/RISCV/rvv/callee-saved-regs.ll	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/CodeGen/RISCV/rvv/interrupt-attr-nocall.ll	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/CodeGen/RISCV/rvv/rvv-cfi-info.ll	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/Transforms/CallSiteSplitting/bad-attribute-call-before-call.ll	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/Transforms/IndVarSimplify/exit-value-nowrap-flags-predicated-exits.ll	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+mlir/include/mlir/IR/BuiltinTypeInterfaces.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+mlir/include/mlir/IR/BuiltinTypes.h	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+mlir/include/mlir/IR/BuiltinTypes.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+mlir/lib/AsmParser/Parser.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+mlir/test/Dialect/Tensor/invalid.mlir	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+mlir/test/IR/invalid.mlir	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+mlir/test/IR/print-unsafe-null-operand.mlir	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+mlir/unittests/IR/OperationSupportTest.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification

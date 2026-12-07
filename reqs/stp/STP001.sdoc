@@ -171,6 +171,25 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SSS069
 
+[REQUIREMENT]
+UID: STP024
+TITLE: MPC5748G cores stay in the suite without a toolchain image
+STATEMENT: >>>
+The test suite SHALL cover the e200z4204n3 and the e200z210n3 as separate processors, SHALL include a negative test for each name SSS071 rejects, SHALL include a negative test for each part and module SSS065 excludes, and SHALL NOT require a Make variable or a CMake cache variable to name an MPC5748G image. The suite SHALL include STD100 and STD101.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: The traceability matrix maps those tests to SSS071, SSS065 and SSS072, and maps STD100 and STD101 to SRS222 and SRS223.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: STP022
+- TYPE: Parent
+  VALUE: SSS071
+- TYPE: Parent
+  VALUE: SSS065
+- TYPE: Parent
+  VALUE: SSS072
+
 [[/SECTION]]
 
 [[SECTION]]

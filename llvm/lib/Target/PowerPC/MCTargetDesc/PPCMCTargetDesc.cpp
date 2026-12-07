@@ -283,7 +283,6 @@ static MCSubtargetInfo *createPPCMCSubtargetInfo(const Triple &TT,
   // Implements: SRS213
   // Implements: IRS057
   CPU = PPC::exactE200z760Spelling(CPU);
-  ppcNoteELFCPU(CPU);
 
   // Set some default feature to MC layer.
   std::string FullFS = std::string(FS);
@@ -444,8 +443,8 @@ public:
     // be reused without issues.
     UpdateOther.clear();
 
-    static_cast<PPCELFStreamer &>(Streamer).setELFCPU(ppcCurrentELFCPU());
-    static_cast<PPCELFStreamer &>(Streamer).emitCPURecord();
+    // The object writer does not record an MPC5748G processor name.
+    // Implements: SRS223
     static_cast<PPCELFStreamer &>(Streamer).emitAPUInfo();
   }
 

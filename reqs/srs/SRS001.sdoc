@@ -457,6 +457,36 @@ RELATIONS:
   VALUE: SSS070
 
 [REQUIREMENT]
+UID: SRS222
+TITLE: No toolchain image description for the MPC5748G
+STATEMENT: >>>
+The software SHALL NOT contain a Make description or a CMake description of an MPC5748G image, and SHALL NOT require a toolchain build variable to name that image's processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The directory llvm/utils/mpc5748g is absent, and no test runs a Make or CMake description from that directory.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS208
+- TYPE: Parent
+  VALUE: SSS071
+
+[REQUIREMENT]
+UID: SRS223
+TITLE: Objects and links do not carry an MPC5748G processor identity
+STATEMENT: >>>
+The object writer SHALL NOT emit a section named .e200.cpu. The linker SHALL NOT reject a link because one relocatable object was built for e200z4204n3 and another for e200z210n3.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Neither object contains .e200.cpu. A link of two such objects that do not define the same global writes an output file.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS210
+- TYPE: Parent
+  VALUE: SSS072
+
+[REQUIREMENT]
 UID: SRS207
 TITLE: Family names are rejected
 STATEMENT: >>>

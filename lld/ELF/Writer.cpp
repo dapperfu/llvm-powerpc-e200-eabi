@@ -69,8 +69,6 @@ private:
   void checkExecuteOnly();
   void checkExecuteOnlyReport();
   void checkPPCVLE();
-  // Implements: SRS210
-  void checkMPC5748GCPU();
   void setReservedSymbolSections();
 
   SmallVector<std::unique_ptr<PhdrEntry>, 0> createPhdrs();
@@ -316,7 +314,11 @@ template <class ELFT> void Writer<ELFT>::run() {
   checkExecuteOnly();
   checkExecuteOnlyReport();
   checkPPCVLE();
-  checkMPC5748GCPU();
+  // The toolchain ships no Make or CMake description of an MPC5748G image,
+  // and this writer does not reject a link of an e200z4204n3 object with an
+  // e200z210n3 object. Each link is a standard PowerPC ELF link.
+  // Implements: SRS222
+  // Implements: SRS223
 
   // If --compressed-debug-sections is specified, compress .debug_* sections.
   // Do it right now because it changes the size of output sections.
@@ -2341,38 +2343,6 @@ template <class ELFT> void Writer<ELFT>::checkPPCVLE() {
         osec->size != 0)
       Err(ctx) << "cannot place Book E code in " << osec->name
                << " into a PF_PPC_VLE segment";
-}
-
-// The two MPC5748G configurations do not share an instruction set
-// (reference/MPC5748G.md). An object records its processor in .e200.cpu.
-// Implements: SRS210
-template <class ELFT> void Writer<ELFT>::checkMPC5748GCPU() {
-  if (ctx.arg.emachine != EM_PPC)
-    return;
-  StringRef Seen;
-  const InputFile *SeenFile = nullptr;
-  for (ELFFileBase *File : ctx.objectFiles) {
-    for (InputSectionBase *Sec : File->getSections()) {
-      if (!Sec || Sec->name != ".e200.cpu")
-        continue;
-      auto *ISec = dyn_cast<InputSection>(Sec);
-      if (!ISec)
-        continue;
-      StringRef Name = toStringRef(ISec->content()).split('\0').first;
-      if (Name != "e200z4204n3" && Name != "e200z210n3")
-        continue;
-      if (Seen.empty()) {
-        Seen = Name;
-        SeenFile = File;
-        continue;
-      }
-      if (Seen != Name) {
-        Err(ctx) << "cannot link MPC5748G processor " << Seen << " from "
-                 << SeenFile << " with " << Name << " from " << File;
-        return;
-      }
-    }
-  }
 }
 
 // The linker is expected to define SECNAME_start and SECNAME_end

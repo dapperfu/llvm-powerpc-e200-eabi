@@ -18,7 +18,6 @@
 //===----------------------------------------------------------------------===//
 
 #include "PPCELFStreamer.h"
-#include <cstring>
 #include "PPCMCAsmInfo.h"
 #include "PPCMCCodeEmitter.h"
 #include "PPCMCTargetDesc.h"
@@ -35,40 +34,12 @@
 
 using namespace llvm;
 
-// A fixed buffer: a std::string here would need a global destructor, which
-// this library builds with -Werror=global-constructors.
-static char PPCNotedELFCPU[32];
-
-void llvm::ppcNoteELFCPU(StringRef CPU) {
-  size_t N = CPU.size();
-  if (N >= sizeof(PPCNotedELFCPU))
-    N = sizeof(PPCNotedELFCPU) - 1;
-  memcpy(PPCNotedELFCPU, CPU.data(), N);
-  PPCNotedELFCPU[N] = '\0';
-}
-
-StringRef llvm::ppcCurrentELFCPU() { return PPCNotedELFCPU; }
-
 PPCELFStreamer::PPCELFStreamer(MCContext &Context,
                                std::unique_ptr<MCAsmBackend> MAB,
                                std::unique_ptr<MCObjectWriter> OW,
                                std::unique_ptr<MCCodeEmitter> Emitter)
     : MCELFStreamer(Context, std::move(MAB), std::move(OW), std::move(Emitter)),
       LastLabel(nullptr) {}
-
-// Record which MPC5748G configuration this object was built for, so the
-// linker can reject a mix of e200z4204n3 and e200z210n3.
-// Implements: SRS210
-void PPCELFStreamer::emitCPURecord() {
-  if (ELFCPU != "e200z4204n3" && ELFCPU != "e200z210n3")
-    return;
-  MCSection *Sec = getContext().getELFSection(".e200.cpu", ELF::SHT_NOTE, 0);
-  pushSection();
-  switchSection(Sec);
-  emitBytes(ELFCPU);
-  emitIntValue(0, 1);
-  popSection();
-}
 
 // Emit the .PPC.EMB.apuinfo note section (VLEPIM Rev. 1, 2.2.1): an SHT_NOTE
 // section with no flags holding a note named "APUinfo" of type 2, whose words

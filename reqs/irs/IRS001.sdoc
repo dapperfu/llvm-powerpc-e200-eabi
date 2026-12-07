@@ -23,7 +23,7 @@ TITLE: 1.2 System overview
 
 [TEXT]
 STATEMENT: >>>
-The toolchain translates C, C++ and assembly language source into executable images for the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G. The MPC5744P and MPC5743R cores execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Make and CMake are interfaces of this specification: each build of an MPC5748G image names the full core. Its interfaces are those through which users, build systems, other tools, debuggers and the processor itself meet its inputs and outputs. Further devices are added only as SSS044 requires. SSS067 adds the e200z760 and the e200z759n3 as required processors. Their authorities are reference/e200z760RM.pdf and reference/e200z759CRM-2.pdf. SSS067 names no microcontroller.
+The toolchain translates C, C++ and assembly language source into executable images for the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G. The MPC5744P and MPC5743R cores execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. The application build names e200z4204n3 or e200z210n3 for each executable. The toolchain does not provide a Make or CMake description of an MPC5748G image. Its interfaces are those through which users, build systems, other tools, debuggers and the processor itself meet its inputs and outputs. Further devices are added only as SSS044 requires. SSS067 adds the e200z760 and the e200z759n3 as required processors. Their authorities are reference/e200z760RM.pdf and reference/e200z759CRM-2.pdf. SSS067 names no microcontroller.
 <<<
 
 [[/SECTION]]
@@ -69,7 +69,6 @@ The software has these external interfaces.
 - Debug information interface: between the toolchain and debuggers.
 - Linker script and image interface: between the user, the linker and device programming tools.
 - Hardware interface: between generated code and the e200z4251n3 core, the e200z425n3 core, the e200z4204n3 configuration and the e200z210n3 configuration.
-- Build description interface: between Make and CMake and the processor selected for an MPC5748G image.
 <<<
 
 [[/SECTION]]

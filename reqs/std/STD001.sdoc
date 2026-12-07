@@ -1670,6 +1670,32 @@ RELATIONS:
   VALUE: SRS210
 
 [REQUIREMENT]
+UID: STD100
+TITLE: The toolchain image description is absent
+STATEMENT: >>>
+The test SHALL NOT run llvm/utils/mpc5748g, and that directory SHALL be absent.
+<<<
+COMMENT: >>>
+Pass criterion: The directory is absent, and the test does not invoke Make or CMake from it. Verifies: SRS222.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS222
+
+[REQUIREMENT]
+UID: STD101
+TITLE: A mixed link is a standard link
+STATEMENT: >>>
+An e200z4204n3 object and an e200z210n3 object SHALL have no .e200.cpu section. Linking two such objects that do not define the same global SHALL write an output file.
+<<<
+COMMENT: >>>
+Pass criterion: llvm-readobj shows no .e200.cpu section in either object, and ld.lld writes the output file. Verifies: SRS223.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS223
+
+[REQUIREMENT]
 UID: STD089
 TITLE: MPC5748G support leaves other processors unchanged
 STATEMENT: >>>
