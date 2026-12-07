@@ -487,6 +487,73 @@ RELATIONS:
   VALUE: SSS072
 
 [REQUIREMENT]
+UID: SRS224
+TITLE: One Make description of the MPC5748G application
+STATEMENT: >>>
+The software SHALL contain one Make description of the MPC5748G application at llvm/utils/mpc5748g/multicore and SHALL NOT contain a CMake description of that application. The software SHALL NOT contain llvm/utils/mpc5748g/image.mk, llvm/utils/mpc5748g/CMakeLists.txt or llvm/utils/mpc5748g/start.S. The description SHALL NOT default the processor to e200z4. An empty processor name or a rejected processor name SHALL produce no executable.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The Makefile exists. Those three files are absent. make with E200_CPU empty or E200_CPU=e200z4 writes no ELF.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS222
+- TYPE: Parent
+  VALUE: SSS073
+
+[REQUIREMENT]
+UID: SRS225
+TITLE: Each core is compiled as its own processor
+STATEMENT: >>>
+The Make description SHALL compile and link the core 0 image and the core 1 image as e200z4204n3 and the core 2 image as e200z210n3. Each of those links SHALL contain only objects built for that image's processor. The description SHALL NOT link an e200z4204n3 object and an e200z210n3 object into one executable.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Core 0 and core 1 contain efsadd. Core 2 calls __addsf3 and does not contain efsadd. No executable is a link of both processors.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS073
+
+[REQUIREMENT]
+UID: SRS226
+TITLE: Code flash and SRAM stay on the data-sheet windows
+STATEMENT: >>>
+The core 0 image SHALL place its code at 0x01000000 for length 0x1C0000 and its private SRAM at 0x40000000 for length 0x3F000. The core 1 image SHALL place its code at 0x011C0000 for length 0x1C0000 and its private SRAM at 0x40040000 for length 0x40000. The core 2 image SHALL place its code at 0x01380000 for length 0x200000 and its private SRAM at 0x40080000 for length 0x40000. The three code windows SHALL NOT overlap, and the three private SRAM windows SHALL NOT overlap. The core 0 image SHALL also place a shared window at 0x4003F000 for length 0x1000, inside the core 0 SRAM of Table 4 and outside the other two private windows.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The section addresses and sizes match those windows, and no load range of one image overlaps another.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS073
+
+[REQUIREMENT]
+UID: SRS227
+TITLE: Each image initialises its own data and the boot core starts the others
+STATEMENT: >>>
+For each image, the load address of .data SHALL fall inside that image's text, and _SDA_BASE_ SHALL be 32768 bytes past the start of that image's .sdata. Before calling that image's entry, the startup SHALL copy initialized data from its load address, SHALL clear BSS, and SHALL set r13 from _SDA_BASE_. The core 0 startup SHALL write the shared window and SHALL write the mode-entry registers that start core 1 at 0x011C0000 and core 2 at 0x01380000 with the run bit set, using key 0x5AF0 and then key 0xA50F. The core 1 image and the core 2 image SHALL NOT write those registers.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each .data load address is inside that image's text. _SDA_BASE_ equals the .sdata address plus 32768. The core 0 image contains 0xFFFB8000, 0x5AF0 and 0xA50F. The other two images do not.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS073
+
+[REQUIREMENT]
+UID: SRS228
+TITLE: One core rebuilds without the other two
+STATEMENT: >>>
+The Make description SHALL rebuild one named core without relinking the other two. The flash file SHALL be the srec_cat merge of the three S-records and SHALL NOT be an ELF file.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: After one core's source changes, only that core's ELF is newer, and flash.srec begins with an S-record character and covers the three text windows and the core 0 header.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS073
+
+[REQUIREMENT]
 UID: SRS207
 TITLE: Family names are rejected
 STATEMENT: >>>
@@ -2881,6 +2948,50 @@ Qualification method: Test. Acceptance: Two images that differ in one instructio
 RELATIONS:
 - TYPE: Parent
   VALUE: SSS062
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 3.2.16 C library
+
+[REQUIREMENT]
+UID: SRS229
+TITLE: C library variants
+STATEMENT: >>>
+The software SHALL build the EWL C99, math, runtime, semihosting and UART console libraries with the toolchain's own compiler for each VLE runtime library variant with hardware floating point, with the processor, VLE and floating-point options of that variant, and SHALL install them in that variant's library directory.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each such variant directory holds the five archives, and every code section in them is VLE code.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS074
+
+[REQUIREMENT]
+UID: SRS230
+TITLE: C library headers by default
+STATEMENT: >>>
+For the PowerPC EABI target the compiler driver SHALL search the installed EWL C headers before its own headers, SHALL define __PPC_EABI__ and SHALL include lib_c99.prefix before each translation unit, unless the default configuration is disabled with --no-default-config.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The compile commands of the C and C++ drivers name the EWL header directory before the compiler's own, define __PPC_EABI__ and include lib_c99.prefix; with --no-default-config they do none of these; a C89 program compiles with all warnings as errors.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS074
+
+[REQUIREMENT]
+UID: SRS231
+TITLE: C library at link
+STATEMENT: >>>
+When the compiler driver links with the default libraries for a variant that has the EWL C library, -lc SHALL link the EWL C99, math and runtime libraries of that variant, and -nostdlib SHALL link none of them.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: A program that calls printf and sqrt links with semihosting as its only library option, taking printf from the variant's libc99.a and sqrt from its libm.a; with -nostdlib neither archive is linked.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS074
 
 [[/SECTION]]
 

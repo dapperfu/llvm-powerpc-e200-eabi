@@ -190,6 +190,21 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SSS072
 
+[REQUIREMENT]
+UID: STP025
+TITLE: Host checks and the hardware flash check
+STATEMENT: >>>
+The test suite SHALL include STD102, STD103, STD104, STD105, STD106 and STD107 as the host checks of the three MPC5748G executables. Programming the combined S-record, or one core's S-record alone, on an MPC5748G SHALL be the hardware part of that qualification.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: The traceability matrix maps STD102 through STD107 to SRS224, SRS225, SRS226, IRS060, SRS227 and SRS228. The hardware procedure is recorded in reference/MPC5748G.md section 9.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: STP024
+- TYPE: Parent
+  VALUE: SSS073
+
 [[/SECTION]]
 
 [[SECTION]]

@@ -260,7 +260,9 @@ llvm/test/tools/obj2yaml/ELF/ppc-vle-flags.yaml	required	SRS143	Regression test 
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051	Disassembles sections that carry the VLE flag as VLE.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
 plans/mpc5748g-independent-cores.md	document	SSS071,SSS072	Records that each MPC5748G core is one compiler invocation and that the application build owns the image.	
-plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138	Builds the runtime library variants for the processor with the toolchain itself.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138,SRS229,SRS231	Builds the runtime library variants for the processor with the toolchain itself, and the EWL C library with its -lc linker script for the VLE variants with hardware floating point.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+plans/tools/check_e200_ewl.sh	required	SRS229,SRS230,SRS231,SRS178	Checks the EWL archives, the compile and link commands of the driver, and a copy of an installed tree at another path; make deb runs it on the staged tree.	
+plans/tools/e200_ewl.cfg	required	SRS230	Default configuration file of clang for its target: the EWL headers before clang's own, __PPC_EABI__ and the C99 configuration prefix.	
 plans/tools/e200_image_check.py	tooling	IRS043,IRS040	Checks that every instruction of an image is implemented by the core and that the boot header is in place.	SSS038: has modes that compare against images built by NXP GCC
 plans/tools/e200_image_example/link.ld	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
 plans/tools/e200_image_example/main.c	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
@@ -270,7 +272,9 @@ plans/tools/e200_isa_audit.py	tooling	SRS026	Compares the defined instruction se
 plans/tools/gen_vle_shared.py	tooling	SRS021	Generates PPCVLESharedInstrs.def from the VLEPEM shared-instruction list.	Its optional second input, plans/spe2-encodings.tsv, is excluded, so a regenerated table lacks the SPE2 rows and the link comment of the committed one
 plans/tools/mpc5744p_access_rules.tsv	tooling	SRS109	Access-width rules of the device registers, read by the image checker.	
 .gitignore	tooling	SRS178	Keeps the package written by make deb out of version control.	
-Makefile	tooling	SRS178	Builds the tools, runtime library variants and headers into one install tree and packages it; restored at the user's request so a .deb can be generated.	SRS178, SRS179: installs under the fixed prefix /opt/e200-toolchain rather than a tree that can be moved, and writes no SHA-256 manifest; its windows-toolchain target refers to the excluded utils/e200-windows
+Makefile	tooling	SRS178,SRS230	Builds the tools, runtime library variants and headers into one install tree and packages it; restored at the user's request so a .deb can be generated. It also installs the EWL configuration file beside clang and checks the C library of the staged tree.	SRS178, SRS179: installs under the fixed prefix /opt/e200-toolchain rather than a tree that can be moved, and writes no SHA-256 manifest; its windows-toolchain target refers to the excluded utils/e200-windows
+.gitmodules	build-dependency	SRS229	Declares the third-party/e200_ewl2 submodule, the EWL sources that the runtime build compiles.	
+third-party/e200_ewl2	build-dependency	SRS229	The EWL C library sources that the runtime build compiles for each VLE variant with hardware floating point.	
 reqs/trace/open_requirements.tsv	tooling	SRS172,SSS040	States for each requirement still without a code or test link how it will be closed, so that no requirement is left open without a record.	
 llvm/lib/TargetParser/PPCTargetParser.cpp	required	IRS002,IRS052,SRS207,IRS047,IRS057,SRS180,SRS213	Maps the MPC5744P device name to its core so that -mcpu=mpc5744p selects the e200z4251n3.	
 clang/test/Driver/ppc-mpc5744p-cpu.c	required	IRS002	Checks that -mcpu=mpc5744p selects the same core and macros as -mcpu=e200z4251n3.	

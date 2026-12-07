@@ -23,7 +23,7 @@ TITLE: 1.2 System overview
 
 [TEXT]
 STATEMENT: >>>
-The system consists of a compiler driver and C/C++ front end, a code generator, an assembler, a disassembler, a linker, a runtime support library and a set of binary utilities. It runs on a development host and produces code for the supported device that the user selects. The toolchain is intended for use in the development of safety-related embedded software; the toolchain itself is therefore an off-line software tool whose output becomes part of the executable code of a safety-related system, and it is specified so that it can be qualified as such a tool.
+The system consists of a compiler driver and C/C++ front end, a code generator, an assembler, a disassembler, a linker, a runtime support library, a C library and a set of binary utilities. It runs on a development host and produces code for the supported device that the user selects. The toolchain is intended for use in the development of safety-related embedded software; the toolchain itself is therefore an off-line software tool whose output becomes part of the executable code of a safety-related system, and it is specified so that it can be qualified as such a tool.
 <<<
 
 [[/SECTION]]
@@ -607,6 +607,19 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SSS066
 
+[REQUIREMENT]
+UID: SSS073
+TITLE: Three MPC5748G executables and one flash file
+STATEMENT: >>>
+The toolchain SHALL NOT select a processor for the name e200z4, e200z2, e200z420, e200z210, e200Z4, e200Z2 or mpc5748g, and SHALL NOT treat any of those names as an alias of the e200z4204n3, the e200z210n3, the e200z4251n3 or the e200z425n3. The baseline processor named e200z4 SHALL keep the meaning the baseline LLVM release gives it and SHALL NOT be rewritten into an MPC57xx core. The aliases ``-mcpu=mpc5744p`` and ``-mcpu=mpc5743r`` SHALL remain, because each names exactly one main application core. The toolchain SHALL provide one Make description of an MPC5748G application and SHALL NOT provide a CMake description of that application. That description SHALL build three independently linked executables, one for each core, with core 0 and core 1 as e200z4204n3 and core 2 as e200z210n3. The single flash file SHALL be an srec_cat merge of those three executables, SHALL NOT be another link, and SHALL NOT be one ELF that contains all three cores. Rebuilding one named core SHALL NOT relink the other two. The description SHALL NOT default the processor to e200z4. An empty processor name or a rejected processor name SHALL produce no executable.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The Make description is llvm/utils/mpc5748g/multicore. Each core's executable uses the processor named above. flash.srec is an S-record merge and is not an ELF. A rejected or empty processor name leaves no executable. ``-mcpu=mpc5744p`` and ``-mcpu=mpc5743r`` still select the cores IRS002 and IRS047 name. The baseline e200z4 output is unchanged.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS071
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -935,6 +948,16 @@ The toolchain SHALL be delivered as one relocatable installation tree that conta
 <<<
 COMMENT: >>>
 Qualification method: Inspection. Acceptance: The package installs to an arbitrary directory, works from there, and every file matches the manifest.
+<<<
+
+[REQUIREMENT]
+UID: SSS074
+TITLE: C library
+STATEMENT: >>>
+The toolchain SHALL deliver in its installation tree the EWL C library, built by the toolchain for each VLE runtime library variant with hardware floating point, and SHALL compile and link C programs for those variants against it with no include or library option from the user.
+<<<
+COMMENT: >>>
+Qualification method: Demonstration. Acceptance: A C program that calls printf and sqrt is compiled and linked for each such variant from the installation tree, and from a copy of the tree at another path, with no include or library option other than the choice of console.
 <<<
 
 [[/SECTION]]

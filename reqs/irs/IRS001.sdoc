@@ -23,7 +23,7 @@ TITLE: 1.2 System overview
 
 [TEXT]
 STATEMENT: >>>
-The toolchain translates C, C++ and assembly language source into executable images for the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G. The MPC5744P and MPC5743R cores execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. The application build names e200z4204n3 or e200z210n3 for each executable. The toolchain does not provide a Make or CMake description of an MPC5748G image. Its interfaces are those through which users, build systems, other tools, debuggers and the processor itself meet its inputs and outputs. Further devices are added only as SSS044 requires. SSS067 adds the e200z760 and the e200z759n3 as required processors. Their authorities are reference/e200z760RM.pdf and reference/e200z759CRM-2.pdf. SSS067 names no microcontroller.
+The toolchain translates C, C++ and assembly language source into executable images for the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G. The MPC5744P and MPC5743R cores execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. One Make description builds three executables for the MPC5748G, and srec_cat merges them into one flash file. There is no CMake description and no single ELF of all three cores. Its interfaces are those through which users, build systems, other tools, debuggers and the processor itself meet its inputs and outputs. Further devices are added only as SSS044 requires. SSS067 adds the e200z760 and the e200z759n3 as required processors. Their authorities are reference/e200z760RM.pdf and reference/e200z759CRM-2.pdf. SSS067 names no microcontroller.
 <<<
 
 [[/SECTION]]
@@ -894,6 +894,21 @@ Qualification method: Test. Acceptance: The map of a test link parses and agrees
 RELATIONS:
 - TYPE: Parent
   VALUE: SRS126
+
+[REQUIREMENT]
+UID: IRS060
+TITLE: MPC5748G boot header in the core 0 image
+STATEMENT: >>>
+The core 0 image alone SHALL hold the word 0x005A000B at 0x00FA0000, the core 2 entry 0x01380000 at 0x00FA0004, the core 0 entry 0x01000000 at 0x00FA0010, and the core 1 entry 0x011C0000 at 0x00FA0014. The core 1 image and the core 2 image SHALL NOT occupy those addresses.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Those four words are present in the core 0 image. The core 1 and core 2 images have no section at 0x00FA0000.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS226
+- TYPE: Parent
+  VALUE: SSS073
 
 [[/SECTION]]
 

@@ -6,10 +6,14 @@
 #                                 container; see "Windows installer" below
 #   make windows-toolchain-clean  remove the installer and the zip
 #
-# The package holds clang, lld, lldb, the LLVM binutils and the compiler-rt
-# builtins for the e200 cores. It installs to /opt/e200-toolchain and
-# puts nothing else on the system except its copyright file, so
-# "dpkg -r powerpc-vle-llvm" removes it completely.
+# The package holds clang, lld, lldb, the LLVM binutils, the compiler-rt
+# builtins for the e200 cores and the EWL C library (third-party/e200_ewl2),
+# which is compiled with that clang for each VLE runtime variant with hardware
+# floating point. clang uses EWL by default through the configuration file
+# beside it (plans/tools/e200_ewl.cfg), which names EWL relative to clang's
+# own directory, so the installed tree can be moved. It installs to
+# /opt/e200-toolchain and puts nothing else on the system except its
+# copyright file, so "dpkg -r powerpc-vle-llvm" removes it completely.
 #
 # The tools in the bin directory of the package carry the target triple as
 # a prefix (powerpc-unknown-eabi-clang, powerpc-unknown-eabi-ld.lld,
@@ -82,7 +86,9 @@ endif
 LLVM_VERSION := $(shell sed -n 's/^ *set(LLVM_VERSION_\(MAJOR\|MINOR\|PATCH\) \([0-9]*\))/\2/p' \
 	$(ROOT)/cmake/Modules/LLVMVersion.cmake | paste -sd.)
 GIT_STAMP := $(shell git -C $(ROOT) log -1 --date=format:%Y%m%d --format=%cd.%h 2>/dev/null)
-GIT_DIRTY := $(shell git -C $(ROOT) diff --quiet HEAD -- llvm clang lld compiler-rt cmake 2>/dev/null || echo .dirty)
+GIT_DIRTY := $(shell git -C $(ROOT) diff --quiet HEAD -- llvm clang lld compiler-rt cmake \
+	third-party/e200_ewl2 plans/tools/build_e200_runtimes.sh plans/tools/e200_ewl.cfg \
+	2>/dev/null || echo .dirty)
 DEB_VERSION ?= $(LLVM_VERSION)$(if $(GIT_STAMP),~git$(GIT_STAMP)$(GIT_DIRTY))
 # Expanded only by the deb recipe: there is no dpkg on a Windows host.
 DEB_ARCH = $(shell dpkg --print-architecture)
@@ -90,6 +96,7 @@ DEB_ARCH = $(shell dpkg --print-architecture)
 .PHONY: deb deb-clean
 deb:
 	@[ -n "$(CMAKE)" ] || { echo "make deb: need CMake >= $(CMAKE_MIN); set CMAKE=/path/to/cmake" >&2; exit 1; }
+	@[ -f $(ROOT)/third-party/e200_ewl2/CMakeLists.txt ] || { echo "make deb: third-party/e200_ewl2 is not checked out; run git submodule update --init third-party/e200_ewl2" >&2; exit 1; }
 	$(CMAKE) -G Ninja -S $(ROOT)/llvm -B $(BUILD) \
 	  -DCMAKE_BUILD_TYPE=Release \
 	  -DCMAKE_INSTALL_PREFIX=$(DEB_LLVM_DIR) \
@@ -112,8 +119,9 @@ deb:
 	$(NINJA) -C $(BUILD) distribution
 	rm -rf $(STAGE)
 	DESTDIR=$(STAGE) $(NINJA) -C $(BUILD) install-distribution-stripped
-	# compiler-rt builtins for each e200 multilib variant, built with the
-	# clang that was just built.
+	# compiler-rt builtins for each e200 multilib variant, and EWL for the
+	# VLE variants with hardware floating point, built with the clang that
+	# was just built.
 	PATH="$(dir $(CMAKE)):$$PATH" $(ROOT)/plans/tools/build_e200_runtimes.sh \
 	  $(BUILD) $(BUILD)/e200-rt
 	cp -a $(BUILD)/lib/clang-runtimes $(STAGE)$(DEB_LLVM_DIR)/lib/
@@ -123,8 +131,24 @@ deb:
 	for tool in $(STAGE)$(DEB_LLVM_DIR)/bin/*; do \
 	  ln -sr $$tool $(STAGE)$(DEB_PREFIX)/bin/$(DEB_TRIPLE)-$${tool##*/} || exit 1; \
 	done
+	# EWL by default: clang reads <normalized triple>.cfg from its own
+	# directory for its target, by whatever name it is run.
+	# Implements: SRS230
+	triple=$$($(BUILD)/bin/clang --target=$(DEB_TRIPLE) -print-target-triple 2>/dev/null) && \
+	  [ -n "$$triple" ] && \
+	  install -m 644 $(ROOT)/plans/tools/e200_ewl.cfg $(STAGE)$(DEB_LLVM_DIR)/bin/$$triple.cfg
+	# The check copies the staged tree; on one file system that is links.
+	TMPDIR=$(BUILD) $(ROOT)/plans/tools/check_e200_ewl.sh $(STAGE)$(DEB_PREFIX)
 	install -D -m 644 $(ROOT)/LICENSE.TXT \
 	  $(STAGE)/usr/share/doc/$(DEB_NAME)/copyright
+	{ echo; \
+	  echo "The EWL C library in $(DEB_LLVM_DIR)/lib/clang-runtimes (the"; \
+	  echo "headers in ewl/include and the libc99.a, libm.a, librt.a,"; \
+	  echo "libhosted.a and libuart_e200.a archives) is the Embedded Warrior"; \
+	  echo "Library 15.1 of Freescale Semiconductor, now NXP, built from"; \
+	  echo "third-party/e200_ewl2. Its copyright notices are those in its"; \
+	  echo "source files, which carry no licence text."; \
+	} >> $(STAGE)/usr/share/doc/$(DEB_NAME)/copyright
 	chmod -R u+rwX,go+rX,go-w $(STAGE)
 	mkdir -p $(STAGE)/DEBIAN
 	{ echo "Package: $(DEB_NAME)"; \
@@ -139,8 +163,9 @@ deb:
 	  echo "Description: LLVM toolchain for PowerPC e200 cores with VLE"; \
 	  echo " clang, lld, lldb and the LLVM binutils for bare-metal PowerPC EABI,"; \
 	  echo " with the compiler-rt builtins for the NXP e200 cores in Book E"; \
-	  echo " and VLE encodings. Installed in $(DEB_PREFIX);"; \
-	  echo " the tools are in $(DEB_PREFIX)/bin as"; \
+	  echo " and VLE encodings, and the EWL C library for the VLE cores with"; \
+	  echo " hardware floating point, which clang uses by default. Installed"; \
+	  echo " in $(DEB_PREFIX); the tools are in $(DEB_PREFIX)/bin as"; \
 	  echo " $(DEB_TRIPLE)-clang, $(DEB_TRIPLE)-ld.lld,"; \
 	  echo " $(DEB_TRIPLE)-llvm-objdump and so on."; \
 	} > $(STAGE)/DEBIAN/control

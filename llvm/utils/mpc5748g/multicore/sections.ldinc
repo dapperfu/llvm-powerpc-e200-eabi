@@ -1,0 +1,69 @@
+/* Shared placement for one core. m_text and m_data come from the core script. */
+
+    .startup : {
+        KEEP(*(.startup))
+    } > m_text
+
+    .text : {
+        *(.text .text.*)
+    } > m_text
+
+    .rodata : {
+        *(.rodata .rodata.*)
+    } > m_text
+
+    .sdata2 : {
+        *(.sdata2 .sdata2.*)
+    } > m_data AT> m_text
+
+    .sdata : {
+        *(.sdata .sdata.*)
+    } > m_data AT> m_text
+
+    .data : {
+        *(.data .data.*)
+    } > m_data AT> m_text
+
+    .sbss : {
+        *(.sbss .sbss.*)
+    } > m_data
+
+    .bss : {
+        *(.bss .bss.*)
+        *(COMMON)
+    } > m_data
+
+    .stack (NOLOAD) : {
+        . = ALIGN(16);
+        . = . + __STACK_SIZE;
+        _stack = .;
+    } > m_data
+
+    __DATA_ROM_ADDR = LOADADDR(.data);
+    __DATA_SRAM_ADDR = ADDR(.data);
+    __DATA_SIZE = SIZEOF(.data);
+    __SDATA_ROM_ADDR = LOADADDR(.sdata);
+    __SDATA_SRAM_ADDR = ADDR(.sdata);
+    __SDATA_SIZE = SIZEOF(.sdata);
+    __BSS_START = ADDR(.bss);
+    __BSS_SIZE = SIZEOF(.bss);
+
+    ASSERT(__DATA_ROM_ADDR >= ORIGIN(m_text), "data load is below text")
+    ASSERT(__DATA_ROM_ADDR + __DATA_SIZE <= ORIGIN(m_text) + LENGTH(m_text), "data load leaves text")
+    ASSERT(_stack <= ORIGIN(m_data) + LENGTH(m_data), "stack leaves private SRAM")
+
+    .symtab : { *(.symtab) }
+    .strtab : { *(.strtab) }
+    .shstrtab : { *(.shstrtab) }
+
+    /DISCARD/ : {
+        *(.comment)
+        *(.note.GNU-stack)
+        *(.eh_frame)
+        *(.eh_frame_hdr)
+        *(.llvm_addrsig)
+        *(.llvm.call-graph-profile)
+        *(.e200.cpu)
+        *(.PPC.EMB.apuinfo)
+        *(.gnu.attributes)
+    }

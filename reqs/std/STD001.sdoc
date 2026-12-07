@@ -1696,6 +1696,86 @@ RELATIONS:
   VALUE: SRS223
 
 [REQUIREMENT]
+UID: STD102
+TITLE: The Make description rejects a bad processor name
+STATEMENT: >>>
+The test SHALL build llvm/utils/mpc5748g/multicore with Make, SHALL find no CMake description and no image.mk, CMakeLists.txt or start.S under llvm/utils/mpc5748g, and SHALL show that an empty processor name and the name e200z4 produce no executable.
+<<<
+COMMENT: >>>
+Pass criterion: The Makefile runs. Those files are absent. Both rejected builds leave no ELF. Verifies: SRS224.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: STD100
+- TYPE: Parent
+  VALUE: SRS224
+
+[REQUIREMENT]
+UID: STD103
+TITLE: Each image shows its own processor
+STATEMENT: >>>
+The test SHALL show that the core 0 and core 1 objects contain efsadd and that the core 2 object calls __addsf3 and does not contain efsadd. The test SHALL show a VLE branch relocation R_PPC_VLE_REL24 in an application object. The test SHALL show that none of the three executables contains a section named .e200.cpu.
+<<<
+COMMENT: >>>
+Pass criterion: objdump shows efsadd on core 0 and core 1 only, a call to __addsf3 on core 2, the relocation on an application object, and no .e200.cpu section. Verifies: SRS225.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS225
+
+[REQUIREMENT]
+UID: STD104
+TITLE: The three images use the data-sheet windows
+STATEMENT: >>>
+The test SHALL show that each image's text and private SRAM match the windows SRS226 names, that those windows do not overlap, and that the core 0 image has a shared window at 0x4003F000.
+<<<
+COMMENT: >>>
+Pass criterion: The load ranges match the named windows and do not overlap. Verifies: SRS226.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS226
+
+[REQUIREMENT]
+UID: STD105
+TITLE: The boot header is only in the core 0 image
+STATEMENT: >>>
+The test SHALL show that the core 0 image holds the four header words IRS060 names and that the core 1 and core 2 images have no bytes at 0x00FA0000.
+<<<
+COMMENT: >>>
+Pass criterion: The four words match, and the other two images have no section at that address. Verifies: IRS060.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS060
+
+[REQUIREMENT]
+UID: STD106
+TITLE: Data, small data, and the mode-entry keys
+STATEMENT: >>>
+The test SHALL show that each image's .data load address is inside its text and that _SDA_BASE_ is 32768 bytes past the start of .sdata. The test SHALL show that the core 0 image contains the mode-entry address 0xFFFB8000 and the keys 0x5AF0 and 0xA50F, and that the other two images do not.
+<<<
+COMMENT: >>>
+Pass criterion: The addresses match, and only the core 0 disassembly contains those three values. Verifies: SRS227.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS227
+
+[REQUIREMENT]
+UID: STD107
+TITLE: One core rebuilds and srec_cat merges the flash file
+STATEMENT: >>>
+The test SHALL rebuild one named core without relinking the other two, and SHALL show that the flash file is S-record text from srec_cat covering the three text windows and the core 0 header and is not an ELF file.
+<<<
+COMMENT: >>>
+Pass criterion: Only the touched core's ELF is newer. flash.srec starts with S and names 0x00FA0000, 0x01000000, 0x011C0000 and 0x01380000. Verifies: SRS228.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS228
+
+[REQUIREMENT]
 UID: STD089
 TITLE: MPC5748G support leaves other processors unchanged
 STATEMENT: >>>
@@ -1821,6 +1901,52 @@ RELATIONS:
   VALUE: SRS219
 - TYPE: Parent
   VALUE: STD090
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 4.15 C library
+
+[REQUIREMENT]
+UID: STD108
+TITLE: C library archives
+STATEMENT: >>>
+The test SHALL list the library directory of every VLE runtime library variant with hardware floating point in the installed tree, and SHALL examine the flags of every code section of the EWL archives there.
+<<<
+COMMENT: >>>
+Pass criterion: Each directory holds libc.a, libc99.a, libm.a, librt.a, libhosted.a and libuart_e200.a, and every code section that is not empty carries the VLE flag. Verifies: SRS229.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS229
+
+[REQUIREMENT]
+UID: STD109
+TITLE: C library headers by default
+STATEMENT: >>>
+The test SHALL record, for each such variant, the compile commands that the C and C++ drivers construct with and without --no-default-config, from the installed tree and from a copy of it at another path, and SHALL compile a C89 program with all warnings enabled as errors.
+<<<
+COMMENT: >>>
+Pass criterion: Without the option each command names the EWL header directory of the tree it was run from before the compiler's own header directory, defines __PPC_EABI__ and includes lib_c99.prefix; with the option it does none of these; the program compiles. Verifies: SRS230.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS230
+
+[REQUIREMENT]
+UID: STD110
+TITLE: C library at link
+STATEMENT: >>>
+The test SHALL link, for each such variant, a program that calls printf and sqrt with semihosting as its only library option, from the installed tree and from a copy of it at another path, and SHALL link it again with -nostdlib.
+<<<
+COMMENT: >>>
+Pass criterion: Each link succeeds and takes printf from the libc99.a and sqrt from the libm.a of that variant in the tree it was run from; with -nostdlib neither archive is linked. Verifies: SRS231, SRS178.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS231
+- TYPE: Parent
+  VALUE: SRS178
 
 [[/SECTION]]
 

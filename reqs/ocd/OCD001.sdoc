@@ -113,7 +113,7 @@ TITLE: 4.4 Changes considered but not included
 
 [TEXT]
 STATEMENT: >>>
-The MPC5748G is in this revision by the requirement that names it. Its hardware security module, the MPC5746G, the MPC5747G, the MPC5747C, the MPC5748C, and a build that says only e200z4 are not processors the user selects. The e200z760 and the e200z759n3 are in this revision by SSS067. No microcontroller that contains them is a device the user selects. Each later device is added by its own requirement and is not supported before that requirement exists. The signal processing extension of the MPC5744P and the MPC5743R, an operating system port, a C library and a debugger are not part of this system. The MPC5743R lock-step core and its boot-only Core 1 are not processors the user selects.
+The MPC5748G is in this revision by the requirement that names it. Its hardware security module, the MPC5746G, the MPC5747G, the MPC5747C, the MPC5748C, and a build that says only e200z4 are not processors the user selects. The e200z760 and the e200z759n3 are in this revision by SSS067. No microcontroller that contains them is a device the user selects. Each later device is added by its own requirement and is not supported before that requirement exists. The EWL C library is in this revision by SSS074. The signal processing extension of the MPC5744P and the MPC5743R, an operating system port and a debugger are not part of this system. The MPC5743R lock-step core and its boot-only Core 1 are not processors the user selects.
 <<<
 
 [[/SECTION]]
@@ -225,7 +225,7 @@ TITLE: 7 Summary of impacts
 
 [TEXT]
 STATEMENT: >>>
-Users replace their existing build commands with those of the toolchain and supply their own start-up code, linker script and C library. Existing objects that conform to the embedded ABI can be linked. Users of other LLVM targets are not affected.
+Users replace their existing build commands with those of the toolchain and supply their own start-up code and linker script. For the VLE processors with hardware floating point the toolchain supplies the EWL C library and uses it by default; for the other processors users supply their own C library. Existing objects that conform to the embedded ABI can be linked. Users of other LLVM targets are not affected.
 <<<
 
 [[/SECTION]]
