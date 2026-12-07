@@ -314,10 +314,8 @@ template <class ELFT> void Writer<ELFT>::run() {
   checkExecuteOnly();
   checkExecuteOnlyReport();
   checkPPCVLE();
-  // The toolchain ships no Make or CMake description of an MPC5748G image,
-  // and this writer does not reject a link of an e200z4204n3 object with an
+  // This writer does not reject a link of an e200z4204n3 object with an
   // e200z210n3 object. Each link is a standard PowerPC ELF link.
-  // Implements: SRS222
   // Implements: SRS223
 
   // If --compressed-debug-sections is specified, compress .debug_* sections.
