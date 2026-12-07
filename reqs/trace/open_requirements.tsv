@@ -155,4 +155,13 @@ SRS199	C1,C2	code	differential encoding check
 SRS200	C1,C2	code	image SHA-256 verification
 SRS201	C1,C2	code	sanitizer builds of host tools
 SRS202	C1,C2	code	image comparison tool
-SRS212	C1,C2	code	named cores are e200z4251n3, e200z425n3, e200z4204n3 and e200z210n3; other e200 family processors still need a justification
+SRS213	C1,C2	code	e200z760 and e200z760n3 are one processor; authority is reference/e200z760RM.pdf
+SRS214	C1,C2	code	e200z759n3 processor model; authority is reference/e200z759CRM-2.pdf
+SRS215	C1,C2	code	e200z760 instruction set from reference/e200z760RM.pdf, including SPE 2.1, EFPU2 and 64-bit GPRs
+SRS216	C1,C2	code	e200z759n3 instruction set from reference/e200z759CRM-2.pdf; SPE 1.1 and EFPU2; no SPE 2.1
+SRS217	C1,C2	code	reject the processor name e200z7
+SRS218	C1,C2	code	e200z760 and e200z759n3 do not change the four previously named cores
+SRS219	C1,C2	code	named cores are the four previous cores plus e200z760 and e200z759n3
+IRS057	C1,C2	code	-mcpu=e200z760 and -mcpu=e200z760n3 select one processor
+IRS058	C1,C2	code	-mcpu=e200z759n3 has no alias
+IRS059	C1,C2	code	-mcpu=e200z7 is rejected by the driver, llc, llvm-mc and the disassembler

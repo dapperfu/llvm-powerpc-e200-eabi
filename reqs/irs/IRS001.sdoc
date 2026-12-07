@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: MPC5744P, MPC5743R and MPC5748G LLVM Toolchain: Interface Requirements Specification
-VERSION: 1.2
+VERSION: 1.3
 DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
@@ -23,7 +23,7 @@ TITLE: 1.2 System overview
 
 [TEXT]
 STATEMENT: >>>
-The toolchain translates C, C++ and assembly language source into executable images for the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G. The MPC5744P and MPC5743R cores execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Make and CMake are interfaces of this specification: each build of an MPC5748G image names the full core. Its interfaces are those through which users, build systems, other tools, debuggers and the processor itself meet its inputs and outputs. Further devices are added only as SSS044 requires.
+The toolchain translates C, C++ and assembly language source into executable images for the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G. The MPC5744P and MPC5743R cores execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Make and CMake are interfaces of this specification: each build of an MPC5748G image names the full core. Its interfaces are those through which users, build systems, other tools, debuggers and the processor itself meet its inputs and outputs. Further devices are added only as SSS044 requires. SSS067 adds the e200z760 and the e200z759n3 as required processors. Their authorities are reference/e200z760RM.pdf and reference/e200z759CRM-2.pdf. SSS067 names no microcontroller.
 <<<
 
 [[/SECTION]]
@@ -45,7 +45,7 @@ TITLE: 2 Referenced documents
 
 [TEXT]
 STATEMENT: >>>
-The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF and the LLVM Project documentation.
+The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF, e200z760RM, e200z759CRM and the LLVM Project documentation.
 <<<
 
 [[/SECTION]]
@@ -358,6 +358,51 @@ RELATIONS:
   VALUE: SRS206
 - TYPE: Parent
   VALUE: SSS063
+
+[REQUIREMENT]
+UID: IRS057
+TITLE: e200z760 processor option
+STATEMENT: >>>
+The compiler driver SHALL select the e200z760 processor for the option ``-mcpu=e200z760`` and for the option ``-mcpu=e200z760n3``, and those two options SHALL produce the same output.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Both spellings select the e200z760 and produce the same output, which differs in processor identity from ``-mcpu=e200z759n3``.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS213
+- TYPE: Parent
+  VALUE: SSS067
+
+[REQUIREMENT]
+UID: IRS058
+TITLE: e200z759n3 processor option
+STATEMENT: >>>
+The compiler driver SHALL select the e200z759n3 processor for the option ``-mcpu=e200z759n3`` and SHALL NOT accept another spelling as an alias of that processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: That spelling selects the e200z759n3. ``-mcpu=e200z759`` and ``-mcpu=e200z7`` do not.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS214
+- TYPE: Parent
+  VALUE: SSS067
+
+[REQUIREMENT]
+UID: IRS059
+TITLE: The name e200z7 is rejected on the command line
+STATEMENT: >>>
+The compiler driver, the standalone code generator, the standalone assembler and the disassembly utility SHALL report an error and SHALL NOT write an output file when the processor name is e200z7.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each tool rejects e200z7 and leaves no output file.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS217
+- TYPE: Parent
+  VALUE: SSS067
 
 [[/SECTION]]
 

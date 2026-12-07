@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: MPC5744P, MPC5743R and MPC5748G LLVM Toolchain: Software Test Plan
-VERSION: 1.2
+VERSION: 1.3
 DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
@@ -23,7 +23,7 @@ TITLE: 1.2 System overview
 
 [TEXT]
 STATEMENT: >>>
-The software adds the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G, and the Variable-Length Encoding instruction set of each, to the LLVM compiler infrastructure. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Further devices are added only as SSS044 requires.
+The software adds the e200z4251n3 core of the NXP MPC5744P, the e200z425n3 core of the NXP MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the NXP MPC5748G, and the Variable-Length Encoding instruction set of each, to the LLVM compiler infrastructure. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Further devices are added only as SSS044 requires. SSS067 adds the e200z760 and the e200z759n3 as required processors. Their authorities are reference/e200z760RM.pdf and reference/e200z759CRM-2.pdf. SSS067 names no microcontroller.
 <<<
 
 [[/SECTION]]
@@ -45,7 +45,7 @@ TITLE: 2 Referenced documents
 
 [TEXT]
 STATEMENT: >>>
-The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF and the LLVM Project documentation.
+The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF, e200z760RM, e200z759CRM and the LLVM Project documentation.
 <<<
 
 [[/SECTION]]
@@ -153,6 +153,23 @@ RELATIONS:
   VALUE: SSS065
 - TYPE: Parent
   VALUE: SSS066
+
+[REQUIREMENT]
+UID: STP023
+TITLE: e200z760 and e200z759n3 are in the suite
+STATEMENT: >>>
+The test suite SHALL cover the e200z760 and the e200z759n3 as separate processors, SHALL draw the instruction tables from reference/e200z760RM.pdf and reference/e200z759CRM-2.pdf, SHALL include a test that e200z760 and e200z760n3 are the same processor, SHALL include a negative test for the name e200z7, and SHALL include a test that an SPE version 2.1 mnemonic is rejected for the e200z759n3.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: The traceability matrix maps those tests to SSS067, SSS068 and SSS069, and each instruction table cites the manual in reference/.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS067
+- TYPE: Parent
+  VALUE: SSS068
+- TYPE: Parent
+  VALUE: SSS069
 
 [[/SECTION]]
 

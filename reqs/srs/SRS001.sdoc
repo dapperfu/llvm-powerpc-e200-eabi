@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: MPC5744P, MPC5743R and MPC5748G LLVM Toolchain: Software Requirements Specification
-VERSION: 1.3
+VERSION: 1.4
 DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
@@ -13,7 +13,7 @@ TITLE: 1.1 Identification
 
 [TEXT]
 STATEMENT: >>>
-This Software Requirements Specification applies to the software of the LLVM toolchain for the NXP MPC5744P, MPC5743R and MPC5748G: the changes and additions to the LLVM compiler infrastructure that add the e200z4251n3 core of the MPC5744P, the e200z425n3 core of the MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the MPC5748G, and the Variable-Length Encoding (VLE) instruction set of each, as targets. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Further devices are added only as SSS044 requires.
+This Software Requirements Specification applies to the software of the LLVM toolchain for the NXP MPC5744P, MPC5743R and MPC5748G: the changes and additions to the LLVM compiler infrastructure that add the e200z4251n3 core of the MPC5744P, the e200z425n3 core of the MPC5743R, and the e200z4204n3 and e200z210n3 configurations of the MPC5748G, and the Variable-Length Encoding (VLE) instruction set of each, as targets. The MPC5748G configurations are selected by those full names. A family name such as e200z4 does not select either of them. Further devices are added only as SSS044 requires. SSS067 adds the e200z760 and the e200z759n3 as required processors. Their authorities are reference/e200z760RM.pdf and reference/e200z759CRM-2.pdf. SSS067 names no microcontroller.
 <<<
 
 [[/SECTION]]
@@ -45,7 +45,7 @@ TITLE: 2 Referenced documents
 
 [TEXT]
 STATEMENT: >>>
-The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF and the LLVM Project documentation.
+The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF, e200z760RM, e200z759CRM and the LLVM Project documentation.
 <<<
 
 [[/SECTION]]
@@ -507,6 +507,101 @@ RELATIONS:
   VALUE: SSS043
 - TYPE: Parent
   VALUE: SSS063
+
+[REQUIREMENT]
+UID: SRS213
+TITLE: e200z760 processor model
+STATEMENT: >>>
+The software SHALL define one processor model for the e200z760 core of e200z760RM, and every tool that takes a target processor SHALL accept the names e200z760 and e200z760n3 as that model.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Both names are accepted, appear as one processor in the list of supported processors, and that processor is reported as different from the e200z759n3.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS067
+
+[REQUIREMENT]
+UID: SRS214
+TITLE: e200z759n3 processor model
+STATEMENT: >>>
+The software SHALL define a processor model for the e200z759n3 of e200z759CRM, distinct from the e200z760, and every tool that takes a target processor SHALL accept that name.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The name is accepted, appears in the list of supported processors, and is reported as a different processor from the e200z760.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS067
+
+[REQUIREMENT]
+UID: SRS215
+TITLE: Instruction set of the e200z760
+STATEMENT: >>>
+When the e200z760 processor is selected, the software SHALL make available each instruction that reference/e200z760RM.pdf lists as implemented and for which that manual publishes an encoding, including EFPU2 and SPE version 2.1, and SHALL provide thirty-two 64-bit general-purpose registers. The software SHALL implement the base instruction set and the VLE category that manual records. The software SHALL NOT make available an instruction reference/e200z760RM.pdf does not list, or an instruction excluded by SSS054.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each published encoding in reference/e200z760RM.pdf round-trips. An instruction absent from that manual is rejected. The register file is thirty-two 64-bit general-purpose registers.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS068
+
+[REQUIREMENT]
+UID: SRS216
+TITLE: Instruction set of the e200z759n3
+STATEMENT: >>>
+When the e200z759n3 processor is selected, the software SHALL make available each instruction that reference/e200z759CRM-2.pdf lists as implemented and for which that manual publishes an encoding, including SPE 1.1 and EFPU2, and SHALL provide a 64-bit general-purpose register file. The software SHALL implement the base PowerISA 2.06 instruction set and the VLE category that chapter 1 of that manual records. The software SHALL NOT make available SPE version 2.1, an instruction reference/e200z759CRM-2.pdf does not list, or an instruction excluded by SSS054.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each published encoding in reference/e200z759CRM-2.pdf round-trips. An SPE version 2.1 mnemonic is rejected. The general-purpose registers are 64 bits.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS068
+
+[REQUIREMENT]
+UID: SRS217
+TITLE: The name e200z7 is rejected
+STATEMENT: >>>
+The software SHALL report an error and SHALL NOT write an output file when the requested processor is e200z7. The software SHALL NOT treat e200z7 as an alias of the e200z760 or of the e200z759n3.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: A request for e200z7 fails with an error and leaves no output file. Output for e200z760 is unchanged by the presence of the string e200z7.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS067
+
+[REQUIREMENT]
+UID: SRS218
+TITLE: The two cores leave other processors unchanged
+STATEMENT: >>>
+With the e200z760 and e200z759n3 processors present, the software SHALL produce, for the e200z4251n3, the e200z425n3, the e200z4204n3, the e200z210n3 and every processor of the baseline LLVM release, the same output that those processors have without these two processors. The feature set of the e200z760 SHALL be independent of whether the e200z759n3 is also present, and the feature set of the e200z759n3 SHALL be independent of whether the e200z760 is also present.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Recorded outputs for the four previously named cores and for a baseline processor match the outputs from before these two processors were added. Each core's feature set is the same with and without the other core.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS069
+
+[REQUIREMENT]
+UID: SRS219
+TITLE: Named cores include the e200z760 and the e200z759n3
+STATEMENT: >>>
+The software SHALL provide a selectable processor for each core that a system requirement names, and SHALL NOT add a processor for a core or a device that no system requirement names. The cores named at this revision are the e200z4251n3, the e200z425n3, the e200z4204n3, the e200z210n3, the e200z760 and the e200z759n3. The name e200z760n3 is the e200z760 processor and is not a further core.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The processors added beyond the baseline LLVM release are exactly those six cores, and e200z760n3 selects the e200z760.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS212
+- TYPE: Parent
+  VALUE: SSS043
+- TYPE: Parent
+  VALUE: SSS067
 
 [[/SECTION]]
 

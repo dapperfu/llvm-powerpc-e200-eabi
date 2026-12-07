@@ -94,7 +94,7 @@ name in the table plus a section, table or page, for example
       <td>Z4RM</td>
       <td>
         <ul>
-          <li><a href="e200Z4.pdf"><code>e200Z4.pdf</code></a></li>
+          <li><a href="e200z4RM-0.pdf"><code>e200z4RM-0.pdf</code></a></li>
         </ul>
       </td>
       <td>e200z4 Power Architecture Core Reference Manual (<code>e200z4RM</code>), Rev. 0 (10/2009). Supports e200z446n3, including SPE 1.1 and EFPU2.</td>
@@ -103,7 +103,7 @@ name in the table plus a section, table or page, for example
       <td>Z6RM</td>
       <td>
         <ul>
-          <li><a href="E200Z6_RM.pdf"><code>E200Z6_RM.pdf</code></a></li>
+          <li><a href="e200z6RM-0.pdf"><code>e200z6RM-0.pdf</code></a></li>
         </ul>
       </td>
       <td>e200z6 PowerPC Core Reference Manual, Rev. 0 (6/2004). This revision does not describe VLE.</td>
@@ -112,10 +112,10 @@ name in the table plus a section, table or page, for example
       <td>Z759CRM</td>
       <td>
         <ul>
-          <li><a href="e200z759CRM.pdf"><code>e200z759CRM.pdf</code></a></li>
+          <li><a href="e200z759CRM-2.pdf"><code>e200z759CRM-2.pdf</code></a></li>
         </ul>
       </td>
-      <td>e200z759n3 Core Reference Manual, Rev. 2 (January 2015). SPE 1.1 and EFPU2.</td>
+      <td>e200z759n3 Core Reference Manual, document number e200z759n3CRM, Rev. 2 (January 2015), stored as e200z759CRM-2.pdf. SPE 1.1 and EFPU2.</td>
     </tr>
     <tr>
       <td>Z7RM</td>
@@ -149,11 +149,11 @@ name in the table plus a section, table or page, for example
       <td>MPC5744PRM</td>
       <td>
         <ul>
-          <li><a href="MPC5744PRM-cankao.pdf"><code>MPC5744PRM-cankao.pdf</code></a></li>
-          <li><a href="539505274-MPC5744PRM-cankao.pdf"><code>539505274-MPC5744PRM-cankao.pdf</code></a></li>
+          <li><a href="MPC5744PRM-6.1.pdf"><code>MPC5744PRM-6.1.pdf</code></a></li>
+          <li><a href="MPC5744PRM-6.1-2021-09-12.pdf"><code>MPC5744PRM-6.1-2021-09-12.pdf</code></a></li>
         </ul>
       </td>
-      <td>MPC5744P Reference Manual set, Rev. 6.1 (10/2017): reference manual Rev. 6 and Addendum Rev. 2. e200z4251n3 and e200z424, the core MPU, and <code>mpure</code> / <code>mpuwe</code> / <code>mpusync</code>. The two files are separate copies of that set.</td>
+      <td>MPC5744P Reference Manual set, document number MPC5744PRM, Rev. 6.1 (10/2017): reference manual Rev. 6 and Addendum Rev. 2. e200z4251n3 and e200z424, the core MPU, and <code>mpure</code> / <code>mpuwe</code> / <code>mpusync</code>. The two files have the same page text. <code>MPC5744PRM-6.1.pdf</code> is the 13 June 2018 save. <code>MPC5744PRM-6.1-2021-09-12.pdf</code> is the 12 September 2021 save.</td>
     </tr>
     <tr>
       <td>MPC5674F DS</td>
@@ -168,7 +168,7 @@ name in the table plus a section, table or page, for example
       <td>S32R274RM</td>
       <td>
         <ul>
-          <li><a href="S32R274-2.pdf"><code>S32R274-2.pdf</code></a></li>
+          <li><a href="S32R274-Series-Reference-Manual-4.pdf"><code>S32R274-Series-Reference-Manual-4.pdf</code></a></li>
         </ul>
       </td>
       <td>S32R274 Series Reference Manual, document number S32R274, Rev. 4 (05/2018). Section 16.1 is the e200z7260n3 core overview. The copy in this directory is a truncated linearized PDF (its dictionary declares 24,386,406 bytes) and does not open.</td>

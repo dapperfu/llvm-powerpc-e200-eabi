@@ -8,7 +8,7 @@
 // Verifies: SRS207
 // Verifies: STD085
 // Verifies: STD089
-// Verifies: STD090
+// Verifies: STD097
 
 // RUN: %clang -target powerpc-unknown-eabi -mcpu=e200z4204n3 -### %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z420

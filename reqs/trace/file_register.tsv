@@ -15,12 +15,19 @@ docs/requirements_html/	document	SSS040	Generated StrictDoc HTML of the requirem
 reqs/trace/admission_plan.tsv	tooling	SSS040	Per-file admission decision for every file of the source branch: the requirement that admits it, or the reason it is left behind.	
 reference/VLEPEM.pdf	document	SRS175	Applicable document VLEPEM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/VLEPIM.pdf	document	SRS175	Applicable document VLEPIM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
-reference/e200Z4.pdf	document	SRS175	Applicable document e200z4RM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/e200z4RM-0.pdf	document	SRS175	Applicable document e200z4RM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/AN5234.pdf	document	SRS175	Applicable document AN5234 of SSS 2.1.	
+reference/MPC5744PRM-6.1.pdf	document	SRS175	Applicable document MPC5744PRM of SSS 2.1.	
+reference/MPC5744PRM-6.1-2021-09-12.pdf	document	SRS175	Applicable document MPC5744PRM of SSS 2.1, second copy.	
+reference/S32R274-Series-Reference-Manual-4.pdf	document	SSS040	S32R274 series reference manual stored in reference/. It is not an authority named in SSS 2.1.	
 reference/MPC5748G.md	document	SSS063	Research record MPC5748GREF: the public description of the MPC5748G and the documents still required. Not an instruction-set authority.	
 reference/EREFRM.pdf	document	SRS175	Applicable document EREF of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/PowerISA_V2.07B.pdf	document	SRS175	Applicable document PowerISA of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/PPCEABI.pdf	document	SRS175	Applicable document PPCEABI of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/e200z760RM.pdf	document	SSS068	Applicable document e200z760RM: the e200z760n3 core reference manual, Rev. 2, the authority for the e200z760 processor.	
+reference/e200z759CRM-2.pdf	document	SSS068	Applicable document e200z759CRM: the e200z759n3 core reference manual, Rev. 2, the authority for the e200z759n3 processor.	
+reference/README.md	document	SSS068	Index of the manuals in reference/, including the filenames of e200z760RM and e200z759CRM.	
 clang/include/clang/AST/ASTContext.h	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
 clang/include/clang/AST/TypeBase.h	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/include/clang/Basic/TargetInfo.h	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
@@ -299,7 +306,7 @@ lldb/tools/driver/CMakeLists.txt	tooling	SSS040	Drops -static from the lldb driv
 llvm/utils/mpc5748g/CMakeLists.txt	required	SRS208	CMake description that accepts only e200z4204n3 or e200z210n3 for an MPC5748G image.	
 llvm/utils/mpc5748g/image.mk	required	SRS208	Make description that accepts only e200z4204n3 or e200z210n3 for an MPC5748G image.	
 llvm/utils/mpc5748g/start.S	required	SRS208	Label-only MPC5748G image used until the implemented-instruction list is recorded.	
-clang/test/Driver/ppc-mpc5748g.c	required	IRS052,IRS053,IRS054,SRS206,SRS207,STD085,STD089,STD090	Driver test for the two MPC5748G core names, hard float on Core 2, and rejected spellings.	
+clang/test/Driver/ppc-mpc5748g.c	required	IRS052,IRS053,IRS054,SRS206,SRS207,STD085,STD089,STD097	Driver test for the two MPC5748G core names, hard float on Core 2, and rejected spellings.	STD097 also requires e200z760 and e200z759n3 in the processor list; this file does not select those cores yet
 clang/test/Preprocessor/ppc-mpc5748g.c	required	IRS055,IRS056,STD084	Checks the predefined macros of the e200z4204n3 and the e200z210n3.	
 llvm/test/MC/PowerPC/mpc5748g.s	required	SRS203,SRS204,SRS205,SRS206,SRS207,SRS209,SRS211,IRS054,STD081,STD082,STD083,STD085,STD089	Assembler and tool test for both MPC5748G cores, rejected names, and the unchanged e200z4 model.	
 llvm/test/CodeGen/PowerPC/mpc5748g.ll	required	SRS205,SRS206,STD081,STD083	Code generator rejects a function for either MPC5748G core because no instruction list is recorded.	

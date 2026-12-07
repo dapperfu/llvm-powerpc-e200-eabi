@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: MPC5744P, MPC5743R and MPC5748G LLVM Toolchain: Operational Concept Description
-VERSION: 1.2
+VERSION: 1.3
 DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
@@ -13,7 +13,7 @@ TITLE: 1.1 Identification
 
 [TEXT]
 STATEMENT: >>>
-This Operational Concept Description applies to the LLVM toolchain for the NXP MPC5744P, MPC5743R and MPC5748G microcontrollers: a C and C++ cross-development toolchain, built on the LLVM compiler infrastructure. The MPC5748G is selected by the full core name e200z4204n3 or e200z210n3. A family name such as e200z4 does not select either core. Further devices are added one at a time when a requirement names them.
+This Operational Concept Description applies to the LLVM toolchain for the NXP MPC5744P, MPC5743R and MPC5748G microcontrollers: a C and C++ cross-development toolchain, built on the LLVM compiler infrastructure. The MPC5748G is selected by the full core name e200z4204n3 or e200z210n3. A family name such as e200z4 does not select either core. Further devices are added one at a time when a requirement names them. SSS067 adds the e200z760 and the e200z759n3 as required processors. Their authorities are reference/e200z760RM.pdf and reference/e200z759CRM-2.pdf. SSS067 names no microcontroller.
 <<<
 
 [[/SECTION]]
@@ -45,7 +45,7 @@ TITLE: 2 Referenced documents
 
 [TEXT]
 STATEMENT: >>>
-The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF and the LLVM Project documentation.
+The applicable documents are those listed in section 2 of the System/Subsystem Specification. They are cited here by the same short names: MPC5744PRM, MPC5746RRM, AN5234, AN4658, e200z4RM, VLEPEM, VLEPIM, EREF, PowerISA, PPCEABI, PPC32ABI-EMB, SVR4ABI-PPC, ELF, DWARF, ISO/IEC 9899, ISO/IEC 14882, IEC 60559, ISO 26262-8, IEC 61508-3, MIL-STD-498, MPC5748GDS, MPC5748GRM, AN4802, AN5293, AN4830, MPC5748GREF, e200z760RM, e200z759CRM and the LLVM Project documentation.
 <<<
 
 [[/SECTION]]
@@ -93,7 +93,7 @@ TITLE: 4.2 Description of needed changes
 
 [TEXT]
 STATEMENT: >>>
-LLVM needs the e200z4251n3 and the e200z425n3 as processors, and the e200z4204n3 and the e200z210n3 of the MPC5748G as two further processors: the VLE instruction set of each in the assembler, disassembler and code generator; the embedded application binary interface in the compiler and linker; a runtime library built for each core; and binary utilities that understand VLE files. A Make or CMake build for the MPC5748G passes one of those two full names. A build that says only e200z4 is not a selection. A later device is added the same way, from its own reference manual, and is not supported before that.
+LLVM needs the e200z4251n3 and the e200z425n3 as processors, and the e200z4204n3 and the e200z210n3 of the MPC5748G as two further processors: the VLE instruction set of each in the assembler, disassembler and code generator; the embedded application binary interface in the compiler and linker; a runtime library built for each core; and binary utilities that understand VLE files. A Make or CMake build for the MPC5748G passes one of those two full names. A build that says only e200z4 is not a selection. A later device is added the same way, from its own reference manual, and is not supported before that. LLVM also needs the e200z760 and the e200z759n3 as processors. The authority for the e200z760 is reference/e200z760RM.pdf. The authority for the e200z759n3 is reference/e200z759CRM-2.pdf. The name e200z7 is not a selection.
 <<<
 
 [[/SECTION]]
@@ -113,7 +113,7 @@ TITLE: 4.4 Changes considered but not included
 
 [TEXT]
 STATEMENT: >>>
-The MPC5748G is in this revision by the requirement that names it. Its hardware security module, the MPC5746G, the MPC5747G, the MPC5747C, the MPC5748C, and a build that says only e200z4 are not processors the user selects. Each later device is added by its own requirement and is not supported before that requirement exists. The signal processing extension of the MPC5744P and the MPC5743R, an operating system port, a C library and a debugger are not part of this system. The MPC5743R lock-step core and its boot-only Core 1 are not processors the user selects.
+The MPC5748G is in this revision by the requirement that names it. Its hardware security module, the MPC5746G, the MPC5747G, the MPC5747C, the MPC5748C, and a build that says only e200z4 are not processors the user selects. The e200z760 and the e200z759n3 are in this revision by SSS067. No microcontroller that contains them is a device the user selects. Each later device is added by its own requirement and is not supported before that requirement exists. The signal processing extension of the MPC5744P and the MPC5743R, an operating system port, a C library and a debugger are not part of this system. The MPC5743R lock-step core and its boot-only Core 1 are not processors the user selects.
 <<<
 
 [[/SECTION]]
@@ -248,7 +248,7 @@ TITLE: 8.2 Limitations
 
 [TEXT]
 STATEMENT: >>>
-The signal processing extension of the MPC5744P and of the MPC5743R is not available to programs until a document that publishes its encodings is cited by a requirement. The public sources for the MPC5748G do not give either of its configurations a signal-processing extension, and the implemented-instruction list of each configuration waits on MPC5748GRM, as MPC5748GREF records. Position-independent code and thread-local storage are not offered, because the embedded ABI excludes them. Code built for one processor is not a substitute for code built for another. An e200z4204n3 image is not an e200z210n3 image.
+The signal processing extension of the MPC5744P and of the MPC5743R is not available to programs until a document that publishes its encodings is cited by a requirement. The public sources for the MPC5748G do not give either of its configurations a signal-processing extension, and the implemented-instruction list of each configuration waits on MPC5748GRM, as MPC5748GREF records. Position-independent code and thread-local storage are not offered, because the embedded ABI excludes them. Code built for one processor is not a substitute for code built for another. An e200z4204n3 image is not an e200z210n3 image. An e200z760 image is not an e200z759n3 image. The instruction set of each of those two cores is the set in its manual in reference/.
 <<<
 
 [[/SECTION]]

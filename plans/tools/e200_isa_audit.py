@@ -49,9 +49,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 PDF = {
     'Z1RM': 'e200z1RM', 'Z3RM': 'um0434-e200z3-powerpc-core-reference-manual-stmicroelectronics',
-    'Z4RM': 'e200Z4', 'Z6RM': 'E200Z6_RM', 'Z759CRM': 'e200z759CRM', 'Z7RM': 'e200z760RM',
+    'Z4RM': 'e200z4RM-0', 'Z6RM': 'e200z6RM-0', 'Z759CRM': 'e200z759CRM-2', 'Z7RM': 'e200z760RM',
     'VLEPEM': 'VLEPEM', 'VLEPIM': 'VLEPIM', 'SPEPEM': 'SPEPEM',
-    'MPC5744PRM': 'MPC5744PRM-cankao',
+    'MPC5744PRM': 'MPC5744PRM-6.1',
 }
 
 # (manual, first heading, end heading, -mcpu, -mattr) of each Book E index.

@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: MPC5744P, MPC5743R and MPC5748G LLVM Toolchain: System/Subsystem Specification
-VERSION: 1.3
+VERSION: 1.4
 DATE: 2026-12-06
 OPTIONS:
   ENABLE_MID: False
@@ -13,7 +13,7 @@ TITLE: 1.1 Identification
 
 [TEXT]
 STATEMENT: >>>
-This System/Subsystem Specification applies to the LLVM toolchain for the NXP MPC5744P, MPC5743R and MPC5748G microcontrollers. It is a C and C++ cross-development toolchain, built on the LLVM compiler infrastructure, that produces executable images for the main application core of each supported device. The MPC5744P main core is an e200z4251n3. The MPC5743R main application core is an e200z425n3. Both are 32-bit big-endian Power Architecture cores that execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G has two selectable processor configurations, the e200z4204n3 and the e200z210n3, each named in full. A family name such as e200z4 does not select either of them. MPC5748GREF records the public description of that device and the documents still required. Further devices are added one at a time, each by its own requirement, as SSS043 and SSS044 require.
+This System/Subsystem Specification applies to the LLVM toolchain for the NXP MPC5744P, MPC5743R and MPC5748G microcontrollers. It is a C and C++ cross-development toolchain, built on the LLVM compiler infrastructure, that produces executable images for the main application core of each supported device. The MPC5744P main core is an e200z4251n3. The MPC5743R main application core is an e200z425n3. Both are 32-bit big-endian Power Architecture cores that execute only the Variable-Length Encoding (VLE) instruction set. The MPC5748G has two selectable processor configurations, the e200z4204n3 and the e200z210n3, each named in full. A family name such as e200z4 does not select either of them. MPC5748GREF records the public description of that device and the documents still required. Further devices are added one at a time, each by its own requirement, as SSS043 and SSS044 require. SSS067 adds the e200z760 and the e200z759n3 as required processors. Their authorities are the core reference manuals e200z760RM and e200z759CRM. SSS067 names no microcontroller.
 <<<
 
 [[/SECTION]]
@@ -76,6 +76,8 @@ The documents below are the only technical sources for the target. Where a requi
 - AN5293: NXP Semiconductors, AN5293, Pretended Networking on MPC5748G, Rev. 0, 06/2016. It uses the short core names and identifies the security module as an e200z0-based HSM.
 - AN4830: Freescale Semiconductor, AN4830, MPC574xG MCUs Cookbook, Rev. 1, 06/2015. It corroborates the e200z4204 configuration string and that Core 0 starts the other cores. It is not an instruction-set authority.
 - MPC5748GREF: reference/MPC5748G.md in this repository. It records the public description of the MPC5748G and the documents still required. It is not an authority for an encoding.
+- e200z760RM: reference/e200z760RM.pdf in this repository. Freescale Semiconductor, e200z760n3 Power Architecture Core Reference Manual, document number e200z760RM, Rev. 2, 06/2012. The running header titles it as the e200z7 Power Architecture Core Reference Manual. The cover names e200z760n3 as the core it supports. Chapter 5 records EFPU2. Chapter 6 records the signal processing engine, version 2.1, and thirty-two 64-bit general-purpose registers. Chapter 1 records the VLE category. It is the authority for the e200z760 processor.
+- e200z759CRM: reference/e200z759CRM-2.pdf in this repository. Freescale Semiconductor, e200z759n3 Core Reference Manual, document number e200z759n3CRM, Rev. 2, January 2015. Chapter 1 records a 64-bit general-purpose register file, EFPU2, the Signal Processing Extension (SPE1.1) APU, and VLE in addition to the base PowerISA 2.06 instruction set. It is the authority for the e200z759n3 processor.
 - LLVM Project documentation: The LLVM Target-Independent Code Generator; Writing an LLVM Backend; LLVM Coding Standards; LLVM Testing Infrastructure Guide.
 <<<
 
@@ -536,6 +538,36 @@ COMMENT: >>>
 Qualification method: Test. Acceptance: The mixed link fails and leaves no output file. Recorded outputs for the e200z4251n3, the e200z425n3 and a baseline processor match the outputs from before the MPC5748G processors were added.
 <<<
 
+[REQUIREMENT]
+UID: SSS067
+TITLE: e200z760 and e200z759n3 are required processors
+STATEMENT: >>>
+The toolchain SHALL provide the e200z760 and the e200z759n3 as selectable target processors in every tool that takes a target processor. e200z760RM, Rev. 2 (06/2012), is the authority for the e200z760. That manual names e200z760n3 as the core it supports, and the names e200z760 and e200z760n3 SHALL select that one core. e200z759CRM, Rev. 2 (January 2015), is the authority for the e200z759n3. The e200z760 and the e200z759n3 SHALL be different processors. The name e200z7 SHALL NOT select either processor. This requirement names those cores and names no microcontroller. A device that contains either core remains unsupported until a requirement names that device as SSS044 requires.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each tool accepts e200z760, e200z760n3 and e200z759n3. e200z760 and e200z760n3 report one processor. e200z759n3 reports a different processor. A request for e200z7 fails and produces no output file.
+<<<
+
+[REQUIREMENT]
+UID: SSS068
+TITLE: Instruction sets of the e200z760 and the e200z759n3
+STATEMENT: >>>
+The compiler SHALL implement every instruction that e200z760RM lists as implemented by the e200z760, and every instruction that e200z759CRM lists as implemented by the e200z759n3, with the encoding, operands and effects those manuals give, except an instruction whose encoding no applicable document publishes. That exception is SSS054. The e200z760 processor SHALL include SPE version 2.1 and EFPU2, which e200z760RM chapters 6 and 5 record, and thirty-two 64-bit general-purpose registers, which chapter 6 records. The e200z759n3 processor SHALL include SPE 1.1 and EFPU2 and a 64-bit general-purpose register file, which e200z759CRM chapter 1 records, and SHALL NOT include SPE version 2.1. Both processors SHALL implement the base instruction set and the VLE category that their manuals record. The toolchain SHALL NOT give either processor an instruction taken from the implemented set of the other, or from the e200z4251n3, the e200z425n3, the e200z4204n3 or the e200z210n3, unless the authority for that processor lists the same instruction.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: A table drawn from reference/e200z760RM.pdf and from reference/e200z759CRM-2.pdf lists every implemented instruction. Each row whose encoding that manual publishes assembles to that encoding and disassembles back. A row whose encoding no applicable document publishes is rejected. The e200z759n3 rejects an SPE version 2.1 mnemonic. An instruction accepted for one of these processors and absent from its manual is rejected.
+<<<
+
+[REQUIREMENT]
+UID: SSS069
+TITLE: The two cores do not change other processors
+STATEMENT: >>>
+Selecting the e200z760 SHALL NOT change the instructions, registers or features selected for the e200z759n3, and selecting the e200z759n3 SHALL NOT change those selected for the e200z760. The addition of these two processors SHALL NOT change the behaviour of the toolchain for the e200z4251n3, the e200z425n3, the e200z4204n3, the e200z210n3, or any processor of the baseline LLVM release.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The feature set reported for each of the two cores is unchanged by the presence of the other. Recorded outputs for the four previously named cores and for a baseline processor match the outputs from before these two processors were added.
+<<<
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -916,7 +948,17 @@ TITLE: 6.2 Abbreviations
 
 [TEXT]
 STATEMENT: >>>
-ABI: application binary interface. CR: condition register. CTR: count register. DWARF: the debugging information format of that name. EABI: embedded application binary interface. EFPU2: embedded floating-point unit, version 2. ELF: executable and linking format. GPR: general-purpose register. LR: link register. LSP: lightweight signal processing. LTO: link-time optimisation. MPU: memory protection unit. MSR: machine state register. SDA: small data area. SPR: special-purpose register. VLE: variable-length encoding. XER: fixed-point exception register.
+ABI: application binary interface. CR: condition register. CTR: count register. DWARF: the debugging information format of that name. EABI: embedded application binary interface. EFPU2: embedded floating-point unit, version 2. ELF: executable and linking format. GPR: general-purpose register. LR: link register. LSP: lightweight signal processing. LTO: link-time optimisation. MPU: memory protection unit. MSR: machine state register. SDA: small data area. SPE: signal processing extension. SPE2: signal processing extension, version 2.1. SPR: special-purpose register. VLE: variable-length encoding. XER: fixed-point exception register.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 6.3 Core manuals for the e200z760 and the e200z759n3
+
+[TEXT]
+STATEMENT: >>>
+The authority for the e200z760 is reference/e200z760RM.pdf, document number e200z760RM, Rev. 2, 06/2012. Chapter 5 records EFPU2, chapter 6 records SPE version 2.1 and thirty-two 64-bit general-purpose registers, and chapter 1 records the VLE category. The authority for the e200z759n3 is reference/e200z759CRM-2.pdf, document number e200z759n3CRM, Rev. 2, January 2015. Chapter 1 records SPE 1.1, EFPU2, a 64-bit general-purpose register file, and VLE in addition to the base PowerISA 2.06 instruction set. SSS054 excludes an instruction of either core whose encoding neither manual publishes. SSS068 requires the instruction sets on that basis.
 <<<
 
 [[/SECTION]]
