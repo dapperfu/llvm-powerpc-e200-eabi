@@ -568,6 +568,19 @@ COMMENT: >>>
 Qualification method: Test. Acceptance: The feature set reported for each of the two cores is unchanged by the presence of the other. Recorded outputs for the four previously named cores and for a baseline processor match the outputs from before these two processors were added.
 <<<
 
+[REQUIREMENT]
+UID: SSS070
+TITLE: MPC5748G instructions from the public VLE and scalar floating-point record
+STATEMENT: >>>
+The toolchain SHALL generate, assemble and disassemble Variable-Length Encoding instructions for the e200z4204n3 and the e200z210n3. The e200z4204n3 SHALL use scalar single-precision embedded floating point in the general-purpose registers, and double precision SHALL be all-software floating point. The e200z210n3 SHALL compile floating-point operations as all-software floating point and SHALL report an error when hardware floating point is requested. The toolchain SHALL NOT enable SPE vector instructions, Book E encodings that are not part of the VLE set, LSP, classic floating-point registers, vector floating point, 64-bit general-purpose registers, or EFPU2 instructions beyond scalar single-precision embedded floating point.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: An integer function for either processor contains a VLE instruction. A single-precision add on the e200z4204n3 is efsadd. Floating point on the e200z210n3 is a library call. An SPE mnemonic, a non-VLE Book E encoding, and efsmax are rejected. MPC5748GRM is still not the transcribed mnemonic list; this requirement records the working set in MPC5748GREF section 8.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS063
+
 [[/SECTION]]
 
 [[SECTION]]

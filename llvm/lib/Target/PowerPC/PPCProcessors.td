@@ -136,21 +136,25 @@ def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
 // MPC5748G Core 0 and Core 1 (AN4802 Rev. 0, Table 2 and Table 3; MPC5748GDS
-// Rev. 6, Features and Figure 1). Dual issue, 32-bit GPRs, VLE, no Book E,
-// no signal processing, scalar single-precision floating point. No instruction
-// is enabled: reference/MPC5748G.md does not record the MPC5748GRM list.
+// Rev. 6, Features and Figure 1). Dual issue, 32-bit GPRs, VLE, no Book E
+// encodings outside that VLE set, no signal processing, scalar single-precision
+// floating point in the GPRs. FeatureVLE is the VLEPEM integer set. Scalar
+// efs* come from FeatureOnlyScalarEFP. EFPU2 (efsmax, efssqrt, half-precision)
+// is not enabled: those opcodes are in e200z4RM, which reference/MPC5748G.md
+// section 5 does not apply to this part. No schedule model.
 // The generic e200z4 model above is a different machine and is not this one.
 // Implements: SRS203
 // Implements: SRS211
-// Implements: SRS205
+// Implements: SRS220
 def : ProcessorModel<"e200z4204n3", NoSchedModel,
-                  [DirectiveE200, FeatureVLEEncoding, FeatureHardFloat]>;
+                  [DirectiveE200, FeatureVLE, FeatureOnlyScalarEFP]>;
 // MPC5748G Core 2 (AN4802 Rev. 0, Table 2 and Table 3). Single issue, 32-bit
-// GPRs, VLE, no Book E, no signal processing, no hardware floating point.
+// GPRs, VLE, no Book E encodings outside that VLE set, no signal processing,
+// no hardware floating point. Floating-point operations are library calls.
 // Implements: SRS204
-// Implements: SRS206
+// Implements: SRS221
 def : ProcessorModel<"e200z210n3", NoSchedModel,
-                  [DirectiveE200, FeatureVLEEncoding]>;
+                  [DirectiveE200, FeatureVLE]>;
 // The e200z759n3 of e200z759n3CRM, Rev. 2 (January 2015),
 // reference/e200z759CRM-2.pdf. Chapter 1 (printed pages 23-24, PDF pages
 // 21-22): 32-bit PowerISA 2.06, the VLE category, a 64-bit GPR file, EFPU2,

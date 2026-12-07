@@ -1544,13 +1544,22 @@ bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
                                            OperandVector &Operands,
                                            MCStreamer &Out, uint64_t &ErrorInfo,
                                            bool MatchingInlineAsm) {
-  // MPC5748GREF has not recorded an implemented-instruction list, so neither
-  // configuration may assemble a mnemonic. Directives and labels still parse.
-  // Implements: SRS205
-  // Implements: SRS206
-  if (getSTI().hasFeature(PPC::FeatureVLEEncoding))
-    return Error(IDLoc, "no instruction is recorded for this processor in "
-                        "reference/MPC5748G.md");
+  // The e200z210n3 has no SPE and no floating-point unit. SPE and embedded
+  // floating-point mnemonics have no assembler feature bit of their own, so
+  // reject them by name. The e200z4204n3 keeps scalar efs* and rejects SPE
+  // vector forms through FeatureOnlyScalarEFP. VLE mnemonics assemble for
+  // both processors.
+  // Implements: SRS220
+  // Implements: SRS221
+  if (getSTI().getCPU() == "e200z210n3" && !Operands.empty()) {
+    PPCOperand &First = static_cast<PPCOperand &>(*Operands[0]);
+    if (First.isToken()) {
+      StringRef Mnem = First.getToken();
+      if (Mnem.starts_with("ev") || Mnem.starts_with("efs") ||
+          Mnem.starts_with("efd") || Mnem == "brinc")
+        return Error(IDLoc, "instruction use requires an option to be enabled");
+    }
+  }
 
   MCInst Inst;
   const PPCInstrInfo *TII = static_cast<const PPCInstrInfo *>(&MII);

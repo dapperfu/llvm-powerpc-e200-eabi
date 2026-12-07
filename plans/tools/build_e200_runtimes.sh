@@ -36,6 +36,8 @@ e200z4      e200z4 no  hard
 e200z4-vle  e200z4 yes hard
 e200z4251n3 e200z4251n3 yes hard
 e200z425n3  e200z425n3 yes hard
+e200z4204n3 e200z4204n3 yes hard
+e200z210n3  e200z210n3 yes soft
 e200z6      e200z6 no  hard
 e200z759n3  e200z759n3 yes hard
 e200z760    e200z760 yes hard

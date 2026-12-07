@@ -74,10 +74,6 @@ class LLVM_LIBRARY_VISIBILITY PPCTargetInfo : public TargetInfo {
   bool HasOnlyScalarEFP = false;
   // Implements: SRS104
   bool HasVLE = false;
-  // VLE encoding of an MPC5748G configuration. No Book E, no instruction.
-  // Implements: SRS205
-  // Implements: SRS206
-  bool HasVLEEncoding = false;
   bool HasFrsqrte = false;
   bool HasFrsqrtes = false;
   bool HasP10Vector = false;

@@ -427,6 +427,36 @@ RELATIONS:
   VALUE: SSS063
 
 [REQUIREMENT]
+UID: SRS220
+TITLE: Instructions of the e200z4204n3
+STATEMENT: >>>
+Selecting the e200z4204n3 processor SHALL enable the Variable-Length Encoding instruction set and scalar single-precision embedded floating point in the general-purpose registers, and SHALL disable SPE vector instructions, Book E encodings that are not part of that VLE set, LSP, classic floating-point registers, vector floating point, 64-bit general-purpose registers, and the EFPU2 instructions beyond scalar single-precision embedded floating point. The software SHALL generate code for integer and single-precision floating-point operations of this processor. Double precision SHALL be all-software floating point.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: An integer function contains a VLE return. A single-precision add is efsadd. A double-precision add is a library call. An SPE mnemonic, a non-VLE Book E encoding, and efsmax are rejected.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS205
+- TYPE: Parent
+  VALUE: SSS070
+
+[REQUIREMENT]
+UID: SRS221
+TITLE: Instructions of the e200z210n3
+STATEMENT: >>>
+Selecting the e200z210n3 processor SHALL enable the Variable-Length Encoding instruction set and SHALL compile floating-point operations as all-software floating point. The software SHALL report an error when hardware floating point is requested. The software SHALL disable SPE, Book E encodings that are not part of that VLE set, LSP, classic floating-point registers, vector floating point and 64-bit general-purpose registers.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: An integer function contains a VLE return. A floating-point operation is a library call. A request for hardware floating point fails. An SPE mnemonic and a non-VLE Book E encoding are rejected.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS206
+- TYPE: Parent
+  VALUE: SSS070
+
+[REQUIREMENT]
 UID: SRS207
 TITLE: Family names are rejected
 STATEMENT: >>>

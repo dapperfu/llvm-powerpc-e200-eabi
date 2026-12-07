@@ -1,7 +1,5 @@
 # MPC5748G image. The processor is the full core name. There is no e200z4
-# default. The runtime library is not compiled: reference/MPC5748G.md has
-# not recorded an implemented-instruction list, so no compiler-rt unit can
-# be translated yet. The image is the label in start.S.
+# default. The image is the VLE return in start.S.
 # Implements: SRS208
 
 ifeq ($(origin E200_CPU), undefined)

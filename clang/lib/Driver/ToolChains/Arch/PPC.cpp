@@ -156,7 +156,7 @@ ppc::FloatABI ppc::getPPCFloatABI(const Driver &D, const llvm::Triple &Triple,
 
   // The e200z210n3 has no hardware floating-point unit (AN4802 Rev. 0,
   // Table 3). A request for one is an error.
-  // Implements: SRS206
+  // Implements: SRS221
   // Implements: IRS056
   if (getCPUName(D, Args, Triple) == "e200z210n3" &&
       ABI == ppc::FloatABI::Hard) {

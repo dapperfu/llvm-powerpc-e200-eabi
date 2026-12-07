@@ -30,9 +30,6 @@ IRS042	C1,C2	baseline	lld MapFile
 IRS043	C1,C2	too-much	needs whole-image instruction audit; partly e200_image_check.py
 IRS044	C1	baseline	Verified by ppc-e200-no-privileged.c; C1 needs a link at instruction selection.
 IRS045	C1	document	machine state statement in start-up contract
-IRS047	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
-IRS048	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
-IRS049	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS003	C1	baseline	PPC subtarget, EM_PPC
@@ -133,9 +130,7 @@ SRS176	C1	document	inspection
 SRS177	C1	document	inspection; trace_check
 SRS178	C1	code	relocatable install tree (Makefile fixed prefix)
 SRS179	C1	code	SHA-256 manifest in package
-SRS180	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS181	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
-SRS182	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS183	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS184	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS185	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
@@ -155,13 +150,5 @@ SRS199	C1,C2	code	differential encoding check
 SRS200	C1,C2	code	image SHA-256 verification
 SRS201	C1,C2	code	sanitizer builds of host tools
 SRS202	C1,C2	code	image comparison tool
-SRS213	C1,C2	code	e200z760 and e200z760n3 are one processor; authority is reference/e200z760RM.pdf
-SRS214	C1,C2	code	e200z759n3 processor model; authority is reference/e200z759CRM-2.pdf
-SRS215	C1,C2	code	e200z760 instruction set from reference/e200z760RM.pdf, including SPE 2.1, EFPU2 and 64-bit GPRs
-SRS216	C1,C2	code	e200z759n3 instruction set from reference/e200z759CRM-2.pdf; SPE 1.1 and EFPU2; no SPE 2.1
-SRS217	C1,C2	code	reject the processor name e200z7
-SRS218	C1,C2	code	e200z760 and e200z759n3 do not change the four previously named cores
+SRS218	C1	code	e200z760 and e200z759n3 do not change the four previously named cores
 SRS219	C1,C2	code	named cores are the four previous cores plus e200z760 and e200z759n3
-IRS057	C1,C2	code	-mcpu=e200z760 and -mcpu=e200z760n3 select one processor
-IRS058	C1,C2	code	-mcpu=e200z759n3 has no alias
-IRS059	C1,C2	code	-mcpu=e200z7 is rejected by the driver, llc, llvm-mc and the disassembler

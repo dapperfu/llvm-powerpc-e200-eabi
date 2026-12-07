@@ -1,19 +1,21 @@
-# MPC5748G configurations. No mnemonic is assembled: reference/MPC5748G.md
-# has not recorded the implemented-instruction list. The generic e200z4
-# model keeps the meaning the baseline of this tree gives it.
+# MPC5748G configurations. VLE integer mnemonics assemble. Scalar efs*
+# assembles for the e200z4204n3. SPE, non-VLE Book E, and efsmax do not.
+# The generic e200z4 model keeps the meaning the baseline of this tree gives it.
 # Verifies: SRS203
 # Verifies: SRS204
-# Verifies: SRS205
-# Verifies: SRS206
 # Verifies: SRS207
 # Verifies: SRS209
 # Verifies: SRS211
+# Verifies: SRS220
+# Verifies: SRS221
 # Verifies: IRS054
 # Verifies: STD081
 # Verifies: STD082
 # Verifies: STD083
 # Verifies: STD085
 # Verifies: STD089
+# Verifies: STD098
+# Verifies: STD099
 
 # RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=help < /dev/null 2>&1 \
 # RUN:   | FileCheck %s --check-prefix=HELP
@@ -28,14 +30,33 @@
 # RUN: llvm-readobj -S %t210.o | FileCheck %s --check-prefix=SEC
 # SEC: Name: .e200.cpu
 
-# SPE, Book E, and an e200z4 mnemonic are not recorded for either core.
-# RUN: echo 'evaddw 3, 4, 5' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj -o %t.ev.o 2>&1 | FileCheck %s --check-prefix=NOINSN
+# VLE integer instructions assemble and disassemble for both cores.
+# RUN: llvm-objdump -d --mcpu=e200z4204n3 --no-show-raw-insn %t420.o | FileCheck %s --check-prefix=DIS
+# RUN: llvm-objdump -d --mcpu=e200z210n3 --no-show-raw-insn %t210.o | FileCheck %s --check-prefix=DIS
+# DIS: e_add16i 3, 3, 1
+# DIS: se_blr
+
+# Scalar embedded floating point assembles on the e200z4204n3 only.
+# RUN: echo 'efsadd 3, 3, 4' | llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -show-encoding | FileCheck %s --check-prefix=EFS
+# EFS: efsadd 3, 3, 4
+# RUN: echo 'efsadd 3, 3, 4' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj -o %t.efs.o 2>&1 | FileCheck %s --check-prefix=NOOPT
+# RUN: not test -f %t.efs.o
+
+# SPE, non-VLE Book E, and an EFPU2 mnemonic from e200z4RM are rejected.
+# RUN: echo 'evaddw 3, 4, 5' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj -o %t.ev.o 2>&1 | FileCheck %s --check-prefix=NOOPT
 # RUN: not test -f %t.ev.o
-# RUN: echo 'wrteei 0' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj -o %t.wr.o 2>&1 | FileCheck %s --check-prefix=NOINSN
+# RUN: echo 'evaddw 3, 4, 5' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj -o %t.ev210.o 2>&1 | FileCheck %s --check-prefix=NOOPT
+# RUN: not test -f %t.ev210.o
+# RUN: echo 'addi 3, 3, 1' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj -o %t.wr.o 2>&1 | FileCheck %s --check-prefix=NOVLE
 # RUN: not test -f %t.wr.o
-# RUN: echo 'e_add16i 3, 3, 1' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj -o %t.ea.o 2>&1 | FileCheck %s --check-prefix=NOINSN
-# RUN: not test -f %t.ea.o
-# NOINSN: no instruction is recorded for this processor
+# RUN: echo 'addi 3, 3, 1' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj -o %t.wr210.o 2>&1 | FileCheck %s --check-prefix=NOVLE
+# RUN: not test -f %t.wr210.o
+# RUN: echo 'efsmax 3, 4, 5' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj -o %t.max.o 2>&1 | FileCheck %s --check-prefix=NOOPT
+# RUN: not test -f %t.max.o
+# RUN: echo 'efsmax 3, 4, 5' | not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj -o %t.max210.o 2>&1 | FileCheck %s --check-prefix=NOOPT
+# RUN: not test -f %t.max210.o
+# NOOPT: instruction use requires an option to be enabled
+# NOVLE: instruction is not available in VLE code
 
 # Family names are not processors. The tools exit before writing a file.
 # The baseline e200z4 name is not in this list.
@@ -68,3 +89,5 @@
 	.text
 	.globl _start
 _start:
+	e_add16i 3, 3, 1
+	se_blr

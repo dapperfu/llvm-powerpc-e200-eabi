@@ -126,13 +126,14 @@ void PPCSubtarget::initSubtargetFeatures(StringRef CPU, StringRef TuneCPU,
     report_fatal_error(
         "SPE and traditional floating point cannot both be enabled.\n", false);
 
-  // If not SPE, set standard FPU. An MPC5748G configuration has neither the
-  // classic FPU nor an instruction list yet (reference/MPC5748G.md).
-  // Implements: SRS205
-  // Implements: SRS206
+  // If not SPE, set standard FPU. The e200z210n3 has no floating-point unit.
+  // The e200z4204n3 keeps floating-point values in the GPRs (scalar embedded
+  // floating point), not in classic FPRs.
+  // Implements: SRS220
+  // Implements: SRS221
   if (!HasSPE)
     HasFPU = true;
-  if (hasVLEEncoding())
+  if (CPUName == "e200z210n3" || CPUName == "e200z4204n3")
     HasFPU = false;
 
   StackAlignment = getPlatformStackAlignment();

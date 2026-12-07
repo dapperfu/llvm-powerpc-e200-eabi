@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This fork and mainline LLVM</title>
+<meta name="description" content="What the powerpc-unknown-eabi LLVM fork adds to mainline LLVM 24, and which PowerPC cores and processors it supports.">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --ink: #1c2330;
+    --muted: #5a6475;
+    --accent: #0b6e8a;
+    --accent-2: #b4441f;
+    --rule: #d9dee7;
+    --bar: #14202e;
+    --bar-ink: #e9eef5;
+    --good: #1e7a45;
+    --good-bg: #e7f6ee;
+    --wait: #8a5a00;
+    --wait-bg: #fff6e0;
+    --up: #1d4e89;
+    --up-bg: #e8f1fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f141b;
+      --panel: #171e28;
+      --ink: #e6ebf2;
+      --muted: #9aa6b8;
+      --accent: #5fc3dd;
+      --accent-2: #f08a5d;
+      --rule: #2a3442;
+      --bar: #0a0f15;
+      --bar-ink: #e6ebf2;
+      --good: #6fd399;
+      --good-bg: #143024;
+      --wait: #f0c36a;
+      --wait-bg: #3a2e14;
+      --up: #8eb7e8;
+      --up-bg: #1a2838;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f141b;
+    --panel: #171e28;
+    --ink: #e6ebf2;
+    --muted: #9aa6b8;
+    --accent: #5fc3dd;
+    --accent-2: #f08a5d;
+    --rule: #2a3442;
+    --bar: #0a0f15;
+    --bar-ink: #e6ebf2;
+    --good: #6fd399;
+    --good-bg: #143024;
+    --wait: #f0c36a;
+    --wait-bg: #3a2e14;
+    --up: #8eb7e8;
+    --up-bg: #1a2838;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--accent); }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bar); color: var(--bar-ink);
+    display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center;
+    padding: 10px 16px;
+  }
+  .topbar strong { margin-right: auto; font-size: 15px; }
+  .topbar a {
+    color: var(--bar-ink); text-decoration: none; font-size: 14px;
+    padding: 4px 8px; border-radius: 6px;
+  }
+  .topbar a:hover, .topbar a:focus { background: rgba(255,255,255,0.12); }
+  .topbar a[aria-current="page"] { background: var(--accent); color: #fff; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 56px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 6px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; color: var(--accent); }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .lead {
+    background: var(--panel); border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent-2); border-radius: 8px;
+    padding: 16px 18px; margin: 16px 0 8px;
+  }
+  .lead p { margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .pill {
+    display: inline-block; font-size: 12px; font-weight: 650;
+    letter-spacing: 0.02em; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .pill.model { color: var(--good); background: var(--good-bg); border-color: var(--good); }
+  .pill.named { color: var(--wait); background: var(--wait-bg); border-color: var(--wait); }
+  .pill.up { color: var(--up); background: var(--up-bg); border-color: var(--up); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--rule);
+    border-radius: 8px; padding: 6px 10px;
+  }
+  .chip:hover, .chip:focus { border-color: var(--accent); }
+  .chip.model { border-left: 4px solid var(--good); }
+  .chip.named { border-left: 4px solid var(--wait); }
+  .chip.up { border-left: 4px solid var(--up); }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: 14.5px; margin: 8px 0 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+  th { color: var(--muted); font-weight: 650; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr.model td:first-child { box-shadow: inset 3px 0 0 var(--good); }
+  tr.named td:first-child { box-shadow: inset 3px 0 0 var(--wait); }
+  tr.up td:first-child { box-shadow: inset 3px 0 0 var(--up); }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+  pre {
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.45;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--rule);
+    border-radius: 8px; padding: 14px 16px;
+  }
+  .card h3 { margin: 0 0 6px; }
+  .card p, .card li { font-size: 15px; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .callout {
+    border: 1px dashed var(--accent-2); border-radius: 8px; padding: 12px 14px;
+    margin-top: 8px; font-size: 15px; background: var(--panel);
+  }
+  footer { margin-top: 28px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { border-bottom: 1px solid var(--rule); padding: 8px 0 8px 8px; }
+    td { border: 0; padding: 3px 0; }
+    td::before {
+      content: attr(data-label);
+      display: block; color: var(--muted); font-size: 11px;
+      font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Project pages">
+  <strong>llvm-project · e200 / VLE</strong>
+  <a href="elevator-speech.html">Elevator speech</a>
+  <a href="security-elevator-speech.html">Security speech</a>
+  <a href="fork-vs-mainline.html" aria-current="page">Fork vs mainline</a>
+  <a href="requirements_html/html/index.html">Requirements</a>
+</nav>
+
+<main>
+
+<h1>This fork and mainline LLVM</h1>
+<p class="sub">Branch <code>powerpc-unknown-eabi</code>, compared with upstream <code>main</code> at <code>4aaecc5903e6</code>. Both trees are LLVM 24.0.0git. The POWER, AIX, and ppc64le compilers in mainline are still here. The new work is a bare-metal e200 and VLE path.</p>
+
+<section class="lead">
+  <p>Mainline LLVM already compiles 32-bit and 64-bit PowerPC, including Book&nbsp;E parts such as the e500. It has no e200 processor name, no Variable-Length Encoding, and no <code>powerpc-unknown-eabi</code> toolchain for these cores. This fork adds ten <code>-mcpu</code> names. Each one selects an instruction set. The two MPC5748G names use the VLE integer set. <code>e200z4204n3</code> also uses scalar single-precision embedded floating point. <code>e200z210n3</code> is soft-float.</p>
+</section>
+
+<h2 id="cores">Cores and processors</h2>
+<div class="legend" aria-label="Support legend">
+  <span class="pill model">Modelled</span>
+  <span>Instruction set, assembler, and code generation follow that core's manual in this tree.</span>
+</div>
+<div class="legend">
+  <span class="pill up">Upstream</span>
+  <span>Already in mainline LLVM. This fork keeps it.</span>
+</div>
+
+<h3>Added by this fork</h3>
+<div class="chips" aria-label="e200 processors">
+  <a class="chip model" href="#e200z4251n3">e200z4251n3</a>
+  <a class="chip model" href="#e200z425n3">e200z425n3</a>
+  <a class="chip model" href="#e200z759n3">e200z759n3</a>
+  <a class="chip model" href="#e200z760">e200z760</a>
+  <a class="chip model" href="#e200z4">e200z4</a>
+  <a class="chip model" href="#e200z3">e200z3</a>
+  <a class="chip model" href="#e200z6">e200z6</a>
+  <a class="chip model" href="#e200z1">e200z1</a>
+  <a class="chip model" href="#e200z4204n3">e200z4204n3</a>
+  <a class="chip model" href="#e200z210n3">e200z210n3</a>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Processor</th>
+      <th>Status</th>
+      <th>What it is</th>
+      <th>Encoding</th>
+      <th>Registers and floating point</th>
+      <th>Schedule</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="model" id="e200z4251n3">
+      <td data-label="Processor"><code>e200z4251n3</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">MPC5744P core. Also selected by <code>-mcpu=mpc5744p</code>. MPC5744P RM Rev.&nbsp;6, chapters 14 and 15; AN4802 Tables 2, 3, and 5.</td>
+      <td data-label="Encoding">VLE is part of the processor, so <code>-mvle</code> is implied. Fixed-length Power ISA is not the encoding of this core (RM 14.2).</td>
+      <td data-label="Registers and floating point">32-bit GPRs. Scalar single-precision EFPU2 in the GPRs. Double is a library call. No SPE vector, no classic FPRs, no LSP. Also: <code>isel</code>, <code>msync</code>, halfword and byte reservations, debug notify halt, volatile context save/restore, <code>e_sc</code>, core MPU, decorated storage including the cache-bypass forms. The time base is absent (Figure 15-1).</td>
+      <td data-label="Schedule">Yes. <code>PPCE200Z4Model</code> from MPC5744P RM Tables 15-2 to 15-6. Clang defaults this CPU to DWARF&nbsp;4 and turns off floating-point contraction.</td>
+    </tr>
+    <tr class="model" id="e200z425n3">
+      <td data-label="Processor"><code>e200z425n3</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">MPC5743R core. Also selected by <code>-mcpu=mpc5743r</code>. AN4658 Rev.&nbsp;2.0, as recorded in SSS001. A different machine from <code>e200z4251n3</code> and from the <code>e200z4</code> family model.</td>
+      <td data-label="Encoding">VLE is part of the processor. The core is described as VLE-only, with no SPE.</td>
+      <td data-label="Registers and floating point">32-bit GPRs. Scalar single-precision embedded floating point. LSP encodings are unpublished, so they stay off. The time base is not generated for this CPU.</td>
+      <td data-label="Schedule">None yet. The cost model waits on the MPC5746R reference manual.</td>
+    </tr>
+    <tr class="model" id="e200z759n3">
+      <td data-label="Processor"><code>e200z759n3</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">e200z759n3 core reference manual, Rev.&nbsp;2 (January 2015). The spelling <code>e200z759</code> is rejected.</td>
+      <td data-label="Encoding">Book&nbsp;E and the VLE category. <code>-mcpu</code> turns VLE on.</td>
+      <td data-label="Registers and floating point">Thirty-two 64-bit GPRs. Integer instructions use the low 32 bits. EFPU2. SPE&nbsp;1.1. No classic FPRs. No SPE&nbsp;2.1. Also <code>isel</code>, <code>msync</code>, enhanced reservations, debug notify halt, and volatile context save/restore.</td>
+      <td data-label="Schedule">None (<code>NoSchedModel</code>).</td>
+    </tr>
+    <tr class="model" id="e200z760">
+      <td data-label="Processor"><code>e200z760</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">e200z760 reference manual, Rev.&nbsp;2 (06/2012). The cover name <code>e200z760n3</code> is this same processor. The spelling <code>e200z7</code> is rejected.</td>
+      <td data-label="Encoding">Book&nbsp;E and the VLE category. <code>-mcpu</code> turns VLE on.</td>
+      <td data-label="Registers and floating point">Thirty-two 64-bit GPRs. Integer instructions use the low 32 bits. EFPU2. SPE version&nbsp;2.1 (the SPE&nbsp;1.1 set plus the SPE2 forms). No classic FPRs. Same Book&nbsp;E extras as the e200z759n3: <code>isel</code>, <code>msync</code>, enhanced reservations, debug notify halt, volatile context save/restore.</td>
+      <td data-label="Schedule">None (<code>NoSchedModel</code>).</td>
+    </tr>
+    <tr class="model" id="e200z4">
+      <td data-label="Processor"><code>e200z4</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">Family model from the e200z4 Power Architecture Core RM, Rev.&nbsp;0. It is the family manual, and it is a different machine from <code>e200z4251n3</code>, <code>e200z425n3</code>, and <code>e200z4204n3</code>.</td>
+      <td data-label="Encoding">Book&nbsp;E by default. <code>-mvle</code> selects VLE. The family manual covers cores that execute both.</td>
+      <td data-label="Registers and floating point">32-bit GPRs. EFPU2 and SPE&nbsp;1.1, including vector SPE. Enhanced reservations, debug notify halt, volatile context save/restore.</td>
+      <td data-label="Schedule">None on this name. The z4 itinerary is attached to <code>e200z4251n3</code>.</td>
+    </tr>
+    <tr class="model" id="e200z3">
+      <td data-label="Processor"><code>e200z3</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">Family model from ST UM0434, the e200z3 PowerPC core reference manual.</td>
+      <td data-label="Encoding">Book&nbsp;E by default. <code>-mvle</code> selects VLE.</td>
+      <td data-label="Registers and floating point">SPE, scalar and vector single precision. Double is a library call. Embedded floating-point multiply-add is enabled (EB689).</td>
+      <td data-label="Schedule">None.</td>
+    </tr>
+    <tr class="model" id="e200z6">
+      <td data-label="Processor"><code>e200z6</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">Family model from the e200z6 PowerPC Core RM, Rev.&nbsp;0 (6/2004).</td>
+      <td data-label="Encoding">Book&nbsp;E. That revision of the manual does not describe VLE. The runtime script builds the Book&nbsp;E variant only.</td>
+      <td data-label="Registers and floating point">SPE, scalar and vector single precision. Double is a library call. Multiply-add stays off: EB689 puts those opcodes on the e200z6 parts that implement VLE.</td>
+      <td data-label="Schedule">None.</td>
+    </tr>
+    <tr class="model" id="e200z1">
+      <td data-label="Processor"><code>e200z1</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">Family model from the e200z1 Power Architecture Core RM, Rev.&nbsp;0.</td>
+      <td data-label="Encoding">Book&nbsp;E by default. <code>-mvle</code> selects VLE. Both runtime variants are built.</td>
+      <td data-label="Registers and floating point">Integer core. No floating-point unit, so the default is soft-float. <code>isel</code> and <code>msync</code>.</td>
+      <td data-label="Schedule">None.</td>
+    </tr>
+    <tr class="model" id="e200z4204n3">
+      <td data-label="Processor"><code>e200z4204n3</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">MPC5748G Core&nbsp;0 and Core&nbsp;1. AN4802 Rev.&nbsp;0, Tables 2 and 3. One <code>-mcpu</code> covers both instances. <code>e200z4</code> does not select this core, and <code>mpc5748g</code> is not a processor name.</td>
+      <td data-label="Encoding">VLE is implied, so <code>-mvle</code> is not required. Book&nbsp;E encodings that are not part of that VLE set are rejected. MPC5748GRM is not in this tree; the working set is the VLE integer instructions plus scalar <code>efs*</code>.</td>
+      <td data-label="Registers and floating point">32-bit GPRs. Scalar single-precision embedded floating point stays in the GPRs (<code>efsadd</code> and the other scalar <code>efs*</code> forms). Double is a library call. No SPE vector, no classic FPRs, no EFPU2 extras such as <code>efsmax</code>. The runtime script builds a hard-float variant.</td>
+      <td data-label="Schedule">None.</td>
+    </tr>
+    <tr class="model" id="e200z210n3">
+      <td data-label="Processor"><code>e200z210n3</code></td>
+      <td data-label="Status"><span class="pill model">Modelled</span></td>
+      <td data-label="What it is">MPC5748G Core&nbsp;2, the peripheral core. AN4802 Rev.&nbsp;0, Tables 2 and 3. <code>e200z2</code> is not a processor name in this tree.</td>
+      <td data-label="Encoding">VLE is implied. Book&nbsp;E encodings that are not part of that VLE set are rejected.</td>
+      <td data-label="Registers and floating point">32-bit GPRs. No hardware floating point. <code>-mhard-float</code> and <code>-mfloat-abi=hard</code> are errors. Floating-point operations are library calls. The runtime script builds a soft-float variant.</td>
+      <td data-label="Schedule">None.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Family names stay family names. <code>-mcpu=e200z4</code> is not rewritten to <code>e200z4251n3</code>, and <code>-mcpu=e200z7</code> is not rewritten to <code>e200z760</code>.</p>
+
+<h3>Spellings</h3>
+<table>
+  <thead>
+    <tr><th>You can write</th><th>The processor it selects</th></tr>
+  </thead>
+  <tbody>
+    <tr><td data-label="You can write"><code>-mcpu=mpc5744p</code></td><td data-label="Selects"><code>e200z4251n3</code></td></tr>
+    <tr><td data-label="You can write"><code>-mcpu=mpc5743r</code></td><td data-label="Selects"><code>e200z425n3</code></td></tr>
+    <tr><td data-label="You can write"><code>-mcpu=e200z760n3</code></td><td data-label="Selects"><code>e200z760</code></td></tr>
+    <tr><td data-label="You can write"><code>-mcpu=8548</code></td><td data-label="Selects"><code>e500</code> (this alias is already in mainline)</td></tr>
+  </tbody>
+</table>
+<p>The driver rejects <code>-mcpu=e200z7</code> and <code>-mcpu=e200z759</code> on their own, because a shared prefix is not a core. <code>mpc5748g</code>, <code>e200z0</code>, and <code>e200z2</code> are not processor models. The e200z0 manual is in <code>reference/</code> for reading. It does not add a <code>-mcpu</code>.</p>
+
+<h3>Already in mainline, and still here</h3>
+<p>These embedded models were in upstream <code>PPCProcessors.td</code> before this fork. Their feature lists are unchanged.</p>
+<div class="chips" aria-label="Upstream embedded processors">
+  <span class="chip up">440</span>
+  <span class="chip up">450</span>
+  <span class="chip up">e500</span>
+  <span class="chip up">e500mc</span>
+  <span class="chip up">e5500</span>
+  <span class="chip up">a2</span>
+</div>
+<p>The classic 32-bit cores (601 through 750, 7400, 7450, 970, G3, G4, G5) and the server line from <code>pwr3</code> through <code>pwr11</code>, plus <code>ppc64</code> and <code>ppc64le</code>, stay on their upstream models. Altivec, VSX, and the AIX path stay upstream. Mainline already has SPE for the e500. The SPE work in this fork is the e200 floating-point and SPE2 coverage, described below.</p>
+
+<h2 id="changes">What changed</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Clang</h3>
+    <ul>
+      <li>Target <code>powerpc-unknown-eabi</code>, big-endian bare metal.</li>
+      <li>The ten processor names above, the three device aliases, and the two rejected prefixes.</li>
+      <li><code>-mvle</code> / <code>-mno-vle</code>. A processor whose model includes <code>vle</code> implies <code>-mvle</code>.</li>
+      <li><code>-msoft-float</code> / <code>-mhard-float</code>. <code>e200z1</code> and <code>e200z210n3</code> default to soft-float. Hard-float is an error on <code>e200z210n3</code>.</li>
+      <li>NXP GCC-style macros <code>__PPCE200Z1__</code>, <code>__PPCE200Z3__</code>, <code>__PPCE200Z4__</code>, and <code>__PPCE200Z6__</code> for those family names. <code>e200z4251n3</code> defines <code>__PPCE200Z4__</code>, matching the vendor compiler that builds that core as <code>-mcpu=e200z4</code>. <code>e200z425n3</code>, <code>e200z759n3</code>, <code>e200z760</code>, and the two MPC5748G names do not take a family macro from a shared prefix.</li>
+      <li><code>__SPE__</code> where the core has the SPE APU. Scalar-only EFPU2 cores do not define it.</li>
+      <li><code>__NO_LWSYNC__</code> on every e200 and on the e500.</li>
+      <li>For <code>e200z4251n3</code> only: DWARF&nbsp;4 by default, call-frame information in every frame, and no contraction that would change a floating-point result. Code generation is the same with and without <code>-g</code>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>LLVM PowerPC back end</h3>
+    <ul>
+      <li>VLE instruction tables (<code>PPCInstrVLE.td</code>) and four passes: prepare, convert, pick a 16-bit or 32-bit form, and shrink for size.</li>
+      <li>e200 Book&nbsp;E extras in <code>PPCInstrE200.td</code>: core MPU, decorated storage, debug notify halt, <code>e_sc</code>.</li>
+      <li>SPE extended for single-precision embedded floating point and EFPU2 (min, max, square root, half-precision conversions, multiply-add).</li>
+      <li>New SPE&nbsp;2.1 table, <code>PPCInstrSPE2.td</code>, used by <code>e200z760</code>.</li>
+      <li>One pipeline model, <code>PPCScheduleE200z4.td</code>, used by <code>e200z4251n3</code>.</li>
+      <li>ELF VLE section flag <code>SHF_PPC_VLE</code> and program flag <code>PF_PPC_VLE</code>. VLE and EABI small-data relocations, including <code>R_PPC_VLE_*</code> and <code>R_PPC_EMB_SDA21</code>.</li>
+      <li>EABI small-data and position-independent code lowering for this triple.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>lld, compiler-rt, and object tools</h3>
+    <ul>
+      <li>lld links PPC32 VLE: the VLE relocations, the VLE section flag, SDA, and the VLE fill path.</li>
+      <li><code>compiler-rt</code> EABI <code>savegpr</code> / <code>restgpr</code> helpers, and a bare-metal builtins library per variant from <code>plans/tools/build_e200_runtimes.sh</code>.</li>
+      <li><code>llvm-objdump</code>, <code>llvm-readobj</code>, and <code>obj2yaml</code> show the VLE flags and the new relocations.</li>
+      <li>The packaged toolchain also builds lldb.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Requirements and manuals</h3>
+    <ul>
+      <li>StrictDoc sources under <code>reqs/</code> (OCD, SSS, SRS, IRS, STP, STD) and the generated HTML under <code>docs/requirements_html/</code>.</li>
+      <li>Core manuals, VLEPEM, VLEPIM, SPEPEM, and the EABI supplement under <code>reference/</code>. Processor features cite those documents.</li>
+      <li>ISA and image checks under <code>plans/tools/</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="runtimes">compiler-rt variants</h2>
+<p><code>plans/tools/build_e200_runtimes.sh</code> builds a builtins archive for each line and writes <code>multilib.yaml</code> so Clang picks it from <code>-mcpu</code>, VLE, and the float ABI. A C library is not part of that build.</p>
+<table>
+  <thead>
+    <tr><th>Variant directory</th><th>Flags</th></tr>
+  </thead>
+  <tbody>
+    <tr><td data-label="Variant"><code>e200z1</code></td><td data-label="Flags"><code>-mcpu=e200z1 -mno-vle -msoft-float</code></td></tr>
+    <tr><td data-label="Variant"><code>e200z1-vle</code></td><td data-label="Flags"><code>-mcpu=e200z1 -mvle -msoft-float</code></td></tr>
+    <tr><td data-label="Variant"><code>e200z3</code>, <code>e200z3-vle</code></td><td data-label="Flags"><code>-mcpu=e200z3</code> with <code>-mno-vle</code> or <code>-mvle</code>, hard-float</td></tr>
+    <tr><td data-label="Variant"><code>e200z4</code>, <code>e200z4-vle</code></td><td data-label="Flags"><code>-mcpu=e200z4</code> with <code>-mno-vle</code> or <code>-mvle</code>, hard-float</td></tr>
+    <tr><td data-label="Variant"><code>e200z6</code></td><td data-label="Flags"><code>-mcpu=e200z6 -mno-vle -mhard-float</code></td></tr>
+    <tr><td data-label="Variant"><code>e200z4251n3</code></td><td data-label="Flags"><code>-mcpu=e200z4251n3 -mvle -mhard-float</code></td></tr>
+    <tr><td data-label="Variant"><code>e200z425n3</code></td><td data-label="Flags"><code>-mcpu=e200z425n3 -mvle -mhard-float</code></td></tr>
+    <tr><td data-label="Variant"><code>e200z759n3</code></td><td data-label="Flags"><code>-mcpu=e200z759n3 -mvle -mhard-float</code></td></tr>
+    <tr><td data-label="Variant"><code>e200z760</code></td><td data-label="Flags"><code>-mcpu=e200z760 -mvle -mhard-float</code></td></tr>
+    <tr><td data-label="Variant"><code>e200z4204n3</code></td><td data-label="Flags"><code>-mcpu=e200z4204n3 -mvle -mhard-float</code></td></tr>
+    <tr><td data-label="Variant"><code>e200z210n3</code></td><td data-label="Flags"><code>-mcpu=e200z210n3 -mvle -msoft-float</code></td></tr>
+  </tbody>
+</table>
+<p>There is no <code>e200z7</code> variant.</p>
+
+<h2 id="invoke">Selecting a core</h2>
+<pre><code>clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 -ffreestanding -c app.c
+clang --target=powerpc-unknown-eabi -mcpu=mpc5744p -ffreestanding -c app.c
+clang --target=powerpc-unknown-eabi -mcpu=e200z4 -mvle -c app.c
+clang --target=powerpc-unknown-eabi -mcpu=e200z760 -c app.c
+clang --target=powerpc-unknown-eabi -mcpu=e200z1 -msoft-float -c app.c</code></pre>
+<p>The first two commands are the same core. VLE is already on for <code>e200z4251n3</code>, <code>e200z425n3</code>, <code>e200z4204n3</code>, <code>e200z210n3</code>, <code>e200z759n3</code>, and <code>e200z760</code>. On <code>e200z1</code>, <code>e200z3</code>, and <code>e200z4</code>, VLE is a separate <code>-mvle</code>.</p>
+
+<h2 id="open">Still open on the e200 path</h2>
+<ul>
+  <li><code>e200z4204n3</code> and <code>e200z210n3</code> generate VLE code. MPC5748GRM is still not in this tree, so endian macros stay off, there is no pipeline model, and the mnemonic list has not been checked line by line against that manual.</li>
+  <li>LSP on the MPC5744P and MPC5743R cores is unpublished in this tree, so it is off.</li>
+  <li>A pipeline model exists for <code>e200z4251n3</code> only. <code>llvm-mca</code> has no itinerary for the other e200 names.</li>
+  <li>The e200z6 Rev.&nbsp;0 manual in the tree does not describe VLE, and this model follows that manual.</li>
+  <li>No C library, startup file, or board support package is built with the compiler. The builtins script leaves room for headers and <code>crt0.o</code> beside each variant.</li>
+</ul>
+<div class="callout">
+  This page describes the tree. It is not a claim that the compiler, the linker, or a part is qualified, certified, or conformant to ISO&nbsp;26262, IEC&nbsp;61508, or a vendor ABI test suite.
+</div>
+
+<footer>
+  <p>Processor rows follow <code>llvm/lib/Target/PowerPC/PPCProcessors.td</code> and <code>llvm/include/llvm/TargetParser/PPCTargetParser.def</code>. Runtime rows follow <code>plans/tools/build_e200_runtimes.sh</code>. Comparison base: upstream <code>main</code> at <code>4aaecc5903e6</code>, LLVM 24.0.0git.</p>
+</footer>
+
+</main>
+</body>
+</html>

@@ -209,16 +209,6 @@ def FeatureE500      : SubtargetFeature<"e500", "IsE500", "true",
 def FeatureVLE       : SubtargetFeature<"vle", "HasVLE", "true",
                          "Enable Variable-Length Encoding (VLE) instructions",
                          [FeatureBookE]>;
-// VLE as the encoding of an MPC5748G configuration (MPC5748GDS Rev. 6,
-// Features; AN4802 Rev. 0, Table 3). This does not imply Book E and does not
-// enable any instruction. reference/MPC5748G.md has not recorded the
-// implemented-instruction list from MPC5748GRM.
-// Implements: SRS205
-// Implements: SRS206
-def FeatureVLEEncoding : SubtargetFeature<"vle-encoding", "HasVLEEncoding",
-                         "true",
-                         "VLE is the encoding; no instruction is enabled until "
-                         "MPC5748GREF records the implemented list">;
 // The Volatile Context Save/Restore category of the e200z4 and e200z7: the VLE
 // e_lmv* and e_stmv* instructions (e200z4 RM 3.15; e200z7 RM 3.14).
 def FeatureVolatileContext : SubtargetFeature<"volatile-context",

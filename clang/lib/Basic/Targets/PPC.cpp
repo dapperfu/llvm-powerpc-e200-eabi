@@ -65,11 +65,6 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
       HasPCRelativeMemops = true;
     } else if (Feature == "+vle") {
       HasVLE = true;
-    } else if (Feature == "+vle-encoding") {
-      // MPC5748G: VLE is the encoding. Book E and its mnemonics stay off.
-      // Implements: SRS205
-      // Implements: SRS206
-      HasVLEEncoding = true;
     } else if (Feature == "+efp-scalar-only") {
       HasOnlyScalarEFP = true;
     } else if (Feature == "+spe" || Feature == "+efpu2" ||
@@ -101,9 +96,11 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
     // all.
   }
 
+  // The e200z4204n3 uses scalar embedded floating point in the GPRs.
+  // Implements: SRS220
   // The e200z210n3 has no hardware floating-point unit (AN4802 Rev. 0,
   // Table 3).
-  // Implements: SRS206
+  // Implements: SRS221
   // Implements: IRS056
   if (CPU == "e200z210n3")
     FloatABI = SoftFloat;
@@ -454,15 +451,20 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // reference/MPC5748G.md, so neither endian macro is defined.
   // Implements: IRS055
   // Implements: IRS056
-  if (HasVLE || HasVLEEncoding) {
+  if (HasVLE) {
     Builder.defineMacro("__VLE__");
     Builder.defineMacro("__PPCVLE__");
   }
-  if (HasVLEEncoding) {
+  // Endianness of these two configurations is not recorded in
+  // reference/MPC5748G.md, so neither endian macro is defined.
+  // Implements: IRS055
+  // Implements: IRS056
+  if (CPU == "e200z4204n3" || CPU == "e200z210n3") {
     Builder.undefineMacro("__BIG_ENDIAN__");
     Builder.undefineMacro("__LITTLE_ENDIAN__");
   }
-  if (HasSPE || HasVLEEncoding || FloatABI == SoftFloat)
+  if (HasSPE || FloatABI == SoftFloat || CPU == "e200z4204n3" ||
+      CPU == "e200z210n3")
     Builder.defineMacro("__NO_FPRS__");
   if (FloatABI == SoftFloat) {
     Builder.defineMacro("_SOFT_FLOAT");
@@ -749,7 +751,6 @@ bool PPCTargetInfo::hasFeature(StringRef Feature) const {
       .Case("spe", HasSPE)
       .Case("spe2", HasSPE2)
       .Case("vle", HasVLE)
-      .Case("vle-encoding", HasVLEEncoding)
       .Case("mma", HasMMA)
       .Case("rop-protect", HasROPProtect)
       .Case("quadword-atomics", HasQuadwordAtomics)

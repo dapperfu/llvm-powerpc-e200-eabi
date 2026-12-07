@@ -1575,6 +1575,32 @@ RELATIONS:
   VALUE: SRS206
 
 [REQUIREMENT]
+UID: STD098
+TITLE: e200z4204n3 code generation
+STATEMENT: >>>
+The test SHALL compile an integer function and a single-precision floating-point function for the e200z4204n3, and SHALL assemble a VLE mnemonic and a scalar embedded floating-point mnemonic for that processor.
+<<<
+COMMENT: >>>
+Pass criterion: The integer function contains se_blr, the single-precision add is efsadd, double precision is a call to __adddf3, and the assembled VLE mnemonic disassembles to the same mnemonic. Verifies: SRS220.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS220
+
+[REQUIREMENT]
+UID: STD099
+TITLE: e200z210n3 code generation
+STATEMENT: >>>
+The test SHALL compile an integer function and a floating-point function for the e200z210n3.
+<<<
+COMMENT: >>>
+Pass criterion: The integer function contains se_blr, and the floating-point operation is a library call. Verifies: SRS221.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS221
+
+[REQUIREMENT]
 UID: STD084
 TITLE: MPC5748G predefined macros
 STATEMENT: >>>
