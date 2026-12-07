@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e200 and VLE LLVM toolchain</title>
+<meta name="description" content="Index of the e200 and VLE LLVM fork: project justification, requirements, and the notes in this directory.">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --ink: #1c2330;
+    --muted: #5a6475;
+    --accent: #0b6e8a;
+    --accent-2: #b4441f;
+    --rule: #d9dee7;
+    --bar: #14202e;
+    --bar-ink: #e9eef5;
+    --shadow: 0 1px 2px rgba(20, 32, 46, 0.06), 0 1px 3px rgba(20, 32, 46, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f141b;
+      --panel: #171e28;
+      --ink: #e6ebf2;
+      --muted: #9aa6b8;
+      --accent: #5fc3dd;
+      --accent-2: #f08a5d;
+      --rule: #2a3442;
+      --bar: #0a0f15;
+      --bar-ink: #e6ebf2;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f141b;
+    --panel: #171e28;
+    --ink: #e6ebf2;
+    --muted: #9aa6b8;
+    --accent: #5fc3dd;
+    --accent-2: #f08a5d;
+    --rule: #2a3442;
+    --bar: #0a0f15;
+    --bar-ink: #e6ebf2;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--accent); }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bar); color: var(--bar-ink);
+    display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center;
+    padding: 10px 16px;
+  }
+  .topbar strong { margin-right: auto; font-size: 15px; }
+  .topbar a {
+    color: var(--bar-ink); text-decoration: none; font-size: 14px;
+    padding: 4px 8px; border-radius: 6px;
+  }
+  .topbar a:hover, .topbar a:focus { background: rgba(255,255,255,0.12); }
+  .topbar a[aria-current="page"] { background: var(--accent); color: #fff; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .justification p { margin: 0 0 14px; }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .card:hover, .card:focus {
+    border-color: var(--accent);
+    box-shadow: 0 2px 4px rgba(20, 32, 46, 0.08), 0 4px 8px rgba(20, 32, 46, 0.12);
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--accent);
+  }
+  .card p { margin: 0; font-size: 15px; color: var(--ink); }
+  .kicker {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+  footer {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+  }
+  @media (max-width: 720px) {
+    .cards { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+    main { padding: 18px 16px 40px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .card:hover,
+    :root:not([data-theme="light"]) .card:focus {
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] .card:hover,
+  :root[data-theme="dark"] .card:focus {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Project pages">
+  <strong>llvm-project · e200 / VLE</strong>
+  <a href="index.html" aria-current="page">Index</a>
+  <a href="elevator-speech.html">Elevator speech</a>
+  <a href="security-elevator-speech.html">Security speech</a>
+  <a href="fork-vs-mainline.html">Fork vs mainline</a>
+  <a href="requirements_html/html/index.html">Requirements</a>
+</nav>
+
+<main>
+
+<h1>e200 and VLE LLVM toolchain</h1>
+<p class="sub">Why this fork exists, and where the notes and requirements are.</p>
+
+<section class="justification" aria-label="Project justification">
+  <p>Power Architecture e200 cores are already in production vehicles. On parts such as the MPC5744P, VLE is the only instruction encoding those cores execute. The compiler those parts ship with is a vendor GCC 4.9-generation toolchain. A functional-safety programme needs a compiler whose encodings, options, and failures can be read and tested from sources we hold.</p>
+  <p>This tree is a fork of LLVM. It keeps the upstream PowerPC compilers and adds a bare-metal e200 and VLE path. Encodings are written from reference manuals, and each one is cited to a manual section. Requirements, interfaces, and tests are kept in StrictDoc as MIL-STD-498 documents. Clang, the sanitizers, coverage including MC/DC, lld, and lldb are the tools the flow uses. None of that is a qualification package.</p>
+  <p>The links below are the written case for the work, the same case for a security audience, the comparison of this fork with mainline LLVM, a technical brief on Caterpillar ECM toolchains, and the requirements themselves. Check a claim on those pages before treating it as evidence.</p>
+</section>
+
+<ul class="cards">
+  <li>
+    <a class="card" href="requirements_html/html/index.html">
+      <span class="kicker">Requirements</span>
+      <h2>Project index</h2>
+      <p>The StrictDoc tree for the MPC5744P, MPC5743R, and MPC5748G LLVM toolchain requirements.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="requirements_html/html/reqs/ocd/OCD001.sdoc.html">
+      <span class="kicker">OCD</span>
+      <h2>Operational concept</h2>
+      <p>How the toolchain is used, before the requirements that follow from that use.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="requirements_html/html/reqs/sss/SSS001.sdoc.html">
+      <span class="kicker">SSS</span>
+      <h2>System specification</h2>
+      <p>System and subsystem requirements for the e200 and VLE toolchain.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="requirements_html/html/reqs/srs/SRS001.sdoc.html">
+      <span class="kicker">SRS</span>
+      <h2>Software requirements</h2>
+      <p>Software requirements allocated from the system specification.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="requirements_html/html/reqs/irs/IRS001.sdoc.html">
+      <span class="kicker">IRS</span>
+      <h2>Interface requirements</h2>
+      <p>Interface requirements of the toolchain software.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="requirements_html/html/reqs/stp/STP001.sdoc.html">
+      <span class="kicker">STP</span>
+      <h2>Software test plan</h2>
+      <p>How the software requirements will be qualified.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="requirements_html/html/reqs/std/STD001.sdoc.html">
+      <span class="kicker">STD</span>
+      <h2>Software test description</h2>
+      <p>The test cases that check the software and interface requirements.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="elevator-speech.html">
+      <span class="kicker">Note</span>
+      <h2>Elevator speech</h2>
+      <p>The one-page case for an open LLVM toolchain whose behaviour we can build, analyse, test, and explain.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="security-elevator-speech.html">
+      <span class="kicker">Note</span>
+      <h2>Security speech</h2>
+      <p>The same case, written for blue, red, and purple teams.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="fork-vs-mainline.html">
+      <span class="kicker">Note</span>
+      <h2>Fork versus mainline</h2>
+      <p>What this fork adds to mainline LLVM, and which e200 cores it names.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="caterpillar-ecm.html">
+      <span class="kicker">Note</span>
+      <h2>Caterpillar ECM brief</h2>
+      <p>A technical brief on Caterpillar ECM toolchains, and what this tree does and does not support.</p>
+    </a>
+  </li>
+</ul>
+
+<footer>
+  <p><strong>Important.</strong> This page does not say that any software or toolchain is IEC 61508 or ISO 26262 compliant, certified, or qualified. Those claims rest on verification, validation, and independent assessment, not on the compiler.</p>
+</footer>
+
+</main>
+</body>
+</html>

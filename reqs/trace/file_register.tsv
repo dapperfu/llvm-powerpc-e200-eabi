@@ -302,6 +302,7 @@ clang/test/Driver/ppc-e200-dwarf-version.c	required	IRS036	Checks the default DW
 llvm/test/MC/PowerPC/vle/vle-debug-line-16bit.s	required	SRS149	Line and CFA rows of 16-bit VLE code land on 2-byte instruction boundaries; a regression test for the .debug_line placement fix.	
 docs/security-elevator-speech.html	document	SSS040	Security elevator speech page, merged from powerpc-unknown-eabi; no requirement asks for this content.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content.
 docs/fork-vs-mainline.html	document	SSS040	Comparison of this fork with mainline LLVM, including the modelled e200 processors.	Kept as a project page; no requirement asks for this page.
+docs/index.html	document	SSS040	Front page of the published site, linking the requirements and the notes beside them.	Kept as a project page; no requirement asks for this page.
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 human.md	document	SSS040	Empty file reserved for human commentary.	No requirement asks for this file. It is empty and is not a requirement carrier.
 lldb/tools/driver/CMakeLists.txt	tooling	SSS040	Drops -static from the lldb driver link when LLVM_BUILD_STATIC is set, so the driver can link the shared liblldb.	No requirement asks for this host-build workaround.
