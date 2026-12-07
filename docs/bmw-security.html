@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e200 cores in BMW vehicles</title>
+<meta name="description" content="A security-research note on e200 cores identified in BMW production controllers, the BCP-01 exposure range, and what this LLVM fork can read without that hardware.">
+<style>
+:root {
+  --blue: #1C69D4;
+  --blue-dark: #0653B6;
+  --black: #262626;
+  --white: #FFFFFF;
+  --gray: #F6F6F6;
+  --muted: #4D4D4D;
+  --line: #D0D0D0;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+a { color: var(--blue-dark); }
+.hero {
+  background: var(--blue);
+  color: var(--white);
+  padding: 2.2rem 1.4rem 1.6rem;
+  border-bottom: 14px solid var(--black);
+}
+.hero .kicker {
+  margin: 0 0 0.4rem;
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 2rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.hero .tagline {
+  margin: 0.9rem 0 0;
+  max-width: 40rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.hero p { margin: 0.7rem 0 0; max-width: 44rem; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1rem 3rem; }
+.layout { display: block; }
+nav.toc { display: none; }
+details.toc-narrow {
+  margin: 1rem 0;
+  background: var(--gray);
+  border-left: 8px solid var(--blue);
+}
+details.toc-narrow summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.6rem 0.8rem;
+}
+details.toc-narrow ol, nav.toc ol { margin: 0; padding: 0.4rem 0.8rem 0.8rem 1.6rem; }
+nav.toc a, details.toc-narrow a { color: var(--black); text-decoration: none; }
+nav.toc a:hover, details.toc-narrow a:hover { background: #D6E6FA; }
+main h2 {
+  margin: 2rem 0 0.7rem;
+  background: var(--black);
+  color: var(--white);
+  padding: 0.45rem 0.7rem;
+  border-left: 10px solid var(--blue);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+main h3 {
+  margin: 1.3rem 0 0.4rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 4px solid var(--blue);
+  font-size: 1.05rem;
+}
+main p, main li { max-width: 46rem; }
+main a:hover { background: #D6E6FA; }
+.callout, blockquote {
+  background: var(--gray);
+  padding: 0.7rem 0.9rem;
+  border-left: 8px solid var(--blue);
+  margin: 0.8rem 0;
+}
+blockquote { margin-left: 0; max-width: 46rem; }
+blockquote p { margin: 0.4rem 0 0; }
+blockquote p:first-child { margin-top: 0; }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.metric {
+  background: var(--gray);
+  border-top: 8px solid var(--blue);
+  padding: 0.7rem 0.75rem 0.8rem;
+}
+.metric b {
+  display: block;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.metric span { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.82rem; }
+.scroll { overflow-x: auto; margin: 0.6rem 0 1rem; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th {
+  background: var(--black);
+  color: var(--white);
+  text-align: left;
+  font-weight: 700;
+  padding: 0.4rem 0.45rem;
+  border-bottom: 4px solid var(--blue);
+  white-space: nowrap;
+}
+td {
+  padding: 0.38rem 0.45rem;
+  border-bottom: 1px solid #D5D5D5;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: var(--gray); }
+tr.bcp td { background: #E8F1FC; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+caption {
+  caption-side: bottom;
+  text-align: left;
+  color: var(--muted);
+  padding: 0.4rem 0.2rem 0;
+  font-size: 0.8rem;
+}
+code, pre { font-family: "Courier New", Courier, monospace; }
+pre {
+  background: var(--gray);
+  border-left: 8px solid var(--blue);
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  line-height: 1.35;
+  font-size: 0.86rem;
+  max-width: 46rem;
+}
+ol.refs li { margin: 0.35rem 0; }
+footer.note {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 46rem;
+}
+@media (min-width: 960px) {
+  .layout { display: grid; grid-template-columns: 14rem 1fr; gap: 1.2rem; align-items: start; }
+  nav.toc {
+    display: block;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow: auto;
+    background: var(--gray);
+    border-top: 8px solid var(--blue);
+    padding-top: 0.4rem;
+  }
+  nav.toc p {
+    margin: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  details.toc-narrow { display: none; }
+}
+@media (max-width: 800px) {
+  .hero h1 { font-size: 1.55rem; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .hero { padding: 0.4rem 0 0.6rem; border-bottom-width: 6px; }
+  nav.toc, details.toc-narrow { display: none; }
+  .layout { display: block; }
+  a { text-decoration: none; }
+  .scroll { overflow: visible; border: 0; }
+  thead { display: table-header-group; }
+  tr, .metric, pre, blockquote { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  body { font-size: 11pt; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Independent technical note</p>
+  <h1>e200 cores in BMW vehicles</h1>
+  <p class="tagline">The gateway sits on the network boundary. The firmware is VLE. The tool that matters reads the image.</p>
+  <p>This page is not a BMW publication and not an LLVM Foundation release. No BMW logo is used. It records a researcher's identification of Power Architecture e200 cores in production BMW controllers, and what this LLVM fork can read without that hardware.</p>
+</header>
+
+<div class="wrap">
+<details class="toc-narrow">
+  <summary>Contents</summary>
+  <ol>
+    <li><a href="#pitch">The short version</a></li>
+    <li><a href="#inventory">Controllers</a></li>
+    <li><a href="#exposure">BCP-01 exposure</a></li>
+    <li><a href="#tools">Reading an image</a></li>
+    <li><a href="#limit">Not in this fork yet</a></li>
+    <li><a href="#references">References</a></li>
+  </ol>
+</details>
+
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#pitch">The short version</a></li>
+    <li><a href="#inventory">Controllers</a></li>
+    <li><a href="#exposure">BCP-01 exposure</a></li>
+    <li><a href="#tools">Reading an image</a></li>
+    <li><a href="#limit">Not in this fork yet</a></li>
+    <li><a href="#references">References</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="pitch">
+<h2>1. The short version</h2>
+<p>BMW vehicles have carried e200 cores since at least 2010. The supplied note names central gateways, body domain controllers, gasoline and diesel engine management, electric power steering, and infotainment. Infotainment is named as a class and is not given a controller, so this page adds no part for it.</p>
+<p>Production firmware on these cores is VLE. The compiler that built a given image is not one a researcher can open. Few people who already hold an image will compile a replacement. The useful work is firmware analysis: disassembly, section layout, and symbols when the image still has them.</p>
+<div class="metrics">
+  <div class="metric"><b>2010</b><span>Earliest deployment era in the supplied note. The ZGW / ZGM gateway.</span></div>
+  <div class="metric"><b>6</b><span>e200z4 cores on one BCP-01, as that note counts them. Two devices, three cores each.</span></div>
+  <div class="metric"><b>2</b><span>SPC58NH92 devices on that module. A body-domain and central-gateway controller.</span></div>
+  <div class="metric"><b>25–100%</b><span>Assumed BCP-01 penetration. The top of the range is arithmetic, not a measured fleet.</span></div>
+</div>
+</section>
+
+<section id="inventory">
+<h2>2. Controllers</h2>
+<p>The rows are the complete controller entries in the supplied note. They are that note, not a BMW document.</p>
+<div class="callout">
+  <p><strong>Not in this fork.</strong> This project has no access to the hardware, so none of these part numbers or exact core names are targets. ST and NXP share the e200 core, which is why the <code>e200z4</code> and VLE work already in the tree is the encoding to start from. The last section states the limit.</p>
+</div>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+  <th>Application</th>
+  <th>Controller</th>
+  <th>Microcontroller</th>
+  <th>CPU cores</th>
+  <th class="num">Physical cores</th>
+  <th>Era</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bcp">
+  <td>Body domain / central gateway</td>
+  <td>Visteon BCP-01</td>
+  <td>2 × SPC58NH92</td>
+  <td>6 × e200z4</td>
+  <td class="num">6</td>
+  <td>2021+</td>
+</tr>
+<tr>
+  <td>Central gateway</td>
+  <td>ZGW / ZGM</td>
+  <td>MPC5668G</td>
+  <td>e200z650 + e200z0</td>
+  <td class="num">2</td>
+  <td>2010+</td>
+</tr>
+<tr>
+  <td>Gasoline engine management</td>
+  <td>Bosch MG1CS003</td>
+  <td>SPC5777M</td>
+  <td>2 × e200z710n3, e200z425Bn3, e200z709 checker</td>
+  <td class="num">4</td>
+  <td>2016+</td>
+</tr>
+<tr>
+  <td>Diesel engine management</td>
+  <td>Bosch MD1CP002</td>
+  <td>SPC5777M</td>
+  <td>2 × e200z710n3, e200z425Bn3, e200z709 checker</td>
+  <td class="num">4</td>
+  <td>2015+</td>
+</tr>
+<tr>
+  <td>Diesel engine management</td>
+  <td>Bosch MD1CS001, selected revisions</td>
+  <td>SPC5777M</td>
+  <td>2 × e200z710n3, e200z425Bn3, e200z709 checker</td>
+  <td class="num">4</td>
+  <td>Late 2010s+</td>
+</tr>
+<tr>
+  <td>Electric power steering</td>
+  <td>Selected F-series EPS</td>
+  <td>MPC5643L</td>
+  <td>2 × e200z4d</td>
+  <td class="num">2</td>
+  <td>2010s</td>
+</tr>
+</tbody>
+<caption>A lockstep pair (<code>e200z4d</code> on the MPC5643L) and a checker core (<code>e200z709</code> on the SPC5777M) are not extra independent firmware images. ST's SPC58 N-line brochure describes the device as three e200z4d cores. The note counts three e200z4 cores on each SPC58NH92, six on the module. This page keeps the note's count.</caption>
+</table>
+</div>
+</section>
+
+<section id="exposure">
+<h2>3. BCP-01 exposure</h2>
+<blockquote>
+  <p>The BMW BCP-01 gateway module uses 2× ST SPC58 processors with 3× e200z4 cores each. I believe BMW is using that module in almost all current-generation BMW vehicles.</p>
+  <p>A security researcher, who invited citation of the teardown. No name or published URL was supplied with the quote. The inventory names the same module as a Visteon BCP-01 and the devices as SPC58NH92.</p>
+</blockquote>
+<p>"Almost all" is the researcher's belief. It is not a measured penetration. The table is that belief turned into a range, and it applies only to the BCP-01. The ZGW, the engine controllers, and the EPS unit have no annual volume in this note.</p>
+<p>Two SPC58NH92 devices times three e200z4 cores is six cores on the module. Each row is an assumed share of 2,169,739 vehicles, times two devices, times three cores.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+  <th>Assumed BCP penetration</th>
+  <th class="num">Annual vehicles</th>
+  <th class="num">Annual SPC58 chips</th>
+  <th class="num">Annual e200 cores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>25%</td>
+  <td class="num">542,435</td>
+  <td class="num">1,084,870</td>
+  <td class="num">3,254,610</td>
+</tr>
+<tr>
+  <td>50%</td>
+  <td class="num">1,084,870</td>
+  <td class="num">2,169,740</td>
+  <td class="num">6,509,220</td>
+</tr>
+<tr>
+  <td>65%</td>
+  <td class="num">1,410,330</td>
+  <td class="num">2,820,660</td>
+  <td class="num">8,461,980</td>
+</tr>
+<tr>
+  <td>75%</td>
+  <td class="num">1,627,304</td>
+  <td class="num">3,254,608</td>
+  <td class="num">9,763,824</td>
+</tr>
+<tr>
+  <td>90%</td>
+  <td class="num">1,952,765</td>
+  <td class="num">3,905,530</td>
+  <td class="num">11,716,590</td>
+</tr>
+<tr>
+  <td>100%</td>
+  <td class="num">2,169,739</td>
+  <td class="num">4,339,478</td>
+  <td class="num">13,018,434</td>
+</tr>
+</tbody>
+<caption>Assumed BCP-01 penetration applied to an annual volume of 2,169,739 vehicles. The supplied table states no year and no region. The 100% row is the arithmetic on that volume, not a measured fleet.</caption>
+</table>
+</div>
+<p>The BCP-01 is a body-domain and central-gateway controller, so one firmware implementation sits on the vehicle network boundary. The table is the scale of that exposure under the stated assumptions. It is not a count of vulnerabilities, and it is not a statement that any vehicle is unsafe. At 25 percent the same arithmetic is about 3.3 million e200z4 cores a year on that one module. The researcher's "almost all" is the top of the table, still an assumption.</p>
+</section>
+
+<section id="tools">
+<h2>4. Reading an image</h2>
+<p>Authorized vulnerability research on this firmware starts with an image already in hand. Compiling a new file is the smaller case, and Clang is that case. The tools below are upstream LLVM. On this fork they understand the e200z4 family and VLE. They do not understand a BCP-01 board.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr><th>Tool</th><th>What it is for</th><th>When</th></tr>
+</thead>
+<tbody>
+<tr><td><code>llvm-objdump</code></td><td>Disassemble an ELF image, including VLE when the attribute is on.</td><td>Image in hand</td></tr>
+<tr><td><code>llvm-mc</code></td><td>Assemble and disassemble the encoding. The check against a manual lives here.</td><td>Image in hand</td></tr>
+<tr><td><code>llvm-readelf</code>, <code>llvm-nm</code></td><td>Sections, the VLE section flag, and symbols.</td><td>Image in hand</td></tr>
+<tr><td><code>llvm-dwarfdump</code>, <code>llvm-symbolizer</code></td><td>Debug info and addresses, when the image was built with them. Production images often have none.</td><td>Image in hand</td></tr>
+<tr><td><code>lldb</code></td><td>A scriptable debugger for an authorized on-target session.</td><td>Authorized session</td></tr>
+<tr><td>libFuzzer, ASan, UBSan</td><td>Host-side parsers of firmware images and protocol stacks. The sanitizers also run on host tools.</td><td>Source or a host harness</td></tr>
+<tr><td>UBSan trap mode</td><td><code>-fsanitize=undefined -fsanitize-trap=undefined</code> turns undefined behavior into traps on bare metal, with no runtime library.</td><td>A rebuild</td></tr>
+<tr><td>clang-tidy</td><td>Source checks, when source exists.</td><td>Source</td></tr>
+<tr><td><code>lld</code></td><td>A deterministic link, when the task is a reproducible image rather than analysis of one already built.</td><td>A rebuild</td></tr>
+</tbody>
+</table>
+</div>
+<p>On the family model, VLE is off until it is requested. The command the tests in this tree actually run:</p>
+<pre>llvm-objdump -d --mcpu=e200z4 --mattr=+vle firmware.elf</pre>
+<p>That decodes the e200z4 family with VLE. It does not make the result a checked BCP-01, SPC5777M, MPC5668G, or MPC5643L image. The longer tool list, written for blue, red, and purple teams, is the <a href="security-elevator-speech.html">security introduction</a>.</p>
+</section>
+
+<section id="limit">
+<h2>5. Not in this fork yet</h2>
+<p>None of these controllers are targets in the tree. There is no <code>SPC58NH92</code>, no <code>SPC5777M</code>, no <code>MPC5668G</code>, and no <code>MPC5643L</code>. None of the note's exact core spellings are processor names here: <code>e200z710n3</code>, <code>e200z425Bn3</code>, <code>e200z709</code>, <code>e200z650</code>, <code>e200z4d</code>. This project has no access to that hardware, so those names have not been added or checked.</p>
+<p>ST and Freescale, now part of NXP, jointly developed automotive microcontrollers on the Power Architecture e200 core and brought them to market separately. The SPC58 and SPC5777M cores are that shared core, not a separate ST instruction set. The <code>e200z4</code> family model and the VLE assemble and disassemble tests already in this tree are the right encoding to start from. Similar enough to begin analysis of an image. A BCP-01 or SPC5777M image has not been run here. The NXP parts in the note, the MPC5668G and the MPC5643L, are absent for the same reason: no hardware to check them against.</p>
+<p>What the tree does have is the family model and the VLE tests, including <a href="../llvm/test/MC/PowerPC/vle/vle-e200z4-z7.s">vle-e200z4-z7.s</a>. Exact cores this fork does name are listed in <a href="fork-vs-mainline.html">fork versus mainline</a>.</p>
+</section>
+
+<section id="references">
+<h2>6. References</h2>
+<ol class="refs">
+<li>Supplied research note, "BMW: Power Architecture e200 Production Applications," including the controller inventory and the BCP penetration table. No public URL was provided with it.</li>
+<li>Security researcher, teardown identification of the BCP-01: two ST SPC58 processors, three e200z4 cores each. Quoted above. No name or URL was provided.</li>
+<li><a href="https://www.st.com/resource/en/brochure/st23181_brspc5mcu1021_web.pdf">ST SPC5 automotive MCU brochure</a>. SPC58 N-line: triple e200z4d at 200 MHz.</li>
+<li><a href="https://siliconsemiconductor.net/article/68900/STMicroelectronics_And_Freescale_Drive_Automotive_Cooperation">ST and Freescale, 2006</a>. Joint automotive MCUs on the Power Architecture e200 core, sold separately. Freescale is now part of NXP.</li>
+<li><a href="https://www.nxp.com/products/nxp-product-information/ip-block-licensing/e200-core-family-nxp-power-architecture-ip:E200-CORE-FAMILY">NXP e200 core family</a></li>
+<li><a href="security-elevator-speech.html">Security introduction</a></li>
+<li><a href="fork-vs-mainline.html">Fork versus mainline</a></li>
+<li><a href="../llvm/test/MC/PowerPC/vle/vle-e200z4-z7.s">VLE assemble and disassemble test for e200z4</a></li>
+<li><a href="index.html">Docs index</a></li>
+</ol>
+</section>
+
+<footer class="note">
+  <p>This page does not describe how to obtain a firmware image, how to defeat a debug lock, or how to access a vehicle. The exposure table is not a vulnerability count and not a statement that a vehicle is unsafe. Nothing here is a claim of compliance with a security or functional-safety standard.</p>
+  <p>Related notes: the <a href="index.html">docs index</a>, the <a href="security-elevator-speech.html">security introduction</a>, the <a href="elevator-speech.html">project introduction</a>, <a href="fork-vs-mainline.html">fork versus mainline</a>, the <a href="caterpillar-ecm.html">Caterpillar ECM brief</a>, and the <a href="requirements_html/html/index.html">requirements index</a>.</p>
+</footer>
+
+</main>
+</div>
+</div>
+</body>
+</html>

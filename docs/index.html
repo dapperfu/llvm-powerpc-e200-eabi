@@ -138,6 +138,7 @@
   <a href="index.html" aria-current="page">Index</a>
   <a href="elevator-speech.html">Elevator speech</a>
   <a href="security-elevator-speech.html">Security speech</a>
+  <a href="bmw-security.html">BMW brief</a>
   <a href="fork-vs-mainline.html">Fork vs mainline</a>
   <a href="requirements_html/html/index.html">Requirements</a>
 </nav>
@@ -150,7 +151,7 @@
 <section class="justification" aria-label="Project justification">
   <p>Power Architecture e200 cores are already in production vehicles. On parts such as the MPC5744P, VLE is the only instruction encoding those cores execute. The compiler those parts ship with is a vendor GCC 4.9-generation toolchain. A functional-safety programme needs a compiler whose encodings, options, and failures can be read and tested from sources we hold.</p>
   <p>This tree is a fork of LLVM. It keeps the upstream PowerPC compilers and adds a bare-metal e200 and VLE path. Encodings are written from reference manuals, and each one is cited to a manual section. Requirements, interfaces, and tests are kept in StrictDoc as MIL-STD-498 documents. Clang, the sanitizers, coverage including MC/DC, lld, and lldb are the tools the flow uses. None of that is a qualification package.</p>
-  <p>The links below are the written case for the work, the same case for a security audience, the comparison of this fork with mainline LLVM, a technical brief on Caterpillar ECM toolchains, and the requirements themselves. Check a claim on those pages before treating it as evidence.</p>
+  <p>The links below are the written case for the work, the same case for a security audience, the comparison of this fork with mainline LLVM, a technical brief on Caterpillar ECM toolchains, a note on e200 cores identified in BMW controllers, and the requirements themselves. Check a claim on those pages before treating it as evidence.</p>
 </section>
 
 <ul class="cards">
@@ -229,6 +230,13 @@
       <span class="kicker">Note</span>
       <h2>Caterpillar ECM brief</h2>
       <p>A technical brief on Caterpillar ECM toolchains, and what this tree does and does not support.</p>
+    </a>
+  </li>
+  <li>
+    <a class="card" href="bmw-security.html">
+      <span class="kicker">Note</span>
+      <h2>BMW e200 brief</h2>
+      <p>e200 cores identified in BMW production controllers, the BCP-01 exposure range, and what this fork can read without that hardware.</p>
     </a>
   </li>
 </ul>
