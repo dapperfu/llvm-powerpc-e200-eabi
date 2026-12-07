@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caterpillar ECM toolchain technical brief</title>
+<style>
+:root {
+  --yellow: #FFCC00;
+  --black: #000000;
+  --white: #FFFFFF;
+  --gray: #F2F2F2;
+  --charcoal: #222222;
+  --muted: #555555;
+  --green: #237A3B;
+  --amber: #B77900;
+  --red: #B42318;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+a { color: var(--black); }
+.hero {
+  background: var(--black);
+  color: var(--white);
+  padding: 2.2rem 1.4rem 1.6rem;
+  border-bottom: 14px solid var(--yellow);
+}
+.hero .kicker {
+  margin: 0 0 0.4rem;
+  color: var(--yellow);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0;
+  max-width: 46rem;
+  font-size: 2rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.hero .tagline {
+  margin: 0.9rem 0 0;
+  max-width: 40rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.hero p { margin: 0.7rem 0 0; max-width: 44rem; color: #E6E6E6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1rem 3rem; }
+.layout { display: block; }
+nav.toc { display: none; }
+details.toc-narrow {
+  margin: 1rem 0;
+  background: var(--gray);
+  border-left: 8px solid var(--yellow);
+}
+details.toc-narrow summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.6rem 0.8rem;
+}
+details.toc-narrow ol, nav.toc ol { margin: 0; padding: 0.4rem 0.8rem 0.8rem 1.6rem; }
+nav.toc a, details.toc-narrow a { text-decoration: none; }
+nav.toc a:hover, details.toc-narrow a:hover { background: var(--yellow); }
+main h2 {
+  margin: 2rem 0 0.7rem;
+  background: var(--black);
+  color: var(--white);
+  padding: 0.45rem 0.7rem;
+  border-left: 10px solid var(--yellow);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+main h3 {
+  margin: 1.3rem 0 0.4rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 4px solid var(--yellow);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+main p, main li { max-width: 48rem; }
+main a { text-underline-offset: 2px; }
+main a:hover { background: var(--yellow); }
+.note, .legend, .callout {
+  background: var(--gray);
+  padding: 0.7rem 0.8rem;
+  border-left: 8px solid var(--charcoal);
+}
+.callout { border-left-color: var(--yellow); }
+.note, .callout { color: var(--charcoal); }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.metric {
+  background: var(--gray);
+  border-top: 8px solid var(--yellow);
+  padding: 0.7rem 0.75rem 0.8rem;
+}
+.metric b {
+  display: block;
+  font-size: 1.7rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.metric span { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.82rem; }
+.scroll { overflow-x: auto; margin: 0.6rem 0 1rem; border: 1px solid #D0D0D0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th {
+  background: var(--charcoal);
+  color: var(--white);
+  text-align: left;
+  font-weight: 700;
+  padding: 0.4rem 0.45rem;
+  border-bottom: 4px solid var(--yellow);
+  white-space: nowrap;
+}
+td {
+  padding: 0.38rem 0.45rem;
+  border-bottom: 1px solid #D5D5D5;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: var(--gray); }
+tr.a5 td { background: #FFF4C2; }
+td.mark, th.mark { text-align: center; white-space: nowrap; }
+td.x {
+  color: var(--red);
+  font-weight: 700;
+  text-align: center;
+  font-size: 1.05rem;
+}
+a.ok { color: var(--green); font-weight: 700; text-decoration: none; }
+a.part { color: var(--amber); font-weight: 700; text-decoration: none; }
+a.open { color: var(--muted); font-weight: 700; text-decoration: none; }
+a.bad, span.bad { color: var(--red); font-weight: 700; text-decoration: none; }
+span.na, span.unk { color: var(--muted); font-weight: 700; }
+code, pre { font-family: "Courier New", Courier, monospace; }
+pre {
+  background: var(--gray);
+  border-left: 8px solid var(--yellow);
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  line-height: 1.35;
+  font-size: 0.86rem;
+}
+.formula { font-family: "Courier New", Courier, monospace; background: var(--gray); padding: 0.7rem 0.8rem; }
+caption {
+  caption-side: bottom;
+  text-align: left;
+  color: var(--muted);
+  padding: 0.4rem 0.2rem 0;
+  font-size: 0.8rem;
+}
+ol.refs li { margin: 0.35rem 0; }
+@media (min-width: 960px) {
+  .layout { display: grid; grid-template-columns: 15rem 1fr; gap: 1.2rem; align-items: start; }
+  nav.toc {
+    display: block;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow: auto;
+    background: var(--gray);
+    border-top: 8px solid var(--yellow);
+    padding-top: 0.4rem;
+  }
+  nav.toc p { margin: 0.3rem 0.7rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  details.toc-narrow { display: none; }
+}
+@media (max-width: 800px) {
+  .hero h1 { font-size: 1.55rem; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .hero { padding: 0.4rem 0 0.6rem; border-bottom-width: 6px; }
+  nav.toc, details.toc-narrow { display: none; }
+  .layout { display: block; }
+  a { text-decoration: none; }
+  .scroll { overflow: visible; border: 0; }
+  thead { display: table-header-group; }
+  tr, .metric, pre { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  body { font-size: 11pt; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Independent technical proposal</p>
+  <h1>Caterpillar ECM toolchain</h1>
+  <p class="tagline">Modern development tools. Existing ECM hardware. A path forward for Power Architecture.</p>
+  <p>This page is not a Caterpillar publication and not an LLVM Foundation release. No Caterpillar logo is used. It describes a fork of LLVM and Clang for embedded Power Architecture processors in industrial controllers.</p>
+</header>
+
+<div class="wrap">
+<details class="toc-narrow">
+  <summary>Contents</summary>
+  <ol>
+    <li><a href="#summary">Executive summary</a></li>
+    <li><a href="#portfolio">ECM portfolio</a></li>
+    <li><a href="#processors">A5 processors</a></li>
+    <li><a href="#isa">Instruction-set matrix</a></li>
+    <li><a href="#auxiliary">Auxiliary processors</a></li>
+    <li><a href="#why">Why LLVM</a></li>
+    <li><a href="#compare">Diab, GCC, and LLVM</a></li>
+    <li><a href="#benefits">Engineering and cost</a></li>
+    <li><a href="#model">Model-based development</a></li>
+    <li><a href="#migration">Migration and qualification</a></li>
+    <li><a href="#status">Project status</a></li>
+    <li><a href="#references">References</a></li>
+  </ol>
+</details>
+
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#summary">Executive summary</a></li>
+    <li><a href="#portfolio">ECM portfolio</a></li>
+    <li><a href="#processors">A5 processors</a></li>
+    <li><a href="#isa">Instruction-set matrix</a></li>
+    <li><a href="#auxiliary">Auxiliary processors</a></li>
+    <li><a href="#why">Why LLVM</a></li>
+    <li><a href="#compare">Diab, GCC, and LLVM</a></li>
+    <li><a href="#benefits">Engineering and cost</a></li>
+    <li><a href="#model">Model-based development</a></li>
+    <li><a href="#migration">Migration and qualification</a></li>
+    <li><a href="#status">Project status</a></li>
+    <li><a href="#references">References</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="summary">
+<h2>1. Executive summary</h2>
+<p>The project extends LLVM and Clang for legacy and current embedded Power Architecture processors used in industrial control. A new compiler does not require a new ECM, a new instruction set, or a rewrite of existing C and C++ application code. The useful life of hardware already in the field can continue while builds move onto a compiler the organization can reproduce, test, and modify.</p>
+<p>A controller name does not identify the microcontroller. An unsupported board is an X in the LLVM column and nothing else. The technical depth is the A5-generation cores NXP documents for the MPC5674F (<code>e200z760n3</code>), the MPC5676R (<code>e200z759</code>), and the MPC5566 (VLE <code>e200z6</code>). Those chips are candidates, not a verified Caterpillar bill of materials.</p>
+<div class="metrics">
+  <div class="metric"><b>15</b><span>Caterpillar controller rows. None has a verified PowerPC microcontroller.</span></div>
+  <div class="metric"><b>2</b><span>MC68336 and MC68HC705C9A on one ADEM III board. Not A5 PowerPC.</span></div>
+  <div class="metric"><b>2</b><span>A5 cores with tests: <code>e200z760n3</code> and <code>e200z759n3</code>. The MPC5566 VLE e200z6 has no model.</span></div>
+  <div class="metric"><b>3 of 19</b><span>Checked cells on those two cores. Not a Caterpillar ECM run.</span></div>
+</div>
+</section>
+
+<section id="portfolio">
+<h2>2. Caterpillar ECM portfolio</h2>
+<p>Each LLVM cell is only an X. This fork has no Caterpillar ECM board target. Yellow rows are A5-generation controller names. Their microcontrollers stay unverified.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+  <th>ECM</th>
+  <th>Hardware revision</th>
+  <th>Application</th>
+  <th>MCU</th>
+  <th>Exact CPU core</th>
+  <th>Auxiliary processors</th>
+  <th class="mark">LLVM</th>
+  <th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ADEM II</td>
+  <td>Not stated</td>
+  <td>EUI engine control</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20160713-53120-03004">Cat engine-control brochure</a></td>
+</tr>
+<tr>
+  <td>ADEM III</td>
+  <td>Opened module; part number not stated</td>
+  <td>Engine</td>
+  <td>MC68336</td>
+  <td>CPU32</td>
+  <td>MC68HC705C9A</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://www.engr.colostate.edu/~jdaily/presentations/2022%20SCARS%20Chip%20Forensics%20and%20Vehicle%20Networks.pdf">Daily, Colorado State, 2022</a>; <a href="https://synercontechnologies.com/wp-content/uploads/2016/05/2015-SAE-Presentation-On-Chip-Level-Forensics.pdf">SAE 2015-01-1450 slides</a></td>
+</tr>
+<tr>
+  <td>ADEM III</td>
+  <td>Medium duty, 10R-7987</td>
+  <td>Engine</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/10R-7987">parts.cat.com 10R-7987</a></td>
+</tr>
+<tr>
+  <td>ADEM III</td>
+  <td>Basic, 10R-9484</td>
+  <td>Engine</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/10R-9484">parts.cat.com 10R-9484</a></td>
+</tr>
+<tr>
+  <td>ADEM A4</td>
+  <td>Not stated</td>
+  <td>EUI engine control</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20160713-53120-03004">Cat engine-control brochure</a></td>
+</tr>
+<tr>
+  <td>A4E4V2</td>
+  <td>20R-8182</td>
+  <td>Machine; C7 and C9</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/20R-8182">parts.cat.com 20R-8182</a></td>
+</tr>
+<tr>
+  <td>A4E4</td>
+  <td>20R-8186; listing also says A4E4V3.1</td>
+  <td>Air-cooled; C13, C15, C18 and machines</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/20R-8186">parts.cat.com 20R-8186</a></td>
+</tr>
+<tr class="a5">
+  <td>A5E2V1</td>
+  <td>20R-8220</td>
+  <td>Air-cooled engine ECM</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/20R-8220">parts.cat.com 20R-8220</a></td>
+</tr>
+<tr class="a5">
+  <td>A5:E2</td>
+  <td>20R-1768, fluid-cooled fast fill</td>
+  <td>Engine ECM, C4.4, C6.6, C7.1 and machines</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/20R-1768">parts.cat.com 20R-1768</a></td>
+</tr>
+<tr class="a5">
+  <td>A5M8</td>
+  <td>20R-1767, H-bridge</td>
+  <td>Machine controller</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/20R-1767">parts.cat.com 20R-1767</a></td>
+</tr>
+<tr>
+  <td>EMCP II</td>
+  <td>Not stated</td>
+  <td>Generator-set panel</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20160713-53120-03004">Cat engine-control brochure</a></td>
+</tr>
+<tr>
+  <td>EMCP 3.x</td>
+  <td>Not stated</td>
+  <td>Generator-set panel</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20160713-53120-03004">Cat engine-control brochure</a></td>
+</tr>
+<tr>
+  <td>EMCP 4.1</td>
+  <td>592-5150, Genesys L0.5</td>
+  <td>Generator-set panel</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/592-5150">parts.cat.com 592-5150</a></td>
+</tr>
+<tr>
+  <td>EMCP 4.2</td>
+  <td>592-5153, Genesys A5L1</td>
+  <td>Generator-set panel</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/592-5153">parts.cat.com 592-5153</a></td>
+</tr>
+<tr>
+  <td>EMCP 4.2B</td>
+  <td>592-5156</td>
+  <td>Generator-set panel</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td>Unverified</td>
+  <td class="x" title="Not a supported board">X</td>
+  <td><a href="https://parts.cat.com/en/catcorp/product/592-5156">parts.cat.com 592-5156</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A4E1, A4E2, A4E3, A6E, DCU, and a B-series controller were not confirmed as Caterpillar part names in this pass. Genesys A5L1 is the name on an EMCP 4.2 panel, which does not identify an engine ECM. Commercial pinout catalogs assign MPC5566 or MPC5674F to some A5 modules. Those catalogs are not a chip marking or a Caterpillar document, so they are not used as identification. The opened ADEM III module is a CPU32 part. The PowerPC backend does not apply to it.</p>
+</section>
+
+<section id="processors">
+<h2>3. Processor architecture coverage</h2>
+<p>The A5 investigation queue is three NXP devices. None is tied to a Caterpillar part number above.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+  <th>Candidate MCU</th>
+  <th>What NXP names</th>
+  <th>Exact core used here</th>
+  <th class="mark">LLVM</th>
+  <th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="a5">
+  <td>MPC5674F</td>
+  <td>Single e200z760. The chip manual cites the e200z760n3 core manual for cache, MMU, and exceptions.</td>
+  <td><code>e200z760n3</code>. Accepted spellings <code>e200z760</code> and <code>e200z760n3</code> are one model.</td>
+  <td class="mark"><a class="part" href="#a5-matrix" title="Partial. See the matrix.">◐</a></td>
+  <td><a href="https://www.nxp.com/docs/en/application-note/AN3971.pdf">AN3971</a>; <a href="https://www.nxp.com/products/MPC5674F">MPC5674F</a></td>
+</tr>
+<tr class="a5">
+  <td>MPC5676R</td>
+  <td>Dual e200z759. AN3971 does not print the n3 suffix.</td>
+  <td><code>e200z759n3</code> is the model in this fork. Equating the two strings is an inference from the core manual, not a sentence in AN3971.</td>
+  <td class="mark"><a class="part" href="#a5-matrix" title="Partial. Assembler tests. No instruction-selection test on this CPU.">◐</a></td>
+  <td><a href="https://www.nxp.com/docs/en/application-note/AN3971.pdf">AN3971</a></td>
+</tr>
+<tr class="a5">
+  <td>MPC5566</td>
+  <td>e200z6 with VLE, a 64-bit GPR file, SPE, and two eTPU engines. MPC5554 is also called e200z6 and has VLE absent.</td>
+  <td>No matching model. <code>-mcpu=e200z6</code> follows e200z6 core manual Rev. 0, which has no VLE section.</td>
+  <td class="x" title="Not a supported processor configuration">X</td>
+  <td><a href="https://www.nxp.com/docs/en/product-brief/MPC5566PB.pdf">MPC5566 product brief</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>AN3903 uses the family label e200z7 for the MPC5674F. This fork rejects that spelling. The accepted name is <code>e200z760n3</code>. The older MPC563 and the later MPC563xM family are different devices. Neither was tied to a Caterpillar module here. <a href="https://www.nxp.com/docs/en/application-note/AN4802.pdf">AN4802</a> keeps <code>e200z210n3</code>, <code>e200z4204n3</code>, <code>e200z4251n3</code>, <code>e200z720n3</code>, and <code>e200z710n3</code> distinct, and <a href="../llvm/lib/Target/PowerPC/PPCProcessors.td">PPCProcessors.td</a> does the same. <code>e200z759n3</code> is SPE 1.1. <code>e200z760n3</code> adds SPE 2.1. One e200z4 implementation does not cover the others.</p>
+<p>Requirements name six cores beyond baseline LLVM, including the two A5 cores. Family models <code>e200z1</code>, <code>e200z3</code>, <code>e200z4</code>, and <code>e200z6</code> are also present and are not rewritten to an exact core. Upstream Book E on the 440, 450, and e500 stays upstream. The table below is those other models. The mark is the whole status.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr><th>Processor</th><th>What it is in this fork</th><th class="mark">LLVM</th></tr>
+</thead>
+<tbody>
+<tr><td><code>e200z4251n3</code></td><td>MPC5744P. Only e200 schedule, and that model is incomplete.</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/e200z4251n3.ll" title="Partial">◐</a></td></tr>
+<tr><td><code>e200z425n3</code></td><td>MPC5743R. VLE and scalar embedded floating point. No schedule.</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/e200z425n3.ll" title="Partial">◐</a></td></tr>
+<tr><td><code>e200z4204n3</code></td><td>MPC5748G core 0 and core 1. VLE and scalar single precision.</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/mpc5748g.ll" title="Partial">◐</a></td></tr>
+<tr><td><code>e200z210n3</code></td><td>MPC5748G core 2. VLE, software floating point.</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/mpc5748g.ll" title="Partial">◐</a></td></tr>
+<tr><td><code>e200z4</code></td><td>Family manual. VLE is off until requested. Different from every n3 name above.</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/e200-efpu2.ll" title="Partial">◐</a></td></tr>
+<tr><td><code>e200z3</code></td><td>Family manual. SPE single precision and multiply-add. VLE is off until requested.</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/e200-cpus.ll" title="Partial">◐</a></td></tr>
+<tr><td><code>e200z1</code></td><td>Family manual. Book E integer, software floating point.</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/e200-cpus.ll" title="Partial">◐</a></td></tr>
+<tr><td><code>e200z6</code></td><td>Rev. 0 family manual. Book E and SPE single precision. VLE is absent from that manual. This is the closer match to MPC5554, which has VLE absent.</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/e200-cpus.ll" title="Partial. This is not the MPC5566 VLE configuration.">◐</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="isa">
+<h2>4. Instruction-set compatibility</h2>
+<p>The matrix is the two exact A5-generation cores that have models. Marks are compiler evidence in this tree. A mark is not execution on a Caterpillar ECM. The MPC5566 row above stays an X because that VLE configuration has no model.</p>
+<div class="legend">
+  <p><a class="ok" href="#a5-matrix">✅</a> Implemented and checked by a test on that processor. <a class="part" href="#a5-matrix">◐</a> Partial: present at one level, or checked on a different processor. <a class="open" href="#a5-matrix">○</a> Not implemented. <a class="bad" href="#a5-matrix">❌</a> Required by the hardware and absent. <span class="na">N/A</span> The processor does not have this feature. <span class="unk">?</span> Insufficient evidence. An X is reserved for an unsupported board or an unsupported processor configuration.</p>
+</div>
+<div class="scroll">
+<table id="a5-matrix">
+<thead>
+<tr>
+  <th>Exact processor</th>
+  <th class="mark">PowerPC integer</th>
+  <th class="mark">Book E</th>
+  <th class="mark">VLE</th>
+  <th class="mark">SPE 1.x</th>
+  <th class="mark">SPE2</th>
+  <th class="mark">EFPU</th>
+  <th class="mark">EFPU2</th>
+  <th class="mark">LSP</th>
+  <th class="mark">Scheduling</th>
+  <th class="mark">EABI</th>
+  <th class="mark">LLD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="a5">
+  <td><code>e200z760n3</code></td>
+  <td class="mark ok"><a class="ok" href="../llvm/test/CodeGen/PowerPC/e200-cpus.ll" title="isel and efsadd checked on e200z760">✅</a></td>
+  <td class="mark part"><a class="part" href="../llvm/lib/Target/PowerPC/PPCProcessors.td" title="Book E feature is on. VLE mode rejects encodings outside the shared set.">◐</a></td>
+  <td class="mark part"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s" title="e_add16i assembles and disassembles. se_blr is checked. The broad VLE suite uses e200z4.">◐</a></td>
+  <td class="mark part"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s" title="evaddw assembles and disassembles. No llc test emits a SPE vector opcode.">◐</a></td>
+  <td class="mark part"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s" title="evcmpeqd assembles. No llc test emits a SPE2 opcode.">◐</a></td>
+  <td class="mark ok"><a class="ok" href="../llvm/test/CodeGen/PowerPC/e200-cpus.ll" title="efsadd checked on e200z760">✅</a></td>
+  <td class="mark ok"><a class="ok" href="../llvm/test/CodeGen/PowerPC/e200-efpu2.ll" title="efssqrt and efsmax checked on e200z760">✅</a></td>
+  <td class="mark na"><span class="na" title="Not a feature of this core in the manuals used here">N/A</span></td>
+  <td class="mark open"><a class="open" href="../llvm/lib/Target/PowerPC/PPCProcessors.td" title="NoSchedModel">○</a></td>
+  <td class="mark part"><a class="part" href="../llvm/test/CodeGen/PowerPC/ppc32-sdata.ll" title="Shared 32-bit EABI small-data test. It does not name this CPU.">◐</a></td>
+  <td class="mark part"><a class="part" href="../lld/test/ELF/ppc32-vle-reloc.s" title="VLE relocations are tested. The test is not per CPU. The compiler does not emit R_PPC_VLE_ADDR20.">◐</a></td>
+</tr>
+<tr class="a5">
+  <td><code>e200z759n3</code></td>
+  <td class="mark part"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s" title="No llc test names this CPU. VLE integer assemble is checked.">◐</a></td>
+  <td class="mark part"><a class="part" href="../llvm/lib/Target/PowerPC/PPCProcessors.td" title="Feature bit on. No dedicated Book E test for this CPU.">◐</a></td>
+  <td class="mark part"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s" title="e_add16i assembles and disassembles for e200z759n3.">◐</a></td>
+  <td class="mark part"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s" title="evaddw assembles. SPE2 is rejected on this CPU.">◐</a></td>
+  <td class="mark na"><span class="na" title="SPE 2.1 is rejected on e200z759n3">N/A</span></td>
+  <td class="mark part"><a class="part" href="../llvm/lib/Target/PowerPC/PPCProcessors.td" title="EFPU2 is enabled. No llc run names this CPU.">◐</a></td>
+  <td class="mark part"><a class="part" href="../llvm/lib/Target/PowerPC/PPCProcessors.td" title="EFPU2 is enabled. No llc run names this CPU.">◐</a></td>
+  <td class="mark na"><span class="na" title="Not a feature of this core in the manuals used here">N/A</span></td>
+  <td class="mark open"><a class="open" href="../llvm/lib/Target/PowerPC/PPCProcessors.td" title="NoSchedModel">○</a></td>
+  <td class="mark part"><a class="part" href="../llvm/test/CodeGen/PowerPC/ppc32-sdata.ll" title="Shared EABI test. It does not name this CPU.">◐</a></td>
+  <td class="mark part"><a class="part" href="../lld/test/ELF/ppc32-vle-reloc.s" title="VLE relocations are tested. The test is not per CPU.">◐</a></td>
+</tr>
+</tbody>
+<caption>Applicable cells are every cell except N/A. Checked cells are the three ✅ marks on <code>e200z760n3</code>: integer <code>isel</code>, scalar <code>efsadd</code>, and EFPU2 <code>efssqrt</code> / <code>efsmax</code>. That is 3 of 19. SPE2 encodings in this tree were probed from an assembler, not copied from a published opcode table. LSP encodings are unpublished (SSS054) and are not a feature of these two cores.</caption>
+</table>
+</div>
+
+<details>
+<summary>Assembler, instruction selection, and hardware execution</summary>
+<div class="scroll">
+<table>
+<thead>
+<tr><th>Level</th><th><code>e200z760n3</code></th><th><code>e200z759n3</code></th><th>MPC5566 VLE e200z6</th></tr>
+</thead>
+<tbody>
+<tr><td>Assembler</td><td class="mark"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s">◐</a></td><td class="mark"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s">◐</a></td><td class="x" title="No model">X</td></tr>
+<tr><td>Disassembler</td><td class="mark"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s">◐</a></td><td class="mark"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s">◐</a></td><td class="x" title="No model">X</td></tr>
+<tr><td>Instruction selection</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/e200-efpu2.ll" title="Scalar EFPU2 is checked. SPE2 is not emitted by an llc test.">◐</a></td><td class="mark"><a class="open" href="../llvm/test/CodeGen/PowerPC/e200z760.ll" title="No llc run names e200z759n3">○</a></td><td class="x" title="No model">X</td></tr>
+<tr><td>Intrinsics</td><td class="mark"><a class="part" href="../llvm/lib/Target/PowerPC/PPCInstrSPE2.td" title="Patterns exist. No lit test emits a SPE2 intrinsic.">◐</a></td><td class="mark"><span class="na" title="SPE2 is not this core">N/A</span></td><td class="x" title="No model">X</td></tr>
+<tr><td>ABI</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/ppc32-sdata.ll">◐</a></td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/ppc32-sdata.ll">◐</a></td><td class="x" title="No model">X</td></tr>
+<tr><td>Hardware execution</td><td class="x" title="No board log in this tree">X</td><td class="x" title="No board log in this tree">X</td><td class="x" title="No model and no board log">X</td></tr>
+</tbody>
+</table>
+</div>
+<p>An instruction that assembles is a separate fact from an instruction the compiler selects. VLE code generation is a conversion pipeline after Book E selection (<code>PPCVLEPrepare</code>, <code>PPCVLEBaseSelect</code>, <code>PPCVLEConversion</code>, <code>PPCVLESizeReduction</code>). The broad suite runs as <code>e200z4</code> with VLE enabled, in <a href="../llvm/test/CodeGen/PowerPC/vle/codegen.ll">vle/codegen.ll</a>. <code>R_PPC_EMB_SPE_*</code> relocation numbers exist as ELF enums and have no linker case. There is no C library and no <code>crt0</code> in the e200 runtime build. GPR save and restore helpers, including VLE spellings, are in compiler-rt.</p>
+</details>
+</section>
+
+<section id="auxiliary">
+<h2>5. Auxiliary processors</h2>
+<p>A PowerPC backend does not compile a coprocessor that has its own instruction set. An ECM migration can keep the existing auxiliary toolchain. These rows are properties of the candidate MCUs, not a Caterpillar identification. The LLVM cell is only an X.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+  <th>Auxiliary processor</th>
+  <th>Associated MCU</th>
+  <th>Function</th>
+  <th>Existing toolchain</th>
+  <th class="mark">LLVM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MC68HC705C9A</td>
+  <td>ADEM III module in the published identification</td>
+  <td>Separate 8-bit microcontroller on that board</td>
+  <td>8-bit tools, outside this project</td>
+  <td class="x" title="Not a PowerPC LLVM target">X</td>
+</tr>
+<tr>
+  <td>eTPU, two engines</td>
+  <td>MPC5566 candidate</td>
+  <td>Timed I/O, 32 channels each</td>
+  <td>Separate eTPU tools</td>
+  <td class="x" title="Separate instruction set">X</td>
+</tr>
+<tr>
+  <td>eTPU A and eTPU B</td>
+  <td>MPC5674F candidate</td>
+  <td>Timed I/O</td>
+  <td>Separate eTPU tools</td>
+  <td class="x" title="Separate instruction set">X</td>
+</tr>
+<tr>
+  <td>eTPU A, B, and C</td>
+  <td>MPC5676R candidate</td>
+  <td>Timed I/O; eTPU C is on the dual-core part</td>
+  <td>Separate eTPU tools</td>
+  <td class="x" title="Separate instruction set">X</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This brief does not propose an eTPU, TPU, or HSM backend.</p>
+</section>
+
+<section id="why">
+<h2>6. Why LLVM?</h2>
+<p>The value is the toolchain around the C and C++ compiler. A tool in this list runs on host source today, needs more e200 target work, or both. Membership in the LLVM project does not make a tool an e200 target tool.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr><th>Technology</th><th>Engineering benefit</th><th>Where it stands for this fork</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://clang.llvm.org/">Clang</a></td><td>Current C and C++ frontend</td><td>Host language support is in this tree. No e200 C library is shipped.</td></tr>
+<tr><td>LLVM IR</td><td>Reusable intermediate representation</td><td>Available for code compiled by this fork.</td></tr>
+<tr><td><a href="https://lld.llvm.org/">LLD</a></td><td>Linker</td><td>VLE relocations have tests. ADDR20 is applied from a synthetic reloc. The compiler does not emit it.</td></tr>
+<tr><td>LLVM MC</td><td>Assembler and disassembler</td><td>VLE, Book E extras, and a SPE2 sample have tests. SPE2 coverage is not the whole extension.</td></tr>
+<tr><td><a href="https://clang.llvm.org/extra/clang-tidy/">Clang-Tidy</a></td><td>Source checks</td><td>Host source today. Checks are not e200-specific.</td></tr>
+<tr><td><a href="https://clang-analyzer.llvm.org/">Clang Static Analyzer</a></td><td>Path-sensitive analysis</td><td>Host source today.</td></tr>
+<tr><td>Clangd</td><td>Editor integration</td><td>Host source today.</td></tr>
+<tr><td>LLVM coverage</td><td>Source-based coverage</td><td>Host instrumentation. Target coverage is not shown.</td></tr>
+<tr><td>LLVM profdata</td><td>Profile data</td><td>Host tooling. An e200 profile collection path is not shown.</td></tr>
+<tr><td><a href="https://llvm.org/docs/LibFuzzer.html">LibFuzzer</a></td><td>Host fuzz testing</td><td>Host today. It does not run on the ECM.</td></tr>
+<tr><td><a href="https://llvm.org/docs/CommandGuide/llvm-mca.html">LLVM MCA</a></td><td>Scheduling analysis</td><td>The only e200 schedule is an incomplete model of <code>e200z4251n3</code>, which is not an A5 core. No <code>llvm-mca</code> test names an e200 CPU.</td></tr>
+<tr><td>Compiler-rt</td><td>Compiler runtime</td><td>GPR save and restore, including VLE forms. No C library.</td></tr>
+<tr><td>Sanitizers</td><td>Host dynamic checks</td><td>Host today. No e200 sanitizer runtime.</td></tr>
+<tr><td>LLDB</td><td>Debugger</td><td>Host debugger. No e200 target port is shown.</td></tr>
+<tr><td>LLVM FileCheck</td><td>Reproducible compiler tests</td><td>Used by the lit tests in this tree.</td></tr>
+<tr><td>Rust</td><td>Possible later language</td><td>Would need its own target port. Nothing in this tree provides one.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="compare">
+<h2>7. Diab, GCC, and LLVM</h2>
+<p>Diab 7.x uses LLVM and Clang, and the architecture list published for it is Arm. PowerPC VLE, SPE, and LSP are on Diab 5.9.x, the proprietary front end. Diab qualification belongs to Diab. The GCC column is NXP's e200 tools: gcc 4.9.4, binutils 2.28, gdb 7.8.2, build 1607, 1 February 2019, in S32 Design Studio for Power Architecture 2.1. S32 SDK 3.0.1 also lists Diab 5.9.6.2. Limits below are that distribution.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr><th>Capability</th><th>Diab</th><th>NXP GCC 4.9.4 eabivle</th><th>This LLVM fork</th></tr>
+</thead>
+<tbody>
+<tr><td>Existing PowerPC embedded support</td><td>✅ 5.9.x</td><td>✅ this distribution</td><td>◐ tests only</td></tr>
+<tr><td>VLE</td><td>✅ 5.9.x</td><td>✅ families z0–z7</td><td>◐ off on <code>e200z6</code></td></tr>
+<tr><td>Exact e200 selection</td><td>?</td><td>◐ family <code>-mcpu</code> names</td><td>◐ ten names, no family rewrite</td></tr>
+<tr><td>SPE</td><td>✅ 5.9.x</td><td>✅ libs for z3, z4, z6, z7</td><td>◐ assemble sample</td></tr>
+<tr><td>SPE2</td><td>?</td><td>✅ <code>-mspe2</code> intrinsics</td><td>◐ one opcode, no <code>llc</code> test</td></tr>
+<tr><td>EFPU / EFPU2</td><td>?</td><td>◐ embedded-FPU multilib</td><td>✅ <code>e200z760</code> scalar; ◐ <code>e200z759n3</code></td></tr>
+<tr><td>LSP</td><td>✅ 5.9.x</td><td>✅ <code>-mlsp</code></td><td>○ unpublished, SSS054</td></tr>
+<tr><td>Embedded EABI</td><td>?</td><td>✅ supplement 1.0</td><td>◐ SVR4 plus small data</td></tr>
+<tr><td>Modern C</td><td>◐ C99 on 5.9; C17 on 7.x Arm</td><td>◐ C11</td><td>✅ no e200 C library</td></tr>
+<tr><td>Modern C++</td><td>◐ C++03 on 5.9; C++17 on 7.x Arm</td><td>◐ C++11</td><td>✅ no e200 C++ library</td></tr>
+<tr><td>Link-time optimization</td><td>◐ 7.x</td><td>◐ GCC 4.9 <code>-flto</code></td><td>◐ <a href="../lld/test/ELF/lto/ppc-e200-cpu.ll">one e200 test</a></td></tr>
+<tr><td>Integrated assembler</td><td>✅</td><td>✅ binutils 2.28</td><td>✅ <code>llvm-mc</code></td></tr>
+<tr><td>Static analysis ecosystem</td><td>?</td><td>❌</td><td>✅ host Clang tools</td></tr>
+<tr><td>Clang-Tidy</td><td>?</td><td>◐ separate from this GCC</td><td>✅ host</td></tr>
+<tr><td>Clangd</td><td>?</td><td>◐ separate from this GCC</td><td>✅ host</td></tr>
+<tr><td>Host fuzz testing</td><td>?</td><td>❌</td><td>✅ host only</td></tr>
+<tr><td>Host sanitizers</td><td>◐ 7.x Arm toolchain</td><td>◐ not shown for VLE</td><td>✅ host only</td></tr>
+<tr><td>Source-based coverage</td><td>?</td><td>◐ gcov</td><td>✅ host <code>llvm-cov</code></td></tr>
+<tr><td>Scheduling analysis</td><td>?</td><td>❌</td><td>◐ <code>e200z4251n3</code> only</td></tr>
+<tr><td>LLVM IR</td><td>◐ 7.x only</td><td>❌</td><td>✅</td></tr>
+<tr><td>Open compiler backend</td><td>❌</td><td>✅ GPL; NXP ships binaries</td><td>✅</td></tr>
+<tr><td>Open-source license</td><td>❌</td><td>✅ GPL</td><td>✅ Apache-2.0 with exceptions</td></tr>
+<tr><td>Seat fees for the compiler itself</td><td>❌ price not published</td><td>✅</td><td>✅</td></tr>
+<tr><td>Self-maintained builds</td><td>Contract</td><td>✅</td><td>✅</td></tr>
+<tr><td>Internal compiler modifications</td><td>Contract</td><td>✅</td><td>✅</td></tr>
+<tr><td>Custom regression tests</td><td>?</td><td>✅</td><td>✅ lit; no e200 CI job</td></tr>
+<tr><td>Reproducible CI</td><td>?</td><td>✅ pin build 1607</td><td>○</td></tr>
+<tr><td>Linux host</td><td>?</td><td>✅ 32-bit host libs</td><td>✅</td></tr>
+<tr><td>Windows host</td><td>?</td><td>✅ S32DS with MSYS2</td><td>◐ runtime script is a shell script</td></tr>
+<tr><td>Production maturity</td><td>✅</td><td>✅</td><td>○</td></tr>
+<tr><td>Vendor support</td><td>✅</td><td>◐ NXP distribution</td><td>○</td></tr>
+<tr><td>Qualification evidence</td><td>◐ stated for Diab; 7.x scope is Arm</td><td>?</td><td>○ SSS026, no package here</td></tr>
+<tr><td>Caterpillar integration</td><td>?</td><td>?</td><td class="x" title="Not a supported board">X</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="benefits">
+<h2>8. Engineering and business benefits</h2>
+<p>Each row is an opportunity that still needs measurement on representative ECM code. This page states no execution-time delta and no code-size delta.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr><th>Engineering area</th><th>LLVM opportunity</th><th>Organizational outcome, after validation</th></tr>
+</thead>
+<tbody>
+<tr><td>Compiler ownership</td><td>Backend source in tree</td><td>Less dependence on an external release date</td></tr>
+<tr><td>Legacy ECM hardware</td><td>Exact processor models, starting with the A5 cores above</td><td>A path to keep developing for hardware already fielded</td></tr>
+<tr><td>Software maintenance</td><td>Current Clang diagnostics</td><td>Defects visible at compile time</td></tr>
+<tr><td>Automated testing</td><td>FileCheck and lit</td><td>Repeatable compiler regression tests</td></tr>
+<tr><td>Model-based development</td><td>Ordinary C and C++ compilation</td><td>A possible Embedded Coder path, not a finished target</td></tr>
+<tr><td>Continuous integration</td><td>A compiler the organization can rebuild</td><td>One compiler version across build machines</td></tr>
+<tr><td>Static analysis</td><td>Clang-Tidy on host source</td><td>Style and defect checks in review</td></tr>
+<tr><td>Software verification</td><td>Host sanitizers and fuzzing</td><td>Runtime defects found before target time</td></tr>
+<tr><td>Processor scheduling</td><td>A future exact schedule for <code>e200z760n3</code></td><td>Only after a model exists and a benchmark measures it</td></tr>
+<tr><td>Debugging</td><td>Standard ELF and DWARF</td><td>Per-core images stay available to the debugger</td></tr>
+<tr><td>Recruiting</td><td>A widely taught compiler</td><td>Skills that transfer into the team</td></tr>
+<tr><td>Long-term maintenance</td><td>An open toolchain</td><td>The organization chooses the lifecycle</td></tr>
+<tr><td>Licensing</td><td>Apache-2.0 with LLVM exceptions</td><td>No seat fee for LLVM itself</td></tr>
+<tr><td>Multicore</td><td>One ELF per core, ordinary tools to merge</td><td>Core images stay separate for debug</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Cost illustration</h3>
+<p>No Diab price was found, so none is invented. The comparison uses variables.</p>
+<pre>N = number of compiler seats
+L = annual license cost per seat
+M = annual maintenance cost
+E = annual internal engineering cost
+Q = qualification and validation cost
+I = infrastructure cost
+
+Annual proprietary cost = (N × L) + M + I
+Annual LLVM cost       = E + I
+First-year LLVM cost   = E + I + Q</pre>
+<p>Break-even is the point where recurring license and maintenance cost exceeds internal engineering plus infrastructure, after the first-year qualification cost is paid. Open source removes the seat fee for LLVM itself. It does not remove engineering, qualification, or hardware regression cost. Diab 5.9.x remains the PowerPC VLE product with a vendor support contract. This fork has no such contract.</p>
+</section>
+
+<section id="model">
+<h2>9. Model-based development and multicore</h2>
+<p>Caterpillar control software is often generated from models and then integrated with hand-written C and C++. The compiler sits under the generated source. MathWorks support for this fork is not claimed, and a production Embedded Coder target for it is not in this tree.</p>
+<pre>MATLAB / Simulink / Stateflow
+            |
+      Embedded Coder
+            |
+     Generated C/C++
+            |
+      Clang / LLVM
+            |
+           LLD
+            |
+    PowerPC EABI ELF
+            |
+      Caterpillar ECM</pre>
+<p>The same object file can be exercised in software-in-the-loop on the host, then processor-in-the-loop and hardware-in-the-loop on existing benches. Jenkins or another CI system can pin the compiler build. CAN, J1939, and calibration tools stay outside the compiler. They consume the ELF the linker already produced.</p>
+<h3>One ELF per core</h3>
+<p>The worked example in this tree is the MPC5748G. It is a toolchain example, not a Caterpillar ECM. Core 0 and core 1 are <code>e200z4204n3</code>. Core 2 is <code>e200z210n3</code>. An A5-generation MPC5676R, if it were ever a named device, would be two images of the <code>e200z759</code> class under the same rule. This tree does not name that device.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Physical processor</th><th>Exact implementation</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Core 0</td><td><code>e200z4204n3</code></td><td><code>core0.elf</code></td></tr>
+<tr><td>Core 1</td><td><code>e200z4204n3</code></td><td><code>core1.elf</code></td></tr>
+<tr><td>Core 2</td><td><code>e200z210n3</code></td><td><code>core2.elf</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre>Core 0 source ── Clang/LLD ── core0.elf
+Core 1 source ── Clang/LLD ── core1.elf
+Core 2 source ── Clang/LLD ── core2.elf
+                                  |
+                         Project Makefile
+                                  |
+                      Standard system tools
+                                  |
+                          Combined flash ELF</pre>
+<p>Each core is compiled alone, with its own entry point and linker script. Ordinary tools compose the flash image. Multicore startup, crossbar setup, and flash programming stay in the application. The three ELF files remain the debug images. This fork adds no multicore language extension and no device-specific linker tool. See <a href="../plans/mpc5748g-independent-cores.md">the MPC5748G note</a>.</p>
+</section>
+
+<section id="migration">
+<h2>10. Migration, safety, and next steps</h2>
+<p>Adoption is a parallel evaluation on development hardware. Diab 5.9.x and the NXP VLE GCC remain the reference compilers until a qualification decision says otherwise.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Phase</th><th>Activity</th><th>Success criterion</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Identify the ECM</td><td>MCU and exact core recorded from a marking or a manual</td></tr>
+<tr><td>2</td><td>Record the current compiler</td><td>Diab or NXP GCC outputs saved for the same sources</td></tr>
+<tr><td>3</td><td>Compile representative functions</td><td>Expected instructions for that exact core</td></tr>
+<tr><td>4</td><td>Check the ABI</td><td>Calling convention and data layout match the reference objects</td></tr>
+<tr><td>5</td><td>Compile a representative application</td><td>Objects link to ELF</td></tr>
+<tr><td>6</td><td>Flash development hardware</td><td>The image boots and runs</td></tr>
+<tr><td>7</td><td>Differential test</td><td>Same functional behavior as the reference compiler</td></tr>
+<tr><td>8</td><td>Benchmark</td><td>Measured time and size, not an estimate</td></tr>
+<tr><td>9</td><td>HIL regression</td><td>Requirements-based tests on the existing bench</td></tr>
+<tr><td>10</td><td>Qualification decision</td><td>A written production-readiness decision</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Safety and production readiness</h3>
+<p>An open-source compiler is neither inherently unsafe nor qualified for a safety-related production ECU. ISO 26262, IEC 61508, and ISO 19014 are standards an organization applies to its own tool assessment. They are not claims about this fork. Production use needs an organization-specific judgment of tool confidence, qualification evidence, requirements traceability, regression tests, hardware validation, functional equivalence, defect management, and worst-case execution time. SSS026 asks for a validation package for a class T3 tool. That package is not in this tree. The reference compilers stay in place during the evaluation.</p>
+</section>
+
+<section id="status">
+<h2>Project status and a proposed pilot</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Workstream</th><th class="mark">Status</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Processor identification</td><td class="mark"><a class="part" href="../llvm/lib/Target/PowerPC/PPCProcessors.td">◐</a></td><td>Six cores are requirement-named. Four family models are also present. <code>e200z760n3</code> and <code>e200z759n3</code> are the A5-generation pair. The MPC5566 VLE e200z6 has no model.</td></tr>
+<tr><td>Instruction encoding</td><td class="mark"><a class="part" href="../llvm/test/MC/PowerPC/e200z760.s">◐</a></td><td>VLE and a SPE sample assemble and disassemble. SPE2 has one checked opcode.</td></tr>
+<tr><td>Instruction selection</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/e200-efpu2.ll">◐</a></td><td>Scalar EFPU2 is selected for <code>e200z760</code>. No llc test emits SPE2.</td></tr>
+<tr><td>VLE</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/vle/codegen.ll">◐</a></td><td>Encode, decode, and codegen tests. The <code>e200z6</code> model leaves VLE off.</td></tr>
+<tr><td>EABI</td><td class="mark"><a class="part" href="../llvm/test/CodeGen/PowerPC/ppc32-sdata.ll">◐</a></td><td>32-bit SVR4 convention and small data.</td></tr>
+<tr><td>LLD</td><td class="mark"><a class="part" href="../lld/test/ELF/ppc32-vle-reloc.s">◐</a></td><td>VLE relocations. ADDR20 is not emitted by the compiler.</td></tr>
+<tr><td>Scheduling</td><td class="mark"><a class="part" href="../llvm/lib/Target/PowerPC/PPCScheduleE200z4.td">◐</a></td><td>Incomplete model for <code>e200z4251n3</code> only. Both A5 cores use <code>NoSchedModel</code>.</td></tr>
+<tr><td>Development-board execution</td><td class="mark"><a class="open" href="#status" title="No board log in this tree">○</a></td><td>No board log or QEMU e200 target is in this tree.</td></tr>
+<tr><td>Caterpillar ECM compatibility</td><td class="x" title="Not a supported board">X</td><td>No Caterpillar ECM execution is recorded in this tree.</td></tr>
+<tr><td>Production qualification</td><td class="mark"><a class="open" href="requirements_html/html/index.html">○</a></td><td>SSS026 requires a validation package. It is not in this tree.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A practical pilot, aimed at an A5-generation core once the microcontroller is confirmed on the bench:</p>
+<ol>
+<li>Select one ECM and record the microcontroller marking.</li>
+<li>Save a Diab 5.9.x or NXP GCC 4.9.4 eabivle baseline for the same sources.</li>
+<li>Compile representative control software with the matching exact <code>-mcpu</code> name.</li>
+<li>Compare behavior, measured execution time, and measured memory size.</li>
+<li>Run the existing hardware-in-the-loop suite.</li>
+<li>Decide whether a wider rollout is justified.</li>
+</ol>
+<p><strong>Preserve the hardware investment. Modernize the software development ecosystem. Own the toolchain roadmap.</strong></p>
+<p>Related notes in this repository, written to a looser evidence bar: <a href="fork-vs-mainline.html">fork versus mainline</a>, <a href="elevator-speech.html">project introduction</a>, <a href="security-elevator-speech.html">security introduction</a>, and the <a href="requirements_html/html/index.html">requirements index</a>.</p>
+</section>
+
+<section id="references">
+<h2>11. Technical references</h2>
+<ol class="refs">
+<li><a href="https://parts.cat.com/en/catcorp/category/reman-products-electronic-control-modules">Cat reman electronic control modules</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/category/power-controls-units-ecms">Cat control units and ECMs</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/10R-7987">ADEM III medium duty, 10R-7987</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/10R-9484">ADEM III basic, 10R-9484</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/20R-8182">A4E4V2, 20R-8182</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/20R-8186">A4E4, 20R-8186</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/20R-8220">A5E2V1, 20R-8220</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/20R-1768">A5:E2, 20R-1768</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/20R-1767">A5M8, 20R-1767</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/592-5150">EMCP 4.1, 592-5150</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/592-5153">EMCP 4.2, Genesys A5L1, 592-5153</a></li>
+<li><a href="https://parts.cat.com/en/catcorp/product/592-5156">EMCP 4.2B, 592-5156</a></li>
+<li><a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20160713-53120-03004">Caterpillar diesel engine control systems brochure</a></li>
+<li><a href="https://www.engr.colostate.edu/~jdaily/presentations/2022%20SCARS%20Chip%20Forensics%20and%20Vehicle%20Networks.pdf">Jeremy Daily, Heavy Vehicle Networks and Chip Level Forensics, 2022</a></li>
+<li><a href="https://synercontechnologies.com/wp-content/uploads/2016/05/2015-SAE-Presentation-On-Chip-Level-Forensics.pdf">SAE 2015-01-1450 chip-identification slides</a></li>
+<li><a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20231103-2684e-9cb15">Caterpillar eCommerce brand guide</a></li>
+<li><a href="https://www.caterpillar.com/en/company/about-caterpillar/history/archive/the-evolving-look-of-cat-machines.html">The evolving look of Cat machines</a></li>
+<li><a href="https://www.nxp.com/products/nxp-product-information/ip-block-licensing/e200-core-family-nxp-power-architecture-ip:E200-CORE-FAMILY">NXP e200 core family</a></li>
+<li><a href="https://www.nxp.com/docs/en/application-note/AN4802.pdf">AN4802, Qorivva MPC57xx e200zx core differences</a></li>
+<li><a href="https://www.nxp.com/docs/en/product-brief/MPC5566PB.pdf">MPC5566 product brief</a></li>
+<li><a href="https://www.nxp.com/products/MPC5566">NXP MPC5566</a></li>
+<li><a href="https://www.nxp.com/products/MPC5674F">NXP MPC5674F</a></li>
+<li><a href="https://www.nxp.com/docs/en/application-note/AN3903.pdf">AN3903, MPC5566 to MPC5674F migration</a></li>
+<li><a href="https://www.nxp.com/docs/en/application-note/AN3971.pdf">AN3971, MPC5674F and MPC5676R</a></li>
+<li><a href="https://www.windriver.com/products/studio-tools/diab-compiler">Wind River Diab Compiler</a></li>
+<li><a href="https://www.windriver.com/products/diab-compiler-de">Diab 7.x and 5.9.x comparison</a></li>
+<li><a href="https://www.nxp.com/docs/en/release-note/S32DS-POWER-v1-2-RN.pdf">NXP GNU Tools for e200 processors, release notes</a></li>
+<li><a href="https://www.nxp.com/docs/en/release-note/S32DS_PA_RN_v2.1.pdf">S32 Design Studio for Power Architecture 2.1</a></li>
+<li><a href="https://www.nxp.com/docs/en/release-note/S32SDK-POWER-ARCHITECTURE-RN-3.0.1.pdf">S32 SDK for Power Architecture 3.0.1</a></li>
+<li><a href="https://gcc.gnu.org/">GNU Compiler Collection</a></li>
+<li><a href="https://llvm.org/">LLVM</a></li>
+<li><a href="https://clang.llvm.org/">Clang</a></li>
+<li><a href="https://lld.llvm.org/">LLD</a></li>
+<li><a href="https://llvm.org/docs/CommandGuide/llvm-mca.html">LLVM MCA</a></li>
+<li><a href="https://clang.llvm.org/extra/clang-tidy/">Clang-Tidy</a></li>
+<li><a href="https://clang-analyzer.llvm.org/">Clang Static Analyzer</a></li>
+<li><a href="https://llvm.org/docs/LibFuzzer.html">LibFuzzer</a></li>
+<li><a href="https://github.com/dapperfu/powerpc-eabivle-scratchpad">PowerPC EABI VLE scratchpad</a></li>
+<li><a href="https://github.com/dapperfu/mpc5748G_examples">MPC5748G examples</a></li>
+<li><a href="../reference/README.md">Reference manuals in this tree</a></li>
+<li><a href="../llvm/lib/Target/PowerPC/PPCProcessors.td">Processor definitions</a></li>
+<li><a href="../llvm/lib/Target/PowerPC/PPCScheduleE200z4.td">e200z4251n3 schedule</a></li>
+<li><a href="../llvm/test/MC/PowerPC/e200z760.s">A5 assembler and disassembler test</a></li>
+<li><a href="../llvm/test/CodeGen/PowerPC/e200-cpus.ll">Per-CPU code generation test</a></li>
+<li><a href="../llvm/test/CodeGen/PowerPC/e200-efpu2.ll">EFPU2 code generation test</a></li>
+<li><a href="../lld/test/ELF/ppc32-vle-reloc.s">LLD VLE relocation test</a></li>
+<li><a href="requirements_html/html/index.html">Requirements index</a></li>
+<li><a href="fork-vs-mainline.html">This fork and mainline LLVM</a></li>
+</ol>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>
