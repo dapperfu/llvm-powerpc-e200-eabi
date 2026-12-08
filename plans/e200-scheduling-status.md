@@ -11,8 +11,12 @@ Authority: `e200_references/`. Latencies are never invented.
 | `e200z6` / `e200z6vle` | `PPCE200Z6Model` | e200z6RM ch. 7 | Shared pipeline |
 | `e200z760` | `PPCE200Z760Model` | e200z760RM tables 4-1..4-4, 6.3 | SPE2 timing tables present |
 | `e200z4d` | `NoSchedModel` | RM0032 | No numeric latency table applied |
-| `e200z4204n3` / `e200z210n3` | `NoSchedModel` | AN4802 / chip RM | Issue width known; no cycle table applied |
-| `e200z759n3` | `NoSchedModel` | e200z759n3CRM | Pipeline chapter not modeled |
-| `e200z1` / `e200z3` / `e200z446n3` / `e200z425n3` | `NoSchedModel` | respective RMs | No model attached yet |
+| `e200z4204n3` | `PPCE200Z4204Model` | AN4802 Table 3 Dual Issue | **EDUCATED GUESS:** IssueWidth=2 only; no latency table |
+| `e200z210n3` | `PPCE200Z210Model` | AN4802 Table 3 Single Issue | **EDUCATED GUESS:** IssueWidth=1 only; no latency table |
+| `e200z759n3` | `NoSchedModel` | e200z759n3CRM | **HARD STOP:** do not guess from z760 |
+| `e200z4d` | `NoSchedModel` | RM0032 | **HARD STOP:** no usable latency table |
+| `e200z1` / `e200z3` / `e200z446n3` / `e200z425n3` | `NoSchedModel` | respective RMs | **HARD STOP** until modeled |
+| `e200z710n3` / `e200z720n3` / `e200z425Bn3` | N/A (stubbed) | AN4802 only | `-mcpu=` rejected; no ProcessorModel |
 
 Do not reuse `PPCE200Z4Model` for other z4 derivatives without documented equivalence.
+Educated-guess models keep `CompleteModel = 0` and cite AN4802 in the `.td` file.

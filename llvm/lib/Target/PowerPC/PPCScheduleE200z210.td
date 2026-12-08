@@ -1,0 +1,24 @@
+//===-- PPCScheduleE200z210.td - e200z210n3 Scheduling -*- tablegen -*-===//
+//
+// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
+// See https://llvm.org/LICENSE.txt for license information.
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+//
+//===----------------------------------------------------------------------===//
+//
+// EDUCATED GUESS (not cycle-accurate; CompleteModel = 0):
+//   Document: Qorivva MPC57xx e200zx Core Differences
+//   Document ID: AN4802 Rev. 0
+//   File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//   Table: Table 3 (e200zx cores instruction differences)
+//   Behavior: MPC5748G / MPC5746C Core 2 e200z210n3 is Single Issue.
+//   No per-instruction latency table for this exact core is in
+//   e200_references/. IssueWidth = 1 is taken from that Single Issue cell
+//   only. Latencies are not invented.
+//
+//===----------------------------------------------------------------------===//
+
+def PPCE200Z210Model : SchedMachineModel {
+  let IssueWidth = 1;
+  let CompleteModel = 0;
+}

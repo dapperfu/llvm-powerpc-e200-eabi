@@ -118,6 +118,8 @@ def : ProcessorModel<"e200z446n3", NoSchedModel,
 //   Behavior: Exact token printed by the chip RM is e200z4d (not an n3
 //   cover name). Book E with VLE, SPE 1.1. FeatureVLE stays off; -mvle
 //   selects VLE pages. Lockstep checker is not a second compiler target.
+// HARD STOP on scheduling: RM0032 does not publish a usable per-instruction
+// latency table for e200z4d; NoSchedModel stays until one exists.
 def : ProcessorModel<"e200z4d", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
@@ -179,19 +181,22 @@ def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
 // efs* come from FeatureOnlyScalarEFP. EFPU2 (efsmax, efssqrt, half-precision)
 // is not enabled: those opcodes are in e200z4RM, which
 // e200_references/chips/MPC5748G Research Note.md section 5 does not apply to
-// this part. No schedule model.
-// The generic e200z4 model above is a different machine and is not this one.
+// this part.
+// EDUCATED GUESS: PPCE200Z4204Model IssueWidth=2 from AN4802 Table 3 Dual
+// Issue only; no latency table in e200_references/ for this exact core.
 // Implements: SRS203
 // Implements: SRS211
 // Implements: SRS220
-def : ProcessorModel<"e200z4204n3", NoSchedModel,
+def : ProcessorModel<"e200z4204n3", PPCE200Z4204Model,
                   [DirectiveE200, FeatureVLE, FeatureOnlyScalarEFP]>;
 // MPC5748G Core 2 (AN4802 Rev. 0, Table 2 and Table 3). Single issue, 32-bit
 // GPRs, VLE, no Book E encodings outside that VLE set, no signal processing,
 // no hardware floating point. Floating-point operations are library calls.
+// EDUCATED GUESS: PPCE200Z210Model IssueWidth=1 from AN4802 Table 3 Single
+// Issue only; no latency table in e200_references/ for this exact core.
 // Implements: SRS204
 // Implements: SRS221
-def : ProcessorModel<"e200z210n3", NoSchedModel,
+def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
                   [DirectiveE200, FeatureVLE]>;
 // The e200z759n3 of e200z759n3CRM, Rev. 2 (January 2015),
 // e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf.
@@ -203,6 +208,8 @@ def : ProcessorModel<"e200z210n3", NoSchedModel,
 // FPRs. Chapter 3: ISEL (3.9), msync, enhanced reservations, debug notify
 // halt (3.10.1) and volatile context save/restore (3.14). No other spelling
 // selects this core. This is not the e200z4 family model.
+// HARD STOP on scheduling: no SchedMachineModel is attached. Do not guess
+// latencies or issue width from a different e200z7 derivative.
 // Implements: SRS214
 // Implements: SRS216
 def : ProcessorModel<"e200z759n3", NoSchedModel,
