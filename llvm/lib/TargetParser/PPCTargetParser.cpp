@@ -70,6 +70,18 @@ StringRef normalizeCPUName(StringRef CPUName) {
       // second feature list.
       .Case("mpc5566", "e200z6vle")
       .Case("mpc5674f", "e200z760")
+      // MPC5553/5554 share the e200z6 core (MPC5553_MPC5554_RM Rev. 5.1).
+      .Case("mpc5553", "e200z6")
+      .Case("mpc5554", "e200z6")
+      // MPC5607B and SPC560B50 print e200z0h as the application core.
+      .Case("mpc5607b", "e200z0h")
+      .Case("spc560b50", "e200z0h")
+      // SPC564A80 is one e200z448n3 (RM0029).
+      .Case("spc564a80", "e200z448n3")
+      // SPC58NH92 independent application cores are e200z4256n3 (RM0452).
+      .Case("spc58nh92", "e200z4256n3")
+      // MPC5777C application cores are e200z759n3 (MPC5777CRM Rev. 8).
+      .Case("mpc5777c", "e200z759n3")
       // mpc5748g is not a processor. The MPC5748G configurations are
       // e200z4204n3 and e200z210n3 (AN4802 Rev. 0, Table 2).
       // Implements: SRS207

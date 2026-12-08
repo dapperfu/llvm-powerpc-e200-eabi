@@ -24,7 +24,10 @@ def P9Model : SchedMachineModel;
 def PPC440Model : SchedMachineModel;
 def PPCA2Model : SchedMachineModel;
 // Implements: SRS011
+def PPCE200Z0Model : SchedMachineModel;
 def PPCE200Z4Model : SchedMachineModel;
+def PPCE200Z4256Model : SchedMachineModel;
+def PPCE200Z448Model : SchedMachineModel;
 def PPCE200Z6Model : SchedMachineModel;
 def PPCE200Z760Model : SchedMachineModel;
 def PPCE500Model : SchedMachineModel;

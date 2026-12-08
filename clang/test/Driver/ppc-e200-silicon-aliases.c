@@ -1,0 +1,47 @@
+// Silicon aliases that name one instruction set rewrite to that core.
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z0h %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z0H
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5607b %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z0H
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc560b50 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z0H
+// Z0H: "-target-cpu" "e200z0h"
+// Z0H: "-mfloat-abi" "soft"
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z0 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z0
+// Z0: "-target-cpu" "e200z0"
+// Z0: "-mfloat-abi" "soft"
+
+// RUN: %clang -E -dM --target=powerpc-unknown-eabi -mcpu=e200z0h %s \
+// RUN:   | FileCheck %s --check-prefix=Z0MACRO
+// Z0MACRO: #define __PPCE200Z0__ 1
+// Z0MACRO: #define __VLE__ 1
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z4256n3 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z4256
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc58nh92 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z4256
+// Z4256: "-target-cpu" "e200z4256n3"
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z448n3 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z448
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc564a80 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z448
+// Z448: "-target-cpu" "e200z448n3"
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z448n3 -mvle %s \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z448VLE
+// Z448VLE: "-target-cpu" "e200z448n3"
+// Z448VLE: "-target-feature" "+vle"
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5553 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z6
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5554 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z6
+// Z6: "-target-cpu" "e200z6"
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5777c %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z759
+// Z759: "-target-cpu" "e200z759n3"

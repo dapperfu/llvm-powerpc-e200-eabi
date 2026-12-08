@@ -1,0 +1,117 @@
+//===-- PPCScheduleE200z0.td - e200z0 / e200z0h Scheduling -*- tablegen -*-===//
+//
+// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
+// See https://llvm.org/LICENSE.txt for license information.
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+//
+//===----------------------------------------------------------------------===//
+//
+// Scheduling for the e200z0 and e200z0h cores from e200z0CORERM, Rev. 0
+// (4/2008), chapter 4. Both cores are single-issue. The manual prints the
+// same cycle numbers for both. The e200z0h branch target buffer, 4-entry
+// instruction buffer, and split buses have no separate latency table.
+//
+// Conservative ends of documented ranges: multiply 1-4 clocks uses 4;
+// divide 5-34 clocks uses 34. A taken branch with no prediction refills in
+// 2 cycles. Load latency is 1 cycle.
+//
+//===----------------------------------------------------------------------===//
+
+def E200Z0_IU : FuncUnit; // Integer unit
+def E200Z0_LSU : FuncUnit; // Load/store unit
+def E200Z0_BU : FuncUnit; // Branch unit
+
+def PPCE200Z0Itineraries : ProcessorItineraries<
+  [E200Z0_IU, E200Z0_LSU, E200Z0_BU], [], [
+  InstrItinData<IIC_IntSimple,     [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntGeneral,    [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntCompare,    [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntRotate,     [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntMulHW,      [InstrStage<4, [E200Z0_IU]>],
+                                 [4, 1, 1]>,
+  InstrItinData<IIC_IntMulHWU,     [InstrStage<4, [E200Z0_IU]>],
+                                 [4, 1, 1]>,
+  InstrItinData<IIC_IntMulLI,      [InstrStage<4, [E200Z0_IU]>],
+                                 [4, 1, 1]>,
+  InstrItinData<IIC_IntDivW,       [InstrStage<34, [E200Z0_IU]>],
+                                 [34, 1, 1]>,
+  InstrItinData<IIC_IntTrapW,      [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z0_BU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLHAU,      [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLHAUX,     [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_LdStStore,     [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLMW,       [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStDCBI,      [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStICBI,      [InstrStage<1, [E200Z0_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStSync,      [InstrStage<1, [E200Z0_LSU]>],
+                                 [1]>,
+  InstrItinData<IIC_SprMFCR,       [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFMSR,      [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFTB,       [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMTMSR,      [InstrStage<1, [E200Z0_IU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprISYNC,      [InstrStage<1, [E200Z0_IU]>],
+                                 [1]>,
+  InstrItinData<IIC_SprRFI,        [InstrStage<1, [E200Z0_BU]>],
+                                 [1]>,
+  InstrItinData<IIC_SprSC,         [InstrStage<1, [E200Z0_BU]>],
+                                 [1]>
+]>;
+
+// Shared by e200z0 and e200z0h: chapter 4 prints the same cycle numbers.
+def PPCE200Z0Model : SchedMachineModel {
+  let IssueWidth = 1;
+  let LoadLatency = 1;
+  let MispredictPenalty = 2;
+  let CompleteModel = 0;
+  let Itineraries = PPCE200Z0Itineraries;
+}

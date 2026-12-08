@@ -433,7 +433,7 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // Implements: IRS049
   if ((ArchDefs & ArchDefineE200) && CPU != "e200z4204n3" &&
       CPU != "e200z210n3" && CPU != "e200z760" && CPU != "e200z759n3" &&
-      CPU != "e200z425n3")
+      CPU != "e200z425n3" && CPU != "e200z4256n3" && CPU != "e200z448n3")
     Builder.defineMacro("__PPC" + StringRef(CPU).take_front(6).upper() + "__");
   if (ArchDefs & ArchDefineFuture)
     Builder.defineMacro("_ARCH_PWR_FUTURE");
@@ -615,10 +615,12 @@ e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
                          StringRef CPU, const llvm::StringMap<bool> &Defaults,
                          const std::vector<std::string> &FeaturesVec) {
   StringRef Canon = llvm::PPC::normalizeCPUName(CPU);
-  // e200z446n3 executes Book E and, with -mvle, VLE (e200z4RM Rev. 0).
-  // The MPC5744P and MPC5743R cores are VLE only.
-  bool VLEOptional = Canon == "e200z446n3";
-  bool VLEOnly = Canon == "e200z4251n3" || Canon == "e200z425n3";
+  // e200z446n3 and e200z448n3 execute Book E and, with -mvle, VLE.
+  // The MPC5744P, MPC5743R, SPC58NH92, and e200z0 cores are VLE only.
+  bool VLEOptional = Canon == "e200z446n3" || Canon == "e200z448n3";
+  bool VLEOnly = Canon == "e200z4251n3" || Canon == "e200z425n3" ||
+                 Canon == "e200z4256n3" || Canon == "e200z0" ||
+                 Canon == "e200z0h";
   if (!VLEOptional && !VLEOnly)
     return true;
   CPU = Canon;

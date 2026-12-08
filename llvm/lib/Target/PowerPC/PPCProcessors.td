@@ -79,6 +79,17 @@ def : ProcessorModel<"g5", G5Model,
 // e200z760 or the e200z759n3. FeatureVLE stays off on e200z446n3 because that
 // core also executes Book E pages.
 
+// e200z0CORERM, Rev. 0 (4/2008): single-issue, 32-bit, VLE-only. SPE is
+// not supported. Soft-float. Chapter 4 is the shared schedule below.
+def : ProcessorModel<"e200z0", PPCE200Z0Model,
+                  [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
+                   FeatureMFTB]>;
+// Same instruction set as e200z0. Chapter 1 names the BTB, 4-entry
+// instruction buffer, split buses, and NMI. Those have no separate cycle
+// table, so this model uses PPCE200Z0Model.
+def : ProcessorModel<"e200z0h", PPCE200Z0Model,
+                  [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
+                   FeatureMFTB]>;
 // e200z1 Power Architecture Core RM, Rev. 0: Table 3-1, 3.6, 3.9.1. No
 // floating-point unit, so code is soft-float.
 def : ProcessorModel<"e200z1", NoSchedModel,
@@ -99,6 +110,13 @@ def : ProcessorModel<"e200z446n3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext]>;
+// e200z448n3 of SPC564A80 (RM0029). Book E with per-page VLE, SPE 1.1,
+// EFPU2, 64-bit GPR file. FeatureVLE stays off; -mvle turns it on.
+// Schedule is PPCE200Z448Model (issue width and load-to-use bubble).
+def : ProcessorModel<"e200z448n3", PPCE200Z448Model,
+                  [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
+                   FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
+                   FeatureDNH, FeatureVolatileContext, FeatureGPR64File]>;
 // The e200z4251n3 of the MPC5744P (MPC5744P RM, Rev. 6, ch. 14 and 15; AN4802,
 // Rev. 0, Tables 2, 3 and 5), the core NXP GCC builds for with -mcpu=e200z4
 // -mvle. It is VLE only: "the base PowerISA 2.06 fixed-length 32-bit
@@ -134,6 +152,12 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
 // on MPC5746RRM.
 // Implements: SRS180
 def : ProcessorModel<"e200z425n3", NoSchedModel,
+                  [DirectiveE200, FeatureVLE, FeatureEFPU2,
+                   FeatureOnlyScalarEFP]>;
+// e200z4256n3 of SPC58NH92 (RM0452). VLE only, dual issue, 32-bit GPRs,
+// scalar EFPU2. No SPE. LSP encodings are unpublished and are not enabled.
+// Schedule is PPCE200Z4256Model (issue width only; latencies not printed).
+def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
 // MPC5748G Core 0 and Core 1 (AN4802 Rev. 0, Table 2 and Table 3; MPC5748GDS

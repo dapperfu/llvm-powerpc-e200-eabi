@@ -500,7 +500,8 @@ def HasSYNC   : Predicate<"!Subtarget->hasOnlyMSYNC()">;
 def IsPPC4xx  : Predicate<"Subtarget->isPPC4xx()">;
 def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
-def HasSPE  : Predicate<"Subtarget->hasSPE()">;
+def HasSPE  : Predicate<"Subtarget->hasSPE()">,
+              AssemblerPredicate<(all_of FeatureSPE), "spe">;
 // SPE.Embedded Float Scalar Double (efd*), which single-precision units lack.
 def HasSPEFloatDouble : Predicate<"!Subtarget->hasSPFP()">,
                         AssemblerPredicate<(all_of (none_of FeatureSPFP))>;

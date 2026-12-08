@@ -253,7 +253,7 @@ static bool isRejectedE200Name(StringRef CPU) {
          CPU == "MPC5748G" || CPU == "mpc5746g" || CPU == "MPC5746G" ||
          CPU == "mpc5747g" || CPU == "MPC5747G" || CPU == "mpc5747c" ||
          CPU == "MPC5747C" || CPU == "mpc5748c" || CPU == "MPC5748C" ||
-         CPU == "hsm" || CPU == "HSM" || CPU == "e200z0" ||
+         CPU == "hsm" || CPU == "HSM" ||
          CPU == "lockstep" || CPU == "lock-step";
 }
 

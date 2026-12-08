@@ -140,7 +140,8 @@ void PPCSubtarget::initSubtargetFeatures(StringRef CPU, StringRef TuneCPU,
   // Implements: SRS221
   if (!HasSPE)
     HasFPU = true;
-  if (CPUName == "e200z210n3" || CPUName == "e200z4204n3")
+  if (CPUName == "e200z210n3" || CPUName == "e200z4204n3" ||
+      CPUName == "e200z0" || CPUName == "e200z0h")
     HasFPU = false;
 
   StackAlignment = getPlatformStackAlignment();

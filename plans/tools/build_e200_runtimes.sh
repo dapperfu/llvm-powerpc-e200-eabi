@@ -39,14 +39,19 @@ EWL=$ROOT/third-party/e200_ewl2
 # page 1-2, PDF page 45; e200z759n3CRM printed pages 23-24, PDF pages 21-22),
 # so -mcpu implies -mvle. The name e200z7 is not a variant.
 VARIANTS="
+e200z0      e200z0 yes soft
+e200z0h     e200z0h yes soft
 e200z1      e200z1 no  soft
 e200z1-vle  e200z1 yes soft
 e200z3      e200z3 no  hard
 e200z3-vle  e200z3 yes hard
 e200z446n3      e200z446n3 no  hard
 e200z446n3-vle  e200z446n3 yes hard
+e200z448n3      e200z448n3 no  hard
+e200z448n3-vle  e200z448n3 yes hard
 e200z4251n3 e200z4251n3 yes hard
 e200z425n3  e200z425n3 yes hard
+e200z4256n3 e200z4256n3 yes hard
 e200z4204n3 e200z4204n3 yes hard
 e200z210n3  e200z210n3 yes soft
 e200z6      e200z6 no  hard
