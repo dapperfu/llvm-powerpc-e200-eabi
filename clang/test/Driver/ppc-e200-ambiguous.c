@@ -32,7 +32,26 @@
 // RUN:   2>&1 | FileCheck %s --check-prefix=M5777
 // M5777: error: CPU 'mpc5777m' is ambiguous
 // M5777: note: microcontroller 'mpc5777m' contains multiple programmable CPU architectures
-// M5777: note: supported variants: e200z710n3, e200z720n3, e200z425Bn3
+// M5777: note: documented exact names (AN4802 Table 2) are stubbed and rejected
+
+// Stubbed MPC5777M exact names: known from AN4802, no core RM in tree.
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z710n3 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z710
+// RUN: not %clang -c --target=powerpc-unknown-eabi %s -mcpu=e200z710n3 -o %t.z710.o
+// RUN: not test -f %t.z710.o
+// Z710: error: CPU 'e200z710n3' is ambiguous
+// Z710: no dedicated e200z710 core reference manual
+// Z710: blocked until a core RM is added
+
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z720n3 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z720
+// Z720: error: CPU 'e200z720n3' is ambiguous
+// Z720: no dedicated e200z720 core reference manual
+
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z425Bn3 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z425B
+// Z425B: error: CPU 'e200z425Bn3' is ambiguous
+// Z425B: no dedicated e200z425B core reference manual
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5748g \
 // RUN:   2>&1 | FileCheck %s --check-prefix=G5748

@@ -45,8 +45,11 @@ LLVM_ABI StringRef normalizeCPUName(StringRef CPUName);
 // Implements: IRS057
 LLVM_ABI StringRef exactE200z760Spelling(StringRef CPU);
 
-// A family or silicon name that does not select one instruction set.
+// A family, silicon, or stubbed exact name that must not select a CPU.
 // What is the first note. Variants is the second note, already worded.
+// Stubbed MPC5777M exact names (no dedicated core RM in e200_references)
+// are listed here so -mcpu= fails with a reference-deficiency note instead
+// of a generic unknown-CPU list.
 struct E200AmbiguousCPU {
   StringRef Name;
   StringRef What;

@@ -51,7 +51,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 | `e200z6vle` | yes | optional | SPE | SPFP + muladd | `PPCE200Z6Model` | Partial | e200z6RMAD1; MPC5566RM |
 | `e200z759n3` | yes | yes | SPE 1.1 | EFPU2 | none | Partial | `.../e200z759n3 Core Reference Manual [e200z759n3CRM].pdf` |
 | `e200z760` | yes | yes | SPE2 | EFPU2 | `PPCE200Z760Model` | Partial | `.../e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf` |
-| `e200z710n3` / `e200z720n3` / `e200z425Bn3` | (AN4802) | | | | none | Missing models | AN4802 only for ISA options; no dedicated core RMs in tree |
+| `e200z710n3` / `e200z720n3` / `e200z425Bn3` | (AN4802) | | | | N/A | **Stubbed / hard-fail** | AN4802 names only; no dedicated core RMs in `e200_references/` |
 
 ## Dedup / citation inventory (Phase 0)
 
@@ -64,8 +64,8 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 
 | Item | Gap | Impact |
 |---|---|---|
-| MPC5777M exact LLVM models | No `e200z710n3` / `e200z720n3` / `e200z425Bn3` ProcessorModels; chip alias correctly rejected | Cannot compile for those exact names yet |
-| SPC56EL60 | RM prints `e200z4d` only | Need `e200z4d` model (not invent an n3) |
+| MPC5777M exact cores | No dedicated e200z710 / e200z720 / e200z425B core RMs | `-mcpu=e200z710n3` (and peers) hard-fail as stubs; see README |
+| e200z759n3 / e200z4d schedule | No usable latency table applied | `NoSchedModel` hard stop |
 | SPE2 full census | Opcode-by-opcode vs e200z760RM unfinished | Assembler may accept more/less than documented |
 | `ppc-e200-baremetal.c` | Hard-coded `/opt/e200-toolchain` linker path | Environment mismatch; not an ISA defect |
 | QEMU / UART / CAN / GPIO smoke | Deferred by plan | No execution Verified cells |

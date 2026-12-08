@@ -187,8 +187,30 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
       {"mpc5777m",
        "microcontroller 'mpc5777m' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
-       "supported variants: e200z710n3, e200z720n3, e200z425Bn3 "
-       "(AN4802 Table 2; models for those names are not yet defined)"},
+       "documented exact names (AN4802 Table 2) are stubbed and rejected: "
+       "e200z710n3, e200z720n3, e200z425Bn3 (no dedicated core RM in "
+       "e200_references/)"},
+      // Stubbed exact names: known from AN4802 / MPC5777MRM but no
+      // e200z710 / e200z720 / e200z425B core reference manual is in
+      // e200_references/. Do not invent ProcessorModels for them.
+      {"e200z710n3",
+       "CPU 'e200z710n3' is documented for MPC5777M (AN4802 Table 2) but is "
+       "stubbed: no dedicated e200z710 core reference manual is in "
+       "e200_references/",
+       "blocked until a core RM is added; do not use -mcpu=e200z710n3"},
+      {"e200z720n3",
+       "CPU 'e200z720n3' is documented for MPC5777M (AN4802 Table 2) but is "
+       "stubbed: no dedicated e200z720 core reference manual is in "
+       "e200_references/",
+       "blocked until a core RM is added; do not use -mcpu=e200z720n3"},
+      {"e200z425Bn3",
+       "CPU 'e200z425Bn3' is documented for MPC5777M (AN4802 Table 2) but is "
+       "stubbed: no dedicated e200z425B core reference manual is in "
+       "e200_references/; LSP encodings are also unpublished",
+       "blocked until a core RM is added; do not use -mcpu=e200z425Bn3"},
+      {"e200z425bn3",
+       "CPU 'e200z425bn3' is the same stub as e200z425Bn3 (case fold)",
+       "blocked until a core RM is added; do not use -mcpu=e200z425Bn3"},
   };
   for (const E200AmbiguousCPU &Row : Table)
     if (Row.Name == CPU)

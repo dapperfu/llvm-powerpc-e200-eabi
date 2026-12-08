@@ -63,3 +63,50 @@ what it can and cannot do.
 
 Share your fork and results with the project. Nothing here is a compliance claim
 for any entry.
+
+## e200 automotive blockers and reference deficiencies
+
+Authority for Power Architecture e200 / VLE work in this fork is the
+[`e200_references/`](e200_references/) submodule. Living matrices:
+[`plans/e200-capability-matrix.md`](plans/e200-capability-matrix.md),
+[`plans/e200-scheduling-status.md`](plans/e200-scheduling-status.md),
+[`plans/e200-final-implementation-report.md`](plans/e200-final-implementation-report.md).
+
+### Stubbed exact CPUs (hard fail)
+
+These names appear in manufacturer summaries (notably AN4802 for MPC5777M)
+but **no dedicated core reference manual** is in `e200_references/`. They are
+**not** implemented as `ProcessorModel`s. `-mcpu=` fails outright with a
+stub / reference-deficiency diagnostic:
+
+| Stubbed `-mcpu` | Why blocked |
+|---|---|
+| `e200z710n3` | MPC5777M application core (AN4802); no e200z710 core RM |
+| `e200z720n3` | MPC5777M Rev. 1 application core (AN4802); no e200z720 core RM |
+| `e200z425Bn3` | MPC5777M I/O core (AN4802); no e200z425B core RM; LSP unpublished |
+| `mpc5777m` | Heterogeneous multi-ISA part; chip alias rejected |
+
+Do not invent instruction sets for those names from family labels.
+
+### Chip / core documentation gaps (outline)
+
+| Gap | Missing / insufficient | Effect |
+|---|---|---|
+| MPC5777M exact cores | Dedicated e200z710 / e200z720 / e200z425B core RMs | Stubbed `-mcpu` names above |
+| SPE2 opcode census | Full bit verification vs e200z760RM / SPEPEM for every SPE2 mnemonic | SPE2 encodings remain Partial / unverified |
+| e200z759n3 schedule | No attached `SchedMachineModel` (hard stop; do not copy z760) | Default LLVM scheduling only |
+| e200z4d schedule | RM0032 has no usable latency table | `NoSchedModel` hard stop |
+| e200z1 / e200z3 / e200z446n3 / e200z425n3 schedules | No model attached yet | `NoSchedModel` |
+| Truncated S32R274 RM | PDF does not open | Out of the 17-chip target list |
+| QEMU / UART / CAN / GPIO smoke | Deferred | No hardware/SIL Verified cells |
+
+### Scheduling policy
+
+- Where a core RM prints latencies / resources, models cite that text.
+- Where only issue width is known (AN4802 Dual/Single Issue), an
+  **educated guess** may set `IssueWidth` with `CompleteModel = 0` and an
+  `EDUCATED GUESS` comment in the `.td` file (see
+  `PPCScheduleE200z4204.td`, `PPCScheduleE200z210.td`). Latencies are never
+  invented.
+- Where even issue width is not safely attributable, scheduling stays a
+  **hard stop** (`NoSchedModel`).
