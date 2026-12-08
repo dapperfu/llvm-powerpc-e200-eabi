@@ -3679,6 +3679,9 @@ def EVXTRH : SPE2Form_RT_RA_I17_18_I19_20<0x1000024F,
 } // DecoderNamespace = "SPE", Predicates = [HasSPE, HasSPE2]
 
 // SPE2PIM p. 3-743: __ev_rndw and __ev_rndwh are one instruction, evrndw.
-// Parse-only (priority 0), so the printer keeps evrndw.
-let Predicates = [HasSPE2] in
+// That page also prints the maps-to token evrnd. Parse-only (priority 0),
+// so the printer keeps evrndw.
+let Predicates = [HasSPE2] in {
 def : InstAlias<"evrndwh $RT, $RA", (EVRNDW sperc:$RT, sperc:$RA), 0>;
+def : InstAlias<"evrnd $RT, $RA", (EVRNDW sperc:$RT, sperc:$RA), 0>;
+}
