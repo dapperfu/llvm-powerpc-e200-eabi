@@ -13,20 +13,18 @@ reqs/stp/STP001.sdoc	tooling	SSS040	Test plan for qualifying the SRS and IRS req
 reqs/std/STD001.sdoc	tooling	SSS040	Test cases; every test on this branch realises one of them.	
 docs/requirements_html/	document	SSS040	Generated StrictDoc HTML of the requirements, including the traceability matrix; never edited by hand.	
 reqs/trace/admission_plan.tsv	tooling	SSS040	Per-file admission decision for every file of the source branch: the requirement that admits it, or the reason it is left behind.	
-reference/VLEPEM.pdf	document	SRS175	Applicable document VLEPEM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
-reference/VLEPIM.pdf	document	SRS175	Applicable document VLEPIM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
-reference/e200z4RM-0.pdf	document	SRS175	Applicable document e200z4RM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
-reference/AN5234.pdf	document	SRS175	Applicable document AN5234 of SSS 2.1.	
-reference/MPC5744PRM-6.1.pdf	document	SRS175	Applicable document MPC5744PRM of SSS 2.1.	
-reference/MPC5744PRM-6.1-2021-09-12.pdf	document	SRS175	Applicable document MPC5744PRM of SSS 2.1, second copy.	
-reference/S32R274-Series-Reference-Manual-4.pdf	document	SSS040	S32R274 series reference manual stored in reference/. It is not an authority named in SSS 2.1.	
-reference/MPC5748G.md	document	SSS070	Research record MPC5748GREF: the public description of the MPC5748G, the working instruction set, and the documents still required.	
-reference/EREFRM.pdf	document	SRS175	Applicable document EREF of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
-reference/PowerISA_V2.07B.pdf	document	SRS175	Applicable document PowerISA of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
-reference/PPCEABI.pdf	document	SRS175	Applicable document PPCEABI of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
-reference/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
-reference/e200z760RM.pdf	document	SSS068	Applicable document e200z760RM: the e200z760n3 core reference manual, Rev. 2, the authority for the e200z760 processor.	
-reference/e200z759CRM-2.pdf	document	SSS068	Applicable document e200z759CRM: the e200z759n3 core reference manual, Rev. 2, the authority for the e200z759n3 processor.	
+reference/instructions/VLE/VLEPEM.pdf	document	SRS175	Applicable document VLEPEM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/cores/e200z4/e200z4RM-0.pdf	document	SRS175	Applicable document e200z4RM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/chips/MPC5743R/AN5234.pdf	document	SRS175	Applicable document AN5234 of SSS 2.1.	
+reference/chips/MPC5744P/MPC5744PRM-6.1.pdf	document	SRS175	Applicable document MPC5744PRM of SSS 2.1.	
+reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf	document	SSS040	S32R274 series reference manual stored in reference/. It is not an authority named in SSS 2.1.	
+reference/chips/MPC5748G/MPC5748G.md	document	SSS070	Research record MPC5748GREF: the public description of the MPC5748G, the working instruction set, and the documents still required.	
+reference/instructions/Power/EREFRM.pdf	document	SRS175	Applicable document EREF of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/instructions/Power/PowerISA_V2.07B.pdf	document	SRS175	Applicable document PowerISA of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/abi/PPCEABI.pdf	document	SRS175	Applicable document PPCEABI of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/abi/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/cores/e200z760n3/e200z760RM.pdf	document	SSS068	Applicable document e200z760RM: the e200z760n3 core reference manual, Rev. 2, the authority for the e200z760 processor.	
+reference/cores/e200z759n3/e200z759CRM-2.pdf	document	SSS068	Applicable document e200z759CRM: the e200z759n3 core reference manual, Rev. 2, the authority for the e200z759n3 processor.	
 reference/README.md	document	SSS068	Index of the manuals in reference/, including the filenames of e200z760RM and e200z759CRM.	
 clang/include/clang/AST/ASTContext.h	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
 clang/include/clang/AST/TypeBase.h	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -1228,7 +1226,7 @@ mlir/test/Target/SPIRV/selection_switch.spvasm	build-dependency	SSS037	Differs f
 offload/test/offloading/target_task_untied.c	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 openmp/device/include/DeviceTypes.h	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 openmp/device/src/Tasking.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
-reference/e200z6RM-0.pdf	document	SSS040	e200z6 PowerPC Core Reference Manual, Rev. 0, stored in reference/.	No requirement names this manual as an authority.
+reference/cores/e200z6/e200z6RM-0.pdf	document	SSS040	e200z6 PowerPC Core Reference Manual, Rev. 0, stored in reference/.	No requirement names this manual as an authority.
 utils/bazel/llvm-project-overlay/lld/test/BUILD.bazel	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 clang/lib/Sema/SemaExpr.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 clang/lib/StaticAnalyzer/Checkers/CallAndMessageChecker.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification

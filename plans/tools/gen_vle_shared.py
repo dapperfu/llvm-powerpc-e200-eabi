@@ -2,7 +2,7 @@
 r"""Generate the rows of PPCVLESharedInstrs.def from VLEPEM Table B-3.
 
 Usage:
-  pdftotext -layout reference/VLEPEM.pdf vlepem.txt
+  pdftotext -layout reference/instructions/VLE/VLEPEM.pdf vlepem.txt
   # Table B-3 runs from "B.2 VLE Instruction Set Sorted by Opcode" to the end.
   sed -n '/^B.2  *VLE Instruction Set Sorted by Opcode *$/,$p' vlepem.txt |
     grep -E '^\s*[A-Z0-9]+\s+[0-9A-F-]{4,8}\s' | grep -vE '\b(e|se)_' |

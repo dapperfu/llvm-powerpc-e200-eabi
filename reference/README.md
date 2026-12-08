@@ -18,7 +18,8 @@ Numbered requirements still spell the earlier flat names, such as `reference/e20
 
 ### MPC5565
 
-- [MPC5565.pdf](chips/MPC5565/MPC5565.pdf) — MPC5565 microcontroller data sheet, document number MPC5565, Rev. 3 (May 2012). The PDF title property says MPC5566; the cover is the MPC5565 data sheet.
+- [MPC5565RM.pdf](chips/MPC5565/MPC5565RM.pdf) — MPC5565 microcontroller reference manual, document MPC5565RM.
+- [MPC5565.pdf](chips/MPC5565/MPC5565.pdf) — MPC5565 microcontroller data sheet, document number MPC5565, Rev. 3 (May 2012).
 
 ### MPC5566
 
@@ -37,11 +38,13 @@ The SPC5607B copies in this tree were the same bytes as these two Freescale docu
 
 ### MPC5644A
 
+- [MPC5644ARM.pdf](chips/MPC5644A/MPC5644ARM.pdf) — MPC5644A microcontroller reference manual, document MPC5644ARM, Rev. 6 (16 Jan 2012), 1735 pages. Devices supported: MPC5644A and MPC5643A.
 - [MPC5644A.pdf](chips/MPC5644A/MPC5644A.pdf) — MPC5644A microcontroller data sheet.
 - [AN4113.pdf](chips/MPC5644A/AN4113.pdf) — a guide to transitioning from the MPC556x to the MPC5644A.
 
 ### MPC5674F
 
+- [MPC5674FRM.pdf](chips/MPC5674F/MPC5674FRM.pdf) — MPC5674F microcontroller reference manual, document MPC5674FRM, Rev. 7, 1443 pages.
 - [MPC5674F.pdf](chips/MPC5674F/MPC5674F.pdf) — MPC5674F microcontroller data sheet.
 - [AN3903.pdf](chips/MPC5674F/AN3903.pdf) — MPC5566 to MPC5674F migration guide.
 - [MPC5674F Software Initialization and Optimization \[AN4097\].pdf](<chips/MPC5674F/MPC5674F Software Initialization and Optimization [AN4097].pdf>) — MPC5674F software initialization and optimization.
@@ -62,7 +65,8 @@ The SPC5607B copies in this tree were the same bytes as these two Freescale docu
 
 ### MPC5748G
 
-- [MPC5748G.md](chips/MPC5748G/MPC5748G.md) — research note for the toolchain requirements that name the MPC5748G. It is not the MPC5748G reference manual, and it is not an instruction encoding.
+- [MPC5748GRM.pdf](chips/MPC5748G/MPC5748GRM.pdf) — MPC5748G reference manual, document MPC5748GRM, 4037 pages.
+- [MPC5748G.md](chips/MPC5748G/MPC5748G.md) — research note for the toolchain requirements that name the MPC5748G. It is not an instruction encoding.
 
 ### MPC5777C
 
@@ -73,6 +77,7 @@ The SPC5607B copies in this tree were the same bytes as these two Freescale docu
 
 ### MPC5777M
 
+- [MPC5777MRM.pdf](chips/MPC5777M/MPC5777MRM.pdf) — MPC5777M reference manual, document MPC5777MRM, Rev. 4.3, 5013 pages.
 - [MPC5777M.pdf](chips/MPC5777M/MPC5777M.pdf) — MPC5777M microcontroller data sheet.
 
 ### SPC560Bxx and SPC560Cxx
@@ -154,14 +159,16 @@ The data sheet and reference manual cover the SPC58 H line, SPC58EHx and SPC58NH
 ### VLE
 
 - [VLEPEM.pdf](instructions/VLE/VLEPEM.pdf) — Variable-Length Encoding Programming Environments Manual, Rev. 0 (07/2007), a supplement to the EREF.
+- [VLEPIM.pdf](instructions/VLE/VLEPIM.pdf) — Variable-Length Encoding (VLE) Extension Programming Interface Manual, 56 pages.
 - [UM0438.pdf](instructions/VLE/UM0438.pdf) — ST UM0438, Variable-Length Encoding (VLE) extension programming interface manual.
 - [EB687.pdf](instructions/VLE/EB687.pdf) — engineering bulletin on creating VLE applications for the MPC5500 family.
 - [EB696.pdf](instructions/VLE/EB696.pdf) — engineering bulletin EB696, new VLE instructions for interrupt-handler efficiency.
 
 ### SPE
 
-- [SPE2PIM.pdf](instructions/SPE/SPE2PIM.pdf) — Enhanced Signal Processing Extension and Embedded Floating-Point Version 2 auxiliary processing units programming interface manual, Rev. 1.0-2 (08/2013). Intrinsics and assembler forms. No opcodes.
-- [PM0045.pdf](instructions/SPE/PM0045.pdf) — signal processing engine (SPE) APU programming interface manual, PM0045.
+- [SPEPEM.pdf](instructions/SPE/SPEPEM.pdf) — Signal Processing Engine Programming Environments Manual, 342 pages.
+- [SPE2PIM.pdf](instructions/SPE/SPE2PIM.pdf) — Enhanced Signal Processing Extension and Embedded Floating-Point Version 2 auxiliary processing units programming interface manual, Rev. 1.0-2 (08/2013), 1110 pages. Intrinsics and assembler forms. No opcodes.
+- [PM0045.pdf](instructions/SPE/PM0045.pdf) — ST signal processing engine (SPE) APU programming interface manual, PM0045. Not a substitute for Freescale `SPEPIM.pdf`.
 - [EB689.pdf](instructions/SPE/EB689.pdf) — engineering bulletin EB689, Rev. 0 (2/2008), additional SPE instructions for devices that support VLE.
 
 ### Power Architecture
@@ -187,9 +194,9 @@ The data sheet and reference manual cover the SPC58 H line, SPC58EHx and SPC58NH
 
 These names are cited elsewhere and are not files here:
 
-- `SPEPEM.pdf`. Signal Processing Engine Programming Environments Manual.
-- `VLEPIM.pdf`, `SPEPIM.pdf`, and `ETPURM.pdf`. The VLE programming interface manual in this tree is [UM0438.pdf](instructions/VLE/UM0438.pdf).
-- `e200z1RM.pdf` and `um0434-e200z3-powerpc-core-reference-manual-stmicroelectronics.pdf`. The e200z0 manual is [e200z0CORERM_Rev0.pdf](cores/e200z0/e200z0CORERM_Rev0.pdf).
+- `SPEPIM.pdf`. Freescale Signal Processing Engine Auxiliary Processing Unit Programming Interface Manual. Official NXP downloads require an account. Internet Archive lists public snapshots, but fetches from this host returned HTTP 429. ST [PM0045.pdf](instructions/SPE/PM0045.pdf) is related and is not a substitute. SPE2 verification uses [SPE2PIM.pdf](instructions/SPE/SPE2PIM.pdf) plus [SPEPEM.pdf](instructions/SPE/SPEPEM.pdf).
+- `ETPURM.pdf`.
+- `e200z1RM.pdf` / UM0434: present under `e200_references/cores/` if needed; this pass did not re-decide those cores. The e200z0 manual is [e200z0CORERM_Rev0.pdf](cores/e200z0/e200z0CORERM_Rev0.pdf).
 - `AN4175.pdf`.
 - `E500ABIUG.pdf`.
 - `BOOK_EUM.pdf` and `IBM_Enhanced_PowerPC_Architecture_Book_E_Ver_1.0_200205.pdf`. Book E text in this tree is `RM0004.pdf`.
@@ -198,4 +205,4 @@ These names are cited elsewhere and are not files here:
 - `IBM_PowerPC_Virtual_Environment_Architecture_Book_II_Ver_2.01_200312.pdf`.
 - `IBM_PowerPC_Operating_Environment_Architecture_Book_III_Ver_2.01_200312.pdf`.
 - `MPC5674F_DS.pdf`. The MPC5674F data sheet in this tree is [MPC5674F.pdf](chips/MPC5674F/MPC5674F.pdf).
-- Chip reference manuals that are not in this tree: MPC5604P, MPC5534, MPC5746C, MPC5565, MPC5644A, MPC5674F, MPC5676R, MPC5777M, and `MPC5748GRM`. A data sheet for some of those parts is under `chips/` and is not a substitute for the missing reference manual. `AN4175.pdf` (MPC5676R) is the same gap.
+- Chip reference manuals that are not in this tree: MPC5604P, MPC5534, MPC5746C, and MPC5676R. `AN4175.pdf` (MPC5676R) is the same gap. `MPC5565RM`, `MPC5644ARM`, `MPC5674FRM`, `MPC5777MRM`, and `MPC5748GRM` are no longer in this gap list.

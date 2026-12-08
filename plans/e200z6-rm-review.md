@@ -1,6 +1,6 @@
 # e200z6 Rev. 0 review
 
-Authority: `reference/e200z6RM-0.pdf`, e200z6 PowerPC Core Reference Manual, Rev. 0 (6/2004), 428 pages. Text was regenerated with `pdftotext -layout` into `/tmp/e200z6-audit-txt/e200z6RM-0.txt`. This revision does not describe VLE. Multiply-add stays off: EB689 puts `efsmadd` and the vector forms on the e200z6 parts that implement VLE.
+Authority: `reference/cores/e200z6/e200z6RM-0.pdf`, e200z6 PowerPC Core Reference Manual, Rev. 0 (6/2004), 428 pages. Text was regenerated with `pdftotext -layout` into `/tmp/e200z6-audit-txt/e200z6RM-0.txt`. This revision does not describe VLE. Multiply-add stays off: EB689 puts `efsmadd` and the vector forms on the e200z6 parts that implement VLE.
 
 The family model `-mcpu=e200z6` is unchanged. No microcontroller is named here. No schedule model was added. No source change was required for the freestanding program.
 

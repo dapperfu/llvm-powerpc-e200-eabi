@@ -37,7 +37,7 @@ All other repository rules remain in effect, including atomic commits, testing, 
 
 New e200z6 reference documentation should be available in `reference/`.
 
-Additionally, `SPE2PIM.pdf` has been added to `reference/`.
+Additionally, `SPE2PIM.pdf` is at `reference/instructions/SPE/SPE2PIM.pdf`.
 
 Recursively examine all relevant documentation, including:
 
@@ -180,7 +180,7 @@ The prohibition applies to masking physical core identity or compensating for an
 
 ## 8. Complete SPE2 Implementation
 
-Use `reference/SPE2PIM.pdf` to implement the complete SPE2 instruction set.
+Use `reference/instructions/SPE/SPE2PIM.pdf` to implement the complete SPE2 instruction set.
 
 Do not limit implementation to instructions already supported by GCC, Diab, or the current LLVM PowerPC backend.
 

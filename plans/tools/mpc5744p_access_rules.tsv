@@ -1,6 +1,6 @@
 # Access-size rules of MPC5744P peripheral registers, from the MPC5744P
 # Reference Manual (MPC5744PRM Rev. 6, 06/2016, with Addendum Rev. 2, 10/2017;
-# reference/MPC5744PRM-6.1.pdf). e200_image_check.py registers --rules
+# reference/chips/MPC5744P/MPC5744PRM-6.1.pdf). e200_image_check.py registers --rules
 # checks every load and store of an image against them.
 #
 # Columns (tab-separated):

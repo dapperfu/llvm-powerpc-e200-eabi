@@ -1,5 +1,5 @@
 /// Predefined macros for the MPC5748G configurations.
-/// Endianness is not recorded in reference/MPC5748G.md.
+/// Endianness is not recorded in reference/chips/MPC5748G/MPC5748G.md.
 /// Verifies: IRS055
 /// Verifies: IRS056
 /// Verifies: STD084

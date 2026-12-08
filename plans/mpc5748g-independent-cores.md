@@ -1,6 +1,6 @@
 # MPC5748G independent cores
 
-The compiler already implements the in-scope half of this architecture. `-mcpu=e200z4204n3` and `-mcpu=e200z210n3` are distinct models in `llvm/lib/Target/PowerPC/PPCProcessors.td`. Family names are not rewritten into them. Core 0 and Core 1 share `e200z4204n3` (VLE, scalar `efs*` in the GPRs, double via a library call). Core 2 is `e200z210n3` (VLE, soft-float, hard-float rejected). Both models stay `NoSchedModel`. `reference/MPC5748G.md` does not record per-instruction timing from MPC5748GRM, and the MPC5744P itinerary in `llvm/lib/Target/PowerPC/PPCScheduleE200z4.td` is a different core.
+The compiler already implements the in-scope half of this architecture. `-mcpu=e200z4204n3` and `-mcpu=e200z210n3` are distinct models in `llvm/lib/Target/PowerPC/PPCProcessors.td`. Family names are not rewritten into them. Core 0 and Core 1 share `e200z4204n3` (VLE, scalar `efs*` in the GPRs, double via a library call). Core 2 is `e200z210n3` (VLE, soft-float, hard-float rejected). Both models stay `NoSchedModel`. `reference/chips/MPC5748G/MPC5748G.md` does not record per-instruction timing from MPC5748GRM, and the MPC5744P itinerary in `llvm/lib/Target/PowerPC/PPCScheduleE200z4.td` is a different core.
 
 What does not belong in LLVM is already there, and it is the change:
 
@@ -21,7 +21,7 @@ Leave SSS064, SSS066, SRS208, SRS210, STD086, STD088, and STP022 unchanged.
 - **STD101**, parent SRS223. An `e200z4204n3` object and an `e200z210n3` object shall have no `.e200.cpu` section. Linking two such objects that do not define the same global shall write an output file.
 - **STP024**, parents STP022, SSS071, and SSS072. The suite still covers both cores, the rejected family names, and the excluded sister parts. It shall not require a Make or CMake variable test. It shall require STD100 and STD101.
 
-Update the unnumbered TEXT in `reqs/irs/IRS001.sdoc` (section 1.2 and the interface list in 3.1) so Make and CMake are no longer a toolchain interface for an MPC5748G image. Do not edit IRS054 or any other UID. In `reference/MPC5748G.md`, replace the two sentences that say a Make or CMake variable inside the image build must be the full core name. The rejected-spelling table stays. The application build is what names `e200z4204n3` or `e200z210n3` on each compiler command.
+Update the unnumbered TEXT in `reqs/irs/IRS001.sdoc` (section 1.2 and the interface list in 3.1) so Make and CMake are no longer a toolchain interface for an MPC5748G image. Do not edit IRS054 or any other UID. In `reference/chips/MPC5748G/MPC5748G.md`, replace the two sentences that say a Make or CMake variable inside the image build must be the full core name. The rejected-spelling table stays. The application build is what names `e200z4204n3` or `e200z210n3` on each compiler command.
 
 ## Code to remove
 
