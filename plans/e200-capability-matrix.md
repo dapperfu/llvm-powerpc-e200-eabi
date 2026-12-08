@@ -45,6 +45,16 @@ Silicon aliases `mpc5607b`, `spc560b50`, `spc564a80`, `spc58nh92`, `mpc5553`, `m
 | `e200z760` | e200z760RM. SPE2 encodings are not verified | `PPCE200Z760Model` | Partial |
 | `e200z1`, `e200z3` | core manuals absent. Left as they are | none | Blocked |
 
+## Reference applications
+
+| Silicon | Directory | ELFs | Composition | Status |
+|---|---|---|---|---|
+| MPC5744P | `llvm/utils/mpc5744p/` | one (lockstep) | `llvm-objcopy` S-record | Partial |
+| SPC58NH92 | `llvm/utils/spc58nh92/` | one (lockstep) | `llvm-objcopy` S-record | Partial |
+| MPC5748G | `llvm/utils/mpc5748g/multicore/` | three | `srec_cat` | Blocked (`srec_cat` not on PATH; `make flash` reports it) |
+
+Parts without a boot/memory map in `reference/` have no example.
+
 ## ABI / LLD relocations
 
 In-tree authorities: `reference/abi/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf` and `reference/PPCEABI.pdf` (when present). LLD (`lld/ELF/Arch/PPC.cpp`) applies `R_PPC_EMB_SDA21`, `R_PPC_EMB_SDA2REL`, `R_PPC_EMB_RELSDA`, `R_PPC_EMB_NADDR*`, `R_PPC_EMB_RELSEC16`, `R_PPC_EMB_RELST_*`, and `R_PPC_EMB_SPE_*` (201–215). `R_PPC_EMB_SDAI16`, `R_PPC_EMB_SDA2I16`, `R_PPC_EMB_MRKREF`, and `R_PPC_EMB_BIT_FLD` stay unsupported (need linker pointer slots or field descriptors not expanded here). `R_PPC_VLE_*` details that exist only in the zero-byte `VLEPIM.pdf` stay blocked beyond what is already implemented. compiler-rt variant list in `plans/tools/build_e200_runtimes.sh` includes the accepted cores from this effort.

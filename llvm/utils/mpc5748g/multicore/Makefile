@@ -121,6 +121,10 @@ $(OUT)/core2/core2.srec: $(OUT)/core2/core2.elf
 
 $(OUT)/flash.srec: $(OUT)/core0/core0.srec $(OUT)/core1/core1.srec \
 		$(OUT)/core2/core2.srec
+	@command -v $(SREC_CAT) >/dev/null 2>&1 || { \
+	  printf '%s\n' "srec_cat is not on PATH; flash composition is blocked"; \
+	  exit 1; \
+	}
 	mkdir -p $(dir $@)
 	$(SREC_CAT) $(OUT)/core0/core0.srec $(OUT)/core1/core1.srec \
 		$(OUT)/core2/core2.srec -o $@
