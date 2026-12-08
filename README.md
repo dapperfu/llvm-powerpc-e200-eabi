@@ -1,49 +1,68 @@
-# The LLVM Compiler Infrastructure
+# e200 / VLE LLVM toolchain
+
+**GitHub Pages:** [https://dapperfu.github.io/llvm-project/](https://dapperfu.github.io/llvm-project/)
+
+**Requirements (hosted):** [https://dapperfu.github.io/llvm-project/requirements_html/html/index.html](https://dapperfu.github.io/llvm-project/requirements_html/html/index.html)
+
+Also: [Elevator speech](https://dapperfu.github.io/llvm-project/elevator-speech.html) · [Security elevator speech](https://dapperfu.github.io/llvm-project/security-elevator-speech.html) · [Fork vs mainline](https://dapperfu.github.io/llvm-project/fork-vs-mainline.html)
+
+## Agentic Engineered product
+
+This fork is an **Agentic Engineered** product: agents write and revise under human direction, against real manuals, requirements, and measured tests. It is not a drive-by prompt dump, and generated code earns no credit by itself.
+
+## Hyper-niche by design
+
+The usecase is absurdly narrow. There are probably dozens of people on Earth who care. To even get the core manuals you usually need NDAs and a badge at places like Caterpillar or BMW. This is not your AVR instruction set.
+
+## Best practices we actually practice
+
+- **Reference files in-tree.** ISA and chip authority lives in the [`e200_references/`](e200_references/) submodule. We refuse to invent encodings from family labels when a dedicated core RM is missing.
+- **Requirements on GitHub Pages.** Published requirements: [https://dapperfu.github.io/llvm-project/requirements_html/html/index.html](https://dapperfu.github.io/llvm-project/requirements_html/html/index.html). Index and notes: [https://dapperfu.github.io/llvm-project/](https://dapperfu.github.io/llvm-project/).
+- **Comments that link.** Source cites manuals and carries `Implements:` / `Verifies:` UIDs so a search finds the requirement and the code that claims it.
+- **Traceability artifact.** [`plans/e200-traceability-index.tsv`](plans/e200-traceability-index.tsv) ties work to references and status.
+- **Living capability matrix.** [`plans/e200-capability-matrix.md`](plans/e200-capability-matrix.md) (also [`plans/e200-scheduling-status.md`](plans/e200-scheduling-status.md), [`plans/e200-final-implementation-report.md`](plans/e200-final-implementation-report.md)).
+
+## What this is
+
+An LLVM / Clang / LLD fork aimed at Power Architecture **e200** cores with **VLE**, plus SPE / SPE2 / EFPU where the manuals in `e200_references/` allow. Nothing here is a compliance or certification claim.
+
+For generic LLVM build mechanics, see upstream [Getting Started with LLVM](https://llvm.org/docs/GettingStarted.html#getting-the-source-code-and-building-llvm).
+
+## Logical TODO (hard gaps)
+
+What is blocked, and what blocks it. Partial cores with manuals are tracked in the capability matrix; this table is only hard stops and missing authority.
+
+| What | Blocker |
+|---|---|
+| `-mcpu=e200z710n3` | MPC5777M application core (AN4802); no dedicated e200z710 core RM in `e200_references/`; stub / hard fail |
+| `-mcpu=e200z720n3` | MPC5777M Rev. 1 application core (AN4802); no dedicated e200z720 core RM; stub / hard fail |
+| `-mcpu=e200z425Bn3` | MPC5777M I/O core (AN4802); no dedicated e200z425B core RM; LSP unpublished; stub / hard fail |
+| `-mcpu=mpc5777m` | Heterogeneous multi-ISA part; chip alias rejected |
+| SPE2 full opcode bit census | Incomplete bit verification vs e200z760RM / SPEPEM for every SPE2 mnemonic; encodings stay Partial / unverified |
+| `e200z759n3` schedule | No attached `SchedMachineModel` (hard stop; do not copy z760); default LLVM scheduling only |
+| `e200z4d` schedule | RM0032 has no usable latency table; `NoSchedModel` hard stop |
+| `e200z1` / `e200z3` / `e200z446n3` / `e200z425n3` schedules | No model attached where latencies are not safely attributable; `NoSchedModel` |
+| Truncated S32R274 RM | PDF does not open; out of the 17-chip target list |
+| QEMU / UART / CAN / GPIO smoke | Deferred; no hardware / SIL Verified cells |
+
+Do not invent instruction sets for stubbed names from family labels.
+
+### Scheduling policy
+
+- Where a core RM prints latencies / resources, models cite that text.
+- Where only issue width is known (AN4802 Dual/Single Issue), an
+  **educated guess** may set `IssueWidth` with `CompleteModel = 0` and an
+  `EDUCATED GUESS` comment in the `.td` file (see
+  `PPCScheduleE200z4204.td`, `PPCScheduleE200z210.td`). Latencies are never
+  invented.
+- Where even issue width is not safely attributable, scheduling stays a
+  **hard stop** (`NoSchedModel`).
+
+## Upstream project badges
 
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/llvm/llvm-project/badge)](https://securityscorecards.dev/viewer/?uri=github.com/llvm/llvm-project)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/8273/badge)](https://www.bestpractices.dev/projects/8273)
 [![libc++](https://github.com/llvm/llvm-project/actions/workflows/libcxx-pr-conformance-tests.yaml/badge.svg?branch=main&event=schedule)](https://github.com/llvm/llvm-project/actions/workflows/libcxx-pr-conformance-tests.yaml?query=event%3Aschedule)
-
-**Project pages:** [Requirements and the notes published with them](https://dapperfu.github.io/llvm-project/) · [Elevator Speech](https://dapperfu.github.io/llvm-project/elevator-speech.html) · [Security Elevator Speech](https://dapperfu.github.io/llvm-project/security-elevator-speech.html) · [Fork vs mainline](https://dapperfu.github.io/llvm-project/fork-vs-mainline.html) · [Requirements](https://dapperfu.github.io/llvm-project/requirements_html/html/index.html)
-
-Welcome to the LLVM project!
-
-This repository contains the source code for LLVM, a toolkit for the
-construction of highly optimized compilers, optimizers, and run-time
-environments.
-
-The LLVM project has multiple components. The core of the project is
-itself called "LLVM". This contains all of the tools, libraries, and header
-files needed to process intermediate representations and convert them into
-object files. Tools include an assembler, disassembler, bitcode analyzer, and
-bitcode optimizer.
-
-C-like languages use the [Clang](https://clang.llvm.org/) frontend. This
-component compiles C, C++, Objective-C, and Objective-C++ code into LLVM bitcode
--- and from there into object files, using LLVM.
-
-Other components include:
-the [libc++ C++ standard library](https://libcxx.llvm.org),
-the [LLD linker](https://lld.llvm.org), and more.
-
-## Getting the Source Code and Building LLVM
-
-Consult the
-[Getting Started with LLVM](https://llvm.org/docs/GettingStarted.html#getting-the-source-code-and-building-llvm)
-page for information on building and running LLVM.
-
-For information on how to contribute to the LLVM project, please take a look at
-the [Contributing to LLVM](https://llvm.org/docs/Contributing.html) guide.
-
-## Getting in touch
-
-Join the [LLVM Discourse forums](https://discourse.llvm.org/), [Discord
-chat](https://discord.gg/xS7Z362),
-[LLVM Office Hours](https://llvm.org/docs/GettingInvolved.html#office-hours) or
-[Regular sync-ups](https://llvm.org/docs/GettingInvolved.html#online-sync-ups).
-
-The LLVM project has adopted a [code of conduct](https://llvm.org/docs/CodeOfConduct.html) for
-participants to all modes of communication within the project.
 
 ## Prompt Engineer Challenge
 
@@ -63,50 +82,3 @@ what it can and cannot do.
 
 Share your fork and results with the project. Nothing here is a compliance claim
 for any entry.
-
-## e200 automotive blockers and reference deficiencies
-
-Authority for Power Architecture e200 / VLE work in this fork is the
-[`e200_references/`](e200_references/) submodule. Living matrices:
-[`plans/e200-capability-matrix.md`](plans/e200-capability-matrix.md),
-[`plans/e200-scheduling-status.md`](plans/e200-scheduling-status.md),
-[`plans/e200-final-implementation-report.md`](plans/e200-final-implementation-report.md).
-
-### Stubbed exact CPUs (hard fail)
-
-These names appear in manufacturer summaries (notably AN4802 for MPC5777M)
-but **no dedicated core reference manual** is in `e200_references/`. They are
-**not** implemented as `ProcessorModel`s. `-mcpu=` fails outright with a
-stub / reference-deficiency diagnostic:
-
-| Stubbed `-mcpu` | Why blocked |
-|---|---|
-| `e200z710n3` | MPC5777M application core (AN4802); no e200z710 core RM |
-| `e200z720n3` | MPC5777M Rev. 1 application core (AN4802); no e200z720 core RM |
-| `e200z425Bn3` | MPC5777M I/O core (AN4802); no e200z425B core RM; LSP unpublished |
-| `mpc5777m` | Heterogeneous multi-ISA part; chip alias rejected |
-
-Do not invent instruction sets for those names from family labels.
-
-### Chip / core documentation gaps (outline)
-
-| Gap | Missing / insufficient | Effect |
-|---|---|---|
-| MPC5777M exact cores | Dedicated e200z710 / e200z720 / e200z425B core RMs | Stubbed `-mcpu` names above |
-| SPE2 opcode census | Full bit verification vs e200z760RM / SPEPEM for every SPE2 mnemonic | SPE2 encodings remain Partial / unverified |
-| e200z759n3 schedule | No attached `SchedMachineModel` (hard stop; do not copy z760) | Default LLVM scheduling only |
-| e200z4d schedule | RM0032 has no usable latency table | `NoSchedModel` hard stop |
-| e200z1 / e200z3 / e200z446n3 / e200z425n3 schedules | No model attached yet | `NoSchedModel` |
-| Truncated S32R274 RM | PDF does not open | Out of the 17-chip target list |
-| QEMU / UART / CAN / GPIO smoke | Deferred | No hardware/SIL Verified cells |
-
-### Scheduling policy
-
-- Where a core RM prints latencies / resources, models cite that text.
-- Where only issue width is known (AN4802 Dual/Single Issue), an
-  **educated guess** may set `IssueWidth` with `CompleteModel = 0` and an
-  `EDUCATED GUESS` comment in the `.td` file (see
-  `PPCScheduleE200z4204.td`, `PPCScheduleE200z210.td`). Latencies are never
-  invented.
-- Where even issue width is not safely attributable, scheduling stays a
-  **hard stop** (`NoSchedModel`).
