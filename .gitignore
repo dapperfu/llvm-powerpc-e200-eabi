@@ -31,8 +31,9 @@
 # Nested build directory
 /build*
 
-# Package written by "make deb"
+# Package written by "make deb" (powerpc-vle-llvm-<version>.deb)
 /powerpc-vle-llvm.deb
+/powerpc-vle-llvm-*.deb
 # Output of "make windows-toolchain".
 /dist/
 

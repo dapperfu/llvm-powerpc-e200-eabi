@@ -1,6 +1,8 @@
 # Packaging for the PowerPC e200/VLE LLVM toolchain.
 #
-#   make deb        build the toolchain and write powerpc-vle-llvm.deb
+#   make deb        build the toolchain and write
+#                   powerpc-vle-llvm-<version>.deb
+#                   (<llvm>~git<YYYYMMDD>.<commit>[.dirty])
 #   make deb-clean  remove the package and its staging tree (keeps the build)
 #   make windows-toolchain        build the Windows installer in a Windows
 #                                 container; see "Windows installer" below
@@ -40,7 +42,8 @@ DEB_TRIPLE  ?= powerpc-unknown-eabi
 DEB_LLVM_DIR ?= $(DEB_PREFIX)/lib/llvm
 DEB_BUILD   ?= build-deb
 DEB_STATIC  ?= ON
-DEB_OUT     ?= $(DEB_NAME).deb
+# Filename carries the Debian Version so artifacts sort by date, commit, dirty.
+DEB_OUT     ?= $(DEB_NAME)-$(DEB_VERSION).deb
 DEB_MAINTAINER ?= $(shell id -un) <$(shell id -un)@$(shell hostname)>
 # Extra arguments for the LLVM configure step, e.g.
 #   make deb DEB_CMAKE_ARGS="-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLLVM_USE_LINKER=lld"
@@ -175,6 +178,7 @@ deb:
 
 deb-clean:
 	rm -rf $(STAGE) $(DEB_OUT)
+	rm -f $(ROOT)/$(DEB_NAME).deb $(ROOT)/$(DEB_NAME)-*.deb
 
 # Windows installer
 #
