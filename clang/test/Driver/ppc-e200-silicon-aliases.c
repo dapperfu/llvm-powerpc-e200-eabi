@@ -6,6 +6,8 @@
 // RUN:   | FileCheck %s --check-prefix=Z0H
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc560b50 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z0H
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5604p %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z0H
 // Z0H: "-target-cpu" "e200z0h"
 // Z0H: "-mfloat-abi" "soft"
 
@@ -29,6 +31,8 @@
 // RUN:   | FileCheck %s --check-prefix=Z448
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc564a80 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z448
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5644a %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z448
 // Z448: "-target-cpu" "e200z448n3"
 
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z448n3 -mvle %s \
@@ -45,3 +49,25 @@
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5777c %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z759
 // Z759: "-target-cpu" "e200z759n3"
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5534 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z3
+// Z3: "-target-cpu" "e200z3"
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5565 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z6VLE
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5566 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z6VLE
+// Z6VLE: "-target-cpu" "e200z6vle"
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5674f %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z760
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5676r %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z760
+// Z760: "-target-cpu" "e200z760"
+
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc56el60 %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z4D
+// RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z4d %s 2>&1 \
+// RUN:   | FileCheck %s --check-prefix=Z4D
+// Z4D: "-target-cpu" "e200z4d"

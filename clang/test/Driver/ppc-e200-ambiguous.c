@@ -8,7 +8,7 @@
 // RUN: not test -f %t.o
 // Z4: error: CPU 'e200z4' is ambiguous
 // Z4: note: specify an exact supported e200z4 processor variant
-// Z4: note: supported variants: e200z4204n3, e200z4251n3, e200z4256n3, e200z425n3, e200z446n3, e200z448n3
+// Z4: note: supported variants: e200z4204n3, e200z4251n3, e200z4256n3, e200z425n3, e200z446n3, e200z448n3, e200z4d
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z7 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z7
@@ -31,8 +31,20 @@
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5777m \
 // RUN:   2>&1 | FileCheck %s --check-prefix=M5777
 // M5777: error: CPU 'mpc5777m' is ambiguous
-// M5777: note: MPC5777M has more than one application-core architecture
-// M5777: note: supported variants: none; the data sheet names e200z7, e200z4, and e200z0 cores
+// M5777: note: microcontroller 'mpc5777m' contains multiple programmable CPU architectures
+// M5777: note: supported variants: e200z710n3, e200z720n3, e200z425Bn3
+
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5748g \
+// RUN:   2>&1 | FileCheck %s --check-prefix=G5748
+// G5748: error: CPU 'mpc5748g' is ambiguous
+// G5748: note: microcontroller 'mpc5748g' contains multiple programmable CPU architectures
+// G5748: note: supported variants: e200z4204n3 (Core 0/1), e200z210n3 (Core 2)
+
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5746c \
+// RUN:   2>&1 | FileCheck %s --check-prefix=C5746
+// C5746: error: CPU 'mpc5746c' is ambiguous
+// C5746: note: microcontroller 'mpc5746c' contains multiple programmable CPU architectures
+// C5746: note: supported variants: e200z4204n3, e200z210n3
 
 // The exact core from e200z4RM Rev. 0 is a processor.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z446n3 \

@@ -76,14 +76,49 @@ StringRef normalizeCPUName(StringRef CPUName) {
       // MPC5607B and SPC560B50 print e200z0h as the application core.
       .Case("mpc5607b", "e200z0h")
       .Case("spc560b50", "e200z0h")
+      // Reference:
+      //   Document: MPC5604P Microcontroller Reference Manual
+      //   Document ID: MPC560XPRM
+      //   File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf
+      //   Behavior: Single e200z0h, VLE-only application core.
+      .Case("mpc5604p", "e200z0h")
+      // Reference:
+      //   Document: MPC5534 Microcontroller Reference Manual
+      //   Document ID: MPC5534RM
+      //   File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf
+      //   Behavior: Single e200z3 application core.
+      .Case("mpc5534", "e200z3")
+      // Reference:
+      //   Document: MPC5565 Microcontroller Reference Manual
+      //   Document ID: MPC5565RM
+      //   File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf
+      //   Behavior: e200z6 with VLE (same compiler spelling as MPC5566).
+      .Case("mpc5565", "e200z6vle")
       // SPC564A80 is one e200z448n3 (RM0029).
       .Case("spc564a80", "e200z448n3")
+      // Reference:
+      //   Document: MPC5644A Microcontroller Reference Manual
+      //   Document ID: MPC5644ARM
+      //   File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf
+      //   Behavior: Prints e200z448n3 as the host processor core.
+      .Case("mpc5644a", "e200z448n3")
       // SPC58NH92 independent application cores are e200z4256n3 (RM0452).
       .Case("spc58nh92", "e200z4256n3")
+      // Reference:
+      //   Document: SPC56EL60 Reference Manual
+      //   Document ID: RM0032
+      //   File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf
+      //   Behavior: Lockstep pair of e200z4d; one programmable ISA.
+      .Case("spc56el60", "e200z4d")
       // MPC5777C application cores are e200z759n3 (MPC5777CRM Rev. 8).
       .Case("mpc5777c", "e200z759n3")
-      // mpc5748g is not a processor. The MPC5748G configurations are
-      // e200z4204n3 and e200z210n3 (AN4802 Rev. 0, Table 2).
+      // Reference:
+      //   Document: MPC5676R Microcontroller Reference Manual
+      //   Document ID: MPC5676RRM
+      //   File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf
+      //   Behavior: Two identical e200z7 cores; LLVM model is e200z760 (SPE2).
+      .Case("mpc5676r", "e200z760")
+      // mpc5748g / mpc5746c are not processors: see ambiguousE200CPU.
       // Implements: SRS207
       // Implements: IRS052
       .Case("ppc970", "970")
@@ -124,21 +159,36 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
   // e200z7 manuals in this tree are e200z759n3CRM and e200z760RM. MPC5777C
   // and MPC5777M are different parts; the M data sheet names more than one
   // application-core architecture.
+  // Reference:
+  //   Document: Qorivva MPC57xx e200zx Core Differences
+  //   Document ID: AN4802 Rev. 0
+  //   File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  //   Table: Table 2 (MPC57xx core summary)
+  //   Behavior: Heterogeneous parts and family names do not select one ISA.
   static const E200AmbiguousCPU Table[] = {
       {"e200z4", "specify an exact supported e200z4 processor variant",
        "supported variants: e200z4204n3, e200z4251n3, e200z4256n3, "
-       "e200z425n3, e200z446n3, e200z448n3"},
+       "e200z425n3, e200z446n3, e200z448n3, e200z4d"},
       {"e200z7", "specify an exact supported e200z7 processor variant",
        "supported variants: e200z759n3, e200z760"},
       {"e200z759", "the exact name is e200z759n3",
        "supported variants: e200z759n3"},
+      {"mpc5748g",
+       "microcontroller 'mpc5748g' contains multiple programmable CPU "
+       "architectures; select an exact CPU implementation using -mcpu=",
+       "supported variants: e200z4204n3 (Core 0/1), e200z210n3 (Core 2)"},
+      {"mpc5746c",
+       "microcontroller 'mpc5746c' contains multiple programmable CPU "
+       "architectures; select an exact CPU implementation using -mcpu=",
+       "supported variants: e200z4204n3, e200z210n3"},
       {"mpc5777", "MPC5777C and MPC5777M are different parts",
        "supported variants: mpc5777c (application cores are e200z759n3); "
        "mpc5777m does not name one instruction set"},
       {"mpc5777m",
-       "MPC5777M has more than one application-core architecture",
-       "supported variants: none; the data sheet names e200z7, e200z4, and "
-       "e200z0 cores"},
+       "microcontroller 'mpc5777m' contains multiple programmable CPU "
+       "architectures; select an exact CPU implementation using -mcpu=",
+       "supported variants: e200z710n3, e200z720n3, e200z425Bn3 "
+       "(AN4802 Table 2; models for those names are not yet defined)"},
   };
   for (const E200AmbiguousCPU &Row : Table)
     if (Row.Name == CPU)

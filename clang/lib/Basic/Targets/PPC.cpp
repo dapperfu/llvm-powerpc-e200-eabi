@@ -448,7 +448,8 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // GCC compatibility: NXP GCC 4.9.4 defines both macros for -mvle.
   // An MPC5748G configuration is VLE and has no classic floating-point
   // registers (AN4802 Rev. 0, Table 3). Its endianness is not recorded in
-  // reference/chips/MPC5748G/MPC5748G.md, so neither endian macro is defined.
+  // e200_references/chips/MPC5748G Research Note.md, so neither endian macro
+  // is defined.
   // Implements: IRS055
   // Implements: IRS056
   if (HasVLE) {
@@ -456,7 +457,8 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
     Builder.defineMacro("__PPCVLE__");
   }
   // Endianness of these two configurations is not recorded in
-  // reference/chips/MPC5748G/MPC5748G.md, so neither endian macro is defined.
+  // e200_references/chips/MPC5748G Research Note.md, so neither endian macro
+  // is defined.
   // Implements: IRS055
   // Implements: IRS056
   if (CPU == "e200z4204n3" || CPU == "e200z210n3") {
@@ -617,7 +619,8 @@ e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
   StringRef Canon = llvm::PPC::normalizeCPUName(CPU);
   // e200z446n3 and e200z448n3 execute Book E and, with -mvle, VLE.
   // The MPC5744P, MPC5743R, SPC58NH92, and e200z0 cores are VLE only.
-  bool VLEOptional = Canon == "e200z446n3" || Canon == "e200z448n3";
+  bool VLEOptional = Canon == "e200z446n3" || Canon == "e200z448n3" ||
+                     Canon == "e200z4d";
   bool VLEOnly = Canon == "e200z4251n3" || Canon == "e200z425n3" ||
                  Canon == "e200z4256n3" || Canon == "e200z0" ||
                  Canon == "e200z0h";

@@ -2,10 +2,10 @@
 
 ## TODOs
 
-- [ ] Save this plan to `plans/e200-comprehensive-automotive-support.md`
-- [ ] Phase 0: full topology matrix for all 17 chips from `e200_references`; blockers; dedup inventory; lit baseline
-- [ ] Rewrite `plans/e200-capability-matrix.md` from Phase 0; migrate citations off removed `reference/`
-- [ ] Phase 1: exact ProcessorModels, aliases, ambiguity diagnostics, positive/negative tests; remove duplicates
+- [x] Save this plan to `plans/e200-comprehensive-automotive-support.md`
+- [x] Phase 0: full topology matrix for all 17 chips from `e200_references`; blockers; dedup inventory; lit baseline
+- [x] Rewrite `plans/e200-capability-matrix.md` from Phase 0; migrate citations off removed `reference/`
+- [x] Phase 1: exact ProcessorModels, aliases, ambiguity diagnostics, positive/negative tests; remove duplicates
 - [ ] Phase 2: Book E + VLE completeness, predicates, MC encode/decode tests
 - [ ] Phase 3: SPE/SPE2 from SPEPEM/core RMs; block unverified SPE2 opcodes
 - [ ] Phase 4: EFPU/EFPU2 lowering and ABI; no classic FPR substitution

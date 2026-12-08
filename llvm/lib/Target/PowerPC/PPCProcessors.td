@@ -110,6 +110,18 @@ def : ProcessorModel<"e200z446n3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext]>;
+// Reference:
+//   Document: SPC56EL60 Reference Manual
+//   Document ID: RM0032
+//   File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf
+//   Section: High-performance e200z4d core
+//   Behavior: Exact token printed by the chip RM is e200z4d (not an n3
+//   cover name). Book E with VLE, SPE 1.1. FeatureVLE stays off; -mvle
+//   selects VLE pages. Lockstep checker is not a second compiler target.
+def : ProcessorModel<"e200z4d", NoSchedModel,
+                  [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
+                   FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
+                   FeatureDNH, FeatureVolatileContext, FeatureGPR64File]>;
 // e200z448n3 of SPC564A80 (RM0029). Book E with per-page VLE, SPE 1.1,
 // EFPU2, 64-bit GPR file. FeatureVLE stays off; -mvle turns it on.
 // Schedule is PPCE200Z448Model (issue width and load-to-use bubble).
@@ -144,12 +156,12 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                    FeatureDecoratedCacheBypass]>;
 // The e200z425n3 of the MPC5743R. AN4658, Rev. 2.0, as recorded in SSS001,
 // identifies that core as VLE only, with no Book E encodings and no SPE, and
-// with the LSP extension. reference/chips/MPC5748G/MPC5748G.md section 5 records the same
-// core as 32-bit, dual-issue, and scalar embedded floating point. LSP
-// encodings are unpublished (SSS054), so they are not enabled. The time base
-// is not a feature SSS047 allows this core to generate. This is not the
-// e200z4251n3 and not the e200z4 family model. The pipeline cost model waits
-// on MPC5746RRM.
+// with the LSP extension. e200_references/chips/MPC5748G Research Note.md
+// section 5 records the same core as 32-bit, dual-issue, and scalar embedded
+// floating point. LSP encodings are unpublished (SSS054), so they are not
+// enabled. The time base is not a feature SSS047 allows this core to generate.
+// This is not the e200z4251n3 and not the e200z4 family model. The pipeline
+// cost model waits on a chip RM that prints latencies for this core.
 // Implements: SRS180
 def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
@@ -165,8 +177,9 @@ def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
 // encodings outside that VLE set, no signal processing, scalar single-precision
 // floating point in the GPRs. FeatureVLE is the VLEPEM integer set. Scalar
 // efs* come from FeatureOnlyScalarEFP. EFPU2 (efsmax, efssqrt, half-precision)
-// is not enabled: those opcodes are in e200z4RM, which reference/chips/MPC5748G/MPC5748G.md
-// section 5 does not apply to this part. No schedule model.
+// is not enabled: those opcodes are in e200z4RM, which
+// e200_references/chips/MPC5748G Research Note.md section 5 does not apply to
+// this part. No schedule model.
 // The generic e200z4 model above is a different machine and is not this one.
 // Implements: SRS203
 // Implements: SRS211
@@ -181,7 +194,8 @@ def : ProcessorModel<"e200z4204n3", NoSchedModel,
 def : ProcessorModel<"e200z210n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE]>;
 // The e200z759n3 of e200z759n3CRM, Rev. 2 (January 2015),
-// reference/cores/e200z759n3/e200z759CRM-2.pdf. Chapter 1 (printed pages 23-24, PDF pages
+// e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf.
+// Chapter 1 (printed pages 23-24, PDF pages
 // 21-22): 32-bit PowerISA 2.06, the VLE category, a 64-bit GPR file, EFPU2,
 // and SPE 1.1. Chapter 6 (printed page 261, PDF page 259) is SPE version 1.1,
 // not SPE 2.1. Register model (printed page 33, PDF page 31): thirty-two
