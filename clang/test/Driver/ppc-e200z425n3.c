@@ -12,16 +12,16 @@
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z425
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4251n3 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z4251
-// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 \
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z446n3 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z4
 
 // Z425: "-target-cpu" "e200z425n3"
 // Z425-NOT: "-target-cpu" "e200z4251n3"
-// Z425-NOT: "-target-cpu" "e200z4"
+// Z425-NOT: "-target-cpu" "e200z446n3"
 // Z425: "-mfloat-abi" "hard"
 // Z4251: "-target-cpu" "e200z4251n3"
 // Z4251-NOT: "-target-cpu" "e200z425n3"
-// Z4: "-target-cpu" "e200z4"
+// Z4: "-target-cpu" "e200z446n3"
 // Z4-NOT: "-target-cpu" "e200z425n3"
 
 // Both spellings produce the same assembly.

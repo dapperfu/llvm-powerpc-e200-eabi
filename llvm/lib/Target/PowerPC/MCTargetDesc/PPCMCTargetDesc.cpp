@@ -259,6 +259,15 @@ static bool isRejectedE200Name(StringRef CPU) {
 
 static MCSubtargetInfo *createPPCMCSubtargetInfo(const Triple &TT,
                                                  StringRef CPU, StringRef FS) {
+  // Implements: SRS217
+  // Implements: IRS058
+  // Implements: IRS059
+  if (const PPC::E200AmbiguousCPU *Ambiguous = PPC::ambiguousE200CPU(CPU)) {
+    errs() << "error: CPU '" << CPU << "' is ambiguous\n"
+           << "note: " << Ambiguous->What << "\n"
+           << "note: " << Ambiguous->Variants << "\n";
+    exit(1);
+  }
   if (isRejectedE200Name(CPU)) {
     // exit rather than abort: the tools must fail before they open an output
     // file, and a test treats a signal as a crash.
@@ -267,22 +276,12 @@ static MCSubtargetInfo *createPPCMCSubtargetInfo(const Triple &TT,
               "for the MPC5748G\n";
     exit(1);
   }
-  // Exact names. e200z760 and e200z759n3 share the first six characters with
-  // these strings and are different processors (e200z760RM cover, PDF page 1;
-  // e200z759n3CRM chapter 1, printed page 23, PDF page 21).
-  // Implements: SRS217
-  // Implements: IRS058
-  // Implements: IRS059
-  if (CPU == "e200z7" || CPU == "e200z759") {
-    errs() << "error: '" << CPU
-           << "' is not a processor. The cores are named e200z760 and "
-              "e200z759n3\n";
-    exit(1);
-  }
-  // The cover spelling is the one e200z760 model. e200z7 is not rewritten.
+  // Device names rewrite to the one core they name (mpc5566 is e200z6vle,
+  // mpc5674f is e200z760). A family prefix such as e200z7 does not.
+  // The cover spelling is the one e200z760 model.
   // Implements: SRS213
   // Implements: IRS057
-  CPU = PPC::exactE200z760Spelling(CPU);
+  CPU = PPC::exactE200z760Spelling(PPC::normalizeCPUName(CPU));
 
   // Set some default feature to MC layer.
   std::string FullFS = std::string(FS);

@@ -4,14 +4,14 @@
 
 # RUN: llvm-mc -triple=powerpc -mattr=+booke -show-encoding %s | \
 # RUN:   FileCheck %s --check-prefix=BOOKE
-# RUN: llvm-mc -triple=powerpc -mcpu=e200z4 -show-encoding %s | \
+# RUN: llvm-mc -triple=powerpc -mcpu=e200z446n3 -show-encoding %s | \
 # RUN:   FileCheck %s --check-prefix=BOOKE
 # RUN: llvm-mc -triple=powerpc -mattr=+vle -show-encoding %s | \
 # RUN:   FileCheck %s --check-prefix=BOOKE
 # RUN: llvm-mc -triple=powerpc -show-encoding --defsym=ISA30=1 %s | \
 # RUN:   FileCheck %s --check-prefix=ISA30
-# RUN: llvm-mc -triple=powerpc -mcpu=e200z4 -filetype=obj %s | \
-# RUN:   llvm-objdump -d --mcpu=e200z4 --no-show-raw-insn - | \
+# RUN: llvm-mc -triple=powerpc -mcpu=e200z446n3 -filetype=obj %s | \
+# RUN:   llvm-objdump -d --mcpu=e200z446n3 --no-show-raw-insn - | \
 # RUN:   FileCheck %s --check-prefix=DIS
 
 # BOOKE: wait # encoding: [0x7c,0x00,0x00,0x7c]

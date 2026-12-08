@@ -2,12 +2,12 @@
 ## Save/Restore (e200z4 RM 3.15, Table 3-4; e200z7 RM 3.14) and Debug Notify
 ## Halt (e200z4 RM 3.11.1; e200z7 RM 3.10.1; Power ISA 2.07B, dnh).
 
-# RUN: llvm-mc -triple=powerpc -mcpu=e200z4 -mattr=+vle -show-encoding %s | \
+# RUN: llvm-mc -triple=powerpc -mcpu=e200z446n3 -mattr=+vle -show-encoding %s | \
 # RUN:   FileCheck %s
 # RUN: llvm-mc -triple=powerpc -mcpu=e200z760 -mattr=+vle -show-encoding %s | \
 # RUN:   FileCheck %s
-# RUN: llvm-mc -triple=powerpc -mcpu=e200z4 -mattr=+vle -filetype=obj %s | \
-# RUN:   llvm-objdump -d --mcpu=e200z4 --mattr=+vle --no-show-raw-insn - | \
+# RUN: llvm-mc -triple=powerpc -mcpu=e200z446n3 -mattr=+vle -filetype=obj %s | \
+# RUN:   llvm-objdump -d --mcpu=e200z446n3 --mattr=+vle --no-show-raw-insn - | \
 # RUN:   FileCheck %s --check-prefix=DIS
 ## The other cores do not have them.
 # RUN: not llvm-mc -triple=powerpc -mcpu=e200z3 -mattr=+vle %s 2>&1 | \

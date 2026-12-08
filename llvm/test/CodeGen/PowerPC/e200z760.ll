@@ -7,7 +7,7 @@
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z760 %s -o %t760.s
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z760n3 %s -o %t760n3.s
 ; RUN: diff %t760.s %t760n3.s
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 %s -o %t4.s
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 %s -o %t4.s
 ; RUN: not diff %t760.s %t4.s
 ; RUN: FileCheck %s < %t760.s
 

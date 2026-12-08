@@ -1,5 +1,5 @@
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4251n3 < %s | FileCheck %s
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 < %s | \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 < %s | \
 ; RUN:   FileCheck %s --check-prefix=BOOKE
 
 ; VLE instructions and branch targets are aligned on halfword boundaries (VLE

@@ -25,4 +25,4 @@ e_add16i 3, 3, 1
 # RUN:   | FileCheck %s --check-prefix=HELP
 # HELP-DAG: e200z425n3
 # HELP-DAG: e200z4251n3
-# HELP-DAG: {{ e200z4 - Select the e200z4 processor}}
+# HELP-DAG: {{ e200z446n3 - Select the e200z446n3 processor}}

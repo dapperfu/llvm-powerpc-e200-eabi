@@ -1,13 +1,13 @@
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 < %s \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 < %s \
 ; RUN:   | FileCheck %s --check-prefix=BOOKE-ASM
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -filetype=obj < %s \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -filetype=obj < %s \
 ; RUN:   | llvm-readelf -S - | FileCheck %s --check-prefix=BOOKE-OBJ
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4251n3 < %s \
 ; RUN:   | FileCheck %s --check-prefix=VLE-ASM
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4251n3 -filetype=obj \
 ; RUN:   < %s | llvm-readelf -S - | FileCheck %s --check-prefix=VLE-OBJ
 ; RUN: sed 's/^;MIXED //' %s | not llc -mtriple=powerpc-unknown-eabi \
-; RUN:   -mcpu=e200z4 -filetype=null 2>&1 | FileCheck %s --check-prefix=ERR
+; RUN:   -mcpu=e200z446n3 -filetype=null 2>&1 | FileCheck %s --check-prefix=ERR
 
 ; SHF_PPC_VLE marks a whole section as VLE code (VLE Programming Interface
 ; Manual, Rev. 1, 2.2.2), so VLE and non-VLE functions never share a section.
@@ -67,6 +67,6 @@ define i32 @plain(i32 %a) {
 ;MIXED   ret i32 %a
 ;MIXED }
 
-attributes #0 = { "target-cpu"="e200z4" "target-features"="-vle" }
-attributes #1 = { "target-cpu"="e200z4" "target-features"="+vle" }
+attributes #0 = { "target-cpu"="e200z446n3" "target-features"="-vle" }
+attributes #1 = { "target-cpu"="e200z446n3" "target-features"="+vle" }
 ; Verifies: IRS017

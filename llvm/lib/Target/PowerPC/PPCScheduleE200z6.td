@@ -1,0 +1,186 @@
+//===-- PPCScheduleE200z6.td - e200z6 Scheduling Definitions -*- tablegen -*-===//
+//
+// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
+// See https://llvm.org/LICENSE.txt for license information.
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+//
+//===----------------------------------------------------------------------===//
+//
+// Itinerary for the e200z6 pipeline. e200z6RM, Rev. 0, chapter 7: one issue
+// per cycle, seven stages. MPC5566RM, Rev. 2, section 1.5.1 uses that same
+// pipeline. e200z6 and e200z6vle share this model. The VLE addendum
+// (e200z6RMAD1) has no pipeline chapter.
+//
+// A stage length of 1 with a larger OperandCycles entry is a pipelined
+// instruction: the unit can accept another instruction on the next cycle,
+// and PPCInstrInfo::getInstrLatency reads the operand cycle. A stage as
+// long as the latency is a blocking instruction (the manual's "blocking"
+// rows). Where a table prints a range, the stage uses the high end.
+//
+//===----------------------------------------------------------------------===//
+
+// Chapter 7: one integer pipe, one load/store pipe, one branch, and the SPE
+// and embedded floating-point pipes. IssueWidth below is 1.
+def E200Z6_EU  : FuncUnit;
+def E200Z6_LSU : FuncUnit;
+def E200Z6_BU  : FuncUnit;
+def E200Z6_FPU : FuncUnit;
+def E200Z6_SPE : FuncUnit;
+
+// Table 7-1 (Book E), tables 7-2 through 7-6 (SPE and embedded floating
+// point), and table 7-7 (per mnemonic). Operand cycles are the result
+// latency, then one cycle per source.
+def PPCE200Z6Itineraries : ProcessorItineraries<
+  [E200Z6_EU, E200Z6_LSU, E200Z6_BU, E200Z6_FPU, E200Z6_SPE], [], [
+  // Table 7-1: integer arithmetic, logical, shift, rotate, compare, and CR
+  // logical are latency 1, throughput 1.
+  InstrItinData<IIC_IntSimple,     [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntGeneral,    [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntCompare,    [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntRotate,     [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1, 1]>,
+  // Table 7-1: integer multiply latency 3, throughput 1.
+  InstrItinData<IIC_IntMulHW,      [InstrStage<1, [E200Z6_EU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_IntMulHWU,     [InstrStage<1, [E200Z6_EU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_IntMulLI,      [InstrStage<1, [E200Z6_EU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_IntMulHD,      [InstrStage<1, [E200Z6_EU]>],
+                                 [3, 1, 1]>,
+  // Table 7-1 and table 7-7: integer divide 6-16, blocking. The high end
+  // is the stage length.
+  InstrItinData<IIC_IntDivW,       [InstrStage<16, [E200Z6_EU]>],
+                                 [16, 1, 1]>,
+  InstrItinData<IIC_IntDivD,       [InstrStage<16, [E200Z6_EU]>],
+                                 [16, 1, 1]>,
+  // Table 7-1: tw/twi latency 4 when the trap is taken.
+  InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z6_EU]>],
+                                 [4, 1, 1]>,
+  InstrItinData<IIC_IntTrapD,      [InstrStage<4, [E200Z6_EU]>],
+                                 [4, 1, 1]>,
+  // Table 7-1: branch latency 3, and the branch lookahead makes the common
+  // path 1. MispredictPenalty carries the 3.
+  InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z6_BU]>],
+                                 [1, 1]>,
+  // Table 7-1: loads and stores (other than multiple) latency 3, throughput 1.
+  InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLHAU,      [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLHAUX,     [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1, 1]>,
+  InstrItinData<IIC_LdStStore,     [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1, 1]>,
+  InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1, 1]>,
+  InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1, 1]>,
+  InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1, 1]>,
+  // Table 7-1 prints load/store multiple as 3+n/2. The 3 is the same load
+  // latency; n is the word count, which one itinerary cannot vary. The n/2
+  // term is left off this class.
+  InstrItinData<IIC_LdStLMW,       [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_LdStDCBI,      [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_LdStICBI,      [InstrStage<1, [E200Z6_LSU]>],
+                                 [3, 1, 1]>,
+  // Chapter 7 has no separate msync row.
+  InstrItinData<IIC_LdStSync,      [InstrStage<1, [E200Z6_LSU]>],
+                                 [1]>,
+  // Table 7-1: mfspr/mfmsr of an internal register, mfcr, and mtcr are
+  // latency 1. Debug and optional-unit SPR moves are latency 3 and are not
+  // a separate itinerary class from the internal moves.
+  InstrItinData<IIC_SprMFCR,       [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFMSR,      [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFTB,       [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z6_EU]>],
+                                 [1, 1]>,
+  // Table 7-1: mtmsr, wrtee, and wrteei are latency 4, serialized.
+  InstrItinData<IIC_SprMTMSR,      [InstrStage<4, [E200Z6_EU]>],
+                                 [4, 1]>,
+  // Table 7-1: rfi, rfci, and rfdi are latency 4. sc is latency 4.
+  InstrItinData<IIC_SprRFI,        [InstrStage<4, [E200Z6_BU]>],
+                                 [4]>,
+  InstrItinData<IIC_SprSC,         [InstrStage<4, [E200Z6_BU]>],
+                                 [4]>,
+  // Table 7-6: scalar embedded floating point latency 3, throughput 1.
+  // efsdiv is 12, blocking. The eight EB689 multiply-adds are not in this
+  // table; they use the same scalar floating-point latency.
+  InstrItinData<IIC_FPGeneral,     [InstrStage<1, [E200Z6_FPU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_FPSGeneral,    [InstrStage<1, [E200Z6_FPU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_FPDGeneral,    [InstrStage<1, [E200Z6_FPU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_FPAddSub,      [InstrStage<1, [E200Z6_FPU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_FPCompare,     [InstrStage<1, [E200Z6_FPU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_FPFused,       [InstrStage<1, [E200Z6_FPU]>],
+                                 [3, 1, 1, 1]>,
+  InstrItinData<IIC_FPDivS,        [InstrStage<12, [E200Z6_FPU]>],
+                                 [12, 1, 1]>,
+  InstrItinData<IIC_FPDivD,        [InstrStage<12, [E200Z6_FPU]>],
+                                 [12, 1, 1]>,
+  // Table 7-2: simple SPE integer (absolute, add, logical, shift, merge)
+  // latency 1, throughput 1. Table 7-5: vector floating point latency 3,
+  // throughput 1, except evfsdiv which is IIC_FPDivD above.
+  InstrItinData<IIC_VecGeneral,    [InstrStage<1, [E200Z6_SPE]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_VecPerm,       [InstrStage<1, [E200Z6_SPE]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_VecFP,         [InstrStage<1, [E200Z6_FPU]>],
+                                 [3, 1, 1]>,
+  InstrItinData<IIC_VecFPCompare,  [InstrStage<1, [E200Z6_FPU]>],
+                                 [3, 1, 1]>,
+  // Table 7-4: SPE multiply and MAC latency 3, throughput 1. evdivws and
+  // evdivwu in the same table are 12-32 and data-dependent. They share
+  // IIC_VecComplex with the multiplies, so this class follows the multiply
+  // row. Table 7-3: SPE loads and stores are the load/store classes above.
+  InstrItinData<IIC_VecComplex,    [InstrStage<1, [E200Z6_SPE]>],
+                                 [3, 1, 1]>
+]>;
+
+//===----------------------------------------------------------------------===//
+// e200z6 machine model. Single issue (e200z6RM chapter 7; MPC5566RM 1.5.1).
+
+def PPCE200Z6Model : SchedMachineModel {
+  let IssueWidth = 1;
+  let LoadLatency = 3;       // Table 7-1.
+  let MispredictPenalty = 3; // Table 7-1 branch latency. The common path is 1.
+  let CompleteModel = 0;
+  let Itineraries = PPCE200Z6Itineraries;
+}

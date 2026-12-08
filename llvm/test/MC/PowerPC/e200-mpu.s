@@ -4,9 +4,9 @@
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -show-encoding \
 # RUN:   %s | FileCheck %s
-# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+mpu \
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+mpu \
 # RUN:   -show-encoding %s | FileCheck %s
-# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 %s 2>&1 | \
+# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 %s 2>&1 | \
 # RUN:   FileCheck %s --check-prefix=NOMPU --implicit-check-not=error:
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -filetype=obj \
 # RUN:   %s | llvm-objdump -d --no-show-raw-insn --mcpu=e200z4251n3 - | \

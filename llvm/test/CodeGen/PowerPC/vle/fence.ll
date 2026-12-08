@@ -1,8 +1,8 @@
-; RUN: llc -verify-machineinstrs -mtriple=powerpc-unknown-eabi -mcpu=e200z4 \
+; RUN: llc -verify-machineinstrs -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 \
 ; RUN:   -mattr=+vle < %s | FileCheck %s
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -filetype=obj < %s | llvm-objdump -d --no-show-raw-insn \
-; RUN:   --mcpu=e200z4 --mattr=+vle - | FileCheck %s --check-prefix=OBJ
+; RUN:   --mcpu=e200z446n3 --mattr=+vle - | FileCheck %s --check-prefix=OBJ
 
 ; llvm.ppc.fence emits no instruction, so it passes the asm printer's VLE
 ; check.

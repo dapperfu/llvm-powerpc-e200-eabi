@@ -1,4 +1,4 @@
-; RUN: not llc -mtriple=powerpcle-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: not llc -mtriple=powerpcle-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -filetype=null < %s 2>&1 | FileCheck %s
 ; RUN: not llc -mtriple=powerpcle-unknown-eabi -mcpu=e200z4251n3 \
 ; RUN:   -filetype=null < %s 2>&1 | FileCheck %s

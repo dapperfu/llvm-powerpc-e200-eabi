@@ -1,7 +1,7 @@
 ; RUN: opt -S -passes=loop-vectorize -mtriple=powerpc-unknown-eabi \
 ; RUN:   -mcpu=e200z4251n3 < %s | FileCheck %s
 ; RUN: opt -S -passes=loop-vectorize -mtriple=powerpc-unknown-eabi \
-; RUN:   -mcpu=e200z4 < %s | FileCheck %s
+; RUN:   -mcpu=e200z446n3 < %s | FileCheck %s
 
 ; The e200 cores have one load/store unit (MPC5744P RM, Rev. 6, Table 15-2),
 ; so a scalar loop is not interleaved.

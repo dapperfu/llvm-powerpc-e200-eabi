@@ -8,7 +8,7 @@
 // RUN:   | FileCheck %s --check-prefix=EABI8
 // RUN: %clang --target=powerpc-unknown-eabi %s -S -emit-llvm -msdata=eabi -G4 \
 // RUN:   -o - | FileCheck %s --check-prefix=EABI4
-// RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4 -mvle %s -S \
+// RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z446n3 -mvle %s -S \
 // RUN:   -msdata=eabi -o - | FileCheck %s --check-prefix=VLE
 
 // -msdata=eabi (with -G, default 8) puts small objects in the 32-bit PowerPC

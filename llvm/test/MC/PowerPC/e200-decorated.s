@@ -7,12 +7,12 @@
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -show-encoding \
 # RUN:   %s | FileCheck %s
-# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 \
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 \
 # RUN:   -mattr=+decorated-cache-bypass -show-encoding %s | FileCheck %s
-# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 \
+# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 \
 # RUN:   -mattr=+vle,+decorated-storage %s -o /dev/null 2>&1 | \
 # RUN:   FileCheck %s --check-prefix=NOCB --implicit-check-not=error:
-# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 %s -o /dev/null \
+# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 %s -o /dev/null \
 # RUN:   2>&1 | FileCheck %s --check-prefix=NODS
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -filetype=obj \
 # RUN:   %s | llvm-objdump -d --no-show-raw-insn --mcpu=e200z4251n3 - | \

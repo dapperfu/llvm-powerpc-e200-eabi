@@ -7,7 +7,7 @@
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -filetype=obj \
 # RUN:   %s | llvm-objdump -d --no-show-raw-insn --mcpu=e200z4251n3 - | \
 # RUN:   FileCheck %s --check-prefix=DIS
-# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle %s \
+# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle %s \
 # RUN:   2>&1 | FileCheck %s --check-prefix=NOESC --implicit-check-not=error:
 
 # The form with no operand is e_sc 0 (Programming Note).

@@ -1,11 +1,11 @@
-# RUN: llvm-mc --disassemble %s -triple powerpc-unknown-eabi -mcpu=e200z4 \
+# RUN: llvm-mc --disassemble %s -triple powerpc-unknown-eabi -mcpu=e200z446n3 \
 # RUN:   | FileCheck %s
-# RUN: llvm-mc --disassemble %s -triple powerpc-unknown-eabi -mcpu=e200z4 \
+# RUN: llvm-mc --disassemble %s -triple powerpc-unknown-eabi -mcpu=e200z446n3 \
 # RUN:   -mattr=+vle | FileCheck %s
 # RUN: llvm-mc --disassemble %s -triple powerpc-unknown-eabi -mcpu=e200z3 \
 # RUN:   | FileCheck %s --check-prefix=Z3
 
-# The e200z4 multiply-add and EFPU2 instructions (EB689 Table 2; e200z4 RM
+# The e200z446n3 multiply-add and EFPU2 instructions (EB689 Table 2; e200z4 RM
 # Tables 6-16 and 6-17), in Book E and in VLE code. The e200z3 has only the
 # multiply-add instructions, so the EFPU2 ones do not decode for it.
 

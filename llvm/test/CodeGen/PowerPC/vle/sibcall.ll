@@ -1,10 +1,10 @@
-; RUN: llc -verify-machineinstrs -mtriple=powerpc-unknown-eabi -mcpu=e200z4 \
+; RUN: llc -verify-machineinstrs -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 \
 ; RUN:   -mattr=+vle < %s | FileCheck %s
 ; RUN: llc -verify-machineinstrs -mtriple=powerpc-unknown-eabi \
 ; RUN:   -mcpu=e200z4251n3 < %s | FileCheck %s
-; RUN: llc -verify-machineinstrs -mtriple=powerpc-unknown-eabi -mcpu=e200z4 \
+; RUN: llc -verify-machineinstrs -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 \
 ; RUN:   -mattr=+vle -filetype=obj < %s | llvm-objdump -dr --no-show-raw-insn \
-; RUN:   --mcpu=e200z4 --mattr=+vle - | FileCheck %s --check-prefix=OBJ
+; RUN:   --mcpu=e200z446n3 --mattr=+vle - | FileCheck %s --check-prefix=OBJ
 
 ; Sibling calls in VLE code: a call in tail position becomes e_b (BD24, which
 ; reaches +-16 MB like e_bl; VLE Programming Environments Manual, Rev. 0,

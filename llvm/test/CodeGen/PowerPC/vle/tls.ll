@@ -1,4 +1,4 @@
-; RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   < %s -o /dev/null 2>&1 | FileCheck %s
 
 ; The VLE relocations have no TLS forms for the split immediate fields (VLE

@@ -47,7 +47,7 @@ e_add16i 3, 3, 1
 
 # The e200z4 family model does not imply VLE. The full names are not that model.
 # RUN: echo 'e_add16i 3, 3, 1' | not llvm-mc -triple=powerpc-unknown-eabi \
-# RUN:   -mcpu=e200z4 2>&1 | FileCheck %s --check-prefix=NOVLE
+# RUN:   -mcpu=e200z446n3 2>&1 | FileCheck %s --check-prefix=NOVLE
 # NOVLE: instruction use requires an option to be enabled
 
 # e200z7 and e200z759 are not processors. The tools exit before writing a file.
@@ -77,12 +77,21 @@ e_add16i 3, 3, 1
 # RUN:   -mcpu=e200z760 -show-encoding 2>&1 | FileCheck %s --check-prefix=SPE2
 # RUN: echo 'evcmpeqd %cr0, %r3, %r4' | llvm-mc -triple=powerpc-unknown-eabi \
 # RUN:   -mcpu=e200z760n3 -show-encoding 2>&1 | FileCheck %s --check-prefix=SPE2
+# RUN: echo 'evcmpeqd %cr0, %r3, %r4' | llvm-mc -triple=powerpc-unknown-eabi \
+# RUN:   -mcpu=mpc5674f -show-encoding 2>&1 | FileCheck %s --check-prefix=SPE2
 # RUN: echo 'evcmpeqd %cr0, %r3, %r4' | not llvm-mc -triple=powerpc-unknown-eabi \
 # RUN:   -mcpu=e200z759n3 2>&1 | FileCheck %s --check-prefix=NOSPE2
 # RUN: echo 'evcmpeqd %cr0, %r3, %r4' | not llvm-mc -triple=powerpc-unknown-eabi \
-# RUN:   -mcpu=e200z4 2>&1 | FileCheck %s --check-prefix=NOSPE2
+# RUN:   -mcpu=e200z446n3 2>&1 | FileCheck %s --check-prefix=NOSPE2
 # SPE2: evcmpeqd 0, 3, 4
 # NOSPE2: instruction use requires an option to be enabled
+
+# SPE2PIM page 3-743 prints evrnd and evrndwh for the one instruction evrndw.
+# RUN: echo 'evrnd %r3, %r4' | llvm-mc -triple=powerpc-unknown-eabi \
+# RUN:   -mcpu=e200z760 2>&1 | FileCheck %s --check-prefix=RND
+# RUN: echo 'evrndwh %r3, %r4' | llvm-mc -triple=powerpc-unknown-eabi \
+# RUN:   -mcpu=e200z760 2>&1 | FileCheck %s --check-prefix=RND
+# RND: evrndw 3, 4
 
 # One processor in the CPU list. The cover spelling is not a second entry,
 # and the e200z4 family model remains.
@@ -91,4 +100,4 @@ e_add16i 3, 3, 1
 # RUN:       --implicit-check-not=e200z760n3
 # HELP-DAG: e200z760
 # HELP-DAG: e200z759n3
-# HELP-DAG: {{ e200z4 - Select the e200z4 processor}}
+# HELP-DAG: {{ e200z446n3 - Select the e200z446n3 processor}}

@@ -45,6 +45,17 @@ LLVM_ABI StringRef normalizeCPUName(StringRef CPUName);
 // Implements: IRS057
 LLVM_ABI StringRef exactE200z760Spelling(StringRef CPU);
 
+// A family or silicon name that does not select one instruction set.
+// What is the first note. Variants is the second note, already worded.
+struct E200AmbiguousCPU {
+  StringRef Name;
+  StringRef What;
+  StringRef Variants;
+};
+
+// The whole string. A longer name such as e200z446n3 is not ambiguous.
+LLVM_ABI const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU);
+
 LLVM_ABI std::optional<llvm::StringMap<bool>>
 getPPCDefaultTargetFeatures(const Triple &T, StringRef CPUName);
 

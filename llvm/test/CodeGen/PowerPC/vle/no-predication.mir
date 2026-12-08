@@ -1,6 +1,6 @@
-# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -run-pass=if-converter \
+# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -run-pass=if-converter \
 # RUN:   -verify-machineinstrs %s -o - | FileCheck %s --check-prefix=BOOKE
-# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 # RUN:   -run-pass=if-converter -verify-machineinstrs %s -o - \
 # RUN:   | FileCheck %s --check-prefix=VLE
 

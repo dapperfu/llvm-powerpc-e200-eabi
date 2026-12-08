@@ -1,0 +1,40 @@
+// Family and unsuffixed silicon names do not select one instruction set.
+// e200z4RM Rev. 0 supports e200z446n3. The e200z7 names in this tree are
+// e200z759n3 and e200z760. MPC5777C and MPC5777M are different parts.
+
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z4
+// RUN: not %clang -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 -o %t.o
+// RUN: not test -f %t.o
+// Z4: error: CPU 'e200z4' is ambiguous
+// Z4: note: specify an exact supported e200z4 processor variant
+// Z4: note: supported variants: e200z4204n3, e200z4251n3, e200z4256n3, e200z425n3, e200z446n3, e200z448n3
+
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z7 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z7
+// Z7: error: CPU 'e200z7' is ambiguous
+// Z7: note: specify an exact supported e200z7 processor variant
+// Z7: note: supported variants: e200z759n3, e200z760
+
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z759 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z759
+// Z759: error: CPU 'e200z759' is ambiguous
+// Z759: note: the exact name is e200z759n3
+// Z759: note: supported variants: e200z759n3
+
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5777 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=C5777
+// C5777: error: CPU 'mpc5777' is ambiguous
+// C5777: note: MPC5777C and MPC5777M are different parts
+// C5777: note: supported variants: mpc5777c (application cores are e200z759n3); mpc5777m does not name one instruction set
+
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5777m \
+// RUN:   2>&1 | FileCheck %s --check-prefix=M5777
+// M5777: error: CPU 'mpc5777m' is ambiguous
+// M5777: note: MPC5777M has more than one application-core architecture
+// M5777: note: supported variants: none; the data sheet names e200z7, e200z4, and e200z0 cores
+
+// The exact core from e200z4RM Rev. 0 is a processor.
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z446n3 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=EXACT
+// EXACT: "-target-cpu" "e200z446n3"

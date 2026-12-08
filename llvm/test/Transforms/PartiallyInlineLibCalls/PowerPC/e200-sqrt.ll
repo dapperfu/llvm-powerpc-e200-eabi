@@ -1,7 +1,7 @@
 ; RUN: opt -S -passes=partially-inline-libcalls -mtriple=powerpc-unknown-eabi \
-; RUN:   -mcpu=e200z4 < %s | FileCheck %s
+; RUN:   -mcpu=e200z446n3 < %s | FileCheck %s
 ; RUN: opt -S -passes=aggressive-instcombine -mtriple=powerpc-unknown-eabi \
-; RUN:   -mcpu=e200z4 < %s | FileCheck %s
+; RUN:   -mcpu=e200z446n3 < %s | FileCheck %s
 
 ; With SPE, a sqrt call that may set errno stays a call. Testing the operand
 ; or the result to pick out the calls that need errno would itself be a

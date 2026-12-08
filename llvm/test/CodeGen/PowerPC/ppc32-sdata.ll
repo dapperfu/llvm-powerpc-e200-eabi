@@ -1,12 +1,12 @@
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e500 -verify-machineinstrs \
 ; RUN:   < %s | FileCheck %s --check-prefixes=CHECK,BOOKE
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -verify-machineinstrs < %s | FileCheck %s --check-prefixes=CHECK,VLE
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -data-sections < %s | FileCheck %s --check-prefix=SECTIONS
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -filetype=obj < %s | llvm-readobj -r - | FileCheck %s --check-prefix=RELOC
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -ppc-small-data-limit=0 < %s | FileCheck %s --check-prefix=OFF
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e500 -relocation-model=pic \
 ; RUN:   < %s | FileCheck %s --check-prefix=OFF

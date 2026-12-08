@@ -14,7 +14,7 @@
 // RUN:   | FileCheck %s --check-prefix=Z760
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z759n3 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z759
-// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 2>&1 \
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z446n3 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z4
 
 // Z760: "-target-cpu" "e200z760"
@@ -24,7 +24,7 @@
 // Z759: "-target-cpu" "e200z759n3"
 // Z759-NOT: "-target-cpu" "e200z760"
 // Z759: "-mfloat-abi" "hard"
-// Z4: "-target-cpu" "e200z4"
+// Z4: "-target-cpu" "e200z446n3"
 // Z4-NOT: "-target-cpu" "e200z760"
 // Z4-NOT: "-target-cpu" "e200z759n3"
 

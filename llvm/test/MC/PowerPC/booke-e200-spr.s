@@ -7,11 +7,11 @@
 ## number in bits 11:15 and the high five in bits 16:20. The aliases are not
 ## used for printing.
 
-# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 -show-encoding %s | \
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 -show-encoding %s | \
 # RUN:   FileCheck %s
-# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 # RUN:   -show-encoding %s | FileCheck %s
-# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 --defsym=ERR=1 \
+# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 --defsym=ERR=1 \
 # RUN:   -o /dev/null %s 2>&1 | FileCheck %s --check-prefix=ERR
 
 ## Book E SPRs: EREF 2.0 Table 3-2 has the same numbers.

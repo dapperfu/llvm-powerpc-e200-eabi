@@ -1,11 +1,11 @@
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -function-sections < %s | FileCheck %s --check-prefix=ASM
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -function-sections -filetype=obj < %s | llvm-readelf -S - \
 ; RUN:   | FileCheck %s --check-prefix=OBJ
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -function-sections < %s | llvm-mc -triple=powerpc-unknown-eabi \
-; RUN:   -mcpu=e200z4 -mattr=+vle -filetype=obj | llvm-readelf -S - \
+; RUN:   -mcpu=e200z446n3 -mattr=+vle -filetype=obj | llvm-readelf -S - \
 ; RUN:   | FileCheck %s --check-prefix=OBJ
 
 ; Sections that hold VLE code are marked SHF_PPC_VLE (VLE Programming

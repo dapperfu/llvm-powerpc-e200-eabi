@@ -73,11 +73,11 @@ def : ProcessorModel<"g5", G5Model,
                    Feature64BitSupport /*, Feature64BitRegs */,
                    FeatureMFTB, DeprecatedDST]>;
 // e200 cores. Each feature list follows that core's reference manual. The
-// family models e200z1, e200z3, e200z4 and e200z6 are those family manuals.
-// The name e200z7 is not a processor. None of these is the e200z760 or the
-// e200z759n3. A family name is not rewritten to either full core, and neither
-// full core is a copy of a family feature list. FeatureVLE stays off on the
-// family models because those cores also execute Book E pages.
+// family models e200z1, e200z3 and e200z6 are those family manuals. e200z4 is
+// not a processor: e200z4RM, Rev. 0, supports e200z446n3, and that is the
+// model below. The name e200z7 is not a processor. None of these is the
+// e200z760 or the e200z759n3. FeatureVLE stays off on e200z446n3 because that
+// core also executes Book E pages.
 
 // e200z1 Power Architecture Core RM, Rev. 0: Table 3-1, 3.6, 3.9.1. No
 // floating-point unit, so code is soft-float.
@@ -90,11 +90,12 @@ def : ProcessorModel<"e200z1", NoSchedModel,
 def : ProcessorModel<"e200z3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP, FeatureEFPMulAdd]>;
-// e200z4 Power Architecture Core RM: Table 3-1, 3.6, 3.9, 3.10. Embedded
-// Floating-Point Unit version 2 (ch. 6), SPE 1.1 (ch. 7), the enhanced
-// reservations lbarx/lharx/stbcx./sthcx. (3.14), Debug Notify Halt (3.11.1)
-// and Volatile Context Save/Restore (3.15).
-def : ProcessorModel<"e200z4", NoSchedModel,
+// e200z4 Power Architecture Core RM, Rev. 0: the supported core is
+// e200z446n3 (cover). Table 3-1, 3.6, 3.9, 3.10. Embedded Floating-Point
+// Unit version 2 (ch. 6), SPE 1.1 (ch. 7), the enhanced reservations
+// lbarx/lharx/stbcx./sthcx. (3.14), Debug Notify Halt (3.11.1) and Volatile
+// Context Save/Restore (3.15). The family name e200z4 is not this model.
+def : ProcessorModel<"e200z446n3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext]>;
@@ -125,7 +126,7 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                    FeatureDecoratedCacheBypass]>;
 // The e200z425n3 of the MPC5743R. AN4658, Rev. 2.0, as recorded in SSS001,
 // identifies that core as VLE only, with no Book E encodings and no SPE, and
-// with the LSP extension. reference/MPC5748G.md section 5 records the same
+// with the LSP extension. reference/chips/MPC5748G/MPC5748G.md section 5 records the same
 // core as 32-bit, dual-issue, and scalar embedded floating point. LSP
 // encodings are unpublished (SSS054), so they are not enabled. The time base
 // is not a feature SSS047 allows this core to generate. This is not the
@@ -140,7 +141,7 @@ def : ProcessorModel<"e200z425n3", NoSchedModel,
 // encodings outside that VLE set, no signal processing, scalar single-precision
 // floating point in the GPRs. FeatureVLE is the VLEPEM integer set. Scalar
 // efs* come from FeatureOnlyScalarEFP. EFPU2 (efsmax, efssqrt, half-precision)
-// is not enabled: those opcodes are in e200z4RM, which reference/MPC5748G.md
+// is not enabled: those opcodes are in e200z4RM, which reference/chips/MPC5748G/MPC5748G.md
 // section 5 does not apply to this part. No schedule model.
 // The generic e200z4 model above is a different machine and is not this one.
 // Implements: SRS203
@@ -156,7 +157,7 @@ def : ProcessorModel<"e200z4204n3", NoSchedModel,
 def : ProcessorModel<"e200z210n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE]>;
 // The e200z759n3 of e200z759n3CRM, Rev. 2 (January 2015),
-// reference/e200z759CRM-2.pdf. Chapter 1 (printed pages 23-24, PDF pages
+// reference/cores/e200z759n3/e200z759CRM-2.pdf. Chapter 1 (printed pages 23-24, PDF pages
 // 21-22): 32-bit PowerISA 2.06, the VLE category, a 64-bit GPR file, EFPU2,
 // and SPE 1.1. Chapter 6 (printed page 261, PDF page 259) is SPE version 1.1,
 // not SPE 2.1. Register model (printed page 33, PDF page 31): thirty-two
@@ -183,7 +184,8 @@ def : ProcessorModel<"e200z759n3", NoSchedModel,
 // volatile context save/restore (3.14). This is not the e200z7 family model.
 // Implements: SRS213
 // Implements: SRS215
-def : ProcessorModel<"e200z760", NoSchedModel,
+// e200z760RM, Rev. 2, tables 4-1 through 4-4 and section 6.3.
+def : ProcessorModel<"e200z760", PPCE200Z760Model,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2, FeatureSPE2,
                    FeaturePartwordAtomic, FeatureDNH, FeatureVolatileContext,
@@ -192,9 +194,22 @@ def : ProcessorModel<"e200z760", NoSchedModel,
 // APU and single-precision scalar and vector embedded floating point. This
 // manual does not describe VLE. The multiply-add instructions are only on the
 // e200z6 parts with VLE (EB689 Table 1), so FeatureEFPMulAdd is not set.
-def : ProcessorModel<"e200z6", NoSchedModel,
+// Chapter 7 is the pipeline, shared with e200z6vle.
+def : ProcessorModel<"e200z6", PPCE200Z6Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP]>;
+// MPC5566RM, Rev. 2, Table 1-1 names the core e200z6 and sets VLE to yes.
+// Section 3.4 cites the addendum titled "e200z6 with VLE" (e200z6RMAD1).
+// The manual prints no second part number. e200z6vle is the compiler
+// spelling of that title. Book E is the default instruction set: VLE is
+// selected per page, so FeatureVLE stays off and -mvle turns it on.
+// EB689 Table 1 adds the eight multiply-add instructions on e200z6 parts
+// that implement VLE. Section 3.3.6 is SPE plus scalar and vector
+// single-precision floating point. SPE2 and EFPU2 are absent. The pipeline
+// is the e200z6 pipeline (MPC5566RM 1.5.1).
+def : ProcessorModel<"e200z6vle", PPCE200Z6Model,
+                  [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
+                   FeatureMFTB, FeatureSPFP, FeatureEFPMulAdd]>;
 def : ProcessorModel<"e500", PPCE500Model,
                   [DirectiveE500,
                    FeatureICBT, FeatureBookE,

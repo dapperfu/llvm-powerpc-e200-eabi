@@ -5,7 +5,7 @@
 ## covers their SPRN, FXM or E field (Power Architecture 32-bit ABI
 ## Supplement 1.0 Embedded, 4.13.1-4.13.3).
 
-# RUN: not llvm-mc -triple=powerpc -mcpu=e200z4 -mattr=+vle -filetype=obj %s \
+# RUN: not llvm-mc -triple=powerpc -mcpu=e200z446n3 -mattr=+vle -filetype=obj %s \
 # RUN:   -o /dev/null 2>&1 | FileCheck %s --implicit-check-not=error:
 # RUN: not llvm-mc -triple=powerpc -mcpu=e500 -filetype=obj %s -o /dev/null \
 # RUN:   2>&1 | FileCheck %s --implicit-check-not=error:

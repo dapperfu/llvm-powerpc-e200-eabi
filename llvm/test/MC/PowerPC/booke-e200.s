@@ -6,7 +6,7 @@
 ## encoding in VLE code (VLEPEM Table B-3). Also the overflow forms of the
 ## sub and subc simplified mnemonics (VLEPIM Table A-2).
 
-# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 -show-encoding %s | \
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 -show-encoding %s | \
 # RUN:   FileCheck %s
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z760 -mattr=+vle \
 # RUN:   -show-encoding %s | FileCheck %s

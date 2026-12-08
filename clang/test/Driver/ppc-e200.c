@@ -4,7 +4,7 @@
 // RUN:   FileCheck %s --check-prefixes=Z1,SOFT
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z3 2>&1 | \
 // RUN:   FileCheck %s --check-prefixes=Z3,HARD
-// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 2>&1 | \
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z446n3 2>&1 | \
 // RUN:   FileCheck %s --check-prefixes=Z4,HARD
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4251n3 \
 // RUN:   2>&1 | FileCheck %s --check-prefixes=Z4251N3,HARD
@@ -13,7 +13,7 @@
 
 // Z1: "-target-cpu" "e200z1"
 // Z3: "-target-cpu" "e200z3"
-// Z4: "-target-cpu" "e200z4"
+// Z4: "-target-cpu" "e200z446n3"
 // Z4251N3: "-target-cpu" "e200z4251n3"
 // Z6: "-target-cpu" "e200z6"
 
@@ -25,19 +25,19 @@
 // HARD: "-mfloat-abi" "hard"
 
 /// An explicit float ABI still wins.
-// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 \
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z446n3 \
 // RUN:   -msoft-float 2>&1 | FileCheck %s --check-prefix=SOFT
 
-// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 -mvle \
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z446n3 -mvle \
 // RUN:   2>&1 | FileCheck %s --check-prefix=VLE
-// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 -mvle \
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z446n3 -mvle \
 // RUN:   -mno-vle 2>&1 | FileCheck %s --check-prefix=NOVLE
 // VLE: "-target-feature" "+vle"
 // NOVLE: "-target-feature" "-vle"
 
 // The PowerPC EABI targets link with ld.lld and compiler-rt, so no GNU
 // toolchain is needed.
-// RUN: %clang -### --target=powerpc-unknown-eabi -mcpu=e200z4 -mvle %s \
+// RUN: %clang -### --target=powerpc-unknown-eabi -mcpu=e200z446n3 -mvle %s \
 // RUN:   --sysroot= 2>&1 | FileCheck %s --check-prefix=LINK
 // LINK-NOT: "-fno-integrated-as"
 // LINK: "{{[^"]*}}ld.lld{{(\.exe)?}}" "-Bstatic" "-m" "elf32ppc"

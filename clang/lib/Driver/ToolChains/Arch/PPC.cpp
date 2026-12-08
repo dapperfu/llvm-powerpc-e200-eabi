@@ -39,16 +39,18 @@ const char *ppc::getPPCAsmModeForCPU(StringRef Name) {
 void ppc::getPPCTargetFeatures(const Driver &D, const llvm::Triple &Triple,
                                const ArgList &Args,
                                std::vector<StringRef> &Features) {
-  // Exact processor names. A shared prefix is not a core: e200z760 is not
-  // e200z7, and e200z759n3 is not e200z759 (e200z760RM cover, PDF page 1;
-  // e200z759n3CRM chapter 1, printed page 23, PDF page 21).
+  // A family or unsuffixed silicon name does not select one instruction set.
+  // e200z446n3, e200z759n3 and e200z760 are processors and are not in this
+  // list. The comparison is the whole string.
   // Implements: SRS217
   // Implements: IRS058
   // Implements: IRS059
   std::string CPU = getCPUName(D, Args, Triple);
-  if (CPU == "e200z7" || CPU == "e200z759") {
-    std::string Opt = "-mcpu=" + CPU;
-    D.Diag(diag::err_drv_unsupported_opt_for_target) << Opt << Triple.str();
+  if (const llvm::PPC::E200AmbiguousCPU *Ambiguous =
+          llvm::PPC::ambiguousE200CPU(CPU)) {
+    D.Diag(diag::err_target_ambiguous_cpu) << CPU;
+    D.Diag(diag::note_target_ambiguous_cpu) << Ambiguous->What;
+    D.Diag(diag::note_target_ambiguous_cpu) << Ambiguous->Variants;
     return;
   }
 

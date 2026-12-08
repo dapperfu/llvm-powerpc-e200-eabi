@@ -4,11 +4,15 @@
 ; RUN:   FileCheck %s --check-prefixes=CHECK,SOFT,NOPART
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z3 < %s 2>&1 | \
 ; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,NOPART
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 < %s 2>&1 | \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 < %s 2>&1 | \
 ; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,PART
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4251n3 < %s 2>&1 | \
 ; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,PART
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z6 < %s 2>&1 | \
+; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,NOPART
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z6vle < %s 2>&1 | \
+; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,NOPART
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=mpc5566 < %s 2>&1 | \
 ; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,NOPART
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z760 < %s 2>&1 | \
 ; RUN:   FileCheck %s --check-prefixes=CHECK,EFPU,PART

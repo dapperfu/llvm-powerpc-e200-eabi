@@ -23,7 +23,7 @@
 # RUN:   | FileCheck %s --check-prefix=HELP
 # HELP-DAG: e200z4204n3
 # HELP-DAG: e200z210n3
-# HELP-DAG: {{ e200z4 - Select the e200z4 processor}}
+# HELP-DAG: {{ e200z446n3 - Select the e200z446n3 processor}}
 
 # A label is accepted. The object does not record the processor.
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj %s -o %t420.o
@@ -84,8 +84,8 @@
 
 # The baseline e200z4 model still assembles its Book E return. It is not
 # rewritten to an MPC5748G configuration.
-# RUN: echo 'blr' | llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 -filetype=obj -o %t.z4.o
-# RUN: llvm-objdump -d --mcpu=e200z4 %t.z4.o | FileCheck %s --check-prefix=BASE
+# RUN: echo 'blr' | llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 -filetype=obj -o %t.z4.o
+# RUN: llvm-objdump -d --mcpu=e200z446n3 %t.z4.o | FileCheck %s --check-prefix=BASE
 # BASE: blr
 
 	.text

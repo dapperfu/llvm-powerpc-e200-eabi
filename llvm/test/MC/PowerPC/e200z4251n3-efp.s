@@ -8,7 +8,7 @@
 # RUN:     --implicit-check-not=error:
 # RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 %s \
 # RUN:   2>/dev/null | FileCheck %s --check-prefix=OK
-# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle %s \
+# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle %s \
 # RUN:   2>&1 >/dev/null | FileCheck %s --check-prefix=Z4ERR \
 # RUN:     --implicit-check-not=error:
 

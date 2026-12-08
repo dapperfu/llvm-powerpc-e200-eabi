@@ -1,8 +1,8 @@
-# RUN: llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z4 --show-encoding %s \
+# RUN: llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z446n3 --show-encoding %s \
 # RUN:   | FileCheck %s
 # RUN: llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z760 --show-encoding %s \
 # RUN:   | FileCheck %s
-# RUN: llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+# RUN: llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 # RUN:   --show-encoding %s | FileCheck %s
 
 # The embedded floating-point multiply-add instructions (EB689 Table 2) and the

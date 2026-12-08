@@ -1,4 +1,4 @@
-# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 # RUN:   -run-pass=ppc-branch-select -verify-machineinstrs %s -o - \
 # RUN:   | FileCheck %s
 

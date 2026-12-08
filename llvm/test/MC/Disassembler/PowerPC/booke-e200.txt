@@ -2,7 +2,7 @@
 # locking instructions (Power ISA 2.07B Book III-E 6.11.2.3), listed in the
 # e200 RMs' instruction indexes, in Book E and in VLE code (VLEPEM Table B-3).
 
-# RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z4 %s | \
+# RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z446n3 %s | \
 # RUN:   FileCheck %s
 # RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z760 \
 # RUN:   -mattr=+vle %s | FileCheck %s

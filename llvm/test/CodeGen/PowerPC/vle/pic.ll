@@ -1,12 +1,12 @@
 ; RUN: split-file %s %t
-; RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -relocation-model=pic -ppc-min-jump-table-entries=4 \
 ; RUN:   < %t/got-plt.ll -o /dev/null 2>&1 | \
 ; RUN:   FileCheck %s --implicit-check-not=error:
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -relocation-model=pic < %t/no-got-plt.ll | \
 ; RUN:   FileCheck %s --check-prefix=ASM
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4 -mattr=+vle \
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
 ; RUN:   -relocation-model=pic -filetype=obj < %t/no-got-plt.ll -o /dev/null
 
 ; Position-independent code is not supported in VLE code. The Power

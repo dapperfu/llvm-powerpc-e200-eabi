@@ -17,7 +17,7 @@ TableGen record, so aliases do not matter) with the table's mnemonic:
   z6          the e200z6 booke index (section 3.9) plus Tables 3-5 and 3-6.
               Those two tables publish mnemonics and syntax, not opcode bits,
               so each row is assembled and the encoding is disassembled
-  vlepem      VLEPEM Table B-2, VLE and shared rows, in VLE mode (-mcpu=e200z4)
+  vlepem      VLEPEM Table B-2, VLE and shared rows, in VLE mode (-mcpu=e200z446n3)
   spepem      SPEPEM Table B-1 (-mcpu=e500, which has the double-precision
               instructions)
   efpu-spe    EFPU and SPE opcode tables of the core RMs: e200z4 RM ch. 6,
@@ -26,7 +26,7 @@ TableGen record, so aliases do not matter) with the table's mnemonic:
   z3-full     e200z3 RM Table 112, the full instruction listing (mnemonics)
   simplified  the VLEPIM Table A-23 simplified mnemonics against the
               instructions they stand for
-  mpc5744p    the e200z4251n3 of the MPC5744P (-mcpu=e200z4251n3): every
+  mpc5744p    the e200z4251n3 of the MPC5744P (-mcpu=e200z446n3251n3): every
               mnemonic of MPC5744P RM Tables 15-4, 15-5 and 15-6 is known, the
               mpure/mpuwe/mpusync words of 15.9.3-15.9.5 and the decorated
               load and store words of Table 34-1 decode, and of SPEPEM
@@ -64,7 +64,7 @@ BOOKE = {
     'z3': ('Z3RM', r'^5\.13\.1\s+Instruction index sorted by mnemonic$',
            r'^5\.13\.2\s+Instruction index sorted by opcode$', 'e200z3', ''),
     'z4': ('Z4RM', r'^3\.18\.1\s+Instruction Index Sorted by Mnemonic$',
-           r'^3\.18\.2\s+Instruction Index Sorted by Opcode$', 'e200z4', ''),
+           r'^3\.18\.2\s+Instruction Index Sorted by Opcode$', 'e200z446n3', ''),
     'z6': ('Z6RM', r'^3\.9\.1\s+Instruction Index Sorted by Mnemonic$',
            r'^3\.9\.2\s+Instruction Index Sorted by Opcode$', 'e200z6', ''),
     'z759': ('Z759CRM', r'^3\.17\.1\s+Instruction index sorted by mnemonic$',
@@ -327,7 +327,7 @@ def check_vlepem(args, rec, rep):
 
     def one(it):
         name, w, n = it
-        op, txt = decode(args, w, n, 'e200z4', '+vle')
+        op, txt = decode(args, w, n, 'e200z446n3', '+vle')
         return (name, rec.get(op) == name, '%0*x decodes as %s (%s)' % (2 * n, w, op, txt))
     rep.check('vlepem Table B-2', pmap(one, items), KNOWN['vlepem'])
 
@@ -407,7 +407,7 @@ def core_table_rows(t, start, end):
 
 def check_efpu_spe(args, rec, rep):
     tables = [
-        ('Z4RM', 'Table 6-15. Opcode Space Division', 'Chapter 7', 'e200z4', '', 'e200z4 RM ch. 6 EFPU2'),
+        ('Z4RM', 'Table 6-15. Opcode Space Division', 'Chapter 7', 'e200z446n3', '', 'e200z4 RM ch. 6 EFPU2'),
         ('Z759CRM', 'Table 5-15. Opcode space division', 'Table 5-17. Embedded scalar single', 'e200z7', '-spe2',
          'e200z759 RM Table 5-16'),
         ('Z759CRM', 'Table 5-17. Embedded scalar single', 'Chapter 6', 'e200z7', '-spe2', 'e200z759 RM Table 5-17'),
@@ -566,8 +566,8 @@ def check_simplified(args, rec, rep):
     pairs = [l.split('|') for l in SIMPLIFIED.strip().split('\n')]
 
     def one(p):
-        a = assemble(args, 'L:\n' + p[0], 'e200z4', '+vle')
-        b = assemble(args, 'L:\n' + p[1], 'e200z4', '+vle')
+        a = assemble(args, 'L:\n' + p[0], 'e200z446n3', '+vle')
+        b = assemble(args, 'L:\n' + p[1], 'e200z446n3', '+vle')
         return (p[0].split()[0], a == b and not a.startswith('error'), '%s -> [%s], %s -> [%s]' % (p[0], a, p[1], b))
     rep.check('simplified VLEPIM A-23', pmap(one, pairs), {})
 
@@ -605,11 +605,11 @@ def check_gnu16(args, rec, rep):
             for w in words:
                 f.write('.short 0x%04x\n.short 0x4400\n' % w)   # each word then se_nop
         o = os.path.join(tmp, 'h16.o')
-        subprocess.run([os.path.join(args.bin, 'llvm-mc'), '-triple=powerpc-unknown-eabi', '-mcpu=e200z4',
+        subprocess.run([os.path.join(args.bin, 'llvm-mc'), '-triple=powerpc-unknown-eabi', '-mcpu=e200z446n3',
                         '-mattr=+vle', '-filetype=obj', s, '-o', o], check=True)
         for tool, out in ((os.path.join(args.bin, 'llvm-objdump'), 'l.txt'),
                           (os.path.join(args.gnu, 'powerpc-eabivle-objdump'), 'g.txt')):
-            flag = '--mcpu=e200z4' if 'llvm' in tool else '-Me200z4'
+            flag = '--mcpu=e200z446n346n3' if 'llvm' in tool else '-Me200z446n3'
             with open(os.path.join(tmp, out), 'w') as f:
                 subprocess.run([tool, '-d', flag, '--no-show-raw-insn', o], stdout=f, check=True)
         a, b = objdump(os.path.join(tmp, 'l.txt')), objdump(os.path.join(tmp, 'g.txt'))

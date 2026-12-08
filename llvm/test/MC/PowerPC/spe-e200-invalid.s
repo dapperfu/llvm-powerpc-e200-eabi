@@ -4,7 +4,7 @@
 # RUN: not llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z6 %s 2>&1 \
 # RUN:   | FileCheck %s --implicit-check-not=error: \
 # RUN:       --check-prefixes=NOMADD,NOEFPU2,NOEFD
-# RUN: not llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z4 %s 2>&1 \
+# RUN: not llvm-mc -triple powerpc-unknown-eabi -mcpu=e200z446n3 %s 2>&1 \
 # RUN:   | FileCheck %s --implicit-check-not=error: \
 # RUN:       --check-prefixes=NOEFD
 # RUN: not llvm-mc -triple powerpc-unknown-eabi -mcpu=e500 %s 2>&1 \

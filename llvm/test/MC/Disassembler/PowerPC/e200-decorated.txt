@@ -1,13 +1,13 @@
 # Decorated storage (Power ISA 2.07B Book II ch. 8) and the cache-bypass forms
-# of the MPC57xx e200z4 cores (MPC5744P RM, Rev. 6, Table 34-1), in VLE code
+# of the MPC57xx e200z446n3 cores (MPC5744P RM, Rev. 6, Table 34-1), in VLE code
 # on the e200z4251n3 and in Book E code. Cores without the feature do not
 # decode them.
 
 # RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 \
 # RUN:   %s | FileCheck %s
-# RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z4 \
+# RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z446n3 \
 # RUN:   -mattr=+decorated-cache-bypass %s | FileCheck %s
-# RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z4 %s \
+# RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z446n3 %s \
 # RUN:   2>&1 | FileCheck %s --check-prefix=NODS
 
 # NODS-COUNT-13: warning: invalid instruction encoding

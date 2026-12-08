@@ -10,7 +10,7 @@
 // RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z3,SPE \
 // RUN:     --implicit-check-not=_SOFT_FLOAT --implicit-check-not=VLE__
 // RUN: %clang_cc1 -E -dM -ffreestanding -triple=powerpc-unknown-eabi \
-// RUN:   -target-cpu e200z4 < /dev/null | \
+// RUN:   -target-cpu e200z446n3 < /dev/null | \
 // RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z4,SPE \
 // RUN:     --implicit-check-not=_SOFT_FLOAT --implicit-check-not=VLE__
 /// The e200z4251n3 of the MPC5744P is VLE only and has scalar embedded floating
@@ -26,7 +26,7 @@
 // RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z6,SPE \
 // RUN:     --implicit-check-not=_SOFT_FLOAT --implicit-check-not=VLE__
 // RUN: %clang_cc1 -E -dM -ffreestanding -triple=powerpc-unknown-eabi \
-// RUN:   -target-cpu e200z4 -target-feature +vle < /dev/null | \
+// RUN:   -target-cpu e200z446n3 -target-feature +vle < /dev/null | \
 // RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z4,VLE,SPE \
 // RUN:     --implicit-check-not=_SOFT_FLOAT
 
@@ -46,7 +46,7 @@
 
 /// VLE code is big-endian only: fetching VLE instructions from a little-endian
 /// page is an instruction storage interrupt (VLEPEM Rev. 0, 2.5.5).
-// RUN: not %clang_cc1 -E -triple=powerpcle-unknown-eabi -target-cpu e200z4 \
+// RUN: not %clang_cc1 -E -triple=powerpcle-unknown-eabi -target-cpu e200z446n3 \
 // RUN:   -target-feature +vle < /dev/null 2>&1 | \
 // RUN:   FileCheck %s --check-prefix=LE-VLE
 // RUN: not %clang_cc1 -E -triple=powerpcle-unknown-eabi \

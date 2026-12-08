@@ -448,7 +448,7 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // GCC compatibility: NXP GCC 4.9.4 defines both macros for -mvle.
   // An MPC5748G configuration is VLE and has no classic floating-point
   // registers (AN4802 Rev. 0, Table 3). Its endianness is not recorded in
-  // reference/MPC5748G.md, so neither endian macro is defined.
+  // reference/chips/MPC5748G/MPC5748G.md, so neither endian macro is defined.
   // Implements: IRS055
   // Implements: IRS056
   if (HasVLE) {
@@ -456,7 +456,7 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
     Builder.defineMacro("__PPCVLE__");
   }
   // Endianness of these two configurations is not recorded in
-  // reference/MPC5748G.md, so neither endian macro is defined.
+  // reference/chips/MPC5748G/MPC5748G.md, so neither endian macro is defined.
   // Implements: IRS055
   // Implements: IRS056
   if (CPU == "e200z4204n3" || CPU == "e200z210n3") {
@@ -615,7 +615,11 @@ e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
                          StringRef CPU, const llvm::StringMap<bool> &Defaults,
                          const std::vector<std::string> &FeaturesVec) {
   StringRef Canon = llvm::PPC::normalizeCPUName(CPU);
-  if (Canon != "e200z4251n3" && Canon != "e200z425n3")
+  // e200z446n3 executes Book E and, with -mvle, VLE (e200z4RM Rev. 0).
+  // The MPC5744P and MPC5743R cores are VLE only.
+  bool VLEOptional = Canon == "e200z446n3";
+  bool VLEOnly = Canon == "e200z4251n3" || Canon == "e200z425n3";
+  if (!VLEOptional && !VLEOnly)
     return true;
   CPU = Canon;
   // The core has 32-bit general-purpose registers only.
@@ -628,9 +632,11 @@ e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
   for (const std::string &Feature : FeaturesVec) {
     StringRef Name = StringRef(Feature).drop_front();
     bool Enables = Feature[0] == '+';
+    bool OptionalVLE = VLEOptional && Name == "vle";
     bool Contradicts = Enables ? !Defaults.lookup(Name) &&
-                                     !llvm::is_contained(CodeGenChoices, Name)
-                               : Name == "vle";
+                                     !llvm::is_contained(CodeGenChoices, Name) &&
+                                     !OptionalVLE
+                               : VLEOnly && Name == "vle";
     if (Contradicts) {
       Diags.Report(diag::err_opt_not_valid_with_opt)
           << ((Enables ? "-m" : "-mno-") + Name).str()

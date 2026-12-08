@@ -38,6 +38,7 @@
 #include "Targets/VE.h"
 #include "Targets/WebAssembly.h"
 #include "Targets/X86.h"
+#include "llvm/TargetParser/PPCTargetParser.h"
 #include "Targets/XCore.h"
 #include "Targets/Xtensa.h"
 #include "clang/Basic/Diagnostic.h"
@@ -858,6 +859,13 @@ TargetInfo *TargetInfo::CreateTargetInfo(DiagnosticsEngine &Diags,
 
   // Set the target CPU if specified.
   if (!Opts->CPU.empty() && !Target->setCPU(Opts->CPU)) {
+    if (const llvm::PPC::E200AmbiguousCPU *Ambiguous =
+            llvm::PPC::ambiguousE200CPU(Opts->CPU)) {
+      Diags.Report(diag::err_target_ambiguous_cpu) << Opts->CPU;
+      Diags.Report(diag::note_target_ambiguous_cpu) << Ambiguous->What;
+      Diags.Report(diag::note_target_ambiguous_cpu) << Ambiguous->Variants;
+      return nullptr;
+    }
     Diags.Report(diag::err_target_unknown_cpu) << Opts->CPU;
     SmallVector<StringRef, 32> ValidList;
     Target->fillValidCPUList(ValidList);

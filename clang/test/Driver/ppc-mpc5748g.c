@@ -20,9 +20,9 @@
 // Z210: "-target-cpu" "e200z210n3"
 // Z210: "-mfloat-abi" "soft"
 
-// RUN: %clang -target powerpc-unknown-eabi -mcpu=e200z4 -### %s 2>&1 \
+// RUN: %clang -target powerpc-unknown-eabi -mcpu=e200z446n3 -### %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=BASE
-// BASE: "-target-cpu" "e200z4"
+// BASE: "-target-cpu" "e200z446n3"
 // BASE-NOT: e200z4204n3
 
 // RUN: not %clang -target powerpc-unknown-eabi -mcpu=e200z210n3 -mhard-float \

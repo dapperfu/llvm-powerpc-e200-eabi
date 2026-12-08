@@ -3,7 +3,7 @@
 ## and e_b can need.
 
 # RUN: llvm-mc -triple=powerpc -show-encoding %s | FileCheck %s
-# RUN: llvm-mc -triple=powerpc -mcpu=e200z4 -mattr=+vle -show-encoding \
+# RUN: llvm-mc -triple=powerpc -mcpu=e200z446n3 -mattr=+vle -show-encoding \
 # RUN:   --defsym=VLE=1 %s | FileCheck %s --check-prefix=VLE
 
 .ifndef VLE

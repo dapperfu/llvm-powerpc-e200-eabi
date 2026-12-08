@@ -64,6 +64,12 @@ StringRef normalizeCPUName(StringRef CPUName) {
       // Implements: IRS047
       // Implements: SRS180
       .Case("mpc5743r", "e200z425n3")
+      // MPC5566RM, Rev. 2, Table 1-1: the core is the e200z6 with VLE.
+      // That is e200z6vle, not the Rev. 0 e200z6 model. MPC5674F is the
+      // e200z760 (AN4341; e200z760RM cover). The device name is not a
+      // second feature list.
+      .Case("mpc5566", "e200z6vle")
+      .Case("mpc5674f", "e200z760")
       // mpc5748g is not a processor. The MPC5748G configurations are
       // e200z4204n3 and e200z210n3 (AN4802 Rev. 0, Table 2).
       // Implements: SRS207
@@ -98,6 +104,34 @@ StringRef exactE200z760Spelling(StringRef CPU) {
   if (CPU == "e200z760n3")
     return "e200z760";
   return CPU;
+}
+
+const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
+  // Whole-string match. e200z446n3, e200z759n3 and e200z760 are processors
+  // and are not in this table. e200z4RM Rev. 0 supports e200z446n3. The
+  // e200z7 manuals in this tree are e200z759n3CRM and e200z760RM. MPC5777C
+  // and MPC5777M are different parts; the M data sheet names more than one
+  // application-core architecture.
+  static const E200AmbiguousCPU Table[] = {
+      {"e200z4", "specify an exact supported e200z4 processor variant",
+       "supported variants: e200z4204n3, e200z4251n3, e200z4256n3, "
+       "e200z425n3, e200z446n3, e200z448n3"},
+      {"e200z7", "specify an exact supported e200z7 processor variant",
+       "supported variants: e200z759n3, e200z760"},
+      {"e200z759", "the exact name is e200z759n3",
+       "supported variants: e200z759n3"},
+      {"mpc5777", "MPC5777C and MPC5777M are different parts",
+       "supported variants: mpc5777c (application cores are e200z759n3); "
+       "mpc5777m does not name one instruction set"},
+      {"mpc5777m",
+       "MPC5777M has more than one application-core architecture",
+       "supported variants: none; the data sheet names e200z7, e200z4, and "
+       "e200z0 cores"},
+  };
+  for (const E200AmbiguousCPU &Row : Table)
+    if (Row.Name == CPU)
+      return &Row;
+  return nullptr;
 }
 
 void fillValidCPUList(SmallVectorImpl<StringRef> &Values) {
