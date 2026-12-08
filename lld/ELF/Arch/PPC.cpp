@@ -396,9 +396,27 @@ void PPC::scanSectionImpl(InputSectionBase &sec, Relocs<RelTy> rels,
       rs.processR_PC(type, offset, addend, sym);
       continue;
 
-    // Small data relocations (PowerPC EABI Table 4-2, VLEPIM Rev. 1, Table
-    // 2-4). relocate() subtracts the base of the symbol's area.
+    // Small data and SPE relocations (PowerPC EABI Table 4-2; Power
+    // Architecture 32-bit ABI Supplement 1.0 Embedded, 4.13.5). relocate()
+    // applies the document's field and base formulas.
     case R_PPC_EMB_SDA21:
+    case R_PPC_EMB_SDA2REL:
+    case R_PPC_EMB_RELSDA:
+    case R_PPC_EMB_SPE_DOUBLE:
+    case R_PPC_EMB_SPE_WORD:
+    case R_PPC_EMB_SPE_HALF:
+    case R_PPC_EMB_SPE_DOUBLE_SDAREL:
+    case R_PPC_EMB_SPE_WORD_SDAREL:
+    case R_PPC_EMB_SPE_HALF_SDAREL:
+    case R_PPC_EMB_SPE_DOUBLE_SDA2REL:
+    case R_PPC_EMB_SPE_WORD_SDA2REL:
+    case R_PPC_EMB_SPE_HALF_SDA2REL:
+    case R_PPC_EMB_SPE_DOUBLE_SDA0REL:
+    case R_PPC_EMB_SPE_WORD_SDA0REL:
+    case R_PPC_EMB_SPE_HALF_SDA0REL:
+    case R_PPC_EMB_SPE_DOUBLE_SDA:
+    case R_PPC_EMB_SPE_WORD_SDA:
+    case R_PPC_EMB_SPE_HALF_SDA:
     case R_PPC_VLE_SDA21:
     case R_PPC_VLE_SDA21_LO:
     case R_PPC_VLE_SDAREL_LO16A:
@@ -415,6 +433,29 @@ void PPC::scanSectionImpl(InputSectionBase &sec, Relocs<RelTy> rels,
       }
       expr = R_ABS;
       break;
+
+    // Negative and section-relative EMB forms (same ABI table).
+    case R_PPC_EMB_NADDR32:
+    case R_PPC_EMB_NADDR16:
+    case R_PPC_EMB_NADDR16_LO:
+    case R_PPC_EMB_NADDR16_HI:
+    case R_PPC_EMB_NADDR16_HA:
+    case R_PPC_EMB_RELSEC16:
+    case R_PPC_EMB_RELST_LO:
+    case R_PPC_EMB_RELST_HI:
+    case R_PPC_EMB_RELST_HA:
+      expr = R_ABS;
+      break;
+
+    // SDAI16 / SDA2I16 allocate a linker pointer slot; MRKREF and BIT_FLD
+    // need field descriptors the in-tree manuals do not expand for LLD.
+    case R_PPC_EMB_SDAI16:
+    case R_PPC_EMB_SDA2I16:
+    case R_PPC_EMB_MRKREF:
+    case R_PPC_EMB_BIT_FLD:
+      Err(ctx) << getErrorLoc(ctx, sec.content().data() + offset)
+               << "relocation " << type << " is not supported";
+      continue;
 
     // GOT-generating relocation:
     case R_PPC_GOT16:
@@ -541,6 +582,64 @@ getSmallDataBase(Ctx &ctx, uint8_t *loc, const Relocation &rel) {
   if (reg == 0)
     return std::pair(0u, uint64_t(0));
   return std::pair(reg, getPPC32SmallDataSection(ctx, reg)->addr + 0x8000);
+}
+
+// mid5: PowerPC bits 16-20 (Power Architecture 32-bit ABI Supplement 1.0
+// Embedded, 4.13.2). Used by R_PPC_EMB_SPE_* load/store displacements.
+static void writeMid5(Ctx &ctx, uint8_t *loc, uint32_t field) {
+  write32(ctx, loc, (read32(ctx, loc) & ~0x0000F800u) | ((field & 0x1Fu) << 11));
+}
+
+// mid10: PowerPC bits 11-20. Y is the high 5 bits; the scaled offset is the
+// low 5 bits (same document, 4.13.2 and R_PPC_EMB_SPE_*_SDA).
+static void writeMid10(Ctx &ctx, uint8_t *loc, unsigned reg, uint32_t field) {
+  write32(ctx, loc,
+          (read32(ctx, loc) & ~0x001FF800u) | ((reg & 0x1Fu) << 16) |
+              ((field & 0x1Fu) << 11));
+}
+
+// Shift for R_PPC_EMB_SPE_{DOUBLE,WORD,HALF}* (>> 3, >> 2, >> 1).
+static unsigned speScaleShift(RelType type) {
+  switch (type) {
+  case R_PPC_EMB_SPE_DOUBLE:
+  case R_PPC_EMB_SPE_DOUBLE_SDAREL:
+  case R_PPC_EMB_SPE_DOUBLE_SDA2REL:
+  case R_PPC_EMB_SPE_DOUBLE_SDA0REL:
+  case R_PPC_EMB_SPE_DOUBLE_SDA:
+    return 3;
+  case R_PPC_EMB_SPE_WORD:
+  case R_PPC_EMB_SPE_WORD_SDAREL:
+  case R_PPC_EMB_SPE_WORD_SDA2REL:
+  case R_PPC_EMB_SPE_WORD_SDA0REL:
+  case R_PPC_EMB_SPE_WORD_SDA:
+    return 2;
+  case R_PPC_EMB_SPE_HALF:
+  case R_PPC_EMB_SPE_HALF_SDAREL:
+  case R_PPC_EMB_SPE_HALF_SDA2REL:
+  case R_PPC_EMB_SPE_HALF_SDA0REL:
+  case R_PPC_EMB_SPE_HALF_SDA:
+    return 1;
+  default:
+    llvm_unreachable("not an SPE scale relocation");
+  }
+}
+
+static uint64_t getFixedSdaBase(Ctx &ctx, unsigned reg) {
+  if (reg == 0)
+    return 0;
+  if (reg == 13 && ctx.sym.ppc32SdaBase)
+    return ctx.sym.ppc32SdaBase->getVA(ctx);
+  if (reg == 2 && ctx.sym.ppc32Sda2Base)
+    return ctx.sym.ppc32Sda2Base->getVA(ctx);
+  if (OutputSection *sec = getPPC32SmallDataSection(ctx, reg))
+    return sec->addr + 0x8000;
+  return 0;
+}
+
+static const OutputSection *getSymOutputSection(const Symbol &sym) {
+  if (auto *d = dyn_cast<Defined>(&sym); d && d->section)
+    return d->section->getOutputSection();
+  return nullptr;
 }
 
 // Implements: SRS116
@@ -719,6 +818,126 @@ void PPC::relocate(uint8_t *loc, const Relocation &rel, uint64_t val) const {
       writeSplit16a(ctx, loc, field);
     else
       writeSplit16d(ctx, loc, field);
+    break;
+  }
+  // S + A - _SDA2_BASE_ in a half16 field (ABI Supplement 1.0 Embedded,
+  // R_PPC_EMB_SDA2REL).
+  case R_PPC_EMB_SDA2REL: {
+    const OutputSection *osec = getSymOutputSection(*rel.sym);
+    unsigned reg = osec ? getSmallDataRegister(osec->name) : ~0u;
+    if (reg != 2) {
+      Err(ctx) << getErrorLoc(ctx, loc) << "relocation " << rel.type
+               << " against " << rel.sym
+               << ", which is not in a .sdata2/.sbss2 section";
+      break;
+    }
+    int64_t offset = val - getFixedSdaBase(ctx, 2);
+    checkInt(ctx, loc, offset, 16, rel);
+    write16(ctx, loc, offset);
+    break;
+  }
+  // X + A in a half16 field: offset from the symbol's small-data base
+  // (R_PPC_EMB_RELSDA).
+  case R_PPC_EMB_RELSDA: {
+    auto area = getSmallDataBase(ctx, loc, rel);
+    if (!area)
+      break;
+    int64_t offset = val - area->second;
+    checkInt(ctx, loc, offset, 16, rel);
+    write16(ctx, loc, offset);
+    break;
+  }
+  // SPE mid5: (#lo(S + A [- base])) >> {3,2,1} (R_PPC_EMB_SPE_*).
+  case R_PPC_EMB_SPE_DOUBLE:
+  case R_PPC_EMB_SPE_WORD:
+  case R_PPC_EMB_SPE_HALF:
+  case R_PPC_EMB_SPE_DOUBLE_SDA0REL:
+  case R_PPC_EMB_SPE_WORD_SDA0REL:
+  case R_PPC_EMB_SPE_HALF_SDA0REL:
+  case R_PPC_EMB_SPE_DOUBLE_SDAREL:
+  case R_PPC_EMB_SPE_WORD_SDAREL:
+  case R_PPC_EMB_SPE_HALF_SDAREL:
+  case R_PPC_EMB_SPE_DOUBLE_SDA2REL:
+  case R_PPC_EMB_SPE_WORD_SDA2REL:
+  case R_PPC_EMB_SPE_HALF_SDA2REL: {
+    uint64_t disp = val;
+    if (rel.type == R_PPC_EMB_SPE_DOUBLE_SDAREL ||
+        rel.type == R_PPC_EMB_SPE_WORD_SDAREL ||
+        rel.type == R_PPC_EMB_SPE_HALF_SDAREL)
+      disp = val - getFixedSdaBase(ctx, 13);
+    else if (rel.type == R_PPC_EMB_SPE_DOUBLE_SDA2REL ||
+             rel.type == R_PPC_EMB_SPE_WORD_SDA2REL ||
+             rel.type == R_PPC_EMB_SPE_HALF_SDA2REL)
+      disp = val - getFixedSdaBase(ctx, 2);
+    unsigned shift = speScaleShift(rel.type);
+    uint32_t field = lo(disp) >> shift;
+    checkUInt(ctx, loc, field, 5, rel);
+    writeMid5(ctx, loc, field);
+    break;
+  }
+  // SPE mid10: Y || ((#lo(X + A)) >> scale) (R_PPC_EMB_SPE_*_SDA).
+  case R_PPC_EMB_SPE_DOUBLE_SDA:
+  case R_PPC_EMB_SPE_WORD_SDA:
+  case R_PPC_EMB_SPE_HALF_SDA: {
+    auto area = getSmallDataBase(ctx, loc, rel);
+    if (!area)
+      break;
+    unsigned shift = speScaleShift(rel.type);
+    uint32_t field = lo(val - area->second) >> shift;
+    checkUInt(ctx, loc, field, 5, rel);
+    writeMid10(ctx, loc, area->first, field);
+    break;
+  }
+  // A - S (R_PPC_EMB_NADDR*). val is S + A, so A - S ≡ 2 * A - val (mod 2^32).
+  case R_PPC_EMB_NADDR32:
+    write32(ctx, loc, uint32_t(2 * rel.addend) - uint32_t(val));
+    break;
+  case R_PPC_EMB_NADDR16: {
+    int64_t neg = int32_t(uint32_t(2 * rel.addend) - uint32_t(val));
+    checkInt(ctx, loc, neg, 16, rel);
+    write16(ctx, loc, neg);
+    break;
+  }
+  case R_PPC_EMB_NADDR16_LO:
+    write16(ctx, loc, lo(uint32_t(2 * rel.addend) - uint32_t(val)));
+    break;
+  case R_PPC_EMB_NADDR16_HI:
+    write16(ctx, loc, (uint32_t(2 * rel.addend) - uint32_t(val)) >> 16);
+    break;
+  case R_PPC_EMB_NADDR16_HA:
+    write16(ctx, loc, ha(uint32_t(2 * rel.addend) - uint32_t(val)));
+    break;
+  // V + A: offset of the symbol from the start of its output section
+  // (R_PPC_EMB_RELSEC16).
+  case R_PPC_EMB_RELSEC16: {
+    const OutputSection *osec = getSymOutputSection(*rel.sym);
+    if (!osec) {
+      Err(ctx) << getErrorLoc(ctx, loc) << "relocation " << rel.type
+               << " against " << rel.sym << " with no output section";
+      break;
+    }
+    int64_t offset = val - osec->addr;
+    checkInt(ctx, loc, offset, 16, rel);
+    write16(ctx, loc, offset);
+    break;
+  }
+  // W + A: start of the symbol's output section (R_PPC_EMB_RELST_*).
+  case R_PPC_EMB_RELST_LO:
+  case R_PPC_EMB_RELST_HI:
+  case R_PPC_EMB_RELST_HA: {
+    const OutputSection *osec = getSymOutputSection(*rel.sym);
+    if (!osec) {
+      Err(ctx) << getErrorLoc(ctx, loc) << "relocation " << rel.type
+               << " against " << rel.sym << " with no output section";
+      break;
+    }
+    uint64_t start = osec->addr + rel.addend;
+    if (rel.type == R_PPC_EMB_RELST_LO)
+      write16(ctx, loc, lo(start));
+    else if (rel.type == R_PPC_EMB_RELST_HI)
+      write16(ctx, loc, start >> 16);
+    else
+      write16(ctx, loc, ha(start));
     break;
   }
   case R_PPC_TLSGD:
