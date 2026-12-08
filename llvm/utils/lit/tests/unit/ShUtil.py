@@ -2,7 +2,8 @@
 
 import unittest
 
-from lit.ShUtil import Command, Pipeline, Seq, ShLexer, ShParser
+from lit.ShCommands import GlobItem
+from lit.ShUtil import Command, Pipeline, Seq, ShLexer, ShParseError, ShParser
 
 
 class TestShLexer(unittest.TestCase):
@@ -32,6 +33,17 @@ class TestShLexer(unittest.TestCase):
         self.assertEqual(self.lex('"expr \\$y = 11"'), ["expr $y = 11"])
         self.assertEqual(self.lex("'\\$y = 11'"), ["\\$y = 11"])
         self.assertEqual(self.lex("'expr \\$y = 11'"), ["expr \\$y = 11"])
+
+    def test_glob(self):
+        self.assertEqual(self.lex("*.txt"), [GlobItem("*.txt")])
+        self.assertNotEqual(GlobItem("*.txt"), GlobItem("*.c"))
+        self.assertNotEqual(GlobItem("*.txt"), "*.txt")
+
+    def test_errors(self):
+        for bad in ("'unterminated", '"unterminated', "a\\", '"a\\', '"\\'):
+            with self.assertRaises(ShParseError):
+                self.lex(bad)
+
 
 class TestShParse(unittest.TestCase):
     def parse(self, str):
@@ -79,6 +91,10 @@ class TestShParse(unittest.TestCase):
             Pipeline(
                 [Command(["a"], []), Command(["b"], []), Command(["c"], [])], False
             ),
+        )
+        self.assertNotEqual(
+            Pipeline([Command(["a"], [])], False, pipe_err=False),
+            Pipeline([Command(["a"], [])], False, pipe_err=True),
         )
 
     def test_list(self):
@@ -139,6 +155,11 @@ class TestShParse(unittest.TestCase):
                 Pipeline([Command(["b"], [])], False),
             ),
         )
+
+    def test_errors(self):
+        for bad in ("", "| a", "a |", "a >", "a > | b", "a &&"):
+            with self.assertRaises(ShParseError):
+                self.parse(bad)
 
 
 if __name__ == "__main__":
