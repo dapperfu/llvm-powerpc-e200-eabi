@@ -6,14 +6,14 @@
 - [x] Phase 0: full topology matrix for all 17 chips from `e200_references`; blockers; dedup inventory; lit baseline
 - [x] Rewrite `plans/e200-capability-matrix.md` from Phase 0; migrate citations off removed `reference/`
 - [x] Phase 1: exact ProcessorModels, aliases, ambiguity diagnostics, positive/negative tests; remove duplicates
-- [ ] Phase 2: Book E + VLE completeness, predicates, MC encode/decode tests
-- [ ] Phase 3: SPE/SPE2 from SPEPEM/core RMs; block unverified SPE2 opcodes
-- [ ] Phase 4: EFPU/EFPU2 lowering and ABI; no classic FPR substitution
-- [ ] Phase 5: per-CPU scheduling models only where manuals publish timing
-- [ ] Phase 6: embedded ABI validation and tests
-- [ ] Phase 7: ELF flags/fixups and LLD relocations with tests
-- [ ] Phase 8: close 17-chip support/alias/reject matrix
-- [ ] Phase 9: reference comments, traceability index, regression audit, remaining blockers
+- [x] Phase 2: Book E + VLE completeness, predicates, MC encode/decode tests
+- [x] Phase 3: SPE/SPE2 from SPEPEM/core RMs; block unverified SPE2 opcodes
+- [x] Phase 4: EFPU/EFPU2 lowering and ABI; no classic FPR substitution
+- [x] Phase 5: per-CPU scheduling models only where manuals publish timing
+- [x] Phase 6: embedded ABI validation and tests
+- [x] Phase 7: ELF flags/fixups and LLD relocations with tests
+- [x] Phase 8: close 17-chip support/alias/reject matrix
+- [x] Phase 9: reference comments, traceability index, regression audit, remaining blockers
 
 ## Decisions locked
 
