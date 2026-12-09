@@ -683,6 +683,11 @@ def SE_BCLRI : VLEForm_IM5_tied<0x30, "se_bclri $RX, $UI5", IIC_IntSimple>;
 // FIXME: Authoritative core reference required.
 def SE_BGENI : VLEForm_IM5<0x31, (outs vlegprc:$RX), (ins u5imm:$UI5),
                            "se_bgeni $RX, $UI5", IIC_IntSimple>;
+// se_bseti is the IM5 form 0x6400 with UI5 in bits 7:11 and RX in bits 12:15.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def SE_BSETI : VLEForm_IM5_tied<0x32, "se_bseti $RX, $UI5", IIC_IntSimple>;
 let Defs = [CR0] in
 def SE_BTSTI : VLEForm_IM5<0x33, (outs), (ins vlegprc:$RX, u5imm:$UI5),
