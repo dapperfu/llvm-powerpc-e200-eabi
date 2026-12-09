@@ -23,6 +23,13 @@ def PPCE200Z448Model : SchedMachineModel {
   // assumed to match.
   // FIXME: Authoritative core reference required.
   let IssueWidth = 2;
+  // Loads have 2-cycle latency: one load-to-use bubble.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 1.4, page 1-12
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Section 1.4 covers the e200z446n3; the e200z448n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   let LoadLatency = 2; // one load-to-use bubble
   let CompleteModel = 0;
 }
