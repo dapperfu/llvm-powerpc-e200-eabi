@@ -3363,6 +3363,38 @@ def E_STHU : VLEForm_D8<0x05, (outs ptr_rc_nor0:$ea_res),
                         (ins gprc:$RST, (vlememd8 $D8, $RA):$addr),
                         "e_sthu $RST, $addr", IIC_LdStSTU>,
              RegConstraint<"$RA = $ea_res">;
+// E_STWU is the 32-bit VLE instruction e_stwu.
+// VLEPEM lists opcode column 0x18000600 for e_stwu.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_stwu 0x18000600
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_stwu is the D8 form 0x18010600 with XO 0x06 in bits 16:23 and D8 in bits
 // 24:31.
 // Reference Part Number: e200z3coreRM
