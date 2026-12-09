@@ -190,9 +190,54 @@ def : ProcessorModel<"e200z4d", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext, FeatureGPR64File]>;
-// e200z448n3 of SPC564A80 (RM0029). Book E with per-page VLE, SPE 1.1,
-// EFPU2, 64-bit GPR file. FeatureVLE stays off; -mvle turns it on.
-// Schedule is PPCE200Z448Model (issue width and load-to-use bubble).
+// The e200z448n3 model is the core section 1.4.2 names for the File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// SPC564A80 and the SPC564A74. That section lists variable-length File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// encoding, thirty-two 64-bit registers, the signal-processing File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// extension, and single-precision floating point. It does not print File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// the tokens SPE 1.1 or EFPU2, and this comment leaves the model File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// line as it is. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// Requirements: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   allocation. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// References: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   STMicroelectronics: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     Document: RM0029 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     Revision: Doc ID 15177 Rev 8 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     Date: September 2013 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     Section: 1.4.2 e200z4 core File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     Page: 74/1740 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     PDF Page: 74 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     SPC564A74xx and SPC564A80xx devices have a high performance File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     e200z448n3 core, with variable-length encoding, thirty-two File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     64-bit general purpose registers, the signal processing File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//     extension APU, and single-precision floating point. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// Applicability: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   Chip: SPC564A80 and SPC564A74 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   Silicon: unavailable File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   Core: e200z448n3 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   Restrictions: FeatureVLE is not on this model line. The schedule File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   model was not rechecked against the manual. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// Errata: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   UNAVAILABLE. No SPC564A80 mask-set errata file is in File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   e200_references/chips/. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// Reference Assessment: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   SINGLE_PARTIAL File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// Verification: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   clang/test/Driver/ppc-e200-silicon-aliases.c checks the File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   spc564a80 alias. This commit did not run that test. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+// Functional Safety: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   Evidence: Device-to-core configuration traceability. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
+//   review is outstanding. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74
 def : ProcessorModel<"e200z448n3", PPCE200Z448Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
