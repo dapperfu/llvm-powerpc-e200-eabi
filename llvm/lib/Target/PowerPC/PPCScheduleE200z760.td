@@ -21,214 +21,218 @@
 // Table 4-1: two integer units, one of which multiplies and divides; one
 // load/store unit; one branch unit; scalar and vector floating point, which
 // do not issue in the same cycle; vector integer (SPE).
-// First of two integer execution units. Two units let most instructions File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// dual issue. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Location: Section 4.1, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// First of two integer execution units. Two units let most instructions
+// dual issue.
+// Reference Part Number: e200z760RM
+// Reference Location: Section 4.1, page 4-3
+// Reference Revision: Rev. 2, 06/2012
 def E200Z760_EU0 : FuncUnit;
-// Second integer execution unit. The model runs multiply and divide only File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// here. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Location: Section 4.1, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Engineering Note: The manual has one blocking divide unit but does not File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// say which unit multiplies; tying multiply to EU1 is a model choice. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// Second integer execution unit. The model runs multiply and divide only
+// here.
+// Reference Part Number: e200z760RM
+// Reference Location: Section 4.1, page 4-3
+// Engineering Note: The manual has one blocking divide unit but does not
+// say which unit multiplies; tying multiply to EU1 is a model choice.
 def E200Z760_EU1 : FuncUnit; // multiply and divide
-// The single load/store unit. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Location: Section 4.1, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// The single load/store unit.
+// Reference Part Number: e200z760RM
+// Reference Location: Section 4.1, page 4-3
+// Reference Revision: Rev. 2, 06/2012
 def E200Z760_LSU : FuncUnit;
-// Branch unit, with a 32-entry branch target buffer and a 3-entry return File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// stack. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Location: Section 4.1.3, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// Branch unit, with a 32-entry branch target buffer and a 3-entry return
+// stack.
+// Reference Part Number: e200z760RM
+// Reference Location: Section 4.1.3, page 4-3
+// Reference Revision: Rev. 2, 06/2012
 def E200Z760_BU  : FuncUnit;
-// One unit for scalar and vector EFPU floating point. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Location: Section 4.1, Table 4-1, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Engineering Note: Table 4-1 does not let scalar and vector float issue in File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// the same cycle, so the model shares one unit. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// One unit for scalar and vector EFPU floating point.
+// Reference Part Number: e200z760RM
+// Reference Location: Section 4.1, Table 4-1, page 4-3
+// Engineering Note: Table 4-1 does not let scalar and vector float issue in
+// the same cycle, so the model shares one unit.
 def E200Z760_FPU : FuncUnit;
-// Vector integer (SPE) unit. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Location: Section 4.2, page 4-4 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// Vector integer (SPE) unit.
+// Reference Part Number: e200z760RM
+// Reference Location: Section 4.2, page 4-4
+// Reference Revision: Rev. 2, 06/2012
 def E200Z760_SPE : FuncUnit;
 
 def PPCE200Z760Itineraries : ProcessorItineraries<
   [E200Z760_EU0, E200Z760_EU1, E200Z760_LSU, E200Z760_BU, E200Z760_FPU,
    E200Z760_SPE], [], [
   // Table 4-3: integer, compare, and CR logical are latency 1, throughput 1.
-  // Simple integer operations: latency 1, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Simple integer operations: latency 1, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_IntSimple,     [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
-  // Integer add, subtract and logical: latency 1, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Integer add, subtract and logical: latency 1, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_IntGeneral,    [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
-  // Integer compare: latency 1, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Integer compare: latency 1, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_IntCompare,    [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
-  // Integer rotate: latency 1, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Integer rotate: latency 1, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_IntRotate,     [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
-  // Integer shift: latency 1, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Integer shift: latency 1, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
-  // isel: latency 1, either integer unit. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-4, page 4-22 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // isel: latency 1, either integer unit.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-4, page 4-22
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1, 1]>,
-  // CR logical: latency 1, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // CR logical: latency 1, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
-  // mcrf: latency 1, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // mcrf: latency 1, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
-  // mtcrf, mtocrf and mcrxr share this class at latency 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // FIXME: Table 4-4 gives mtcrf latency 2; Table 4-3 gives mtcr latency 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Tables 4-3 and 4-4, pages 4-20 to 4-23 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // mtcrf, mtocrf and mcrxr share this class at latency 1.
+  // FIXME: Table 4-4 gives mtcrf latency 2; Table 4-3 gives mtcr latency 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Tables 4-3 and 4-4, pages 4-20 to 4-23
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
   // Section 4.2.1 and table 4-3: multiply result latency 3, throughput 1.
   // A record-form CR is latency 4. Record and non-record forms share this
   // class, which uses the result latency.
-  // Multiply: result latency 3, throughput 1. Record-form CR is ready at 4. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Multiply: result latency 3, throughput 1. Record-form CR is ready at 4.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_IntMulHW,      [InstrStage<1, [E200Z760_EU1]>],
                                  [3, 1, 1]>,
-  // Multiply: result latency 3, throughput 1. Record-form CR is ready at 4. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Multiply: result latency 3, throughput 1. Record-form CR is ready at 4.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_IntMulHWU,     [InstrStage<1, [E200Z760_EU1]>],
                                  [3, 1, 1]>,
-  // Multiply: result latency 3, throughput 1. Record-form CR is ready at 4. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Multiply: result latency 3, throughput 1. Record-form CR is ready at 4.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_IntMulLI,      [InstrStage<1, [E200Z760_EU1]>],
                                  [3, 1, 1]>,
-  // 64-bit multiply class. It copies the word multiply row. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: Table 4-4 lists no 64-bit multiply, so this entry File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // should not be reached on this core. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // 64-bit multiply class. It copies the word multiply row.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Engineering Note: Table 4-4 lists no 64-bit multiply, so this entry
+  // should not be reached on this core.
   InstrItinData<IIC_IntMulHD,      [InstrStage<1, [E200Z760_EU1]>],
                                  [3, 1, 1]>,
   // Section 4.2.1 and table 4-3: integer divide 4-15, blocking. The high
   // end is the stage length.
-  // divw and divwu: 4 to 15 cycles, blocking. The stage uses the worst case. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.2.1, page 4-4; Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: Using 15 for a data-dependent range is a model choice. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // divw and divwu: 4 to 15 cycles, blocking. The stage uses the worst case.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.1, page 4-4; Table 4-3, page 4-20
+  // Engineering Note: Using 15 for a data-dependent range is a model choice.
   InstrItinData<IIC_IntDivW,       [InstrStage<15, [E200Z760_EU1]>],
                                  [15, 1, 1]>,
-  // 64-bit divide class. It copies the word divide worst case. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: Table 4-4 lists no 64-bit divide, so this entry File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // should not be reached on this core. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // 64-bit divide class. It copies the word divide worst case.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Engineering Note: Table 4-4 lists no 64-bit divide, so this entry
+  // should not be reached on this core.
   InstrItinData<IIC_IntDivD,       [InstrStage<15, [E200Z760_EU1]>],
                                  [15, 1, 1]>,
   // Table 4-3: tw/twi latency 4 when the trap is taken.
-  // tw and twi: latency 4 when the trap is taken. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: No not-taken time is printed; the model uses 4 always. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // tw and twi: latency 4 when the trap is taken.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Engineering Note: No not-taken time is printed; the model uses 4 always.
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
                                  [4, 1, 1]>,
-  // td and tdi class. It copies the tw row. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: td and tdi are 64-bit traps that Table 4-4 does not File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // list for this core. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // td and tdi class. It copies the tw row.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Engineering Note: td and tdi are 64-bit traps that Table 4-4 does not
+  // list for this core.
   InstrItinData<IIC_IntTrapD,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
                                  [4, 1, 1]>,
   // Table 4-3: branch 6/4/1. The common path is 1. MispredictPenalty is the
   // worst case, 6.
-  // Branch: 6/4/1 cycles. Correct lookahead gives 1, which the model uses. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: The 6-cycle mispredict is in MispredictPenalty. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Branch: 6/4/1 cycles. Correct lookahead gives 1, which the model uses.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Engineering Note: The 6-cycle mispredict is in MispredictPenalty.
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z760_BU]>],
                                  [1, 1]>,
   // Section 4.2.2 and table 4-3: loads and stores latency 3, throughput 1.
   // Table 6-25 gives the same 3/1 for every ev load and ev store.
-  // Loads: latency 3, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.2.2, page 4-4; Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Loads: latency 3, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1]>,
-  // Algebraic halfword loads: latency 3, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Algebraic halfword loads: latency 3, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1]>,
-  // Load and reserve: latency 3, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Load and reserve: latency 3, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1]>,
-  // Loads with update: latency 3, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: The update result uses cycle 1; the manual gives no File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // separate timing for it. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Loads with update: latency 3, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22
+  // Engineering Note: The update result uses cycle 1; the manual gives no
+  // separate timing for it.
   InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1, 1]>,
-  // Indexed loads with update: latency 3, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: The update result uses cycle 1; the manual gives no File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // separate timing for it. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Indexed loads with update: latency 3, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22
+  // Engineering Note: The update result uses cycle 1; the manual gives no
+  // separate timing for it.
   InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1, 1]>,
-  // lhau: latency 3, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: The update result uses cycle 1; the manual gives no File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // separate timing for it. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // lhau: latency 3, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22
+  // Engineering Note: The update result uses cycle 1; the manual gives no
+  // separate timing for it.
   InstrItinData<IIC_LdStLHAU,      [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1, 1]>,
-  // lhaux: latency 3, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // Engineering Note: The update result uses cycle 1; the manual gives no File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
-  // separate timing for it. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // lhaux: latency 3, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22
+  // Engineering Note: The update result uses cycle 1; the manual gives no
+  // separate timing for it.
   InstrItinData<IIC_LdStLHAUX,     [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1, 1]>,
+  // Stores: latency 3, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_LdStStore,     [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z760_LSU]>],
