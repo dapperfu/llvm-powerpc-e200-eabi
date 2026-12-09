@@ -10,6 +10,86 @@
 //
 // PowerPC instruction formats
 
+// I is the base class of every 4-byte PowerPC instruction. It places the 6-bit
+// primary opcode in Inst{0...5} (bit 0 is the most significant bit), sets Size
+// to 4, carries the operand lists, assembly string and itinerary, and defines
+// the target-specific TSFlags bits 0 to 11. TSFlags bit 11, VLE, is set to 1
+// for the 32-bit e_ instructions of PPCInstrVLE.td and for PPCInstrLSP.td.
+// VLEI16 in PPCInstrVLE.td repeats this TSFlags layout for the 2-byte se_
+// instructions, which do not derive from I.
+// The TSFlags bits are LLVM bookkeeping. The VLE bit lets the assembler accept
+// the instruction in VLE mode (SRS035) and scales VLE branch displacements by 2
+// in the MC instruction analysis.
+//
+// Requirements:
+//   SRS029: The assembler, the disassembler, the instruction printer and the
+//   code generator SHALL take the encoding and syntax of each instruction from
+//   one shared definition. Every 4-byte instruction record derives from this
+//   class.
+//   SRS035: In VLE mode the assembler SHALL report an error for an instruction
+//   that has no VLE encoding and is not shared with VLE. The VLE bit feeds
+//   PPC::isAvailableInVLE. This class does not implement SRS035 by itself.
+//
+// References:
+//   NXP/Freescale:
+//     EREF 2.0, Rev. 0, 09/2011, document EREF_RM (Freescale Semiconductor).
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     PDF p. 316, printed p. 5-2. Section 5.1.1: instruction encodings use
+//     32-bit numbering, bit 0 most significant, bit 31 least significant.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=316
+//     EREF 2.0, Rev. 0, 09/2011, document EREF_RM (Freescale Semiconductor).
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     PDF p. 318, printed p. 5-4. Table 5-2, Instruction Field Descriptions:
+//     OPCD (0-5) is the primary opcode field; rA (11-15), rD (6-10), rS (6-10),
+//     Rc (31) and the other fields are listed with their bit positions.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=318
+//     VLEPEM, Rev. 0, 07/2007 (Freescale Semiconductor).
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     PDF p. 109, printed p. A-1. Appendix A.1-A.2: VLE instructions are 2 or 4
+//     bytes long and halfword-aligned; forms available in VLE or non-VLE mode
+//     are described in the EREF.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=109
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics).
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     PDF p. 134, printed p. 134. Section 4.1.2: instructions are 32 bits (one
+//     word) long and word-aligned; the VLE extension provides both 16- and
+//     32-bit instructions.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=134
+//     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics).
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     PDF p. 336, printed p. 336. Table 196, Instruction field descriptions:
+//     OPCD (0-5) primary opcode field; rA (11-15), rB (16-20), Rc (31), RS
+//     (6-10), rD (6-10), SH, SIMM, SPRN, TO, UIMM and XO with their bit
+//     positions.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=336
+//   EREF and RM0004 share Book E lineage; agreement is common lineage, not
+//   independent verification.
+//   SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 filename.
+//   Neither manufacturer defines TableGen classes, TSFlags or the PPC970
+//   dispatch fields.
+//
+// Applicability:
+//   All PowerPC instructions in LLVM, including Book E, SPE, VLE 32-bit and
+//   e200 instructions. The 2-byte se_ instructions use VLEI16 instead.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   DUAL_PARTIAL
+//   Both manuals give the 32-bit instruction length and the OPCD (0-5) field
+//   that Inst{0...5} encodes. The TSFlags bits are LLVM-only.
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//   llvm/test/MC/PowerPC/vle/vle-mode.s verifies SRS035 (Verifies line); not
+//   run here.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of the base instruction encoding record.
+//   Review: Independent review not performed.
 class I<bits<6> opcode, dag OOL, dag IOL, string asmstr, InstrItinClass itin>
         : Instruction {
   field bits<32> Inst;
