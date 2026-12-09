@@ -8718,6 +8718,38 @@ def EVSEL          : EVXForm_4<79, (outs sperc:$RT),
                                (ins sperc:$RA, sperc:$RB, crrc:$crD),
                                "evsel $RT, $RA, $RB, $crD", IIC_VecGeneral, []>;
 
+// EVSLWI is the SPE instruction evslwi.
+// SPEPEM Table B-1 lists extended opcode 550 for evslwi.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 326
+//     evslwi extended opcode 550
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evslwi.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 326 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evslwi is primary opcode 4 with extended opcode 0x226 in bits 21-31. UIMM is
 // in bits 16-20. e200z759n3CRM Table 6-8 gives the same encoding.
 // Reference Part Number: e200z4RM
