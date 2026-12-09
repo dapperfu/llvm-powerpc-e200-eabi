@@ -227,6 +227,63 @@ bool llvm::isPPCVLESizeReductionEnabled() { return EnableVLESizeReduction; }
 static bool isRX(Register Reg) { return PPC::VLEGPRCRegClass.contains(Reg); }
 
 /// Return true if the ARX and ARY fields can name \p Reg (GPR8-GPR23).
+/// Double Reference: true when Reg is in VLEAltGPRC, r8 through r23: the
+/// registers that the 4-bit ARX field of se_mtar and the ARY field of se_mfar
+/// encode (0000 = r8 ... 1111 = r23). reduceMove uses it to pick se_mtar or
+/// se_mfar.
+///
+/// Requirements:
+///   MISSING - No SRS requirement names the alternate-register range. SRS097
+///   (16-bit form when VLEPEM provides one with the same effect) is implemented
+///   by reduceBlock; this helper is part of that selection but carries no
+///   Implements: link.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM, Variable-Length Encoding (VLE) Programming Environments Manual,
+///     Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Appendix A, Table A-1 Instruction Fields, PDF p. 109, printed p. A-1:
+///     ARX (12:15) and ARY (8:11) specify an alternate GPR in the range
+///     GPR8-GPR23.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=109
+///     3 se_mtar, PDF p. 82, printed p. 3-50: arX specifies R8-R23, encoding
+///     0000 = R8 ... 1111 = R23.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=82
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     14 VLE instruction set, se_mtar, PDF p. 763, printed p. 763: arX
+///     specifies a GPR in the range R8-R23 (se_mfar arY on PDF p. 762, same
+///     range).
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=763
+///     SSS 2.1 has not admitted RM0004 or UM0438.
+///
+/// Applicability:
+///   VLE subtargets (e200z0, e200z2, e200z3, e200z4, e200z6, e200z7 families
+///   with VLE). The range is architectural, not core-specific.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_MATCH
+///   VLEPEM Table A-1 and se_mtar, and RM0004 se_mtar, give the same range
+///   r8-r23 as VLEAltGPRC (PPCRegisterInfo.td). RM0004 chapter 14 reprints the
+///   VLEPEM instruction pages (common lineage); the match is not independent
+///   verification.
+///
+/// Verification:
+///   The moves function in llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir
+///   checks se_mtar and se_mfar. Not run in this session; this commit ran only
+///   the comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Trace of the 16-bit selection rule to the VLE instruction pages
+///   of both manufacturers.
+///   Review: Independent review not performed.
 static bool isARX(Register Reg) {
   return PPC::VLEAltGPRCRegClass.contains(Reg);
 }
