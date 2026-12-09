@@ -199,6 +199,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 262
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
+  // lwarx: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z6_LSU]>],
