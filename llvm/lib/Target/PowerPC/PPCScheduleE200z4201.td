@@ -147,6 +147,13 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [1, 1, 1]>,
+  // mcrxr and mtcrf: modeled with 1-cycle latency.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-4, page 4-24
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Table 4-4 gives mcrxr 1 and mtcrf 2 on the e200z446n3.
+  // FIXME: mtcrf latency 2 is not modeled.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [1, 1, 1]>,
   // Table 14-5: multiply latency 2, throughput 1.
