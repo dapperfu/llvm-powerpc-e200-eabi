@@ -1875,6 +1875,7 @@ def FP8  : GP8<FP, "**FRAME POINTER**">;
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM base pointer. Not a Book E register. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
