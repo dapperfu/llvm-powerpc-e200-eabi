@@ -210,6 +210,63 @@ class PPCRegisterClassWithPriority<list<ValueType> regTypes, int alignment,
 // GPR-style register class with alternative orders for different ABIs
 // Merged PPCRegisterClassWithAltOrders into this class since it was only used
 // here. altOrder3 is the order for VLE code.
+// PPCGPRRegisterClass gives a GPR class three alternative allocation
+// orders. AltOrderSelect returns PPCSubtarget::getGPRAllocationOrderIdx():
+// 1 for 64-bit ELF, 2 for AIX, 3 (altOrder3) when the subtarget has VLE,
+// 0 (the default member order) otherwise. GPRC, GPRC_NOR0, G8RC and
+// G8RC_NOX0 use it. The selection does not test optsize or minsize.
+//
+// Requirements:
+//   SRS098 (Register preference for 16-bit forms), already linked by the
+//   Implements line below. This comment does not change that link.
+//   Scope difference recorded as DRD-PPCREGISTERCLASSES-TD-001: SRS098
+//   applies when optimising for size; the code selects altOrder3 for
+//   every VLE subtarget.
+//
+// References:
+//   NXP/Freescale: VLEPEM, Rev. 0, 07/2007, Freescale Semiconductor
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     Section 2.2.1 Overview, page 2-3, PDF p. 23
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=23
+//   NXP/Freescale: EREF 2.0, Rev. 0, 09/2011, Freescale Semiconductor
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     Section 3.3.1 General-Purpose Registers (GPRs), page 3-14, PDF p. 70
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=70
+//   STMicroelectronics: UM0438, Rev 1, July 2007
+//     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+//     Section 3 Instruction set, page 20, PDF p. 20
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
+//   STMicroelectronics: RM0004, DocID13694 Rev 2, May 2015
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     Section 3.3.1 General purpose registers (GPRs), page 56, PDF p. 56
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=56
+//   VLEPEM 2.2.1 and UM0438 3 both state that most 16-bit VLE
+//   instructions address only GPR0-GPR7 and GPR24-GPR31. EREF 3.3.1 and
+//   RM0004 3.3.1 define the 32 GPRs. No page defines allocation orders.
+//   SSS 2.1 has not admitted RM0004 or UM0438 (execution plan, Conflicts).
+//
+// Applicability:
+//   Every VLE subtarget (e200z0 through e200z7 cores with +vle), 32-bit
+//   EABI. 64-bit ELF and AIX take precedence in the selector; no e200
+//   target is either.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   DUAL_PARTIAL - Both manufacturers state the same 16-bit GPR subset that
+//   motivates altOrder3. Neither defines the LLVM allocation order or the
+//   selector index, which are implementation-derived.
+//
+// Verification:
+//   llvm/test/CodeGen/PowerPC/vle/regalloc-hints.ll has a NOHINT run
+//   (-ppc-vle-regalloc-hints=false) that observes the VLE order. It has no
+//   Verifies: SRS098 line. Not run in this commit. Verification gap.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 // Implements: SRS098
 class PPCGPRRegisterClass<list<ValueType> regTypes, int alignment, dag regList,
                           dag altOrder1, dag altOrder2, dag altOrder3>
