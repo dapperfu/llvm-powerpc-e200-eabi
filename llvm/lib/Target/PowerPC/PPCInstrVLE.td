@@ -4701,6 +4701,38 @@ def E_CMPL16I : VLEForm_I16A<0x15, (outs), (ins gprc:$RA, vleu16imm16d:$IMM),
 // FIXME: Authoritative core reference required.
 def E_CMPH16I : VLEForm_I16A<0x16, (outs), (ins gprc:$RA, vles16imm16d:$IMM),
                              "e_cmph16i $RA, $IMM", IIC_IntCompare>;
+// E_CMPHL16I is the 32-bit VLE instruction e_cmphl16i.
+// VLEPEM lists opcode column 0x7000B800 for e_cmphl16i.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 117
+//     e_cmphl16i 0x7000B800
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_cmphl16i is the I16A form 0x7000B800 with XO 0x17 in bits 16:20. The 16-bit
 // immediate is split: bits 0:4 in 6:10 and bits 5:15 in 21:31.
 // Reference Part Number: e200z3coreRM
