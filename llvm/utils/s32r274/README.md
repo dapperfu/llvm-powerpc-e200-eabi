@@ -93,6 +93,49 @@ Functional Safety:
 
 ```
 S32R274 Core_2   -mcpu=e200z7260n3
+```
+
+The Core_2 line names e200z7260n3. The S32R274 Reference Manual,
+Rev. 4, is the file on disk and does not open. The line was not
+changed.
+
+Requirements:
+  MISSING - Derived device-specific requirement requires formal
+  allocation.
+
+References:
+  Publisher not read from the file:
+    chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf
+    Document: S32R274 Series Reference Manual
+    Revision: Rev. 4
+    Date: unavailable
+    Section: unavailable
+    Page: unavailable
+    PDF Page: unavailable
+    pdfinfo reports a missing trailer. No page was read.
+
+Applicability:
+  Chip: S32R274
+  Silicon: unavailable
+  Core: e200z7260n3, as written on the line above
+  Restrictions: The core name and mapping token stay as written.
+
+Errata:
+  UNAVAILABLE. No mask-set errata file was opened.
+
+Reference Assessment:
+  SOURCE_MISSING
+
+Verification:
+  The line was not changed. This commit did not run a test.
+
+Functional Safety:
+  Objective: ASIL-D / SIL 4 tool qualification support.
+  Evidence: Device-to-core configuration traceability.
+  Review: AI-assisted reference check only. Independent human
+  review is outstanding.
+
+```
 S32R372 Core_0   -mcpu=e200z7260n3
 S32R372 Core_1   -mcpu=e200z7260n3
 ```
