@@ -565,7 +565,7 @@ EVDIFF2HISA	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	3198	evdiff2hisa	SPE2	blocke
 EVDIFF2HISAAW	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	3236	evdiff2hisaaw	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVDIVS	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	3273	evdivs	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVDIVU	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	3310	evdivu	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
-EVDIVWSF	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	509		SPE2		not yet read
+EVDIVWSF	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	3347	evdivwsf	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVDIVWUF	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	513		SPE2		not yet read
 EVDLVEB	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	517		SPE2		not yet read
 EVDLVEH	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	521		SPE2		not yet read
