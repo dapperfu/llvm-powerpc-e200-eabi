@@ -91,6 +91,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
+  // isel: latency 1, either integer unit. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 155
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 155
+  // Reference Location: Section 4.7, Table 4-4, page 4-22 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 155
+  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 155
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1, 1]>,
   InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
