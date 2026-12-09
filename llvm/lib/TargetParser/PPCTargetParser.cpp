@@ -606,7 +606,53 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
       //   review is outstanding. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
       .Case("mpc5565", "e200z6vle")
-      // SPC564A80 is one e200z448n3 (RM0029).
+      // The name spc564a80 selects the compiler model e200z448n3. The File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // manual's core section gives the SPC564A80 that exact core. An File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // earlier overview also calls the host processor an e200z4. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // Requirements: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   allocation. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // References: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   STMicroelectronics: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     Document: RM0029 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     Revision: Doc ID 15177 Rev 8 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     Date: September 2013 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     Section: 1.4.2 e200z4 core File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     Page: 74/1740 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     PDF Page: 74 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     SPC564A74xx and SPC564A80xx devices have an e200z448n3 core. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     Section: 1.1 The SPC564A74xx, SPC564A80xx Microcontroller Family File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     Page: 67/1740 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     PDF Page: 67 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //     The host processor is called an e200z4 on that page. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // Applicability: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   Chip: SPC564A80 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   Silicon: unavailable File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   Core: e200z448n3 File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   Restrictions: Section 1.4.2 also names the SPC564A74xx. This File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   alias is only spc564a80. The cited pages do not name a File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   silicon mask. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // Errata: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   UNAVAILABLE. No SPC564A80 mask-set errata file is in File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   e200_references/chips/. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // Reference Assessment: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   SINGLE_VERIFIED File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // Verification: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   This commit did not run that test. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      // Functional Safety: File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
+      //   review is outstanding. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
       .Case("spc564a80", "e200z448n3")
       // Reference:
       //   Document: MPC5644A Microcontroller Reference Manual
