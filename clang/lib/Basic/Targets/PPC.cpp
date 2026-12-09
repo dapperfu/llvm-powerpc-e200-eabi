@@ -1806,6 +1806,47 @@ ParsedTargetAttr PPCTargetInfo::parseTargetAttr(StringRef Features) const {
   return Ret;
 }
 
+/// Double Reference: Accepts pcrel and prefixed in addition to the TargetParser
+/// feature names.
+///
+/// Requirements:
+///   N/A - Internal Clang implementation detail. No reqs/ UID covers it.
+///
+/// References:
+///   NXP/Freescale:
+///     EREF 2.0, A Programmer's Reference Manual for Freescale Power
+///     Architecture Processors, Rev. 0, 09/2011 (Freescale Semiconductor).
+///     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+///     Section 1.1.5.3.1, Table 1-2 PowerISA category acronyms, PDF p. 42,
+///     printed p. 1-7. Category names. Closest section; the page does not
+///     define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=42
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Sections 2.1.1 Auxiliary processing units and 2.2 Instruction set, PDF
+///     p. 34, printed p. 34. APU names. Closest section; the page does not
+///     define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=34
+///
+/// Applicability:
+///   Clang front end, all PowerPC targets.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///   Feature spellings are LLVM names that neither page defines.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang implementation detail.
+///   Review: Independent review not performed.
 bool PPCTargetInfo::isValidFeatureName(StringRef Name) const {
   // we have some target features that are spelled differently on the command
   // line versus what's in PPC.td. We need to continue accepting them.
