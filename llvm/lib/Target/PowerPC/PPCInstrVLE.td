@@ -356,11 +356,38 @@ def SE_RFCI : VLEForm_C<0x0009, "se_rfci", IIC_SprRFI>;
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_RFDI : VLEForm_C<0x000A, "se_rfdi", IIC_SprRFI>;
-// se_rfmci returns from a machine check interrupt: MSR gets MCSRR1 and the PC
-// gets MCSRR0. It is the C-form word 0x000B.
-// Reference Part Number: e200z4RM
-// Reference Location: Section 3.12, page 3-11
-// Reference Revision: Rev. 0, 10/2009
+// SE_RFMCI is the 16-bit VLE C-form instruction se_rfmci.
+// VLEPEM Table B-3 lists C 000B as se_rfmci.
+// The definition places that word in bits 0 through 15. The LK variants are not this row.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table B-3
+//     PDF p. 141
+//     C 000B se_rfmci Return From Machine Check Interrupt
+//
+// Applicability:
+//   VLE 16-bit C form. Core availability is not restated on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-3 on PDF p. 141 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_RFMCI : VLEForm_C<0x000B, "se_rfmci", IIC_SprRFI>;
 }
 
