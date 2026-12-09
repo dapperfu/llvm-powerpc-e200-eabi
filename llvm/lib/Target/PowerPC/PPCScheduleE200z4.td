@@ -294,6 +294,14 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
   InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z4_LSU]>],
                                  [1, 1, 1, 1]>,
+  // stbux, sthux, stwux: modeled with 1-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // Reference Location: Section 4.9, Table 4-4, page 4-25 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // Engineering Note: Table 4-4 gives 2 for stbux, sthux and stwux on the File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // FIXME: Store-with-update latency 2 is not modeled. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
   InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z4_LSU]>],
                                  [1, 1, 1, 1]>,
   InstrItinData<IIC_LdStLMW,       [InstrStage<16, [E200Z4_LSU]>],
