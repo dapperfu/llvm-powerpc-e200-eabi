@@ -288,6 +288,60 @@ static bool isARX(Register Reg) {
   return PPC::VLEAltGPRCRegClass.contains(Reg);
 }
 
+/// Double Reference: true when MO is a register operand in VLEGPRC, r0-r7 or
+/// r24-r31: the registers the 4-bit RX, RY and RZ fields encode (0000 = r0 ...
+/// 0111 = r7, 1000 = r24 ... 1111 = r31). A non-register operand gives false.
+/// Every 16-bit replacement in this file requires its register operands to pass
+/// this test (or isARX for se_mtar and se_mfar). The overload isRX(Register)
+/// above is the same test on a register number; PPC::ZERO is not in VLEGPRC, so
+/// the literal-zero base of a D-form access never passes.
+///
+/// Requirements:
+///   MISSING - No SRS requirement names the RX/RY/RZ register range. It is part
+///   of the SRS097 selection rule implemented by reduceBlock; this helper
+///   carries no Implements: link.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM, Variable-Length Encoding (VLE) Programming Environments Manual,
+///     Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Appendix A, Table A-1 Instruction Fields, PDF p. 110, printed p. A-2: RX
+///     (12:15), RY (8:11) and RZ (8:11) specify a GPR in the ranges GPR0-GPR7
+///     or GPR24-GPR31.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=110
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     12.1 Overview, PDF p. 701, printed p. 701: VLE instructions using the
+///     16-bit formats are limited to addressing GPR0-GPR7 and GPR24-GPR31 in
+///     most instructions.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=701
+///     SSS 2.1 has not admitted RM0004 or UM0438.
+///
+/// Applicability:
+///   VLE subtargets. The range is architectural, not core-specific.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_MATCH
+///   VLEPEM Table A-1 and RM0004 12.1 give the range r0-r7, r24-r31, which is
+///   VLEGPRC in PPCRegisterInfo.td. RM0004 states the limit in prose and has no
+///   field table; VLEPEM 2.2.1 (PDF p. 23) has the same prose (common lineage).
+///
+/// Verification:
+///   llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir checks both registers
+///   that fit and registers that do not (for example r8-r23 stay 32-bit). Not
+///   run in this session; this commit ran only the comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Trace of the 16-bit selection rule to the VLE instruction pages
+///   of both manufacturers.
+///   Review: Independent review not performed.
 static bool isRX(const MachineOperand &MO) {
   return MO.isReg() && isRX(MO.getReg());
 }
