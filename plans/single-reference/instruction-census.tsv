@@ -155,7 +155,7 @@ SE_B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3508	se_b	VLE	implemented and verifi
 SE_BC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3541	se_bc	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_BL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3579	se_bl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 E_ROTRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6639		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
-E_CLRRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1899		VLE		not yet read
+E_CLRRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6668		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
 E_EXTLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1901		VLE		not yet read
 E_EXTRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1903		VLE		not yet read
 E_INSLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1905		VLE		not yet read
