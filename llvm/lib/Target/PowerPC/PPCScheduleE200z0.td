@@ -105,6 +105,13 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // unit occupancy. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
   InstrItinData<IIC_IntMulHW,      [InstrStage<4, [E200Z0_IU]>],
                                  [4, 1, 1]>,
+  // Multiplies take 1 to 4 cycles depending on the data, and File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+  // they block other instructions while they run. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+  // Reference Location: Table 4-2, page 4-19; Section 4.2.1, page 4-5 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+  // Engineering Note: LLVM uses the 4-cycle worst case for latency and File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+  // unit occupancy. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
   InstrItinData<IIC_IntMulHWU,     [InstrStage<4, [E200Z0_IU]>],
                                  [4, 1, 1]>,
   InstrItinData<IIC_IntMulLI,      [InstrStage<4, [E200Z0_IU]>],
