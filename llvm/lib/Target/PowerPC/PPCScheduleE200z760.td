@@ -402,6 +402,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_FPCompare,     [InstrStage<1, [E200Z760_FPU]>],
                                  [4, 1, 1]>,
+  // EFPU multiply-accumulate: latency 4, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.3, pages 4-4 and 4-5
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_FPFused,       [InstrStage<1, [E200Z760_FPU]>],
                                  [4, 1, 1, 1]>,
   InstrItinData<IIC_FPDivS,        [InstrStage<9, [E200Z760_FPU]>],
