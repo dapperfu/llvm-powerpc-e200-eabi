@@ -4650,6 +4650,7 @@ def vlecr0bitrc : RegisterOperand<VLECR0BITRC> {
 // Applicability: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Assembler matcher for the alternate VLE set. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 // File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   NOT_ASSESSED File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 // File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
