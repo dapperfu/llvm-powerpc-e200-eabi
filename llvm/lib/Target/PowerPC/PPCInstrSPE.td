@@ -2005,6 +2005,11 @@ def EVSEL          : EVXForm_4<79, (outs sperc:$RT),
 // Reference Revision: Rev. 0, 10/2009
 def EVSLWI         : EVXForm_1<550, (outs sperc:$RT), (ins sperc:$RA, u5imm:$RB),
                                "evslwi $RT, $RA, $RB", IIC_VecGeneral, []>;
+// evslw is primary opcode 4 with extended opcode 0x224 in bits 21-31.
+// e200z759n3CRM Table 6-8 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-208
+// Reference Revision: Rev. 0, 10/2009
 def EVSLW          : EVXForm_1<548, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evslw $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
