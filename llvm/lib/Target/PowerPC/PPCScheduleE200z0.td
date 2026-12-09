@@ -305,6 +305,12 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Engineering Note: the 1-cycle entry is a placeholder. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 60
   InstrItinData<IIC_SprMFTB,       [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
+  // Most mtspr instructions act like single-cycle instructions. Debug File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // SPR writes take 2 cycles plus serialization, which this entry File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // does not model. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 4.3.8, page 4-13; Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMTMSR,      [InstrStage<1, [E200Z0_IU]>],
