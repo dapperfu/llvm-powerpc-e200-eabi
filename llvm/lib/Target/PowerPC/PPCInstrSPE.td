@@ -8965,6 +8965,38 @@ def EVRLW          : EVXForm_1<552, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 def EVRNDW         : EVXForm_2<524, (outs sperc:$RT), (ins sperc:$RA),
                                "evrndw $RT, $RA", IIC_VecGeneral, []>;
 
+// EVSEL is the SPE instruction evsel.
+// PDF p. 281 shows evsel with bits 21:28 equal to 79 and crS in bits 29:31.
+// The definition uses that extended opcode. Operand fields are not fixed opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Instruction diagram
+//     PDF p. 281
+//     evsel extended opcode 79
+//
+// Applicability:
+//   SPE instruction evsel.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 281 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evsel is primary opcode 4; bits 21-28 hold 0b01001111 and bits 29-31 hold
 // crfS. e200z759n3CRM Table 6-8 gives the same encoding.
 // Reference Part Number: e200z4RM
