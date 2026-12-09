@@ -4107,46 +4107,46 @@ inline Selector GetUnarySelector(StringRef name, ASTContext &Ctx) {
 /// @param Alignment The alignment of the allocated memory (if the underlying
 ///                  allocator supports it).
 /// @return The allocated memory. Could be nullptr.
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Double Reference: placement operator new on the ASTContext arena. It File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// allocates Clang AST nodes in host memory and does not set the size or File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// alignment of any target object. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Requirements: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   N/A - Internal Clang implementation detail. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   SRS103 admits this file for target type properties; this unit does not File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   implement it. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// References: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   NXP/Freescale: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     PPCEABI, PowerPC EABI Version 1.0 (Freescale Semiconductor). File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     Data Representation, PDF p. 12, printed p. 5. Closest section: target File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     data alignment. The page does not define this unit. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=12 File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   STMicroelectronics: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     RM0004, DocID13694 Rev 2, May 2015. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     Section 4.1.2, PDF p. 134, printed p. 134. Closest section: memory File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     operand alignment. The page does not define this unit. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/e200_references/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=134 File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Applicability: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   Clang front end on the host, all targets. No e200 core is selected. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Errata: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   N/A File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Reference Assessment: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   N/A File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Verification: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   This commit ran the comment-only check and did not run llvm-lit. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Functional Safety: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   Evidence: Configuration management of a Clang implementation detail. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   Review: Independent review not performed. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
+///
+/// Double Reference: placement operator new on the ASTContext arena. It
+/// allocates Clang AST nodes in host memory and does not set the size or
+/// alignment of any target object.
+///
+/// Requirements:
+///   N/A - Internal Clang implementation detail.
+///   SRS103 admits this file for target type properties; this unit does not
+///   implement it.
+///
+/// References:
+///   NXP/Freescale:
+///     PPCEABI, PowerPC EABI Version 1.0 (Freescale Semiconductor).
+///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf
+///     Data Representation, PDF p. 12, printed p. 5. Closest section: target
+///     data alignment. The page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=12
+///   STMicroelectronics:
+///     RM0004, DocID13694 Rev 2, May 2015.
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 4.1.2, PDF p. 134, printed p. 134. Closest section: memory
+///     operand alignment. The page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=134
+///
+/// Applicability:
+///   Clang front end on the host, all targets. No e200 core is selected.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang implementation detail.
+///   Review: Independent review not performed.
 inline void *operator new(size_t Bytes, const clang::ASTContext &C,
                           size_t Alignment /* = 8 */) {
   return C.Allocate(Bytes, Alignment);
@@ -4158,45 +4158,45 @@ inline void *operator new(size_t Bytes, const clang::ASTContext &C,
 /// invoking it directly; see the new operator for more details. This operator
 /// is called implicitly by the compiler if a placement new expression using
 /// the ASTContext throws in the object constructor.
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Double Reference: placement operator delete companion. It returns memory File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// to the ASTContext arena on the host and has no target behavior. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Requirements: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   N/A - Internal Clang implementation detail. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   SRS103 admits this file for target type properties; this unit does not File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   implement it. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// References: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   NXP/Freescale: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     PPCEABI, PowerPC EABI Version 1.0 (Freescale Semiconductor). File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     Data Representation, PDF p. 12, printed p. 5. Closest section: target File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     data alignment. The page does not define this unit. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=12 File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   STMicroelectronics: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     RM0004, DocID13694 Rev 2, May 2015. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     Section 4.1.2, PDF p. 134, printed p. 134. Closest section: memory File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     operand alignment. The page does not define this unit. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/e200_references/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=134 File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Applicability: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   Clang front end on the host, all targets. No e200 core is selected. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Errata: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   N/A File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Reference Assessment: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   N/A File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Verification: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   This commit ran the comment-only check and did not run llvm-lit. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-/// Functional Safety: File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   Evidence: Configuration management of a Clang implementation detail. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-///   Review: Independent review not performed. File: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf PDF p. 12; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
+///
+/// Double Reference: placement operator delete companion. It returns memory
+/// to the ASTContext arena on the host and has no target behavior.
+///
+/// Requirements:
+///   N/A - Internal Clang implementation detail.
+///   SRS103 admits this file for target type properties; this unit does not
+///   implement it.
+///
+/// References:
+///   NXP/Freescale:
+///     PPCEABI, PowerPC EABI Version 1.0 (Freescale Semiconductor).
+///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf
+///     Data Representation, PDF p. 12, printed p. 5. Closest section: target
+///     data alignment. The page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=12
+///   STMicroelectronics:
+///     RM0004, DocID13694 Rev 2, May 2015.
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 4.1.2, PDF p. 134, printed p. 134. Closest section: memory
+///     operand alignment. The page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=134
+///
+/// Applicability:
+///   Clang front end on the host, all targets. No e200 core is selected.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang implementation detail.
+///   Review: Independent review not performed.
 inline void operator delete(void *Ptr, const clang::ASTContext &C, size_t) {
   C.Deallocate(Ptr);
 }
