@@ -102,5 +102,56 @@
 // RUN: not test -f %t.z2.o
 // RUN: not %clang -target powerpc-unknown-eabi -mcpu=e200Z4 -c %s -o %t.Z4.o
 // RUN: not test -f %t.Z4.o
+// Table 1 lists MPC5748C in the MPC5748G family comparison. The
+// reference-manual cover says that manual supports MPC5748C.
+// This RUN rejects that spelling and stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+//     Document: MPC5748G Microcontroller Data Sheet
+//     Revision: Rev. 6
+//     Date: 11/2018
+//     Section: Table 1, MPC5748G Family Comparison
+//     Page: 5
+//     PDF Page: 5
+//     The MPC5748C column is in the same family table as
+//     MPC5748G. Section 3.1 names MPC5748G as the device
+//     number for the orderable-part search.
+//   NXP:
+//     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+//     Document: MPC5748G Reference Manual
+//     Revision: Rev. 7.1
+//     Date: 01/2019
+//     Section: cover
+//     Page: cover, unnumbered
+//     PDF Page: 1
+//     The cover supports MPC5747C, MPC5748C, MPC5746G,
+//     MPC5747G, and MPC5748G.
+//
+// Applicability:
+//   Chip: MPC5748C, listed with MPC5748G
+//   Silicon: unavailable
+//   Core: Table 1 prints e200z4 and e200z2 for this column
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: not %clang -target powerpc-unknown-eabi -mcpu=MPC5748C -c %s -o %t.sis.o
 // RUN: not test -f %t.sis.o
