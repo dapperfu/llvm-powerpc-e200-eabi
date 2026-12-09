@@ -394,6 +394,52 @@ static bool findRISCVMultilibs(const Driver &D,
   return false;
 }
 
+/// Double Reference: computeClangRuntimesSysRoot.
+/// Returns --sysroot if given, else <clang bin>/../lib/clang-runtimes,
+/// optionally followed by the target triple.
+///
+/// Requirements:
+///   SRS106 admits this file. This unit takes part in the SRS106 path
+///   (toolchain's own linker and runtime); it carries no Implements tag.
+///
+/// References:
+///   NXP/Freescale:
+///     PPCEABI, PowerPC EABI Version 1.0, 01/10/95 (Freescale
+///     Semiconductor; (c) 1995 Motorola; IBM contact also named).
+///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf
+///     Chapter 2, Software Installation, PDF p. 10, printed p. 3:
+///     the EABI requires no media, software format, or layout of files.
+///     Closest section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=10
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007, VLE programming interface manual.
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Sections 2.1 and 2.2, ELF object files, PDF p. 12, printed p. 12:
+///     VLE and Book E code sit in separate ELF sections; other topics follow the e500 ABI.
+///     Closest section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=12
+///
+/// Applicability:
+///   Clang driver on the host for bare-metal triples. The PowerPC EABI
+///   path applies to every e200 core through powerpc-unknown-eabi; the
+///   MPC5744P (e200z4251n3) is the SRS106 target.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///   Install layout of the toolchain's own runtimes. PPCEABI Chapter 2
+///   requires no file layout; UM0438 does not address it.
+///
+/// Verification:
+///   Existing tests: clang/test/Driver/ppc-e200-baremetal.c (clang-runtimes/powerpc-unknown-eabi/lib).
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver detail.
+///   Review: Independent review not performed.
 static std::string computeClangRuntimesSysRoot(const Driver &D,
                                                bool IncludeTriple) {
   if (!D.SysRoot.empty())
