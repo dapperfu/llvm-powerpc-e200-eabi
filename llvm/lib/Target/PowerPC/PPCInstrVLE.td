@@ -1556,6 +1556,11 @@ defm E_CRANDC : VLECRLogical<129, "e_crandc">;
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 defm E_CRXOR : VLECRLogical<193, "e_crxor">;
+// e_crnand is the XL form 0x7C0001C2: primary opcode 31, extended opcode 225.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 defm E_CRNAND : VLECRLogical<225, "e_crnand">;
 defm E_CRAND : VLECRLogical<257, "e_crand">;
 defm E_CREQV : VLECRLogical<289, "e_creqv">;
