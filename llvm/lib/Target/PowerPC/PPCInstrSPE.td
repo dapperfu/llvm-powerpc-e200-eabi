@@ -1740,6 +1740,38 @@ def EFSCTSI        : EFXForm_2a<725, (outs gprc:$RT), (ins spe4rc:$RB),
                                 "efsctsi $RT, $RB", IIC_FPSGeneral,
                                 []>;
 
+// EFSCTSIZ is the SPE instruction efsctsiz.
+// SPEPEM Table B-1 lists extended opcode 730 for efsctsiz.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 320
+//     efsctsiz extended opcode 730
+//
+// Applicability:
+//   SPE or embedded floating-point instruction efsctsiz.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efsctsiz is primary opcode 4 with extended opcode 0x2DA in bits 21-31. Bits
 // 11-15 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the
 // same encoding.
