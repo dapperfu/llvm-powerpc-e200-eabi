@@ -191,6 +191,11 @@ def SE_RFI : VLEForm_C<0x0008, "se_rfi", IIC_SprRFI>;
 // Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
 // FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
 def SE_RFCI : VLEForm_C<0x0009, "se_rfci", IIC_SprRFI>;
+// se_rfdi is the 16-bit C-form word 0x000A. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
+// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list) File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
 def SE_RFDI : VLEForm_C<0x000A, "se_rfdi", IIC_SprRFI>;
 def SE_RFMCI : VLEForm_C<0x000B, "se_rfmci", IIC_SprRFI>;
 }
