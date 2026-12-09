@@ -4062,6 +4062,38 @@ def E_CMPHL : XForm_16_ext<31, 46, (outs crrc:$BF), (ins gprc:$RA, gprc:$RB),
 //===----------------------------------------------------------------------===//
 
 let hasSideEffects = 0 in {
+// E_RLWIMI is the 32-bit VLE instruction e_rlwimi.
+// VLEPEM lists opcode column 0x74000000 for e_rlwimi.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_rlwimi 0x74000000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_rlwimi, e_rlwinm (VLEPEM ch. 3; Table B-3: 74000000, 74000001).
 // e_rlwimi is the M form 0x74000000 with SH, MB and ME in bits 16:30. Bit 31 is
 // 0 for e_rlwimi and 1 for e_rlwinm.
