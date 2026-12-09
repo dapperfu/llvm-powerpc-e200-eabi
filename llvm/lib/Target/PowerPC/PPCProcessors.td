@@ -266,11 +266,50 @@ def : ProcessorModel<"e200z1", NoSchedModel,
 def : ProcessorModel<"e200z3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP, FeatureEFPMulAdd]>;
-// e200z4 Power Architecture Core RM, Rev. 0: the supported core is
-// e200z446n3 (cover). Table 3-1, 3.6, 3.9, 3.10. Embedded Floating-Point
-// Unit version 2 (ch. 6), SPE 1.1 (ch. 7), the enhanced reservations
-// lbarx/lharx/stbcx./sthcx. (3.14), Debug Notify Halt (3.11.1) and Volatile
-// Context Save/Restore (3.15). The family name e200z4 is not this model.
+// The e200z446n3 manual describes a dual-issue core with 64-bit GPRs and VLE.
+// This model sets EFPU2, part-word atomics, debug notify halt, and volatile context.
+// It sets neither FeatureGPR64File nor FeatureVLE. Those gaps are SRD-003 and SRD-008.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Printed p. 1-1
+//     PDF p. 43
+//     Dual-issue, 64-bit GPRs, e200z446n3
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     PDF p. 44
+//     VLE category in addition to the base embedded category
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Section 2.1, printed p. 2-1
+//     PDF p. 57
+//     GPRs extended to 64 bits for SPE
+//
+// Applicability:
+//   Core: e200z446n3. e200z4 is not a separate model.
+//   Schedule: NoSchedModel. The opened page says dual-issue.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_MISMATCH
+//
+// Verification:
+//   SRD-003 records the register file. SRD-008 records FeatureVLE.
+//   DNH, volatile context, EFPU opcodes, and part-word reservations were read on other pages of this manual.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z446n3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
