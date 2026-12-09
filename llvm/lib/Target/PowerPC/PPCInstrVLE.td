@@ -3416,6 +3416,38 @@ def E_STWU : VLEForm_D8<0x06, (outs ptr_rc_nor0:$ea_res),
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let mayLoad = 1 in
+// E_LMW is the 32-bit VLE instruction e_lmw.
+// VLEPEM lists opcode column 0x18000800 for e_lmw.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 117
+//     e_lmw 0x18000800
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_LMW : VLEForm_D8<0x08, (outs gprc:$RST), (ins (vlememd8 $D8, $RA):$addr),
                        "e_lmw $RST, $addr", IIC_LdStLMW>;
 // e_stmw is the D8 form 0x18000900 with XO 0x09 in bits 16:23 and D8 in bits
