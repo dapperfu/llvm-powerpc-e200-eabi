@@ -11103,6 +11103,38 @@ def EVFSSUM        : EVXForm_1<676, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVFSDIFF       : EVXForm_1<677, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsdiff $RT, $RA, $RB", IIC_VecComplex, []>;
+// EVFSSUMDIFF is the EFPU2 instruction evfssumdiff.
+// PDF p. 319 lists evfssumdiff with extended opcode 678.
+// The definition uses that extended opcode. Register fields are not fixed opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Table 6-16 or Table 6-17
+//     PDF p. 319
+//     evfssumdiff extended opcode 678
+//
+// Applicability:
+//   EFPU2 instruction. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode table on PDF p. 319 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evfssumdiff is primary opcode 4 with extended opcode 0x2A6 in bits 21-31.
 // e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
 // Reference Part Number: e200z4RM
