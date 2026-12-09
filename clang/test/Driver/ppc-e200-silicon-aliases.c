@@ -635,6 +635,46 @@
 // RUN:   | FileCheck %s --check-prefix=Z760
 // Z760: "-target-cpu" "e200z760"
 
+// Section 2.4 prints a high-performance e200z4d dual core. The
+// cover names the SPC56EL60 family and prints www.st.com.
+// The RUN line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   STMicroelectronics:
+//     chips/SPC56EL60 Reference Manual [RM0032].pdf
+//     Document: RM0032
+//     Revision: DocID15265 Rev 13
+//     Date: February 2014
+//     Section: 2.4 Feature summary
+//     Page: 69
+//     PDF Page: 69
+//     High-performance e200z4d dual core. The cover, PDF page 1,
+//     is titled SPC56EL60 32-bit MCU family and prints www.st.com.
+//
+// Applicability:
+//   Chip: SPC56EL60
+//   Silicon: unavailable
+//   Core: e200z4d
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc56el60 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z4D
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z4d %s 2>&1 \
