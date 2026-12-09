@@ -820,7 +820,55 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
       //   review is outstanding. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
       .Case("spc56el60", "e200z4d")
-      // MPC5777C application cores are e200z759n3 (MPC5777CRM Rev. 8).
+      // The name mpc5777c selects the compiler model e200z759n3. Table File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // 6-1 says Core0 and Core1 are that core, and the checker core is File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // an e200z758 in delayed lockstep with Core1. This alias names the File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // computational cores and does not select the checker. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // Requirements: File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   allocation. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // References: File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   NXP: File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     Document: MPC5777CRM File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     Revision: Rev. 8 File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     Date: 11/2016 on the cited page. The file cover is the File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     Rev. 8.1, 09/2018 set. That set also contains addendum File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     MPC5777CRMAD, Rev. 2, 09/2018. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     Section: 6.1 Core complex, Table 6-1 File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     Page: 169 File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     PDF Page: 187 File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     Core0 and Core1 are e200z759n3. The checker core is e200z758. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     The addendum contents list names this chapter and does not File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //     print a different core type. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // Applicability: File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   Chip: MPC5777C File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   Silicon: unavailable File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   Core: e200z759n3 on Core0 and Core1. Checker core e200z758. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   Restrictions: This alias does not select the checker core. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   The cited page does not name a silicon mask. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // Errata: File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   NONE_IDENTIFIED. Mask-set reports MPC5777C_2N45H Rev. 13, File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   6 June 2025, and MPC5777C_3N45H Rev. 13, 6 June 2025, do not File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   mention e200z759n3 or e200z758. This check searched those File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   texts for the core names. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // Reference Assessment: File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   SINGLE_VERIFIED File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // Verification: File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   This commit did not run that test. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      // Functional Safety: File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
+      //   review is outstanding. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
       .Case("mpc5777c", "e200z759n3")
       // Reference:
       //   Document: MPC5676R Microcontroller Reference Manual
