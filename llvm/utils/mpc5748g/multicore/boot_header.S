@@ -84,6 +84,49 @@
 	.section .rchw, "a", @progbits
 	.globl RCHW1
 RCHW1:
+/* RCHW1 is 0x005A000B. Table 57-5 prints 005Ah in the
+ * first halfword and CPU1, CPU0, and CPU2 at bits 28, 30,
+ * and 31. The page does not print 0x005A000B. The word was
+ * not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: Table 57-5 Boot header configuration
+ *     Page: 2841
+ *     PDF Page: 2841
+ *     Offset 00h begins with 005Ah. Bits 16 through 27 and
+ *     bit 29 are shown as 0. Bit 28 is CPU1, bit 30 is CPU0,
+ *     and bit 31 is CPU2.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: The configuration field names CPU0, CPU1, and CPU2.
+ *   Restrictions: The word stays 0x005A000B.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   The word was not changed. This commit did not run a test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 	.long 0x005A000B
 
 	.section .cpu2_reset, "a", @progbits
