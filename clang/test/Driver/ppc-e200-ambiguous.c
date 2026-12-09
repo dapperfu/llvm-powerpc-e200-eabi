@@ -397,6 +397,55 @@
 // G5748: note: microcontroller 'mpc5748g' contains multiple programmable CPU architectures
 // G5748: note: supported variants: e200z4204n3 (Core 0/1), e200z210n3 (Core 2)
 
+// This driver test rejects mpc5746c, and the note names e200z4204n3
+// and e200z210n3. MPC5746CRM section 61.1 says this device uses one
+// e200z4204n3 core and one e200z210n3 core. Table 2-1 prints the main
+// core as e200z420n3, and neither page names a silicon mask.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/MPC5746C Reference Manual [MPC5746CRM].pdf
+//     Document: MPC5746CRM
+//     Revision: Rev. 6.1
+//     Date: 01/2019
+//     Section: 61.1 Overview of the e200z210n3 and e200z4204n3
+//     cores; Table 2-1 Processor cores
+//     Page: 2411, 103
+//     PDF Page: 2411, 103
+//     Section 61.1 says this device uses one e200z4204n3 core and
+//     one e200z210n3 core. Table 2-1 lists Main Core 0 as e200z420n3
+//     and the peripheral core as e200z210n3. These pages do not name
+//     a silicon revision. The cited pages name NXP as the publisher.
+//     The cover says the manual supports MPC5746C.
+//
+// Applicability:
+//   Chip: MPC5746C
+//   Silicon: unavailable
+//   Core: e200z4204n3 and e200z210n3
+//   Restrictions: The check lines are unchanged. Table 2-1 prints
+//   the shorter token e200z420n3.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5746C mask-set errata file was opened for
+//   this comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
+//
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5746c \
 // RUN:   2>&1 | FileCheck %s --check-prefix=C5746
 // C5746: error: CPU 'mpc5746c' is ambiguous
