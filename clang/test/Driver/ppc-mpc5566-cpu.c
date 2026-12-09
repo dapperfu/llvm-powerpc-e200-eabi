@@ -1,6 +1,59 @@
-// MPC5566RM, Rev. 2, Table 1-1 names the core e200z6 and sets VLE to yes.
-// Section 3.4 cites the addendum "e200z6 with VLE". e200z6vle is that
-// compiler spelling. Book E is the default; -mvle selects VLE.
+// This driver test selects e200z6vle for -mcpu=mpc5566 and for
+// -mcpu=e200z6vle, leaves VLE off until -mvle, and defines
+// __PPCE200Z6__ and __SPE__. MPC5566RM Table 1-1 names the MPC5566
+// core e200z6 and sets Variable Length Encoding to Y, and section
+// 3.4 says the device supports e200z6 instructions, the SPE APU, and
+// VLE, citing the addendum e200z6 with VLE. Section 3.5 says that
+// alternate encoding is selected by a page attribute, the cited pages
+// do not print the spelling e200z6vle, and they do not name a silicon
+// revision.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf
+//     Document: MPC5566RM
+//     Revision: Rev. 2, inside the Rev. 2.1, 05/2012 set
+//     Date: 05/2012 on the set cover; the cited pages do not print a
+//     date
+//     Section: 1.4 Table 1-1; 3.4 External References; 3.5 Power
+//     Architecture Instruction Extensions - VLE
+//     Page: 1-11, 3-34
+//     PDF Page: 68, 169
+//     Table 1-1 lists the MPC5566 PowerPC core as e200z6 and VLE as
+//     Y. Section 3.4 names the SPE APU and the addendum e200z6 with
+//     VLE. Section 3.5 says a page attribute selects the alternate
+//     encoding. These pages do not name a silicon revision. The
+//     cited pages name Freescale as the publisher. The set cover
+//     names Freescale. Legacy Freescale is recorded as NXP.
+//
+// Applicability:
+//   Chip: MPC5566
+//   Silicon: unavailable
+//   Core: e200z6
+//   Restrictions: The check lines are unchanged. e200z6vle is the
+//   compiler spelling. The MPC5674F sentences below are not this
+//   citation.
+//
+// Errata:
+//   UNAVAILABLE. chips/MPC5566 Rev 0 Chip Errata [MPC5566_REV0].pdf
+//   is in the collection and was not opened for this comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // MPC5674F is the existing e200z760 (AN4341; e200z760RM cover). The device
 // name is not a second processor.
 
