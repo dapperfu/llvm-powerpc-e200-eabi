@@ -255,6 +255,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
                                  [3, 1, 1, 1]>,
   // Table 4-3 prints load/store multiple as 3+n/2. The 3 is the load
   // latency; n is the word count, which one itinerary cannot vary.
+  // lmw and stmw: 3 + n/2 cycles for n words. The model keeps the fixed 3.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Engineering Note: One itinerary cannot vary with n, so the n/2 part is
+  // not modeled.
   InstrItinData<IIC_LdStLMW,       [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z760_LSU]>],
