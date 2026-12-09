@@ -362,6 +362,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_SprRFI,        [InstrStage<6, [E200Z760_BU]>],
                                  [6]>,
+  // sc: latency 4, refetch serialized.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_SprSC,         [InstrStage<4, [E200Z760_BU]>],
                                  [4]>,
   // Section 4.2.3: EFPU add, subtract, compare, multiply, and MAC are
