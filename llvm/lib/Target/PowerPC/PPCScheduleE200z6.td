@@ -441,6 +441,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Engineering Note: The entry copies the SPE simple integer latency of 1.
   InstrItinData<IIC_VecPerm,       [InstrStage<1, [E200Z6_SPE]>],
                                  [1, 1, 1]>,
+  // No e200z6 instruction uses this class. The evfs vector float ops use
+  // IIC_VecComplex, IIC_VecGeneral, IIC_FPSGeneral, and IIC_FPDivD.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7.1.4, Table 7-5, page 7-31
+  // Engineering Note: The entry copies the Table 7-5 latency of 3.
   InstrItinData<IIC_VecFP,         [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_VecFPCompare,  [InstrStage<1, [E200Z6_FPU]>],
