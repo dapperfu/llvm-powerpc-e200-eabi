@@ -186,7 +186,7 @@ EFDCMPGT	llvm/lib/Target/PowerPC/PPCInstrSPE.td	579	efdcmpgt	SPE	implemented and
 EFDCMPLT	llvm/lib/Target/PowerPC/PPCInstrSPE.td	620	efdcmplt	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFDCTSF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	663	efdctsf	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFDCTSI	llvm/lib/Target/PowerPC/PPCInstrSPE.td	705	efdctsi	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EFDCTSIDZ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	300		SPE		not yet read
+EFDCTSIDZ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	812	efdctsidz	SPE	implemented and verified	SPEPEM diagram extended opcode matches the definition.
 EFDCTSIZ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	759	efdctsiz	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFDCTUF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	802	efdctuf	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFDCTUI	llvm/lib/Target/PowerPC/PPCInstrSPE.td	844	efdctui	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.

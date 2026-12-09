@@ -770,6 +770,38 @@ def EFDCTSI        : EFXForm_2a<757, (outs gprc:$RT), (ins sperc:$RB),
                                 "efdctsi $RT, $RB", IIC_FPDGeneral,
                                 []>;
 
+// EFDCTSIDZ is the SPE instruction efdctsidz.
+// PDF p. 93 shows efdctsidz with the 11-bit extended opcode 747.
+// The definition uses that extended opcode. Operand fields are not fixed opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Instruction diagram
+//     PDF p. 93
+//     efdctsidz extended opcode 747
+//
+// Applicability:
+//   SPE instruction efdctsidz.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 93 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efdctsidz is primary opcode 4 with extended opcode 0x2EB in bits 21-31.
 // e200z4 reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision
 // and does not implement it.
