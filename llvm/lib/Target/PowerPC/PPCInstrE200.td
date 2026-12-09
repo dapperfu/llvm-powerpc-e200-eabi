@@ -271,6 +271,37 @@ def STBDX : XForm_8<31, 643, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // FIXME: Authoritative core reference required.
 def STHDX : XForm_8<31, 675, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "sthdx $RST, $RA, $RB", IIC_LdStStore, []>;
+// STWDX is the instruction stwdx.
+// PDF p. 860 lists stwdx as primary opcode 31 and extended opcode 707.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     EREF 2.0, Rev. 0, 09/2011
+//     Opcode or feature table
+//     PDF p. 860
+//     stwdx
+//
+// Applicability:
+//   e200 core-specific instruction stwdx.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // stwdx stores rS to address (rB) and sends the decoration in rA with the
 // access (31/707).
 // FIXME: Authoritative core reference required.
