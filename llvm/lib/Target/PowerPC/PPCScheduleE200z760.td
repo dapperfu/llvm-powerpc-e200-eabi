@@ -453,6 +453,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Engineering Note: No SPE definition uses this class today.
   InstrItinData<IIC_VecPerm,       [InstrStage<1, [E200Z760_SPE]>],
                                  [1, 1, 1]>,
+  // AltiVec/VSX vector float class. It copies the EFPU latency 4.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.3, pages 4-4 and 4-5
+  // Engineering Note: SPE vector float uses other classes, so this entry
+  // should not be reached on this core.
   InstrItinData<IIC_VecFP,         [InstrStage<1, [E200Z760_FPU]>],
                                  [4, 1, 1]>,
   InstrItinData<IIC_VecFPCompare,  [InstrStage<1, [E200Z760_FPU]>],
