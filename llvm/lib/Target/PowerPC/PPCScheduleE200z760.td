@@ -146,6 +146,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
                                  [3, 1, 1]>,
   // Section 4.2.1 and table 4-3: integer divide 4-15, blocking. The high
   // end is the stage length.
+  // divw and divwu: 4 to 15 cycles, blocking. The stage uses the worst case. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Location: Section 4.2.1, page 4-4; Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Engineering Note: Using 15 for a data-dependent range is a model choice. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntDivW,       [InstrStage<15, [E200Z760_EU1]>],
                                  [15, 1, 1]>,
   InstrItinData<IIC_IntDivD,       [InstrStage<15, [E200Z760_EU1]>],
