@@ -257,6 +257,64 @@ app_entry = 0x01000000;
 
 MEMORY
 {
+    /* flash_rchw starts at 0x00FC0000. Table 6 and the
+     * SPC58xH92 flash column call that address the start of a
+     * 16 KB code flash block, and Table 127 searches it first.
+     * The origin was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   STMicroelectronics:
+     *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+     *     Document: RM0452
+     *     Revision: Rev 4
+     *     Date: June 2021
+     *     Section: 5.1 Table 6 Flash memory map
+     *     Page: 77
+     *     PDF Page: 77
+     *     0x00FC0000 through 0x00FC3FFF is 16 KB Code Flash
+     *     block0. This page names SPC58xHx.
+     *     Section: 8.3.12 Table 127 SSCM boot record search
+     *     Page: 312
+     *     PDF Page: 312
+     *     Search order 0 is 0x00FC0000, Flash 16 KB Code Block 0,
+     *     parameter RCHW_LOC_0.
+     *     chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf
+     *     Document: DS12304
+     *     Revision: Rev 5
+     *     Date: June 2021
+     *     Section: Table 74 Code Flash Options FOTA
+     *     Page: 133
+     *     PDF Page: 133
+     *     The SPC58xH92 column prints 16 KB from 0x00FC0000
+     *     through 0x00FC3FFF.
+     *
+     * Applicability:
+     *   Chip: SPC58xHx in RM0452. The DS12304 column is
+     *   SPC58xH92.
+     *   Silicon: unavailable
+     *   Core: e200z4256n3 is the application core named above.
+     *   Restrictions: The origin stays 0x00FC0000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_VERIFIED
+     *
+     * Verification:
+     *   The origin was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     flash_rchw : ORIGIN = 0x00FC0000, LENGTH = 0x8
     m_text : ORIGIN = 0x01000000, LENGTH = 0x200000
     m_data : ORIGIN = 0x40000000, LENGTH = 0x80000
