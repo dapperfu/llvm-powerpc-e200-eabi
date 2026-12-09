@@ -4848,6 +4848,38 @@ def EVLWHSPLATX    : EVXForm_1<796, (outs sperc:$RT), (ins (memrr $RA, $RB):$src
 // Reference Revision: Rev. 0, 10/2009
 def EVLWWSPLAT     : EVXForm_D<793, (outs sperc:$RT), (ins (spe4dis $D, $RA):$dst),
                                "evlwwsplat $RT, $dst", IIC_LdStLoad, []>;
+// EVLWWSPLATX is the SPE instruction evlwwsplatx.
+// SPEPEM Table B-1 lists extended opcode 792 for evlwwsplatx.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 323
+//     evlwwsplatx extended opcode 792
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evlwwsplatx.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 323 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evlwwsplatx is primary opcode 4 with extended opcode 0x318 in bits 21-31.
 // e200z759n3CRM Table 6-9 gives the same encoding.
 // Reference Part Number: e200z4RM
