@@ -565,8 +565,50 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // Implements: SRS214
   // Implements: SRS217
   // Implements: IRS049
-  // e200z710n3 begins with e200z7; that six-character family macro must not
-  // be emitted for this exact production core (MPC5777MRM Rev. 4.3 ch. 15).
+  // The e200z710n3 name begins with e200z7, and the six-character
+  // family macro is not emitted for that name. MPC5777MRM chapter
+  // 15.1 prints the core as e200z710n3, a 32-bit Power ISA 2.06 VLE
+  // design. The cited page does not name a silicon revision, and the
+  // comparison is unchanged.
+  //
+  // Requirements:
+  //   SRS232.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+  //     Document: MPC5777MRM
+  //     Revision: Rev. 4, 04/2015, inside the Rev. 4.3, 01/2017 set
+  //     Date: 04/2015 on the cited page; set date 01/2017
+  //     Section: 15.1 Overview of the e200z710n3 core
+  //     Page: 551
+  //     PDF Page: 607
+  //     The page prints e200z710n3, not the six-character prefix
+  //     e200z7. It does not name a silicon revision. The cited page
+  //     footer is the Rev. 4 body inside the Rev. 4.3 set.
+  //
+  // Applicability:
+  //   Chip: MPC5777M
+  //   Silicon: unavailable
+  //   Core: e200z710n3
+  //   Restrictions: The six-character prefix comparison is unchanged.
+  //
+  // Errata:
+  //   UNAVAILABLE. No MPC5777M mask-set errata file was opened
+  //   for this comment.
+  //
+  // Reference Assessment:
+  //   SINGLE_VERIFIED
+  //
+  // Verification:
+  //   This commit did not add or run a test. The exclusion of
+  //   e200z710n3 from the six-character macro is unchanged.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   // Implements: SRS232
   if ((ArchDefs & ArchDefineE200) && CPU != "e200z4204n3" &&
       CPU != "e200z4201n3" && CPU != "e200z210n3" && CPU != "e200z710n3" &&
