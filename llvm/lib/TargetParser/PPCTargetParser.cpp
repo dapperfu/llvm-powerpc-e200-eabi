@@ -153,10 +153,55 @@ StringRef normalizeCPUName(StringRef CPUName) {
       // Implements: IRS047
       // Implements: SRS180
       .Case("mpc5743r", "e200z425n3")
-      // MPC5566RM, Rev. 2, Table 1-1: the core is the e200z6 with VLE.
-      // That is e200z6vle, not the Rev. 0 e200z6 model. MPC5674F is the
-      // e200z760 (AN4341; e200z760RM cover). The device name is not a
-      // second feature list.
+      // The name mpc5566 selects the compiler model e200z6vle. The manual File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // says this chip's core is an e200z6 and that VLE is present. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // e200z6vle is the compiler name for that pair. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // Requirements: File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   allocation. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // References: File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   NXP: File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     Document: MPC5566RM File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     Revision: Rev. 2 File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     Date: 05/2012 on the file cover. The cited page does not File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     repeat a date. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     Section: Table 1-1, MPC5554 and MPC5566 Comparison File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     Page: 1-11 File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     PDF Page: 68 File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     PowerPC core e200z6. Variable Length Encoding (VLE) is Y. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     Original publisher: Freescale Semiconductor. The file cover File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //     is the Rev. 2.1, 05/2012 set. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // Applicability: File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   Chip: MPC5566 File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   Silicon: unavailable File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   Core: e200z6 with VLE. Compiler spelling e200z6vle. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   Restrictions: Table 1-1 does not print the spelling e200z6vle. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   This alias is not the e200z6 model used where VLE is absent. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // Errata: File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   APPLICABLE to mask REV0. chips/MPC5566 Rev 0 Chip Errata File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   [MPC5566_REV0].pdf, document MPC5566_REV0, Rev. 30 APR 2013. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   e2044, printed p. 21, PDF p. 21: the core was renamed from File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   e500z6 to e200z6. e1581, printed pp. 22-23, PDF pp. 22-23: File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   VLE was added to the e200z6 core. Both agree with Table 1-1. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   No errata file for another mask is in e200_references/chips/. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // Reference Assessment: File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   SINGLE_VERIFIED File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // Verification: File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   clang/test/Driver/ppc-mpc5566-cpu.c checks this alias. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   This commit did not run that test. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      // Functional Safety: File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
+      //   review is outstanding. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
       .Case("mpc5566", "e200z6vle")
       .Case("mpc5674f", "e200z760")
       // MPC5553/5554 share the e200z6 core (MPC5553_MPC5554_RM Rev. 5.1).
