@@ -12113,6 +12113,32 @@ def SPEu5timm : TImmLeaf<i32, [{ return isUInt<5>(Imm); }]>;
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SPEs5timm : TImmLeaf<i32, [{ return isInt<5>(Imm); }]>;
+// SPEu2timm is an LLVM selection helper.
+// It is a pattern fragment, a custom inserter, an immediate predicate, or an address matcher.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal to instruction selection.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SPEu2timm : TImmLeaf<i32, [{ return isUInt<2>(Imm); }]>;
 def SPEu3timm : TImmLeaf<i32, [{ return isUInt<3>(Imm); }]>;
 def SPEu4timm : TImmLeaf<i32, [{ return isUInt<4>(Imm); }]>;
