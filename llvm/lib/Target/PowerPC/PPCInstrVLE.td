@@ -1499,6 +1499,11 @@ def E_SLWI_rec : XForm_10<31, 56, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
 def E_RLW_rec : XForm_6<31, 280, (outs gprc:$RA), (ins gprc:$RST, gprc:$RB),
                         "e_rlw. $RA, $RST, $RB", IIC_IntRotate, []>,
                 isRecordForm;
+// e_rlwi. is e_rlwi with Rc (bit 31) set, so it is the X form 0x7C000271.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_RLWI_rec : XForm_10<31, 312, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
                           "e_rlwi. $RA, $RST, $RB", IIC_IntRotate, []>,
                  isRecordForm;
