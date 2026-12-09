@@ -1277,6 +1277,55 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
        "microcontroller 'mpc5748g' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
        "supported variants: e200z4204n3 (Core 0/1), e200z210n3 (Core 2)"},
+      // The name mpc5746c is rejected, and the note names e200z4204n3 File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // and e200z210n3. Table 2-1 instead calls the main core File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // e200z420n3, while section 61.1 uses the note's spelling. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // Requirements: File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   allocation. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // References: File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   NXP: File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     Document: MPC5746CRM File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     Revision: Rev. 6.1 File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     Date: 01/2019 File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     Section: 2.1 Introduction, Table 2-1 File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     Page: 103 File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     PDF Page: 103 File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     The page names the MPC5746C. Core0 is e200z420n3. Core1 is File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     e200z210n3. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     Section: 61.1 Overview of the e200z210n3 and e200z4204n3 cores File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     Page: 2411 File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     PDF Page: 2411 File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     This device uses one e200z4204n3 core and one e200z210n3 File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //     core. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // Applicability: File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   Chip: MPC5746C File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   Silicon: unavailable File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   Core: the note matches section 61.1. Table 2-1 prints File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   e200z420n3 for the main core. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   Restrictions: The two sections do not use the same main-core File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   spelling. The code was not changed. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // Errata: File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   UNAVAILABLE. No MPC5746C mask-set errata file is in File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   e200_references/chips/. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // Reference Assessment: File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   SOURCE_CONFLICT File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // Verification: File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   clang/test/Driver/ppc-e200-ambiguous.c checks this note. This File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   commit did not run that test. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      // Functional Safety: File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
+      //   review is outstanding. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
       {"mpc5746c",
        "microcontroller 'mpc5746c' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
