@@ -654,11 +654,51 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
       //   review is outstanding. File: e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf PDF p. 74, 67
       .Case("spc564a80", "e200z448n3")
-      // Reference:
-      //   Document: MPC5644A Microcontroller Reference Manual
-      //   Document ID: MPC5644ARM
-      //   File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf
-      //   Behavior: Prints e200z448n3 as the host processor core.
+      // The name mpc5644a selects the compiler model e200z448n3. The File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // manual's core section says MPC5644A devices have that core. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // The title page also lists the MPC5643A, and this name does not File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // select that part. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // Requirements: File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   allocation. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // References: File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   NXP: File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //     e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //     Document: MPC5644ARM File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //     Revision: Rev. 6 File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //     Date: 16 Jan 2012 File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //     Section: 1.4.2 e200z4 core File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //     Page: 33 File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //     PDF Page: 33 File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //     MPC5644A devices have a high performance e200z448n3 core. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //     Original publisher: Freescale Semiconductor. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // Applicability: File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   Chip: MPC5644A File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   Silicon: unavailable File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   Core: e200z448n3 File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   Restrictions: The title page also names the MPC5643A. This File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   alias is only mpc5644a. The cited page does not name a File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   silicon mask. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // Errata: File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   UNAVAILABLE. No MPC5644A mask-set errata file is in File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   e200_references/chips/. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // Reference Assessment: File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   SINGLE_VERIFIED File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // Verification: File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   This commit did not run that test. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      // Functional Safety: File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
+      //   review is outstanding. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
       .Case("mpc5644a", "e200z448n3")
       // SPC58NH92 independent application cores are e200z4256n3 (RM0452).
       .Case("spc58nh92", "e200z4256n3")
