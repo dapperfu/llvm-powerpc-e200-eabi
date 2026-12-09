@@ -38,6 +38,11 @@ def E200Z6_LSU : FuncUnit;
 // Reference Location: Section 7.1, page 7-2; Section 7.2.3.5, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
 // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
 def E200Z6_BU  : FuncUnit;
+// One unit stands for the embedded scalar and vector floating-point units. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
+// Reference Location: Section 7.1, Figure 7-1, pages 7-1 and 7-2 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
+// Engineering Note: The manual shows two units; this model merges them File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
+// into one. Issue is one instruction per cycle either way. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
 def E200Z6_FPU : FuncUnit;
 def E200Z6_SPE : FuncUnit;
 
