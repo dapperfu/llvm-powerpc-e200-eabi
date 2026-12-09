@@ -1943,6 +1943,52 @@ void baremetal::Linker::ConstructJob(Compilation &C, const JobAction &JA,
 // BareMetal toolchain allows all sanitizers where the compiler generates valid
 // code, ignoring all runtime library support issues on the assumption that
 // baremetal targets typically implement their own runtime support.
+///
+/// Double Reference: BareMetal::getSupportedSanitizers.
+/// Allows ASan, KASan, pointer compare/subtract, fuzzer, vptr, SafeStack,
+/// TSan and Scudo for all bare-metal triples, plus HWASan on x86_64,
+/// AArch64 and RISC-V 64; runtime support is left to the user.
+///
+/// Requirements:
+///   N/A - Internal Clang driver detail.
+///   SRS106 admits this file; this unit does not implement or verify it.
+///
+/// References:
+///   NXP/Freescale:
+///     PPCEABI, PowerPC EABI Version 1.0, 01/10/95 (Freescale
+///     Semiconductor; (c) 1995 Motorola; IBM contact also named).
+///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf
+///     Chapter 1, Introduction and Overview, PDF p. 8, printed p. 1:
+///     the EABI is the system interface for embedded 32-bit PowerPC implementations.
+///     Closest section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=8
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007, VLE programming interface manual.
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Section 1.1, Application Binary Interface, PDF p. 11, printed p. 11:
+///     VLE extends the PowerPC ABIs; VLE instructions are big-endian only.
+///     Closest section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=11
+///
+/// Applicability:
+///   Clang driver on the host, all bare-metal triples including
+///   powerpc-unknown-eabi. No e200 core is selected by this unit.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///   Sanitizer set; neither page defines it.
+///
+/// Verification:
+///   Existing tests: None found by grep for -fsanitize in clang/test/Driver/baremetal*.
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver detail.
+///   Review: Independent review not performed.
 SanitizerMask
 BareMetal::getSupportedSanitizers(BoundArch BA,
                                   Action::OffloadKind DeviceOffloadKind) const {
