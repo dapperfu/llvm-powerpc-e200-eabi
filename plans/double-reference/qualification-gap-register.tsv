@@ -1,0 +1,12 @@
+id	gap	status	disposition
+DRG-001	SSS 2.1 does not list Book E 1.0, PowerPC Books I-III 2.01, or ST RM0004.	OPEN	Cite those files as corroboration when a unit is architectural. Do not edit SSS 2.1. A new requirement is required before they become admitted technical sources. DUAL_MATCH is not granted from publication alone.
+DRG-002	SSS statements still name reference/ paths. Those statements are immutable.	OPEN	file_register paths that byte-match e200_references are recorded in path-map.tsv. Requirement text is not rewritten here.
+DRG-003	reference/instructions/Power/RM0004.pdf is absent, so it has no checksum.	OPEN	The submodule file Programmer's Reference Manual for Book E Processors [RM0004].pdf is DR-8801739d7de6. That is not a byte match against the missing path.
+DRG-004	reference/README.md has no identical file in e200_references.	OPEN	The superseded tree stays. Do not delete reference/.
+DRG-005	No controlled PDF of ISO 26262 or IEC 61508 is in e200_references or reference/.	OPEN	Clause numbers are not confirmed against a controlled edition. These records are not a compliance claim.
+DRG-006	upstream/main was not merged.	OPEN	Observed upstream/main 36cd96f10618c411af47402f417e1fbbb70facf9. Merge-base a008915c99be277fc6de9bfd15cf5b3c93d8b8b3. Merging would move the baseline.
+DRG-007	Unit discovery is not a Clang AST.	OPEN	See DRV-003. The inventory count is provisional.
+DRG-008	Independent review has not been performed.	OPEN	See DRR-001. Do not record a reviewer who has not approved the work.
+DRG-009	RM0004 extracted title pages show st.com and do not print the word STMicroelectronics. PDF document-info author is STMICROELECTRONICS.	OPEN	Do not treat the PDF info author as a title-page quotation. Manifest id DR-8801739d7de6. The duplicate filename rm0004-programmers-reference-manual-for-book-e-processors-stmicroelectronics.pdf has the same SHA-256.
+DRG-010	S32R274 reference manual text could not be extracted.	OPEN	See DRV-004. Filename says truncated download.
+DRG-011	Zero in-scope units had a normalized documentation header at inventory commit 6ea94edc3c560fd3fe818d14d57a1bbae5d376f5.	OPEN	Headers are added one unit at a time after this register.
