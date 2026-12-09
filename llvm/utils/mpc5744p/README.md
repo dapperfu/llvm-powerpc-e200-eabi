@@ -51,7 +51,50 @@ Functional Safety:
   Review: AI-assisted reference check only. Independent human
   review is outstanding.
 
-The checker `e200z424` shares that image (lockstep). Addresses and the RCHW layout come
+The checker `e200z424` shares that image (lockstep).
+
+The sentence names the e200z424 checker and lockstep. Chapter 7
+says Checker Core_0s uses an e200z424 and executes the same
+instructions as Main Core_0. The sentence was not changed.
+
+Requirements:
+  MISSING - Derived device-specific requirement requires formal
+  allocation.
+
+References:
+  NXP:
+    chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+    Document: MPC5744P Reference Manual
+    Revision: Rev. 6
+    Date: 06/2016
+    Section: 7.2 Core modules
+    Page: 173
+    PDF Page: 535
+    Checker Core_0s uses an e200z424 core and, when enabled,
+    executes the same instructions as Main Core_0.
+
+Applicability:
+  Chip: MPC5744P
+  Silicon: unavailable
+  Core: Chapter 7 names Checker Core_0s as an e200z424.
+  Restrictions: The sentence stays as written.
+
+Errata:
+  UNAVAILABLE. No mask-set errata file was opened.
+
+Reference Assessment:
+  SINGLE_PARTIAL
+
+Verification:
+  The sentence was not changed. This commit did not run a test.
+
+Functional Safety:
+  Objective: ASIL-D / SIL 4 tool qualification support.
+  Evidence: Device-to-core configuration traceability.
+  Review: AI-assisted reference check only. Independent human
+  review is outstanding.
+
+Addresses and the RCHW layout come
 from `reference/chips/MPC5744P/MPC5744PRM-6.1.pdf`.
 
 ```
