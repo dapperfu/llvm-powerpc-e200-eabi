@@ -106,6 +106,9 @@ def LWDCBX : XForm_1<31, 578, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
 
 let mayStore = 1 in {
 let Predicates = [IsBookE, HasDecoratedStorage] in {
+// stbdx stores the low byte of rS to address (rB) and sends the decoration
+// in rA with the access (31/643).
+// FIXME: Authoritative core reference required.
 def STBDX : XForm_8<31, 643, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "stbdx $RST, $RA, $RB", IIC_LdStStore, []>;
 def STHDX : XForm_8<31, 675, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
