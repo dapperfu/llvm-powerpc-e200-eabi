@@ -6398,6 +6398,32 @@ def E_DNH : XFXForm_DUI<31, 97, (outs), (ins u5imm:$DUI, u10imm:$DUIS),
 // reserved and bits 16:19 are treated as reserved, so ELEV is bit 20; without
 // Embedded.Hypervisor the instruction behaves as if ELEV = 0.
 let Predicates = [HasVLE, HasVLESC], hasSideEffects = 1 in
+// E_SC is the VLE instruction e_sc.
+// The VLEPEM opcode tables that were opened do not list e_sc.
+// The definition fixes primary opcode 31 and extended opcode 36. Those bits were not read from a controlled page in this pass.
+//
+// Requirements:
+//   SRS005
+//
+// References:
+//   None.
+//
+// Applicability:
+//   VLE system call. An encoding page was not opened.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The opcode tables that were opened do not list this word. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_SC : I<31, (outs), (ins u1imm:$ELEV), "e_sc $ELEV", IIC_SprSC> {
   bits<1> ELEV;
   let Inst{6...19} = 0;

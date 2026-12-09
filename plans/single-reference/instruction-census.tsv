@@ -149,7 +149,7 @@ E_LIS	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4915	e_lis	VLE	implemented and veri
 E_AND2IS_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4956	e_and2is.	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_LI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	5000	e_li	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_DNH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6393	e_dnh	VLE	implemented but verification incomplete	e200z4RM PDF p. 101 describes e_dnh. The bit boxes did not extract as an opcode word.
-E_SC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1782		VLE		not yet read
+E_SC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6427	e_sc	VLE	blocked by missing reference material	No opened page shows the e_sc opcode word.
 SE_DNH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3497	se_dnh	VLE	implemented but verification incomplete	e200z4RM PDF p. 102 names se_dnh. The 0x000F word was not on that page.
 SE_B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3508	se_b	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_BC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3541	se_bc	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
