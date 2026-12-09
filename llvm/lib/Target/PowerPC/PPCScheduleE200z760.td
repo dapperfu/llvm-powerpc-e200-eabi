@@ -152,6 +152,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Engineering Note: Using 15 for a data-dependent range is a model choice. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntDivW,       [InstrStage<15, [E200Z760_EU1]>],
                                  [15, 1, 1]>,
+  // 64-bit divide class. It copies the word divide worst case. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Engineering Note: Table 4-4 lists no 64-bit divide, so this entry File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // should not be reached on this core. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntDivD,       [InstrStage<15, [E200Z760_EU1]>],
                                  [15, 1, 1]>,
   // Table 4-3: tw/twi latency 4 when the trap is taken.
