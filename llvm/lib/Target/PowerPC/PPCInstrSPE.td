@@ -2205,6 +2205,12 @@ def EVSUBFUSIAAW   : EVXForm_2<1218, (outs sperc:$RT), (ins sperc:$RA),
 def EVSUBFW        : EVXForm_1<516, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evsubfw $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
+// evsubifw is primary opcode 4 with extended opcode 0x206 in bits 21-31. UIMM
+// is in bits 11-15 and rB in bits 16-20. e200z759n3CRM Table 6-8 gives the same
+// encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-208
+// Reference Revision: Rev. 0, 10/2009
 def EVSUBIFW       : EVXForm_1<518, (outs sperc:$RT), (ins u5imm:$RA, sperc:$RB),
                                "evsubifw $RT, $RA, $RB", IIC_VecGeneral, []>;
 def EVXOR          : EVXForm_1<534, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
