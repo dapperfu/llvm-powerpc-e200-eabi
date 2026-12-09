@@ -77,7 +77,54 @@
 // RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z4,VLE,SPE \
 // RUN:     --implicit-check-not=_SOFT_FLOAT
 
-/// e200z1 has no floating-point unit (e200z1 RM, Table 3-1).
+// This preprocessor test expects soft-float macros for e200z1.
+// e200z1RM Table 3-1 lists floating-point instructions as
+// unsupported, and the cover says the manual supports e200z1. The
+// table names the e200 core rather than the token e200z1, and the
+// page does not name a silicon mask.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     cores/e200z1 Power Architecture Core Reference Manual
+//     [e200z1RM].pdf
+//     Document: e200z1RM
+//     Revision: Rev. 0
+//     Date: 09/2008
+//     Section: Table 3-1 List of Unsupported Instructions
+//     Page: 3-1
+//     PDF Page: 55
+//     The page says the e200 core does not support the instructions
+//     in Table 3-1, and that table lists floating-point
+//     instructions. The cover supports e200z1 and names no
+//     microcontroller. The cited page names Freescale as the
+//     publisher. This is a core manual, and it is the authority for
+//     this sentence.
+//
+// Applicability:
+//   Chip: unavailable
+//   Silicon: unavailable
+//   Core: e200z1
+//   Restrictions: The check lines are unchanged.
+//
+// Errata:
+//   N/A. The cited cover names no microcontroller.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // SOFT: #define _SOFT_DOUBLE 1
 // SOFT: #define _SOFT_FLOAT 1
 // E200: #define __NO_FPRS__ 1
