@@ -1,6 +1,64 @@
 /* Implements: SRS226 */
-/* Core 1. MPC5748GDS Rev. 6 Table 2, seven 256 KB blocks from 0x011C0000.
-   SRAM is the Table 4 window at 0x40040000, 256 KB. */
+/* Core 1 is not a number in section 58.1. Table 2 prints seven
+ * 256 KB blocks from 0x011C0000 through 0x0137FFFF and does
+ * not name a core. Table 4 prints 256 KB at 0x40040000.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 2 NVM Memory Map 1
+ *     Page: 7
+ *     PDF Page: 7
+ *     Blocks 7 through 13, 0x011C0000 through 0x0137FFFF,
+ *     are each 256 KB and available in the MPC5748 column.
+ *     The footer names MPC5748G, not MPC5748GDS.
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 4 RAM Memory Map
+ *     Page: 8
+ *     PDF Page: 8
+ *     0x40040000 through 0x4007FFFF is 256 KB, available in
+ *     the MPC5748G column.
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+ *     Page: 2867
+ *     PDF Page: 2867
+ *     Two e200z4204n3 cores and one e200z210n3 core. The page
+ *     does not number Core 1.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: Section 58.1 does not number Core 1.
+ *   Restrictions: No address or size in this file was changed.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   No linker line was changed. This commit did not run a test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 
 OUTPUT_FORMAT(elf32-powerpc)
 OUTPUT_ARCH(powerpc)
