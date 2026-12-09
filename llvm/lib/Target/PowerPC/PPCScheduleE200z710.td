@@ -42,6 +42,10 @@ def E200Z710_LSU : FuncUnit; // Load/store unit
 // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
 // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
 def E200Z710_BU  : FuncUnit; // Branch unit
+// Scalar EFPU2 floating-point unit. AN4802 lists scalar floating point. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+// Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
 def E200Z710_FPU : FuncUnit; // EFPU2 scalar
 
 // Operand cycles are [latency of each result, 1 for each source]: Table 15-3
