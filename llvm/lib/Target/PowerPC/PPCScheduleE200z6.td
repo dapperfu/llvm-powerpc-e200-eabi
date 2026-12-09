@@ -310,6 +310,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_SprMFCR,       [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1]>,
+  // mfocrf has no row in chapter 7.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7, Table 7-1, page 7-23
+  // Engineering Note: The entry uses the mfcr latency of 1.
   InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMFMSR,      [InstrStage<1, [E200Z6_EU]>],
