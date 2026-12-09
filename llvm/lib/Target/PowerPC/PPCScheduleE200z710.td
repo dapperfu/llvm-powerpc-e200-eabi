@@ -139,6 +139,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   InstrItinData<IIC_IntMulLI,      [InstrStage<1, [E200Z710_EU]>],
                                  [2, 1, 1]>,
   // Table 15-3: divide 4-15, blocking; use upper bound
+  // Divide takes 4 to 15 cycles and blocks; the stage uses 15. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
   InstrItinData<IIC_IntDivW,       [InstrStage<15, [E200Z710_EU]>],
                                  [15, 1, 1]>,
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z710_EU]>],
