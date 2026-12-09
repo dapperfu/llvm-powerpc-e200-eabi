@@ -1989,6 +1989,38 @@ def EFSMUL         : EFXForm_1<712, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$
                                "efsmul $RT, $RA, $RB", IIC_FPGeneral,
                                [(set f32:$RT, (any_fmul f32:$RA, f32:$RB))]>;
 
+// EFSNABS is the SPE instruction efsnabs.
+// SPEPEM Table B-1 lists extended opcode 709 for efsnabs.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 320
+//     efsnabs extended opcode 709
+//
+// Applicability:
+//   SPE or embedded floating-point instruction efsnabs.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efsnabs is primary opcode 4 with extended opcode 0x2C5 in bits 21-31. Bits
 // 16-20 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the
 // same encoding.
