@@ -86,6 +86,9 @@ def LWDX : XForm_1<31, 579, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                    "lwdx $RST, $RA, $RB", IIC_LdStLoad, []>;
 }
 let Predicates = [IsBookE, HasDecoratedCacheBypass] in {
+// lbdcbx is lbdx with instruction bit 30 clear (31/514). It treats the
+// access as cache inhibited, whatever the storage attributes are.
+// FIXME: Authoritative core reference required.
 def LBDCBX : XForm_1<31, 514, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                      "lbdcbx $RST, $RA, $RB", IIC_LdStLoad, []>;
 def LHDCBX : XForm_1<31, 546, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
