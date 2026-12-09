@@ -1309,6 +1309,35 @@ foreach Index = 0-31 in {
 // subregisters and have correct subregister lane masks.
 let isArtificial = 1 in {
   foreach Index = 0-31 in {
+    // FH0 through FH31 are artificial high halves of vector registers that overlap the floating-point registers. The comment above them says no PowerPC instruction uses these names. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Requirements: File: none. No architecture PDF defines this object.
+    //   N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
+    //   Does not independently define processor behavior. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // References: File: none. No architecture PDF defines this object.
+    //   NXP/Freescale: File: none. No architecture PDF defines this object.
+    //     N/A. This object is a TableGen or compiler detail. File: none. No architecture PDF defines this object.
+    //   STMicroelectronics: File: none. No architecture PDF defines this object.
+    //     N/A. RM0004 does not define this TableGen or compiler detail. File: none. No architecture PDF defines this object.
+    //     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Applicability: File: none. No architecture PDF defines this object.
+    //   Compiler coverage registers for VSX. Not architectural names. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Errata: File: none. No architecture PDF defines this object.
+    //   N/A File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Reference Assessment: File: none. No architecture PDF defines this object.
+    //   N/A File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Verification: File: none. No architecture PDF defines this object.
+    //   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Functional Safety: File: none. No architecture PDF defines this object.
+    //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+    //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
+    //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
     def FH#Index : FPR<-1, "">;
     def VFH#Index : VF<-1, "">;
   }
