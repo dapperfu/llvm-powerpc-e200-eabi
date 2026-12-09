@@ -4852,6 +4852,7 @@ def PPCRegGxRCNoR0Operand : AsmOperandClass {
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM hardware-mode register class. The modes are PPC32 and PPC64. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
