@@ -568,6 +568,45 @@ unsigned PPCTTIImpl::getMaxInterleaveFactor(ElementCount VF,
   // The e200 cores have one load/store unit and one multiplier (MPC5744P RM,
   // Rev. 6, Table 15-2), so a second copy of a loop body has no unit to run
   // on.
+  // The paragraph above Table 15-2 prints one load/store unit and one
+  // integer multiply and divide unit. The return stays 1.
+  //
+  // Requirements:
+  //   MISSING - Derived device-specific requirement requires formal
+  //   allocation.
+  //
+  // References:
+  //   NXP:
+  //     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+  //     Document: MPC5744P Reference Manual
+  //     Revision: Rev. 6
+  //     Date: 06/2016
+  //     Section: 15.3 Dual-issue operation, Table 15-2
+  //     Page: 371
+  //     PDF Page: 733
+  //     Only a single load/store unit is provided. Only a single
+  //     integer multiply and divide unit is provided.
+  //
+  // Applicability:
+  //   Chip: MPC5744P
+  //   Silicon: unavailable
+  //   Core: the core described in chapter 15 of this manual
+  //   Restrictions: The return value stays 1.
+  //
+  // Errata:
+  //   UNAVAILABLE. No mask-set errata file was opened.
+  //
+  // Reference Assessment:
+  //   SINGLE_PARTIAL
+  //
+  // Verification:
+  //   The return value was not changed. This commit did not run a test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   if (Directive == PPC::DIR_E200)
     return 1;
 
