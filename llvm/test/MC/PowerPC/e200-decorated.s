@@ -4,6 +4,46 @@
 # primary opcode 31 and keep their encoding in VLE code (Power ISA 2.07B Book
 # VLE ch. 7); the e200z4251n3 is VLE only. dsn is extended opcode 483 as in
 # Power ISA 2.07B (EREF 2.0 gives 473).
+# Section 34.1 says rA is the decoration and rB is the address,
+# and Table 34-1 lists lbdx and lbdcbx. The table does not list
+# dsn. The checks stay as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   NXP Semiconductors:
+#     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+#     Document: MPC5744P Reference Manual
+#     Revision: Rev. 6
+#     Date: 06/2016
+#     Section: 34.1 Introduction, Table 34-1
+#     Page: 945 and 946
+#     PDF Page: 1307 and 1308
+#     rB is the effective address and rA is the decoration.
+#     Table 34-1 lists lbdx and lbdcbx.
+#
+# Applicability:
+#   Chip: MPC5744P
+#   Silicon: unavailable
+#   Core: the e200zX cores named in section 34.1
+#   Restrictions: The checks stay as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The checks were not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -show-encoding \
 # RUN:   %s | FileCheck %s
