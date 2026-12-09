@@ -2644,6 +2644,38 @@ let isCompare = 1 in {
 // Reference Revision: Rev. 0, 10/2009
 def EVCMPEQ        : EVXForm_3<564, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "evcmpeq $crD, $RA, $RB", IIC_VecGeneral, []>;
+// EVCMPGTS is the SPE instruction evcmpgts.
+// SPEPEM Table B-1 lists extended opcode 561 for evcmpgts.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 321
+//     evcmpgts extended opcode 561
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evcmpgts.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evcmpgts is primary opcode 4 with extended opcode 0x231 in bits 21-31. crfD
 // is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 6-8 gives the same
 // encoding.
