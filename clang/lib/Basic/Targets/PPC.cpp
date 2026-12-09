@@ -2383,6 +2383,49 @@ void PPCTargetInfo::adjust(DiagnosticsEngine &Diags, LangOptions &Opts,
     ABI = "vec-extabi";
 }
 
+/// Double Reference: Returns the PowerPC builtin table built from
+/// clang/Basic/BuiltinsPPC.def, which includes the generated __builtin_lsp_*
+/// section. The table is a generated region and is not commented here.
+///
+/// Requirements:
+///   N/A at this function. The LSP builtin section of BuiltinsPPC.def carries
+///   its own requirement note.
+///
+/// References:
+///   NXP/Freescale:
+///     LSPAPURM, Lightweight Signal Processing APU Reference Manual, Rev. 3,
+///     12/2012 (Freescale Semiconductor).
+///     e200_references/instructions/LSPAPURM.pdf
+///     Section 1.1 Overview, PDF p. 3, printed p. 3. LSP APU overview; the
+///     __builtin_lsp_* entries gate on the lsp feature.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/LSPAPURM.pdf#page=3
+///   STMicroelectronics:
+///     PM0045, SPE APU programming interface manual, Doc ID 13881 Rev 3
+///     (STMicroelectronics).
+///     e200_references/instructions/Signal Processing Engine APU Programming Interface Manual [PM0045].pdf
+///     Section 2.2.5 Programming interface, PDF p. 18, printed p. 18. SPE
+///     operators are __ev_ intrinsics; the table read for this commit has no
+///     __ev_ entries. Closest section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Signal%20Processing%20Engine%20APU%20Programming%20Interface%20Manual%20%5BPM0045%5D.pdf#page=18
+///
+/// Applicability:
+///   Clang front end, all PowerPC targets.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   IMPLEMENTATION_DERIVED
+///   This getter only returns the table. Builtin names are compiler
+///   conventions; LSP has NXP documentation only.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang implementation detail.
+///   Review: Independent review not performed.
 llvm::SmallVector<Builtin::InfosShard>
 PPCTargetInfo::getTargetBuiltins() const {
   return {{&BuiltinStrings, BuiltinInfos}};
