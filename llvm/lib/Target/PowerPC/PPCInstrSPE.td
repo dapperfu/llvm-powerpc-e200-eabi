@@ -697,6 +697,11 @@ def EVADDIW        : EVXForm_1<514, (outs sperc:$RT), (ins u5imm:$RA, sperc:$RB)
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVADDSMIAAW    : EVXForm_2<1225, (outs sperc:$RT), (ins sperc:$RA),
                                "evaddsmiaaw $RT, $RA", IIC_VecComplex, []>;
+// evaddssiaaw is primary opcode 4 with extended opcode 0x4C1 in bits 21-31.
+// Bits 16-20 must be 0. e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-210
+// Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVADDSSIAAW    : EVXForm_2<1217, (outs sperc:$RT), (ins sperc:$RA),
                                "evaddssiaaw $RT, $RA", IIC_VecComplex, []>;
