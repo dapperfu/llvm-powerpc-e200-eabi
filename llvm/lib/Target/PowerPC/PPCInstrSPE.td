@@ -11570,6 +11570,32 @@ def : Pat<(f32 (fmaximumnum f32:$a, f32:$b)), (EFSMAX $a, $b)>;
 def : Pat<(f32 (fminimumnum f32:$a, f32:$b)), (EFSMIN $a, $b)>;
 }
 
+// PPCfmul_contract is an LLVM selection helper.
+// It is a pattern fragment, a custom inserter, an immediate predicate, or an address matcher.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal to instruction selection.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // A multiply and an add or subtract that may be contracted. efsmadd and its
 // variants compute (rA * rB) +/- rD, negated for efsnm*; the e200 manuals do
 // not say whether the product is rounded first, so only contractible
