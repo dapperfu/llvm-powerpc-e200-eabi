@@ -82,10 +82,58 @@
 //===----------------------------------------------------------------------===//
 
 def PPCE200Z210Model : SchedMachineModel {
-  // AN4802 lists the MPC5748G Core 2 e200z210n3 as single issue. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
-  // Reference Location: Section 2.1, Table 3, page 3 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // IssueWidth is 1. Section 58.1 says the z210n3 core is
+  // single-issue. AN4802 prints the MPC5748G Core 2 row as
+  // e200z210n3 and Single.
+  //
+  // Requirements:
+  //   MISSING - Derived device-specific requirement requires formal
+  //   allocation.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+  //     Document: MPC5748G Reference Manual
+  //     Revision: Rev. 7.1
+  //     Date: 01/2019
+  //     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+  //     Page: 2867
+  //     PDF Page: 2867
+  //     The z210n3 core is a single-issue core. The page does
+  //     not number Core 2.
+  //     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  //     Document: AN4802
+  //     Revision: Rev 0
+  //     Date: 10/2013
+  //     Section: Table 3
+  //     Page: 3
+  //     PDF Page: 3
+  //     The MPC5748G revision 1.0 Core 2 row lists e200z210n3
+  //     and Single. The footer names Freescale Semiconductor.
+  //     The 1.0 value is that table column, not a silicon mask.
+  //
+  // Applicability:
+  //   Chip: MPC5748G
+  //   Silicon: unavailable
+  //   Core: AN4802 names Core 2 as e200z210n3.
+  //   Restrictions: IssueWidth stays 1.
+  //
+  // Errata:
+  //   UNAVAILABLE. No mask-set errata file was opened.
+  //
+  // Reference Assessment:
+  //   SINGLE_VERIFIED
+  //
+  // Verification:
+  //   IssueWidth was not changed. This commit did not run a
+  //   test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
+  //
   let IssueWidth = 1;
   // No authorized document gives instruction timing for the File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
   // e200z210n3, so this model has no latency data. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
