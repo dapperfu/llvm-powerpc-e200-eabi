@@ -5245,6 +5245,7 @@ def memrix : Operand<iPTR> {   // memri where the imm is 4-aligned.
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM memory operand. Not an e200 Book E form documented in this pass. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
