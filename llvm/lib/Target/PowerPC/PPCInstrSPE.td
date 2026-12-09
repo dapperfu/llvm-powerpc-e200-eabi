@@ -11298,6 +11298,38 @@ def EVFSSUBX       : EVXForm_1<681, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVFSADDSUBX    : EVXForm_1<682, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsaddsubx $RT, $RA, $RB", IIC_VecComplex, []>;
+// EVFSSUBADDX is the EFPU2 instruction evfssubaddx.
+// PDF p. 320 lists evfssubaddx with extended opcode 683.
+// The definition uses that extended opcode. Register fields are not fixed opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Table 6-16 or Table 6-17
+//     PDF p. 320
+//     evfssubaddx extended opcode 683
+//
+// Applicability:
+//   EFPU2 instruction. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode table on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evfssubaddx is primary opcode 4 with extended opcode 0x2AB in bits 21-31.
 // e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
 // Reference Part Number: e200z4RM
