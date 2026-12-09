@@ -283,4 +283,46 @@ RCHW1:
 	.long core1_entry
 
 	.section .shared, "aw", @nobits
+/* The shared reservation is 0x1000. Table 4 prints RAM
+ * sizes of 8 KB, 56 KB, 64 KB, 128 KB, and 256 KB, and does
+ * not print 4 KB. The reservation was not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 4 RAM Memory Map
+ *     Page: 8
+ *     PDF Page: 8
+ *     The printed RAM sizes are 8 KB, 56 KB, 64 KB, 128 KB,
+ *     and 256 KB.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: The RAM rows do not name a core.
+ *   Restrictions: The reservation stays 0x1000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   The reservation was not changed. This commit did not run
+ *   a test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 	.space 0x1000
