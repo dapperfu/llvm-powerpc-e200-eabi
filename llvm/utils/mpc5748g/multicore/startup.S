@@ -539,6 +539,46 @@ shared_fill:
 	e_lis 4, core2_entry@h
 	e_or2i 4, core2_entry@l
 	e_add16i 4, 4, 1
+	/* 492 is the CADDR3 offset. Section 38.3.95 prints base +
+	 * 1ECh. The displacement was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.95 CORE3 Address Register (MC_ME_CADDR3)
+	 *     Page: 1217
+	 *     PDF Page: 1217
+	 *     Address is FFFB_8000h base + 1ECh offset.
+	 *
+	 * Applicability:
+	 *   Chip: MPC5748G
+	 *   Silicon: unavailable
+	 *   Core: The register is named Core3.
+	 *   Restrictions: The displacement stays 492.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_VERIFIED
+	 *
+	 * Verification:
+	 *   The displacement was not changed. This commit did not
+	 *   run a test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	e_stw 4, 492(3)
 	e_lwz 5, 4(3)
 	e_srwi 6, 5, 16
