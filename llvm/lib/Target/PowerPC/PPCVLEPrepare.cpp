@@ -595,6 +595,32 @@ bool PPCVLEPrepare::rewrite(MachineInstr &MI) {
   }
 }
 
+// PPCVLEPrepare::runOnMachineFunction is a code-generation pass entry.
+// PPCVLEPrepare rewrites instructions before VLE conversion.
+// The opcodes it selects are documented on the instruction definitions. This function adds no opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal to VLE code generation.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The function was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Pass classification.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 bool PPCVLEPrepare::runOnMachineFunction(MachineFunction &MF) {
   const PPCSubtarget &Subtarget = MF.getSubtarget<PPCSubtarget>();
   // Not skippable: PPCVLEConversion relies on it.
