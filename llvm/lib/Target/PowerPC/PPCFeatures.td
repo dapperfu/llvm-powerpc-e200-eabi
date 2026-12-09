@@ -894,6 +894,40 @@ def FeatureDirectMove :
   SubtargetFeature<"direct-move", "HasDirectMove", "true",
                    "Enable Power8 direct move instructions",
                    [FeatureVSX]>;
+// This flag turns on the byte and halfword reservation instructions.
+// e200z4RM Table 3-3 names lbarx, lharx, stbcx., and sthcx. with lwarx and stwcx.
+// The table does not say every e200 core implements that set.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//   e200z4RM, Rev. 0, 10/2009
+//   Table 3-3
+//   PDF p. 95
+//   lbarx, lharx, and the matching conditional stores
+//
+// Applicability:
+//   Extension: part-word atomic reservations
+//   Core: e200z4RM supports e200z446n3. Other models are not settled on this page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   PDF page 95 was read.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeaturePartwordAtomic : SubtargetFeature<"partword-atomics",
                                              "HasPartwordAtomics", "true",
                                              "Enable l[bh]arx and st[bh]cx.">;
