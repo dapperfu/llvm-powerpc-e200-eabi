@@ -1057,6 +1057,12 @@ def E_CTRL_DEP : VLEForm_BD15_pred<0, (outs),
                                         vlebrtarget15:$BD15),
                                    "e_b${cond:cc} ${cond:reg}, $BD15">;
 let isCall = 1, hasSideEffects = 0, Defs = [LR], Uses = [RM] in {
+// e_bl is the BD24 form 0x78000001: BD24 is bits 7:30 and LK is bit 31 (1
+// here).
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_BL : VLEForm_BD24<1, (outs), (ins vlebrtarget24:$BD24), "e_bl $BD24">;
 let Defs = [LR, CTR], Uses = [CTR, RM] in
 def E_BCL : VLEForm_BD15<1, (outs),
