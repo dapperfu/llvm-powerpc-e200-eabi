@@ -61,6 +61,52 @@ static cl::opt<unsigned> VLECSRHintUses(
 static unsigned offsetMinAlignForOpcode(unsigned OpC);
 
 #ifndef NDEBUG
+/// Debug-build helper. Returns the subtarget option report_acc_moves
+/// for the function that holds MBB. emitAccCopyInfo and the spill/restore
+/// report helpers use it to dump Power10 MMA accumulator moves. It is not
+/// compiled when NDEBUG is defined and does not affect generated code.
+///
+/// Requirements:
+///   N/A - Internal LLVM implementation detail.
+///   Does not independently define processor behavior.
+///
+/// References:
+///   NXP/Freescale:
+///     EREF 2.0, Rev. 0, 09/2011 (Freescale)
+///     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+///     Section 3.3.1 General-Purpose Registers (GPRs), PDF p. 70, printed p. 3-14.
+///     32 GPRs; 32-bit on 32-bit implementations; category SPE extends them to 64 bits.
+///     The page does not define this LLVM debug option or the
+///     Power10 MMA accumulator; it is the closest register-model
+///     section opened.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=70
+///   STMicroelectronics:
+///     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics)
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 3.14.2 Accumulator (ACC), PDF p. 123, printed p. 123.
+///     The 64-bit ACC holds the results of the SPE multiply-accumulate forms.
+///     This is the SPE accumulator, not the MMA accumulator the
+///     helper reports. RM0004 does not define this unit.
+///     SSS 2.1 does not name the RM0004 filename.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=123
+///
+/// Applicability:
+///   LLVM PowerPC debug builds only (NDEBUG undefined). Power10 MMA
+///   registers do not exist on e200 cores.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///
+/// Verification:
+///   No test names this helper. Verification gap.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of an LLVM debug-only helper.
+///   Review: Independent review not performed.
 static bool reportAccMoves(const MachineBasicBlock &MBB) {
   return MBB.getParent()
       ->getSubtarget<PPCSubtarget>()
