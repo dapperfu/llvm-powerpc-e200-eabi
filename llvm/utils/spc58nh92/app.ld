@@ -469,6 +469,61 @@ MEMORY
      *   review is outstanding.
      */
     m_text : ORIGIN = 0x01000000, LENGTH = 0x200000
+    /* m_data starts at 0x40000000. Table 5 starts System RAM
+     * there, and Table 7 marks 0x40000000 through 0x40017FFF
+     * Reserved. Table 76 starts SPC58NH92 PRAMC_0 at
+     * 0x40028000. The origin was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   STMicroelectronics:
+     *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+     *     Document: RM0452
+     *     Revision: Rev 4
+     *     Date: June 2021
+     *     Section: 5 Table 5 Overview Memory Map
+     *     Page: 76
+     *     PDF Page: 76
+     *     0x40000000 through 0x407FFFFF is System RAM.
+     *     Section: 5.2 Table 7 System and stand-by RAM memory map
+     *     Page: 79
+     *     PDF Page: 79
+     *     0x40000000 through 0x40017FFF is Reserved.
+     *     chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf
+     *     Document: DS12304
+     *     Revision: Rev 5
+     *     Date: June 2021
+     *     Section: Table 76 RAM Options triple core
+     *     Page: 136
+     *     PDF Page: 136
+     *     SPC58NH92 PRAMC_0 starts at 0x40028000.
+     *
+     * Applicability:
+     *   Chip: SPC58xHx in RM0452. DS12304 Table 76 names
+     *   SPC58NH92.
+     *   Silicon: unavailable
+     *   Core: e200z4256n3 is the application core named above.
+     *   Restrictions: The origin stays 0x40000000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   IMPLEMENTATION_MISMATCH
+     *
+     * Verification:
+     *   The origin was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     m_data : ORIGIN = 0x40000000, LENGTH = 0x80000
 }
 
