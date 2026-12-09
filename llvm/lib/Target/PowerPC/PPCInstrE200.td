@@ -19,6 +19,37 @@
 // bit 6 set, the high bit of the rD field (here RST = 16), and keep that
 // encoding in VLE code (VLEPEM Table B-3 has the three Book E rows).
 let Predicates = [IsBookE, HasMPU], hasSideEffects = 1, RST = 16 in {
+// MPURE is the instruction mpure.
+// AN4802 PDF p. 6 describes the MPU and entry counts. It does not give the mpure encoding.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Opcode or feature table
+//     PDF p. 6
+//     mpure
+//
+// Applicability:
+//   e200 core-specific instruction mpure.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // mpure copies the MPU entry picked by MAS0[INST, SHD, ESEL] into MAS0-MAS3. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // It is the tlbre word with bit 6 set, so it encodes as 0x7E000764. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
