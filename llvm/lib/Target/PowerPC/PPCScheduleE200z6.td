@@ -265,6 +265,12 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Table 7-1 prints load/store multiple as 3+n/2. The 3 is the same load
   // latency; n is the word count, which one itinerary cannot vary. The n/2
   // term is left off this class.
+  // lmw and stmw take 3 + n/2 cycles at most, n the word count. This File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // entry keeps the 3. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, pages 7-34 and 7-36 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Engineering Note: An itinerary cannot vary with n, so the n/2 term and File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // the 1 + n/2 throughput are left out. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
   InstrItinData<IIC_LdStLMW,       [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z6_LSU]>],
