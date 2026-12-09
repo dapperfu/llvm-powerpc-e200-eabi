@@ -179,6 +179,37 @@ def LWDX : XForm_1<31, 579, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                    "lwdx $RST, $RA, $RB", IIC_LdStLoad, []>;
 }
 let Predicates = [IsBookE, HasDecoratedCacheBypass] in {
+// LBDCBX is the instruction lbdcbx.
+// PDF p. 244 lists lbdx and does not list lbdcbx. A search of this manual found no lbdcbx.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     EREF 2.0, Rev. 0, 09/2011
+//     Opcode or feature table
+//     PDF p. 244
+//     lbdcbx
+//
+// Applicability:
+//   e200 core-specific instruction lbdcbx.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // lbdcbx is lbdx with instruction bit 30 clear (31/514). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.
