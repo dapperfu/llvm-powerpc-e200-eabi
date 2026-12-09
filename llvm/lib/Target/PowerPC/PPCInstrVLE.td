@@ -1171,6 +1171,12 @@ def E_LBZU : VLEForm_D8<0x00, (outs gprc:$RST, ptr_rc_nor0:$ea_result),
 def E_LHZU : VLEForm_D8<0x01, (outs gprc:$RST, ptr_rc_nor0:$ea_result),
                         (ins (vlememd8 $D8, $RA):$addr), "e_lhzu $RST, $addr",
                         IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_result">;
+// e_lwzu is the D8 form 0x18010200 with XO 0x02 in bits 16:23 and D8 in bits
+// 24:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_LWZU : VLEForm_D8<0x02, (outs gprc:$RST, ptr_rc_nor0:$ea_result),
                         (ins (vlememd8 $D8, $RA):$addr), "e_lwzu $RST, $addr",
                         IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_result">;
