@@ -11915,6 +11915,32 @@ include "PPCInstrSPE2.td"
 // Expanded after register allocation, when the field is known, into mfocrf
 // (mfcr without FeatureMFOCRF) and rlwinm.
 let hasSideEffects = 0 in
+// SPE_CRBIT is an LLVM selection helper.
+// It is a pattern fragment, a custom inserter, an immediate predicate, or an address matcher.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal to instruction selection.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SPE_CRBIT : PPCPostRAExpPseudo<(outs gprc:$rD), (ins crrc:$cr, u2imm:$bit)>;
 
 // Addresses for the SPE D-form loads and stores: a base register plus a
