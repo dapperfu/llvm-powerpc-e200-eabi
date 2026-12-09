@@ -466,6 +466,8 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPSGeneral,    [InstrStage<1, [E200Z4_FPU]>],
                                  [2, 1, 1]>, // efs*: latency 2, throughput 1
+  // efd* double-precision ops: modeled as 2 cycles, 1 per cycle.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPDGeneral,    [InstrStage<1, [E200Z4_FPU]>],
                                  [2, 1, 1]>, // efs*: latency 2, throughput 1
   // efsadd, efssub: 2-cycle latency, 1 per cycle.
