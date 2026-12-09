@@ -627,10 +627,67 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   if (HasSPE && !HasOnlyScalarEFP)
     Builder.defineMacro("__SPE__");
   // GCC compatibility: NXP GCC 4.9.4 defines both macros for -mvle.
-  // An MPC5748G configuration is VLE and has no classic floating-point
-  // registers (AN4802 Rev. 0, Table 3). Its endianness is not recorded in
-  // e200_references/chips/MPC5748G Research Note.md, so neither endian macro
-  // is defined.
+  // The VLE macros are defined for any core that has VLE, and this
+  // comparison is unchanged. MPC5748GRM section 58.1 says every core
+  // on this device is a 32-bit PowerISA 2.06 VLE-compliant design, and
+  // section 57.4.8.4 says the MCU only supports VLE code. AN4802
+  // Table 3 prints Book E as No for the MPC5748G e200z4204n3 and
+  // e200z210n3 rows, with Floating Point Scalar and No.
+  //
+  // Requirements:
+  //   IRS055, IRS056.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+  //     Document: MPC5748GRM
+  //     Revision: Rev. 7.1
+  //     Date: 01/2019
+  //     Section: 57.4.8.4 Download start address, VLE bit;
+  //     58.1 Overview of the e200z210n3 and e200z4204n3 cores
+  //     Page: 2861, 2867
+  //     PDF Page: 2861, 2867
+  //     Section 58.1 says this device uses two e200z4204n3 cores and
+  //     one e200z210n3 core, and that all cores are VLE-compliant
+  //     with 32-bit GPRs. Section 57.4.8.4 says the MCU only supports
+  //     VLE code. These pages do not name a silicon revision.
+  //     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  //     Document: AN4802
+  //     Revision: Rev 0
+  //     Date: 10/2013
+  //     Section: 2.1 e200zx core execution options, Table 3
+  //     Page: 3, 4
+  //     PDF Page: 3, 4
+  //     The MPC5748G rows print Book E No. Floating Point is Scalar
+  //     for e200z4204n3 and No for e200z210n3. The Rev 0 pages name
+  //     Freescale as the publisher. The research note
+  //     chips/MPC5748G Research Note.md is a project record in
+  //     e200_references/chips/. It is not a manufacturer manual and
+  //     is not a reference for this comment.
+  //
+  // Applicability:
+  //   Chip: MPC5748G
+  //   Silicon: unavailable
+  //   Core: e200z4204n3 and e200z210n3
+  //   Restrictions: The VLE-macro test is unchanged. It is not
+  //   limited to these two names.
+  //
+  // Errata:
+  //   UNAVAILABLE. No MPC5748G mask-set errata file was opened
+  //   for this comment.
+  //
+  // Reference Assessment:
+  //   MULTI_VERIFIED
+  //
+  // Verification:
+  //   clang/test/Preprocessor/ppc-mpc5748g.c checks __VLE__ for
+  //   -target-cpu e200z4204n3. This commit did not run that test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   // Implements: IRS055
   // Implements: IRS056
   if (HasVLE) {
