@@ -41,7 +41,7 @@ Before beginning:
 2. Read `CLAUDE.md`, `AGENTS.md`, and applicable contributor instructions where present.
 3. Read the existing Git commit message requirements.
 4. Inventory the existing requirements and traceability infrastructure.
-5. Inventory all reference material under `reference/`.
+5. Inventory all reference material under `e200_references/`. The in-tree `reference/` tree is superseded. Do not delete it in this project. Citations use repository-relative paths under the `e200_references` submodule (`https://github.com/dapperfu/e200_references.git`).
 6. Identify the upstream LLVM baseline and all downstream modifications.
 7. Record the starting Git commit SHA.
 8. Identify existing verification and regression test infrastructure.
@@ -98,6 +98,12 @@ Confirm all normative clause mappings against the controlled editions of the sta
 These standards references identify intended engineering objectives. They do not constitute a declaration of compliance or certification.
 
 ## 5. Controlled Reference Material
+
+The controlled reference root is the `e200_references` submodule. Every filename in this section is resolved under `e200_references/`, not under `reference/`.
+
+`reference/` remains in the tree as a superseded copy. Its README names files that are absent there, including `reference/instructions/Power/RM0004.pdf`. Those documents are inventoried from `e200_references/`. SSS statements that still name `reference/` paths are immutable. A path update of that kind is a new requirement, not an edit of SSS 2.1. `reqs/trace/file_register.tsv` paths change only after a checksum join identifies the successor file, in a commit that is not a function-documentation commit.
+
+A document distributed by NXP shall not automatically be attributed to NXP as its original author. That rule is unchanged.
 
 ### 5.1 NXP-distributed architectural references
 
