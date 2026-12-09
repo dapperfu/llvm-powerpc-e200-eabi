@@ -1339,13 +1339,38 @@ def SE_SRAW : VLEForm_RR_tied<0x41, "se_sraw $RX, $RY", IIC_IntShift>;
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_SLW : VLEForm_RR_tied<0x42, "se_slw $RX, $RY", IIC_IntGeneral>;
 
-// se_or, se_andc, se_and[.] (VLEPEM ch. 3; Table B-3: 4400-4600). Bit 7 of
-// se_and is Rc.
-// se_or is the RR form 0x4400 with RY in bits 8:11 and RX in bits 12:15.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_OR is the VLE instruction se_or.
+// VLEPEM lists it as RR_tied with opcode column 0x4400.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 134
+//     se_or 0x4400
+//
+// Applicability:
+//   VLE short form RR_tied. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 134 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_OR : VLEForm_RR_tied<0x44, "se_or $RX, $RY", IIC_IntSimple>;
 // se_andc is the RR form 0x4500 with RY in bits 8:11 and RX in bits 12:15.
 // Reference Part Number: e200z3coreRM
