@@ -405,6 +405,11 @@ def SE_CMPHL : VLEForm_RR_cmp<0x0F, "se_cmphl $RX, $RY">;
 
 // se_srw, se_sraw, se_slw (VLEPEM ch. 3; Table B-3: 4000-4200). se_sraw sets
 // CA.
+// se_srw is the RR form 0x4000 with RY in bits 8:11 and RX in bits 12:15. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list) File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
 def SE_SRW : VLEForm_RR_tied<0x40, "se_srw $RX, $RY", IIC_IntGeneral>;
 let Defs = [CARRY] in
 def SE_SRAW : VLEForm_RR_tied<0x41, "se_sraw $RX, $RY", IIC_IntShift>;
