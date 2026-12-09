@@ -2193,12 +2193,38 @@ def SE_LBZ : VLEForm_SD4_load<0x8, vlememsd4b, "se_lbz $RZ, $addr",
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_STB : VLEForm_SD4_store<0x9, vlememsd4b, "se_stb $RZ, $addr",
                                IIC_LdStStore>;
-// se_lhz is the SD4 form 0xA000 with SD4 in bits 4:7, RZ in bits 8:11 and RX in
-// bits 12:15. SD4 counts halfwords.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_LHZ is the VLE instruction se_lhz.
+// VLEPEM lists it as SD4_load with opcode column 0xA000.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 134
+//     se_lhz 0xA000
+//
+// Applicability:
+//   VLE short form SD4_load. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 134 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_LHZ : VLEForm_SD4_load<0xA, vlememsd4h, "se_lhz $RZ, $addr",
                               IIC_LdStLoad>;
 // se_sth is the SD4 form 0xB000 with SD4 in bits 4:7, RZ in bits 8:11 and RX in
