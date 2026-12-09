@@ -1663,6 +1663,11 @@ def EVMRA          : EVXForm_2<1220, (outs sperc:$RT), (ins sperc:$RA),
 // Reference Revision: Rev. 0, 10/2009
 def EVMWHSMF       : EVXForm_1<1103, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmwhsmf $RT, $RA, $RB", IIC_VecComplex, []>;
+// evmwhsmfa is primary opcode 4 with extended opcode 0x46F in bits 21-31.
+// e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-212
+// Reference Revision: Rev. 0, 10/2009
 let Defs = [SPEACC] in
 def EVMWHSMFA      : EVXForm_1<1135, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmwhsmfa $RT, $RA, $RB", IIC_VecComplex, []>;
