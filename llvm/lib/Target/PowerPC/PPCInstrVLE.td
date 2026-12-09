@@ -1442,6 +1442,12 @@ def E_RLWIMI : VLEForm_M<0, (outs gprc:$RA),
                               u5imm:$ME),
                          "e_rlwimi $RA, $RS, $SH, $MB, $ME", IIC_IntRotate>,
                RegConstraint<"$RAi = $RA">;
+// e_rlwinm is the M form 0x74000001 with SH, MB and ME in bits 16:30. Bit 31 is
+// 0 for e_rlwimi and 1 for e_rlwinm.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_RLWINM : VLEForm_M<1, (outs gprc:$RA),
                          (ins gprc:$RS, u5imm:$SH, u5imm:$MB, u5imm:$ME),
                          "e_rlwinm $RA, $RS, $SH, $MB, $ME", IIC_IntGeneral>;
