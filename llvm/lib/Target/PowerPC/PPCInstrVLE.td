@@ -158,6 +158,11 @@ class VLEForm_RR_cmp<bits<8> opcode, string asmstr>
 
 let hasSideEffects = 1 in {
 // se_illegal, se_isync, se_sc (VLEPEM ch. 3; Table B-3: 0000, 0001, 0002).
+// se_illegal is the 16-bit C-form word 0x0000. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list) File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
 def SE_ILLEGAL : VLEForm_C<0x0000, "se_illegal", IIC_BrB>;
 def SE_ISYNC : VLEForm_C<0x0001, "se_isync", IIC_SprISYNC>;
 def SE_SC : VLEForm_C<0x0002, "se_sc", IIC_SprSC>;
