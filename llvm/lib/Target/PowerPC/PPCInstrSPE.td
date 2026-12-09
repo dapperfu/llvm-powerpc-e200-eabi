@@ -1904,6 +1904,11 @@ def EVMWUMI        : EVXForm_1<1112, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 let Defs = [SPEACC] in
 def EVMWUMIA       : EVXForm_1<1144, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmwumia $RT, $RA, $RB", IIC_VecComplex, []>;
+// evmwumiaa is primary opcode 4 with extended opcode 0x558 in bits 21-31.
+// e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-213
+// Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVMWUMIAA      : EVXForm_1<1368, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmwumiaa $RT, $RA, $RB", IIC_VecComplex, []>;
