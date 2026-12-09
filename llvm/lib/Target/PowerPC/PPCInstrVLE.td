@@ -823,6 +823,38 @@ def SE_MFCTR : VLEForm_R<0x00A, (outs vlegprc:$RX), (ins), "se_mfctr $RX",
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let Defs = [CTR] in
+// SE_MTCTR is the VLE instruction se_mtctr.
+// VLEPEM lists it as R with opcode column 0x00B0.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 134
+//     se_mtctr 0x00B0
+//
+// Applicability:
+//   VLE short form R. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 134 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_MTCTR : VLEForm_R<0x00B, (outs), (ins vlegprc:$RX), "se_mtctr $RX",
                          IIC_SprMTSPR>;
 }
