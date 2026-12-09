@@ -47,6 +47,9 @@ def MPUSYNC : XForm_0<31, 566, (outs), (ins), "mpusync", IIC_SprTLBSYNC, []>;
 // 10-bit TMR field is split like an SPR number. The e200z4251n3 has one,
 // TMCFG0, TMR 16 (MPC5744P RM, Rev. 6, Figure 15-2).
 let Predicates = [IsBookE] in {
+// mftmr copies a thread management register into rT. The 10-bit TMR number
+// is split into swapped 5-bit halves like an SPR number (31/366).
+// FIXME: Authoritative core reference required.
 def MFTMR : XFXForm_1<31, 366, (outs gprc:$RST), (ins i32imm:$SPR),
                       "mftmr $RST, $SPR", IIC_SprMFSPR>;
 def MTTMR : XFXForm_1<31, 494, (outs), (ins i32imm:$SPR, gprc:$RST),
