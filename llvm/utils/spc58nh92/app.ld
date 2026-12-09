@@ -132,6 +132,67 @@ __STACK_SIZE = 4096;
  *   review is outstanding.
  */
 __SRAM_BASE_ADDR = 0x40000000;
+/* __SRAM_SIZE is 0x80000, which is 512 KB. Table 76 gives
+ * SPC58NH92 two 256 KB system RAM blocks, PRAMC_0 and
+ * PRAMC_1, and a 1088 KB system SRAM total on the features
+ * list. No opened row is one 512 KB region, and the size was
+ * not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   STMicroelectronics:
+ *     chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf
+ *     Document: DS12304
+ *     Revision: Rev 5
+ *     Date: June 2021
+ *     Section: Table 2 Features list
+ *     Page: 8
+ *     PDF Page: 8
+ *     System SRAM is 1088 KB, including 256 KB of standby RAM,
+ *     for SPC58EHx and SPC58NHx.
+ *     Section: Table 76 RAM Options triple core
+ *     Page: 136
+ *     PDF Page: 136
+ *     SPC58NH92 PRAMC_0 is 256 KB at 0x40028000 through
+ *     0x40067FFF. PRAMC_1 is 256 KB at 0x40068000 through
+ *     0x400A7FFF. The total printed for that column is 1280 KB,
+ *     including tightly coupled memory.
+ *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+ *     Document: RM0452
+ *     Revision: Rev 4
+ *     Date: June 2021
+ *     Section: 5.2 Table 7 System and stand-by RAM memory map
+ *     Page: 79
+ *     PDF Page: 79
+ *     The same two 256 KB addresses are printed for SPC58xHx.
+ *     This page does not print SPC58NH92.
+ *
+ * Applicability:
+ *   Chip: SPC58NH92 in DS12304 Table 76. RM0452 describes
+ *   SPC58xHx.
+ *   Silicon: unavailable
+ *   Core: e200z4256n3 is the application core named above.
+ *   Restrictions: The symbol stays 0x80000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   IMPLEMENTATION_MISMATCH
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 __SRAM_SIZE = 0x80000;
 app_entry = 0x01000000;
 
