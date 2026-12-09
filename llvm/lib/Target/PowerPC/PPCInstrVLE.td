@@ -2042,11 +2042,38 @@ let Defs = [CARRY] in
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_SRAWI : VLEForm_IM5_tied<0x35, "se_srawi $RX, $UI5", IIC_IntShift>;
-// se_slwi is the IM5 form 0x6C00 with UI5 in bits 7:11 and RX in bits 12:15.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_SLWI is the VLE instruction se_slwi.
+// VLEPEM lists it as IM5_tied with opcode column 0x6C00.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 134
+//     se_slwi 0x6C00
+//
+// Applicability:
+//   VLE short form IM5_tied. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 134 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_SLWI : VLEForm_IM5_tied<0x36, "se_slwi $RX, $UI5", IIC_IntSimple>;
 
 // se_li is the IM7 form 0x4800 with UI7 in bits 5:11 and RX in bits 12:15.
