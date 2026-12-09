@@ -14,33 +14,33 @@ SE_BLR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	436	se_blr	VLE	implemented and ver
 SE_BCTR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	475	se_bctr	VLE	implemented and verified	VLEPEM Table B-3 PDF p. 141 matches the C-form word. Privilege column not compared.
 SE_BLRL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	516	se_blrl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_BCTRL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	555	se_bctrl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_NOT	llvm/lib/Target/PowerPC/PPCInstrVLE.td	531	se_not	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_NEG	llvm/lib/Target/PowerPC/PPCInstrVLE.td	564	se_neg	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_EXTZB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	598	se_extzb	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_EXTSB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	631	se_extsb	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_EXTZH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	664	se_extzh	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_EXTSH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	697	se_extsh	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_MFLR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	738	se_mflr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_MTLR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	778	se_mtlr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_MFCTR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	818	se_mfctr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_MTCTR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	858	se_mtctr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_MR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	899	se_mr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_MTAR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	933	se_mtar	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_MFAR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	967	se_mfar	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_ADD	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1002	se_add	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_MULLW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1035	se_mullw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_SUB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1068	se_sub	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_SUBF	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1101	se_subf	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_CMP	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1135	se_cmp	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_CMPL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1168	se_cmpl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_CMPH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1201	se_cmph	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_CMPHL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1234	se_cmphl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_SRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1268	se_srw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_SRAW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1307	se_sraw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_SLW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1340	se_slw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_OR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1374	se_or	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_ANDC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1407	se_andc	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_AND	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1440	se_and	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_NOT	llvm/lib/Target/PowerPC/PPCInstrVLE.td	595	se_not	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_NEG	llvm/lib/Target/PowerPC/PPCInstrVLE.td	628	se_neg	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_EXTZB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	662	se_extzb	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_EXTSB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	695	se_extsb	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_EXTZH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	728	se_extzh	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_EXTSH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	761	se_extsh	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_MFLR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	802	se_mflr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_MTLR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	842	se_mtlr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_MFCTR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	882	se_mfctr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_MTCTR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	922	se_mtctr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_MR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	963	se_mr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_MTAR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	997	se_mtar	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_MFAR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1031	se_mfar	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_ADD	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1066	se_add	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_MULLW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1099	se_mullw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_SUB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1132	se_sub	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_SUBF	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1165	se_subf	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_CMP	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1199	se_cmp	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_CMPL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1232	se_cmpl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_CMPH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1265	se_cmph	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_CMPHL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1298	se_cmphl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_SRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1332	se_srw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_SRAW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1371	se_sraw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_SLW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1404	se_slw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_OR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1438	se_or	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_ANDC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1471	se_andc	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_AND	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1504	se_and	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_AND_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1543	se_and.	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 vleoimm5	llvm/lib/Target/PowerPC/PPCInstrVLE.td	487		VLE		not yet read
 PPCDispSD4BOperand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	503		VLE		not yet read
@@ -52,27 +52,27 @@ dispSD4W	llvm/lib/Target/PowerPC/PPCInstrVLE.td	517	DispSD4W	VLE		not yet read
 vlememsd4b	llvm/lib/Target/PowerPC/PPCInstrVLE.td	524		VLE		not yet read
 vlememsd4h	llvm/lib/Target/PowerPC/PPCInstrVLE.td	525		VLE		not yet read
 vlememsd4w	llvm/lib/Target/PowerPC/PPCInstrVLE.td	526		VLE		not yet read
-SE_ADDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1638	se_addi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_CMPLI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1678	se_cmpli	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_SUBI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1712	se_subi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_ADDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1734	se_addi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_CMPLI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1774	se_cmpli	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_SUBI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1808	se_subi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_SUBI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1848	se_subi.	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_CMPI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1762	se_cmpi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_BMASKI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1796	se_bmaski	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_ANDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1830	se_andi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_BCLRI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1864	se_bclri	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_BGENI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1897	se_bgeni	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_BSETI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1931	se_bseti	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_BTSTI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1970	se_btsti	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_SRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2005	se_srwi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_SRAWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2044	se_srawi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_SLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2077	se_slwi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_LI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2117	se_li	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_LBZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2160	se_lbz	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_STB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2194	se_stb	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_LHZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2228	se_lhz	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_STH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2262	se_sth	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_LWZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2296	se_lwz	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_STW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2330	se_stw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_CMPI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1890	se_cmpi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_BMASKI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1924	se_bmaski	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_ANDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1958	se_andi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_BCLRI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1992	se_bclri	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_BGENI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2025	se_bgeni	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_BSETI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2059	se_bseti	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_BTSTI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2098	se_btsti	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_SRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2133	se_srwi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_SRAWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2172	se_srawi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_SLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2205	se_slwi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_LI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2245	se_li	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_LBZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2288	se_lbz	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_STB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2322	se_stb	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_LHZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2356	se_lhz	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_STH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2390	se_sth	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_LWZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2424	se_lwz	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_STW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2458	se_stw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 vlesci8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	798		VLE		not yet read
 PPCDispD8Operand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	808		VLE		not yet read
 dispD8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	812		VLE		not yet read
@@ -151,9 +151,9 @@ E_LI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1728		VLE		not yet read
 E_DNH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1774		VLE		not yet read
 E_SC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1782		VLE		not yet read
 SE_DNH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1794	se_dnh	VLE		not yet read
-SE_B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3380	se_b	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3508	se_b	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_BC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3541	se_bc	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_BL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3547	se_bl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
+SE_BL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3579	se_bl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 E_ROTRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1897		VLE		not yet read
 E_CLRRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1899		VLE		not yet read
 E_EXTLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1901		VLE		not yet read
