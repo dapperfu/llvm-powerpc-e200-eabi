@@ -1402,6 +1402,11 @@ def EVMHESSIANW    : EVXForm_1<1409, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 // Reference Revision: Rev. 0, 10/2009
 def EVMHEUMI       : EVXForm_1<1032, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmheumi $RT, $RA, $RB", IIC_VecComplex, []>;
+// evmheumia is primary opcode 4 with extended opcode 0x428 in bits 21-31.
+// e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-211
+// Reference Revision: Rev. 0, 10/2009
 let Defs = [SPEACC] in
 def EVMHEUMIA      : EVXForm_1<1064, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmheumia $RT, $RA, $RB", IIC_VecComplex, []>;
