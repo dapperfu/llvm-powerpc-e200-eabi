@@ -215,6 +215,11 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // non-multiple store. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 56
   InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1, 1]>,
+  // Stores with update take the 1-cycle store timing. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 4.7, Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Engineering Note: the base-register update is assumed to take 1 cycle. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1, 1]>,
   InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z0_LSU]>],
