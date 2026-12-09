@@ -221,7 +221,7 @@ EFSMUL	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1988	efsmul	SPE	implemented and ve
 EFSNABS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2030	efsnabs	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFSNEG	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2072	efsneg	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFSSUB	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2113	efssub	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EFSTSTEQ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	652		SPE		not yet read
+EFSTSTEQ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2156	efststeq	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFSTSTGT	llvm/lib/Target/PowerPC/PPCInstrSPE.td	660		SPE		not yet read
 EFSTSTLT	llvm/lib/Target/PowerPC/PPCInstrSPE.td	668		SPE		not yet read
 EVABS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	680		SPE		not yet read
