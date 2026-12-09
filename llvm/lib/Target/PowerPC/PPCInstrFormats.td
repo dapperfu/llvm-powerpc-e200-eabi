@@ -743,6 +743,55 @@ class PPC970_Unit_VPERM    { bits<3> PPC970_Unit = 6;   }
 //   Review: Independent review not performed.
 class PPC970_Unit_BRU      { bits<3> PPC970_Unit = 7;   }
 
+// XFormMemOp sets TSFlags bit 6. It marks a load or store that uses base+index
+// (X-form) addressing, so LLVM can query PPCII::XFormMemOp.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//   Does not independently define processor behavior.
+//
+// References:
+//   NXP/Freescale:
+//     EREF 2.0, Rev. 0, 09/2011, document EREF_RM (Freescale Semiconductor).
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     PDF p. 220, printed p. 4-12. Section 4.5.3.3.1: base+displacement
+//     addressing is the D instruction format and base+index addressing is the X
+//     instruction format; Table 4-2 gives the I-, B- and XL-form branch target
+//     rules.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=220
+//     The page defines base+index addressing as the X instruction format. It
+//     does not define the LLVM flag.
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics).
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     PDF p. 141, printed p. 141. Section 4.2.3.3: base+displacement addressing
+//     is the D instruction format and base+index addressing is the X
+//     instruction format.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=141
+//     The page defines base+index addressing as the X instruction format. It
+//     does not define the LLVM flag.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 filename.
+//
+// Applicability:
+//   All PowerPC X-form loads and stores in LLVM, including the Book E ones e200
+//   cores implement.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//   The flag follows the X-form base+index addressing that both pages define;
+//   the flag itself is LLVM-only.
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//   No test names XFormMemOp. Verification gap.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 class XFormMemOp { bits<1> XFormMemOp = 1; }
 class SExt32To64 { bits<1> SExt32To64 = 1; }
 class ZExt32To64 { bits<1> ZExt32To64 = 1; }
