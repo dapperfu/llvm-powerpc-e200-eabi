@@ -1019,6 +1019,12 @@ let isBranch = 1, isTerminator = 1, hasSideEffects = 0 in {
 // FIXME: Authoritative core reference required.
 let isBarrier = 1 in
 def E_B : VLEForm_BD24<0, (outs), (ins vlebrtarget24:$BD24), "e_b $BD24">;
+// e_bc is the BD15 form 0x7A000000 with BO32 in bits 10:11, BI32 in bits 12:15,
+// BD15 in bits 16:30 and LK in bit 31 (0 here).
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CTR], Uses = [CTR] in
 def E_BC : VLEForm_BD15<0, (outs),
                         (ins u2imm:$BO32, vlecrbitrc:$BI32,
