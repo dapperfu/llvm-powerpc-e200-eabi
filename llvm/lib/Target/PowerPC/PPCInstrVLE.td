@@ -1374,6 +1374,11 @@ def E_ORI_rec : VLEForm_SCI8<0x1B, (outs gprc:$RA),
 def E_XORI : VLEForm_SCI8<0x1C, (outs gprc:$RA),
                           (ins gprc:$RST, vlesci8:$SCI8),
                           "e_xori $RA, $RST, $SCI8", IIC_IntSimple>;
+// e_xori. is e_xori with Rc (bit 20) set, so it is the SCI8 form 0x1800E800.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CR0] in
 def E_XORI_rec : VLEForm_SCI8<0x1D, (outs gprc:$RA),
                               (ins gprc:$RST, vlesci8:$SCI8),
