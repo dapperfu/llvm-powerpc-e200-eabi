@@ -445,6 +445,11 @@ def SE_ANDC : VLEForm_RR_tied<0x45, "se_andc $RX, $RY", IIC_IntGeneral>;
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 def SE_AND : VLEForm_RR_tied<0x46, "se_and $RX, $RY", IIC_IntGeneral>;
+// se_and. is se_and with Rc (bit 7) set, so it is the RR form 0x4700.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-55 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CR0] in
 def SE_AND_rec : VLEForm_RR_tied<0x47, "se_and. $RX, $RY", IIC_IntGeneral>;
 }
