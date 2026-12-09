@@ -82,6 +82,44 @@
 ;   Review: AI-assisted reference check only. Independent human
 ;   review is outstanding.
 ; S32R372 selects the computation core.
+; No S32R372 manual is in the collection. The S32R274 file was
+; not used as a substitute. The sentence stays as written.
+;
+; Requirements:
+;   MISSING - Derived device-specific requirement requires formal
+;   allocation.
+;
+; References:
+;   Manufacturer unavailable. No S32R372 manual was opened.
+;     No S32R372 manual is in e200_references/chips.
+;     Document: unavailable
+;     Revision: unavailable
+;     Date: unavailable
+;     Section: unavailable
+;     Page: unavailable
+;     PDF Page: unavailable
+;     The S32R274 manual was not used as a substitute.
+;
+; Applicability:
+;   Chip: S32R372
+;   Silicon: unavailable
+;   Core: the computation core, as written
+;   Restrictions: The sentence stays as written.
+;
+; Errata:
+;   UNAVAILABLE. No mask-set errata file was opened.
+;
+; Reference Assessment:
+;   SOURCE_MISSING
+;
+; Verification:
+;   The sentence was not changed. This commit did not run a test.
+;
+; Functional Safety:
+;   Objective: ASIL-D / SIL 4 tool qualification support.
+;   Evidence: Device-to-core configuration traceability.
+;   Review: AI-assisted reference check only. Independent human
+;   review is outstanding.
 ;
 ; Reference:
 ;   reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
