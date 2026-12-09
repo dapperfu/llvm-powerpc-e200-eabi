@@ -420,6 +420,14 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_SprMTMSR,      [InstrStage<3, [E200Z4_EU0, E200Z4_EU1]>],
                                  [3, 1]>, // mtmsr, wrtee, wrteei: 3, serialized
+  // isync, se_isync: modeled as 6 cycles, then refetch. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: e200z4RM gives isync 3 plus sync on the e200z446n3. The File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // value 6 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // not in an authorized core reference. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_SprISYNC,      [InstrStage<6, [E200Z4_EU0, E200Z4_EU1]>],
                                  [6]>, // refetch
   InstrItinData<IIC_SprRFI,        [InstrStage<3, [E200Z4_BU]>],
