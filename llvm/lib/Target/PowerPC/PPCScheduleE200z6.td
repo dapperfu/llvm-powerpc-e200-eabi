@@ -248,6 +248,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // carries the table value of 3. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
   InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1, 1]>,
+  // stbu, sthu, and stwu: latency 3, throughput 1, aligned. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263 to 264
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263 to 264
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, pages 7-35 to 7-36 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263 to 264
+  // Engineering Note: The 3 is given to the updated base register; chapter File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263 to 264
+  // 7 gives no separate time for the update. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263 to 264
   InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z6_LSU]>],
