@@ -646,6 +646,11 @@ def SE_SUBI_rec : VLEForm_OIM5_tied<0x13, "se_subi. $RX, $OIM5",
                                     IIC_IntGeneral>;
 
 // se_cmpi, se_bmaski, se_andi (VLEPEM ch. 3; Table B-3: 2A00, 2C00, 2E00).
+// se_cmpi is the IM5 form 0x2A00 with UI5 in bits 7:11 and RX in bits 12:15.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CR0] in
 def SE_CMPI : VLEForm_IM5<0x15, (outs), (ins vlegprc:$RX, u5imm:$UI5),
                           "se_cmpi $RX, $UI5", IIC_IntCompare>;
