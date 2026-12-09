@@ -287,6 +287,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // the load latency of 3 is used. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
   InstrItinData<IIC_LdStDCBI,      [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
+  // icbi runs in the load/store unit. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Location: Section 7.2.3.4, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Engineering Note: Chapter 7 gives no latency for cache instructions; File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // the load latency of 3 is used. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
   InstrItinData<IIC_LdStICBI,      [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
   // Chapter 7 has no separate msync row.
