@@ -3983,6 +3983,38 @@ def EVFSTSTEQ       : EVXForm_3<670, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB
 // Reference Revision: Rev. 0, 10/2009
 def EVFSTSTGT       : EVXForm_3<668, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "evfststgt $crD, $RA, $RB", IIC_VecGeneral, []>;
+// EVFSTSTLT is the SPE instruction evfststlt.
+// SPEPEM Table B-1 lists extended opcode 669 for evfststlt.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 322
+//     evfststlt extended opcode 669
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evfststlt.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 322 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evfststlt is primary opcode 4 with extended opcode 0x29D in bits 21-31. crfD
 // is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 5-16 and e200z760RM
 // Table 5-16 give the same encoding.
