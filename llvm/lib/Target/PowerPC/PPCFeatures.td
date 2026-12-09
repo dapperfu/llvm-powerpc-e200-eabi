@@ -117,15 +117,52 @@ def FeatureAltivec   : SubtargetFeature<"altivec","HasAltivec", "true",
 def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
                                         "Enable SPE instructions",
                                         [FeatureHardFloat]>;
-// The Lightweight Signal Processing (LSP) unit adds a small set of basic math
-// instructions for signal processing. AN4802 lists it only on the e200z225n3,
-// e200z225Bn3, e200z425n3, e200z425Bn3 and e200z4251n3.
-// Reference Part Number: AN4802
-// Reference Location: Section 2.1, Tables 3 and 4, pages 3-5
-// Reference Revision: Rev 0, 10/2013
-// File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// FIXME: Authoritative core reference required.
-// Implements: SRS239
+// This flag turns on the lightweight signal-processing instructions.
+// AN4802 Table 3 names that unit on e200z225n3, e200z225Bn3, e200z425n3,
+// e200z425Bn3, and e200z4251n3. This flag does not add the e200z225 cores.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2, Table 3, p. 3
+//     PDF p. 3
+//     LSP column for e200z225n3 and e200z225Bn3
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2, Table 3, p. 4
+//     PDF p. 4
+//     LSP column for e200z425n3, e200z425Bn3, and e200z4251n3
+//   Freescale:
+//     e200_references/instructions/LSPAPURM.pdf
+//     LSPAPURM, Rev. 3, 12/2012
+//     Section 1.1, p. 3
+//     PDF p. 3
+//     LSP APU version 1
+//
+// Applicability:
+//   Extension: LSP
+//   Core: e200z225n3 and e200z225Bn3 are named by AN4802 and are not
+//   processor models. e200z425n3, e200z425Bn3, and e200z4251n3 are models.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   MULTI_VERIFIED
+//
+// Verification:
+//   llvm/test/MC/PowerPC/lsp-encoding.s is the encoding test when present.
+//   This header commit did not run it.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
                                   "Enable Lightweight Signal Processing (LSP) "
                                   "APU instructions">;
