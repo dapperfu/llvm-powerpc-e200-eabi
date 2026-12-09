@@ -78,7 +78,7 @@ PPCDispD8Operand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2896		VLE	outside qualif
 dispD8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2926		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 vlememd8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2956		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 vles16imm16d	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2990		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
-vleu16imm16d	llvm/lib/Target/PowerPC/PPCInstrVLE.td	826	U16Imm	VLE		not yet read
+vleu16imm16d	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3018		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 vleu16imm16a	llvm/lib/Target/PowerPC/PPCInstrVLE.td	828	U16Imm	VLE		not yet read
 vleadd16iimm	llvm/lib/Target/PowerPC/PPCInstrVLE.td	833		VLE		not yet read
 vles20imm	llvm/lib/Target/PowerPC/PPCInstrVLE.td	843		VLE		not yet read
