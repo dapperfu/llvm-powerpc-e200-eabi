@@ -128,7 +128,56 @@
 // SOFT: #define _SOFT_DOUBLE 1
 // SOFT: #define _SOFT_FLOAT 1
 // E200: #define __NO_FPRS__ 1
-/// The cores implement msync but not lwsync (e.g. e200z4 RM 3.6).
+// This preprocessor test defines __NO_LWSYNC__ for these cores.
+// e200z4RM section 3.6 describes msync and does not name lwsync.
+// The manual does not contain the string lwsync, the cover supports
+// e200z446n3 rather than the token e200z4, and the page does not
+// name a silicon mask.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     cores/e200z4 Power Architecture Core Reference Manual
+//     [e200z4RM].pdf
+//     Document: e200z4RM
+//     Revision: Rev. 0
+//     Date: 10/2009
+//     Section: 3.6 Memory Synchronization and Reservation
+//     Instructions
+//     Page: 3-3
+//     PDF Page: 95
+//     Section 3.6 says the msync instruction provides a
+//     synchronization function and a memory barrier function. The
+//     opened manual does not contain the string lwsync. The cover
+//     supports e200z446n3 and names no microcontroller. The cited
+//     page names Freescale as the publisher. This is a core manual,
+//     and it is the authority for this example.
+//
+// Applicability:
+//   Chip: unavailable
+//   Silicon: unavailable
+//   Core: e200z446n3, the core the cover supports
+//   Restrictions: The check lines are unchanged. The other cores
+//   in this file are not this citation.
+//
+// Errata:
+//   N/A. The cited cover names no microcontroller.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // E200: #define __NO_LWSYNC__ 1
 // Z1: #define __PPCE200Z1__ 1
 // Z3: #define __PPCE200Z3__ 1
