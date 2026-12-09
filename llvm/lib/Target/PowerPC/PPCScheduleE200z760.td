@@ -491,6 +491,10 @@ def PPCE200Z760Model : SchedMachineModel {
   // Reference Location: Section 4.1, Table 4-1, page 4-3
   // Reference Revision: Rev. 2, 06/2012
   let IssueWidth = 2;        // Table 4-1.
+  // Load latency 3.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4
+  // Reference Revision: Rev. 2, 06/2012
   let LoadLatency = 3;       // Section 4.2.2 and table 4-3.
   let MispredictPenalty = 6; // Table 4-3 worst-case branch. The common path is 1.
   let CompleteModel = 0;
