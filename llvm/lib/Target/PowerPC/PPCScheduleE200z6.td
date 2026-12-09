@@ -304,6 +304,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Table 7-1: mfspr/mfmsr of an internal register, mfcr, and mtcr are
   // latency 1. Debug and optional-unit SPR moves are latency 3 and are not
   // a separate itinerary class from the internal moves.
+  // mfcr: latency 1, throughput 1.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-34
+  // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_SprMFCR,       [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z6_EU]>],
