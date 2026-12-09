@@ -15,6 +15,57 @@
 // Version 1.5, Draft 2, May 1998 as well as OpenBSD header files.
 //
 //===----------------------------------------------------------------------===//
+//
+// Double Reference: ELF constants and structures. For e200 and VLE this file
+// defines the section flag SHF_PPC_VLE and the segment flag PF_PPC_VLE
+// (both 0x10000000), which mark sections and segments that hold VLE
+// instructions, and includes the PowerPC relocation types from
+// ELFRelocs/PowerPC.def (a separate unit). The rest of the file is the
+// generic ELF format and other processors and operating systems.
+//
+// Requirements:
+//   IRS021 (VLE flags): SHF_PPC_VLE and PF_PPC_VLE below carry the link.
+//   The other definitions are the generic ELF format, not e200 behavior.
+//
+// References:
+//   NXP/Freescale:
+//     Power Architecture 32-bit Application Binary Interface Supplement
+//     1.0 - Embedded, published April 19, 2011 (Power.org; Freescale
+//     Semiconductor co-authors, with IBM and others; not Freescale-only).
+//     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+//     Section 4.11 VLE Identification, PDF p. 78, printed p. 70. Defines
+//     SHF_PPC_VLE 0x10000000 and PF_PPC_VLE 0x10000000.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=78
+//   STMicroelectronics:
+//     UM0438, Variable-Length Encoding (VLE) extension programming
+//     interface manual, Rev 1, July 2007.
+//     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+//     Section 2.2.2 VLE identification, heading PDF p. 14, definitions
+//     PDF p. 15, printed 15/50. Defines the same two flags and values.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=15
+//   Neither page defines the generic ELF definitions in this file; the TIS
+//   ELF 1.2 and ELF-64 1.5 documents named above govern those.
+//
+// Applicability:
+//   Host-side object file format for all targets. The VLE flags apply to
+//   PowerPC cores with the VLE extension, including e200 cores.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   DUAL_MATCH for SHF_PPC_VLE and PF_PPC_VLE: both pages give 0x10000000
+//   for each. The two texts share one underlying specification, so this is
+//   dual-publication corroboration, not independent verification.
+//   OTHER_AUTHORITY (TIS ELF) for the rest of the file.
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of ELF format constants.
+//   Review: Independent review not performed.
 
 #ifndef LLVM_BINARYFORMAT_ELF_H
 #define LLVM_BINARYFORMAT_ELF_H
