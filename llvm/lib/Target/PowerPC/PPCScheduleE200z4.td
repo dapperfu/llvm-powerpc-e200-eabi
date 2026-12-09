@@ -230,6 +230,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1]>, // loads: latency 2, throughput 1
+  // Loads with update: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
   InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1, 1]>,
   InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z4_LSU]>],
