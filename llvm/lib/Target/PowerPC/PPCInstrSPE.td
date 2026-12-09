@@ -1544,6 +1544,11 @@ def EVMHOSMIA      : EVXForm_1<1069, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVMHOSMIAAW    : EVXForm_1<1293, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhosmiaaw $RT, $RA, $RB", IIC_VecComplex, []>;
+// evmhosmianw is primary opcode 4 with extended opcode 0x58D in bits 21-31.
+// e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-211
+// Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVMHOSMIANW    : EVXForm_1<1421, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhosmianw $RT, $RA, $RB", IIC_VecComplex, []>;
