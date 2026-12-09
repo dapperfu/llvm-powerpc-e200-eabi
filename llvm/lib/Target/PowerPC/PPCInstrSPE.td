@@ -8997,6 +8997,38 @@ def EVSRWIU        : EVXForm_1<546, (outs sperc:$RT), (ins sperc:$RA, u5imm:$RB)
 def EVSRWS         : EVXForm_1<545, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evsrws $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
+// EVSRWU is the SPE instruction evsrwu.
+// SPEPEM Table B-1 lists extended opcode 544 for evsrwu.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 326
+//     evsrwu extended opcode 544
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evsrwu.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 326 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evsrwu is primary opcode 4 with extended opcode 0x220 in bits 21-31.
 // e200z759n3CRM Table 6-8 gives the same encoding.
 // Reference Part Number: e200z4RM
