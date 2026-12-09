@@ -579,19 +579,39 @@ def : ProcessorModel<"e200z425Bn3", NoSchedModel,
 def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
-// MPC5748G Core 0 and Core 1 (AN4802 Rev. 0, Table 2 and Table 3; MPC5748GDS
-// Rev. 6, Features and Figure 1). Dual issue, 32-bit GPRs, VLE, no Book E
-// encodings outside that VLE set, no signal processing, scalar single-precision
-// floating point in the GPRs. FeatureVLE is the VLEPEM integer set. Scalar
-// efs* come from FeatureOnlyScalarEFP. EFPU2 (efsmax, efssqrt, half-precision)
-// is not enabled: those opcodes are in e200z4RM, which
-// e200_references/chips/MPC5748G Research Note.md section 5 does not apply to
-// this part.
-// EDUCATED GUESS: PPCE200Z4204Model IssueWidth=2 from AN4802 Table 3 Dual
-// Issue only; no latency table in e200_references/ for this exact core.
-// Implements: SRS203
-// Implements: SRS211
-// Implements: SRS220
+// AN4802 Table 3 lists the e200z4204n3 as Book E No, dual issue, 32x32, with no signal processing and scalar floating point.
+// AN4802 is an application note. A core reference manual was not opened for this model.
+// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2.1, Table 3
+//     PDF p. 4
+//     Book E, issue width, register width, signal processing, and floating point
+//
+// Applicability:
+//   Core: e200z4204n3. A family name is not this model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   SRD-009 records the Book E column.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z4204n3", PPCE200Z4204Model,
                   [DirectiveE200, FeatureVLE, FeatureOnlyScalarEFP]>;
 // The e200z4201n3 safety core of the S32R274 (Core_0). Checker Core_0 is an
