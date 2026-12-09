@@ -1103,6 +1103,11 @@ let mayLoad = 1 in {
 // FIXME: Authoritative core reference required.
 def E_LBZ : DForm_1<12, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lbz $RST, $addr", IIC_LdStLoad, []>;
+// e_lha is the D form with primary opcode 14 (0x38000000).
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_LHA : DForm_1<14, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lha $RST, $addr", IIC_LdStLHA, []>;
 def E_LWZ : DForm_1<20, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
