@@ -42,7 +42,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 | `e200z3` | yes | manual implements VLE; model omits FeatureVLE (SRD-007) | SPE APU | SPFP | none | Partial; GPR file is SRD-002 | `.../e200z3 PowerPC Core Reference Manual [UM0434].pdf` / `e200z3coreRM` |
 | `e200z4d` | yes | manual has VLE; model omits FeatureVLE (SRD-012) | SPE 1.1 | (chip) | none yet | Partial | RM0032 device section; not an n3 cover name |
 | `e200z446n3` | yes | manual implements VLE; model omits FeatureVLE (SRD-008) | SPE 1.1 | EFPU2 | none applied | Partial; GPR file is SRD-003 | `.../e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf` |
-| `e200z448n3` | yes | optional | SPE 1.1 | EFPU2 | `PPCE200Z448Model` | Partial | RM0029 / MPC5644ARM |
+| `e200z448n3` | yes | manual has VLE; model omits FeatureVLE (SRD-013) | SPE 1.1 | EFPU2 | `PPCE200Z448Model` | Partial | RM0029 / MPC5644ARM |
 | `e200z4251n3` | no | only | no (LSP yes) | scalar EFPU2 | `PPCE200Z4Model` | Partial; model lists FeatureBookE (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 4 |
 | `e200z425n3` | no | only | no (LSP yes) | scalar EFPU2 | `NoSchedModel` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 4 |
 | `e200z4256n3` | no | only | no | scalar EFPU2 | `PPCE200Z4256Model` (issue width) | Partial | RM0452 |
