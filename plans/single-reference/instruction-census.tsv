@@ -1365,3 +1365,4 @@ E_CROR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4700	e_cror	VLE	implemented and ve
 GPRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6383	e_lmv/e_stmv gprw	VLE	implemented and verified	e200z4RM bit string matches the volatile-context set field and extended opcode.
 SPRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6415	e_lmv/e_stmv sprw	VLE	implemented and verified	e200z4RM bit string matches the volatile-context set field and extended opcode.
 SRRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6447	e_lmv/e_stmv srrw	VLE	implemented and verified	e200z4RM bit string matches the volatile-context set field and extended opcode.
+CSRRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6479	e_lmv/e_stmv csrrw	VLE	implemented and verified	e200z4RM bit string matches the volatile-context set field and extended opcode.
