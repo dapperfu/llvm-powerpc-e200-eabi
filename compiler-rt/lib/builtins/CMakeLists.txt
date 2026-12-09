@@ -1,3 +1,59 @@
+# CMakeLists.txt builds the compiler-rt builtins library. For the 32-bit
+# PowerPC targets (powerpc and powerpcspe, which includes powerpc*-unknown-eabi
+# for e200) it adds ppc/savegpr.S and ppc/restgpr.S, the register saving and
+# restoring functions _savegpr_m, _restgpr_m, _restgpr_m_x and _restgpr_m_t
+# (m = 14..31), to the generic C sources. powerpcspe uses the same list as
+# powerpc. The rest of the file is upstream LLVM for other targets.
+#
+# Requirements:
+#   SRS133: The runtime library SHALL define every function of the IRS runtime
+#   interface that compiler-generated code can call. Carried by the
+#   Implements comment on powerpc_SOURCES below.
+#   SRS134 (VLE-only library for e200z4251n3) is not decided in this file:
+#   the sources select VLE by __VLE__ and the target flags come from the
+#   runtime build configuration.
+#
+# References:
+#   NXP/Freescale:
+#     Power Architecture 32-bit ABI Supplement 1.0 - Embedded, 1.3,
+#     April 19, 2011; Freescale Semiconductor and IBM.
+#     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+#     Section 3.3.4 Register Saving and Restoring Functions, PDF p. 49,
+#     printed p. 41. The functions reduce prologue and epilogue footprint;
+#     executables that use them must link them statically.
+#     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=49
+#     Section 3.3.4.1, PDF p. 52, printed p. 44. Names _savegpr_m and
+#     _restgpr_m; ATR-SPE names _save32gpr_m and _save64gpr_m.
+#     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=52
+#   STMicroelectronics:
+#     RM0004, DocID13694 Rev 2, May 2015.
+#     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+#     Section 15 VLE instruction set, e_stmw, PDF p. 774, printed p. 774.
+#     e_stmw stores GPR(rS) through GPR(31) at increasing addresses, the
+#     in-line alternative to the save functions. The page does not define
+#     the save and restore functions or this build list.
+#     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=774
+#   No ST manual opened defines the save and restore functions (full-text
+#   search of RM0004 found none). Neither manufacturer defines CMake source
+#   lists; those are compiler-rt design.
+#
+# Applicability:
+#   compiler-rt builtins for the powerpc and powerpcspe architectures,
+#   including powerpc*-unknown-eabi for e200. No core or silicon revision is
+#   checked here.
+#
+# Errata:
+#   N/A
+#
+# Reference Assessment:
+#   IMPLEMENTATION_DERIVED
+#
+# Verification:
+#   Comment-only diff checked against HEAD. No build or test run.
+#
+# Functional Safety:
+#   Target application: ASIL-D / SIL 4. Supporting evidence only.
+#
 # This directory contains a large amount of C code which provides
 # generic implementations of the core runtime library along with optimized
 # architecture-specific code in various subdirectories.
