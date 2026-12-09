@@ -343,7 +343,53 @@
 // C5746: note: microcontroller 'mpc5746c' contains multiple programmable CPU architectures
 // C5746: note: supported variants: e200z4204n3, e200z210n3
 
-// The exact core from e200z4RM Rev. 0 is a processor.
+// This driver test accepts e200z446n3. The e200z4RM Rev. 0 cover
+// supports that core and names no microcontroller. The cover is the
+// authority for this core name, and it does not name a silicon
+// revision.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     cores/e200z4 Power Architecture Core Reference Manual
+//     [e200z4RM].pdf
+//     Document: e200z4RM
+//     Revision: Rev. 0
+//     Date: 10/2009
+//     Section: cover
+//     Page: 1
+//     PDF Page: 1
+//     The cover supports e200z446n3 and names no microcontroller.
+//     This is the core manual for that sentence, not a chip
+//     substitute. The cover names Freescale as the publisher.
+//     Legacy Freescale is recorded as NXP.
+//
+// Applicability:
+//   Chip: unavailable
+//   Silicon: unavailable
+//   Core: e200z446n3
+//   Restrictions: The check lines are unchanged. No chip manual
+//   names this core on the cited cover.
+//
+// Errata:
+//   N/A. The cited cover names no microcontroller, so no mask-set
+//   errata was in scope for this comment.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z446n3 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=EXACT
 // EXACT: "-target-cpu" "e200z446n3"
