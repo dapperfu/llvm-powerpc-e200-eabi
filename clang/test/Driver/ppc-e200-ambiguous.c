@@ -110,6 +110,67 @@
 // Z759: note: the exact name is e200z759n3
 // Z759: note: supported variants: e200z759n3
 
+// This driver test rejects mpc5777, and the note says MPC5777C and
+// MPC5777M are different parts. MPC5777CRM section 6.1 Table 6-1
+// names two e200z759n3 computational cores and an e200z758 checker.
+// MPC5777MRM section 7.2 Table 7-1 names two e200z710n3 main cores,
+// an e200z709 checker, and an e200z425Bn3 peripheral core, and
+// neither page names a silicon mask.
+// Verifies: SRS234
+//
+// Requirements:
+//   SRS234.
+//
+// References:
+//   NXP:
+//     chips/MPC5777C Reference Manual [MPC5777CRM].pdf
+//     Document: MPC5777CRM
+//     Revision: Rev. 8, 11/2016, inside the Rev. 8.1, 09/2018 set
+//     Date: 11/2016 on the cited page; set date 09/2018
+//     Section: 6.1 Core complex, Table 6-1
+//     Page: 169
+//     PDF Page: 187
+//     Table 6-1 lists Core0 and Core1 as e200z759n3 computational
+//     cores and the checker core as e200z758 in delayed lockstep
+//     with Core1. The page does not name a silicon revision. The
+//     cited page names NXP as the publisher. The set cover is
+//     MPC5777CRM, Rev. 8.1, 09/2018.
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777MRM
+//     Revision: Rev. 4, 04/2015, inside the Rev. 4.3, 01/2017 set
+//     Date: 04/2015 on the cited page; set date 01/2017
+//     Section: 7.2 Core modules, Table 7-1
+//     Page: 195
+//     PDF Page: 251
+//     Table 7-1 lists Main Core_0 and Main Core_1 as e200z710n3,
+//     Checker Core_0s as e200z709, and Peripheral Core_2 as
+//     e200z425Bn3. The page does not name a silicon revision. The
+//     cited page names NXP as the publisher.
+//
+// Applicability:
+//   Chip: MPC5777C and MPC5777M
+//   Silicon: unavailable
+//   Core: e200z759n3 and e200z758 on MPC5777C; e200z710n3, e200z709,
+//   and e200z425Bn3 on MPC5777M
+//   Restrictions: The check lines are unchanged.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5777C or MPC5777M mask-set errata file was
+//   opened for this comment.
+//
+// Reference Assessment:
+//   MULTI_VERIFIED
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
+//
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5777 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=C5777
 // C5777: error: CPU 'mpc5777' is ambiguous
