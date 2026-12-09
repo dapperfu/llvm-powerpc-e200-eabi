@@ -1270,6 +1270,11 @@ def E_ADD16I : DForm_2<7, (outs gprc:$RST), (ins gprc:$RA, vleadd16iimm:$D),
 def E_ADDI : VLEForm_SCI8<0x10, (outs gprc:$RST),
                           (ins gprc:$RA, vlesci8:$SCI8),
                           "e_addi $RST, $RA, $SCI8", IIC_IntSimple>;
+// e_addi. is e_addi with Rc (bit 20) set, so it is the SCI8 form 0x18008800.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CR0] in
 def E_ADDI_rec : VLEForm_SCI8<0x11, (outs gprc:$RST),
                               (ins gprc:$RA, vlesci8:$SCI8),
