@@ -391,6 +391,14 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z4_EU0, E200Z4_EU1]>],
                                  [1, 1]>,
+  // mfpmr: modeled as an optional-unit register move, 4 cycles. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Reference Location: Section 4.9, Table 4-3, page 4-21 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Engineering Note: e200z4RM does not list mfpmr; the optional-unit SPR time File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // is used. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Table 4-3 covers the e200z446n3; the e200z4251n3 is assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_SprMFPMR,      [InstrStage<4, [E200Z4_EU0, E200Z4_EU1]>],
                                  [4, 1]>, // optional unit registers: 4, serialized
   InstrItinData<IIC_SprMTPMR,      [InstrStage<4, [E200Z4_EU0, E200Z4_EU1]>],
