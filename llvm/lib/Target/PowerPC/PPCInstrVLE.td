@@ -635,6 +635,12 @@ def SE_CMPLI : VLEForm_OIM5<0x11, (outs), (ins vlegprc:$RX, vleoimm5:$OIM5),
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 def SE_SUBI : VLEForm_OIM5_tied<0x12, "se_subi $RX, $OIM5", IIC_IntGeneral>;
+// se_subi. is se_subi with Rc (bit 6) set, so it is the OIM5 form 0x2600. OIM5
+// holds the immediate minus one.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CR0] in
 def SE_SUBI_rec : VLEForm_OIM5_tied<0x13, "se_subi. $RX, $OIM5",
                                     IIC_IntGeneral>;
