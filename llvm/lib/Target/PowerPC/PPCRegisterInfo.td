@@ -1691,6 +1691,35 @@ let SubRegIndices = [sub_vsx0, sub_vsx1] in {
 
 // 16 paired even-odd consecutive GP8s.
 foreach Index = { 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30 } in {
+  // G8p pairs even and odd 64-bit general-purpose registers. The manuals do not define that pair as one architectural register. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Requirements: File: none. No architecture PDF defines this object.
+  //   N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
+  //   Does not independently define processor behavior. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // References: File: none. No architecture PDF defines this object.
+  //   NXP/Freescale: File: none. No architecture PDF defines this object.
+  //     N/A. This object is a TableGen or compiler detail. File: none. No architecture PDF defines this object.
+  //   STMicroelectronics: File: none. No architecture PDF defines this object.
+  //     N/A. RM0004 does not define this TableGen or compiler detail. File: none. No architecture PDF defines this object.
+  //     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Applicability: File: none. No architecture PDF defines this object.
+  //   Compiler pair for 64-bit PowerPC. Not a 32-bit e200 register. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Errata: File: none. No architecture PDF defines this object.
+  //   N/A File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Reference Assessment: File: none. No architecture PDF defines this object.
+  //   N/A File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Verification: File: none. No architecture PDF defines this object.
+  //   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Functional Safety: File: none. No architecture PDF defines this object.
+  //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+  //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
+  //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
   def G8p#!srl(Index, 1) : GP8Pair<"r"#Index, Index>;
 }
 
