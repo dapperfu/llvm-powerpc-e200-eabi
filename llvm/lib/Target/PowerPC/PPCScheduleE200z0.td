@@ -132,6 +132,12 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // unit occupancy. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
   InstrItinData<IIC_IntDivW,       [InstrStage<34, [E200Z0_IU]>],
                                  [34, 1, 1]>,
+  // A taken tw trap costs 3 cycles. The manual gives no time for a File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // trap that is not taken. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 4.7, Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Engineering Note: the 1-cycle entry assumes the trap is not taken. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_IntTrapW,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z0_BU]>],
