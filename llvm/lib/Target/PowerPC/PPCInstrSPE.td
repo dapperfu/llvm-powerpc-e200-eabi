@@ -1521,6 +1521,11 @@ def EVMHOSMFAAW    : EVXForm_1<1295, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVMHOSMFANW    : EVXForm_1<1423, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhosmfanw $RT, $RA, $RB", IIC_VecComplex, []>;
+// evmhosmi is primary opcode 4 with extended opcode 0x40D in bits 21-31.
+// e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-211
+// Reference Revision: Rev. 0, 10/2009
 def EVMHOSMI       : EVXForm_1<1037, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhosmi $RT, $RA, $RB", IIC_VecComplex, []>;
 let Defs = [SPEACC] in
