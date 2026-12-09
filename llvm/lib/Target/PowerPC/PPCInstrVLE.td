@@ -1483,6 +1483,11 @@ def E_RLWI : XForm_10<31, 312, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
 def E_SRWI : XForm_10<31, 568, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
                       "e_srwi $RA, $RST, $RB", IIC_IntShift, []>;
 let Defs = [CR0] in {
+// e_slwi. is e_slwi with Rc (bit 31) set, so it is the X form 0x7C000071.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_SLWI_rec : XForm_10<31, 56, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
                           "e_slwi. $RA, $RST, $RB", IIC_IntShift, []>,
                  isRecordForm;
