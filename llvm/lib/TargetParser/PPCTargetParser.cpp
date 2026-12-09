@@ -358,7 +358,54 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
       //   review is outstanding. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
       .Case("mpc5554", "e200z6")
-      // MPC5607B and SPC560B50 print e200z0h as the application core.
+      // The name mpc5607b selects the compiler model e200z0h. The family File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // table lists that core for the MPC5607B. The same page says this host File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // core implements only variable-length instructions. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // Requirements: File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   allocation. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // References: File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   NXP: File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     Document: MPC5607BRM File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     Revision: Rev. 7.1 File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     Date: 05/2012 on the file cover. The cited page does not File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     repeat a date. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     Section: 2.2 MPC5607B device comparison, Table 2-1 File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     Page: 33 File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     PDF Page: 44 File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     CPU row is e200z0h. Section 2.1 on the same page says the File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     host core only implements the VLE APU. Original publisher: File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     Freescale Semiconductor. The file cover is the Rev. 7.2, File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //     05/2012 set. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // Applicability: File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   Chip: MPC5607B File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   Silicon: unavailable File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   Core: e200z0h File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   Restrictions: Table 2-1 also lists e200z0h for MPC5605B and File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   MPC5606B. This alias is only mpc5607b. The cited page does not File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   name a silicon mask. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // Errata: File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   UNAVAILABLE. No MPC5607B mask-set errata file is in File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   e200_references/chips/. The bound addendum, MPC5607BRMAD File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   Rev. 1, 05/2012, does not change the Table 2-1 CPU row. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // Reference Assessment: File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   SINGLE_VERIFIED File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // Verification: File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   This commit did not run that test. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      // Functional Safety: File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
+      //   review is outstanding. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
       .Case("mpc5607b", "e200z0h")
       .Case("spc560b50", "e200z0h")
       // Reference:
