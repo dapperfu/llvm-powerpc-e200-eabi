@@ -406,6 +406,37 @@ PPCMCCodeEmitter::getVLEOImm5Encoding(const MCInst &MI, unsigned OpNo,
 // Implements: SRS027
 template <unsigned Shift>
 unsigned
+// getVLEDispSD4Encoding encodes an SD4 displacement.
+// PDF p. 110 shifts a byte displacement by 0, a halfword displacement by 1, and a word displacement by 2.
+// The function shifts the byte displacement right by that same count.
+//
+// Requirements:
+//   SRS027
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table A-1
+//     PDF p. 110
+//     SD4 scale
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table A-1 on PDF p. 110 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 PPCMCCodeEmitter::getVLEDispSD4Encoding(const MCInst &MI, unsigned OpNo,
                                         SmallVectorImpl<MCFixup> &Fixups,
                                         const MCSubtargetInfo &STI) const {
