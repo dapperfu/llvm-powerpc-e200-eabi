@@ -6,11 +6,56 @@
 //
 //===----------------------------------------------------------------------===//
 //
-// Machine model for the e200z448n3 of SPC564A80 (RM0029). The manual
-// documents dual issue and one load-to-use bubble. Full per-instruction
-// latency tables are not applied here. CompleteModel stays 0.
+// The PPCE200Z448Model header says this schedule is the
+// e200z448n3 of the SPC564A80. RM0029 section 1.4.2 says
+// SPC564A74xx and SPC564A80xx devices have an e200z448n3 core
+// that is dual issue, with 64-bit GPRs, VLE, an SPE APU, and
+// single-precision floating point in scalar and vector forms.
+// That page does not print a load-to-use bubble, SPE 1.1,
+// EFPU2, or a silicon mask.
 //
-// This is not PPCE200Z4Model (MPC5744P e200z4251n3).
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   STMicroelectronics:
+//     chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf
+//     Document: RM0029
+//     Revision: Doc ID 15177 Rev 8
+//     Date: September 2013
+//     Section: 1.4.2 e200z4 core
+//     Page: 74
+//     PDF Page: 74
+//     SPC564A74xx and SPC564A80xx devices have an e200z448n3
+//     core. The list says dual issue, variable-length encoding,
+//     thirty-two 64-bit GPRs, an SPE APU, and single-precision
+//     floating point, scalar and vector. The page does not print
+//     SPE 1.1, EFPU2, a load-to-use bubble, or a silicon
+//     revision. The cover prints www.st.com.
+//
+// Applicability:
+//   Chip: SPC564A74xx and SPC564A80xx
+//   Silicon: unavailable
+//   Core: e200z448n3
+//   Restrictions: The model lines are unchanged. Section 1.4.2
+//   does not state a load latency.
+//
+// Errata:
+//   UNAVAILABLE. No SPC564A80 mask-set errata file was opened
+//   for this comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The model lines are unchanged. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 //
 //===----------------------------------------------------------------------===//
 
