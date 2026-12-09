@@ -97,6 +97,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 155
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1, 1]>,
+  // CR logical: latency 1, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
