@@ -296,8 +296,58 @@ Register PPCVLEPrepare::loadImm(MachineInstr &MI, int64_t Imm) {
   return Reg;
 }
 
-// cmpwi and cmplwi: e_cmpi and e_cmpli take an SCI8 immediate and set any of
-// CR0-CR3; e_cmp16i and e_cmpl16i take a 16-bit immediate and set CR0.
+/// cmpwi and cmplwi: e_cmpi and e_cmpli take an SCI8 immediate and set any of
+/// CR0-CR3; e_cmp16i and e_cmpl16i take a 16-bit immediate and set CR0. When
+/// the immediate has no SCI8 encoding, this emits the 16-bit form and copies
+/// CR0 to the compare's original result register.
+///
+/// Requirements:
+///   MISSING - No UID is allocated to this function. SRS062 (comparison and
+///   selection) is the closest existing requirement and is not allocated to
+///   this file in reqs/trace/file_register.tsv.
+///
+/// References:
+///   NXP/Freescale:
+///     instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Rev. 0, 07/2007
+///     Chapter 3 instruction pages, _cmp, p. 3-21
+///     PDF p. 53, e_cmp16i rA,SI (CR0 only) and e_cmpi crD32,rA,SCI8 (CR0-CR3)
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=53
+///     Chapter 3 instruction pages, _cmpl_, p. 3-27
+///     PDF p. 59, e_cmpl16i rA,UI (CR0 only) and e_cmpli crD32,rA,SCI8
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=59
+///
+///   STMicroelectronics:
+///     instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Rev 1, July 2007
+///     Section A.6, p. 36
+///     PDF p. 36, Table 27 Word compare simplified mnemonics (e_cmpwi cr0 is
+///     e_cmp16i, e_cmpwi crD is e_cmpi; e_cmplwi likewise)
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=36
+///
+/// Applicability:
+///   VLE APU, all e200 cores that implement VLE. 32-bit word compares only.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL - Both manuals map the CR0 compare to e_cmp16i/e_cmpl16i
+///   and other CR fields to e_cmpi/e_cmpli. Only VLEPEM gives the SCI8 and
+///   16-bit ranges and the CR0-CR3 limit. UM0438 is ST's edition of the
+///   Freescale VLE PIM (common lineage, not independent). VLEPEM pseudocode
+///   typo on p. 3-27: DRD-PPCVLEPREPARE-CPP-002.
+///
+/// Verification:
+///   llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir, compares (CMPWI -1 kept;
+///   CMPWI 1000 becomes E_CMP16I and a COPY of CR0). This commit ran the
+///   comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Architectural specification traceability; instruction
+///   selection of compare forms.
+///   Review: Independent review not performed.
 bool PPCVLEPrepare::rewriteCompare(MachineInstr &MI, unsigned CR0Opc,
                                    bool Signed) {
   if (!needsWideImm(MI, 2, 0, Signed))
