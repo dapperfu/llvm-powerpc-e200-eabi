@@ -407,6 +407,63 @@ static unsigned bitNumber(uint32_t SingleBit) {
 }
 
 /// The mask of e_rlwinm with \p MB and \p ME (VLEPEM ch. 3, MASK).
+/// Double Reference: returns the 32-bit AND mask of e_rlwinm for MB and ME in
+/// bit numbering from the most significant bit: ones from bit MB through bit
+/// ME, wrapping through bit 31 and bit 0 when MB > ME, zeros elsewhere.
+/// reduceRotate compares it with 0xFF, 0xFFFF, a single 0 bit and masks of at
+/// most 5 low bits.
+///
+/// Requirements:
+///   MISSING - No SRS requirement names the e_rlwinm mask. It is part of the
+///   SRS097 selection implemented by reduceBlock; no Implements: link on this
+///   helper.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM, Variable-Length Encoding (VLE) Programming Environments Manual,
+///     Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     3 e_rlwinm, PDF p. 94, printed p. 3-62: m <- MASK(MB+32, ME+32); a mask
+///     with 1 bits from bit MB+32 through ME+32. The page uses MASK without
+///     restating the wrap rule; it refers to the EREF conventions (not opened
+///     here).
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=94
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Table 197 RTL notation, PDF p. 339, printed p. 339: MASK(x, y) has 1s in
+///     positions x through y, wrapping if x > y.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=339
+///     14 VLE instruction set, e_rlwinm, PDF p. 769, printed p. 769: m <-
+///     MASK(MB+32, ME+32).
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=769
+///     SSS 2.1 has not admitted RM0004 or UM0438.
+///
+/// Applicability:
+///   VLE subtargets, 32-bit mode (bits 32-63 of the 64-bit RTL are the 32-bit
+///   register).
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL
+///   Both e_rlwinm pages give MASK(MB+32, ME+32); only the RM0004 notation
+///   table read here states the wrap for MB > ME. The VLEPEM page does not
+///   restate it.
+///
+/// Verification:
+///   llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir (bit_operations)
+///   checks e_rlwinm masks that do and do not reduce. No test in this file uses
+///   a wrapping mask that reduces. Not run in this session; this commit ran
+///   only the comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Trace of the 16-bit selection rule to the VLE instruction pages
+///   of both manufacturers.
+///   Review: Independent review not performed.
 static uint32_t rotateMask(unsigned MB, unsigned ME) {
   uint32_t FromMB = 0xFFFFFFFFu >> MB;
   uint32_t ToME = 0xFFFFFFFFu << (31 - ME);
