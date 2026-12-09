@@ -47,7 +47,7 @@ PPCDispSD4BOperand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1748		VLE	outside qual
 PPCDispSD4HOperand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1778		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 PPCDispSD4WOperand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1808		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 dispSD4B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1838		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
-dispSD4H	llvm/lib/Target/PowerPC/PPCInstrVLE.td	516	DispSD4H	VLE		not yet read
+dispSD4H	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1865		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 dispSD4W	llvm/lib/Target/PowerPC/PPCInstrVLE.td	517	DispSD4W	VLE		not yet read
 vlememsd4b	llvm/lib/Target/PowerPC/PPCInstrVLE.td	524		VLE		not yet read
 vlememsd4h	llvm/lib/Target/PowerPC/PPCInstrVLE.td	525		VLE		not yet read
