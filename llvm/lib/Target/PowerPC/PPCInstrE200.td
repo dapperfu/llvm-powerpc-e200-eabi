@@ -116,6 +116,9 @@ def STBDX : XForm_8<31, 643, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // FIXME: Authoritative core reference required.
 def STHDX : XForm_8<31, 675, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "sthdx $RST, $RA, $RB", IIC_LdStStore, []>;
+// stwdx stores rS to address (rB) and sends the decoration in rA with the
+// access (31/707).
+// FIXME: Authoritative core reference required.
 def STWDX : XForm_8<31, 707, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "stwdx $RST, $RA, $RB", IIC_LdStStore, []>;
 // dsn is treated like a store for translation, ordering and debug (EREF 2.0,
