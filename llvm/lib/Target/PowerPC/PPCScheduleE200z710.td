@@ -446,6 +446,11 @@ def PPCE200Z710Model : SchedMachineModel {
   // FIXME: Authoritative core reference required.
   let MispredictPenalty = 6; // Table 15-3 worst-case mispredicted branch
 
+  // Marked incomplete: no authorized core timing exists for this core.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   let CompleteModel = 0;
 
   let Itineraries = PPCE200Z710Itineraries;
