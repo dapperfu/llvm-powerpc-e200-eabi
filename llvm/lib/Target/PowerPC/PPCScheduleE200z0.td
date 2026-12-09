@@ -313,6 +313,11 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
+  // mtmsr, wrtee and wrteei take 2 cycles plus serialization. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
+  // Reference Location: Section 4.7, Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
+  // FIXME: The itinerary models 1 cycle. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
   InstrItinData<IIC_SprMTMSR,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprISYNC,      [InstrStage<1, [E200Z0_IU]>],
