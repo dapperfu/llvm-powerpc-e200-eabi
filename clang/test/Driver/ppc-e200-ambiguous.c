@@ -260,7 +260,68 @@
 // Z425B: "-cc1"
 // Z425B-SAME: "-target-cpu" "e200z425Bn3"
 
-// Lockstep checkers are not compile targets.
+// This driver test rejects e200z709 as a lock-step checker and
+// rejects e200z719 as out of scope. MPC5777MRM section 7.2 says
+// Checker Core_0s uses an e200z709 in lock step with Main Core_0,
+// and AN4802 says a lock-step core cannot be used as an independent
+// core. Table 2 names e200z719 as the lock-step core on the
+// MPC5777M revision 1 row, which footnote 3 says is not intended
+// for production, and these pages do not name a silicon mask.
+// Verifies: SRS234
+//
+// Requirements:
+//   SRS234.
+//
+// References:
+//   NXP:
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777MRM
+//     Revision: Rev. 4, 04/2015, inside the Rev. 4.3, 01/2017 set
+//     Date: 04/2015 on the cited page; set date 01/2017
+//     Section: 7.2 Core modules, Table 7-1
+//     Page: 195
+//     PDF Page: 251
+//     Checker Core_0s uses an e200z709, a true subset of the
+//     e200z710n3, in lock step with Main Core_0. The page does not
+//     name e200z719 and does not name a silicon revision. The
+//     cited page names NXP as the publisher.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: 1.1 Table 2
+//     Page: 2
+//     PDF Page: 2
+//     The prose says a lock-step core cannot be used as an
+//     independent core. The MPC5777M revision 2 row names Core 0
+//     (e200z709). The revision 1 row names Core 0 (e200z719), and
+//     footnote 3 says that revision is not intended for production.
+//     The page names Freescale as the publisher. This is a core
+//     note beside MPC5777MRM.
+//
+// Applicability:
+//   Chip: MPC5777M
+//   Silicon: unavailable
+//   Core: e200z709 and e200z719
+//   Restrictions: The check lines are unchanged. The cited
+//   MPC5777MRM page prints e200z709, not a longer n3 spelling.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5777M mask-set errata file was opened for
+//   this comment.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z709 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z709
 // Z709: error: CPU 'e200z709' is ambiguous
