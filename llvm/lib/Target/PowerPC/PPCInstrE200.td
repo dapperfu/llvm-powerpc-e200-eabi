@@ -140,6 +140,9 @@ def STBDCBX : XForm_8<31, 642, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // FIXME: Authoritative core reference required.
 def STHDCBX : XForm_8<31, 674, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                       "sthdcbx $RST, $RA, $RB", IIC_LdStStore, []>;
+// stwdcbx is stwdx with instruction bit 30 clear (31/706). It treats the
+// access as cache inhibited, whatever the storage attributes are.
+// FIXME: Authoritative core reference required.
 def STWDCBX : XForm_8<31, 706, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                       "stwdcbx $RST, $RA, $RB", IIC_LdStStore, []>;
 }
