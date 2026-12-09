@@ -388,6 +388,38 @@ def EFDCFSI        : EFXForm_2a<753, (outs sperc:$RT), (ins gprc:$RB),
                                 "efdcfsi $RT, $RB", IIC_FPDGeneral,
                                 [(set f64:$RT, (any_sint_to_fp i32:$RB))]>;
 
+// EFDCFSID is the SPE instruction efdcfsid.
+// PDF p. 84 shows efdcfsid with the 11-bit extended opcode 739.
+// The definition uses that extended opcode. Operand fields are not fixed opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Instruction diagram
+//     PDF p. 84
+//     efdcfsid extended opcode 739
+//
+// Applicability:
+//   SPE instruction efdcfsid.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 84 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efdcfsid is primary opcode 4 with extended opcode 0x2E3 in bits 21-31. e200z4
 // reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and
 // does not implement it.
