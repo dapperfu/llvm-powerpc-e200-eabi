@@ -1125,6 +1125,53 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
        "supported variants: e200z4201n3"},
       {"e200z7260", "the exact name is e200z7260n3",
        "supported variants: e200z7260n3"},
+      // The name s32r274 is rejected because the diagnostic says it has File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // more than one programmable core. The S32R274 reference manual File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // in this collection does not open, so the core list was not File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // checked against a readable page. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // Requirements: File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   allocation. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // References: File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   NXP: File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     Document: S32R274RM File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     Revision: unavailable File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     Date: unavailable File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     Section: unavailable File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     Page: unavailable File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     PDF Page: unavailable File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     pdftotext reports a broken file and cannot read a page. An File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     earlier comment names Rev. 4, 05/2018, section 13.2 and File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     Table 13-1. Those values were not re-established. The File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //     manufacturer was not confirmed from a readable file. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // Applicability: File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   Chip: S32R274 File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   Silicon: unavailable File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   Core: the diagnostic names e200z7260n3, e200z4201n3, and File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   e200z419. None of those names was confirmed from a readable File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   page of this manual. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   Restrictions: S32R372 is a different part. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // Errata: File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   UNAVAILABLE. No readable S32R274 mask-set errata file is in File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   e200_references/chips/. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // Reference Assessment: File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   SOURCE_MISSING File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // Verification: File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   clang/test/Driver/s32r-cpu.c checks that this name is File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   rejected. This commit did not run that test. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // Functional Safety: File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      //   review is outstanding. File: e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
       {"s32r274",
        "microcontroller 's32r274' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
