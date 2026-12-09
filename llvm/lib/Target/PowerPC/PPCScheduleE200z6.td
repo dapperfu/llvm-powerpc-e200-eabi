@@ -382,6 +382,12 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_FPSGeneral,    [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1]>,
+  // No e200z6 instruction uses this class; the core has only
+  // single-precision embedded floating point.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.1, page 7-2; Table 7-6, page 7-32
+  // Engineering Note: The entry copies the scalar single-precision latency
+  // of 3.
   InstrItinData<IIC_FPDGeneral,    [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_FPAddSub,      [InstrStage<1, [E200Z6_FPU]>],
