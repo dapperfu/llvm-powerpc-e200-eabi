@@ -1,0 +1,193 @@
+path	phase	role
+llvm/lib/Target/PowerPC/PPCFeatures.td	1	e200 feature flags
+llvm/lib/Target/PowerPC/PPCProcessors.td	1	exact processor models
+llvm/include/llvm/TargetParser/PPCTargetParser.def	1	PPC_CPU rows
+llvm/lib/TargetParser/PPCTargetParser.cpp	1	CPU alias and reject functions
+clang/lib/Basic/Targets/PPC.h	1	Clang accepted CPU names
+clang/lib/Basic/Targets/PPC.cpp	1	Clang predefined macros and CPU checks
+clang/lib/Driver/ToolChains/Arch/PPC.h	1	driver CPU declarations
+clang/lib/Driver/ToolChains/Arch/PPC.cpp	1	driver CPU mapping
+llvm/lib/Target/PowerPC/PPCRegisterInfo.td	2	core-specific register availability
+llvm/lib/Target/PowerPC/PPCRegisterInfo.cpp	2	register allocation restrictions
+llvm/lib/Target/PowerPC/PPCInstrVLE.td	3	VLE instructions
+llvm/lib/Target/PowerPC/PPCInstrSPE.td	3	SPE and EFPU instructions
+llvm/lib/Target/PowerPC/PPCInstrSPE2.td	3	SPE2 instructions
+llvm/lib/Target/PowerPC/PPCInstrE200.td	3	MPU and decorated-storage instructions
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCVLESharedInstrs.def	3	shared VLE opcode rows
+plans/lsp-encodings.tsv	4	LSP encoding inventory
+plans/tools/gen_lsp_td.py	4	LSP TableGen generator
+llvm/lib/Target/PowerPC/PPCInstrLSP.td	4	generated LSP instructions
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.cpp	5	instruction encoder
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.h	5	instruction encoder
+llvm/lib/Target/PowerPC/Disassembler/PPCDisassembler.cpp	5	instruction decoder
+llvm/lib/Target/PowerPC/AsmParser/PPCAsmParser.cpp	5	assembler parser
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.cpp	5	CPU-name rejection
+llvm/lib/Target/PowerPC/PPCVLEPrepare.cpp	6	VLE prepare pass
+llvm/lib/Target/PowerPC/PPCVLEConversion.cpp	6	VLE conversion pass
+llvm/lib/Target/PowerPC/PPCVLESizeReduction.cpp	6	VLE size reduction
+llvm/lib/Target/PowerPC/PPCVLEBaseSelect.cpp	6	VLE base select
+llvm/lib/Target/PowerPC/PPCISelLowering.cpp	6	target lowering
+llvm/lib/Target/PowerPC/PPCCallingConv.td	6	calling convention
+llvm/include/llvm/IR/IntrinsicsPowerPC.td	6	SPE and LSP intrinsics
+clang/include/clang/Basic/BuiltinsPPC.def	6	Clang builtins
+llvm/lib/Target/PowerPC/PPCScheduleE200z0.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z4.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z210.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z4204.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z4201.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z4256.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z448.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z6.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z710.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z7260.td	7	scheduling model
+llvm/lib/Target/PowerPC/PPCScheduleE200z760.td	7	scheduling model
+clang/test/CodeGen/PowerPC/lsp-builtins.c	8	test
+clang/test/CodeGen/PowerPC/ppc-e200-asm-output.c	8	test
+clang/test/CodeGen/PowerPC/ppc-e200-debug-same-code.c	8	test
+clang/test/CodeGen/PowerPC/ppc-e200-no-privileged.c	8	test
+clang/test/CodeGen/PowerPC/ppc-e200-reproducible.c	8	test
+clang/test/CodeGen/PowerPC/ppc-e200-sections.c	8	test
+clang/test/Driver/baremetal-multilib-ppc-e200.yaml	8	test
+clang/test/Driver/ppc-e200-ambiguous.c	8	test
+clang/test/Driver/ppc-e200-baremetal.c	8	test
+clang/test/Driver/ppc-e200-contradictory-features.c	8	test
+clang/test/Driver/ppc-e200-dwarf-version.c	8	test
+clang/test/Driver/ppc-e200-fp-contract.c	8	test
+clang/test/Driver/ppc-e200-silicon-aliases.c	8	test
+clang/test/Driver/ppc-e200-soft-float.c	8	test
+clang/test/Driver/ppc-e200.c	8	test
+clang/test/Driver/ppc-e200z425n3.c	8	test
+clang/test/Driver/ppc-e200z710n3.c	8	test
+clang/test/Driver/ppc-e200z760.c	8	test
+clang/test/Preprocessor/ppc-e200.c	8	test
+clang/test/Preprocessor/ppc-e200z425n3.c	8	test
+clang/test/Preprocessor/ppc-e200z710n3.c	8	test
+clang/test/Preprocessor/ppc-e200z760.c	8	test
+llvm/test/CodeGen/PowerPC/e200-cpus.ll	8	test
+llvm/test/CodeGen/PowerPC/e200-efp-compare.ll	8	test
+llvm/test/CodeGen/PowerPC/e200-efp-gpr.ll	8	test
+llvm/test/CodeGen/PowerPC/e200-efp-madd.ll	8	test
+llvm/test/CodeGen/PowerPC/e200-efpu2.ll	8	test
+llvm/test/CodeGen/PowerPC/e200-spe-float.ll	8	test
+llvm/test/CodeGen/PowerPC/e200z0.ll	8	test
+llvm/test/CodeGen/PowerPC/e200z4251n3.ll	8	test
+llvm/test/CodeGen/PowerPC/e200z4256n3.ll	8	test
+llvm/test/CodeGen/PowerPC/e200z425n3.ll	8	test
+llvm/test/CodeGen/PowerPC/e200z448n3.ll	8	test
+llvm/test/CodeGen/PowerPC/e200z6vle-madd.ll	8	test
+llvm/test/CodeGen/PowerPC/e200z710n3.ll	8	test
+llvm/test/CodeGen/PowerPC/e200z760.ll	8	test
+llvm/test/CodeGen/PowerPC/fp-strict-conv-spe.ll	8	test
+llvm/test/CodeGen/PowerPC/fp-strict-fcmp-spe.ll	8	test
+llvm/test/CodeGen/PowerPC/inline-asm-physical-fpr-spe.ll	8	test
+llvm/test/CodeGen/PowerPC/lsp-isel.ll	8	test
+llvm/test/CodeGen/PowerPC/spe-fastmath.ll	8	test
+llvm/test/CodeGen/PowerPC/spe-frame-base-offset.ll	8	test
+llvm/test/CodeGen/PowerPC/spe-hwdouble.ll	8	test
+llvm/test/CodeGen/PowerPC/spe-vsx-incompatibility.ll	8	test
+llvm/test/CodeGen/PowerPC/spe.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/Inputs/req-reserved-regs-full.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/absolute-call.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/atomics.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/base-select.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/branch-select.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/cfence-sched.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/codegen.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/cr-fields.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/early-return.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/eieio.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/fallthrough-branch.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/fence.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/frame.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/function-align.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/little-endian.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/mixed-vle-sections.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/no-predication.mir	8	test
+llvm/test/CodeGen/PowerPC/vle/not-in-vle.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/pic.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/regalloc-hints.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/req-16bit-forms-off.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/req-global-address.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/req-legal-types.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/req-register-classes.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/req-reserved-regs.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/req-soft-float.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/scmp-ucmp.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/section-flags.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/sibcall.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/size-reduction.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/stack-probe.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/tls.ll	8	test
+llvm/test/CodeGen/PowerPC/vle/vle-base-select.mir	8	test
+llvm/test/CodeGen/PowerPC/vle/vle-branch-select.mir	8	test
+llvm/test/CodeGen/PowerPC/vle/vle-conversion.mir	8	test
+llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir	8	test
+llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir	8	test
+llvm/test/MC/Disassembler/PowerPC/booke-e200.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/e200-decorated.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/e200-mpu.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/spe-e200.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/spe-opcode4.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/vle-16-c-r-rr.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/vle-16-imm-sd4.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/vle-32-d-sci8-m-x.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/vle-32-i16-li20.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/vle-branches.txt	8	test
+llvm/test/MC/Disassembler/PowerPC/vle-mode.txt	8	test
+llvm/test/MC/PowerPC/booke-dnh.s	8	test
+llvm/test/MC/PowerPC/booke-e200-spr.s	8	test
+llvm/test/MC/PowerPC/booke-e200.s	8	test
+llvm/test/MC/PowerPC/booke-wait.s	8	test
+llvm/test/MC/PowerPC/e200-ambiguous.s	8	test
+llvm/test/MC/PowerPC/e200-decorated.s	8	test
+llvm/test/MC/PowerPC/e200-mpu.s	8	test
+llvm/test/MC/PowerPC/e200-vle-only-nospe2.s	8	test
+llvm/test/MC/PowerPC/e200z0-nospe.s	8	test
+llvm/test/MC/PowerPC/e200z0.s	8	test
+llvm/test/MC/PowerPC/e200z4251n3-efp.s	8	test
+llvm/test/MC/PowerPC/e200z4251n3-registers.s	8	test
+llvm/test/MC/PowerPC/e200z4256n3-novector.s	8	test
+llvm/test/MC/PowerPC/e200z4256n3.s	8	test
+llvm/test/MC/PowerPC/e200z425n3.s	8	test
+llvm/test/MC/PowerPC/e200z448n3.s	8	test
+llvm/test/MC/PowerPC/e200z4d-nospe2.s	8	test
+llvm/test/MC/PowerPC/e200z4d.s	8	test
+llvm/test/MC/PowerPC/e200z6vle.s	8	test
+llvm/test/MC/PowerPC/e200z710n3-nospe.s	8	test
+llvm/test/MC/PowerPC/e200z710n3.s	8	test
+llvm/test/MC/PowerPC/e200z760-spe2-evrnd.s	8	test
+llvm/test/MC/PowerPC/e200z760.s	8	test
+llvm/test/MC/PowerPC/lsp-encoding.s	8	test
+llvm/test/MC/PowerPC/lsp-invalid.s	8	test
+llvm/test/MC/PowerPC/ppc64-encoding-spe.s	8	test
+llvm/test/MC/PowerPC/spe-e200-invalid.s	8	test
+llvm/test/MC/PowerPC/spe-e200.s	8	test
+llvm/test/MC/PowerPC/vle-esc.s	8	test
+llvm/test/MC/PowerPC/vle/req-local-refs.s	8	test
+llvm/test/MC/PowerPC/vle/req-tools-cpu.s	8	test
+llvm/test/MC/PowerPC/vle/section-flag-change.s	8	test
+llvm/test/MC/PowerPC/vle/section-flag.s	8	test
+llvm/test/MC/PowerPC/vle/vle-16-c-r-rr-invalid.s	8	test
+llvm/test/MC/PowerPC/vle/vle-16-c-r-rr.s	8	test
+llvm/test/MC/PowerPC/vle/vle-16-imm-sd4-invalid.s	8	test
+llvm/test/MC/PowerPC/vle/vle-16-imm-sd4.s	8	test
+llvm/test/MC/PowerPC/vle/vle-32-d-sci8-m-x-invalid.s	8	test
+llvm/test/MC/PowerPC/vle/vle-32-d-sci8-m-x.s	8	test
+llvm/test/MC/PowerPC/vle/vle-32-i16-li20.s	8	test
+llvm/test/MC/PowerPC/vle/vle-branches-invalid.s	8	test
+llvm/test/MC/PowerPC/vle/vle-branches.s	8	test
+llvm/test/MC/PowerPC/vle/vle-const-field-invalid.s	8	test
+llvm/test/MC/PowerPC/vle/vle-debug-line-16bit.s	8	test
+llvm/test/MC/PowerPC/vle/vle-e200z4-z7.s	8	test
+llvm/test/MC/PowerPC/vle/vle-mode.s	8	test
+llvm/test/MC/PowerPC/vle/vle-pic-relocs.s	8	test
+llvm/test/MC/PowerPC/vle/vle-relocs-invalid.s	8	test
+llvm/test/MC/PowerPC/vle/vle-relocs.s	8	test
+llvm/test/MC/PowerPC/vle/vle-reservations.s	8	test
+llvm/test/MC/PowerPC/vle/vle-sections.s	8	test
+llvm/test/MC/PowerPC/vle/vle-simplified.s	8	test
+llvm/test/Transforms/LoopVectorize/PowerPC/e200-interleave.ll	8	test
+llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/e200-sqrt.ll	8	test
+llvm/test/tools/llvm-objdump/ELF/PowerPC/vle-sections.yaml	8	test
+llvm/test/tools/llvm-readobj/ELF/segment-ppc-vle-flag.test	8	test
+llvm/test/tools/obj2yaml/ELF/ppc-vle-flags.yaml	8	test
