@@ -492,6 +492,38 @@ static DecodeStatus decodeVLESCI8Operand(MCInst &Inst, uint64_t Imm,
   return MCDisassembler::Success;
 }
 
+// decodeVLEOImm5Operand decodes an OIM5 immediate.
+// PDF p. 110 says OIM5 holds 1 through 32 encoded as 0 through 31.
+// The function adds 1 to the low 5 bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table A-1
+//     PDF p. 110
+//     OIM5 encoding
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table A-1 on PDF p. 110 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // OIM5 holds an immediate in the range 1-32 encoded as 0-31 (VLEPEM
 // Table 3-2).
 static DecodeStatus decodeVLEOImm5Operand(MCInst &Inst, uint64_t Imm,
