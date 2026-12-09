@@ -68,6 +68,58 @@ OUTPUT_FORMAT(elf32-powerpc)
 OUTPUT_ARCH(powerpc)
 ENTRY(_start)
 
+/* __STACK_SIZE is 4096. Table 2, Table 4, and section
+ * 58.1 do not print that stack size. The assignment was not
+ * changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 2 NVM Memory Map 1; Table 4 RAM Memory Map
+ *     Page: 7, 8
+ *     PDF Page: 7, 8
+ *     These tables print flash blocks and RAM windows. They
+ *     do not print 4096.
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+ *     Page: 2867
+ *     PDF Page: 2867
+ *     This page counts the cores and does not print a stack
+ *     size.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: Two e200z4204n3 cores and one e200z210n3 core, not
+ *   numbered on the opened page.
+ *   Restrictions: The symbol stays 4096.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 __STACK_SIZE = 4096;
 core0_entry = 0x01000000;
 core1_entry = 0x011C0000;
