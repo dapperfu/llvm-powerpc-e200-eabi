@@ -8111,6 +8111,38 @@ def EVMWSSF        : EVXForm_1<1107, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 // Reference Location: Section 7.7.3, Table 7-13, page 7-213
 // Reference Revision: Rev. 0, 10/2009
 let Defs = [SPEACC] in
+// EVMWSSFA is the SPE instruction evmwssfa.
+// SPEPEM Table B-1 lists extended opcode 1139 for evmwssfa.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 325
+//     evmwssfa extended opcode 1139
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evmwssfa.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 325 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVMWSSFA       : EVXForm_1<1139, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmwssfa $RT, $RA, $RB", IIC_VecComplex, []>;
 // evmwssfaa is primary opcode 4 with extended opcode 0x553 in bits 21-31.
