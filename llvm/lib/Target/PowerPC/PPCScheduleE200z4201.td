@@ -60,6 +60,14 @@ def E200Z4201_LSU : FuncUnit;
 // assumed to match.
 // FIXME: Authoritative core reference required.
 def E200Z4201_BU  : FuncUnit;
+// One scalar floating-point unit: two FP ops never issue together.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 4.8, page 4-20
+// Reference Revision: Rev. 0, 10/2009
+// Engineering Note: Section 4.8 lists dual scalar FP units on the e200z446n3.
+// One unit
+// for the e200z4201n3 is not in an authorized core reference.
+// FIXME: Authoritative core reference required.
 def E200Z4201_FPU : FuncUnit;
 
 // Table 14-5. Simple integer may issue on either unit. Multiply and divide
