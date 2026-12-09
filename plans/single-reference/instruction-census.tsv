@@ -110,7 +110,7 @@ E_ADDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3582	e_addi	VLE	implemented and ve
 E_ADDI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1279		VLE		not yet read
 E_ADDIC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3633	e_addic	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_ADDIC_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1298		VLE		not yet read
-E_MULLI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1307		VLE		not yet read
+E_MULLI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3683	e_mulli	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_SUBFIC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1317		VLE		not yet read
 E_SUBFIC_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1327		VLE		not yet read
 E_ANDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1339		VLE		not yet read
