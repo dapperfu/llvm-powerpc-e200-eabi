@@ -489,6 +489,57 @@ __SHARED_SIZE = 0x1000;
 
 MEMORY
 {
+    /* flash_rchw starts at 0x00FA0000. Table 3 calls that
+     * address the start of 16 KB data flash, and Table 3-2
+     * calls it 16 KB code flash. The origin was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+     *     Document: MPC5748G
+     *     Revision: Rev. 6
+     *     Date: 11/2018
+     *     Section: Table 3 NVM Memory Map 2
+     *     Page: 8
+     *     PDF Page: 8
+     *     0x00FA0000 through 0x00FA3FFF is 16 KB data flash,
+     *     available in the MPC5748G column.
+     *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+     *     Document: MPC5748G Reference Manual
+     *     Revision: Rev. 7.1
+     *     Date: 01/2019
+     *     Section: Table 3-2 NVM memory map
+     *     Page: 126
+     *     PDF Page: 126
+     *     The same range is 16 KB code flash. Neither row
+     *     prints RCHW.
+     *
+     * Applicability:
+     *   Chip: MPC5748G
+     *   Silicon: unavailable
+     *   Core: The flash row does not name a core.
+     *   Restrictions: The origin stays 0x00FA0000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_PARTIAL
+     *
+     * Verification:
+     *   The origin was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     flash_rchw : ORIGIN = 0x00FA0000, LENGTH = 0x4
     cpu2_reset_vec : ORIGIN = 0x00FA0004, LENGTH = 0x4
     cpu0_reset_vec : ORIGIN = 0x00FA0010, LENGTH = 0x4
