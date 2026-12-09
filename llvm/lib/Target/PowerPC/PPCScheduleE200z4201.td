@@ -120,6 +120,13 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [1, 1, 1]>,
+  // isel: 1-cycle latency on either integer unit.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-4, page 4-23
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4201n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [1, 1, 1, 1]>,
   InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
