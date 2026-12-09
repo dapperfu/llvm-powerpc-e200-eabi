@@ -697,10 +697,38 @@ PPC_CPU("e200z7260n3",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
 //   Evidence: CPU-name traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 PPC_CPU("e200z759n3",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
-// Implements: SRS213
-// Implements: IRS057
-// The cover spelling e200z760n3 is this one processor. It is not a second
-// PPC_CPU row.
+// Parser row for e200z760. The manual names the core. It does not define this -mcpu spelling.
+// The overview describes the core supported as e200z760n3.
+// The row selects that processor model and marks both operating-system builtin tests unsupported.
+//
+// Requirements:
+//   SRS213
+//   IRS057
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+//     e200z760RM, Rev. 2, 06/2012
+//     PDF p. 44
+//     The overview describes the core supported as e200z760n3
+//
+// Applicability:
+//   Core: e200z760. This row is the parser spelling, not a second core.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The cited page was opened while the processor model was documented.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: CPU-name traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 PPC_CPU("e200z760",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
 PPC_CPU("e200z6",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
 // MPC5566RM, Rev. 2, Table 1-1 and section 3.4. The device name mpc5566
