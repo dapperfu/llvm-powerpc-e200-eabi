@@ -369,6 +369,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Table 7-6: scalar embedded floating point latency 3, throughput 1.
   // efsdiv is 12, blocking. The eight EB689 multiply-adds are not in this
   // table; they use the same scalar floating-point latency.
+  // efsmul, efsnabs, and efsneg: latency 3, throughput 1.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7.1.5, Table 7-6, page 7-32
+  // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_FPGeneral,     [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_FPSGeneral,    [InstrStage<1, [E200Z6_FPU]>],
