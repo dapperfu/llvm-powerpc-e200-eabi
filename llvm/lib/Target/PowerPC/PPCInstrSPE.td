@@ -1130,6 +1130,11 @@ def EVLHHOUSPLATX  : EVXForm_1<780, (outs sperc:$RT), (ins (memrr $RA, $RB):$src
 // Reference Revision: Rev. 0, 10/2009
 def EVLHHOSSPLAT   : EVXForm_D<783, (outs sperc:$RT), (ins (spe2dis $D, $RA):$dst),
                                "evlhhossplat $RT, $dst", IIC_LdStLoad, []>;
+// evlhhossplatx is primary opcode 4 with extended opcode 0x30E in bits 21-31.
+// e200z759n3CRM Table 6-9 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.2, Table 7-12, page 7-209
+// Reference Revision: Rev. 0, 10/2009
 def EVLHHOSSPLATX  : EVXForm_1<782, (outs sperc:$RT), (ins (memrr $RA, $RB):$src),
                                "evlhhossplatx $RT, $src", IIC_LdStLoad, []>;
 def EVLWHE         : EVXForm_D<785, (outs sperc:$RT), (ins (spe4dis $D, $RA):$dst),
