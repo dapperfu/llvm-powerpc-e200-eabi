@@ -484,39 +484,56 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                    FeatureOnlyScalarEFP, FeatureLSP, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext, FeatureVLESC,
                    FeatureMPU, FeatureDecoratedCacheBypass]>;
-// AN4802 Table 3 lists the e200z425n3 as Book E No, dual issue, 32x32, with LSP and scalar floating point.
-// AN4802 is an application note. A core reference manual was not opened for this model.
-// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+// The e200z425n3 model sets FeatureVLE, FeatureEFPU2, and
+// FeatureLSP. MPC5746RRM section 7.1 says the main cores use an
+// e200z425n3, and section 8.1 says that core is a PowerISA 2.06 VLE
+// design with EFPU2 and LSP. Table 2-1 has an MPC5743R column, and
+// these pages do not name a silicon mask.
 //
 // Requirements:
-//   MISSING - Derived architectural requirement
-//   requires formal allocation.
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
 // References:
-//   Freescale:
-//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-//     AN4802, Rev 0, 10/2013
-//     Section 2.1, Table 3
-//     PDF p. 4
-//     Book E, issue width, register width, signal processing, and floating point
+//   NXP:
+//     chips/MPC5746RRM.pdf
+//     Document: MPC5746RRM
+//     Revision: Rev. 6, 03/2016, inside the Rev. 6.2, 06/2017 set
+//     Date: 03/2016 on the cited pages; set date 06/2017
+//     Section: 7.1 Introduction; 8.1 Overview of the e200z425n3
+//     core; Table 2-1 Features list
+//     Page: 149, 157, 102
+//     PDF Page: 746, 754, 699
+//     Section 7.1 says Main Core_0 and Main Core_1 use an
+//     e200z425n3, and Checker Core_0s is an e200z424. Section 8.1
+//     says the e200z425n3 is a dual-issue 32-bit PowerISA 2.06 VLE
+//     design with EFPU2 and LSP. Table 2-1 has an MPC5743R column.
+//     These pages do not name a silicon revision. The cited pages
+//     name Freescale. The set cover names NXP.
 //
 // Applicability:
-//   Core: e200z425n3. A family name is not this model.
+//   Chip: MPC5743R, in the MPC5746R manual
+//   Silicon: unavailable
+//   Core: e200z425n3
+//   Restrictions: The model line is unchanged. AN4802 Table 3
+//   rows that print e200z425n3 name the MPC5746M and a future
+//   device, so those rows are not the authority for this model.
 //
 // Errata:
-//   NOT_ASSESSED
+//   UNAVAILABLE. No MPC5743R or MPC5746R mask-set errata file was
+//   opened for this comment.
 //
 // Reference Assessment:
-//   SINGLE_PARTIAL
+//   SINGLE_VERIFIED
 //
 // Verification:
-//   SRD-009 records the Book E column.
-//   This header commit did not run llvm-lit.
+//   The model line is unchanged. This commit did not run a test.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Processor-model traceability.
-//   Review: AI-assisted reference check only. Independent review outstanding.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
