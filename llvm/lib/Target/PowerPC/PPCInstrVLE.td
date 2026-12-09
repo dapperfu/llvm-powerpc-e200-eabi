@@ -1538,6 +1538,11 @@ multiclass VLECRLogical<bits<10> xo, string mnemonic> {
                       (ins crbitrc:$CRA, crbitrc:$CRB),
                       mnemonic # " $CRD, $CRA, $CRB", IIC_BrCR, []>;
 }
+// e_crnor is the XL form 0x7C000042: primary opcode 31, extended opcode 33.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 defm E_CRNOR : VLECRLogical<33, "e_crnor">;
 defm E_CRANDC : VLECRLogical<129, "e_crandc">;
 defm E_CRXOR : VLECRLogical<193, "e_crxor">;
