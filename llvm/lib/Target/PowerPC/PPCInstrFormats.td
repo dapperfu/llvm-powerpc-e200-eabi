@@ -350,6 +350,54 @@ class PPC970_DGroup_Cracked { bits<1> PPC970_Cracked = 1; }
 //   Review: Independent review not performed.
 class PPC970_MicroCode;
 
+// PPC970_Unit_Pseudo sets PPC970_Unit = 0 (pseudo) in a record that also
+// derives from I. I copies it into TSFlags. The field is the PowerPC 970
+// dispatch-group scheduling hint of PPCInstrInfo.h, not an encoding field.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//   Does not independently define processor behavior.
+//
+// References:
+//   NXP/Freescale:
+//     EREF 2.0, Rev. 0, 09/2011, document EREF_RM (Freescale Semiconductor).
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     PDF p. 318, printed p. 5-4. Table 5-2, Instruction Field Descriptions:
+//     OPCD (0-5) is the primary opcode field; rA (11-15), rD (6-10), rS (6-10),
+//     Rc (31) and the other fields are listed with their bit positions.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=318
+//     The page lists the instruction fields. It does not define PowerPC 970
+//     dispatch groups or LLVM TSFlags.
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics).
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     PDF p. 336, printed p. 336. Table 196, Instruction field descriptions:
+//     OPCD (0-5) primary opcode field; rA (11-15), rB (16-20), Rc (31), RS
+//     (6-10), rD (6-10), SH, SIMM, SPRN, TO, UIMM and XO with their bit
+//     positions.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=336
+//     The page lists the instruction fields. It does not define PowerPC 970
+//     dispatch groups or LLVM TSFlags.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 filename.
+//
+// Applicability:
+//   LLVM PowerPC scheduling hints for the IBM PowerPC 970. No e200 core uses
+//   them.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//   No test names PPC970_Unit_Pseudo. Verification gap.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 class PPC970_Unit_Pseudo   { bits<3> PPC970_Unit = 0;   }
 class PPC970_Unit_FXU      { bits<3> PPC970_Unit = 1;   }
 class PPC970_Unit_LSU      { bits<3> PPC970_Unit = 2;   }
