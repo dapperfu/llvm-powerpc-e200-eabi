@@ -4106,6 +4106,38 @@ def E_RLWIMI : VLEForm_M<0, (outs gprc:$RA),
                               u5imm:$ME),
                          "e_rlwimi $RA, $RS, $SH, $MB, $ME", IIC_IntRotate>,
                RegConstraint<"$RAi = $RA">;
+// E_RLWINM is the 32-bit VLE instruction e_rlwinm.
+// VLEPEM lists opcode column 0x74000001 for e_rlwinm.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_rlwinm 0x74000001
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_rlwinm is the M form 0x74000001 with SH, MB and ME in bits 16:30. Bit 31 is
 // 0 for e_rlwimi and 1 for e_rlwinm.
 // Reference Part Number: e200z3coreRM
