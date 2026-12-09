@@ -3,6 +3,46 @@
 ## mnemonics of VLEPIM A.8, and the thread management register instructions
 ## mftmr and mttmr (Power ISA 2.07B Book III-E 3.7.2; extended opcodes 366
 ## and 494) for TMCFG0, TMR 16. Read-only registers have no mt form.
+## Figure 15-2 prints TMCFG0, TMR 16, and section 15.9.7
+## says MPU0CFG is read-only, SPR 692. These pages do not
+## print mftmr or mttmr. The checks stay as written.
+##
+## Requirements:
+##   MISSING - Derived device-specific requirement requires formal
+##   allocation.
+##
+## References:
+##   NXP Semiconductors:
+##     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+##     Document: MPC5744P Reference Manual
+##     Revision: Rev. 6
+##     Date: 06/2016
+##     Section: Figures 15-1 to 15-3, 15.9.7, and 15.9.8
+##     Page: 367, 368, 369, 420, and 421
+##     PDF Page: 729, 730, 731, 782, and 783
+##     Figure 15-2 prints TMCFG0, TMR 16. MPU0CFG is a
+##     32-bit read-only register, SPR 692. MPU0CSR0 is SPR 1014.
+##
+## Applicability:
+##   Chip: MPC5744P
+##   Silicon: unavailable
+##   Core: e200z4251n3
+##   Restrictions: The checks stay as written.
+##
+## Errata:
+##   UNAVAILABLE. No mask-set errata file was opened.
+##
+## Reference Assessment:
+##   SINGLE_PARTIAL
+##
+## Verification:
+##   The checks were not changed. This commit did not run a test.
+##
+## Functional Safety:
+##   Objective: ASIL-D / SIL 4 tool qualification support.
+##   Evidence: Device-to-core configuration traceability.
+##   Review: AI-assisted reference check only. Independent human
+##   review is outstanding.
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -show-encoding \
 # RUN:   %s | FileCheck %s
