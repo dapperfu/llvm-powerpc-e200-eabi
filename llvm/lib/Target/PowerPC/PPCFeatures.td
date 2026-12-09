@@ -290,10 +290,15 @@ def FeatureDNH       : SubtargetFeature<"dnh", "HasDNH", "true",
 def FeatureVLESC     : SubtargetFeature<"vle-esc", "HasVLESC", "true",
                          "Enable the 32-bit VLE system call e_sc",
                          [FeatureVLE]>;
-// The core memory protection unit (MPU) of the MPC57xx e200z4 cores, which
-// replaces the MMU: mpure, mpuwe and mpusync read, write and synchronize its
-// region descriptors through the MAS registers (MPC5744P RM, Rev. 6, 15.9.2 to
-// 15.9.5).
+// The core memory protection unit (MPU) of MPC57xx e200 cores, in place of an File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
+// MMU: mpure, mpuwe and mpusync read, write and synchronize its entries File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
+// through the MAS registers. AN4802 gives a 24-entry MPU to the e200z4251n3, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
+// e200z4201n3 and e200z7260n3, which set this, and to the e200z425n3, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
+// e200z425Bn3 and e200z710n3, which do not. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
+// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
+// Reference Location: Section 2.2, Table 5, pages 5-6 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
+// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
+// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
 def FeatureMPU       : SubtargetFeature<"mpu", "HasMPU", "true",
                          "Enable the e200 core MPU instructions mpure, mpuwe "
                          "and mpusync",
