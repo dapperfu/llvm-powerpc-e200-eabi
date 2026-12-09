@@ -1,7 +1,68 @@
 /* Implements: SRS226 */
 /* Implements: IRS060 */
-/* Core 0. MPC5748GDS Rev. 6 Table 2, seven 256 KB blocks from 0x01000000.
-   Private SRAM is the Table 4 window 0x40000000 less the 4 KB shared slice. */
+/* The Core 0 comment attributes seven 256 KB blocks from
+ * 0x01000000 to this core, and calls private SRAM the Table 4
+ * window at 0x40000000 less a 4 KB shared slice. Table 2 prints
+ * those seven blocks, through 0x011BFFFF, as available and does
+ * not name a core. Table 4 starts RAM at 0x40000000 and does not
+ * print a 4 KB slice, and section 58.1 counts two e200z4204n3
+ * cores and one e200z210n3 without numbering them.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 2 MPC5748G Family Comparison - NVM Memory Map 1
+ *     Page: 7
+ *     PDF Page: 7
+ *     Seven 256 KB code blocks run from 0x01000000 through
+ *     0x011BFFFF and are available in the MPC5748 column.
+ *     The cover prints Document Number MPC5748G, not
+ *     MPC5748GDS.
+ *     Section: Table 4 MPC5748G Family Comparison - RAM Memory Map
+ *     Page: 8
+ *     PDF Page: 8
+ *     RAM for the MPC5748G column starts at 0x40000000. No
+ *     4 KB shared slice is printed.
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+ *     Page: 2867
+ *     PDF Page: 2867
+ *     This device uses two e200z4204n3 cores and one
+ *     e200z210n3 core. The page does not number a Core 0.
+ *
+ * Applicability:
+ *   Chip: MPC5748G. Table 2 heads the column MPC5748.
+ *   Silicon: unavailable
+ *   Core: The manual counts two e200z4204n3 cores and one
+ *   e200z210n3 core and does not number them.
+ *   Restrictions: No address or size was changed.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   No memory region, address, or section command was changed.
+ *   This commit did not run a test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 
 OUTPUT_FORMAT(elf32-powerpc)
 OUTPUT_ARCH(powerpc)
