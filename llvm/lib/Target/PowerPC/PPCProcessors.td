@@ -90,9 +90,14 @@ def : ProcessorModel<"g5", G5Model,
 def : ProcessorModel<"e200z0", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
-// Same instruction set as e200z0. Chapter 1 names the BTB, 4-entry
-// instruction buffer, split buses, and NMI. Those have no separate cycle
-// table, so this model uses PPCE200Z0Model.
+// The e200z0h: the e200z0 instruction set plus a branch target buffer, a File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
+// 4-entry instruction buffer and separate instruction and data buses. Chapter File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
+// 4 has no separate e200z0h cycle table, so it uses PPCE200Z0Model. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
+// Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
+// Reference Location: Sections 1.1.1, 1.1.2 and 4.1, pages 1-1 to 1-2, 4-1 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
+// Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
+// FIXME: Table 3-3, page 3-6, lists TBU and TBL as unimplemented, but this File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
+// model sets FeatureMFTB. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
 def : ProcessorModel<"e200z0h", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
