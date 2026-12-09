@@ -804,15 +804,40 @@ def : ProcessorModel<"e200z760", PPCE200Z760Model,
 def : ProcessorModel<"e200z6", PPCE200Z6Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP]>;
-// MPC5566RM, Rev. 2, Table 1-1 names the core e200z6 and sets VLE to yes.
-// Section 3.4 cites the addendum titled "e200z6 with VLE" (e200z6RMAD1).
-// The manual prints no second part number. e200z6vle is the compiler
-// spelling of that title. Book E is the default instruction set: VLE is
-// selected per page, so FeatureVLE stays off and -mvle turns it on.
-// EB689 Table 1 adds the eight multiply-add instructions on e200z6 parts
-// that implement VLE. Section 3.3.6 is SPE plus scalar and vector
-// single-precision floating point. SPE2 and EFPU2 are absent. The pipeline
-// is the e200z6 pipeline (MPC5566RM 1.5.1).
+// This model is the e200z6 with VLE named by the 2006 addendum.
+// That page says the core implements the variable-length encoding APU.
+// The model does not set FeatureVLE. That gap is SRD-011.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/Addendum to the e200z6 PowerPC Core Reference Manual [e200z6RMAD1].pdf
+//     Addendum, 2006
+//     Section 1.1 change
+//     PDF p. 1
+//     e200z6 with VLE implements the VLE APU
+//
+// Applicability:
+//   Core: e200z6vle. The base core without VLE is e200z6.
+//   Schedule: PPCE200Z6Model, shared with e200z6.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_MISMATCH
+//
+// Verification:
+//   SRD-011 records FeatureVLE.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z6vle", PPCE200Z6Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP, FeatureEFPMulAdd]>;
