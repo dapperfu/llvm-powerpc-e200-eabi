@@ -140,6 +140,37 @@ def MPUSYNC : XForm_0<31, 566, (outs), (ins), "mpusync", IIC_SprTLBSYNC, []>;
 // 10-bit TMR field is split like an SPR number. The e200z4251n3 has one,
 // TMCFG0, TMR 16 (MPC5744P RM, Rev. 6, Figure 15-2).
 let Predicates = [IsBookE] in {
+// MFTMR is the instruction mftmr.
+// A full-text search of EREF found no mftmr. PDF p. 815 is an opcode row for dsn, not this instruction.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     EREF 2.0, Rev. 0, 09/2011
+//     Opcode or feature table
+//     PDF p. 815
+//     mftmr
+//
+// Applicability:
+//   e200 core-specific instruction mftmr.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // mftmr copies a thread management register into rT. The 10-bit TMR number
 // is split into swapped 5-bit halves like an SPR number (31/366).
 // FIXME: Authoritative core reference required.
