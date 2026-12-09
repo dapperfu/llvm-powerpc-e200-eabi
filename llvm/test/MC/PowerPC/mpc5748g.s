@@ -222,6 +222,58 @@
 # NOVLE: instruction is not available in VLE code
 
 # Family names are not processors. The tools exit before writing a file.
+# The reference-manual cover lists the parts that manual
+# supports. The data sheet names e200Z4 and e200Z2 CPUs.
+# Neither page says a family name is not a processor.
+# The line stays as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Manufacturer not printed on the reference-manual cover:
+#     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+#     Document: MPC5748G Reference Manual
+#     Revision: Rev. 7.1
+#     Date: 01/2019
+#     Section: cover
+#     Page: cover
+#     PDF Page: 1
+#     Supports MPC5747C, MPC5748C, MPC5746G, MPC5747G, and
+#     MPC5748G. Document Number MPC5748GRM.
+#   NXP Semiconductors:
+#     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+#     Document: MPC5748G Microcontroller Data Sheet
+#     Revision: Rev. 6
+#     Date: 11/2018
+#     Section: Features
+#     Page: not numbered on this page
+#     PDF Page: 1
+#     2 x 160 MHz Power Architecture e200Z4 Dual issue,
+#     32-bit CPU. 1 x 80 MHz Power Architecture e200Z2
+#     Single issue, 32-bit CPU. Document Number MPC5748G.
+#
+# Applicability:
+#   Chip: MPC5748G
+#   Silicon: unavailable
+#   Core: e200Z4 and e200Z2, as printed on the data sheet
+#   Restrictions: The line stays as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The line was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 # The baseline e200z4 name is not in this list.
 # RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z2 -o %t.z2.s %S/../../CodeGen/PowerPC/mpc5748g-empty.ll
 # RUN: not test -f %t.z2.s
