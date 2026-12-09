@@ -241,6 +241,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1, 1]>,
+  // Stores with update: latency 3, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-23 and 4-24
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z760_LSU]>],
