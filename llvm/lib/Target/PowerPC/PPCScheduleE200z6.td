@@ -33,6 +33,10 @@ def E200Z6_EU  : FuncUnit;
 // Reference Location: Section 7.1, page 7-2; Section 7.2.3.4, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
 // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
 def E200Z6_LSU : FuncUnit;
+// The branch unit resolves branch predictions and updates LR and CTR. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// Reference Location: Section 7.1, page 7-2; Section 7.2.3.5, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
 def E200Z6_BU  : FuncUnit;
 def E200Z6_FPU : FuncUnit;
 def E200Z6_SPE : FuncUnit;
