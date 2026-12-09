@@ -13,9 +13,56 @@
 // RUN:   -target-cpu e200z446n3 < /dev/null | \
 // RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z4,SPE \
 // RUN:     --implicit-check-not=_SOFT_FLOAT --implicit-check-not=VLE__
-/// The e200z4251n3 of the MPC5744P is VLE only and has scalar embedded floating
-/// point without the SPE APU (MPC5744P RM, Rev. 6, 14.2 and 14.3). NXP GCC
-/// builds for it with -mcpu=e200z4 -mvle.
+// This preprocessor test selects e200z4251n3 and expects VLE without
+// __SPE__. MPC5744PRM section 14.2 says the e200z4251n3 is a Power
+// VLE design and that the fixed-length instruction set is not
+// directly supported, and section 14.3 lists EFPU2. Those pages do
+// not name SPE or a silicon mask.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+//     Document: MPC5744PRM
+//     Revision: Rev. 6, 06/2016, inside the Rev. 6.1, 10/2017 set
+//     Date: 06/2016 on the cited pages; set date 10/2017
+//     Section: 14.2 Overview of e200z4251n3 and e200z424 cores;
+//     14.3 Features
+//     Page: 355, 356
+//     PDF Page: 717, 718
+//     Section 14.2 says the e200z4251n3 is a 32-bit Power VLE
+//     design and that the base PowerISA 2.06 fixed-length
+//     instruction set is not directly supported. Section 14.3 lists
+//     an embedded floating-point APU, EFPU2, for single-precision
+//     operations. These pages do not name SPE. The cited pages name
+//     NXP as the publisher.
+//
+// Applicability:
+//   Chip: MPC5744P
+//   Silicon: unavailable
+//   Core: e200z4251n3
+//   Restrictions: The check lines are unchanged. The pages do not
+//   print __PPCE200Z4__.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5744P mask-set errata file was opened for
+//   this comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang_cc1 -E -dM -ffreestanding -triple=powerpc-unknown-eabi \
 // RUN:   -target-cpu e200z4251n3 < /dev/null | \
 // RUN:   FileCheck %s -match-full-lines --check-prefixes=E200,Z4,VLE \
