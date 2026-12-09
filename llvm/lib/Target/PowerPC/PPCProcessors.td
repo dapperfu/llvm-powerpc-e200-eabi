@@ -110,9 +110,14 @@ def : ProcessorModel<"e200z0h", PPCE200Z0Model,
 def : ProcessorModel<"e200z1", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
-// ST UM0434 e200z3 PowerPC core RM: 3.1.1, 3.3. SPE APU (5.10.3) and
-// single-precision scalar and vector embedded floating point (5.10.4), with
-// the multiply-add instructions (Table 3; EB689).
+// The e200z3: single issue, 32-bit Book E with VLE pages, isel, msync, the File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
+// SPE and single-precision scalar and vector embedded floating point with the File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
+// multiply-add instructions. Power ISA floating point traps, so no FPRs. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
+// Reference Location: Sections 1.1, 1.3, 1.4, 3.7, pages 1-3, 1-7 to 1-8, 3-4 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
+// FIXME: Section 1.1, page 1-3, gives 64-bit GPRs, but this model does not File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
+// set FeatureGPR64File. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
 def : ProcessorModel<"e200z3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP, FeatureEFPMulAdd]>;
