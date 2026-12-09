@@ -651,22 +651,39 @@ def : ProcessorModel<"e200z4201n3", PPCE200Z4201Model,
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
                   [DirectiveE200, FeatureVLE]>;
-// The e200z710n3 of MPC5777M revision 2.0 (production).
-// Reference:
-//   Document: MPC5777M Reference Manual
-//   Document ID: MPC5777MRM Rev. 4.3
-//   File: e200_references/chips/MPC5777M Reference Manual Rev 4.3
-//         [MPC5777MRM].pdf
-//   Chapter: 13 (core complex), 15 (e200z710n3)
-//   Section: 15.1 — single-issue 32-bit Power ISA 2.06 VLE, 32-bit GPRs,
-//            EFPU2 scalar in the GPRs; no standalone e200z710 core RM exists
-//            or is required (architecture is embedded in the device RM).
-//   Document: AN4802 Rev. 0 Table 2/3 — Rev2 production; Single Issue;
-//            Book E No; SPE/LSP No; EFPU Scalar. Must not inherit dual-issue
-//            from preproduction e200z720n3 (Rev1, out of scope).
-// Implements: SRS232
-// Implements: SRS233
-// Implements: SRS235
+// AN4802 Table 3 lists the e200z710n3 as Book E No, single issue, 32x32, with no signal processing and scalar floating point.
+// AN4802 is an application note. A core reference manual was not opened for this model.
+// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2.1, Table 3
+//     PDF p. 4
+//     Book E, issue width, register width, signal processing, and floating point
+//
+// Applicability:
+//   Core: e200z710n3. A family name is not this model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   SRD-009 records the Book E column.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z710n3", PPCE200Z710Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
