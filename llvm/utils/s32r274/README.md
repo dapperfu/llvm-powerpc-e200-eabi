@@ -197,6 +197,49 @@ Functional Safety:
 | Entity | Printed address |
 | --- | --- |
 | RAM reserved by the BAM | 0x4000_0000-0x4000_00FF |
+
+The reserved-RAM line prints 0x4000_0000-0x4000_00FF. The README
+already names Chapter 7, Table 7-2, and the PDF does not open,
+so that table was not read. The address was not changed.
+
+Requirements:
+  MISSING - Derived device-specific requirement requires formal
+  allocation.
+
+References:
+  Publisher not read from the file:
+    chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf
+    Document: S32R274 Series Reference Manual
+    Revision: Rev. 4
+    Date: unavailable
+    Section: unavailable
+    Page: unavailable
+    PDF Page: unavailable
+    pdfinfo reports a missing trailer. No page was read.
+
+Applicability:
+  Chip: S32R274
+  Silicon: unavailable
+  Core: The unopened file does not identify a core for this address.
+  Restrictions: The address stays 0x4000_0000-0x4000_00FF.
+
+Errata:
+  UNAVAILABLE. No mask-set errata file was opened.
+
+Reference Assessment:
+  SOURCE_MISSING
+
+Verification:
+  The address was not changed. This commit did not run a test.
+
+Functional Safety:
+  Objective: ASIL-D / SIL 4 tool qualification support.
+  Evidence: Device-to-core configuration traceability.
+  Review: AI-assisted reference check only. Independent human
+  review is outstanding.
+
+| Entity | Printed address |
+| --- | --- |
 | Download base | 0x4000_0100 |
 
 The BAM exit field in the recovered text is `0xFFFF_COCE`. That glyph is not
