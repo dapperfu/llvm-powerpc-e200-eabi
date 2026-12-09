@@ -267,6 +267,58 @@ ppc::ReadGOTPtrMode ppc::getPPCReadGOTPtrMode(const Driver &D, const llvm::Tripl
     return ppc::ReadGOTPtrMode::Bss;
 }
 
+/// Double Reference: getPPCFloatABI.
+/// Returns the float ABI: the last of -msoft-float, -mhard-float
+/// or -mfloat-abi= wins (an unknown -mfloat-abi value is an
+/// error and gives Hard); with none, Soft when the CPU default
+/// features lack hard-float, else Hard. For -mcpu=e200z210n3 a
+/// Hard result is an error.
+///
+/// Requirements:
+///   IRS004 (floating-point options), SRS083 (all-software floating
+///   point), SRS221 (instructions of the e200z210n3), IRS056
+///   (predefined macros for the e200z210n3): the existing
+///   // Implements: lines. This commit does not implement or
+///   verify them; it adds the header only.
+///
+/// References:
+///   NXP/Freescale:
+///     AN4802, Qorivva MPC57xx e200zx Core Differences, Rev 0,
+///     10/2013 (Freescale Semiconductor).
+///     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+///     Table 3, PDF p. 3, printed p. 3.
+///     e200z210n3 (MPC5748G Core 2) has Floating Point = No,
+///     which the e200z210n3 hard-float error enforces.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/cores/MPC57xx%20e200zx%20Core%20Differences%20%5BAN4802%5D.pdf#page=3
+///   STMicroelectronics:
+///     RM0004, DocID13694 Rev 2, May 2015.
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 4.2, PDF p. 135, printed p. 135.
+///     Some implementations do not support Book E floating-point
+///     instructions or registers. The page does not name the
+///     e200z210n3 or define the driver options.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=135
+///
+/// Applicability:
+///   Clang driver, all PowerPC triples. The hard-float error
+///   applies to e200z210n3 only; the CPU default applies to every
+///   processor known to PPCTargetParser.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   SINGLE_NXP
+///   Only the NXP page names the e200z210n3 as having no
+///   floating point; the ST page states the general case only.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver unit.
+///   Review: Independent review not performed.
 // Implements: IRS004
 // Implements: SRS083
 ppc::FloatABI ppc::getPPCFloatABI(const Driver &D, const llvm::Triple &Triple,
