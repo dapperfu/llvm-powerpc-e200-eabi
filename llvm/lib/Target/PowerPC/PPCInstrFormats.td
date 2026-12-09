@@ -945,6 +945,57 @@ class ZExt32To64 { bits<1> ZExt32To64 = 1; }
 //   Review: Independent review not performed.
 class MemriOp      { bits<1> MemriOp = 1;      }
 
+// I2 is an 8-byte record that emits two adjacent 4-byte instructions as one:
+// the first primary opcode in Inst{0...5} and the second in Inst{32...37}. LLVM
+// uses it for a call followed by a TOC or GOT reload, such as bl plus lwz or
+// nop. It sets the PPC970 TSFlags bits but not bits 6 to 11.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//   Does not independently define processor behavior.
+//
+// References:
+//   NXP/Freescale:
+//     EREF 2.0, Rev. 0, 09/2011, document EREF_RM (Freescale Semiconductor).
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     PDF p. 318, printed p. 5-4. Table 5-2, Instruction Field Descriptions:
+//     OPCD (0-5) is the primary opcode field; rA (11-15), rD (6-10), rS (6-10),
+//     Rc (31) and the other fields are listed with their bit positions.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=318
+//     The page gives OPCD (0-5) for each 32-bit instruction. It does not define
+//     a two-instruction record.
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics).
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     PDF p. 336, printed p. 336. Table 196, Instruction field descriptions:
+//     OPCD (0-5) primary opcode field; rA (11-15), rB (16-20), Rc (31), RS
+//     (6-10), rD (6-10), SH, SIMM, SPRN, TO, UIMM and XO with their bit
+//     positions.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=336
+//     The page gives OPCD (0-5) for each 32-bit instruction. It does not define
+//     a two-instruction record.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 filename.
+//
+// Applicability:
+//   LLVM call sequences with a reload after the call. Each half is an ordinary
+//   32-bit instruction. I2 does not set the VLE bit.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//   Each half uses the OPCD field of both pages. Joining the two halves is
+//   LLVM-only.
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//   No test names I2. Verification gap.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 // Two joined instructions; used to emit two adjacent instructions as one.
 // The itinerary from the first instruction is used for scheduling and
 // classification.
