@@ -1032,6 +1032,55 @@ class I2<bits<6> opcode1, bits<6> opcode2, dag OOL, dag IOL, string asmstr,
   bit Interpretation64Bit = 0;
 }
 
+// IXFormMemOp is I plus XFormMemOp: a base class for X-form memory
+// instructions. It adds no field.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//   Does not independently define processor behavior.
+//
+// References:
+//   NXP/Freescale:
+//     EREF 2.0, Rev. 0, 09/2011, document EREF_RM (Freescale Semiconductor).
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     PDF p. 220, printed p. 4-12. Section 4.5.3.3.1: base+displacement
+//     addressing is the D instruction format and base+index addressing is the X
+//     instruction format; Table 4-2 gives the I-, B- and XL-form branch target
+//     rules.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=220
+//     The page defines base+index addressing as the X instruction format. It
+//     does not define this TableGen class.
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics).
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     PDF p. 141, printed p. 141. Section 4.2.3.3: base+displacement addressing
+//     is the D instruction format and base+index addressing is the X
+//     instruction format.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=141
+//     The page defines base+index addressing as the X instruction format. It
+//     does not define this TableGen class.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 filename.
+//
+// Applicability:
+//   No record in this tree derives from IXFormMemOp (grep). It applies to no
+//   e200 instruction today.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//   The marker follows the X-form base+index addressing of both pages; the
+//   class is LLVM-only.
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//   No test names IXFormMemOp, and no record uses it. Verification gap.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 // Base class for all X-Form memory instructions
 class IXFormMemOp<bits<6> opcode, dag OOL, dag IOL, string asmstr,
                   InstrItinClass itin>
