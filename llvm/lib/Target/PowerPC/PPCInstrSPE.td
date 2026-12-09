@@ -345,6 +345,38 @@ def EFDCFS         : EFXForm_2a<751, (outs sperc:$RT), (ins spe4rc:$RB),
 def EFDCFSF        : EFXForm_2a<755, (outs sperc:$RT), (ins spe4rc:$RB),
                                 "efdcfsf $RT, $RB", IIC_FPDGeneral, []>;
 
+// EFDCFSI is the SPE instruction efdcfsi.
+// SPEPEM Table B-1 lists extended opcode 753 for efdcfsi.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 319
+//     efdcfsi extended opcode 753
+//
+// Applicability:
+//   SPE or embedded floating-point instruction efdcfsi.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 319 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efdcfsi is primary opcode 4 with extended opcode 0x2F1 in bits 21-31. e200z4
 // reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and
 // does not implement it.
