@@ -431,8 +431,59 @@ bool PPCVLEPrepare::rewriteWithRegister(MachineInstr &MI, unsigned RegOpc) {
   return true;
 }
 
-// addis, mulli, ori, oris, andi. and andis.: the two-operand VLE forms update
-// their register, so tie the source to the result.
+/// addis, mulli, ori, oris, andi. and andis.: the two-operand VLE forms update
+/// their register, so tie the source to the result. Runs when the immediate
+/// has no SCI8 encoding or is a symbol; the register allocator can then avoid
+/// a copy.
+///
+/// Requirements:
+///   MISSING - No UID is allocated to this function. SRS057 (integer
+///   arithmetic and logic) is the closest and is not allocated to this file.
+///
+/// References:
+///   NXP/Freescale:
+///     instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Rev. 0, 07/2007
+///     Chapter 3 instruction pages, _addix, p. 3-7
+///     PDF p. 39, e_add2is rA,SI: GPR(rA) + (SI || 16 zeros) into GPR(rA)
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=39
+///     Also _andx p. 3-10 (PDF p. 42, e_and2i., e_and2is. rD,UI), _mullix
+///     p. 3-53 (PDF p. 85, e_mull2i rA,SI), _orx p. 3-57 (PDF p. 89, e_or2i,
+///     e_or2is rD,UI).
+///
+///   STMicroelectronics:
+///     cores/e200z3 PowerPC Core Reference Manual [UM0434].pdf
+///     Rev 2, Nov 2013
+///     Section 5.13, p. 152
+///     PDF p. 151, Table 112 rows e_add2is "Add (2 operand) Immediate
+///     Shifted", e_and2i., e_and2is.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/cores/e200z3%20PowerPC%20Core%20Reference%20Manual%20%5BUM0434%5D.pdf#page=151
+///     Also p. 153, PDF p. 152, rows e_mull2i, e_or2i, e_or2is.
+///
+/// Applicability:
+///   VLE APU, all e200 cores that implement VLE. e_add2is and e_mull2i take
+///   a signed SI; e_or2i, e_or2is, e_and2i. and e_and2is. take an unsigned
+///   UI, matching the Signed argument used by rewrite().
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL - Both manuals name the two-operand forms. Only VLEPEM
+///   gives their operands, immediate extension and that the result replaces
+///   the source register. VLEPEM p. 3-7 pseudocode reads GPR(RD) for
+///   e_add2is: DRD-PPCVLEPREPARE-CPP-002. UM0434 length labels:
+///   DRD-PPCVLEPREPARE-CPP-001.
+///
+/// Verification:
+///   llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir, tied_forms. This commit
+///   ran the comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Architectural specification traceability; register
+///   allocation constraints (tied operands).
+///   Review: Independent review not performed.
 bool PPCVLEPrepare::rewriteTied(MachineInstr &MI, unsigned TiedOpc,
                                 unsigned Shift, bool Signed) {
   const MachineOperand &ImmOp = MI.getOperand(2);
