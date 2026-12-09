@@ -132,6 +132,47 @@ char PPCVLEConversion::ID = 0;
 INITIALIZE_PASS(PPCVLEConversion, DEBUG_TYPE, "PowerPC VLE Conversion", false,
                 false)
 
+/// Creates the VLE conversion pass. PPCPassConfig::addPreEmitPass2 adds it
+/// after atomic pseudo expansion and before VLE size reduction and branch
+/// selection; the pass changes nothing unless the subtarget has VLE.
+///
+/// Requirements:
+///   N/A - Internal LLVM implementation detail.
+///   Does not independently define processor behavior. The SRS057 and SRS073
+///   links are on PPCVLEConversion::convert, not on this factory.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Section 2.2.1 Overview, printed p. 2-3, PDF p. 23. Closest section.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=23
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007 (STMicroelectronics).
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Section 3 Instruction set, printed p. 20, PDF p. 20. Closest section.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
+///     Both pages describe how VLE relates to Book E instructions, which this
+///     pass converts. Neither page defines an LLVM pass factory.
+///
+/// Applicability:
+///   LLVM PowerPC back end, all subtargets. runOnMachineFunction returns
+///   without change when the subtarget has no VLE.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///   LLVM pass-manager detail; no manufacturer defines it.
+///
+/// Verification:
+///   Comment-only check; no test names this factory directly.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of an LLVM implementation detail.
+///   Review: Independent review not performed.
 FunctionPass *llvm::createPPCVLEConversionPass() {
   return new PPCVLEConversion();
 }
