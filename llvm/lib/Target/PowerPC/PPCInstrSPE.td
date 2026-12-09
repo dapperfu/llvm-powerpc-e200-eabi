@@ -1865,6 +1865,38 @@ def EFSCTUI        : EFXForm_2a<724, (outs gprc:$RT), (ins spe4rc:$RB),
                                 "efsctui $RT, $RB", IIC_FPSGeneral,
                                 []>;
 
+// EFSCTUIZ is the SPE instruction efsctuiz.
+// SPEPEM Table B-1 lists extended opcode 728 for efsctuiz.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 320
+//     efsctuiz extended opcode 728
+//
+// Applicability:
+//   SPE or embedded floating-point instruction efsctuiz.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efsctuiz is primary opcode 4 with extended opcode 0x2D8 in bits 21-31. Bits
 // 11-15 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the
 // same encoding.
