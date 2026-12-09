@@ -3445,6 +3445,7 @@ def VLEAltGPRC : PPCRegisterClass<[i32], 32, (sequence "R%u", 8, 23)>;
 // Applicability: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25, 110
 //   32-bit VLE compare and branch fields. ST corroboration of this limit was not found in this pass. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25, 110
 // File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25, 110
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25, 110
 //   NOT_ASSESSED File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25, 110
 // File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25, 110
