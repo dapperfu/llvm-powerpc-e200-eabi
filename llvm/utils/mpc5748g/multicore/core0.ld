@@ -278,6 +278,56 @@ core1_entry = 0x011C0000;
  *   review is outstanding.
  */
 core2_entry = 0x01380000;
+/* __SRAM_BASE_ADDR is 0x40000000. Table 4 and Table 3-1
+ * start system RAM at that address. The assignment was not
+ * changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 4 RAM Memory Map
+ *     Page: 8
+ *     PDF Page: 8
+ *     The MPC5748G column starts at 0x40000000 with an 8 KB
+ *     row through 0x40001FFF.
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: Table 3-1 System memory map
+ *     Page: 125
+ *     PDF Page: 125
+ *     0x40000000 through 0x400BFFFF is 768 KB system RAM.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: The RAM row does not name a core.
+ *   Restrictions: The symbol stays 0x40000000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_VERIFIED
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 __SRAM_BASE_ADDR = 0x40000000;
 __SRAM_SIZE = 0x3F000;
 __SHARED_BASE = 0x4003F000;
