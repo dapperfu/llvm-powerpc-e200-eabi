@@ -465,6 +465,46 @@
 // RUN:   | FileCheck %s --check-prefix=Z3
 // Z3: "-target-cpu" "e200z3"
 
+// The features list prints an e200z6 core and VLE enhancements.
+// It does not print the spelling e200z6vle. The RUN line stays
+// as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   Freescale Semiconductor:
+//     chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf
+//     Document: MPC5565 Microcontroller Reference Manual
+//     Revision: Rev. 1.0
+//     Date: not printed on this page
+//     Section: features list
+//     Page: 1-3
+//     PDF Page: 38
+//     High-performance e200z6 core processor. Freescale
+//     Variable Length Encoding (VLE) enhancements.
+//
+// Applicability:
+//   Chip: MPC5565
+//   Silicon: unavailable
+//   Core: e200z6 with VLE. The check expects e200z6vle.
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5565 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z6VLE
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5566 %s 2>&1 \
