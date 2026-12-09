@@ -299,7 +299,7 @@ EVMHEGSMFAN	llvm/lib/Target/PowerPC/PPCInstrSPE.td	5126	evmhegsmfan	SPE	implemen
 EVMHEGSMIAA	llvm/lib/Target/PowerPC/PPCInstrSPE.td	5166	evmhegsmiaa	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVMHEGSMIAN	llvm/lib/Target/PowerPC/PPCInstrSPE.td	5206	evmhegsmian	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVMHEGUMIAA	llvm/lib/Target/PowerPC/PPCInstrSPE.td	5246	evmhegumiaa	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EVMHEGUMIAN	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1286		SPE		not yet read
+EVMHEGUMIAN	llvm/lib/Target/PowerPC/PPCInstrSPE.td	5286	evmhegumian	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVMHESMF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1294		SPE		not yet read
 EVMHESMFA	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1302		SPE		not yet read
 EVMHESMFAAW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1310		SPE		not yet read
