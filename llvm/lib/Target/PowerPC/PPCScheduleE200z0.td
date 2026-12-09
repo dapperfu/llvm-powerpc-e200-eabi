@@ -346,6 +346,10 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
 
 // Shared by e200z0 and e200z0h: chapter 4 prints the same cycle numbers.
 def PPCE200Z0Model : SchedMachineModel {
+  // The core decodes and issues at most one instruction per cycle. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
+  // Reference Location: Section 4.1, page 4-1; Section 4.1.4, page 4-4 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
   let IssueWidth = 1;
   let LoadLatency = 1;
   let MispredictPenalty = 2;
