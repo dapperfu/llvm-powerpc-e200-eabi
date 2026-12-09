@@ -2590,6 +2590,7 @@ def CARRY: SPR<1, "xer">, DwarfRegNum<[76]> {
 // Applicability: File: none. No architecture PDF defines this object.
 //   Classic floating-point status register. Not checked against an e200 embedded floating-point status register in this pass. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   NOT_ASSESSED File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
