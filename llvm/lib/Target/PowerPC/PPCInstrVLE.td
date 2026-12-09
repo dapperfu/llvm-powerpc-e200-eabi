@@ -4394,6 +4394,38 @@ multiclass VLECRLogical<bits<10> xo, string mnemonic> {
                       (ins crbitrc:$CRA, crbitrc:$CRB),
                       mnemonic # " $CRD, $CRA, $CRB", IIC_BrCR, []>;
 }
+// E_CRNOR is the VLE instruction e_crnor.
+// VLEPEM lists opcode column 0x7C000042 for e_crnor.
+// XLForm_1 puts extended opcode 33 in bits 21:30 and zero in bit 31.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//   VLEPEM, Rev. 0, 07/2007
+//   Instruction set table
+//   PDF p. 117
+//   e_crnor 0x7C000042
+//
+// Applicability:
+//   VLE XL form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_crnor is the XL form 0x7C000042: primary opcode 31, extended opcode 33.
 // Reference Part Number: e200z3coreRM
 // Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)

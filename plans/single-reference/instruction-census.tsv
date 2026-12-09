@@ -134,7 +134,7 @@ E_RLW_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1499		VLE		not yet read
 E_RLWI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1507		VLE		not yet read
 E_SRWI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1515		VLE		not yet read
 E_MCRF	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4387	e_mcrf	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
-NAME	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1537		VLE		not yet read
+NAME	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1537		VLE	outside qualification scope	Multiclass template token. The expanded instructions are the defm rows.
 E_ADD2I_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4494	e_add2i.	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_ADD2IS	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4536	e_add2is	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_CMP16I	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4579	e_cmp16i	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
@@ -1354,3 +1354,4 @@ ZVUNPKHUI	llvm/lib/Target/PowerPC/PPCInstrLSP.td	200		LSP		not yet read
 ZVUNPKHSI	llvm/lib/Target/PowerPC/PPCInstrLSP.td	201		LSP		not yet read
 ZUNPKWGSF	llvm/lib/Target/PowerPC/PPCInstrLSP.td	202		LSP		not yet read
 LSPu5imm	llvm/lib/Target/PowerPC/PPCInstrLSP.td	762		LSP		not yet read
+E_CRNOR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4434	e_crnor	VLE	implemented and verified	VLEPEM XL opcode column matches the zero-operand word.
