@@ -275,6 +275,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_LdStStore,     [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1, 1]>, // stores: latency 2, throughput 1
+  // stbcx., sthcx., stwcx.: 2-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // Reference Location: Section 4.9, Table 4-4, page 4-25 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
   InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1, 1]>, // stores: latency 2, throughput 1
   InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z4_LSU]>],
