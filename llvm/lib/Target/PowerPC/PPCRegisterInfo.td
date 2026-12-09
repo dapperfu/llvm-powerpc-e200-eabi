@@ -63,6 +63,7 @@ defvar PPC32 = DefaultMode;
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM PowerPC TableGen. A 32-bit e200 core does not select this mode. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
