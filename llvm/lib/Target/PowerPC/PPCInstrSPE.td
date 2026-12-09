@@ -1197,6 +1197,38 @@ def EFDTSTEQ       : EFXForm_3<766, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
 // FIXME: Authoritative core reference required.
 def EFDTSTGT       : EFXForm_3<764, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efdtstgt $crD, $RA, $RB", IIC_FPDGeneral>;
+// EFDTSTLT is the SPE instruction efdtstlt.
+// SPEPEM Table B-1 lists extended opcode 765 for efdtstlt.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 320
+//     efdtstlt extended opcode 765
+//
+// Applicability:
+//   SPE or embedded floating-point instruction efdtstlt.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efdtstlt is primary opcode 4 with extended opcode 0x2FD in bits 21-31. e200z4
 // reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and
 // does not implement it.
