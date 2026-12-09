@@ -948,6 +948,47 @@ def FeatureLongCall : SubtargetFeature<"longcall", "UseLongCalls", "true",
                                        "Always use indirect calls">;
 def FeatureHTM : SubtargetFeature<"htm", "HasHTM", "true",
                                   "Enable Hardware Transactional Memory instructions">;
+// This flag tells the compiler to implement mftb with mfspr.
+// EREF Table 4-38 lists mftb as Move from Time Base, separate from mfspr.
+// e200z0CORERM lists TBU and TBL as unimplemented. Models that set this flag are SRD-001.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//   EREF_RM, Rev. 0, 09/2011
+//   Table 4-38, printed p. 4-60
+//   PDF p. 268
+//   Move from Time Base mftb
+//   Freescale:
+//   e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//   e200z0CORERM, Rev. 0, 4/2008
+//   Table 3-3, printed p. 3-6
+//   PDF p. 60
+//   TBU and TBL are unimplemented SPRs
+//
+// Applicability:
+//   Extension: time base move
+//   Core: e200z0 and e200z0h are the cores of the unimplemented-SPR table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF pages 268 and 60 were read.
+//   SRD-001 records the e200z0 and e200z0h models.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureMFTB   : SubtargetFeature<"", "IsFeatureMFTB", "true",
                                         "Implement mftb using the mfspr instruction">;
 def FeatureFusion : SubtargetFeature<"fusion", "HasFusion", "true",
