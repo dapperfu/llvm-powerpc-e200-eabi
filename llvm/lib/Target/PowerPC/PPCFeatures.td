@@ -313,9 +313,11 @@ def FeatureDecoratedStorage : SubtargetFeature<"decorated-storage",
                          "HasDecoratedStorage", "true",
                          "Enable the decorated storage instructions",
                          [FeatureBookE]>;
-// The cache-bypass decorated loads and stores l[bhw]dcbx and st[bhw]dcbx of
-// the MPC57xx e200z4 cores (MPC5744P RM, Rev. 6, 34.1, Table 34-1), which the
-// Power ISA and the EREF do not define.
+// The cache-bypass decorated loads and stores l[bhw]dcbx and st[bhw]dcbx act File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// as cache-inhibited whatever the storage attributes. No e200 core reference File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// manual and not AN4802 describes them. The e200z4251n3, e200z4201n3 and File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// e200z7260n3 set this. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
 def FeatureDecoratedCacheBypass : SubtargetFeature<"decorated-cache-bypass",
                          "HasDecoratedCacheBypass", "true",
                          "Enable the cache-bypass decorated loads and stores",
