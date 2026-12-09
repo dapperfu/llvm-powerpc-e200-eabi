@@ -328,6 +328,14 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1]>,
+  // mfpmr reads a performance monitor register. Latency 4 is borrowed
+  // from the debug and optional-unit SPR row.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Engineering Note: Neither timing table lists mfpmr.
+  // Reference Part Number: AN4341
+  // Reference Location: Section 3, page 3
+  // Reference Revision: Rev. 1, 08/2011
   InstrItinData<IIC_SprMFPMR,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
                                  [4, 1]>,
   InstrItinData<IIC_SprMTPMR,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
