@@ -445,6 +445,53 @@ static bool isVLECRBit(Register Reg) {
   return PPC::VLECRBITRCRegClass.contains(Reg);
 }
 
+/// Returns true if the 32-bit value \p Value fits the VLE SCI8 immediate:
+/// one byte UI8 at byte position SCL (0-3), with every other bit equal to
+/// the fill bit F. It asks PPC::encodeVLESCI8, which the assembler also uses.
+///
+/// Requirements:
+///   MISSING - No requirement names this helper. It supports SRS057
+///   (arithmetic and logic with immediate operands) and SRS059 (constant
+///   materialisation) through the convert* functions; no Implements link.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Table 3-2 F, SCL, UI8 (SCI8 format), printed p. 3-5, PDF p. 37:
+///     imm_value from F, SCL and UI8 for SCL = 0..3.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=37
+///     A.16 SCI8 Form, Figure A-15, printed p. A-6, PDF p. 114.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=114
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007 (STMicroelectronics).
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Section 3 Instruction set, printed p. 20, PDF p. 20. Closest section:
+///     VLE instructions support reduced immediate fields. The page does not
+///     define the SCI8 format.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
+///     UM0438 defers instruction formats to the EREF; no STMicroelectronics
+///     PDF in the submodule defines SCI8.
+///
+/// Applicability:
+///   VLE code on every VLE subtarget: e_addi, e_addic, e_subfic, e_mulli,
+///   e_andi., e_ori, e_xori, e_cmpi, e_cmpli.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   SINGLE_NXP
+///   Only VLEPEM defines SCI8. encodeVLESCI8 tries SCL 0..3 with F = 0 and
+///   F = 1, which reproduces every value of the Table 3-2 formula.
+///
+/// Verification:
+///   Comment-only check. Verification gap: no test was run in this session.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Architectural specification traceability; immediate encoding range.
+///   Review: Independent review not performed.
 static bool isSCI8(uint32_t Value) {
   return PPC::encodeVLESCI8(Value).has_value();
 }
