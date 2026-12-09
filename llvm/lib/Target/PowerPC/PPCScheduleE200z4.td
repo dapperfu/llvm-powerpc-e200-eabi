@@ -193,6 +193,14 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z4_EU0, E200Z4_EU1]>],
                                  [4, 1, 1]>, // trap taken
+  // Branches take 3, 2 or 1 cycles by prediction; the model uses 1. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Reference Location: Section 4.9, Table 4-3, page 4-21 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Engineering Note: 1 is the correctly predicted case; MispredictPenalty File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // holds 3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // Table 4-3 covers the e200z446n3; the e200z4251n3 is assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z4_BU]>],
                                  [1, 1]>, // 3/2/1 by prediction; see MispredictPenalty
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z4_LSU]>],
