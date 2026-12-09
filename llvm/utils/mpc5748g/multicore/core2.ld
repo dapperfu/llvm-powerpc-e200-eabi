@@ -264,6 +264,48 @@ __SRAM_SIZE = 0x40000;
 
 MEMORY
 {
+    /* m_text starts at 0x01380000. Table 2 prints that
+     * address as 256 KB code flash block 14. The row does not
+     * name a core. The origin was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+     *     Document: MPC5748G
+     *     Revision: Rev. 6
+     *     Date: 11/2018
+     *     Section: Table 2 NVM Memory Map 1
+     *     Page: 7
+     *     PDF Page: 7
+     *     0x01380000 through 0x013BFFFF is 256 KB code flash
+     *     block 14, available in the MPC5748 column.
+     *
+     * Applicability:
+     *   Chip: MPC5748G
+     *   Silicon: unavailable
+     *   Core: The flash row does not name a core.
+     *   Restrictions: The origin stays 0x01380000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_VERIFIED
+     *
+     * Verification:
+     *   The origin was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     m_text : ORIGIN = 0x01380000, LENGTH = 0x200000
     m_data : ORIGIN = 0x40080000, LENGTH = 0x40000
 }
