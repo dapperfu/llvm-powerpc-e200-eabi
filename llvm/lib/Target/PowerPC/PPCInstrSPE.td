@@ -2225,6 +2225,11 @@ def EVXOR          : EVXForm_1<534, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 
 let isAsmParserOnly = 1 in {
 // Identical to the integer Load/Stores, but to handle floats
+// lwz loads an f32 held in a GPR; it is the D-form lwz, primary opcode 32. Only
+// the assembly parser matches this alias.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 3.18.1, Table 3-5, page 3-29
+// Reference Revision: Rev. 0, 10/2009
 def SPELWZ        : DForm_1<32, (outs spe4rc:$RST), (ins (memri $D, $RA):$addr),
                             "lwz $RST, $addr", IIC_LdStLoad,
                             [(set f32:$RST, (load iaddr:$addr))]>;
