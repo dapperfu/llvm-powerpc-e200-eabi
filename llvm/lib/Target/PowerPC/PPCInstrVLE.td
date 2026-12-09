@@ -1829,13 +1829,38 @@ def SE_BMASKI : VLEForm_IM5<0x16, (outs vlegprc:$RX), (ins u5imm:$UI5),
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_ANDI : VLEForm_IM5_tied<0x17, "se_andi $RX, $UI5", IIC_IntSimple>;
 
-// se_bclri, se_bgeni, se_bseti, se_btsti (VLEPEM ch. 3; Table B-3:
-// 6000-6600). UI5 numbers the bit from the most significant end.
-// se_bclri is the IM5 form 0x6000 with UI5 in bits 7:11 and RX in bits 12:15.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-55 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_BCLRI is the VLE instruction se_bclri.
+// VLEPEM lists it as IM5_tied with opcode column 0x6000.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 133
+//     se_bclri 0x6000
+//
+// Applicability:
+//   VLE short form IM5_tied. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 133 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_BCLRI : VLEForm_IM5_tied<0x30, "se_bclri $RX, $UI5", IIC_IntSimple>;
 // se_bgeni is the IM5 form 0x6200 with UI5 in bits 7:11 and RX in bits 12:15.
 // Reference Part Number: e200z3coreRM
