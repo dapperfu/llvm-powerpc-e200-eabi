@@ -5,6 +5,44 @@
 
 ; The e200 cores have one load/store unit (MPC5744P RM, Rev. 6, Table 15-2),
 ; so a scalar loop is not interleaved.
+; The paragraph above Table 15-2 prints one load/store unit. This
+; page names NXP and Rev. 6, 06/2016. The checks stay as written.
+;
+; Requirements:
+;   MISSING - Derived device-specific requirement requires formal
+;   allocation.
+;
+; References:
+;   NXP:
+;     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+;     Document: MPC5744P Reference Manual
+;     Revision: Rev. 6
+;     Date: 06/2016
+;     Section: 15.3 Dual-issue operation, Table 15-2
+;     Page: 371
+;     PDF Page: 733
+;     Only a single load/store unit is provided.
+;
+; Applicability:
+;   Chip: MPC5744P
+;   Silicon: unavailable
+;   Core: the core described in chapter 15 of this manual
+;   Restrictions: The checks stay as written.
+;
+; Errata:
+;   UNAVAILABLE. No mask-set errata file was opened.
+;
+; Reference Assessment:
+;   SINGLE_PARTIAL
+;
+; Verification:
+;   The checks were not changed. This commit did not run a test.
+;
+; Functional Safety:
+;   Objective: ASIL-D / SIL 4 tool qualification support.
+;   Evidence: Device-to-core configuration traceability.
+;   Review: AI-assisted reference check only. Independent human
+;   review is outstanding.
 
 ; CHECK-LABEL: @sum(
 ; CHECK-NOT: vector.body
