@@ -17,6 +17,66 @@
 //    frame, so that its caller can tail-call.
 //
 //===----------------------------------------------------------------------===//
+//
+// File unit: restgpr.S (the 54 _restgpr_m, _restgpr_m_x and _restgpr_m_t
+// entry points, m = 14..31).
+// Register r(m) is loaded from -4*(32-m)(r11), so r31 is the word just below
+// the back chain word. The _x and _t tails load the LR save word at 4(r11),
+// set r1 to r11 and return; r11 is not changed.
+//
+// Requirements:
+//   SRS133: The runtime library SHALL define every function of the IRS
+//   runtime interface that compiler-generated code can call.
+//   (Implements comment at the end of this file.)
+//
+// References:
+//   NXP/Freescale:
+//     Power Architecture 32-bit ABI Supplement 1.0 - Embedded, 1.3,
+//     April 19, 2011 (Freescale Semiconductor and IBM, with other authors)
+//     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+//     Section 3.3.4 Register Saving and Restoring Functions, r11 holds the
+//     back chain word address and is not modified, PDF p. 50, printed p. 42
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=50
+//     Section 3.3.4.1 simple, exit (_x) and tail (_t) restore families,
+//     PDF p. 53, printed p. 45
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=53
+//     Section 6.1.2 _x and _t qualifiers, PDF p. 99, printed p. 91
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=99
+//     VLEPEM, Rev. 0, 07/2007 (Freescale Semiconductor)
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     e_lwz, PDF p. 76, printed p. 3-44
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=76
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     lwz and e_lwz, PDF p. 609-610, printed p. 609-610
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=610
+//     UM0438, Rev 1, July 2007
+//     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+//     Section 2, the VLE ABI follows the e500 ABI for the calling sequence
+//     and stack frames, PDF p. 12, printed p. 12
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=12
+//   The ST pages do not define the _restgpr functions. They define only the
+//   lwz and e_lwz loads that this file uses. SSS 2.1 has not admitted RM0004.
+//
+// Applicability:
+//   32-bit PowerPC ELF (powerpc*-unknown-eabi); VLE builds (__VLE__) use
+//   e_lwz and se_blr. Not checked against a core or silicon revision.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_NXP
+//
+// Verification:
+//   No test calls _restgpr_*. Verification gap.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Runtime library routine called by generated epilogues.
+//   Review: Independent review not performed.
+//
 
 #include "../assembly.h"
 
