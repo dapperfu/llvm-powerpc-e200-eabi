@@ -427,6 +427,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_FPSqrtS,       [InstrStage<9, [E200Z760_FPU]>],
                                  [9, 1]>,
+  // Classic double square root class. It copies the EFPU value 9.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.3, pages 4-4 and 4-5
+  // Engineering Note: Only fsqrt and VSX forms use this class; this core
+  // has neither, so the entry should not be reached.
   InstrItinData<IIC_FPSqrtD,       [InstrStage<9, [E200Z760_FPU]>],
                                  [9, 1]>,
   // Section 6.3, tables 6-14 and 6-16 through 6-21 and 6-24: simple vector
