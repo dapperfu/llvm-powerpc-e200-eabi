@@ -98,7 +98,51 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
     // all.
   }
 
-  // The e200z4204n3 uses scalar embedded floating point in the GPRs.
+  // The e200z4204n3 comment records scalar embedded floating point
+  // in the GPRs. AN4802 Table 3 prints the MPC5748G revision 1.0
+  // row for e200z4204n3 with Floating Point Scalar. This function
+  // does not assign a float ABI for that core.
+  //
+  // Requirements:
+  //   SRS220.
+  //
+  // References:
+  //   NXP:
+  //     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  //     Document: AN4802
+  //     Revision: Rev 0
+  //     Date: 10/2013
+  //     Section: 2.1 e200zx core execution options, Table 3
+  //     Page: 4
+  //     PDF Page: 4
+  //     The MPC5748G revision 1.0 row names e200z4204n3. The
+  //     Floating Point column is Scalar. The Rev 0 pages name
+  //     Freescale as the publisher. The page does not name a
+  //     mask set.
+  //
+  // Applicability:
+  //   Chip: MPC5748G
+  //   Silicon: unavailable
+  //   Core: e200z4204n3
+  //   Restrictions: This function does not change the float ABI
+  //   for e200z4204n3. The table Revision column prints 1.0.
+  //
+  // Errata:
+  //   UNAVAILABLE. No MPC5748G mask-set errata file was opened
+  //   for this comment.
+  //
+  // Reference Assessment:
+  //   SINGLE_VERIFIED
+  //
+  // Verification:
+  //   clang/test/Driver/ppc-mpc5748g.c is the driver test for the
+  //   MPC5748G processor names. This commit did not run that test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   // Implements: SRS220
   // The e200z210n3 assignment forces the soft-float ABI. AN4802
   // Table 3 prints MPC5748G revision 1.0 Core 2 as e200z210n3 with
