@@ -201,6 +201,11 @@ def PPCE200Z7260Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_VecGeneral,    [InstrStage<1, [E200Z7260_SPE]>],
                                  [1, 1, 1]>,
+  // Vector permute: latency 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_VecPerm,       [InstrStage<1, [E200Z7260_SPE]>],
                                  [1, 1, 1]>
 ]>;
