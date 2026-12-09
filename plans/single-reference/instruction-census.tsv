@@ -272,7 +272,7 @@ EVLDD	llvm/lib/Target/PowerPC/PPCInstrSPE.td	4065	evldd	SPE	implemented and veri
 EVLDDX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	4105	evlddx	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVLDH	llvm/lib/Target/PowerPC/PPCInstrSPE.td	4145	evldh	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVLDHX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	4184	evldhx	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EVLDW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1087		SPE		not yet read
+EVLDW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	4223	evldw	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVLDWX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1095		SPE		not yet read
 EVLHHESPLAT	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1103		SPE		not yet read
 EVLHHESPLATX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1110		SPE		not yet read
