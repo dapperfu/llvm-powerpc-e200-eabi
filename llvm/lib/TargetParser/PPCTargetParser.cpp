@@ -458,11 +458,56 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
       //   review is outstanding. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
       .Case("spc560b50", "e200z0h")
-      // Reference:
-      //   Document: MPC5604P Microcontroller Reference Manual
-      //   Document ID: MPC560XPRM
-      //   File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf
-      //   Behavior: Single e200z0h, VLE-only application core.
+      // The name mpc5604p selects the compiler model e200z0h. The device File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // table calls the processor a 32-bit e200z0h and says the instruction File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // set is VLE. The introduction also calls that core the Harvard-bus File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // e200z0. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // Requirements: File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   allocation. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // References: File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   NXP: File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     Document: MPC560XPRM File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     Revision: Rev. 6 File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     Date: 17 June 2014 File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     Section: 1.3 Features, Table 1-1 File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     Page: 23 File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     PDF Page: 25 File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     Processor core is 32-bit e200z0h. Instruction set is VLE. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     Section: 1.1 The MPC5604P microcontroller family File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     Page: 21 File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     PDF Page: 23 File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     The selected core is the Harvard bus version of the e200z0, File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     and that core implements only VLE. Original publisher: File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //     Freescale Semiconductor. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // Applicability: File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   Chip: MPC5604P File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   Silicon: unavailable File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   Core: e200z0h File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   Restrictions: Table 1-1 also lists e200z0h for the MPC5603P. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   This alias is only mpc5604p. The cited pages do not name a File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   silicon mask. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // Errata: File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   UNAVAILABLE. No MPC5604P mask-set errata file is in File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   e200_references/chips/. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // Reference Assessment: File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   SINGLE_VERIFIED File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // Verification: File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   This commit did not run that test. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      // Functional Safety: File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
+      //   review is outstanding. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
       .Case("mpc5604p", "e200z0h")
       // Reference:
       //   Document: MPC5534 Microcontroller Reference Manual
