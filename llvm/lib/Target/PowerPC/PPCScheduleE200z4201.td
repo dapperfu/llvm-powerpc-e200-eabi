@@ -474,6 +474,13 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPAddSub,      [InstrStage<1, [E200Z4201_FPU]>],
                                  [2, 1, 1]>,
+  // efscmpeq, efscmpgt, efscmplt: 2-cycle latency, 1 per cycle.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 6.5.2, Table 6-14, page 6-113
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Table 6-14 covers the e200z446n3; the e200z4201n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPCompare,     [InstrStage<1, [E200Z4201_FPU]>],
                                  [2, 1, 1]>,
   InstrItinData<IIC_FPFused,       [InstrStage<1, [E200Z4201_FPU]>],
