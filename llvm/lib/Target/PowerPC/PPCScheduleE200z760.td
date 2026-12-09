@@ -160,6 +160,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   InstrItinData<IIC_IntDivD,       [InstrStage<15, [E200Z760_EU1]>],
                                  [15, 1, 1]>,
   // Table 4-3: tw/twi latency 4 when the trap is taken.
+  // tw and twi: latency 4 when the trap is taken. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Engineering Note: No not-taken time is printed; the model uses 4 always. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
                                  [4, 1, 1]>,
   InstrItinData<IIC_IntTrapD,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
