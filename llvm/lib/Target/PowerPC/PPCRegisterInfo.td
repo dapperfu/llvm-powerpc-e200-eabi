@@ -2980,6 +2980,35 @@ def F4RC : PPCRegisterClass<[f32], 32, (add F8RC)>;
 // scheduling any of these instructions it should be safe to do this.
 // The reason we didn't use the correct type (Decimal Floating Point) is that
 // at the time of this implementation the correct type was not available.
+// FpRC is the class of floating-point pairs. The comment says the LLVM type is not the architectural decimal type and that these registers are not allocated. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Requirements: File: none. No architecture PDF defines this object.
+//   N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
+//   Does not independently define processor behavior. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// References: File: none. No architecture PDF defines this object.
+//   NXP/Freescale: File: none. No architecture PDF defines this object.
+//     N/A. This object is a TableGen or compiler detail. File: none. No architecture PDF defines this object.
+//   STMicroelectronics: File: none. No architecture PDF defines this object.
+//     N/A. RM0004 does not define this TableGen or compiler detail. File: none. No architecture PDF defines this object.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Applicability: File: none. No architecture PDF defines this object.
+//   Compiler class. Not an e200 register class. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Errata: File: none. No architecture PDF defines this object.
+//   N/A File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Reference Assessment: File: none. No architecture PDF defines this object.
+//   N/A File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Verification: File: none. No architecture PDF defines this object.
+//   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Functional Safety: File: none. No architecture PDF defines this object.
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+//   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
+//   Review: Independent review not performed. File: none. No architecture PDF defines this object.
 def FpRC : PPCRegisterClassWithSize<[ppcf128], 128,
              (add Fpair0, Fpair2, Fpair4, Fpair6, Fpair8, Fpair10, Fpair12,
                   Fpair14, Fpair16, Fpair18, Fpair20, Fpair22, Fpair24,
