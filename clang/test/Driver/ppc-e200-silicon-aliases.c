@@ -242,6 +242,46 @@
 //   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc564a80 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z448
+// Section 1.4.2 says MPC5644A devices have an e200z448n3 core.
+// This page names Freescale Semiconductor and Rev. 6. The RUN
+// line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   Freescale Semiconductor:
+//     chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf
+//     Document: MPC5644A Microcontroller Reference Manual
+//     Revision: Rev. 6
+//     Date: not printed on this page
+//     Section: 1.4.2 e200z4 core
+//     Page: 33
+//     PDF Page: 33
+//     MPC5644A devices have a high performance e200z448n3
+//     core processor.
+//
+// Applicability:
+//   Chip: MPC5644A
+//   Silicon: unavailable
+//   Core: e200z448n3
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5644a %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z448
 // Z448: "-target-cpu" "e200z448n3"
