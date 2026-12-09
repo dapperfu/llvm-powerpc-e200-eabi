@@ -1261,6 +1261,12 @@ def E_ADD16I : DForm_2<7, (outs gprc:$RST), (ins gprc:$RA, vleadd16iimm:$D),
 
 // e_addi[.], e_addic[.], e_mulli, e_subfic[.] (VLEPEM ch. 3; Table B-3:
 // 18008000-1800B000). e_addic[.] and e_subfic[.] set CA (VLEPEM 2.4.4).
+// e_addi is the SCI8 form 0x18008000: XO is bits 16:19, Rc is bit 20, and F,
+// SCL and UI8 are bits 21:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_ADDI : VLEForm_SCI8<0x10, (outs gprc:$RST),
                           (ins gprc:$RA, vlesci8:$SCI8),
                           "e_addi $RST, $RA, $SCI8", IIC_IntSimple>;
