@@ -1,0 +1,14 @@
+id	status	gap	disposition
+SRG-001	OPEN	No controlled PDF of ISO 26262 or IEC 61508 is in e200_references.	Clause numbers are not confirmed. These records are not a compliance claim. Same fact as DRG-005.
+SRG-002	OPEN	SPE2 bit patterns are not fully published in the local manuals.	See SRV-002. Do not mark those encodings SINGLE_VERIFIED from a successful assemble.
+SRG-003	OPEN	SPEPIM.pdf is named as missing by e200_references/README.md.	Do not invent that filename as a citation. SPEPEM and core reference manuals remain the documents that are present.
+SRG-004	OPEN	No standalone EFPU or EFPU2 manual is in the manifest.	EFPU2 tables are cited from the core reference manuals and from SPE2PIM when a page is opened. Absence of a separate EFPU file is not by itself SOURCE_MISSING when a core manual page supports the claim.
+SRG-005	OPEN	Some schedules state only issue width.	PPCE200Z210Model, PPCE200Z4204Model, PPCE200Z4256Model, and the partial PPCE200Z448Model are derived parameters. They are not cycle-accurate timing claims. CompleteModel stays 0 where the source already says so.
+SRG-006	OPEN	e200z720n3 and e200z719 are not ProcessorModel names.	plans/e200-capability-matrix.md marks them out of scope as preproduction MPC5777M rev 1.0. Unknown is not recorded here as unsupported.
+SRG-007	OPEN	reqs/trace/file_register.tsv tags several PPCScheduleE200*.td rows as SSS037 upstream merges.	Single Reference still documents those files. The SSS statements are not rewritten in a documentation commit.
+SRG-008	OPEN	plans/e200-capability-matrix.md is stale.	It omits e200z4201n3 and e200z7260n3 and undercounts the eleven PPCScheduleE200*.td files. Update one row only in the commit that documents that unit. This register does not rewrite the matrix.
+SRG-009	OPEN	Independent review has not been performed.	Do not record a reviewer who has not approved the work. AI-assisted checking is not independent review.
+SRG-010	OPEN	The single-reference checker is not clean at the ceiling.	7399 in-scope units have no Reference Assessment. Existing headers are malformed, including File: suffixes parsed as the assessment token. The ceiling must not rise.
+SRG-011	OPEN	The e200_references checkout is not the gitlink recorded by the parent.	Checkout 30b7a01019e76ce942d926b846793522f04994e0. Gitlink 4e22b1b1b05bcc580857a28fbb6d7ac8271b08a7. Documentation commits do not stage the submodule.
+SRG-012	OPEN	plans/tools/e200_isa_audit.py still defaults to the superseded reference/ tree.	Retarget that default in its own commit. Do not treat its current output as page-verified evidence.
+SRG-013	OPEN	Documentation normalization is not complete.	Milestones stay separate: documentation normalization, reference coverage, instruction verification, requirements traceability, independent verification, qualification evidence, and formal tool qualification. None of these is closed by this register.
