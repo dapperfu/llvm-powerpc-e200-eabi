@@ -382,7 +382,7 @@ EVMWUMIA	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8305	evmwumia	SPE	implemented an
 EVMWUMIAA	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8345	evmwumiaa	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVMWUMIAN	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8385	evmwumian	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVNAND	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8426	evnand	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EVNEG	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1939		SPE		not yet read
+EVNEG	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8467	evneg	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVNOR	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1948		SPE		not yet read
 EVOR	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1956		SPE		not yet read
 EVORC	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1964		SPE		not yet read
