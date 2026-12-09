@@ -281,6 +281,47 @@ shared_fill:
 	 *   review is outstanding.
 	 */
 	e_lis 3, 0xFFFB
+	/* 0x8000 is the low half of the MC_ME base. Table 3-5
+	 * starts MC_ME at 0xFFFB8000. The immediate was not
+	 * changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: Table 3-5 Peripheral Bridge A memory map
+	 *     Page: 132
+	 *     PDF Page: 132
+	 *     0xFFFB8000 through 0xFFFBBFFF is 16 KB MC_ME.
+	 *
+	 * Applicability:
+	 *   Chip: MPC5748G
+	 *   Silicon: unavailable
+	 *   Core: The row does not name a core.
+	 *   Restrictions: The immediate stays 0x8000.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_VERIFIED
+	 *
+	 * Verification:
+	 *   The immediate was not changed. This commit did not
+	 *   run a test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	e_or2i 3, 0x8000
 	e_li 4, 0x00FE
 	e_sth 4, 456(3)
