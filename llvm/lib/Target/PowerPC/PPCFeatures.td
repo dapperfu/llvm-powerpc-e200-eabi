@@ -79,6 +79,41 @@ def FeatureFPU       : SubtargetFeature<"fpu","HasFPU","true",
 def FeatureAltivec   : SubtargetFeature<"altivec","HasAltivec", "true",
                                         "Enable Altivec instructions",
                                         [FeatureFPU]>;
+// This flag turns on the signal-processing instructions.
+// Those instructions use 64-bit general-purpose registers, and their names usually start with ev.
+// Turning the flag on also turns on hard-float, even though the manual only says embedded floating point may be present.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Section 1.1, p. 1-1
+//     PDF p. 23
+//     Category SPE
+//
+// Applicability:
+//   Extension: SPE category
+//   Core: not fixed here. A processor model lists this feature, or a
+//   feature that implies it, only for a core whose manual includes SPE.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   llvm/test/MC/PowerPC/spe-e200.s exercises SPE encodings.
+//   This header commit did not run that test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
                                         "Enable SPE instructions",
                                         [FeatureHardFloat]>;
