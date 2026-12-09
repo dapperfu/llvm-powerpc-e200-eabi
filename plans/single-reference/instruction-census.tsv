@@ -391,7 +391,7 @@ EVRLW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8668	evrlw	SPE	implemented and veri
 EVRNDW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8709	evrndw	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVSEL	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1997		SPE		not yet read
 EVSLWI	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8758	evslwi	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EVSLW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2013		SPE		not yet read
+EVSLW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8797	evslw	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVSPLATFI	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2023		SPE		not yet read
 EVSPLATI	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2031		SPE		not yet read
 EVSRWIS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2039		SPE		not yet read
