@@ -2250,6 +2250,12 @@ def SPELWZX       : XForm_1<31,  23, (outs spe4rc:$RST), (ins (memrr $RA, $RB):$
 def SPESTW        : DForm_1<36, (outs), (ins spe4rc:$RST, (memri $D, $RA):$addr),
                             "stw $RST, $addr", IIC_LdStStore,
                             [(store f32:$RST, iaddr:$addr)]>;
+// stwx stores an f32 held in a GPR; it is the X-form stwx, primary opcode 31
+// with extended opcode 151 in bits 21-30. Only the assembly parser matches this
+// alias.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 3.18.1, Table 3-5, page 3-32
+// Reference Revision: Rev. 0, 10/2009
 def SPESTWX       : XForm_8<31, 151, (outs), (ins spe4rc:$RST, (memrr $RA, $RB):$addr),
                            "stwx $RST, $addr", IIC_LdStStore,
                            [(store f32:$RST, xaddr:$addr)]>;
