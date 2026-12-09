@@ -49,7 +49,7 @@ PPCDispSD4WOperand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1808		VLE	outside qual
 dispSD4B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1838		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 dispSD4H	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1865		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 dispSD4W	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1892		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
-vlememsd4b	llvm/lib/Target/PowerPC/PPCInstrVLE.td	524		VLE		not yet read
+vlememsd4b	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1925		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 vlememsd4h	llvm/lib/Target/PowerPC/PPCInstrVLE.td	525		VLE		not yet read
 vlememsd4w	llvm/lib/Target/PowerPC/PPCInstrVLE.td	526		VLE		not yet read
 SE_ADDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1734	se_addi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
