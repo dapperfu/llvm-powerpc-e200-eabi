@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Check Double Reference documentation headers.
+"""Check Double Reference and Single Reference documentation headers.
 
 A path that exists under e200_references/ is not technical validation of the
 cited page. This tool checks shape, vocabulary, known requirement identifiers,
 and file presence only.
+
+--project double keeps the original file scope. --project single reads
+plans/single-reference/scope.tsv and its own undocumented-unit ceiling.
+SINGLE_VERIFIED needs one cited PDF. It does not need a second manufacturer.
+DUAL_MATCH still needs two.
 
 Unit discovery is a text scan. It is not a Clang AST. clang -fsyntax-only
 cannot parse the PowerPC sources in this tree without generated headers.
@@ -22,6 +27,10 @@ MERGE_BASE = "a008915c99be277fc6de9bfd15cf5b3c93d8b8b3"
 BASELINE_COUNT = os.path.join(
     "plans", "double-reference", "header-baseline-count.txt"
 )
+SINGLE_BASELINE = os.path.join(
+    "plans", "single-reference", "header-baseline-count.txt"
+)
+SINGLE_SCOPE = os.path.join("plans", "single-reference", "scope.tsv")
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 ASSESSMENTS = {
@@ -30,10 +39,27 @@ ASSESSMENTS = {
     "DUAL_CONFLICT",
     "SINGLE_NXP",
     "SINGLE_ST",
+    "SINGLE_VERIFIED",
+    "MULTI_VERIFIED",
+    "SINGLE_PARTIAL",
+    "SOURCE_CONFLICT",
+    "SOURCE_MISSING",
+    "IMPLEMENTATION_MISMATCH",
     "OTHER_AUTHORITY",
     "IMPLEMENTATION_DERIVED",
     "UNVERIFIED",
     "N/A",
+}
+# Minimum cited PDF paths. Statuses not listed may cite none.
+MIN_PDFS = {
+    "DUAL_MATCH": 2,
+    "MULTI_VERIFIED": 2,
+    "SOURCE_CONFLICT": 2,
+    "SINGLE_VERIFIED": 1,
+    "SINGLE_PARTIAL": 1,
+    "SINGLE_NXP": 1,
+    "SINGLE_ST": 1,
+    "IMPLEMENTATION_MISMATCH": 1,
 }
 ERRATA = {
     "APPLICABLE",
@@ -52,7 +78,8 @@ LABELS = [
     "Functional Safety:",
 ]
 UID_RE = re.compile(r"\b((?:SSS|SRS|IRS|STD|STP|OCD)\d+)\b")
-PDF_RE = re.compile(r"(e200_references/.+?\.pdf)")
+# Percent-encoded blob URLs are not repository paths. Real filenames have no '%'.
+PDF_RE = re.compile(r"(e200_references/[^%\n]+?\.pdf)")
 PAGE_RE = re.compile(r"PDF p\.\s*(\d+)")
 TD_RE = re.compile(
     r"^(?:let\b.*\bin\s+)?(def|class|defvar|multiclass|defm)\b\s*"
@@ -115,6 +142,23 @@ def scope_files() -> list[str]:
         ):
             scope.append(path)
     return scope
+
+
+def single_scope_files() -> tuple[list[str], list[str]]:
+    """Return (existing paths, missing paths) from the Single Reference scope."""
+    found: list[str] = []
+    missing: list[str] = []
+    path = os.path.join(ROOT, SINGLE_SCOPE)
+    with open(path, encoding="utf-8") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            rel = row["path"].strip()
+            if not rel:
+                continue
+            if os.path.isfile(os.path.join(ROOT, rel)):
+                found.append(rel)
+            else:
+                missing.append(rel)
+    return found, missing
 
 
 def preceding_has_assessment(lines: list[str], index: int) -> bool:
@@ -281,8 +325,11 @@ def validate_block(body: str, uids: set[str], manifest: set[str]) -> list[str]:
             errors.append("reference path is not in the manifest or the tree: " + rel)
         elif not os.path.isfile(os.path.join(ROOT, rel)):
             errors.append("reference path is not a file: " + rel)
-    if assessment == "DUAL_MATCH" and len(paths) < 2:
-        errors.append("DUAL_MATCH cites fewer than two PDF paths")
+    minimum = MIN_PDFS.get(assessment)
+    if minimum is not None and len(paths) < minimum:
+        errors.append(
+            "%s cites %d PDF path(s); %d required" % (assessment, len(paths), minimum)
+        )
     if assessment not in {"N/A", ""} and paths:
         if not PAGE_RE.search(references):
             errors.append("cited PDF has no PDF p. field")
@@ -400,21 +447,35 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--comment-only", metavar="FILE", help="compare FILE with HEAD")
     parser.add_argument("--write-baseline", action="store_true")
+    parser.add_argument(
+        "--project",
+        choices=("double", "single"),
+        default="double",
+        help="double uses the downstream required-file scope; single uses scope.tsv",
+    )
     args = parser.parse_args()
     os.chdir(ROOT)
     print("A reference path that exists is not technical validation of the cited page.")
+    print("project: " + args.project)
     if args.comment_only:
         ok, detail = comment_only(args.comment_only)
         print(detail)
         return 0 if ok else 1
     uids = load_uids()
     manifest = load_manifest_paths()
-    files = scope_files()
+    errors: list[str] = []
+    if args.project == "single":
+        files, absent = single_scope_files()
+        baseline_path = SINGLE_BASELINE
+        for rel in absent:
+            errors.append("scope path is not a file: " + rel)
+    else:
+        files = scope_files()
+        baseline_path = BASELINE_COUNT
     missing = undocumented_count(files)
     print("in-scope files: %d" % len(files))
     print("units without Reference Assessment: %d" % missing)
     print("discovery: text scan, not Clang AST")
-    errors: list[str] = []
     blocks = 0
     for rel in files:
         text = open(rel, encoding="utf-8", errors="replace").read()
@@ -424,15 +485,21 @@ def main() -> int:
                 errors.append("%s:%d: %s" % (rel, line_no, problem))
     print("normalized blocks checked: %d" % blocks)
     if args.write_baseline:
-        with open(BASELINE_COUNT, "w", encoding="utf-8") as handle:
-            handle.write(
-                "undocumented_units\t%d\nmerge_base\t%s\ndiscovery\ttext scan, not Clang AST\n"
-                % (missing, MERGE_BASE)
-            )
-        print("wrote " + BASELINE_COUNT)
-    elif os.path.isfile(BASELINE_COUNT):
+        with open(baseline_path, "w", encoding="utf-8") as handle:
+            if args.project == "single":
+                handle.write(
+                    "undocumented_units\t%d\nproject\tsingle\nmerge_base\t%s\ndiscovery\ttext scan, not Clang AST\n"
+                    % (missing, MERGE_BASE)
+                )
+            else:
+                handle.write(
+                    "undocumented_units\t%d\nmerge_base\t%s\ndiscovery\ttext scan, not Clang AST\n"
+                    % (missing, MERGE_BASE)
+                )
+        print("wrote " + baseline_path)
+    elif os.path.isfile(baseline_path):
         baseline = None
-        with open(BASELINE_COUNT, encoding="utf-8") as handle:
+        with open(baseline_path, encoding="utf-8") as handle:
             for line in handle:
                 if line.startswith("undocumented_units"):
                     baseline = int(line.split("\t", 1)[1])
