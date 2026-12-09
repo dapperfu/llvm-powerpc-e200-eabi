@@ -4148,6 +4148,38 @@ def E_RLWINM : VLEForm_M<1, (outs gprc:$RA),
                          (ins gprc:$RS, u5imm:$SH, u5imm:$MB, u5imm:$ME),
                          "e_rlwinm $RA, $RS, $SH, $MB, $ME", IIC_IntGeneral>;
 
+// E_SLWI is the 32-bit VLE instruction e_slwi.
+// VLEPEM lists opcode column 0x7C000070 for e_slwi.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_slwi 0x7C000070
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_slwi[.], e_rlw[.], e_rlwi[.], e_srwi[.] (VLEPEM ch. 3; Table B-3:
 // 7C000070, 7C000230, 7C000270, 7C000470).
 // e_slwi is the X form 0x7C000070: primary opcode 31, extended opcode 56.
