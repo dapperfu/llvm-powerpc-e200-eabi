@@ -366,6 +366,46 @@ shared_fill:
 	 *   review is outstanding.
 	 */
 	e_li 4, 0x00FE
+	/* 456 is the CCTL2 offset. Section 38.3.91 prints base +
+	 * 1C8h. The displacement was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.91 Core2 Control Register (MC_ME_CCTL2)
+	 *     Page: 1211
+	 *     PDF Page: 1211
+	 *     Address is FFFB_8000h base + 1C8h offset.
+	 *
+	 * Applicability:
+	 *   Chip: MPC5748G
+	 *   Silicon: unavailable
+	 *   Core: The register is named Core2.
+	 *   Restrictions: The displacement stays 456.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_VERIFIED
+	 *
+	 * Verification:
+	 *   The displacement was not changed. This commit did not
+	 *   run a test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	e_sth 4, 456(3)
 	e_lis 4, core1_entry@h
 	e_or2i 4, core1_entry@l
