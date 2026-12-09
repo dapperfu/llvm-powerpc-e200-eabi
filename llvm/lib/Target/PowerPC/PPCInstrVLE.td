@@ -3279,6 +3279,38 @@ def E_LHAU : VLEForm_D8<0x03, (outs gprc:$RST, ptr_rc_nor0:$ea_result),
                         IIC_LdStLHAU>, RegConstraint<"$RA = $ea_result">;
 }
 let mayStore = 1 in {
+// E_STBU is the 32-bit VLE instruction e_stbu.
+// VLEPEM lists opcode column 0x18000400 for e_stbu.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_stbu 0x18000400
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_stbu is the D8 form 0x18010400 with XO 0x04 in bits 16:23 and D8 in bits
 // 24:31.
 // Reference Part Number: e200z3coreRM
