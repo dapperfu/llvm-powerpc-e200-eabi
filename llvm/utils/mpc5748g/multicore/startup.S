@@ -158,9 +158,87 @@ shared_fill:
 	e_addi 5, 5, 128
 	e_bdnz shared_fill
 
-	/* MC_ME at 0xFFFB8000. Offsets are from MPC5748G.h revision 4.0.00
-	   in the archived examples: MCTL 4, CCTL[2] 456, CADDR[2] 488,
-	   CCTL[3] 458, CADDR[3] 492. */
+	/* MC_ME starts at 0xFFFB8000. The printed offsets are 4h,
+	 * 1C8h, 1E8h, 1CAh, and 1ECh. MPC5748G.h revision 4.0.00
+	 * was not opened. The instructions were not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: Table 3-5 Peripheral Bridge A memory map
+	 *     Page: 132
+	 *     PDF Page: 132
+	 *     0xFFFB8000 through 0xFFFBBFFF is 16 KB MC_ME.
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.2 Mode Control Register (MC_ME_MCTL)
+	 *     Page: 1096
+	 *     PDF Page: 1096
+	 *     Address is FFFB_8000h base + 4h offset.
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.91 Core2 Control Register (MC_ME_CCTL2)
+	 *     Page: 1211
+	 *     PDF Page: 1211
+	 *     Address is base + 1C8h offset.
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.94 CORE2 Address Register (MC_ME_CADDR2)
+	 *     Page: 1216
+	 *     PDF Page: 1216
+	 *     Address is base + 1E8h offset.
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.92 Core3 Control Register (MC_ME_CCTL3)
+	 *     Page: 1213
+	 *     PDF Page: 1213
+	 *     Address is base + 1CAh offset.
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.95 CORE3 Address Register (MC_ME_CADDR3)
+	 *     Page: 1217
+	 *     PDF Page: 1217
+	 *     Address is base + 1ECh offset.
+	 *
+	 * Applicability:
+	 *   Chip: MPC5748G
+	 *   Silicon: unavailable
+	 *   Core: These registers are named Core2 and Core3.
+	 *   Restrictions: No instruction was changed.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_PARTIAL
+	 *
+	 * Verification:
+	 *   No instruction was changed. This commit did not run a
+	 *   test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	e_lis 3, 0xFFFB
 	e_or2i 3, 0x8000
 	e_li 4, 0x00FE
