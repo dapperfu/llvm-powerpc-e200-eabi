@@ -199,6 +199,59 @@ private:
 
 char PPCVLEBaseSelect::ID = 0;
 
+// Registers PPCVLEBaseSelect with the legacy pass registry under the
+// command-line name ppc-vle-base-select (DEBUG_TYPE) and the description
+// "PowerPC VLE Base Selection". It is not a CFG-only pass and not an analysis.
+//
+// Requirements:
+//   N/A - LLVM pass-manager detail; it does not define processor behavior. The
+//   pass serves SRS097 (link on the class).
+//
+// References:
+//   NXP/Freescale:
+//     VLEPEM, Rev. 0, 07/2007 (Freescale Semiconductor).
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     Section 2.1.1, Table 2-1, PDF p. 21, printed p. 2-1.
+//     D-form EA: 16-bit D sign-extended, added to GPR(rA) or to 0 if rA = 0.
+//     SD4-form EA: SD4 zero-extended, scaled by the operand size, added to
+//     GPR(rX); rX = 0 is not a special case.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=21
+//     The page does not define LLVM pass registration or the pass manager.
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics).
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     Section 11.1, Table 218, PDF p. 699, printed p. 699.
+//     D-mode EA: 16-bit D sign-extended, added to GPR(rA) or 0 if rA = 0.
+//     SD4-mode EA: SD4 zero-extended, scaled by the operand size, added to
+//     GPR(rX); rX = 0 is not a special case.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=699
+//     The page does not define LLVM pass registration or the pass manager.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 filename.
+//
+// Applicability:
+//   LLVM PowerPC code generator; the pass is only scheduled as above. Cores
+//   with VLE (Subtarget.hasVLE()), at optimisation levels above -O0
+//   (PPCTargetMachine.cpp addPreRegAlloc), when PPCVLESizeReduction is enabled.
+//   Not specific to one e200 core; no silicon revision is checked.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   N/A
+//   Pass registration is an LLVM detail. The links name the SD4 addressing mode
+//   the pass works toward.
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//   Existing tests (not run):
+//   llvm/test/CodeGen/PowerPC/vle/vle-base-select.mir,
+//   llvm/test/CodeGen/PowerPC/vle/base-select.ll.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 INITIALIZE_PASS_BEGIN(PPCVLEBaseSelect, DEBUG_TYPE,
                       "PowerPC VLE Base Selection", false, false)
 INITIALIZE_PASS_DEPENDENCY(MachineDominatorTreeWrapperPass)
