@@ -92,6 +92,52 @@ Addresses and the RCHW layout come
 from `reference/chips/SPC58NH92/RM0452_SPC58NH92.pdf` (flash map Table 6,
 RCHW in the SSCM boot chapter).
 
+The sentence names that path, Table 6, and the SSCM boot
+chapter. That path is not on disk, and the collection copy of
+RM0452 prints both Table 6 and the SSCM boot record.
+
+Requirements:
+  MISSING - Derived device-specific requirement requires formal
+  allocation.
+
+References:
+  STMicroelectronics:
+    chips/SPC58 H Line Reference Manual [RM0452].pdf
+    Document: RM0452
+    Revision: Rev 4
+    Date: June 2021
+    Section: Table 6 Flash memory map
+    Page: 76/3897
+    PDF Page: 76
+    Table 6 details the flash memory map for the SPC58xHx.
+    Section: Table 126 Boot record structure searched by the SSCM
+    Page: 312/3897
+    PDF Page: 312
+    The SSCM searches for a boot record whose tag is 0x5A.
+    Table 127 labels the locations RCHW_LOC. The named README
+    path is not on disk.
+
+Applicability:
+  Chip: The opened pages name SPC58xHx, not SPC58NH92.
+  Silicon: unavailable
+  Core: These pages do not name the application core.
+  Restrictions: The path stays as written.
+
+Errata:
+  UNAVAILABLE. No mask-set errata file was opened.
+
+Reference Assessment:
+  SINGLE_PARTIAL
+
+Verification:
+  The path was not changed. This commit did not run a test.
+
+Functional Safety:
+  Objective: ASIL-D / SIL 4 tool qualification support.
+  Evidence: Device-to-core configuration traceability.
+  Review: AI-assisted reference check only. Independent human
+  review is outstanding.
+
 ```
 make app flash CLANG=clang LLD=ld.lld OBJCOPY=llvm-objcopy
 ```
