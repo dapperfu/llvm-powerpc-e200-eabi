@@ -442,6 +442,12 @@ def EFDTSTLT       : EFXForm_3<765, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
 } // Predicates = [HasSPE, HasSPEFloatDouble]
 
 // Single-precision floating point
+// efsabs is primary opcode 4 with extended opcode 0x2C4 in bits 21-31. Bits File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// 16-20 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
 def EFSABS         : EFXForm_2<708, (outs spe4rc:$RT), (ins spe4rc:$RA),
                                 "efsabs $RT, $RA", IIC_FPSGeneral,
                                 [(set f32:$RT, (fabs f32:$RA))]>;
