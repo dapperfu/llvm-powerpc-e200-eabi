@@ -517,6 +517,10 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
 ]>;
 
 def PPCE200Z4201Model : SchedMachineModel {
+  // Two instructions can issue per cycle.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
   let IssueWidth = 2;        // Table 13-1, dual issue.
   let LoadLatency = 2;       // Table 13-1 and Table 14-5.
   let MispredictPenalty = 3; // Table 14-5 worst-case mispredicted branch.
