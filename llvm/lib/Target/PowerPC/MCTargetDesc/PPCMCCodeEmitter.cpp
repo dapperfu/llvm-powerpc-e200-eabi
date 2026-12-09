@@ -319,6 +319,33 @@ static uint16_t getSDA21Specifier(const MCExpr *Expr) {
 // Table 3-2).
 template <MCFixupKind Fixup>
 unsigned
+// getVLEBranchEncoding emits a VLE branch displacement.
+// An immediate is passed through and an expression becomes a fixup.
+// The halfword scaling cited in the older comment was not re-read from a page in this pass.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The function was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 PPCMCCodeEmitter::getVLEBranchEncoding(const MCInst &MI, unsigned OpNo,
                                        SmallVectorImpl<MCFixup> &Fixups,
                                        const MCSubtargetInfo &STI) const {
