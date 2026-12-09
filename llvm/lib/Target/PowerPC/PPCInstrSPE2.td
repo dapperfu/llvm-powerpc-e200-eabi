@@ -22072,6 +22072,39 @@ def EVSATUWUH : SPE2Form_RT_RA<0x1000A21C,
 def EVSELBIT : SPE2Form_RT_RA_RB<0x10000252,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evselbit $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
+// EVSELBITM0 is the SPE2 mnemonic evselbitm0.
+// SPE2PIM Rev. 1.0-2 describes the programming interface.
+// PDF p. 27 names instruction fields. It is not an opcode map, so this encoding stays unverified.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
+//     SPE2PIM, Rev. 1.0-2, 08/2013
+//     Section 3.4 Instruction fields
+//     PDF p. 27
+//     Field names, not opcode bits
+//
+// Applicability:
+//   SPE2 instruction evselbitm0. Core availability was not re-opened for this mnemonic.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   SPE2PIM was scanned for the word opcode. The hits are field and RTL text.
+//   The bits in this definition were not compared to a published pattern. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding gap.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-785
 def EVSELBITM0 : SPE2Form_RT_RA_RB<0x10000250,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
