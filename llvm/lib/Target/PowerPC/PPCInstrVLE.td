@@ -6813,6 +6813,33 @@ def E_INSRWI : VLEAsmPseudo<"e_insrwi $rA, $rS, $n, $b",
 def E_CLRLSLWI : VLEAsmPseudo<"e_clrlslwi $rA, $rS, $b, $n",
                               (ins gprc:$rA, gprc:$rS, u5imm:$b, u5imm:$n)>;
 
+// E_SUB16I is an assembler pseudo.
+// The assembler parser expands it before emitting a real instruction.
+// The simplified-mnemonic table named in the nearby comment was not opened for this definition.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Assembler syntax. The emitted opcode is the instruction it expands to.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The definition was read. The cited simplified-mnemonic page was not opened. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // Subtract immediate (VLEPIM A.2.1, Table A-1): the add immediate forms with
 // the value negated.
 def E_SUB16I : VLEAsmPseudo<"e_sub16i $rD, $rA, $imm",
