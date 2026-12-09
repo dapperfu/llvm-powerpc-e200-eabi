@@ -69,6 +69,11 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1, 1]>,
+  // isel comes from the e200 ISEL APU. Table 4-2 has no isel row. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 3.7.1, page 3-3; Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Engineering Note: 1 cycle is assumed from the simple integer row. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1, 1, 1]>,
   InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z0_IU]>],
