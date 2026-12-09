@@ -2831,6 +2831,32 @@ def SE_STW : VLEForm_SD4_store<0xD, vlememsd4w, "se_stw $RZ, $addr",
 // 16 or 24 bits (SCL), with the remaining bits filled with F. The assembler
 // takes the 32-bit value and picks F, SCL and UI8 (VLEPEM A.2.1 note).
 def PPCVLESCI8AsmOperand : ImmediateAsmOperand<"isVLESCI8">;
+// vlesci8 is an assembler operand.
+// It describes an operand field or a memory operand for the assembler.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal operand description.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def vlesci8 : Operand<i32> {
   let PrintMethod = "printVLESCI8Operand";
   let EncoderMethod = "getVLESCI8Encoding";

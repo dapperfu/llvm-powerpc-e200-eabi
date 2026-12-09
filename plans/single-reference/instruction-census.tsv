@@ -73,7 +73,7 @@ SE_LHZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2356	se_lhz	VLE	implemented and ve
 SE_STH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2390	se_sth	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_LWZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2424	se_lwz	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_STW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2458	se_stw	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-vlesci8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	798		VLE		not yet read
+vlesci8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2860		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 PPCDispD8Operand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	808		VLE		not yet read
 dispD8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	812		VLE		not yet read
 vlememd8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	816		VLE		not yet read
