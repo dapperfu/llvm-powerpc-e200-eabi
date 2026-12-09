@@ -215,6 +215,37 @@ let Predicates = [IsBookE, HasDecoratedCacheBypass] in {
 // FIXME: Authoritative core reference required.
 def LBDCBX : XForm_1<31, 514, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                      "lbdcbx $RST, $RA, $RB", IIC_LdStLoad, []>;
+// LHDCBX is the instruction lhdcbx.
+// PDF p. 244 lists lhdx and does not list lhdcbx. A search of this manual found no lhdcbx.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     EREF 2.0, Rev. 0, 09/2011
+//     Opcode or feature table
+//     PDF p. 244
+//     lhdcbx
+//
+// Applicability:
+//   e200 core-specific instruction lhdcbx.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // lhdcbx is lhdx with instruction bit 30 clear (31/546). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.
