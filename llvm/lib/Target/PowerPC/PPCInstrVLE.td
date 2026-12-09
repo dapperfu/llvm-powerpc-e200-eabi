@@ -3113,6 +3113,38 @@ def E_STH : DForm_1<23, (outs), (ins gprc:$RST, (memri $D, $RA):$addr),
 // Table B-3: 18000000-18000600). rA = 0 or rA = rD are invalid forms
 // (VLEPEM 2.4.1).
 let mayLoad = 1 in {
+// E_LBZU is the 32-bit VLE instruction e_lbzu.
+// VLEPEM lists opcode column 0x18000000 for e_lbzu.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 117
+//     e_lbzu 0x18000000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_lbzu is the D8 form 0x18010000 with XO 0x00 in bits 16:23 and D8 in bits
 // 24:31.
 // Reference Part Number: e200z3coreRM
