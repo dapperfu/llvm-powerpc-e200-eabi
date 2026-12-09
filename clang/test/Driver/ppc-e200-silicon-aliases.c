@@ -200,6 +200,46 @@
 
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z448n3 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z448
+// Section 1.4.2 says the SPC564A80xx devices have an e200z448n3
+// core. The cover prints www.st.com and Doc ID 15177 Rev 8.
+// The RUN line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   STMicroelectronics:
+//     chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf
+//     Document: RM0029
+//     Revision: Doc ID 15177 Rev 8
+//     Date: September 2013
+//     Section: 1.4.2 e200z4 core
+//     Page: 74
+//     PDF Page: 74
+//     SPC564A74xx and SPC564A80xx devices have a high
+//     performance e200z448n3 core. The cover prints www.st.com.
+//
+// Applicability:
+//   Chip: SPC564A80
+//   Silicon: unavailable
+//   Core: e200z448n3
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc564a80 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z448
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5644a %s 2>&1 \
