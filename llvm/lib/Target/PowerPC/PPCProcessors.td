@@ -314,39 +314,53 @@ def : ProcessorModel<"e200z446n3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext]>;
-// RM0032 describes the e200z4d as dual-issue, with 64-bit GPRs, VLE, and SPE.
-// The model sets FeatureGPR64File and does not set FeatureVLE.
-// The missing VLE flag is SRD-012. NoSchedModel does not record dual issue.
+// The e200z4d model sets FeatureGPR64File and does not set
+// FeatureVLE. RM0032 section 18.1 says this SPC56EL60 core is a
+// dual-issue e200z4d with 64-bit GPRs and that it implements VLE
+// and the SPE category. The page does not name a silicon mask.
 //
 // Requirements:
-//   MISSING - Derived architectural requirement
-//   requires formal allocation.
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
 // References:
-//   ST:
-//     e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf
-//     RM0032, Rev 13, February 2014
-//     Chapter 18
-//     PDF p. 405
-//     e200z4d core complex overview
+//   STMicroelectronics:
+//     chips/SPC56EL60 Reference Manual [RM0032].pdf
+//     Document: RM0032
+//     Revision: DocID15265 Rev 13
+//     Date: February 2014
+//     Section: 18.1 Overview
+//     Page: 405
+//     PDF Page: 405
+//     The e200z4d core is a dual-issue 32-bit design with 64-bit
+//     GPRs. It implements the variable-length encoding category
+//     and the signal processing extension category. The page does
+//     not name a silicon revision. The front matter prints
+//     www.st.com. The cover title is the SPC56EL60 family.
 //
 // Applicability:
-//   Core: e200z4d. The manual does not use an n3 suffix for this name.
+//   Chip: SPC56EL60
+//   Silicon: unavailable
+//   Core: e200z4d
+//   Restrictions: The model line is unchanged. It sets
+//   FeatureGPR64File and does not set FeatureVLE. The page also
+//   lists the SPE category, and the model line has no SPE feature.
 //
 // Errata:
-//   NOT_ASSESSED
+//   UNAVAILABLE. No SPC56EL60 mask-set errata file was opened for
+//   this comment.
 //
 // Reference Assessment:
 //   IMPLEMENTATION_MISMATCH
 //
 // Verification:
-//   SRD-012 records FeatureVLE.
-//   This header commit did not run llvm-lit.
+//   The model line is unchanged. This commit did not run a test.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Processor-model traceability.
-//   Review: AI-assisted reference check only. Independent review outstanding.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : ProcessorModel<"e200z4d", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
