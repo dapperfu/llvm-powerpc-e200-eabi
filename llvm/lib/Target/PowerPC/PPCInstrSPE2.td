@@ -25594,6 +25594,39 @@ def EVSTHBU : SPE2Form_RT_RA_D<0x1000037F,
     "evsthbu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
 // SPE2PIM p. 3-854
 let mayStore = 1 in
+// EVSTHBX is the SPE2 mnemonic evsthbx.
+// SPE2PIM Rev. 1.0-2 describes the programming interface.
+// PDF p. 27 names instruction fields. It is not an opcode map, so this encoding stays unverified.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
+//     SPE2PIM, Rev. 1.0-2, 08/2013
+//     Section 3.4 Instruction fields
+//     PDF p. 27
+//     Field names, not opcode bits
+//
+// Applicability:
+//   SPE2 instruction evsthbx. Core availability was not re-opened for this mnemonic.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   SPE2PIM was scanned for the word opcode. The hits are field and RTL text.
+//   The bits in this definition were not compared to a published pattern. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding gap.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVSTHBX : SPE2Form_RT_RA_RB<0x1000033E,
     (outs ), (ins sperc:$RT, (memrr $RA, $RB):$addr),
     "evsthbx $RT, $addr", IIC_LdStStore>;
