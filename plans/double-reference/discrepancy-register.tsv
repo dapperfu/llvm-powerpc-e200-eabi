@@ -1,0 +1,2 @@
+id	status	source_file	unit	architectural_behavior	applicability	current_implementation	expected_implementation	nxp_freescale_reference	st_reference	errata	failure_mode	downstream_impact	verification	proposed_action	resolution
+DRD-000	NO_DISCREPANCY_OPENED	NONE	NONE	NONE	NONE	NONE	NONE	NONE	NONE	NOT_ASSESSED	NONE	NONE	NONE	NONE	Source comparison has not started. An empty register is not a claim that the compiler matches the manuals.
