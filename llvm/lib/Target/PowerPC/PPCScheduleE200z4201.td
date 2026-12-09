@@ -505,7 +505,13 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPDivS,        [InstrStage<13, [E200Z4201_FPU]>],
                                  [13, 1, 1]>,
-  // Table 14-8: efssqrt latency 11, blocking.
+  // efssqrt: 11 cycles, blocking.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 6.5.2, Table 6-14, page 6-113
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Table 6-14 covers the e200z446n3; the e200z4201n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPSqrtS,       [InstrStage<11, [E200Z4201_FPU]>],
                                  [11, 1]>
 ]>;
