@@ -1356,6 +1356,11 @@ def E_ANDI_rec : VLEForm_SCI8<0x19, (outs gprc:$RA),
 // FIXME: Authoritative core reference required.
 def E_ORI : VLEForm_SCI8<0x1A, (outs gprc:$RA), (ins gprc:$RST, vlesci8:$SCI8),
                          "e_ori $RA, $RST, $SCI8", IIC_IntSimple>;
+// e_ori. is e_ori with Rc (bit 20) set, so it is the SCI8 form 0x1800D800.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CR0] in
 def E_ORI_rec : VLEForm_SCI8<0x1B, (outs gprc:$RA),
                              (ins gprc:$RST, vlesci8:$SCI8),
