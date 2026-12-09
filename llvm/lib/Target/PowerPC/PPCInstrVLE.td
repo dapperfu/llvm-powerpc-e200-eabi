@@ -6509,6 +6509,37 @@ defm CSRRW : VLEVolatileContext<5, "csrr">;
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 defm DSRRW : VLEVolatileContext<6, "dsrr">;
+// MCSRRW is the volatile-context MCSRR load and store pair.
+// PDF p. 114 shows e_lmvmcsrrw as 000110 00111 with extended opcode 0x10.
+// PDF p. 115 describes e_stmvmcsrrw. The extracted text does not include that store bit string.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//   e200z4RM, Rev. 0, 10/2009
+//   Section 3.15
+//   PDF p. 114
+//   e_lmvmcsrrw bit string
+//
+// Applicability:
+//   Volatile context save and restore. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF p. 114 and PDF p. 115 were read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 defm MCSRRW : VLEVolatileContext<7, "mcsrr">;
 }
 

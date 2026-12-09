@@ -1367,3 +1367,4 @@ SPRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6415	e_lmv/e_stmv sprw	VLE	implement
 SRRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6447	e_lmv/e_stmv srrw	VLE	implemented and verified	e200z4RM bit string matches the volatile-context set field and extended opcode.
 CSRRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6479	e_lmv/e_stmv csrrw	VLE	implemented and verified	e200z4RM bit string matches the volatile-context set field and extended opcode.
 DSRRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6511	e_lmv/e_stmv dsrrw	VLE	implemented and verified	e200z4RM bit string matches the volatile-context set field and extended opcode.
+MCSRRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6543	e_lmvmcsrrw	VLE	implemented but verification incomplete	The load bit string is on PDF p. 114. The store bit string was not in the page 115 extract.
