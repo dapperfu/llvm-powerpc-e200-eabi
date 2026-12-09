@@ -4643,6 +4643,38 @@ def E_SLWI_rec : XForm_10<31, 56, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
 def E_RLW_rec : XForm_6<31, 280, (outs gprc:$RA), (ins gprc:$RST, gprc:$RB),
                         "e_rlw. $RA, $RST, $RB", IIC_IntRotate, []>,
                 isRecordForm;
+// E_RLWI_rec is the record form of e_rlwi.
+// PDF p. 118 prints 0x7C000270 for e_rlwi and marks the mnemonic with a record-form bracket.
+// This definition sets the record bit. The opened cell does not print that bit as 1.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//   VLEPEM, Rev. 0, 07/2007
+//   Instruction set table
+//   PDF p. 118
+//   e_rlwi record form
+//
+// Applicability:
+//   VLE record form of an instruction whose Rc=0 word is already checked.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_rlwi. is e_rlwi with Rc (bit 31) set, so it is the X form 0x7C000271.
 // Reference Part Number: e200z3coreRM
 // Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
