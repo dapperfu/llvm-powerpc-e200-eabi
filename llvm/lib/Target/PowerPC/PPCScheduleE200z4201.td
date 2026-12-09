@@ -35,6 +35,14 @@
 // assumed to match.
 // FIXME: Authoritative core reference required.
 def E200Z4201_EU0 : FuncUnit;
+// Integer unit 1: also the only multiply and divide unit.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 1.4, page 1-12
+// Reference Revision: Rev. 0, 10/2009
+// Engineering Note: e200z4RM puts the divider in integer unit 1 on the
+// e200z446n3.
+// No authorized reference says the multiplier is single.
+// FIXME: Authoritative core reference required.
 def E200Z4201_EU1 : FuncUnit; // multiply and divide
 def E200Z4201_LSU : FuncUnit;
 def E200Z4201_BU  : FuncUnit;
