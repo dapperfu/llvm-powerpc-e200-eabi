@@ -297,6 +297,12 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
   InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
+  // The e200z0 has no time base. TBL and TBU are unimplemented SPRs, File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 60
+  // so a time base read takes an exception. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 60
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 60
+  // Reference Location: Section 3.8, Table 3-3, page 3-6 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 60
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 60
+  // Engineering Note: the 1-cycle entry is a placeholder. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 60
   InstrItinData<IIC_SprMFTB,       [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z0_IU]>],
