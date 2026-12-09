@@ -4784,6 +4784,7 @@ defm G8pRC : PPCRegOperand<"isEvenRegNumber">;
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM assembler operand. It does not by itself define an SPE displacement. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
