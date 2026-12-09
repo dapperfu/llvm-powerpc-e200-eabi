@@ -153,6 +153,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z710_EU]>],
                                  [4, 1, 1]>,
+  // Branches use 1, the correct-lookahead case of 6/4/1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z710_BU]>],
                                  [1, 1]>,
   // Table 15-3: loads (non-multiple) latency 3, throughput 1
