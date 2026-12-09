@@ -6,7 +6,7 @@ Inventory: 1 unit (`unit-inventory.tsv` line 4412, phase 4, kind `file`, symbol 
 
 ## Progress cursor
 
-Last committed unit: none (note created before the header commit).
+Last committed unit: TargetInfo.h file unit (inventory line 4412), commit a881e35f8dd1. File complete: 1 of 1 units documented.
 
 ## References opened
 
@@ -33,4 +33,10 @@ None found. Comparison: the base default (least-width type) gives int_fast8_t = 
 
 ## Checker results
 
-(filled in at the checkpoint)
+- `python3 plans/tools/double_reference_check.py --comment-only clang/include/clang/Basic/TargetInfo.h` before commit a881e35f8dd1: `comment tokens unchanged; added and removed lines are // comments`, rc 0 (plus the standing line "A reference path that exists is not technical validation of the cited page.").
+- Link blobs: `git ls-tree` at 7855265b and gitlink 4e22b1b1 give the same blob IDs for both cited PDFs (4f841880..., a5046456...).
+- llvm-tblgen: not applicable.
+
+## Assessment counts
+
+IMPLEMENTATION_DERIVED: 1. Discrepancies: 0. Gaps: none of the inventory units left undocumented.
