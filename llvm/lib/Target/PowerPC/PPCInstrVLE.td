@@ -628,6 +628,12 @@ def SE_ADDI : VLEForm_OIM5_tied<0x10, "se_addi $RX, $OIM5", IIC_IntSimple>;
 let Defs = [CR0] in
 def SE_CMPLI : VLEForm_OIM5<0x11, (outs), (ins vlegprc:$RX, vleoimm5:$OIM5),
                             "se_cmpli $RX, $OIM5", IIC_IntCompare>;
+// se_subi is the OIM5 form 0x2400 with OIM5 in bits 7:11 and RX in bits 12:15.
+// OIM5 holds the immediate minus one, so it covers 1 to 32.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def SE_SUBI : VLEForm_OIM5_tied<0x12, "se_subi $RX, $OIM5", IIC_IntGeneral>;
 let Defs = [CR0] in
 def SE_SUBI_rec : VLEForm_OIM5_tied<0x13, "se_subi. $RX, $OIM5",
