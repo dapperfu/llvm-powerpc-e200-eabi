@@ -75,6 +75,47 @@ MPC56xx device reference manuals: RCHW at offset 0 with BOOT_ID 0x5A in bits
 8-15 and VLE in bit 7, and the reset vector at offset 4. The "bootid"
 profile checks only BOOT_ID and the reset vector, at --reset-vector-offset.
 """
+# MPC5607B Figure 5-2 puts the RCHW at offset 0 and the
+# reset vector at offset 4, with BOOT_ID in bits 8-15.
+# It labels bits 0-7 Reserved and does not print VLE in
+# bit 7. The docstring stays as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Freescale Semiconductor:
+#     chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf
+#     Document: MPC5607B Microcontroller Reference Manual
+#     Revision: Rev. 7.1
+#     Date: not printed on these pages
+#     Section: 5.1.1 Flash memory boot, Figure 5-2, Table 5-2
+#     Page: 82 and 83
+#     PDF Page: 93 and 94
+#     BOOT_ID is bits 8-15 and must be 0x5A. The reset
+#     vector is at offset 4. Bits 0-7 are labeled Reserved.
+#
+# Applicability:
+#   Chip: MPC5607B
+#   Silicon: unavailable
+#   Core: e200z0h, as printed on page 83
+#   Restrictions: The docstring stays as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   IMPLEMENTATION_MISMATCH
+#
+# Verification:
+#   The docstring was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 import argparse
 import bisect
 import difflib
