@@ -387,6 +387,15 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [1, 1]>,
+  // mfpmr: modeled as an optional-unit register move, 4 cycles.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-3, page 4-21
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: e200z4RM does not list mfpmr; the optional-unit SPR time
+  // is used.
+  // Table 4-3 covers the e200z446n3; the e200z4201n3 is assumed to match.
+  // Placing it on EU0 only is an LLVM choice.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMFPMR,      [InstrStage<4, [E200Z4201_EU0]>],
                                  [4, 1]>,
   InstrItinData<IIC_SprMTPMR,      [InstrStage<4, [E200Z4201_EU0]>],
