@@ -1718,7 +1718,12 @@ def E_AND2IS_rec : VLEForm_I16L<0x1D, (outs gprc:$RT),
                                 "e_and2is. $RT, $IMM", IIC_IntGeneral>,
                    RegConstraint<"$RTi = $RT">;
 
-// e_li (VLEPEM ch. 3; Table B-3: 70000000).
+// e_li is the LI20 form 0x70000000 with bit 16 clear. LI20 is split: bits 4:8
+// in 11:15, bits 0:3 in 17:20 and bits 9:19 in 21:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let isReMaterializable = 1, isAsCheapAsAMove = 1, isMoveImm = 1 in
 def E_LI : VLEForm_LI20<(outs gprc:$RT), (ins vles20imm:$LI20),
                         "e_li $RT, $LI20", IIC_IntSimple>;
