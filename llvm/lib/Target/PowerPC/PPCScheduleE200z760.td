@@ -440,6 +440,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // tagged IIC_VecGeneral in PPCInstrSPE2.td. Tables 6-22 and 6-23 give
   // those forms latency 4. This class stays at 1 because that is the simple
   // integer row, and one class cannot also be the multiply row.
+  // Simple SPE integer, logical, shift, compare, select and merge: latency 1,
+  // throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 6.3, Tables 6-14 and 6-16 to 6-21
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_VecGeneral,    [InstrStage<1, [E200Z760_SPE]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_VecPerm,       [InstrStage<1, [E200Z760_SPE]>],
