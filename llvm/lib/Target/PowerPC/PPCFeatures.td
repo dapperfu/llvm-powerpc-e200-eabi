@@ -166,15 +166,57 @@ def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
 def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
                                   "Enable Lightweight Signal Processing (LSP) "
                                   "APU instructions">;
-// The single-precision embedded floating-point APUs (SPFP) of the e200z3 and File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
-// e200z6: scalar efs* and vector evfs* in the GPRs. Their tables list no File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
-// double-precision efd* forms, so double precision is soft-float. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
-// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
-// Reference Location: Section 3.10.6, Table 3-8, pages 3-15 to 3-16 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
-// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
-// Reference Part Number: e200z6RM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
-// Reference Location: Section 3.6.4, Table 3-6, pages 3-15 to 3-16 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
-// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
+// This flag turns on scalar efs and vector evfs single-precision forms.
+// The opened e200z3 and e200z6 tables list those forms and do not contain efd.
+// The flag also turns on FeatureSPE, which turns on hard-float.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+//   e200z3coreRM, Rev. 2, 06/2008
+//   Section 3.10.6, printed p. 3-15
+//   PDF p. 143
+//   Embedded vector and scalar single-precision floating-point instructions
+//   e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+//   e200z3coreRM, Rev. 2, 06/2008
+//   Printed p. 3-16
+//   PDF p. 144
+//   efs and evfs forms; the page text does not contain efd
+//   Freescale:
+//   e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+//   e200z6RM, Rev. 0, 6/2004
+//   Printed p. 3-15
+//   PDF p. 135
+//   Scalar and vector single-precision conversion forms
+//   e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+//   e200z6RM, Rev. 0, 6/2004
+//   Printed p. 3-16
+//   PDF p. 136
+//   efs and evfs forms; the page text does not contain efd
+//
+// Applicability:
+//   Extension: scalar and vector single-precision embedded floating point
+//   Core: e200z3 and e200z6 tables were opened. Other cores are not settled here.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   A whole-manual search found no efd string in e200z3coreRM or e200z6RM.
+//   This header commit did not run llvm-lit.
+//   The hard-float implication is broader than the opened floating-point tables.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureSPFP : SubtargetFeature<"spfp", "HasSPFP", "true",
                     "Enable only single-precision SPE embedded floating point "
                     "(no efd* instructions)",
