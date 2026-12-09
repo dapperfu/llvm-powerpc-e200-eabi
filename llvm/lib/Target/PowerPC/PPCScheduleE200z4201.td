@@ -419,7 +419,14 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMTMSR,      [InstrStage<3, [E200Z4201_EU0]>],
                                  [3, 1]>,
-  // Table 14-6: se_isync latency 6, refetch.
+  // isync, se_isync: modeled as 6 cycles, then refetch.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-4, page 4-23
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: e200z4RM gives isync 3 plus sync on the e200z446n3. The
+  // value 6 is
+  // not in an authorized core reference.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprISYNC,      [InstrStage<6, [E200Z4201_EU0]>],
                                  [6]>,
   // Table 14-5: se_rfi, se_rfci, se_rfdi, se_rfmci latency 3.
