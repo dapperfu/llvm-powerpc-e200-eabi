@@ -763,11 +763,62 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
       //   review is outstanding. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
       .Case("spc58nh92", "e200z4256n3")
-      // Reference:
-      //   Document: SPC56EL60 Reference Manual
-      //   Document ID: RM0032
-      //   File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf
-      //   Behavior: Lockstep pair of e200z4d; one programmable ISA.
+      // The name spc56el60 selects the compiler model e200z4d. The File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // feature summary lists an e200z4d dual core, and the lockstep File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // section says both cores execute the same commands. The core File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // section also says this core supports the Power Architecture File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // instruction set and variable-length encoding. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // Requirements: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   allocation. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // References: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   STMicroelectronics: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Document: RM0032 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Revision: DocID15265 Rev 13 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Date: February 2014 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Section: 2.4 Feature summary File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Page: 69/1454 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     PDF Page: 69 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     High-performance e200z4d dual core, with variable-length File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     encoding, and lockstep mode. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Section: 5.2 Lock Step Mode (LSM) File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Page: 164/1454 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     PDF Page: 164 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Both cores execute the same commands in lockstep. The File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     paragraph names SPC56ELxx. The document title is SPC56EL60. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Section: 2.5.1 High-performance e200z4d core File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Page: 71/1454 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     PDF Page: 71 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     Full support for the Power Architecture instruction set and File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //     variable-length encoding. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // Applicability: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   Chip: SPC56EL60 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   Silicon: unavailable File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   Core: e200z4d File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   Restrictions: Section 5.2 describes the family SPC56ELxx. The File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   cited pages do not name a silicon mask. Lockstep mode runs File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   one instruction stream on both cores. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // Errata: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   UNAVAILABLE. No SPC56EL60 mask-set errata file is in File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   e200_references/chips/. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // Reference Assessment: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   SINGLE_VERIFIED File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // Verification: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   This commit did not run that test. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      // Functional Safety: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
+      //   review is outstanding. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 69, 164, 71
       .Case("spc56el60", "e200z4d")
       // MPC5777C application cores are e200z759n3 (MPC5777CRM Rev. 8).
       .Case("mpc5777c", "e200z759n3")
