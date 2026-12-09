@@ -1,5 +1,52 @@
-// S32R274 requires an explicit core. S32R372 selects e200z7260n3.
-// Reference: S32R274RM Rev. 4, 05/2018, Table 13-1 and section 13.2.
+// This driver test treats s32r274 as ambiguous, selects e200z7260n3
+// for s32r372, and checks VLE and SPE2 options for e200z7260n3 and
+// e200z4201n3. The S32R274 reference manual in the collection does
+// not open, so those core assignments were not re-established. The
+// old Table 13-1 citation is not repeated, and no requirement UID
+// exists for this device.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/S32R274 Series Reference Manual Rev 4 (truncated
+//     download) [S32R274RM].pdf
+//     Document: S32R274RM
+//     Revision: unavailable
+//     Date: unavailable
+//     Section: unavailable
+//     Page: unavailable
+//     PDF Page: unavailable
+//     pdftotext reports no trailer dictionary and a null pages
+//     object. No page was read. The filename says the download is
+//     truncated.
+//
+// Applicability:
+//   Chip: S32R274
+//   Silicon: unavailable
+//   Core: e200z7260n3
+//   Restrictions: The check lines are unchanged. The s32r372,
+//   e200z4201n3, and e200z419 lines were not re-established from
+//   a page.
+//
+// Errata:
+//   UNAVAILABLE. No S32R274 mask-set errata file was opened for
+//   this comment.
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=s32r274 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=CHIP
