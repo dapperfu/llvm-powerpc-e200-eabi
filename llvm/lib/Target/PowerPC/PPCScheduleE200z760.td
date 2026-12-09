@@ -316,6 +316,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1]>,
+  // Time base read: latency 1, the internal SPR row.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Engineering Note: Table 4-4 has no mftb; the class follows mfspr.
   InstrItinData<IIC_SprMFTB,       [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
