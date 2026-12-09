@@ -4831,6 +4831,38 @@ def E_AND2I_rec : VLEForm_I16L<0x19, (outs gprc:$RT),
                                (ins gprc:$RTi, vleu16imm16a:$IMM),
                                "e_and2i. $RT, $IMM", IIC_IntGeneral>,
                   RegConstraint<"$RTi = $RT">;
+// E_OR2IS is the 32-bit VLE instruction e_or2is.
+// VLEPEM lists opcode column 0x7000D000 for e_or2is.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_or2is 0x7000D000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_or2is is the I16L form 0x7000D000 with XO 0x1A in bits 16:20 and RD in bits
 // 6:10. UI bits 0:4 go in 11:15 and bits 5:15 in 21:31.
 // Reference Part Number: e200z3coreRM
