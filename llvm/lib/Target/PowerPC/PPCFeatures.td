@@ -831,11 +831,40 @@ def FeatureDecoratedStorage : SubtargetFeature<"decorated-storage",
                          "HasDecoratedStorage", "true",
                          "Enable the decorated storage instructions",
                          [FeatureBookE]>;
-// The cache-bypass decorated loads and stores l[bhw]dcbx and st[bhw]dcbx act File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// as cache-inhibited whatever the storage attributes. No e200 core reference File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// manual and not AN4802 describes them. The e200z4251n3, e200z4201n3 and File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// e200z7260n3 set this. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// This flag turns on the cache-bypass decorated loads and stores.
+// A full-text search of EREF found the decorated category and did not find those bypass mnemonics.
+// The flag implies FeatureDecoratedStorage. The bypass forms stay source-missing.
+//
+// Requirements:
+//   SRS005
+//
+// References:
+//   Freescale:
+//   e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//   EREF_RM, Rev. 0, 09/2011
+//   Section 4.6.1.2.9, printed p. 4-35
+//   PDF p. 243
+//   Decorated loads are described. lbdcbx is not on this page.
+//
+// Applicability:
+//   Extension: cache-bypass decorated storage
+//   Core: not named on the opened page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   EREF was searched for cache bypass and lbdcbx. Neither string was found.
+//   SRG-014 records that gap.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureDecoratedCacheBypass : SubtargetFeature<"decorated-cache-bypass",
                          "HasDecoratedCacheBypass", "true",
                          "Enable the cache-bypass decorated loads and stores",
