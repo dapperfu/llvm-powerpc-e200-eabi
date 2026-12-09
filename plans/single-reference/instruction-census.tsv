@@ -95,7 +95,7 @@ E_LWZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2950	e_lwz	VLE	implemented and veri
 E_LHZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2989	e_lhz	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_STB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3030	e_stb	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_STW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3069	e_stw	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
-E_STH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1148		VLE		not yet read
+E_STH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3108	e_sth	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_LBZU	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1162		VLE		not yet read
 E_LHZU	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1171		VLE		not yet read
 E_LWZU	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1180		VLE		not yet read
