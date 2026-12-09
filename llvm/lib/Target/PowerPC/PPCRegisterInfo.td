@@ -3019,6 +3019,7 @@ def F4RC : PPCRegisterClass<[f32], 32, (add F8RC)>;
 // Applicability: File: none. No architecture PDF defines this object.
 //   Compiler class. Not an e200 register class. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
