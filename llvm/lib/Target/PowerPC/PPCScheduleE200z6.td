@@ -65,6 +65,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
   InstrItinData<IIC_IntSimple,     [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
+  // addc, adde, andi., cntlzw, rlwinm, slw, srw, and similar ops: latency 1, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, pages 7-33 to 7-36 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
   InstrItinData<IIC_IntGeneral,    [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_IntCompare,    [InstrStage<1, [E200Z6_EU]>],
