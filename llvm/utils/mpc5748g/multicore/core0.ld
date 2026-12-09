@@ -944,6 +944,57 @@ MEMORY
      *   Review: AI-assisted reference check only. Independent human
      *   review is outstanding.
      */
+    /* m_text LENGTH is 0x1C0000. Table 2 prints seven 256 KB
+     * blocks from 0x01000000 through 0x011BFFFF, and Table 3-1
+     * sizes all large flash as 5632 KB. No row prints 0x1C0000.
+     * The length was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+     *     Document: MPC5748G
+     *     Revision: Rev. 6
+     *     Date: 11/2018
+     *     Section: Table 2 NVM Memory Map 1
+     *     Page: 7
+     *     PDF Page: 7
+     *     Blocks 0 through 6 are each 256 KB and end at
+     *     0x011BFFFF. The next row starts at 0x011C0000.
+     *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+     *     Document: MPC5748G Reference Manual
+     *     Revision: Rev. 7.1
+     *     Date: 01/2019
+     *     Section: Table 3-1 System memory map
+     *     Page: 125
+     *     PDF Page: 125
+     *     Large flash is 5632 KB, through 0x0157FFFF.
+     *
+     * Applicability:
+     *   Chip: MPC5748G
+     *   Silicon: unavailable
+     *   Core: The flash rows do not name a core.
+     *   Restrictions: The length stays 0x1C0000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_PARTIAL
+     *
+     * Verification:
+     *   The length was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     m_text : ORIGIN = 0x01000000, LENGTH = 0x1C0000
     m_data : ORIGIN = 0x40000000, LENGTH = 0x3F000
     m_shared : ORIGIN = 0x4003F000, LENGTH = 0x1000
