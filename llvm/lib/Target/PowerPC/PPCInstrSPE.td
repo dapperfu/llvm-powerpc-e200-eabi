@@ -6924,6 +6924,38 @@ def EVMHOUMI       : EVXForm_1<1036, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 // Reference Location: Section 7.7.3, Table 7-13, page 7-212
 // Reference Revision: Rev. 0, 10/2009
 let Defs = [SPEACC] in
+// EVMHOUMIA is the SPE instruction evmhoumia.
+// SPEPEM Table B-1 lists extended opcode 1068 for evmhoumia.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 324
+//     evmhoumia extended opcode 1068
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evmhoumia.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 324 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVMHOUMIA      : EVXForm_1<1068, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhoumia $RT, $RA, $RB", IIC_VecComplex, []>;
 // evmhoumiaaw is primary opcode 4 with extended opcode 0x50C in bits 21-31.
