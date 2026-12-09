@@ -793,6 +793,55 @@ class PPC970_Unit_BRU      { bits<3> PPC970_Unit = 7;   }
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
 class XFormMemOp { bits<1> XFormMemOp = 1; }
+// SExt32To64 sets TSFlags bit 8. It records that the instruction result is
+// sign-extended from 32 to 64 bits, for 64-bit code generation.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//   Does not independently define processor behavior.
+//
+// References:
+//   NXP/Freescale:
+//     EREF 2.0, Rev. 0, 09/2011, document EREF_RM (Freescale Semiconductor).
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     PDF p. 319, printed p. 5-5. Table 5-2 (continued): SH (16-20), SIMM
+//     (16-31), sprn (16-20 || 11-15), TO (6-10), UIMM (16-31), WC (9-10) and
+//     XO; section 5.3 says operation is described for 64-bit implementations
+//     and a 32-bit implementation uses the low-order 32 bits.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=319
+//     Section 5.3 on this page describes instruction operation for 64-bit
+//     implementations and says 32-bit implementations use the low-order 32
+//     bits. It does not define this LLVM flag.
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics).
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     PDF p. 336, printed p. 336. Table 196, Instruction field descriptions:
+//     OPCD (0-5) primary opcode field; rA (11-15), rB (16-20), Rc (31), RS
+//     (6-10), rD (6-10), SH, SIMM, SPRN, TO, UIMM and XO with their bit
+//     positions.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=336
+//     The page lists instruction fields and starts section 7.3. It does not
+//     define this LLVM flag or 64-bit extension behavior.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 filename.
+//
+// Applicability:
+//   64-bit PowerPC code generation. e200 cores are 32-bit (SRS012), so the flag
+//   has no effect on e200 code.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//   No test names SExt32To64. Verification gap.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 class SExt32To64 { bits<1> SExt32To64 = 1; }
 class ZExt32To64 { bits<1> ZExt32To64 = 1; }
 class MemriOp      { bits<1> MemriOp = 1;      }
