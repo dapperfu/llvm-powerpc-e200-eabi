@@ -171,7 +171,7 @@ E_CMPWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1928		VLE		not yet read
 E_CMPLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1930		VLE		not yet read
 E_LA	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1934		VLE		not yet read
 CFENCE_VLE	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1959		VLE		not yet read
-BRINC	llvm/lib/Target/PowerPC/PPCInstrSPE.td	139		SPE		not yet read
+BRINC	llvm/lib/Target/PowerPC/PPCInstrSPE.td	171	brinc	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFDABS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	152		SPE		not yet read
 EFDADD	llvm/lib/Target/PowerPC/PPCInstrSPE.td	163		SPE		not yet read
 EFDCFS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	174		SPE		not yet read

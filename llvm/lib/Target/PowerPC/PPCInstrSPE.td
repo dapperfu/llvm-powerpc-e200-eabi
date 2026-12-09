@@ -136,6 +136,38 @@ let DecoderNamespace = "SPE", Predicates = [HasSPE] in {
 // Reference Location: Section 7.7.1, Table 7-11, page 7-207
 // Reference Revision: Rev. 0, 10/2009
 let Predicates = [HasSPE, HasSPEVector] in
+// BRINC is the SPE instruction brinc.
+// SPEPEM Table B-1 lists extended opcode 527 for brinc.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 319
+//     brinc extended opcode 527
+//
+// Applicability:
+//   SPE or embedded floating-point instruction brinc.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 319 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def BRINC          : EVXForm_1<527, (outs gprc:$RT), (ins gprc:$RA, gprc:$RB),
                                "brinc $RT, $RA, $RB", IIC_IntSimple, []>;
 
