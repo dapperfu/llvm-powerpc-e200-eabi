@@ -29,6 +29,11 @@ def E200Z0_IU : FuncUnit; // Integer unit
 // Reference Location: Section 4.2.2, page 4-5 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
 // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
 def E200Z0_LSU : FuncUnit; // Load/store unit
+// The branch unit resolves branches. On the e200z0h it also has a File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
+// single-entry branch target buffer. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
+// Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
+// Reference Location: Section 4.1.3, page 4-4 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
+// Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
 def E200Z0_BU : FuncUnit; // Branch unit
 
 def PPCE200Z0Itineraries : ProcessorItineraries<
