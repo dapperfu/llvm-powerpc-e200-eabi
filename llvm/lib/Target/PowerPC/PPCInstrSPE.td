@@ -7714,6 +7714,38 @@ def EVMWLUSIAAW    : EVXForm_1<1344, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 // Reference Location: Section 7.7.3, Table 7-13, page 7-212
 // Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
+// EVMWLUSIANW is the SPE instruction evmwlusianw.
+// SPEPEM Table B-1 lists extended opcode 1472 for evmwlusianw.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 325
+//     evmwlusianw extended opcode 1472
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evmwlusianw.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 325 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVMWLUSIANW    : EVXForm_1<1472, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmwlusianw $RT, $RA, $RB", IIC_VecComplex, []>;
 // evmwsmf is primary opcode 4 with extended opcode 0x45B in bits 21-31.
