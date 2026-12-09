@@ -8,6 +8,65 @@
 //
 // This file defines classes for handling the YAML representation of ELF.
 //
+// ELFYAML.cpp maps ELF headers, sections, segments, symbols, relocations
+// and notes to and from YAML for yaml2obj and obj2yaml. For EM_PPC it names
+// the VLE segment flag PF_PPC_VLE (ELF_PF bitset) and the VLE section flag
+// SHF_PPC_VLE (ELF_SHF bitset), and takes the 32-bit PowerPC relocation
+// names, VLE types included, from ELFRelocs/PowerPC.def. The flag values
+// come from llvm/BinaryFormat/ELF.h. The rest of the file is upstream LLVM
+// for all ELF machines.
+//
+// Requirements:
+//   SRS143: The inspection utilities SHALL display the headers, sections,
+//   segments, symbols, relocations and APU information of target files,
+//   with the VLE flags and every relocation type of the IRS shown by name.
+//   Carried on the ELF_PF and ELF_SHF bitset functions below.
+//   IRS021 (SHF_PPC_VLE and PF_PPC_VLE = 0x10000000) is related: this file
+//   spells the names; it does not define the values.
+//   N/A - the other functions are upstream LLVM ObjectYAML.
+//
+// References:
+//   NXP/Freescale:
+//     VLEPIM, VLE Extension Programming Interface Manual, Rev. 1, 2/2006.
+//     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf
+//     Section 2.2.2 VLE Identification, PDF p. 19-20, printed p. 2-3, 2-4.
+//     SHF_PPC_VLE is 0x10000000 (section header flag) and PF_PPC_VLE is
+//     0x10000000 (program header flag); either flag marks VLE instructions.
+//     The page does not define YAML, yaml2obj or obj2yaml.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BVLEPIM%5D.pdf#page=19
+//   STMicroelectronics:
+//     UM0438, VLE extension programming interface manual, Rev 1, July 2007.
+//     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+//     Section 2.2.2 VLE identification, PDF p. 14-15, printed p. 14, 15.
+//     Same two definitions and the same text as VLEPIM. The page does not
+//     define YAML, yaml2obj or obj2yaml.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=15
+//   The UM0438 text matches VLEPIM word for word: dual publication, not
+//   independent verification.
+//
+// Applicability:
+//   ELF32 objects with e_machine EM_PPC (e200 VLE cores). PF_PPC_VLE is
+//   named only for EM_PPC. No core or silicon revision is checked here.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   DUAL_PARTIAL - both manuals support the VLE flag names and values; they
+//   do not cover the generic ELF content of this file.
+//
+// Verification:
+//   llvm/test/tools/obj2yaml/ELF/ppc-vle-flags.yaml (Verifies SRS143) and
+//   llvm/test/tools/llvm-readobj/ELF/segment-ppc-vle-flag.test (Verifies
+//   SRS143, IRS021); not run for this comment.
+//
+// Known Gaps:
+//   ELFYAML does not reject a PF_PPC_VLE segment holding non-VLE sections
+//   (an error per VLEPIM p. 20); yaml2obj must be able to describe invalid
+//   files, so this is recorded as an observation, not a discrepancy. The
+//   APUinfo note type has no named ELF_NT case. Errata manuals were not
+//   applied. Independent review has not been performed.
+//
 //===----------------------------------------------------------------------===//
 
 #include "llvm/ObjectYAML/ELFYAML.h"
