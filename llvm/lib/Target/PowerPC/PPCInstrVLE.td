@@ -3195,6 +3195,38 @@ def E_LBZU : VLEForm_D8<0x00, (outs gprc:$RST, ptr_rc_nor0:$ea_result),
 def E_LHZU : VLEForm_D8<0x01, (outs gprc:$RST, ptr_rc_nor0:$ea_result),
                         (ins (vlememd8 $D8, $RA):$addr), "e_lhzu $RST, $addr",
                         IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_result">;
+// E_LWZU is the 32-bit VLE instruction e_lwzu.
+// VLEPEM lists opcode column 0x18000200 for e_lwzu.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 117
+//     e_lwzu 0x18000200
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_lwzu is the D8 form 0x18010200 with XO 0x02 in bits 16:23 and D8 in bits
 // 24:31.
 // Reference Part Number: e200z3coreRM
