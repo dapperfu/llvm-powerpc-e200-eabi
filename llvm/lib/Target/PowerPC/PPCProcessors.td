@@ -719,20 +719,40 @@ def : ProcessorModel<"e200z7260n3", PPCE200Z7260Model,
                    FeatureEFPU2, FeatureSPE2, FeatureGPR64File,
                    FeaturePartwordAtomic, FeatureDNH, FeatureVLESC,
                    FeatureMPU, FeatureDecoratedCacheBypass]>;
-// The e200z759n3 of e200z759n3CRM, Rev. 2 (January 2015),
-// e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf.
-// Chapter 1 (printed pages 23-24, PDF pages
-// 21-22): 32-bit PowerISA 2.06, the VLE category, a 64-bit GPR file, EFPU2,
-// and SPE 1.1. Chapter 6 (printed page 261, PDF page 259) is SPE version 1.1,
-// not SPE 2.1. Register model (printed page 33, PDF page 31): thirty-two
-// 64-bit GPRs; Book E integer instructions use the low 32 bits; no classic
-// FPRs. Chapter 3: ISEL (3.9), msync, enhanced reservations, debug notify
-// halt (3.10.1) and volatile context save/restore (3.14). No other spelling
-// selects this core. This is not the e200z4 family model.
-// HARD STOP on scheduling: no SchedMachineModel is attached. Do not guess
-// latencies or issue width from a different e200z7 derivative.
-// Implements: SRS214
-// Implements: SRS216
+// The e200z759n3 manual describes a dual-issue core with 64-bit GPRs, VLE, and an SPE APU.
+// The model sets those register and VLE flags and does not set FeatureSPE2.
+// NoSchedModel does not record the dual issue, and the other flags were not on this page.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+//     e200z759n3CRM, Rev. 2, January 2015
+//     Section 1.1, printed p. 23
+//     PDF p. 21
+//     Dual-issue PowerISA 2.06 core with 64-bit GPRs, VLE, and SPE
+//
+// Applicability:
+//   Core: e200z759n3.
+//   Schedule: NoSchedModel.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF page 21 was read.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z759n3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
