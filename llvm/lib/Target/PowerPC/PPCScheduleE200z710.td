@@ -25,177 +25,182 @@
 //
 //===----------------------------------------------------------------------===//
 
-// The single integer execution unit. AN4802 lists this core as single issue. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// The single integer execution unit. AN4802 lists this core as single issue.
+// Reference Part Number: AN4802
+// Reference Location: Section 2.1, Table 3, page 4
+// Reference Revision: Rev 0, 10/2013
 def E200Z710_EU  : FuncUnit; // Integer execution unit (single-issue)
-// Load/store unit. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// Load/store unit.
+// Reference Part Number: AN4802
+// Reference Location: Section 2.1, Table 3, page 4
+// Reference Revision: Rev 0, 10/2013
+// FIXME: Authoritative core reference required.
 def E200Z710_LSU : FuncUnit; // Load/store unit
-// Branch control unit. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// Branch control unit.
+// Reference Part Number: AN4802
+// Reference Location: Section 2.1, Table 3, page 4
+// Reference Revision: Rev 0, 10/2013
+// FIXME: Authoritative core reference required.
 def E200Z710_BU  : FuncUnit; // Branch unit
-// Scalar EFPU2 floating-point unit. AN4802 lists scalar floating point. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// Scalar EFPU2 floating-point unit. AN4802 lists scalar floating point.
+// Reference Part Number: AN4802
+// Reference Location: Section 2.1, Table 3, page 4
+// Reference Revision: Rev 0, 10/2013
 def E200Z710_FPU : FuncUnit; // EFPU2 scalar
 
 // Operand cycles are [latency of each result, 1 for each source]: Table 15-3
 // gives one latency per class; the core forwards results.
 def PPCE200Z710Itineraries : ProcessorItineraries<
   [E200Z710_EU, E200Z710_LSU, E200Z710_BU, E200Z710_FPU], [], [
-  // Simple integer operations use latency 1, throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Simple integer operations use latency 1, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntSimple,     [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
-  // Integer add, subtract and logical use latency 1, throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Integer add, subtract and logical use latency 1, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntGeneral,    [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
-  // Integer compare use latency 1, throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Integer compare use latency 1, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntCompare,    [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
-  // Integer rotate use latency 1, throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Integer rotate use latency 1, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntRotate,     [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
-  // Integer shift use latency 1, throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Integer shift use latency 1, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
-  // isel uses latency 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // isel uses latency 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1, 1]>,
-  // CR logical uses latency 1, throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // CR logical uses latency 1, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
-  // e_mcrf uses latency 1, throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // e_mcrf uses latency 1, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
-  // mtcrf, mtocrf and mcrxr use latency 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: The chip tables give mtcr 1 but mtcrf 2. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // mtcrf, mtocrf and mcrxr use latency 1.
+  // FIXME: The chip tables give mtcr 1 but mtcrf 2.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
   // Table 15-3: multiply latency 2/3, throughput 1
-  // Multiply uses result latency 2 (non-saturating), throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Multiply uses result latency 2 (non-saturating), throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntMulHW,      [InstrStage<1, [E200Z710_EU]>],
                                  [2, 1, 1]>,
-  // Multiply uses result latency 2 (non-saturating), throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Multiply uses result latency 2 (non-saturating), throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntMulHWU,     [InstrStage<1, [E200Z710_EU]>],
                                  [2, 1, 1]>,
-  // Multiply uses result latency 2 (non-saturating), throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Multiply uses result latency 2 (non-saturating), throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntMulLI,      [InstrStage<1, [E200Z710_EU]>],
                                  [2, 1, 1]>,
   // Table 15-3: divide 4-15, blocking; use upper bound
-  // Divide takes 4 to 15 cycles and blocks; the stage uses 15. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Divide takes 4 to 15 cycles and blocks; the stage uses 15.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntDivW,       [InstrStage<15, [E200Z710_EU]>],
                                  [15, 1, 1]>,
-  // tw uses latency 4 when the trap is taken. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // tw uses latency 4 when the trap is taken.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z710_EU]>],
                                  [4, 1, 1]>,
-  // Branches use 1, the correct-lookahead case of 6/4/1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Branches use 1, the correct-lookahead case of 6/4/1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z710_BU]>],
                                  [1, 1]>,
   // Table 15-3: loads (non-multiple) latency 3, throughput 1
-  // Loads use latency 3, throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Loads use latency 3, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1]>,
-  // Algebraic halfword loads use latency 3. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Algebraic halfword loads use latency 3.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1]>,
-  // Load and reserve uses latency 3. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Load and reserve uses latency 3.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1]>,
-  // Loads with update use latency 3; the update uses 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Loads with update use latency 3; the update uses 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1, 1]>,
-  // Indexed loads with update use latency 3. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Indexed loads with update use latency 3.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1, 1]>,
+  // lhau uses latency 3; the update uses 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLHAU,      [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStLHAUX,     [InstrStage<1, [E200Z710_LSU]>],
