@@ -283,6 +283,10 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
+  // mfmsr takes 1 cycle with a throughput of 1. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 4.7, Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_SprMFMSR,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z0_IU]>],
