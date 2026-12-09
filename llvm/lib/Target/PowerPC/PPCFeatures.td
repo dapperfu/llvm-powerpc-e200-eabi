@@ -639,18 +639,41 @@ def FeatureE500      : SubtargetFeature<"e500", "IsE500", "true",
 def FeatureVLE       : SubtargetFeature<"vle", "HasVLE", "true",
                          "Enable Variable-Length Encoding (VLE) instructions",
                          [FeatureBookE]>;
-// The Volatile Context Save/Restore category: the VLE e_lmv* and e_stmv* File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// instructions that save and restore r0, r3-r12, CR, LR, CTR, XER and the File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// save/restore register pairs on interrupt entry. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// Reference Location: Section 3.15, Table 3-4, page 3-16 (e200z446n3) File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// Reference Part Number: e200z759n3CRM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// Reference Location: Section 3.14, page 79 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// Reference Revision: Rev. 2, January 2015 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// Reference Location: Section 3.14, page 3-16 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
-// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 108; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 77; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 109
+// This flag turns on the volatile context save and restore instructions.
+// e200z4RM section 3.15 says the e200 implements that embedded category to save and restore context quickly.
+// The opened page was not checked against every e_lmv and e_stmv encoding.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//   e200z4RM, Rev. 0, 10/2009
+//   Section 3.15, printed p. 3-16
+//   PDF p. 108
+//   Volatile Context Save/Restore
+//
+// Applicability:
+//   Extension: volatile context save and restore
+//   Core: e200z4RM supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF page 108 was read.
+//   This header commit did not run llvm-lit.
+//   The e200z759 and e200z760 citations in the old comment were not re-opened.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureVolatileContext : SubtargetFeature<"volatile-context",
                                "HasVolatileContext", "true",
                                "Enable the VLE volatile context save and "
