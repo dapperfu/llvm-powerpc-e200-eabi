@@ -10126,6 +10126,38 @@ def EVFSNMSUB      : EVXForm_1<651, (outs sperc:$RT),
 // Implements: SRS022
 let DecoderNamespace = "SPE", Predicates = [HasSPE, HasEFPU2] in {
 let isCommutable = 1 in {
+// EFSMAX is the scalar embedded floating-point instruction efsmax.
+// e200z4RM Table 6-17 lists extended opcode 688 for efsmax.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Table 6-17
+//     PDF p. 320
+//     efsmax extended opcode 688
+//
+// Applicability:
+//   Scalar single-precision EFPU instruction efsmax. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table 6-17 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efsmax is primary opcode 4 with extended opcode 0x2B0 in bits 21-31.
 // e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the same encoding.
 // Reference Part Number: e200z4RM
