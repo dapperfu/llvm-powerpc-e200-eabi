@@ -6879,6 +6879,38 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def EVMHOSSIANW    : EVXForm_1<1413, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhossianw $RT, $RA, $RB", IIC_VecComplex, []>;
+// EVMHOUMI is the SPE instruction evmhoumi.
+// SPEPEM Table B-1 lists extended opcode 1036 for evmhoumi.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 324
+//     evmhoumi extended opcode 1036
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evmhoumi.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 324 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evmhoumi is primary opcode 4 with extended opcode 0x40C in bits 21-31.
 // e200z759n3CRM Table 6-10 gives the same encoding.
 // Reference Part Number: e200z4RM
