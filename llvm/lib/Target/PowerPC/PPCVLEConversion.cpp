@@ -388,7 +388,59 @@ static bool isVLECRField(Register Reg) {
   return PPC::VLECRRCRegClass.contains(Reg);
 }
 
-/// Return true if \p Reg is a CR bit that the BI32 field can name.
+/// Returns true if \p Reg is a CR bit that the BI32 field of e_bc can name:
+/// one of the 16 bits of CR0-CR3 (the VLECRBITRC register class). Branches
+/// on bits of CR4-CR7 are left unconverted, and the asm printer rejects them.
+///
+/// Requirements:
+///   MISSING - No requirement names this helper. It supports SRS063
+///   (conditional branches on any CR bit VLE branch instructions can test)
+///   through PPCVLEConversion::convert; no Implements link.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     2.3.1.1 Condition Register, printed p. 2-5, PDF p. 25: some compares
+///     and all branches are limited to CR0-CR3.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=25
+///     2.3.2 Branch Instructions, printed p. 2-7, PDF p. 27: BI32 may name
+///     CR[32-47] (CR0-CR3); BI16 only CR[32-35].
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=27
+///     e_cmpi, printed p. 3-21, PDF p. 53: only CR0-CR3 for crD32.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=53
+///     Table A-1 Instruction Fields, printed p. A-2, PDF p. 110: BF32 is
+///     bits 9:10, BI32 bits 12:15.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=110
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007 (STMicroelectronics).
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Section 3 Instruction set, printed p. 20, PDF p. 20: 32-bit VLE
+///     instructions are limited to addressing CR0-CR3.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
+///     A.4 Branch simplified mnemonics, printed p. 26, PDF p. 26: BI32 values
+///     0-15 are valid; BI32 tests CR0-CR3, BI16 only CR0.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=26
+///
+/// Applicability:
+///   VLE code on every VLE subtarget. Applies to the 32-bit forms only; the
+///   16-bit forms (BI16, se_cmp*) reach CR0 alone, which is a subset.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_MATCH
+///   VLEPEM and UM0438 both limit the 32-bit BF32/BI32 fields to CR0-CR3.
+///   Same-lineage publications; dual publication, not independent.
+///
+/// Verification:
+///   Comment-only check. Verification gap: no test was run in this session.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Architectural specification traceability; register operand range.
+///   Review: Independent review not performed.
 static bool isVLECRBit(Register Reg) {
   return PPC::VLECRBITRCRegClass.contains(Reg);
 }
