@@ -745,6 +745,12 @@ let hasSideEffects = 0 in {
 // FIXME: Authoritative core reference required.
 def SE_LBZ : VLEForm_SD4_load<0x8, vlememsd4b, "se_lbz $RZ, $addr",
                               IIC_LdStLoad>;
+// se_stb is the SD4 form 0x9000 with SD4 in bits 4:7, RZ in bits 8:11 and RX in
+// bits 12:15. SD4 counts bytes.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def SE_STB : VLEForm_SD4_store<0x9, vlememsd4b, "se_stb $RZ, $addr",
                                IIC_LdStStore>;
 def SE_LHZ : VLEForm_SD4_load<0xA, vlememsd4h, "se_lhz $RZ, $addr",
