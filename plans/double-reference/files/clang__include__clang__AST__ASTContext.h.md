@@ -9,7 +9,7 @@ The inventory scan stopped at these two; the array forms `operator new[]` / `ope
 
 ## Progress cursor
 
-Last committed unit: none (note created before the first header commit).
+Last committed unit: 2 of 2, `delete` (commit f4532d0f8b31). Unit 1 `new`: commit 5998e504fbe7. File complete.
 
 ## Requirements found
 
@@ -40,4 +40,15 @@ None. The default 8 in the comment `/* = 8 */` is a host allocator alignment and
 
 ## Checker results
 
-(filled in at the checkpoint)
+`python3 plans/tools/double_reference_check.py --comment-only clang/include/clang/AST/ASTContext.h`, run before each unit commit (5998e504fbe7, f4532d0f8b31), real output both times:
+
+```
+A reference path that exists is not technical validation of the cited page.
+comment tokens unchanged; added and removed lines are // comments
+```
+
+Exit status 0. llvm-tblgen: not applicable (C++ header).
+
+## Assessment counts
+
+N/A: 2. MATCH / IMPLEMENTATION_DERIVED / DISCREPANCY: 0.
