@@ -428,6 +428,10 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
 
 // Implements: SRS233
 def PPCE200Z710Model : SchedMachineModel {
+  // Single issue.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
   let IssueWidth = 1;        // 15.1 / AN4802 Table 3 Single Issue
   let LoadLatency = 3;       // Table 15-3 loads (non-multiple)
   let MispredictPenalty = 6; // Table 15-3 worst-case mispredicted branch
