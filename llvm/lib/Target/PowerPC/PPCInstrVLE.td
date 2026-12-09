@@ -225,6 +225,11 @@ let Uses = [CTR] in
 def SE_BCTR : VLEForm_C<0x0006, "se_bctr", IIC_BrB>;
 }
 let isCall = 1, hasSideEffects = 0, Defs = [LR] in {
+// se_blrl is se_blr with LK (bit 15) set, so it is the C-form word 0x0005. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list) File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
 let Uses = [LR, RM] in
 def SE_BLRL : VLEForm_C<0x0005, "se_blrl", IIC_BrB>;
 let Uses = [CTR, RM] in
