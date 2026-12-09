@@ -5022,6 +5022,7 @@ def ptr_rc_idx_by_hwmode : RegClassByHwMode<[PPC32, PPC64],
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM address operand. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
