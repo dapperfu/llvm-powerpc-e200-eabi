@@ -3735,6 +3735,38 @@ def E_ADDIC : VLEForm_SCI8<0x12, (outs gprc:$RST),
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let Defs = [CARRY, CR0] in
+// E_ADDIC_rec is the record form of e_addic.
+// PDF p. 116 prints 0x18009000 for e_addic and marks the mnemonic with a record-form bracket.
+// This definition sets the record bit. The opened cell does not print that bit as 1.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//   VLEPEM, Rev. 0, 07/2007
+//   Instruction set table
+//   PDF p. 116
+//   e_addic record form
+//
+// Applicability:
+//   VLE record form of an instruction whose Rc=0 word is already checked.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The opcode column on PDF p. 116 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_ADDIC_rec : VLEForm_SCI8<0x13, (outs gprc:$RST),
                                (ins gprc:$RA, vlesci8:$SCI8),
                                "e_addic. $RST, $RA, $SCI8", IIC_IntGeneral>;
