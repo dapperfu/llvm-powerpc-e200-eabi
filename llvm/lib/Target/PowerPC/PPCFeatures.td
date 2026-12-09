@@ -794,12 +794,39 @@ def FeatureMPU       : SubtargetFeature<"mpu", "HasMPU", "true",
                          "Enable the e200 core MPU instructions mpure, mpuwe "
                          "and mpusync",
                          [FeatureBookE]>;
-// The Decorated Storage category: loads and stores that send a decoration in File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// rA with the address in rB to the memory controller, and the notify dsn. No File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// e200 core reference manual and not AN4802 describes it. The e200z4251n3, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// e200z4201n3 and e200z7260n3 get it through FeatureDecoratedCacheBypass. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Implements: SRS005
+// This flag turns on decorated loads and stores and implies Book E.
+// EREF says rA carries the decoration, rB carries the address, and dsn is the notify form.
+// The flag is also implied by FeatureDecoratedCacheBypass.
+//
+// Requirements:
+//   SRS005
+//
+// References:
+//   Freescale:
+//   e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//   EREF_RM, Rev. 0, 09/2011
+//   Section 4.6.1.2.9, printed p. 4-35
+//   PDF p. 243
+//   Decorated Load and Store Instructions
+//
+// Applicability:
+//   Extension: Decorated Storage
+//   Core: EREF supports the e200 core family. Exact models are not named on this page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   PDF page 243 was read.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureDecoratedStorage : SubtargetFeature<"decorated-storage",
                          "HasDecoratedStorage", "true",
                          "Enable the decorated storage instructions",
