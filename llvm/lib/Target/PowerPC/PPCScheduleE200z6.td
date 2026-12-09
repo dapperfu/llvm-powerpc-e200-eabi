@@ -144,6 +144,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
                                  [3, 1, 1]>,
   // Table 7-1 and table 7-7: integer divide 6-16, blocking. The high end
   // is the stage length.
+  // divw and divwu take 6 to 16 cycles and block the integer unit. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
+  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
+  // Engineering Note: One itinerary holds one value, so the stage uses the File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
+  // 16-cycle worst case. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
   InstrItinData<IIC_IntDivW,       [InstrStage<16, [E200Z6_EU]>],
                                  [16, 1, 1]>,
   InstrItinData<IIC_IntDivD,       [InstrStage<16, [E200Z6_EU]>],
