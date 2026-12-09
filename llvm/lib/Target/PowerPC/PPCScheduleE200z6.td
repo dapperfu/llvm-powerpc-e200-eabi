@@ -402,6 +402,12 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_FPCompare,     [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1]>,
+  // efsmadd, efsmsub, efsnmadd, and efsnmsub: latency 3, throughput 1.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7.1.5, Table 7-6, page 7-32
+  // Engineering Note: Table 7-6 has no row for them; the scalar latency is
+  // assumed.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPFused,       [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_FPDivS,        [InstrStage<12, [E200Z6_FPU]>],
