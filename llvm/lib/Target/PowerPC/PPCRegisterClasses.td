@@ -437,6 +437,47 @@ multiclass PPCRegOperand<string predicate, string operandName = ""> {
 
   // Define the RegisterOperand with custom name if provided,
   // otherwise use lowercase of NAME.
+  // Defines the RegisterOperand for class NAME, named operandName when
+  // given and lower-case NAME otherwise (gprc, sperc, crbitrc, fpairrc).
+  // Its ParserMatchClass is PPCReg<NAME>AsmOperand. Instruction
+  // definitions use these operands for the rA, rB, rD and rS fields.
+  //
+  // Requirements:
+  //   N/A - Internal LLVM implementation detail.
+  //   Does not independently define processor behavior.
+  //
+  // References:
+  //   NXP/Freescale: EREF 2.0, Rev. 0, 09/2011, Freescale Semiconductor
+  //     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+  //     Section 5.2 Instruction Fields, Table 5-2, page 5-4, PDF p. 318
+  //     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=318
+  //   STMicroelectronics: RM0004, DocID13694 Rev 2, May 2015
+  //     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+  //     Section 7.2 Instruction fields, Table 196, page 336, PDF p. 336
+  //     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=336
+  //   Neither page defines LLVM RegisterOperand or AsmOperandClass
+  //   records. They define the GPR fields (rA, rB, rD, rS) that
+  //   instruction operands name.
+  //   SSS 2.1 has not admitted RM0004 (execution plan, Conflicts).
+  //
+  // Applicability:
+  //   LLVM PowerPC TableGen, every subtarget.
+  //
+  // Errata:
+  //   N/A
+  //
+  // Reference Assessment:
+  //   IMPLEMENTATION_DERIVED - The behavior comes from LLVM TableGen,
+  //   not from either manual.
+  //
+  // Verification:
+  //   No test names this record. MC tests parse operands through it. Not
+  //   run in this commit. Verification gap.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Configuration management of an LLVM implementation detail.
+  //   Review: Independent review not performed.
   def !if(!eq(operandName, ""), !tolower(NAME), operandName)
     : RegisterOperand<!cast<RegisterClass>(NAME)> {
     let ParserMatchClass = !cast<AsmOperandClass>("PPCReg"#NAME#"AsmOperand");
