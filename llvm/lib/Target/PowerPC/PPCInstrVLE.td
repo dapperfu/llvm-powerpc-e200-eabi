@@ -2839,6 +2839,38 @@ def E_BL : VLEForm_BD24<1, (outs), (ins vlebrtarget24:$BD24), "e_bl $BD24">;
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let Defs = [LR, CTR], Uses = [CTR, RM] in
+// E_BCL is the VLE instruction e_bcl.
+// PDF p. 45 shows e_bcl as BD15 with LK = 1 and bits 0:9 as 0111101000.
+// VLEForm_BD15 with lk = 1 uses those bits. BO32, BI32, and BD15 are operand fields.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//   VLEPEM, Rev. 0, 07/2007
+//   Instruction diagram
+//   PDF p. 45
+//   e_bcl LK = 1
+//
+// Applicability:
+//   VLE BD15 form. Core availability is not on this page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 45 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_BCL : VLEForm_BD15<1, (outs),
                          (ins u2imm:$BO32, vlecrbitrc:$BI32,
                               vlebrtarget15:$BD15),
