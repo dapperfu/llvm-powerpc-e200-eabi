@@ -435,6 +435,56 @@ __SRAM_SIZE = 0x3F000;
  *   review is outstanding.
  */
 __SHARED_BASE = 0x4003F000;
+/* __SHARED_SIZE is 0x1000. Table 4 and Table 3-1 do not
+ * print a 4 KB shared slice. The assignment was not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 4 RAM Memory Map
+ *     Page: 8
+ *     PDF Page: 8
+ *     The printed RAM rows are 8 KB, 56 KB, 64 KB, 128 KB,
+ *     and 256 KB. None is 4 KB.
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: Table 3-1 System memory map
+ *     Page: 125
+ *     PDF Page: 125
+ *     System RAM is one 768 KB row. It does not print a 4 KB
+ *     shared size.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: The RAM rows do not name a core.
+ *   Restrictions: The symbol stays 0x1000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 __SHARED_SIZE = 0x1000;
 
 MEMORY
