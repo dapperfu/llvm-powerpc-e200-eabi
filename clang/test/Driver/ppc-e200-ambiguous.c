@@ -122,7 +122,70 @@
 // M5777: note: microcontroller 'mpc5777m' contains multiple programmable CPU architectures
 // M5777: note: supported production cores: e200z710n3 (application), e200z425Bn3
 
-// Preproduction MPC5777M rev 1.0 is out of scope (AN4802 Table 2 footnote).
+// This driver test rejects e200z720n3, and the diagnostic says
+// preproduction MPC5777M revision 1.0 is out of scope. AN4802 Table 2
+// marks the MPC5777M revision 1 row with footnote 3, which says that
+// revision is not intended for production, and Table 3 prints
+// revision 1.0 Core 0/1 as e200z720n3. MPC5777MRM Appendix A records
+// that the core name e200z720n3 was changed to e200z710n3, and these
+// pages do not name a silicon mask.
+// Verifies: SRS234
+//
+// Requirements:
+//   SRS234.
+//
+// References:
+//   NXP:
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777MRM
+//     Revision: Rev. 4, 04/2015, inside the Rev. 4.3, 01/2017 set
+//     Date: 04/2015 on the cited pages; set date 01/2017
+//     Section: Appendix A.1 General changes; A.13
+//     Calibration_and_Debug changes
+//     Page: 4645, 4649
+//     PDF Page: 4701, 4705
+//     A.1 says the name e200z720n3 was added in a core debug
+//     chapter. A.13 says that core name was changed to e200z710n3.
+//     These pages do not say revision 1.0 and do not name a silicon
+//     revision. The cited pages name NXP as the publisher.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: 1.1 Table 2; 2.1 Table 3
+//     Page: 2, 4
+//     PDF Page: 2, 4
+//     The MPC5777M revision cell on Table 2 extracts as 13, and
+//     footnote 3 says this revision is not intended for production.
+//     That row names e200z720n3. Table 3 prints revision 1.0 Core
+//     0/1 as e200z720n3 and revision 2.0 Core 0/1 as e200z710n3.
+//     Revision 1.0 in the table is not a silicon mask. The pages
+//     name Freescale as the publisher. This is a core note beside
+//     MPC5777MRM.
+//
+// Applicability:
+//   Chip: MPC5777M
+//   Silicon: unavailable
+//   Core: e200z720n3
+//   Restrictions: The check lines are unchanged. The lock-step
+//   name e200z719 on the same AN4802 row is not this citation.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5777M mask-set errata file was opened for
+//   this comment.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z720n3 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z720
 // RUN: not %clang -c --target=powerpc-unknown-eabi %s -mcpu=e200z720n3 -o %t.z720.o
