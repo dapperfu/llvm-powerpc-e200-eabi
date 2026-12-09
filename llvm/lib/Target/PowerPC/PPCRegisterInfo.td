@@ -1617,6 +1617,35 @@ foreach Index = 32-63 in {
 let SubRegIndices = [sub_vsx0, sub_vsx1] in {
   // VSR pairs 0 - 15 (corresponding to VSRs 0 - 30 paired with 1 - 31).
   foreach Index = { 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30 } in {
+    // These VSRp registers pair VSX registers 0 through 30 with the next odd register. They are compiler pairs. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Requirements: File: none. No architecture PDF defines this object.
+    //   N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
+    //   Does not independently define processor behavior. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // References: File: none. No architecture PDF defines this object.
+    //   NXP/Freescale: File: none. No architecture PDF defines this object.
+    //     N/A. This object is a TableGen or compiler detail. File: none. No architecture PDF defines this object.
+    //   STMicroelectronics: File: none. No architecture PDF defines this object.
+    //     N/A. RM0004 does not define this TableGen or compiler detail. File: none. No architecture PDF defines this object.
+    //     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Applicability: File: none. No architecture PDF defines this object.
+    //   VSX pairs in LLVM. Not an e200 Book E register. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Errata: File: none. No architecture PDF defines this object.
+    //   N/A File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Reference Assessment: File: none. No architecture PDF defines this object.
+    //   N/A File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Verification: File: none. No architecture PDF defines this object.
+    //   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+    // File: none. No architecture PDF defines this object.
+    // Functional Safety: File: none. No architecture PDF defines this object.
+    //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+    //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
+    //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
     def VSRp#!srl(Index, 1) : VSRPair<!srl(Index, 1), "vsp"#Index,
                                       [!cast<VSRL>("VSL"#Index), !cast<VSRL>("VSL"#!add(Index, 1))]>,
                               DwarfRegNum<[-1, -1]>;
