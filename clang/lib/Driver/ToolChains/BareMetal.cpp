@@ -1744,6 +1744,60 @@ void baremetal::StaticLibTool::ConstructJob(Compilation &C, const JobAction &JA,
                                          Exec, CmdArgs, Inputs, Output));
 }
 
+/// Double Reference: baremetal::Linker::ConstructJob.
+/// Builds the link command: --sysroot, -Bstatic (static-pie adds -pie
+/// --no-dynamic-linker -z text), -m <emulation> (elf32ppc for
+/// powerpc-unknown-eabi), crt0.o, optional crtbegin/crtend and -lgloss
+/// when a GCC tree is present, -L paths, inputs, C++ library, then
+/// --start-group runtime -lc --end-group, and -o.
+///
+/// Requirements:
+///   SRS106 admits this file. This unit takes part in the SRS106 path
+///   (toolchain's own linker and runtime); it carries no Implements tag.
+///
+/// References:
+///   NXP/Freescale:
+///     PPCEABI, PowerPC EABI Version 1.0, 01/10/95 (Freescale
+///     Semiconductor; (c) 1995 Motorola; IBM contact also named).
+///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf
+///     Chapter 3, SVR4 ABI Execution Support, PDF p. 11, printed p. 4:
+///     base EABI conformance has no requirements on dynamic linking, GOT, PLT, or shared objects.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=11
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007, VLE programming interface manual.
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Section 2.2.2, VLE identification, PDF p. 15, printed p. 15:
+///     the linker keeps SHF_PPC_VLE sections in separate output sections.
+///     Closest section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=15
+///
+/// Applicability:
+///   Clang driver on the host for bare-metal triples. The PowerPC EABI
+///   path applies to every e200 core through powerpc-unknown-eabi; the
+///   MPC5744P (e200z4251n3) is the SRS106 target.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   IMPLEMENTATION_DERIVED
+///   -Bstatic with no program interpreter matches the base EABI, which
+///   has no dynamic-linking or shared-object requirements (PPCEABI Ch. 3;
+///   Ch. 5, PDF p. 26, printed p. 19, also read). UM0438 2.2.2 governs
+///   what the linker does with VLE sections, not this command line. The
+///   GCC-tree branch relates to DRD-BAREMETAL-CPP-002.
+///
+/// Verification:
+///   Existing tests: clang/test/Driver/ppc-e200-baremetal.c; clang/test/Driver/baremetal.cpp.
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver detail.
+///   Review: Independent review not performed.
+///
+/// Discrepancies: DRD-BAREMETAL-CPP-002 (see
+///   plans/double-reference/files/clang__lib__Driver__ToolChains__BareMetal.cpp.md).
 void baremetal::Linker::ConstructJob(Compilation &C, const JobAction &JA,
                                      const InputInfo &Output,
                                      const InputInfoList &Inputs,
