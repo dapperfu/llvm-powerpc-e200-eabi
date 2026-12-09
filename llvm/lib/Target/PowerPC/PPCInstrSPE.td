@@ -1638,6 +1638,11 @@ def EVMHOUMIANW    : EVXForm_1<1420, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVMHOUSIAAW    : EVXForm_1<1284, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhousiaaw $RT, $RA, $RB", IIC_VecComplex, []>;
+// evmhousianw is primary opcode 4 with extended opcode 0x584 in bits 21-31.
+// e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-212
+// Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVMHOUSIANW    : EVXForm_1<1412, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhousianw $RT, $RA, $RB", IIC_VecComplex, []>;
