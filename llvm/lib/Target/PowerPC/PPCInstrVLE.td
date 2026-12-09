@@ -6073,4 +6073,30 @@ def : InstAlias<"e_cmplwi $rA, $imm",
 // conditionals test only CR0-CR3 (VLEPEM 2.3.2), so this one uses CR0 where
 // CFENCE uses CR7.
 let Defs = [CR0], Itinerary = IIC_LdStSync in
+// CFENCE_VLE is an LLVM selection construct.
+// Compiler fence expanded after register allocation. It is not a VLE opcode.
+// No architectural opcode is claimed for this definition.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal to instruction selection.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def CFENCE_VLE : PPCPostRAExpPseudo<(outs), (ins gprc:$cr)>;
