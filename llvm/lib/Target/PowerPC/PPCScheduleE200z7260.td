@@ -116,6 +116,11 @@ def PPCE200Z7260Itineraries : ProcessorItineraries<
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z7260_BU]>],
                                  [1, 1]>,
   // Table 13-1: load/store unit, 3-cycle load latency, fully pipelined.
+  // Load/store: latency 3, fully pipelined. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z7260_LSU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z7260_LSU]>],
