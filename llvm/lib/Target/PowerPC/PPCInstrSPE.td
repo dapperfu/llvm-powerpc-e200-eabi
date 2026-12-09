@@ -3251,6 +3251,38 @@ def EVFSCFSF       : EVXForm_2a<659, (outs sperc:$RT), (ins sperc:$RB),
 def EVFSCFSI       : EVXForm_2a<657, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfscfsi $RT, $RB", IIC_VecComplex,
                                 []>;
+// EVFSCFUF is the SPE instruction evfscfuf.
+// SPEPEM Table B-1 lists extended opcode 658 for evfscfuf.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 321
+//     evfscfuf extended opcode 658
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evfscfuf.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evfscfuf is primary opcode 4 with extended opcode 0x292 in bits 21-31. Bits
 // 11-15 must be 0. e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the
 // same encoding.
