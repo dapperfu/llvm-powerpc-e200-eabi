@@ -1580,6 +1580,11 @@ defm E_CREQV : VLECRLogical<289, "e_creqv">;
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 defm E_CRORC : VLECRLogical<417, "e_crorc">;
+// e_cror is the XL form 0x7C000382: primary opcode 31, extended opcode 449.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 defm E_CROR : VLECRLogical<449, "e_cror">;
 }
 
