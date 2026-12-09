@@ -641,6 +641,55 @@ MEMORY
      *   Review: AI-assisted reference check only. Independent human
      *   review is outstanding.
      */
+    /* cpu2_reset_vec LENGTH is 0x4. The block containing
+     * 0x00FA0004 is 16 KB, and no opened page prints a length
+     * of 4 at that address. The length was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+     *     Document: MPC5748G Reference Manual
+     *     Revision: Rev. 7.1
+     *     Date: 01/2019
+     *     Section: Table 3-2 NVM memory map
+     *     Page: 126
+     *     PDF Page: 126
+     *     The block size at 0x00FA0000 is 16 KB.
+     *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+     *     Document: MPC5748G
+     *     Revision: Rev. 6
+     *     Date: 11/2018
+     *     Section: Table 3 NVM Memory Map 2
+     *     Page: 8
+     *     PDF Page: 8
+     *     The same row is 16 KB. It does not print 0x4.
+     *
+     * Applicability:
+     *   Chip: MPC5748G
+     *   Silicon: unavailable
+     *   Core: The flash row does not name CPU2.
+     *   Restrictions: The length stays 0x4.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_PARTIAL
+     *
+     * Verification:
+     *   The length was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     cpu2_reset_vec : ORIGIN = 0x00FA0004, LENGTH = 0x4
     cpu0_reset_vec : ORIGIN = 0x00FA0010, LENGTH = 0x4
     cpu1_reset_vec : ORIGIN = 0x00FA0014, LENGTH = 0x4
