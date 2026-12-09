@@ -425,7 +425,7 @@ SPESTW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2250		SPE		not yet read
 SPESTWX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2259		SPE		not yet read
 EFSMADD	llvm/lib/Target/PowerPC/PPCInstrSPE.td	9955	efsmadd	SPE	implemented and verified	e200z4RM Table 6-17 PDF p. 320 matches the extended opcode.
 EFSMSUB	llvm/lib/Target/PowerPC/PPCInstrSPE.td	9996	efsmsub	SPE	implemented and verified	e200z4RM Table 6-17 PDF p. 320 matches the extended opcode.
-EFSNMADD	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2293		SPE		not yet read
+EFSNMADD	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10037	efsnmadd	SPE	implemented and verified	e200z4RM Table 6-17 PDF p. 320 matches the extended opcode.
 EFSNMSUB	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2302		SPE		not yet read
 EVFSMADD	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2312		SPE		not yet read
 EVFSMSUB	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2321		SPE		not yet read
