@@ -56,6 +56,10 @@ def E200Z7260_LSU : FuncUnit;
 // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
 // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
 def E200Z7260_BU  : FuncUnit;
+// SPE2 vector unit. AN4802 lists SPE2 for this core. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+// Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
 def E200Z7260_SPE : FuncUnit;
 
 def PPCE200Z7260Itineraries : ProcessorItineraries<
