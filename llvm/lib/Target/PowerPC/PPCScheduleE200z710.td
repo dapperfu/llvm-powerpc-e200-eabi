@@ -338,6 +338,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMTMSR,      [InstrStage<6, [E200Z710_EU]>],
                                  [6, 1]>,
+  // se_isync uses latency 6 plus sync time.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprISYNC,      [InstrStage<6, [E200Z710_EU]>],
                                  [6]>,
   InstrItinData<IIC_SprRFI,        [InstrStage<6, [E200Z710_BU]>],
