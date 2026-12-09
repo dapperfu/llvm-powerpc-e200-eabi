@@ -79,6 +79,9 @@ def LBDX : XForm_1<31, 515, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
 // FIXME: Authoritative core reference required.
 def LHDX : XForm_1<31, 547, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                    "lhdx $RST, $RA, $RB", IIC_LdStLoad, []>;
+// lwdx loads a word from address (rB) into rT and sends the decoration in rA
+// with the access (31/579).
+// FIXME: Authoritative core reference required.
 def LWDX : XForm_1<31, 579, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                    "lwdx $RST, $RA, $RB", IIC_LdStLoad, []>;
 }
