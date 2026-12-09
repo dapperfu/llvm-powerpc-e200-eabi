@@ -1330,6 +1330,12 @@ def E_SUBFIC_rec : VLEForm_SCI8<0x17, (outs gprc:$RST),
 
 // e_andi[.], e_ori[.], e_xori[.] (VLEPEM ch. 3; Table B-3: 1800C000-1800E000).
 // The logical forms read RS (bits 6:10) and write RA (bits 11:15).
+// e_andi is the SCI8 form 0x1800C000: XO is bits 16:19, Rc is bit 20, and F,
+// SCL and UI8 are bits 21:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_ANDI : VLEForm_SCI8<0x18, (outs gprc:$RA),
                           (ins gprc:$RST, vlesci8:$SCI8),
                           "e_andi $RA, $RST, $SCI8", IIC_IntGeneral>;
