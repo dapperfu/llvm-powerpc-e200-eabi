@@ -633,6 +633,11 @@ def EFSNEG         : EFXForm_2<710, (outs spe4rc:$RT), (ins spe4rc:$RA),
                                "efsneg $RT, $RA", IIC_FPGeneral,
                                [(set f32:$RT, (fneg f32:$RA))]>;
 
+// efssub is primary opcode 4 with extended opcode 0x2C1 in bits 21-31.
+// e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116
+// Reference Revision: Rev. 0, 10/2009
 def EFSSUB         : EFXForm_1<705, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
                                "efssub $RT, $RA, $RB", IIC_FPSGeneral,
                                [(set f32:$RT, (any_fsub f32:$RA, f32:$RB))]>;
