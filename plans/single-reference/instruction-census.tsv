@@ -1,5 +1,5 @@
 record	file	line	asm	instruction_set	disposition	notes
-vlebrtarget8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	48		VLE		not yet read
+vlebrtarget8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	74		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 vlebrtarget15	llvm/lib/Target/PowerPC/PPCInstrVLE.td	49		VLE		not yet read
 vlebrtarget24	llvm/lib/Target/PowerPC/PPCInstrVLE.td	50		VLE		not yet read
 vlepred	llvm/lib/Target/PowerPC/PPCInstrVLE.td	54		VLE		not yet read
