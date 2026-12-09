@@ -1119,8 +1119,39 @@ StringRef normalizeCPUName(StringRef CPUName) {
       .Default(CPUName);
 }
 
-// Implements: SRS213
-// Implements: IRS057
+// This function accepts the cover spelling e200z760n3 as the e200z760 model.
+// e200z760RM says the manual supports e200z760n3. The compiler token is e200z760.
+// Any other spelling, including e200z7, is returned unchanged.
+//
+// Requirements:
+//   SRS213
+//   IRS057
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+//     e200z760RM, Rev. 2, 06/2012
+//     Title page
+//     PDF p. 1
+//     Supports e200z760n3
+//
+// Applicability:
+//   Core token: e200z760. Manual support name: e200z760n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The title page was read.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: CPU-name traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 StringRef exactE200z760Spelling(StringRef CPU) {
   // e200z760RM, Rev. 2, cover (PDF page 1): the manual supports e200z760n3.
   // That cover name and e200z760 are one processor. The comparison is the
