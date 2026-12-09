@@ -2990,6 +2990,38 @@ def E_LHZ : DForm_1<22, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lhz $RST, $addr", IIC_LdStLoad, []>;
 }
 let mayStore = 1 in {
+// E_STB is the 32-bit VLE instruction e_stb.
+// VLEPEM lists opcode column 0x34000000 for e_stb.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_stb 0x34000000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_stb is the D form with primary opcode 13 (0x34000000).
 // Reference Part Number: e200z3coreRM
 // Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
