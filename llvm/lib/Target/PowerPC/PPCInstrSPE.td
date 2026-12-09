@@ -756,6 +756,12 @@ let isCompare = 1 in {
 // Reference Revision: Rev. 0, 10/2009
 def EVCMPEQ        : EVXForm_3<564, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "evcmpeq $crD, $RA, $RB", IIC_VecGeneral, []>;
+// evcmpgts is primary opcode 4 with extended opcode 0x231 in bits 21-31. crfD
+// is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 6-8 gives the same
+// encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-207
+// Reference Revision: Rev. 0, 10/2009
 def EVCMPGTS       : EVXForm_3<561, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "evcmpgts $crD, $RA, $RB", IIC_VecGeneral, []>;
 def EVCMPGTU       : EVXForm_3<560, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
