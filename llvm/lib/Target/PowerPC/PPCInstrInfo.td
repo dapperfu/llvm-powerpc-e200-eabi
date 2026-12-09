@@ -5132,6 +5132,46 @@ def : E200SPRReadAlias<"svr", 1023>;
 //   review is outstanding.
 // Figure 15-1 gives SIR as SPR 992 and Figure 15-3
 // as 962; 992 is used.
+// Figure 15-1 prints SIR as SPR 992. Figure 15-3 prints SIR as
+// SPR 962. The alias stays 992.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+//     Document: MPC5744P Reference Manual
+//     Revision: Rev. 6
+//     Date: 06/2016
+//     Section: Figure 15-1 and Figure 15-3
+//     Page: 367 and 369
+//     PDF Page: 729 and 731
+//     Figure 15-1 prints SIR as SPR 992. Figure 15-3 prints
+//     SIR as SPR 962. The date was read on PDF page 535 of
+//     this file.
+//
+// Applicability:
+//   Chip: MPC5744P
+//   Silicon: unavailable
+//   Core: e200z4251n3, as named on these figures
+//   Restrictions: The alias stays 992.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The alias was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : E200SPRReadAlias<"tir", 446>;
 defm : E200SPRAlias<"npidr", 517>;
 foreach N = 3-4 in
