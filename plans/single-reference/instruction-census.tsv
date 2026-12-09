@@ -122,7 +122,7 @@ E_XORI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1383		VLE		not yet read
 E_CMPI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3937	e_cmpi	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_CMPLI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3976	e_cmpli	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_CMPH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4017	e_cmph	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
-E_CMPHL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1424		VLE		not yet read
+E_CMPHL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4056	e_cmphl	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_RLWIMI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1440		VLE		not yet read
 E_RLWINM	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1451		VLE		not yet read
 E_SLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1462		VLE		not yet read
