@@ -9829,6 +9829,38 @@ def EVSUBFW        : EVXForm_1<516, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVSUBIFW       : EVXForm_1<518, (outs sperc:$RT), (ins u5imm:$RA, sperc:$RB),
                                "evsubifw $RT, $RA, $RB", IIC_VecGeneral, []>;
+// EVXOR is the SPE instruction evxor.
+// SPEPEM Table B-1 lists extended opcode 534 for evxor.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 327
+//     evxor extended opcode 534
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evxor.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 327 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evxor is primary opcode 4 with extended opcode 0x216 in bits 21-31.
 // e200z759n3CRM Table 6-8 gives the same encoding.
 // Reference Part Number: e200z4RM
