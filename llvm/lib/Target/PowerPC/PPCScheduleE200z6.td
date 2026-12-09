@@ -151,6 +151,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // 16-cycle worst case. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
   InstrItinData<IIC_IntDivW,       [InstrStage<16, [E200Z6_EU]>],
                                  [16, 1, 1]>,
+  // No e200z6 instruction uses this doubleword divide class. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
+  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
+  // Engineering Note: Chapter 7 lists no doubleword divide; the entry copies File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
+  // the 16-cycle word divide worst case. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
   InstrItinData<IIC_IntDivD,       [InstrStage<16, [E200Z6_EU]>],
                                  [16, 1, 1]>,
   // Table 7-1: tw/twi latency 4 when the trap is taken.
