@@ -2926,6 +2926,38 @@ def EVCNTLZW       : EVXForm_2<525, (outs sperc:$RT), (ins sperc:$RA),
 def EVDIVWS        : EVXForm_1<1222, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evdivws $RT, $RA, $RB", IIC_VecComplex,
                                []>;
+// EVDIVWU is the SPE instruction evdivwu.
+// SPEPEM Table B-1 lists extended opcode 1223 for evdivwu.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 321
+//     evdivwu extended opcode 1223
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evdivwu.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evdivwu is primary opcode 4 with extended opcode 0x4C7 in bits 21-31.
 // e200z759n3CRM Table 6-10 gives the same encoding.
 // Reference Part Number: e200z4RM
