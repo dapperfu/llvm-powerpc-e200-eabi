@@ -175,6 +175,13 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
                                  [4, 1, 1]>,
   // Table 7-1: branch latency 3, and the branch lookahead makes the common
   // path 1. MispredictPenalty carries the 3.
+  // Branches take 3 cycles, or 1 when the BTB fetches the target early. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
+  // This entry uses 1; MispredictPenalty carries the 3. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
+  // Reference Location: Table 7-1, page 7-23; Section 7.3.3, page 7-13 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
+  // Engineering Note: Correctly predicted taken branches are the common case File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
+  // in loops, which the BTB targets. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
+  // FIXME: rfci, rfdi, and sc also use this class; Table 7-7 gives them 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z6_BU]>],
                                  [1, 1]>,
   // Table 7-1: loads and stores (other than multiple) latency 3, throughput 1.
