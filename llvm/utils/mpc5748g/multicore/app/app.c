@@ -1,6 +1,43 @@
-/**
- * @file app.c
- * @brief Entries for the three cores. Each link keeps only its own main.
+/* The file provides one entry for each of three cores.
+ * Page 111 says this device has three application processor
+ * cores. The manual does not describe these link entries.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: 2.1 Introduction
+ *     Page: 111
+ *     PDF Page: 111
+ *     There are three application processor cores. Table 2-1
+ *     names Core0, Core1, and Core2.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: Table 2-1 names three cores.
+ *   Restrictions: No function was changed.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   No function was changed. This commit did not run a test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
  */
 
 #include "shared.h"
