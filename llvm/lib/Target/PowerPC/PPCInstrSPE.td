@@ -2038,6 +2038,11 @@ def EVSPLATI       : EVXForm_2<553, (outs sperc:$RT), (ins s5imm:$RA),
 // Reference Revision: Rev. 0, 10/2009
 def EVSRWIS        : EVXForm_1<547, (outs sperc:$RT), (ins sperc:$RA, u5imm:$RB),
                                "evsrwis $RT, $RA, $RB", IIC_VecGeneral, []>;
+// evsrwiu is primary opcode 4 with extended opcode 0x222 in bits 21-31. UIMM is
+// in bits 16-20. e200z759n3CRM Table 6-8 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-208
+// Reference Revision: Rev. 0, 10/2009
 def EVSRWIU        : EVXForm_1<546, (outs sperc:$RT), (ins sperc:$RA, u5imm:$RB),
                                "evsrwiu $RT, $RA, $RB", IIC_VecGeneral, []>;
 def EVSRWS         : EVXForm_1<545, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
