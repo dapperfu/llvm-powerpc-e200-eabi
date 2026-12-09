@@ -898,11 +898,38 @@ let hasSideEffects = 0 in {
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_MR : VLEForm_RR<0x01, (outs vlegprc:$RX), (ins vlegprc:$RY),
                        "se_mr $RX, $RY", IIC_IntSimple>;
-// se_mtar is the RR form 0x0200 with RY in bits 8:11 and ARX in bits 12:15.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_MTAR is the VLE instruction se_mtar.
+// VLEPEM lists it as RR with opcode column 0x0200.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 134
+//     se_mtar 0x0200
+//
+// Applicability:
+//   VLE short form RR. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 134 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_MTAR : VLEForm_RR<0x02, (outs vlealtgprc:$RX), (ins vlegprc:$RY),
                          "se_mtar $RX, $RY", IIC_IntSimple>;
 // se_mfar is the RR form 0x0300 with ARY in bits 8:11 and RX in bits 12:15.
