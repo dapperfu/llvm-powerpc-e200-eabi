@@ -88,7 +88,7 @@ E_BCC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2802		VLE	outside qualification sco
 E_CTRL_DEP	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1055		VLE		not yet read
 E_BL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2834	e_bl	VLE	implemented and verified	VLEPEM PDF p. 44 sets LK for e_bl.
 E_BCL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2874	e_bcl	VLE	implemented and verified	VLEPEM PDF p. 45 sets LK for e_bcl.
-E_BCCL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1085		VLE		not yet read
+E_BCCL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2937		VLE	outside qualification scope	Compiler predicate form of e_bcl. It is not a separate opcode.
 E_LBZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2872	e_lbz	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_LHA	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2911	e_lha	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_LWZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2950	e_lwz	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.

@@ -2908,6 +2908,32 @@ def E_BCL : VLEForm_BD15<1, (outs),
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let isCodeGenOnly = 1 in
+// E_BCCL is an LLVM selection construct.
+// Compiler predicate form of e_bcl. It is not a separate opcode.
+// No architectural opcode is claimed for this definition.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal to instruction selection.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_BCCL : VLEForm_BD15_pred<1, (outs),
                                (ins (vlepred $BIBO, $CR):$cond,
                                     vlebrtarget15:$BD15),
