@@ -551,6 +551,45 @@
 // RUN:   | FileCheck %s --check-prefix=Z6VLE
 // Z6VLE: "-target-cpu" "e200z6vle"
 
+// The overview calls the core an e200z7. A later note names
+// the e200z760n3 reference manual. The RUN line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   Freescale Semiconductor:
+//     chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf
+//     Document: MPC5674F Microcontroller Reference Manual
+//     Revision: Rev. 7
+//     Date: not printed on the overview page
+//     Section: device overview, and the IPROT note
+//     Page: 1-1 and 12-16
+//     PDF Page: 48 and 413
+//     The e200z7 core of the MPC5674F. The IPROT note says
+//     protection is described in the e200z760n3 reference manual.
+//
+// Applicability:
+//   Chip: MPC5674F
+//   Silicon: unavailable
+//   Core: e200z7 on the overview. The check expects e200z760.
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5674f %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z760
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5676r %s 2>&1 \
