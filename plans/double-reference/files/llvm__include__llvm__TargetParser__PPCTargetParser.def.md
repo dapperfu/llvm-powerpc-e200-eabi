@@ -4,7 +4,7 @@ Inventory: 1 unit (`unit-inventory.tsv` line 2387, phase 2, kind `file`, symbol 
 
 ## Progress cursor
 
-Last committed unit: none (note created before the header commit).
+Last committed unit: 1 of 1, `PPCTargetParser.def` file unit, commit 2abc54631f03. File complete.
 
 ## References opened
 
@@ -45,4 +45,13 @@ Neither page defines `-mcpu` processor-name strings, the Linux `AT_HWCAP`/`AT_HW
 
 ## Checker results
 
-(filled in at the checkpoint)
+- `python3 plans/tools/double_reference_check.py --comment-only llvm/include/llvm/TargetParser/PPCTargetParser.def` (before 2abc54631f03): `comment tokens unchanged; added and removed lines are // comments`, rc 0.
+- Full mode (`python3 plans/tools/double_reference_check.py`): two findings on this file, `reference path is not in the manifest or the tree: e200_references/blob/7855265.../...pdf`. The checker reads the `e200_references/` substring inside the mandated GitHub link as a path. Checker limitation; every file using the link form will show it. The plain paths in the header resolve.
+- llvm-tblgen: not applicable (C preprocessor `.def`).
+- llvm-lit: not run (no build by decision).
+
+## File checkpoint
+
+- Units: 1; headers with both links: 1; gaps: 0.
+- Assessments: IMPLEMENTATION_DERIVED 1.
+- Discrepancies: DRD-PPCTARGETPARSER-DEF-001 (open).
