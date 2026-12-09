@@ -694,9 +694,67 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
     Builder.defineMacro("__VLE__");
     Builder.defineMacro("__PPCVLE__");
   }
-  // Endianness of these two configurations is not recorded in
-  // e200_references/chips/MPC5748G Research Note.md, so neither endian macro
-  // is defined.
+  // This test clears both endian macros for e200z4204n3, e200z210n3,
+  // and e200z710n3, and the test is unchanged. MPC5748GRM section 58.1
+  // does not state the instruction endianness of the e200z4204n3 or the
+  // e200z210n3, and section 6.4 is endian control for non-core masters.
+  // AN4802 does not mention endianness, and chips/MPC5748G Research
+  // Note.md is a project record, not a manufacturer manual.
+  //
+  // Requirements:
+  //   IRS055, IRS056.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+  //     Document: MPC5748GRM
+  //     Revision: Rev. 7.1
+  //     Date: 01/2019
+  //     Section: 6.4 Endianess control; 58.1 Overview of the
+  //     e200z210n3 and e200z4204n3 cores
+  //     Page: 148, 2867
+  //     PDF Page: 148, 2867
+  //     Section 58.1 names two e200z4204n3 cores and one e200z210n3
+  //     core and does not state their instruction endianness.
+  //     Section 6.4 gives suggested configuration for non-core
+  //     masters. These pages do not name a silicon revision.
+  //     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  //     Document: AN4802
+  //     Revision: Rev 0
+  //     Date: 10/2013
+  //     Section: 2.1 e200zx core execution options, Table 3
+  //     Page: 3, 4
+  //     PDF Page: 3, 4
+  //     The opened AN4802 pages do not mention endianness. The Rev 0
+  //     pages name Freescale as the publisher. chips/MPC5748G
+  //     Research Note.md is in e200_references/chips/ and is not used
+  //     as the reference.
+  //
+  // Applicability:
+  //   Chip: MPC5748G
+  //   Silicon: unavailable
+  //   Core: e200z4204n3 and e200z210n3
+  //   Restrictions: The comparisons are unchanged. The same test also
+  //   names e200z710n3, which is not an MPC5748G core and is not this
+  //   citation.
+  //
+  // Errata:
+  //   UNAVAILABLE. No MPC5748G mask-set errata file was opened
+  //   for this comment.
+  //
+  // Reference Assessment:
+  //   SINGLE_PARTIAL
+  //
+  // Verification:
+  //   clang/test/Preprocessor/ppc-mpc5748g.c checks that
+  //   __BIG_ENDIAN__ is not defined for -target-cpu e200z4204n3.
+  //   This commit did not run that test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   // Implements: IRS055
   // Implements: IRS056
   if (CPU == "e200z4204n3" || CPU == "e200z210n3" || CPU == "e200z710n3") {
