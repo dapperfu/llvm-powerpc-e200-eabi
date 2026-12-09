@@ -456,7 +456,7 @@ EVFSMULE	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11416	evfsmule	SPE	implemented a
 EVFSMULO	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11455	evfsmulo	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
 PPCfmul_contract	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11604		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
 PPCfadd_contract	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11633		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
-PPCfsub_contract	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2548		SPE		not yet read
+PPCfsub_contract	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11662		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
 SELECT_CC_SPE4	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2586		SPE		not yet read
 SELECT_CC_SPE	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2590		SPE		not yet read
 SELECT_SPE4	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2594		SPE		not yet read
