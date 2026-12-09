@@ -2764,6 +2764,38 @@ def EVCMPGTU       : EVXForm_3<560, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVCMPLTS       : EVXForm_3<563, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "evcmplts $crD, $RA, $RB", IIC_VecGeneral, []>;
+// EVCMPLTU is the SPE instruction evcmpltu.
+// SPEPEM Table B-1 lists extended opcode 562 for evcmpltu.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 321
+//     evcmpltu extended opcode 562
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evcmpltu.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evcmpltu is primary opcode 4 with extended opcode 0x232 in bits 21-31. crfD
 // is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 6-8 gives the same
 // encoding.
