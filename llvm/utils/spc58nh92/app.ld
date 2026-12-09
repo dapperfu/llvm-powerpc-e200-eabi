@@ -194,6 +194,65 @@ __SRAM_BASE_ADDR = 0x40000000;
  *   review is outstanding.
  */
 __SRAM_SIZE = 0x80000;
+/* app_entry is 0x01000000. That address is the start of a
+ * 128 KB code flash block on the SPC58xH92 column and in
+ * RM0452 Table 6, where it is block8. Table 127 searches
+ * this address fourth, after 0x00FC0000. The assignment was
+ * not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   STMicroelectronics:
+ *     chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf
+ *     Document: DS12304
+ *     Revision: Rev 5
+ *     Date: June 2021
+ *     Section: Table 74 Code Flash Options FOTA; Table 75 Code Flash Options contiguous
+ *     Page: 133, 135
+ *     PDF Page: 133, 135
+ *     The SPC58xH92 column prints 128 KB from 0x01000000
+ *     through 0x0101FFFF. The column header is SPC58xH92,
+ *     not the orderable SPC58NH92.
+ *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+ *     Document: RM0452
+ *     Revision: Rev 4
+ *     Date: June 2021
+ *     Section: 5.1 Table 6 Flash memory map
+ *     Page: 77
+ *     PDF Page: 77
+ *     0x01000000 through 0x0101FFFF is 128 KB Code Flash
+ *     block8. This page names SPC58xHx.
+ *     Section: 8.3.12 Table 127 SSCM boot record search
+ *     Page: 312
+ *     PDF Page: 312
+ *     Search order 4 is 0x01000000, Flash 128 KB Code Block 0.
+ *
+ * Applicability:
+ *   Chip: SPC58xH92 column in DS12304. RM0452 describes
+ *   SPC58xHx.
+ *   Silicon: unavailable
+ *   Core: e200z4256n3 is the application core named above.
+ *   Restrictions: The symbol stays 0x01000000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_VERIFIED
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 app_entry = 0x01000000;
 
 MEMORY
