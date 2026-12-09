@@ -777,6 +777,12 @@ def SE_STH : VLEForm_SD4_store<0xB, vlememsd4h, "se_sth $RZ, $addr",
 // FIXME: Authoritative core reference required.
 def SE_LWZ : VLEForm_SD4_load<0xC, vlememsd4w, "se_lwz $RZ, $addr",
                               IIC_LdStLoad>;
+// se_stw is the SD4 form 0xD000 with SD4 in bits 4:7, RZ in bits 8:11 and RX in
+// bits 12:15. SD4 counts words.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def SE_STW : VLEForm_SD4_store<0xD, vlememsd4w, "se_stw $RZ, $addr",
                                IIC_LdStStore>;
 }
