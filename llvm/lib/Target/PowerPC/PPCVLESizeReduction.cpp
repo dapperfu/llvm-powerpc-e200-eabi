@@ -348,6 +348,60 @@ static bool isRX(const MachineOperand &MO) {
 
 /// The UI5 operand of se_bclri, se_bgeni, se_bseti and se_btsti numbers bits
 /// from the most significant end (VLEPEM ch. 3).
+/// Double Reference: converts a 32-bit value with exactly one bit set into the
+/// UI5 bit number of se_bclri, se_bgeni, se_bseti and se_btsti: 31 -
+/// log2(SingleBit), so 0x80000000 gives 0 and 0x00000001 gives 31. The UI5
+/// number counts from the most significant bit of the low word (b = a zeros ||
+/// 1 || 31-a zeros). Callers pass only powers of two; bitNumber(0) is not
+/// meaningful and is never called.
+///
+/// Requirements:
+///   MISSING - No SRS requirement names the UI5 bit numbering. It is part of
+///   the SRS097 selection implemented by reduceBlock; no Implements: link on
+///   this helper.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM, Variable-Length Encoding (VLE) Programming Environments Manual,
+///     Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     3 se_bgeni, PDF p. 48, printed p. 3-16: a <- UI5; b <- a zeros || 1 ||
+///     (31-a) zeros. se_bclri (PDF p. 46), se_bseti (PDF p. 51) and se_btsti
+///     (PDF p. 52) build b the same way.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=48
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     14 VLE instruction set, se_bgeni, PDF p. 747, printed p. 747: the same
+///     RTL; se_bclri (PDF p. 746) and se_bseti/se_btsti (PDF p. 748) match.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=747
+///     SSS 2.1 has not admitted RM0004 or UM0438.
+///
+/// Applicability:
+///   VLE subtargets. Architectural bit numbering, not core-specific.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_MATCH
+///   Both RTLs put bit UI5 at position UI5 counted from the most significant
+///   bit of the 32-bit word, which is 31 - log2 of the single-bit value. RM0004
+///   chapter 14 reprints the VLEPEM instruction pages (common lineage); the
+///   match is not independent verification.
+///
+/// Verification:
+///   llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir (bit_operations,
+///   and_immediates, bit_tests) and size-reduction.ll (set_bit, clear_bit,
+///   test_bit, const_bit) check the UI5 operands. Not run in this session; this
+///   commit ran only the comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Trace of the 16-bit selection rule to the VLE instruction pages
+///   of both manufacturers.
+///   Review: Independent review not performed.
 static unsigned bitNumber(uint32_t SingleBit) {
   return 31 - Log2_32(SingleBit);
 }
