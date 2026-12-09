@@ -6,24 +6,67 @@
 //
 //===----------------------------------------------------------------------===//
 //
-// Scheduling for the e200z4201n3 safety core of the S32R274.
+// The schedule header says the e200z4201n3 is the safety core
+// of the S32R274. The S32R274 manual in e200_references does
+// not open, so that integration and the pipeline tables were
+// not re-read. AN4802 Table 3 lists this core for MPC5744P
+// revision 1.0 and the MPC5775K, and that page does not name
+// the S32R274.
 //
-// Reference:
-//   reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
-//   Document: S32R274 Reference Manual
-//   Revision: Rev. 4, 05/2018
-//   Chapter: 13 (Core Complex Overview), 14 (e200z4201n3)
-//   Section: 13.4 (five-stage pipeline, two execution stages)
-//   Table: Table 13-1 (dual issue; 2-cycle load latency)
-//          Table 14-5 (instruction class cycle counts)
-//          Table 14-6 (se_isync latency 6)
-//          Table 14-8 (EFPU scalar timing)
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
-// This is not PPCE200Z4204Model and not PPCE200Z4Model. Latencies below are
-// the class rows of those tables. A per-mnemonic row that shares an LLVM
-// itinerary class uses that class latency. Divide uses the high end of the
-// printed 4-14 range. Load/store multiple is "2 + n/2"; one itinerary cannot
-// vary n, so the fixed term is used.
+// References:
+//   NXP:
+//     chips/S32R274 Series Reference Manual Rev 4 (truncated
+//     download) [S32R274RM].pdf
+//     Document: S32R274RM
+//     Revision: unavailable
+//     Date: unavailable
+//     Section: unavailable
+//     Page: unavailable
+//     PDF Page: unavailable
+//     The file does not open. No page was read. The old path
+//     reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
+//     is not in the controlled collection.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: Table 3
+//     Page: 4
+//     PDF Page: 4
+//     The MPC5744P revision 1.0 Core 0 row and the MPC5775K
+//     Core 0 row list e200z4201n3. The page does not name the
+//     S32R274. Revision cells are not silicon masks. The page
+//     names Freescale as the publisher. This note does not
+//     replace a chip manual.
+//
+// Applicability:
+//   Chip: unavailable. The previous header named the S32R274.
+//   AN4802 names MPC5744P revision 1.0 and the MPC5775K. No
+//   MPC5775K manual is in e200_references/chips.
+//   Silicon: unavailable
+//   Core: e200z4201n3
+//   Restrictions: No itinerary or model line was changed.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened for this
+//   comment.
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   No itinerary or model line was changed. This commit did not
+//   run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 //
 //===----------------------------------------------------------------------===//
 
