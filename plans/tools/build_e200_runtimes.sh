@@ -38,6 +38,9 @@ EWL=$ROOT/third-party/e200_ewl2
 # the VLE category (e200z760RM printed
 # page 1-2, PDF page 45; e200z759n3CRM printed pages 23-24, PDF pages 21-22),
 # so -mcpu implies -mvle. The name e200z7 is not a variant.
+# e200z4201n3 and e200z7260n3 are the S32R274 programmable cores. Both are
+# VLE only (S32R274RM Rev. 4, Table 13-1). e200z7260n3 is also the S32R372
+# computation core. The lockstep checker e200z419 is not a variant.
 VARIANTS="
 e200z0      e200z0 yes soft
 e200z0h     e200z0h yes soft
@@ -53,10 +56,12 @@ e200z4251n3 e200z4251n3 yes hard
 e200z425n3  e200z425n3 yes hard
 e200z4256n3 e200z4256n3 yes hard
 e200z4204n3 e200z4204n3 yes hard
+e200z4201n3 e200z4201n3 yes hard
 e200z210n3  e200z210n3 yes soft
 e200z6      e200z6 no  hard
 e200z759n3  e200z759n3 yes hard
 e200z760    e200z760 yes hard
+e200z7260n3 e200z7260n3 yes hard
 "
 
 # run LOG COMMAND...: run COMMAND with its output in LOG, and show the end of
