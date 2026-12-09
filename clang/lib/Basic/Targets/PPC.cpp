@@ -2219,6 +2219,47 @@ bool PPCTargetInfo::isValidCPUName(StringRef Name) const {
   return llvm::PPC::isValidCPU(Name);
 }
 
+/// Double Reference: Delegates the list of valid -mcpu names to
+/// llvm::PPC::fillValidCPUList in TargetParser.
+///
+/// Requirements:
+///   N/A at this function. SRS213, SRS214 and SRS232 require names to appear in
+///   the supported list; the TargetParser tables implement that.
+///
+/// References:
+///   NXP/Freescale:
+///     MPC5744PRM, MPC5744P Reference Manual, Rev. 6, 06/2016 on the page
+///     footer; the manifest records 6.1, 10/2017 (NXP Semiconductors).
+///     e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+///     Section 2.1.2 Core features, PDF p. 446, printed p. 84. Names the
+///     MPC5744P core. Closest section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/chips/MPC5744P%20Reference%20Manual%20%5BMPC5744PRM%5D.pdf#page=446
+///   STMicroelectronics:
+///     UM0434, e200z3 PowerPC core reference manual, Rev 2
+///     (STMicroelectronics).
+///     e200_references/cores/e200z3 PowerPC Core Reference Manual [UM0434].pdf
+///     Section 3.1 Overview of the e200z3, PDF p. 23, printed p. 24. e200z3
+///     core overview. Closest section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/cores/e200z3%20PowerPC%20Core%20Reference%20Manual%20%5BUM0434%5D.pdf#page=23
+///
+/// Applicability:
+///   Clang front end, all PowerPC targets.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///   The list comes from the TargetParser table; this function adds no
+///   processor fact.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang implementation detail.
+///   Review: Independent review not performed.
 void PPCTargetInfo::fillValidCPUList(SmallVectorImpl<StringRef> &Values) const {
   llvm::PPC::fillValidCPUList(Values);
 }
