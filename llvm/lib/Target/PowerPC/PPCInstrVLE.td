@@ -737,6 +737,12 @@ def SE_LI : VLEForm_IM7<0x09, (outs vlegprc:$RX), (ins u7imm:$UI7),
 // se_lbz, se_stb, se_lhz, se_sth, se_lwz, se_stw (VLEPEM ch. 3; Table B-3:
 // 8000-D000).
 let hasSideEffects = 0 in {
+// se_lbz is the SD4 form 0x8000 with SD4 in bits 4:7, RZ in bits 8:11 and RX in
+// bits 12:15. SD4 counts bytes.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def SE_LBZ : VLEForm_SD4_load<0x8, vlememsd4b, "se_lbz $RZ, $addr",
                               IIC_LdStLoad>;
 def SE_STB : VLEForm_SD4_store<0x9, vlememsd4b, "se_stb $RZ, $addr",
