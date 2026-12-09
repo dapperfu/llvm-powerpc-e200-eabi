@@ -68,6 +68,8 @@ class LLVM_LIBRARY_VISIBILITY PPCTargetInfo : public TargetInfo {
   bool HasHTM = false;
   bool HasP9Vector = false;
   bool HasSPE = false;
+  // Lightweight Signal Processing APU (LSPAPURM Rev. 3).
+  bool HasLSP = false;
   // The SPE2 instructions of SPE2PIM 3.7.1, which include all of SPE 1.1.
   bool HasSPE2 = false;
   // Only the scalar embedded floating point of SPE (FeatureOnlyScalarEFP).
@@ -185,9 +187,11 @@ public:
               .Cases({"8548", "e500"}, ArchDefineE500)
               // Implements: SRS232
               .Cases({"e200z0", "e200z0h", "e200z1", "e200z3", "e200z446n3",
-                      "e200z448n3", "e200z4d", "e200z4251n3", "e200z425n3",
-                      "e200z4256n3", "e200z4204n3", "e200z210n3", "e200z710n3",
-                      "e200z759n3", "e200z760", "e200z6", "e200z6vle"},
+                      "e200z448n3", "e200z4d", "e200z4251n3", "e200z425Bn3",
+                      "e200z425n3", "e200z4256n3", "e200z4204n3", "e200z4201n3",
+                      "e200z210n3", "e200z710n3", "e200z7260n3", "e200z759n3",
+                      "e200z760", "e200z6",
+                      "e200z6vle"},
                      ArchDefineE200)
               .Default(ArchDefineNone);
     }

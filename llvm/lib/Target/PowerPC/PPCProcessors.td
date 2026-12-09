@@ -153,9 +153,9 @@ def : ProcessorModel<"e200z448n3", PPCE200Z448Model,
 def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
-                   FeatureOnlyScalarEFP, FeaturePartwordAtomic, FeatureDNH,
-                   FeatureVolatileContext, FeatureVLESC, FeatureMPU,
-                   FeatureDecoratedCacheBypass]>;
+                   FeatureOnlyScalarEFP, FeatureLSP, FeaturePartwordAtomic,
+                   FeatureDNH, FeatureVolatileContext, FeatureVLESC,
+                   FeatureMPU, FeatureDecoratedCacheBypass]>;
 // The e200z425n3 of the MPC5743R. AN4658, Rev. 2.0, as recorded in SSS001,
 // identifies that core as VLE only, with no Book E encodings and no SPE, and
 // with the LSP extension. e200_references/chips/MPC5748G Research Note.md
@@ -167,7 +167,12 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
 // Implements: SRS180
 def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
-                   FeatureOnlyScalarEFP]>;
+                   FeatureOnlyScalarEFP, FeatureLSP]>;
+// Implements: SRS237
+// Implements: SRS236
+def : ProcessorModel<"e200z425Bn3", NoSchedModel,
+                  [DirectiveE200, FeatureVLE, FeatureEFPU2,
+                   FeatureOnlyScalarEFP, FeatureLSP]>;
 // e200z4256n3 of SPC58NH92 (RM0452). VLE only, dual issue, 32-bit GPRs,
 // scalar EFPU2. No SPE. LSP encodings are unpublished and are not enabled.
 // Schedule is PPCE200Z4256Model (issue width only; latencies not printed).
@@ -189,6 +194,27 @@ def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
 // Implements: SRS220
 def : ProcessorModel<"e200z4204n3", PPCE200Z4204Model,
                   [DirectiveE200, FeatureVLE, FeatureOnlyScalarEFP]>;
+// The e200z4201n3 safety core of the S32R274 (Core_0). Checker Core_0 is an
+// e200z419 and is not a processor model.
+// Reference:
+//   reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
+//   Document: S32R274 Reference Manual
+//   Revision: Rev. 4, 05/2018
+//   Chapter: 13, 14
+//   Section: 13.2, 14.1
+//   Table: Table 13-1
+//   Behavior: VLE only (Book E support No). Dual issue. 32-bit GPR file.
+//             EFPU2 scalar timing is Table 14-8 (efs*, including efsmax and
+//             efssqrt). SPE2 is No. AN4802 Rev. 0 Table 3 records the same
+//             core name as scalar floating point, 32x32 GPRs, no signal
+//             processing. The "scalar and vector" words in the Table 13-1
+//             EFPU2 row describe the APU; the GPR file is 32-bit, so vector
+//             forms are not enabled. This is not the e200z4204n3.
+def : ProcessorModel<"e200z4201n3", PPCE200Z4201Model,
+                  [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
+                   FeatureEFPU2, FeatureOnlyScalarEFP, FeaturePartwordAtomic,
+                   FeatureDNH, FeatureVLESC, FeatureMPU,
+                   FeatureDecoratedCacheBypass]>;
 // MPC5748G Core 2 (AN4802 Rev. 0, Table 2 and Table 3). Single issue, 32-bit
 // GPRs, VLE, no Book E encodings outside that VLE set, no signal processing,
 // no hardware floating point. Floating-point operations are library calls.
@@ -217,6 +243,26 @@ def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
 def : ProcessorModel<"e200z710n3", PPCE200Z710Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
+// The e200z7260n3 computation core of the S32R274 (Core_1 and Core_2) and of
+// the S32R372 (both computation cores). Not the e200z760: that core implements
+// Book E and VLE. This core's Book E support is No.
+// Reference:
+//   reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
+//   Document: S32R274 Reference Manual
+//   Revision: Rev. 4, 05/2018
+//   Chapter: 13, 15, 20
+//   Section: 15.1, 20.1
+//   Table: Table 13-1
+//   Behavior: VLE only, dual issue, 64-bit GPR file, SPE version 2.1, EFPU2.
+//             Chapter 20 is "signal processing engine, version 2.1" and uses
+//             the 64-bit GPRs. SPE and EFPU share SPEFSCR, including the
+//             high-half status bits. AN4802 Rev. 0 Table 3 records this core
+//             as 32x64, SPE2, vector floating point, Book E No.
+def : ProcessorModel<"e200z7260n3", PPCE200Z7260Model,
+                  [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
+                   FeatureEFPU2, FeatureSPE2, FeatureGPR64File,
+                   FeaturePartwordAtomic, FeatureDNH, FeatureVLESC,
+                   FeatureMPU, FeatureDecoratedCacheBypass]>;
 // The e200z759n3 of e200z759n3CRM, Rev. 2 (January 2015),
 // e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf.
 // Chapter 1 (printed pages 23-24, PDF pages

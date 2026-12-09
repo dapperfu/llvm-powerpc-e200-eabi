@@ -3769,6 +3769,7 @@ def : Pat<(int_ppc_fnabss f32:$A), (FNABSS $A)>;
 
 include "PPCInstrAltivec.td"
 include "PPCInstrSPE.td"
+include "PPCInstrLSP.td"
 include "PPCInstr64Bit.td"
 include "PPCInstrVSX.td"
 include "PPCInstrHTM.td"
@@ -5112,8 +5113,11 @@ def : InstAlias<"mttbu $Rx", (MTSPR 285, gprc:$Rx)>;
 
 def : InstAlias<"mfpvr $RT", (MFSPR gprc:$RT, 287)>;
 
-def : InstAlias<"mfspefscr $Rx", (MFSPR gprc:$Rx, 512)>;
-def : InstAlias<"mtspefscr $Rx", (MTSPR 512, gprc:$Rx)>;
+// Implements: SRS240
+def : InstAlias<"mfspefscr $Rx", (MFSPR gprc:$Rx, 512)>,
+                Requires<[HasSPEOrLSP]>;
+def : InstAlias<"mtspefscr $Rx", (MTSPR 512, gprc:$Rx)>,
+                Requires<[HasSPEOrLSP]>;
 
 foreach BATR = 0-3 in {
     def : InstAlias<"mtdbatu "#BATR#", $Rx",

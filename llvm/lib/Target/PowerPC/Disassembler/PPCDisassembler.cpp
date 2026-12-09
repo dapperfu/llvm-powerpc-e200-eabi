@@ -526,8 +526,19 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
       return Result;
     // Other than the VLE instructions, VLE code has only the Book E
     // instructions whose encoding it keeps (VLEPEM 2.2.1 and Table B-3).
-    if (!PPC::isVLESharedInstr(Inst))
+    // LSP/SPE primary opcode 4 may be outside that shared set (Implements: SRS239).
+    bool Op4Ext = ((Inst >> 26) == 4) && (STI.hasFeature(PPC::FeatureLSP) ||
+                                          STI.hasFeature(PPC::FeatureSPE));
+    if (!PPC::isVLESharedInstr(Inst) && !Op4Ext)
       return MCDisassembler::Fail;
+  }
+
+  // Implements: SRS239
+  if (STI.hasFeature(PPC::FeatureLSP)) {
+    DecodeStatus result =
+        decodeInstruction(DecoderTableLSP32, MI, Inst, Address, this, STI);
+    if (result != MCDisassembler::Fail)
+      return result;
   }
 
   if (STI.hasFeature(PPC::FeatureSPE)) {
@@ -542,6 +553,8 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
     // scalar-only EFPU2 core, would decode as an AltiVec instruction.
     if ((Inst >> 26) == 4)
       return MCDisassembler::Fail;
+  } else if (STI.hasFeature(PPC::FeatureLSP) && (Inst >> 26) == 4) {
+    return MCDisassembler::Fail;
   }
 
   return decodeInstruction(DecoderTable32, MI, Inst, Address, this, STI);

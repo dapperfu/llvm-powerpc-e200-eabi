@@ -3051,6 +3051,79 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SSS076
 
+[REQUIREMENT]
+UID: SRS236
+TITLE: FeatureLSP on e200z425Bn3, e200z4251n3 and e200z425n3
+STATEMENT: >>>
+The software SHALL define the FeatureLSP subtarget feature and SHALL enable it when the target processor is e200z425Bn3, e200z4251n3 or e200z425n3. Selecting any of those processors SHALL make the LSP instruction set of LSPAPURM Rev. 3 available to the assembler, disassembler and code generator. The software SHALL NOT enable FeatureLSP on other processors solely because this requirement exists.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Those three -mcpu names accept LSP mnemonics. A non-LSP -mcpu rejects them.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS078
+- TYPE: Parent
+  VALUE: SSS079
+
+[REQUIREMENT]
+UID: SRS237
+TITLE: e200z425Bn3 processor model
+STATEMENT: >>>
+The software SHALL define a ProcessorModel for e200z425Bn3 that enables DirectiveE200, FeatureVLE, FeatureEFPU2, FeatureOnlyScalarEFP and FeatureLSP, and SHALL attach NoSchedModel until a cited latency table exists. MPC5777MRM Rev. 4.3 Chapter 14 and LSPAPURM Rev. 3 are the authorities for that model.
+<<<
+COMMENT: >>>
+Qualification method: Test and inspection. Acceptance: The name is accepted and reported as distinct from e200z4251n3 and e200z710n3. Source comments cite those manuals. SchedMachineModel is NoSchedModel.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS079
+
+[REQUIREMENT]
+UID: SRS238
+TITLE: e200z425Bn3 is accepted and not stub-rejected
+STATEMENT: >>>
+The software SHALL accept the target processor name e200z425Bn3 and SHALL produce output for it. The software SHALL NOT place e200z425Bn3 or e200z425bn3 on the ambiguous or hard-stub reject path. The diagnostic text for mpc5777m SHALL name e200z425Bn3 as a selectable I/O core when describing supported exact names. SRS234 SHALL remain unchanged for e200z720n3, e200z719, e200z709, mpc5777m and mpc5777.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=e200z425Bn3 succeeds. The five other SRS234 names still fail as SRS234 requires.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS234
+- TYPE: Parent
+  VALUE: SSS079
+
+[REQUIREMENT]
+UID: SRS239
+TITLE: LSP machine-code encoding and decode
+STATEMENT: >>>
+The software SHALL encode and decode every LSP mnemonic published in LSPAPURM Rev. 3 Tables 15 and 1.6.7 under a dedicated DecoderNamespace LSP when FeatureLSP is enabled. Primary opcode 4 words that fail LSP decode on an LSP-capable target SHALL NOT fall through to AltiVec decode. On a VLE target with FeatureLSP, primary opcode 4 LSP encodings SHALL reach the LSP decoder even when they are absent from the VLE shared Book E set.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Every LSP mnemonic round-trips on the three LSP CPUs. A non-matching opcode-4 word does not print as AltiVec on those CPUs.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS078
+- TYPE: Parent
+  VALUE: SRS236
+
+[REQUIREMENT]
+UID: SRS240
+TITLE: LSP intrinsics and Clang builtins
+STATEMENT: >>>
+The software SHALL provide an llvm.ppc.lsp.* intrinsic and a matching __builtin_lsp_* Clang builtin for every LSP mnemonic in the LSPAPURM inventory used by this tree, with one-to-one instruction selection to the corresponding machine instruction when FeatureLSP is enabled. Operations that read or write SPEFSCR or raise SPV SHALL be modelled with side effects sufficient for correct clobbers. The mfspefscr and mtspefscr aliases SHALL be available when HasSPE or HasLSP is enabled.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Builtins lower to llvm.ppc.lsp.* and select to the expected opcodes under -mcpu with FeatureLSP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS236
+- TYPE: Parent
+  VALUE: SSS078
+
 [[/SECTION]]
 
 [[SECTION]]

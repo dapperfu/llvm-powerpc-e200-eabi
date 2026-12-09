@@ -2000,6 +2000,47 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SRS235
 
+[REQUIREMENT]
+UID: STD115
+TITLE: e200z425Bn3 accepted; other SRS234 rejects unchanged
+STATEMENT: >>>
+The test SHALL request e200z425Bn3 on the driver and SHALL confirm that it is accepted. The test SHALL request e200z720n3, e200z719, e200z709, mpc5777m and mpc5777 and SHALL confirm that each still fails with no output file as SRS234 requires.
+<<<
+COMMENT: >>>
+Pass criterion: e200z425Bn3 succeeds; the five named rejects fail. Verifies: SRS238.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS238
+- TYPE: Parent
+  VALUE: SRS237
+
+[REQUIREMENT]
+UID: STD116
+TITLE: LSP mnemonic encode and disassemble round-trip
+STATEMENT: >>>
+The test SHALL assemble and disassemble every LSP mnemonic from the checked-in LSPAPURM inventory on e200z425Bn3, e200z4251n3 and e200z425n3, and SHALL reject those mnemonics on a non-LSP processor such as e200z710n3.
+<<<
+COMMENT: >>>
+Pass criterion: Every mnemonic round-trips on the three LSP CPUs and is rejected without FeatureLSP. Verifies: SRS239.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS239
+
+[REQUIREMENT]
+UID: STD117
+TITLE: LSP builtins lower under LSP CPUs
+STATEMENT: >>>
+The test SHALL compile __builtin_lsp_* calls under -mcpu=e200z425Bn3 and e200z4251n3, SHALL confirm they lower to llvm.ppc.lsp.* and select to the corresponding LSP opcodes, and SHALL confirm that a non-LSP -mcpu rejects those builtins.
+<<<
+COMMENT: >>>
+Pass criterion: IR and assembly show the expected LSP ops on LSP CPUs; non-LSP CPUs error. Verifies: SRS240.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS240
+
 [[/SECTION]]
 
 [[SECTION]]

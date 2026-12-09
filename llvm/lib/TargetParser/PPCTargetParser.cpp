@@ -118,6 +118,18 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf
       //   Behavior: Two identical e200z7 cores; LLVM model is e200z760 (SPE2).
       .Case("mpc5676r", "e200z760")
+      // S32R372 has two computation cores of one architecture.
+      // Reference:
+      //   Document: S32R372 Data Sheet
+      //   Revision: Rev. 4, 08/2018
+      //   Table: Table 1 (CPUs: 2x e200z7260; SIMD: SPE2 + EFP2)
+      //   Document: Safety Manual for S32R372
+      //   Document ID: S32R372SM
+      //   Revision: Rev. 3.1, 08/2018
+      //   Section: 5.6.4 (each performance core is an e200z7260n3)
+      // S32R274 is not rewritten: Core_0 is e200z4201n3 and Core_1/2 are
+      // e200z7260n3 (S32R274RM Rev. 4, Table 13-1). See ambiguousE200CPU.
+      .Case("s32r372", "e200z7260n3")
       // mpc5748g / mpc5746c are not processors: see ambiguousE200CPU.
       // Implements: SRS207
       // Implements: IRS052
@@ -167,10 +179,29 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
   //   Behavior: Heterogeneous parts and family names do not select one ISA.
   static const E200AmbiguousCPU Table[] = {
       {"e200z4", "specify an exact supported e200z4 processor variant",
-       "supported variants: e200z4204n3, e200z4251n3, e200z4256n3, "
-       "e200z425n3, e200z446n3, e200z448n3, e200z4d"},
+       "supported variants: e200z4201n3, e200z4204n3, e200z4251n3, "
+       "e200z4256n3, e200z425n3, e200z446n3, e200z448n3, e200z4d"},
       {"e200z7", "specify an exact supported e200z7 processor variant",
-       "supported variants: e200z710n3, e200z759n3, e200z760"},
+       "supported variants: e200z710n3, e200z7260n3, e200z759n3, e200z760"},
+      // S32R274RM Rev. 4, 05/2018, section 13.2 and Table 13-1. The short
+      // names do not say which configuration. e200z420n3 (AN4802 Table 2,
+      // MPC5744K) is a different core and is not implemented here.
+      {"e200z420", "specify an exact supported e200z420 processor variant",
+       "supported variants: e200z4201n3 (S32R274 Core_0), e200z4204n3"},
+      {"e200z4201", "the exact name is e200z4201n3",
+       "supported variants: e200z4201n3"},
+      {"e200z7260", "the exact name is e200z7260n3",
+       "supported variants: e200z7260n3"},
+      {"s32r274",
+       "microcontroller 's32r274' contains multiple programmable CPU "
+       "architectures; select an exact CPU implementation using -mcpu=",
+       "supported variants: e200z7260n3 (Core_1 and Core_2), e200z4201n3 "
+       "(Core_0); e200z419 is the Core_0 lockstep checker and is not a "
+       "compiler target"},
+      {"e200z419",
+       "CPU 'e200z419' is the S32R274 Core_0 lockstep checker and is not an "
+       "independently programmable compiler target",
+       "use -mcpu=e200z4201n3 for S32R274 Core_0"},
       {"e200z759", "the exact name is e200z759n3",
        "supported variants: e200z759n3"},
       {"mpc5748g",
@@ -189,9 +220,8 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
       {"mpc5777m",
        "microcontroller 'mpc5777m' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
-       "supported production application core: e200z710n3; e200z425Bn3 "
-       "(I/O) is stubbed (LSP encodings unpublished); preproduction "
-       "e200z720n3 is out of scope"},
+       "supported production cores: e200z710n3 (application), e200z425Bn3 "
+       "(I/O); preproduction e200z720n3 is out of scope"},
       // Implements: SRS234
       // Preproduction MPC5777M rev 1.0 (AN4802 Table 2 footnote: not for
       // production). Out of scope; do not implement from family docs.
@@ -199,18 +229,7 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
        "CPU 'e200z720n3' is the preproduction MPC5777M revision 1.0 "
        "application core (AN4802 Table 2) and is out of scope",
        "use -mcpu=e200z710n3 for production MPC5777M revision 2.0"},
-      // Implements: SRS234
-      // Production I/O core on MPC5777M rev 2.0; hard-stubbed until LSP
-      // encodings are published for this tree (no silent alias).
-      {"e200z425Bn3",
-       "CPU 'e200z425Bn3' is the MPC5777M revision 2.0 I/O core but is "
-       "stubbed: LSP encodings are unpublished",
-       "blocked until LSP encodings are published; do not use "
-       "-mcpu=e200z425Bn3"},
-      {"e200z425bn3",
-       "CPU 'e200z425bn3' is the same stub as e200z425Bn3 (case fold)",
-       "blocked until LSP encodings are published; do not use "
-       "-mcpu=e200z425Bn3"},
+
       // Implements: SRS234
       // Lockstep checkers are not independently programmable compile targets.
       {"e200z709",

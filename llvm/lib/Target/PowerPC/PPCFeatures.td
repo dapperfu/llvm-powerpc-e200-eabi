@@ -82,6 +82,11 @@ def FeatureAltivec   : SubtargetFeature<"altivec","HasAltivec", "true",
 def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
                                         "Enable SPE instructions",
                                         [FeatureHardFloat]>;
+// Lightweight Signal Processing (LSP) APU. LSPAPURM Rev. 3.
+// Implements: SRS236
+def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
+                                  "Enable Lightweight Signal Processing (LSP) "
+                                  "APU instructions">;
 // The single-precision embedded floating-point APU (SPFP APU) of the e200z3
 // and e200z6: the scalar and vector single-precision instructions, without the
 // double-precision efd* ones (e200z3 RM 5.10.4, Table 107; e200z6 RM 3.6.4,
@@ -502,6 +507,12 @@ def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
 def HasSPE  : Predicate<"Subtarget->hasSPE()">,
               AssemblerPredicate<(all_of FeatureSPE), "spe">;
+// Implements: SRS236
+def HasLSP  : Predicate<"Subtarget->hasLSP()">,
+              AssemblerPredicate<(all_of FeatureLSP), "lsp">;
+// Implements: SRS240
+def HasSPEOrLSP : Predicate<"Subtarget->hasSPE() || Subtarget->hasLSP()">,
+                  AssemblerPredicate<(any_of FeatureSPE, FeatureLSP)>;
 // SPE.Embedded Float Scalar Double (efd*), which single-precision units lack.
 def HasSPEFloatDouble : Predicate<"!Subtarget->hasSPFP()">,
                         AssemblerPredicate<(all_of (none_of FeatureSPFP))>;

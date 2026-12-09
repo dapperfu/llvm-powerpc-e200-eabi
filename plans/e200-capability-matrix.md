@@ -43,7 +43,8 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 | `e200z4d` | yes | yes | SPE 1.1 | (chip) | none yet | Partial (new) | RM0032 device section; not an n3 cover name |
 | `e200z446n3` | yes | optional | SPE 1.1 | EFPU2 | none applied | Partial | `.../e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf` |
 | `e200z448n3` | yes | optional | SPE 1.1 | EFPU2 | `PPCE200Z448Model` | Partial | RM0029 / MPC5644ARM |
-| `e200z4251n3` | no | only | yes (LSPAPURM) | scalar EFPU2 | `PPCE200Z4Model` | Partial | MPC5744PRM; LSPAPURM Rev. 3 |
+| `e200z4251n3` | no | only | no (LSP yes) | scalar EFPU2 | `PPCE200Z4Model` | Partial | MPC5744PRM; LSPAPURM Rev. 3 |
+| `e200z425n3` | no | only | no (LSP yes) | scalar EFPU2 | `NoSchedModel` | Partial | AN4658; LSPAPURM Rev. 3 |
 | `e200z4256n3` | no | only | no | scalar EFPU2 | `PPCE200Z4256Model` (issue width) | Partial | RM0452 |
 | `e200z4204n3` | no | only | no | scalar efs* | none | Partial | AN4802; MPC5748GRM / MPC5746CRM |
 | `e200z210n3` | no | only | no | no | none | Partial | AN4802 |
@@ -53,7 +54,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 | `e200z760` | yes | yes | SPE2 | EFPU2 | `PPCE200Z760Model` | Partial | `.../e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf` |
 | `e200z710n3` | no | only | no | scalar EFPU2 | `PPCE200Z710Model` (MRM ch. 15) | Partial | MPC5777MRM Rev 4.3 ch. 15 (no standalone core RM; not a gap) |
 | `e200z720n3` / `e200z719` | — | — | — | — | N/A | **Out of scope** (preproduction rev 1.0) | AN4802 Table 2 footnote |
-| `e200z425Bn3` | no | only | yes (LSPAPURM) | scalar EFPU2 | `NoSchedModel` | Partial (LSP MC+builtins) | MPC5777MRM Rev 4.3 ch. 14; LSPAPURM Rev. 3 |
+| `e200z425Bn3` | no | only | no (LSP yes) | scalar EFPU2 | `NoSchedModel` | Partial (LSP MC+IR+builtins; no sched) | MPC5777MRM Rev 4.3 ch. 14; LSPAPURM Rev. 3 |
 | `e200z709` | — | — | — | — | N/A | **Not a `-mcpu`** (lockstep checker) | MPC5777MRM Rev 4.3 ch. 13 |
 
 ## Dedup / citation inventory (Phase 0)
@@ -67,7 +68,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 
 | Item | Gap | Impact |
 |---|---|---|
-| `e200z425Bn3` LSP | Unblocked via LSPAPURM Rev. 3 | FeatureLSP on Bn3 / z4251n3 / z425n3; see `plans/lsp-encodings-unblock.md` |
+| `e200z425Bn3` schedule | No Bn3 latency table in manuals | `NoSchedModel`; LSP ISA unblocked (`plans/lsp-encodings-unblock.md`) |
 | Preproduction MPC5777M rev 1.0 | Out of scope by policy | `e200z720n3` / `e200z719` rejected |
 | e200z759n3 / e200z4d schedule | No usable latency table applied | `NoSchedModel` hard stop |
 | SPE2 full census | Opcode-by-opcode vs e200z760RM unfinished | Assembler may accept more/less than documented |

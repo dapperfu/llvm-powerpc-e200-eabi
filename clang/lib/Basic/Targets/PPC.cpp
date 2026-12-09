@@ -63,6 +63,8 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
       HasFutureVector = true;
     } else if (Feature == "+pcrelative-memops") {
       HasPCRelativeMemops = true;
+    } else if (Feature == "+lsp") {
+      HasLSP = true;
     } else if (Feature == "+vle") {
       HasVLE = true;
     } else if (Feature == "+efp-scalar-only") {
@@ -435,8 +437,9 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // be emitted for this exact production core (MPC5777MRM Rev. 4.3 ch. 15).
   // Implements: SRS232
   if ((ArchDefs & ArchDefineE200) && CPU != "e200z4204n3" &&
-      CPU != "e200z210n3" && CPU != "e200z710n3" && CPU != "e200z760" &&
-      CPU != "e200z759n3" && CPU != "e200z425n3" && CPU != "e200z4256n3" &&
+      CPU != "e200z4201n3" && CPU != "e200z210n3" && CPU != "e200z710n3" &&
+      CPU != "e200z7260n3" && CPU != "e200z760" && CPU != "e200z759n3" &&
+      CPU != "e200z425n3" && CPU != "e200z425Bn3" && CPU != "e200z4256n3" &&
       CPU != "e200z448n3")
     Builder.defineMacro("__PPC" + StringRef(CPU).take_front(6).upper() + "__");
   if (ArchDefs & ArchDefineFuture)
@@ -627,11 +630,13 @@ e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
                      Canon == "e200z4d";
   bool VLEOnly = Canon == "e200z4251n3" || Canon == "e200z425n3" ||
                  Canon == "e200z4256n3" || Canon == "e200z0" ||
-                 Canon == "e200z0h";
+                 Canon == "e200z0h" || Canon == "e200z4201n3" ||
+                 Canon == "e200z7260n3";
   if (!VLEOptional && !VLEOnly)
     return true;
   CPU = Canon;
-  // The core has 32-bit general-purpose registers only.
+  // These cores are the 32-bit PowerPC EABI. e200z7260n3 still has a 64-bit
+  // GPR file for SPE2 (S32R274RM Rev. 4, Table 13-1). That is not powerpc64.
   if (Triple.isArch64Bit()) {
     Diags.Report(diag::err_opt_not_valid_on_target) << ("-mcpu=" + CPU).str();
     return false;
@@ -765,6 +770,7 @@ bool PPCTargetInfo::hasFeature(StringRef Feature) const {
       .Case("hard-float", FloatABI == HardFloat)
       .Case("spe", HasSPE)
       .Case("spe2", HasSPE2)
+      .Case("lsp", HasLSP)
       .Case("vle", HasVLE)
       .Case("mma", HasMMA)
       .Case("rop-protect", HasROPProtect)

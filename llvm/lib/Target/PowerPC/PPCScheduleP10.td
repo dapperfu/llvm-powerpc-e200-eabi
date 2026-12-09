@@ -30,7 +30,7 @@ def P10Model : SchedMachineModel {
   let CompleteModel = 1;
 
   // Power 10 does not support instructions from SPE, Book E and HTM.
-  let UnsupportedFeatures = [HasSPE, HasVLE, IsE500, IsBookE, HasBookEWait,
+  let UnsupportedFeatures = [HasSPE, HasLSP, HasVLE, IsE500, IsBookE, HasBookEWait,
                              HasDNH,
                              IsISAFuture,
                              HasFutureVector, HasHTM];

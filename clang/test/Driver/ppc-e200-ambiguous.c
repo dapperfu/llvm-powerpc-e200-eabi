@@ -10,13 +10,13 @@
 // RUN: not test -f %t.o
 // Z4: error: CPU 'e200z4' is ambiguous
 // Z4: note: specify an exact supported e200z4 processor variant
-// Z4: note: supported variants: e200z4204n3, e200z4251n3, e200z4256n3, e200z425n3, e200z446n3, e200z448n3, e200z4d
+// Z4: note: supported variants: e200z4201n3, e200z4204n3, e200z4251n3, e200z4256n3, e200z425n3, e200z446n3, e200z448n3, e200z4d
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z7 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z7
 // Z7: error: CPU 'e200z7' is ambiguous
 // Z7: note: specify an exact supported e200z7 processor variant
-// Z7: note: supported variants: e200z710n3, e200z759n3, e200z760
+// Z7: note: supported variants: e200z710n3, e200z7260n3, e200z759n3, e200z760
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z759 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z759
@@ -46,7 +46,8 @@
 // Z720: out of scope
 
 // Production I/O core: accepted once LSPAPURM encodings are wired (SRS238 / STD115).
-// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z425Bn3 // RUN:   2>&1 | FileCheck %s --check-prefix=Z425B
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z425Bn3 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z425B
 // Z425B: "-cc1"
 // Z425B-SAME: "-target-cpu" "e200z425Bn3"
 

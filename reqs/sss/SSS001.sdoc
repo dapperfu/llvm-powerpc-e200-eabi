@@ -990,6 +990,34 @@ COMMENT: >>>
 Qualification method: Inspection. Acceptance: Source comments that define the e200z710n3 cite MPC5777MRM Rev. 4.3 Chapter 15 and AN4802. No requirement or diagnostic states that a dedicated e200z710 core RM is required.
 <<<
 
+[REQUIREMENT]
+UID: SSS078
+TITLE: LSPAPURM is the published LSP encoding authority
+STATEMENT: >>>
+The published authority for Lightweight Signal Processing (LSP) instruction encodings SHALL be LSP APU Reference Manual, document number LSPAPURM, Rev. 3, 12/2012, at e200_references/instructions/LSPAPURM.pdf. When a device or core manual lists LSP for a selectable target, the toolchain SHALL assemble, disassemble and generate the LSP instructions that LSPAPURM encodes. SSS054 SHALL remain unchanged; this requirement supplies the published encoding that SSS054 required.
+<<<
+COMMENT: >>>
+Qualification method: Inspection and test. Acceptance: Source that defines LSP cites LSPAPURM Rev. 3. Assembler and disassembler round-trip LSP mnemonics from that manual on cores that list LSP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS054
+
+[REQUIREMENT]
+UID: SSS079
+TITLE: e200z425Bn3 is a selectable production I/O target
+STATEMENT: >>>
+The e200z425Bn3 SHALL be a selectable production I/O processor target for MPC5777M revision 2.0. Selecting that name SHALL enable Variable-Length Encoding, scalar EFPU2 in the general-purpose registers, and Lightweight Signal Processing as MPC5777MRM Rev. 4.3 Chapter 14 records for that core, with LSP encodings from LSPAPURM Rev. 3. The toolchain SHALL NOT invent a pipeline latency table for that core; scheduling SHALL use NoSchedModel until a cited latency table exists. SSS076 SHALL remain unchanged; this requirement replaces the hold on selecting e200z425Bn3 once LSP encodings are published.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=e200z425Bn3 is accepted. LSP and VLE mnemonics assemble. The SchedMachineModel for that name is NoSchedModel.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS076
+- TYPE: Parent
+  VALUE: SSS078
+
 [[/SECTION]]
 
 [[SECTION]]

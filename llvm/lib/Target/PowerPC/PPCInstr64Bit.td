@@ -1280,8 +1280,10 @@ def : InstAlias<"mttbu $Rx", (MTSPR8 285, g8rc:$Rx)>;
 
 def : InstAlias<"mfpvr $RT", (MFSPR8 g8rc:$RT, 287)>;
 
-def : InstAlias<"mfspefscr $Rx", (MFSPR8 g8rc:$Rx, 512)>;
-def : InstAlias<"mtspefscr $Rx", (MTSPR8 512, g8rc:$Rx)>;
+def : InstAlias<"mfspefscr $Rx", (MFSPR8 g8rc:$Rx, 512)>,
+                Requires<[HasSPEOrLSP]>;
+def : InstAlias<"mtspefscr $Rx", (MTSPR8 512, g8rc:$Rx)>,
+                Requires<[HasSPEOrLSP]>;
 
 }
 

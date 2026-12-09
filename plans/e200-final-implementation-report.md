@@ -38,9 +38,15 @@ Authority: `e200_references/`. Hardware / QEMU smoke deferred.
 ## Remaining blockers
 
 - SPE2 full opcode bit census vs manuals
-- `e200z425Bn3` selectable with FeatureLSP (LSPAPURM Rev. 3); `NoSchedModel`
-- Scheduling models where manuals omit latencies (`e200z759n3`, `e200z4d`, …)
+- Scheduling models where manuals omit latencies (`e200z425Bn3`, `e200z759n3`, `e200z4d`, …)
 - `ppc-e200-baremetal.c` environment path mismatch
 - QEMU / UART / CAN / GPIO smoke (deferred)
+
+## LSP (this unblock)
+
+- `FeatureLSP` on `e200z425Bn3` / `e200z4251n3` / `e200z425n3`; Bn3 no longer ambiguous-stubbed
+- `PPCInstrLSP.td` + `DecoderTableLSP32` from LSPAPURM Rev. 3 (~677 mnemonics)
+- `int_ppc_lsp_*` / `__builtin_lsp_*` + 1:1 selection; lit: `lsp-encoding.s`, `lsp-invalid.s`, `lsp-builtins.c`, `lsp-isel.ll`
+- See `plans/lsp-encodings-unblock.md`
 
 Preproduction MPC5777M rev 1.0 (`e200z720n3`, `e200z719`) is out of scope, not a documentation blocker. `e200z710n3` uses MPC5777MRM Rev 4.3 ch. 15 (no standalone core RM required).

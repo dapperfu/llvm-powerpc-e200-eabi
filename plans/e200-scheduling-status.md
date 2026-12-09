@@ -17,7 +17,8 @@ Authority: `e200_references/`. Latencies are never invented.
 | `e200z4d` | `NoSchedModel` | RM0032 | **HARD STOP:** no usable latency table |
 | `e200z1` / `e200z3` / `e200z446n3` / `e200z425n3` | `NoSchedModel` | respective RMs | **HARD STOP** until modeled |
 | `e200z710n3` | `PPCE200Z710Model` | MPC5777MRM Rev 4.3 Tables 15-3 / 15-6; AN4802 Single Issue | Single-issue only; must not copy e200z720 dual-issue |
-| `e200z720n3` / `e200z425Bn3` | N/A | — | Preprod out of scope / LSP stub; no ProcessorModel |
+| `e200z720n3` | N/A | — | Preproduction rev 1.0; out of scope; no ProcessorModel |
+| `e200z425Bn3` | `NoSchedModel` | LSPAPURM Rev. 3 (ISA); no Bn3 latency table | FeatureLSP enabled; schedule hard stop (do not reuse `PPCE200Z4Model`) |
 
 Do not reuse `PPCE200Z4Model` for other z4 derivatives without documented equivalence.
 Educated-guess models keep `CompleteModel = 0` and cite AN4802 in the `.td` file.

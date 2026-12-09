@@ -97,10 +97,10 @@ flowchart TD
 ## TODOs
 
 - [x] Save plan to `plans/lsp-encodings-unblock.md` and commit per project plan rules
-- [ ] Add SSS078+/SRS236+/STD115+ citing LSPAPURM; leave SSS054/SSS076/SRS234/STD113 immutable
-- [ ] Build extract_lsp_encodings.py and checked-in plans/lsp-encodings.tsv from LSPAPURM Tables 15 + load/store
-- [ ] Add FeatureLSP; enable on three CPUs; add e200z425Bn3 ProcessorModel (NoSchedModel); remove ambiguous stub
-- [ ] Generate PPCInstrLSP.td + DecoderTableLSP32 wiring and pair/operand hooks as needed
-- [ ] Generate int_ppc_lsp_* / __builtin_lsp_* and 1:1 selection; SPEFSCR/SPV side effects
-- [ ] Full MC round-trip lit for every mnemonic; driver/builtin/negative tests
-- [ ] Update README, capability matrix, MPC5777M scope plan, and traceability index
+- [x] Add SSS078+/SRS236+/STD115+ citing LSPAPURM; leave SSS054/SSS076/SRS234/STD113 immutable
+- [x] Build extract_lsp_encodings.py and checked-in plans/lsp-encodings.tsv from LSPAPURM Tables 15 + load/store
+- [x] Add FeatureLSP; enable on three CPUs; add e200z425Bn3 ProcessorModel (NoSchedModel); remove ambiguous stub
+- [x] Generate PPCInstrLSP.td + DecoderTableLSP32 wiring and pair/operand hooks as needed
+- [x] Generate int_ppc_lsp_* / __builtin_lsp_* and 1:1 selection; SPEFSCR/SPV side effects
+- [x] Full MC round-trip lit for every mnemonic; driver/builtin/negative tests
+- [x] Update README, capability matrix, MPC5777M scope plan, and traceability index
