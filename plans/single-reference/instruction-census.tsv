@@ -52,7 +52,7 @@ dispSD4W	llvm/lib/Target/PowerPC/PPCInstrVLE.td	517	DispSD4W	VLE		not yet read
 vlememsd4b	llvm/lib/Target/PowerPC/PPCInstrVLE.td	524		VLE		not yet read
 vlememsd4h	llvm/lib/Target/PowerPC/PPCInstrVLE.td	525		VLE		not yet read
 vlememsd4w	llvm/lib/Target/PowerPC/PPCInstrVLE.td	526		VLE		not yet read
-SE_ADDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	621		VLE		not yet read
+SE_ADDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1638	se_addi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_CMPLI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	629		VLE		not yet read
 SE_SUBI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	637		VLE		not yet read
 SE_SUBI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	645		VLE		not yet read
