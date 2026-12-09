@@ -178,12 +178,44 @@ def : ProcessorModel<"e200z0", PPCE200Z0Model,
 def : ProcessorModel<"e200z0h", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
-// The e200z1: single issue, 32-bit Book E with the VLE APU, isel and msync.
-// Book E floating-point instructions trap (Table 3-1), so code is soft-float.
-// VLE pages are selected per page, so FeatureVLE stays off; -mvle sets it.
-// Reference Part Number: e200z1RM
-// Reference Location: Sections 1.1, 2.4.6.1, 3.1, 3.6, 3.9.1, pages 1-1 to 3-4
-// Reference Revision: Rev. 0, 09/2008
+// The e200z1 is a single-issue 32-bit Book E core with 32-bit GPRs and the VLE APU.
+// Section 3.9 defines the isel APU. Book E floating-point instructions are not supported.
+// The model does not set FeatureVLE. That gap is SRD-006.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z1 Power Architecture Core Reference Manual [e200z1RM].pdf
+//     e200z1RM, Rev. 0, 09/2008
+//     Section 1.1, printed p. 1-1
+//     PDF p. 21
+//     Single-issue Book E core with 32-bit GPRs and the VLE APU
+//     e200_references/cores/e200z1 Power Architecture Core Reference Manual [e200z1RM].pdf
+//     e200z1RM, Rev. 0, 09/2008
+//     Section 3.9
+//     PDF p. 58
+//     Freescale EIS isel APU
+//
+// Applicability:
+//   Core: e200z1. NoSchedModel. This is not a family name for another core.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_MISMATCH
+//
+// Verification:
+//   SRD-006 records the missing FeatureVLE.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z1", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
