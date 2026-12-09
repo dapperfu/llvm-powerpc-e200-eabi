@@ -304,6 +304,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1]>,
+  // mfmsr: latency 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_SprMFMSR,      [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
