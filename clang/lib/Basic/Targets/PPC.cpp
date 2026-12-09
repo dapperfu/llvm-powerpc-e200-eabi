@@ -1407,6 +1407,58 @@ e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
   return true;
 }
 
+/// Double Reference: Builds the feature map from the processor defaults, turns
+/// hard-float off for a model with no floating-point unit, runs
+/// ppcUserFeaturesCheck and e200z4251n3FeaturesCheck, rejects VLE on a
+/// little-endian triple, then applies the upstream POWER checks.
+///
+/// Requirements:
+///   N/A at this function. It calls e200z4251n3FeaturesCheck, which carries
+///   SRS007, SRS107, SRS182 and IRS048. No UID is linked to the little-endian
+///   VLE rejection.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM, Variable-Length Encoding (VLE) Programming Environments Manual,
+///     Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Section 2.5.5 Instruction Alignment and Byte Ordering, PDF p. 31,
+///     printed p. 2-11. Fetching VLE instructions from a little-endian page is
+///     an instruction storage interrupt byte-ordering exception.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=31
+///   STMicroelectronics:
+///     UM0438, Variable-Length Encoding (VLE) extension programming interface
+///     manual, Rev 1, July 2007 (STMicroelectronics).
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Chapter 2 Application Binary Interface, 2.1 Instruction and data
+///     representation, PDF p. 12, printed p. 12. VLE instructions are supported
+///     only in big-endian mode; the VLE ABI is endian-independent for data.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=12
+///
+/// Applicability:
+///   Clang front end, PowerPC targets. The VLE check applies to powerpcle
+///   triples with +vle or a VLE default.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL
+///   Both pages require big-endian VLE instruction pages, which the
+///   little-endian rejection enforces. The code is stricter: it rejects the
+///   whole little-endian triple, while UM0438 leaves data endianness free
+///   (DRD-CLANG-PPC-CPP-002). The other checks are upstream POWER logic that
+///   neither page defines.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit. Related
+///   test, not run: clang/test/Preprocessor/ppc-e200.c (powerpcle RUN lines).
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Traceability of e200 front-end target configuration to
+///   manufacturer pages.
+///   Review: Independent review not performed.
 bool PPCTargetInfo::initFeatureMap(
     llvm::StringMap<bool> &Features, DiagnosticsEngine &Diags, StringRef CPU,
     const std::vector<std::string> &FeaturesVec) const {
