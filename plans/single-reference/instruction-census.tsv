@@ -1304,7 +1304,7 @@ ZVCMPGTHS	llvm/lib/Target/PowerPC/PPCInstrLSP.td	118		LSP	implemented and verifi
 ZVCMPLTHU	llvm/lib/Target/PowerPC/PPCInstrLSP.td	119		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 227 extended opcode 561 matches the generated definition. The generated body was not edited.
 ZVCMPLTHS	llvm/lib/Target/PowerPC/PPCInstrLSP.td	120		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 227 extended opcode 561 matches the generated definition. The generated body was not edited.
 ZVCMPEQH	llvm/lib/Target/PowerPC/PPCInstrLSP.td	121		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 227 extended opcode 562 matches the generated definition. The generated body was not edited.
-ZPKSWGSHFRS	llvm/lib/Target/PowerPC/PPCInstrLSP.td	122		LSP		not yet read
+ZPKSWGSHFRS	llvm/lib/Target/PowerPC/PPCInstrLSP.td	122		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 227 extended opcode 568 matches the generated definition. The generated body was not edited.
 ZPKSWGSWFRS	llvm/lib/Target/PowerPC/PPCInstrLSP.td	123		LSP		not yet read
 ZVPKSHGWSHFRS	llvm/lib/Target/PowerPC/PPCInstrLSP.td	124		LSP		not yet read
 ZVPKSWSHFRS	llvm/lib/Target/PowerPC/PPCInstrLSP.td	125		LSP		not yet read
