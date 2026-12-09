@@ -980,7 +980,7 @@ EVNEGB	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	18841	evnegb	SPE2	blocked by miss
 EVNEGBO	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	18878	evnegbo	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVNEGBOS	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	18915	evnegbos	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVNEGBS	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	18952	evnegbs	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
-EVNEGD	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	2456		SPE2		not yet read
+EVNEGD	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	18989	evnegd	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVNEGDS	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	2460		SPE2		not yet read
 EVNEGH	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	2464		SPE2		not yet read
 EVNEGHO	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	2468		SPE2		not yet read
