@@ -1508,6 +1508,38 @@ def SE_AND : VLEForm_RR_tied<0x46, "se_and $RX, $RY", IIC_IntGeneral>;
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let Defs = [CR0] in
+// SE_AND_rec is the VLE instruction se_and..
+// PDF p. 42 shows bits 0 through 6 as 0100011 and bit 7 as Rc. Rc = 1 is opcode 0x47.
+// The definition uses that encoding. Operand fields other than the record or link bit are not in this sentence.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction diagram
+//     PDF p. 42
+//     se_and.
+//
+// Applicability:
+//   VLE instruction se_and.. Core availability is not on this page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 42 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_AND_rec : VLEForm_RR_tied<0x47, "se_and. $RX, $RY", IIC_IntGeneral>;
 }
 
