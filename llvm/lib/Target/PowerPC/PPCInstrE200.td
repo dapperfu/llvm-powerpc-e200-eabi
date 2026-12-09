@@ -307,6 +307,37 @@ def STHDX : XForm_8<31, 675, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // FIXME: Authoritative core reference required.
 def STWDX : XForm_8<31, 707, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "stwdx $RST, $RA, $RB", IIC_LdStStore, []>;
+// DSN is the instruction dsn.
+// PDF p. 815 lists dsn as primary opcode 31 and extended opcode 473. The definition uses 483.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     EREF 2.0, Rev. 0, 09/2011
+//     Opcode or feature table
+//     PDF p. 815
+//     dsn
+//
+// Applicability:
+//   e200 core-specific instruction dsn.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_MISMATCH
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // dsn sends the decoration in rA to address (rB) with no data. It is treated
 // like a store for translation, ordering and debug.
 // FIXME: Authoritative core reference required.
