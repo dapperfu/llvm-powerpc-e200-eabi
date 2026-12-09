@@ -651,6 +651,12 @@ let isCompare = 1 in {
 // Reference Revision: Rev. 0, 10/2009
 def EFSTSTEQ       : EFXForm_3<734, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efststeq $crD, $RA, $RB", IIC_FPCompare>;
+// efststgt is primary opcode 4 with extended opcode 0x2DC in bits 21-31. crfD
+// is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 5-17 and e200z760RM
+// Table 5-17 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.2, Table 6-17, page 6-117
+// Reference Revision: Rev. 0, 10/2009
 def EFSTSTGT       : EFXForm_3<732, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efststgt $crD, $RA, $RB", IIC_FPCompare>;
 def EFSTSTLT       : EFXForm_3<733, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
