@@ -255,6 +255,49 @@ MEMORY
      *   Review: AI-assisted reference check only. Independent human
      *   review is outstanding.
      */
+    /* flash_rchw LENGTH is 0x8. Section 56.4.5.2 puts the
+     * reset configuration half-word at offset 0 and the
+     * application start address at offset 4. It does not print a
+     * length of 8. The length was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+     *     Document: MPC5744P Reference Manual
+     *     Revision: Rev. 6
+     *     Date: 06/2016
+     *     Section: 56.4.5.2 Reset Configuration Half-Word
+     *     Page: 2233
+     *     PDF Page: 2595
+     *     The half-word is at offset 00h. A valid BOOT_ID boots
+     *     from the application start address at offset 04h.
+     *
+     * Applicability:
+     *   Chip: MPC5744P
+     *   Silicon: unavailable
+     *   Core: e200z4251n3 is the application core named above.
+     *   Restrictions: The length stays 0x8.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_PARTIAL
+     *
+     * Verification:
+     *   The length was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     flash_rchw : ORIGIN = 0x00FA0000, LENGTH = 0x8
     m_text : ORIGIN = 0x01000000, LENGTH = 0x200000
     m_data : ORIGIN = 0x40000000, LENGTH = 0x60000
