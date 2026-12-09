@@ -49,7 +49,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 | `e200z4204n3` | no | only | no | scalar efs* | `PPCE200Z4204Model` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 4 |
 | `e200z4201n3` | no | only | no | scalar | `PPCE200Z4201Model` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 4 |
 | `e200z210n3` | no | only | no | no | `PPCE200Z210Model` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 3 |
-| `e200z6` | yes | no | SPE | SPFP | `PPCE200Z6Model` | Partial | `.../e200z6 PowerPC Core Reference Manual [e200z6RM].pdf` |
+| `e200z6` | yes | no | SPE | SPFP | `PPCE200Z6Model` | Partial; GPR file is SRD-010 | `.../e200z6 PowerPC Core Reference Manual [e200z6RM].pdf` |
 | `e200z6vle` | yes | optional | SPE | SPFP + muladd | `PPCE200Z6Model` | Partial | e200z6RMAD1; MPC5566RM |
 | `e200z759n3` | yes | yes | SPE 1.1 | EFPU2 | none | Partial | `.../e200z759n3 Core Reference Manual [e200z759n3CRM].pdf` |
 | `e200z760` | yes | yes | SPE2 | EFPU2 | `PPCE200Z760Model` | Partial | `.../e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf` |

@@ -762,11 +762,45 @@ def : ProcessorModel<"e200z760", PPCE200Z760Model,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2, FeatureSPE2,
                    FeaturePartwordAtomic, FeatureDNH, FeatureVolatileContext,
                    FeatureGPR64File]>;
-// e200z6 PowerPC Core RM, Rev. 0: Table 3-1, 3.3, 3.6.1, 3.6.3, 3.6.4. SPE
-// APU and single-precision scalar and vector embedded floating point. This
-// manual does not describe VLE. The multiply-add instructions are only on the
-// e200z6 parts with VLE (EB689 Table 1), so FeatureEFPMulAdd is not set.
-// Chapter 7 is the pipeline, shared with e200z6vle.
+// The e200z6 is a single-issue 32-bit Book E core with 64-bit GPRs.
+// The opened manual has no VLE string, and the model leaves FeatureVLE unset.
+// The model also leaves FeatureGPR64File unset. That gap is SRD-010.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+//     e200z6RM, Rev. 0, 6/2004
+//     Chapter 1
+//     PDF p. 27
+//     Single-issue Book E core with 64-bit GPRs
+//     e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+//     e200z6RM, Rev. 0, 6/2004
+//     Printed p. 3-15
+//     PDF p. 135
+//     Scalar and vector single-precision forms
+//
+// Applicability:
+//   Core: e200z6. The VLE variant is e200z6vle.
+//   Schedule: PPCE200Z6Model. It was not compared with a latency table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_MISMATCH
+//
+// Verification:
+//   SRD-010 records the register file.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z6", PPCE200Z6Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP]>;
