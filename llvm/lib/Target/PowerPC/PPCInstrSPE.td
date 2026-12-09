@@ -10196,6 +10196,33 @@ let isAsmParserOnly = 1 in {
 def SPELWZ        : DForm_1<32, (outs spe4rc:$RST), (ins (memri $D, $RA):$addr),
                             "lwz $RST, $addr", IIC_LdStLoad,
                             [(set f32:$RST, (load iaddr:$addr))]>;
+// SPELWZX is the integer instruction lwzx on an SPE register class.
+// The mnemonic is the Book E integer form, with an SPE register class.
+// An SPE opcode page was not used for this definition.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Integer memory operation on an SPE register class.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The definition was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // lwzx loads an f32 held in a GPR; it is the X-form lwzx, primary opcode 31
 // with extended opcode 23 in bits 21-30. Only the assembly parser matches this
 // alias.
