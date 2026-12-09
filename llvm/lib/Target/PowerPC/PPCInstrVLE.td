@@ -257,13 +257,38 @@ def SE_ISYNC : VLEForm_C<0x0001, "se_isync", IIC_SprISYNC>;
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_SC : VLEForm_C<0x0002, "se_sc", IIC_SprSC>;
 
-// se_rfi, se_rfci, se_rfdi, se_rfmci: privileged returns from interrupts
-// (VLEPEM ch. 3; Table B-3: 0008-000B).
-// se_rfi is the 16-bit C-form word 0x0008.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_RFI is the 16-bit VLE C-form instruction se_rfi.
+// VLEPEM Table B-3 lists C 0008 as se_rfi.
+// The definition places that word in bits 0 through 15. The LK variants are not this row.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table B-3
+//     PDF p. 141
+//     C 0008 se_rfi Return from Interrupt
+//
+// Applicability:
+//   VLE 16-bit C form. Core availability is not restated on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-3 on PDF p. 141 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_RFI : VLEForm_C<0x0008, "se_rfi", IIC_SprRFI>;
 // se_rfci is the 16-bit C-form word 0x0009.
 // Reference Part Number: e200z3coreRM
