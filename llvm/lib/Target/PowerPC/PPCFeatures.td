@@ -302,20 +302,47 @@ def FeatureEFPMulAdd : SubtargetFeature<"efp-madd", "HasEFPMulAdd", "true",
 def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
                                         "Enable Embedded Floating-Point APU 2 instructions",
                                         [FeatureSPFP, FeatureEFPMulAdd]>;
-// SPE version 2.1: SIMD on two, four or eight elements of the 64-bit GPRs and File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// an accumulator, fully backward compatible with SPE 1.1. The e200z760n3 and File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// the e200z7260n3 have it. The e200z759n3 has SPE 1.1 and does not set it. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Reference Location: Chapter 6, page 6-1 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Reference Part Number: AN4802 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Reference Location: Section 2.1, Tables 3 and 4, pages 4-5 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Reference Part Number: e200z759n3CRM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Reference Location: Chapter 6, page 261 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Reference Revision: Rev. 2, January 2015 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 274; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4 and 5; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 259
-// Implements: SRS215
-// Implements: SRS216
+// This flag turns on SPE version 2.1 instructions.
+// e200z760RM chapter 6 describes signal processing engine version 2.1.
+// AN4802 Table 3 lists SPE2 for the e200z7260n3 and SPE 1.1 for the e200z759n3.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+//   e200z760RM, Rev. 2, 06/2012
+//   Chapter 6, printed p. 6-1
+//   PDF p. 274
+//   Signal processing engine, version 2.1
+//   Freescale:
+//   e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//   AN4802, Rev 0, 10/2013
+//   Section 2, Table 3, p. 4
+//   PDF p. 4
+//   e200z7260n3 SPE2 and e200z759n3 SPE 1.1 rows
+//
+// Applicability:
+//   Extension: SPE version 2.1
+//   Core: e200z760n3 and e200z7260n3. The e200z759n3 row is SPE 1.1.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   MULTI_VERIFIED
+//
+// Verification:
+//   PDF page 274 and AN4802 page 4 were read.
+//   This header commit did not run llvm-lit.
+//   SPE2 bit patterns are a later instruction pass and are not verified here.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
                                    "Enable SPE2 instructions",
                                    [FeatureSPE]>;
