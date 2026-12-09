@@ -1972,6 +1972,57 @@ const char *const PPCTargetInfo::GCCRegNames[] = {
     "v31", "vrsave", "vscr", "spe_acc", "spefscr", "sfp"
 };
 
+/// Double Reference: Returns GCCRegNames, the register names accepted in inline
+/// assembly operands and clobbers: r0-r31 at 0-31, f0-f31 at 32-63, then mq,
+/// lr, ctr, ap, cr0-cr7, xer, v0-v31, vrsave, vscr, spe_acc, spefscr and sfp.
+///
+/// Requirements:
+///   N/A - No UID is mapped to this function in reqs/trace/file_register.tsv.
+///   SRS111 (inline assembly register validation) is related; see
+///   DRD-CLANG-PPC-CPP-005.
+///
+/// References:
+///   NXP/Freescale:
+///     Power Architecture 32-bit ABI Supplement 1.0 Embedded, 1.3, April 19,
+///     2011 (Freescale Semiconductor with IBM, Green Hills, CodeSourcery and
+///     Eager Consulting).
+///     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+///     Section 3.4, Table 3-34 Register Mappings, PDF p. 67, printed p. 59.
+///     Maps R0-R31 to 0-31, F0-F31 to 32-63, CR 64, FPSCR 65, MSR 66, ACC 99,
+///     SPRs 100-1123, V0-V31 1124-1155, SPE upper GPR halves 1200-1231.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=67
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 3.2 Register model for 32-bit Book E implementations, PDF p. 47,
+///     printed p. 47. Book E register model; the embedded floating-point APUs
+///     do not implement FPRs.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=47
+///
+/// Applicability:
+///   Clang front end, all PowerPC targets. The table does not depend on the
+///   processor.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL
+///   The r0-r31 and f0-f31 names and indices 0-63 agree with Table 3-34.
+///   Indices 64 and above do not match Table 3-34, although the source comment
+///   calls them DWARF numbers (DRD-CLANG-PPC-CPP-004). RM0004 confirms e200
+///   embedded floating point has no FPRs, yet f0-f31 are accepted for every
+///   PowerPC processor (DRD-CLANG-PPC-CPP-005).
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Traceability of e200 front-end target configuration to
+///   manufacturer pages.
+///   Review: Independent review not performed.
 ArrayRef<const char *> PPCTargetInfo::getGCCRegNames() const {
   return llvm::ArrayRef(GCCRegNames);
 }
