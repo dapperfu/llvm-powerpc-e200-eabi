@@ -16,6 +16,8 @@
 //===----------------------------------------------------------------------===//
 
 def PPCE200Z4256Model : SchedMachineModel {
+  // Two instructions can issue per cycle.
+  // FIXME: Authoritative core reference required.
   let IssueWidth = 2;
   let CompleteModel = 0;
 }
