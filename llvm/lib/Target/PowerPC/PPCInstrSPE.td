@@ -9956,6 +9956,38 @@ def EFSMADD        : EFXForm_1<706, (outs spe4rc:$RT),
                                (ins spe4rc:$RTi, spe4rc:$RA, spe4rc:$RB),
                                "efsmadd $RT, $RA, $RB", IIC_FPFused, []>,
                      RegConstraint<"$RTi = $RT">;
+// EFSMSUB is the scalar embedded floating-point instruction efsmsub.
+// e200z4RM Table 6-17 lists extended opcode 707 for efsmsub.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Table 6-17
+//     PDF p. 320
+//     efsmsub extended opcode 707
+//
+// Applicability:
+//   Scalar single-precision EFPU instruction efsmsub. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table 6-17 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efsmsub is primary opcode 4 with extended opcode 0x2C3 in bits 21-31.
 // e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the same encoding.
 // Reference Part Number: e200z4RM
