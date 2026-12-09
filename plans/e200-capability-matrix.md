@@ -37,7 +37,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 
 | Exact CPU | Book E | VLE | SPE / SPE2 | EFPU | Schedule | Status | Manual |
 |---|---|---|---|---|---|---|---|
-| `e200z0` / `e200z0h` | no | only | no | no | `PPCE200Z0Model` | Partial | `e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf` |
+| `e200z0` / `e200z0h` | manual is VLE-only; FeatureVLE implies Book E (SRD-005) | only | no | no | `PPCE200Z0Model` | Partial; FeatureMFTB is SRD-001 | `e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf` |
 | `e200z1` | yes | optional | no | no | none | Partial | `.../e200z1 Power Architecture Core Reference Manual [e200z1RM].pdf` |
 | `e200z3` | yes | optional | SPE APU | SPFP | none | Partial | `.../e200z3 PowerPC Core Reference Manual [UM0434].pdf` / `e200z3coreRM` |
 | `e200z4d` | yes | yes | SPE 1.1 | (chip) | none yet | Partial (new) | RM0032 device section; not an n3 cover name |

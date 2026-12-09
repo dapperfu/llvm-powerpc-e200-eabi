@@ -79,14 +79,55 @@ def : ProcessorModel<"g5", G5Model,
 // e200z760 or the e200z759n3. FeatureVLE stays off on e200z446n3 because that
 // core also executes Book E pages.
 
-// The e200z0: single issue, 32-bit, VLE only, with isel and msync and no File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
-// floating-point registers, so code is soft-float. Chapter 4 timing is the File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
-// PPCE200Z0Model schedule. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
-// Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
-// Reference Location: Sections 1.1.1, 2.1, 3.4, 3.7.1, pages 1-1 to 3-3 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
-// Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
-// FIXME: Table 3-3, page 3-6, lists TBU and TBL as unimplemented, but this File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
-// model sets FeatureMFTB. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
+// The e200z0 is single-issue and VLE-only, with 32-bit GPRs and no FPRs.
+// Section 3.7 defines isel, and section 3.4 defines msync.
+// FeatureVLE implies Book E, and the model sets FeatureMFTB. The manual does not.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//     e200z0CORERM, Rev. 0, 4/2008
+//     Section 1.1, printed p. 1-1
+//     PDF p. 23
+//     VLE-only, single-issue, 32-bit GPRs
+//     e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//     e200z0CORERM, Rev. 0, 4/2008
+//     Register model, printed p. 2-4
+//     PDF p. 34
+//     FPR0-FPR31 and FPSCR are absent
+//     e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//     e200z0CORERM, Rev. 0, 4/2008
+//     Section 3.7
+//     PDF p. 57
+//     isel APU
+//     e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//     e200z0CORERM, Rev. 0, 4/2008
+//     Table 3-3, printed p. 3-6
+//     PDF p. 60
+//     TBU and TBL unimplemented
+//
+// Applicability:
+//   Core: e200z0. e200z0h is the next model.
+//   Schedule: PPCE200Z0Model. Chapter 4 was not compared instruction by instruction.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_MISMATCH
+//
+// Verification:
+//   SRD-001 records FeatureMFTB. SRD-005 records the Book E implication.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z0", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
