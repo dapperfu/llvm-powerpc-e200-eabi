@@ -93,10 +93,15 @@ def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
 def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
                                   "Enable Lightweight Signal Processing (LSP) "
                                   "APU instructions">;
-// The single-precision embedded floating-point APU (SPFP APU) of the e200z3
-// and e200z6: the scalar and vector single-precision instructions, without the
-// double-precision efd* ones (e200z3 RM 5.10.4, Table 107; e200z6 RM 3.6.4,
-// Table 3-6). Double precision is then soft-float.
+// The single-precision embedded floating-point APUs (SPFP) of the e200z3 and File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
+// e200z6: scalar efs* and vector evfs* in the GPRs. Their tables list no File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
+// double-precision efd* forms, so double precision is soft-float. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
+// Reference Location: Section 3.10.6, Table 3-8, pages 3-15 to 3-16 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
+// Reference Location: Section 3.6.4, Table 3-6, pages 3-15 to 3-16 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
+// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 143 to 144; e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 135 to 136
 def FeatureSPFP : SubtargetFeature<"spfp", "HasSPFP", "true",
                     "Enable only single-precision SPE embedded floating point "
                     "(no efd* instructions)",
