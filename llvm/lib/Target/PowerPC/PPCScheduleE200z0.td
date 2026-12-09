@@ -351,6 +351,11 @@ def PPCE200Z0Model : SchedMachineModel {
   // Reference Location: Section 4.1, page 4-1; Section 4.1.4, page 4-4 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
   // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
   let IssueWidth = 1;
+  // A load has 1-cycle latency, and a dependent ALU instruction gets File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+  // its data with no stall. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+  // Reference Location: Section 4.2.2, page 4-5 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
   let LoadLatency = 1;
   let MispredictPenalty = 2;
   let CompleteModel = 0;
