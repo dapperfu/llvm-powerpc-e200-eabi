@@ -286,6 +286,48 @@ class PPCGPRRegisterClass<list<ValueType> regTypes, int alignment, dag regList,
 //    (PPCReg<regClassName>AsmOperand).
 // Usage: def spe4rc : PPCRegOperandOnly<"GPRC">;
 //   Creates: spe4rc RegisterOperand wrapping GPRC, using PPCRegGPRCAsmOperand.
+// PPCRegOperandOnly makes a RegisterOperand for an existing register
+// class and reuses that class's PPCReg<Name>AsmOperand parser class. Its
+// one user is spe4rc, the SPE operand that wraps GPRC.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//   Does not independently define processor behavior.
+//
+// References:
+//   NXP/Freescale: EREF 2.0, Rev. 0, 09/2011, Freescale Semiconductor
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     Section 5.2 Instruction Fields, Table 5-2, page 5-4, PDF p. 318
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=318
+//   STMicroelectronics: RM0004, DocID13694 Rev 2, May 2015
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     Section 7.2 Instruction fields, Table 196, page 336, PDF p. 336
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=336
+//   Neither page defines LLVM RegisterOperand or AsmOperandClass
+//   records. They define the GPR fields (rA, rB, rD, rS) that
+//   instruction operands name.
+//   SSS 2.1 has not admitted RM0004 (execution plan, Conflicts).
+//
+// Applicability:
+//   LLVM PowerPC TableGen. Reached on e200 through spe4rc (SPE
+//   instructions in PPCInstrSPE.td).
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED - The behavior comes from LLVM TableGen,
+//   not from either manual.
+//
+// Verification:
+//   No test names this class. SPE MC tests (for example
+//   llvm/test/MC/PowerPC/e200z4251n3-efp.s) parse operands through spe4rc.
+//   Not run in this commit. Verification gap.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 class PPCRegOperandOnly<string regClassName>
   : RegisterOperand<!cast<RegisterClass>(regClassName)> {
   let ParserMatchClass =
