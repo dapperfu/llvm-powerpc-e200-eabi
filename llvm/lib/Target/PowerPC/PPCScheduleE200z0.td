@@ -229,6 +229,12 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Engineering Note: the base-register update is assumed to take 1 cycle. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1, 1]>,
+  // Load and store multiple take 1+n cycles, where n is the number of File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // registers moved. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 4.7, Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // FIXME: The itinerary models 1 cycle and does not scale with n. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_LdStLMW,       [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z0_LSU]>],
