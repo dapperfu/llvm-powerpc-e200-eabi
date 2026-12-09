@@ -496,11 +496,60 @@ static bool isSCI8(uint32_t Value) {
   return PPC::encodeVLESCI8(Value).has_value();
 }
 
-// The D8 update forms hold an 8-bit displacement (VLEPEM A.2, D8 form). For a
-// larger one, do the access with the D form and then update the base. The two
-// steps are not atomic, so the stack pointer, whose update must not leave a
-// window below the back chain, is never split; frame lowering keeps its
-// displacement in range.
+/// Converts a Book E load or store with update to the VLE D8 update form when
+/// the displacement fits 8 signed bits; otherwise it emits the D-form access
+/// and then e_add16i on the base. The stack pointer r1 is never split, because
+/// the two steps are not atomic and its update must not leave a window below
+/// the back chain; frame lowering keeps r1 displacements in range.
+///
+/// Requirements:
+///   MISSING - No requirement names this helper. It supports SRS061 (loads
+///   and stores with the update addressing forms) through
+///   PPCVLEConversion::convert; no Implements link.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     2.4.1 Integer Load Instructions, printed p. 2-8, PDF p. 28: update form
+///     is invalid if rA = 0 or rA = rD, as in the UISA.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=28
+///     Table 3-2 D and D8 fields, printed p. 3-5, PDF p. 37: D8 is an 8-bit
+///     signed displacement, D a 16-bit signed displacement.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=37
+///     e_lbz/e_lbzu, printed p. 3-39, PDF p. 71.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=71
+///     e_lwz/e_lwzu, printed p. 3-44, PDF p. 76: e_lwzu places EA in rA.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=76
+///     e_add16i rD,rA,SI, printed p. 3-7, PDF p. 39: GPR(RA) + EXTS(SI).
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=39
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007 (STMicroelectronics).
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Section 3 Instruction set, printed p. 20, PDF p. 20. Closest section:
+///     VLE supports reduced displacements. The page does not define D8.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
+///     UM0438 defers instruction formats to the EREF; no STMicroelectronics
+///     PDF in the submodule defines D8 or the e_*u update forms.
+///
+/// Applicability:
+///   VLE code on every VLE subtarget: lbzu, lhzu, lhau, lwzu, stbu, sthu, stwu.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   SINGLE_NXP
+///   VLEPEM defines D8, D and the update semantics; the split keeps the
+///   Book E effect (access at base + D, then base = base + D).
+///
+/// Verification:
+///   Comment-only check. Verification gap: no test was run in this session.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Architectural specification traceability; instruction selection.
+///   Review: Independent review not performed.
 bool PPCVLEConversion::convertUpdateForm(MachineInstr &MI, unsigned NewOpc) {
   // Loads: RT, EA, D, RA. Stores: EA, RS, D, RA.
   const MachineOperand &Disp = MI.getOperand(2);
