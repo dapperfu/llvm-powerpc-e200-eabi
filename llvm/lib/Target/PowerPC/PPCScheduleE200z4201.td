@@ -360,7 +360,13 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [1, 1]>,
-  // Table 14-5: mfmsr and internal mfspr latency 1. Debug SPR moves are 4.
+  // mfmsr: 1-cycle latency.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-3, page 4-21
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Table 4-3 covers the e200z446n3; the e200z4201n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMFMSR,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
