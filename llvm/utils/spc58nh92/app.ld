@@ -1,7 +1,81 @@
-/* SPC58NH92 lockstep application core e200z4256n3.
-   Memory map: RM0452 Rev. 4 Table 6 (code flash) and system map
-   (processor local RAM at 0x40000000). RCHW at the start of code flash
-   block0 (0x00FC0000). Lockstep checker has no separate ELF. */
+/* The opening comment says the SPC58NH92 lockstep application
+ * core is an e200z4256n3. RM0452 describes the SPC58xHx and
+ * says one e200z4256n3 is paired with a safety checker in
+ * delayed lock-step, while DS12304 lists the SPC58NH92
+ * orderable and says e200z4. Table 5 calls 0x40000000 System
+ * RAM, Table 8 puts processor local RAM at 0x50000000, and
+ * Table 127 searches first at 0x00FC0000, the start of code
+ * flash block 0.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   STMicroelectronics:
+ *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+ *     Document: RM0452
+ *     Revision: Rev 4
+ *     Date: June 2021
+ *     Section: 2.1.2 Core features
+ *     Page: 58
+ *     PDF Page: 58
+ *     One e200z4256n3 in the processing shell is paired with a
+ *     safety checker in delayed lock-step. The cover and this
+ *     page name SPC58xHx and do not print SPC58NH92. The page
+ *     prints www.st.com on the manual cover.
+ *     Section: 5 Table 5 Overview Memory Map
+ *     Page: 76
+ *     PDF Page: 76
+ *     0x40000000 through 0x407FFFFF is System RAM. Processor
+ *     local RAM is 0x50000000 through 0x5FFFFFFF. The old
+ *     comment called 0x40000000 processor local RAM.
+ *     Section: 5.1 Table 6 Flash memory map
+ *     Page: 77
+ *     PDF Page: 77
+ *     0x00FC0000 through 0x00FC3FFF is 16 KB Code Flash block0.
+ *     Section: 8.3.12 Table 127 SSCM boot record search
+ *     Page: 312
+ *     PDF Page: 312
+ *     The first search address is 0x00FC0000, Flash 16 KB Code
+ *     Block 0, parameter RCHW_LOC_0. The manual does not
+ *     discuss ELF files.
+ *     chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf
+ *     Document: DS12304
+ *     Revision: Rev 5
+ *     Date: June 2021
+ *     Section: Features; ordering information
+ *     Page: 1, 2
+ *     PDF Page: 1, 2
+ *     The features list says high performance e200z4 triple
+ *     core. The ordering table includes SPC58NH92. It does not
+ *     print e200z4256n3.
+ *
+ * Applicability:
+ *   Chip: SPC58xHx in RM0452. DS12304 lists the SPC58NH92
+ *   orderable.
+ *   Silicon: unavailable
+ *   Core: e200z4256n3 on the RM0452 pages. DS12304 says e200z4.
+ *   Restrictions: No memory address or size was changed. The
+ *   manual does not say the checker has no separate ELF.
+ *
+ * Errata:
+ *   UNAVAILABLE. No SPC58xHx mask-set errata file was opened
+ *   for this comment.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   No memory region, address, or section command was changed.
+ *   This commit did not run a test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 
 OUTPUT_FORMAT(elf32-powerpc)
 OUTPUT_ARCH(powerpc)
