@@ -713,6 +713,11 @@ def SE_SRWI : VLEForm_IM5_tied<0x34, "se_srwi $RX, $UI5", IIC_IntSimple>;
 // FIXME: Authoritative core reference required.
 let Defs = [CARRY] in
 def SE_SRAWI : VLEForm_IM5_tied<0x35, "se_srawi $RX, $UI5", IIC_IntShift>;
+// se_slwi is the IM5 form 0x6C00 with UI5 in bits 7:11 and RX in bits 12:15.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def SE_SLWI : VLEForm_IM5_tied<0x36, "se_slwi $RX, $UI5", IIC_IntSimple>;
 
 // se_li (VLEPEM ch. 3; Table B-3: 4800): GPR(RX) <- zero-extended UI7.
