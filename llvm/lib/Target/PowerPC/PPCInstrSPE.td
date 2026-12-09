@@ -2491,6 +2491,11 @@ def EVFSADDX       : EVXForm_1<680, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVFSSUBX       : EVXForm_1<681, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfssubx $RT, $RA, $RB", IIC_VecComplex, []>;
+// evfsaddsubx is primary opcode 4 with extended opcode 0x2AA in bits 21-31.
+// e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-115
+// Reference Revision: Rev. 0, 10/2009
 def EVFSADDSUBX    : EVXForm_1<682, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsaddsubx $RT, $RA, $RB", IIC_VecComplex, []>;
 def EVFSSUBADDX    : EVXForm_1<683, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
