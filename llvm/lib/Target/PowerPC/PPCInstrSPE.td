@@ -927,6 +927,12 @@ def EVFSCMPLT      : EVXForm_3<653, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
                                "evfscmplt $crD, $RA, $RB", IIC_FPSGeneral, []>;
 }
 
+// evfsctsf is primary opcode 4 with extended opcode 0x297 in bits 21-31. Bits
+// 11-15 must be 0. e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the
+// same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-115
+// Reference Revision: Rev. 0, 10/2009
 def EVFSCTSF        : EVXForm_2a<663, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfsctsf $RT, $RB", IIC_VecComplex, []>;
 def EVFSCTSI        : EVXForm_2a<661, (outs sperc:$RT), (ins sperc:$RB),
