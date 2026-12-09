@@ -6359,6 +6359,37 @@ defm MCSRRW : VLEVolatileContext<7, "mcsrr">;
 
 // e_dnh (e200z4 RM 3.11.1; e200z7 RM 3.10.1): Debug Notify Halt in VLE pages.
 let Predicates = [HasVLE, HasDNH], hasSideEffects = 1 in
+// E_DNH is the VLE instruction e_dnh.
+// PDF p. 101 says e_dnh halts when EDBCR[DNH_EN] is set and otherwise raises an illegal-instruction exception.
+// The extracted page does not show the opcode word. The definition's extended opcode 97 was not confirmed from it.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//   e200z4RM, Rev. 0, 10/2009
+//   Section 3.11.1
+//   PDF p. 101
+//   e_dnh behavior
+//
+// Applicability:
+//   VLE debug notify halt. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF p. 101 was read. The opcode word was not on the extracted text. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_DNH : XFXForm_DUI<31, 97, (outs), (ins u5imm:$DUI, u10imm:$DUIS),
                         "e_dnh $DUI, $DUIS", IIC_BrB>;
 
