@@ -2,6 +2,10 @@
 """Generate llvm/lib/Target/PowerPC/PPCInstrLSP.td from plans/lsp-encodings.tsv.
 
 Authority: LSPAPURM Rev. 3 (e200_references/instructions/LSPAPURM.pdf).
+
+Table 15, PDF pages 225 through 234, was compared with the 72 generated
+instruction definitions named in the instruction census. Each extended
+opcode matched. This comparison does not edit the generated bodies.
 """
 
 from __future__ import annotations
