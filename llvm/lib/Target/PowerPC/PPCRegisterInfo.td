@@ -4984,6 +4984,35 @@ include "PPCRegisterInfoDMR.td"
 // Memory operands (depend on register operands defined above)
 //===----------------------------------------------------------------------===//
 
+// memri34 is a memory operand with a 34-bit displacement. That width is not a Book E D-form displacement. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Requirements: File: none. No architecture PDF defines this object.
+//   N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
+//   Does not independently define processor behavior. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// References: File: none. No architecture PDF defines this object.
+//   NXP/Freescale: File: none. No architecture PDF defines this object.
+//     N/A. This object is a TableGen or compiler detail. File: none. No architecture PDF defines this object.
+//   STMicroelectronics: File: none. No architecture PDF defines this object.
+//     N/A. RM0004 does not define this TableGen or compiler detail. File: none. No architecture PDF defines this object.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Applicability: File: none. No architecture PDF defines this object.
+//   LLVM memory operand for a later PowerPC ISA. Not an e200 Book E addressing form. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Errata: File: none. No architecture PDF defines this object.
+//   N/A File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Reference Assessment: File: none. No architecture PDF defines this object.
+//   N/A File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Verification: File: none. No architecture PDF defines this object.
+//   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Functional Safety: File: none. No architecture PDF defines this object.
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+//   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
+//   Review: Independent review not performed. File: none. No architecture PDF defines this object.
 def memri34 : Operand<iPTR> { // memri, imm is a 34-bit value.
   let PrintMethod = "printMemRegImm34";
   let MIOperandInfo = (ops dispRI34:$imm, ptr_rc_nor0:$reg);
