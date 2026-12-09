@@ -645,20 +645,65 @@ static bool ppcUserFeaturesCheck(DiagnosticsEngine &Diags,
   return !Found;
 }
 
-/// Reject an option that contradicts a VLE-only scalar embedded-floating-point
-/// processor. The e200z4251n3 is that core of the MPC5744P (MPC5744P RM,
-/// Rev. 6, ch. 14 and 15). The e200z425n3 is that core of the MPC5743R
-/// (AN4658, as recorded in SSS001; SSS047). Each check uses that processor's
-/// own feature set. An option may not enable a hardware feature the model
-/// does not imply, and it may not disable VLE. Options that select code
-/// generation choices rather than hardware stay allowed.
+/// e200z4251n3FeaturesCheck rejects an option that contradicts the feature
+/// set implied for the named processor, including disabling VLE for a
+/// core this function classifies as VLE-only. MPC5744PRM section 14.1
+/// prints Main Core_0 as an e200z4251n3, and section 14.2 says that core
+/// implements VLE and that the fixed-length PowerISA 2.06 set is not
+/// directly supported. The body also names e200z425n3, which is a
+/// different core, and AN4658 is not in e200_references/chips/.
 ///
 /// \param Diags      receives the error.
 /// \param Triple     the target triple; a 64-bit one is rejected.
-/// \param CPU        the processor named by -mcpu.
+/// \param CPU        the -mcpu processor name.
 /// \param Defaults   the features the processor model implies.
 /// \param FeaturesVec the features the options request, as +name or -name.
 /// \return false after reporting an error, true otherwise.
+///
+// Requirements:
+//   SRS007.
+//
+// References:
+//   NXP:
+//     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+//     Document: MPC5744PRM
+//     Revision: Rev. 6, 06/2016, inside the Rev. 6.1, 10/2017 set
+//     Date: 06/2016 on the cited pages; set date 10/2017
+//     Section: 14.1 Introduction; 14.2 Overview of e200z4251n3 and
+//     e200z424 cores; 14.3 Features; 15.1 Overview of the e200z4251n3
+//     core
+//     Page: 355, 356, 365
+//     PDF Page: 717, 718, 727
+//     Section 14.1 says Main Core_0 uses an e200z4251n3 and Checker
+//     Core_0s is an e200z424 in lockstep. Section 14.2 says the
+//     fixed-length PowerISA 2.06 set is not directly supported.
+//     Sections 14.3 and 15.1 list EFPU2 and an LSP APU. These pages
+//     do not name a silicon revision.
+//
+// Applicability:
+//   Chip: MPC5744P
+//   Silicon: unavailable
+//   Core: e200z4251n3
+//   Restrictions: The comparisons are unchanged. This citation does
+//   not cover the other names in the same function.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5744P mask-set errata file is in
+//   e200_references/chips/.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   clang/test/Driver/ppc-e200-contradictory-features.c checks that
+//   -mno-vle is rejected for -mcpu=e200z4251n3. This commit did not
+//   run that test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // Implements: SRS007
 // Implements: SRS107
 // Implements: SRS182
