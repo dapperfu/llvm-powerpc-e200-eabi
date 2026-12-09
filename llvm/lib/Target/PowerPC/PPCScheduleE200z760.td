@@ -21,6 +21,11 @@
 // Table 4-1: two integer units, one of which multiplies and divides; one
 // load/store unit; one branch unit; scalar and vector floating point, which
 // do not issue in the same cycle; vector integer (SPE).
+// First of two integer execution units. Two units let most instructions File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// dual issue. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// Reference Location: Section 4.1, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
 def E200Z760_EU0 : FuncUnit;
 def E200Z760_EU1 : FuncUnit; // multiply and divide
 def E200Z760_LSU : FuncUnit;
