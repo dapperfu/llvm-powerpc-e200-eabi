@@ -407,6 +407,56 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
       //   review is outstanding. File: e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf PDF p. 44
       .Case("mpc5607b", "e200z0h")
+      // The name spc560b50 selects the compiler model e200z0h. ST's File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // device table lists that core for the SPC560B50 parts. The compiler File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // uses the same spelling it uses for the MPC5607B, and this note File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // uses only the ST manual. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // Requirements: File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   allocation. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // References: File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   STMicroelectronics: File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     Document: RM0017 File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     Revision: DocID14629 Rev 9 File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     Date: July 2015 File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     Section: Table 5, SPC560Bx and SPC560Cx device comparison File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     Page: 47/888 File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     PDF Page: 47 File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     The CPU row is e200z0h, including SPC560B50L1, SPC560B50L3, File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     SPC560B50L5, and SPC560B50B2. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     Section: 15 e200z0h Core description File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     Page: 260/888 File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     PDF Page: 260 File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //     The e200z0h core is a VLE-only design. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // Applicability: File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   Chip: SPC560B50 File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   Silicon: unavailable File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   Core: e200z0h File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   Restrictions: Table 5 uses one CPU row for the SPC560B40, File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   SPC560B50, and SPC560C40/C50 columns. This alias is only File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   spc560b50. The NXP MPC5607B manual is not evidence for this File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   chip. The cited pages do not name a silicon mask. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // Errata: File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   UNAVAILABLE. No SPC560B50 mask-set errata file is in File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   e200_references/chips/. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // Reference Assessment: File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   SINGLE_VERIFIED File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // Verification: File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   This commit did not run that test. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      // Functional Safety: File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
+      //   review is outstanding. File: e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf PDF p. 47, 260
       .Case("spc560b50", "e200z0h")
       // Reference:
       //   Document: MPC5604P Microcontroller Reference Manual
