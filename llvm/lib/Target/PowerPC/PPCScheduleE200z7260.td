@@ -32,6 +32,11 @@
 //
 //===----------------------------------------------------------------------===//
 
+// First of two integer units. Two units are how the model dual issues. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5
+// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5
+// Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5
+// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5
+// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5
 def E200Z7260_EU0 : FuncUnit;
 def E200Z7260_EU1 : FuncUnit;
 def E200Z7260_LSU : FuncUnit;
