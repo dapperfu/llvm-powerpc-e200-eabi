@@ -84,6 +84,32 @@
 //
 //===----------------------------------------------------------------------===//
 
+// PPCE200Z4204Model is the scheduling model.
+// This model records issue width. It is not a cycle-accurate latency table.
+// CompleteModel stays as written. The latency numbers were not re-read from a manual in this pass.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal scheduling model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The model definition was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Model classification.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def PPCE200Z4204Model : SchedMachineModel {
   // IssueWidth is 2. Section 58.1 says the z4204n3 core is
   // dual-issue. AN4802 prints the MPC5748G row as
