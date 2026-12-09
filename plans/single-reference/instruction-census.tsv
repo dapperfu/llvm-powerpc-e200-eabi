@@ -1267,7 +1267,7 @@ MPURE	llvm/lib/Target/PowerPC/PPCInstrE200.td	59	mpure	E200	blocked by missing r
 MPUWE	llvm/lib/Target/PowerPC/PPCInstrE200.td	97	mpuwe	E200	blocked by missing reference material	EREF or AN4802 page opened for this mnemonic.
 MPUSYNC	llvm/lib/Target/PowerPC/PPCInstrE200.td	135	mpusync	E200	blocked by missing reference material	EREF or AN4802 page opened for this mnemonic.
 MFTMR	llvm/lib/Target/PowerPC/PPCInstrE200.td	177	mftmr	E200	blocked by missing reference material	EREF or AN4802 page opened for this mnemonic.
-MTTMR	llvm/lib/Target/PowerPC/PPCInstrE200.td	58		E200		not yet read
+MTTMR	llvm/lib/Target/PowerPC/PPCInstrE200.td	213	mttmr	E200	blocked by missing reference material	EREF or AN4802 page opened for this mnemonic.
 LBDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	106	lbdx	E200	implemented and verified	EREF or AN4802 page opened for this mnemonic.
 LHDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	142	lhdx	E200	implemented but verification incomplete	EREF or AN4802 page opened for this mnemonic.
 LWDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	178	lwdx	E200	implemented and verified	EREF or AN4802 page opened for this mnemonic.

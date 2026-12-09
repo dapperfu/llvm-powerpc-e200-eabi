@@ -176,6 +176,37 @@ let Predicates = [IsBookE] in {
 // FIXME: Authoritative core reference required.
 def MFTMR : XFXForm_1<31, 366, (outs gprc:$RST), (ins i32imm:$SPR),
                       "mftmr $RST, $SPR", IIC_SprMFSPR>;
+// MTTMR is the instruction mttmr.
+// A full-text search of EREF found no mttmr. PDF p. 815 is an opcode row for dsn, not this instruction.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     EREF 2.0, Rev. 0, 09/2011
+//     Opcode or feature table
+//     PDF p. 815
+//     mttmr
+//
+// Applicability:
+//   e200 core-specific instruction mttmr.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // mttmr copies rS into a thread management register. The 10-bit TMR number
 // is split into swapped 5-bit halves like an SPR number (31/494).
 // FIXME: Authoritative core reference required.
