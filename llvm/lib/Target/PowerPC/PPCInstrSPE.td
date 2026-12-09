@@ -1049,6 +1049,11 @@ def EVFSTSTLT       : EVXForm_3<669, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB
                                "evfststlt $crD, $RA, $RB", IIC_VecGeneral, []>;
 }
 
+// evldd is primary opcode 4 with extended opcode 0x301 in bits 21-31. UIMM is
+// in bits 16-20. e200z759n3CRM Table 6-9 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.2, Table 7-12, page 7-208
+// Reference Revision: Rev. 0, 10/2009
 def EVLDD          : EVXForm_D<769, (outs sperc:$RT), (ins (spe8dis $D, $RA):$dst),
                                "evldd $RT, $dst", IIC_LdStLoad,
                                [(set f64:$RT, (load iaddr:$dst))]>;
