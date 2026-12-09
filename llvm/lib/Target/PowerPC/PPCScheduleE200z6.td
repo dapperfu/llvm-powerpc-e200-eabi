@@ -352,6 +352,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   InstrItinData<IIC_SprMTMSR,      [InstrStage<4, [E200Z6_EU]>],
                                  [4, 1]>,
   // Table 7-1: rfi, rfci, and rfdi are latency 4. sc is latency 4.
+  // rfi and its VLE forms: latency 4.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, page 7-35
+  // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_SprRFI,        [InstrStage<4, [E200Z6_BU]>],
                                  [4]>,
   InstrItinData<IIC_SprSC,         [InstrStage<4, [E200Z6_BU]>],
