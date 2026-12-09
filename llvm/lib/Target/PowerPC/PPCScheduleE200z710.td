@@ -409,6 +409,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPDivS,        [InstrStage<13, [E200Z710_FPU]>],
                                  [13, 1, 1]>,
+  // efsdiv uses latency 13 and blocks.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPDivD,        [InstrStage<13, [E200Z710_FPU]>],
                                  [13, 1, 1]>,
   InstrItinData<IIC_FPSqrtS,       [InstrStage<13, [E200Z710_FPU]>],
