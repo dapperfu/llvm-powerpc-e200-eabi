@@ -1075,6 +1075,12 @@ def E_BCL : VLEForm_BD15<1, (outs),
                          (ins u2imm:$BO32, vlecrbitrc:$BI32,
                               vlebrtarget15:$BD15),
                          "e_bcl $BO32, $BI32, $BD15">;
+// E_BCCL is e_bcl (0x7A000001) written from a branch predicate. BO32 is 0b0x
+// and the predicate and CR field give BI32, so it tests one bit of CR0-CR3.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let isCodeGenOnly = 1 in
 def E_BCCL : VLEForm_BD15_pred<1, (outs),
                                (ins (vlepred $BIBO, $CR):$cond,
