@@ -1096,6 +1096,11 @@ let hasSideEffects = 0 in {
 // e_lbz, e_stb, e_lha, e_lwz, e_stw, e_lhz, e_sth (VLEPEM ch. 3; Table B-3:
 // 30000000-5C000000). The D form has the Book E D-form layout.
 let mayLoad = 1 in {
+// e_lbz is the D form with primary opcode 12 (0x30000000).
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_LBZ : DForm_1<12, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lbz $RST, $addr", IIC_LdStLoad, []>;
 def E_LHA : DForm_1<14, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
