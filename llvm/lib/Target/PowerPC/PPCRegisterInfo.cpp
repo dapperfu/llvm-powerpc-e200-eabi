@@ -115,6 +115,82 @@ static bool reportAccMoves(const MachineBasicBlock &MBB) {
 }
 #endif
 
+/// Constructs the PowerPC register information. The TableGen base
+/// PPCGenRegisterInfo gets the return-address register (LR, or LR8 on
+/// PPC64) and the DWARF/EH flavour (1 on 32-bit, 0 on 64-bit). The body
+/// fills ImmToIdxMap, which maps each D-form (base + 16-bit displacement)
+/// load, store or addi to its X-form (base + index register) twin.
+/// eliminateFrameIndex uses it when a frame offset does not fit the
+/// displacement. For e200 the relevant rows are the Book E word, half and
+/// byte forms (lwz->lwzx, stw->stwx, addi->add) and the SPE rows
+/// (evldd->evlddx, evstdd->evstddx, SPELWZ/SPESTW). The 64-bit, VSX and
+/// Power10 prefixed rows are not reached on e200. VLE code is converted
+/// later by PPCVLEConversion; VLE e_lwz/e_stw keep a 16-bit D field.
+/// The inventory rows PPCGenRegisterInfo, isPPC64 (twice) and TM are
+/// this constructor's initializer list, not separate units.
+///
+/// Requirements:
+///   MISSING - no SRS UID names the D-form to X-form map.
+///   SRS061 (VLE displacement, indexed and update forms) is related; this
+///   constructor does not implement it.
+///
+/// References:
+///   NXP/Freescale:
+///     EREF 2.0, Rev. 0, 09/2011 (Freescale)
+///     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+///     Chapter 5, lwz, PDF p. 488, printed p. 5-174.
+///     lwz rD,D(rA); EA = (rA|0) + EXTS(D), D a signed 16-bit field.
+///     lwz is D-form with a signed 16-bit D; the X-form lwzx
+///     uses rB instead of D.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=488
+///     EREF 2.0, Rev. 0, 09/2011 (Freescale)
+///     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+///     Chapter 5, addi, PDF p. 329, printed p. 5-15.
+///     addi rD,rA,SIMM; rA=0 reads as the value 0; SIMM is a signed 16-bit field.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=329
+///     SPEPEM, Rev. 0, 01/2008 (Freescale)
+///     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+///     Chapter 5, evldd, PDF p. 174, printed p. 5-112.
+///     evldd rD,d(rA); d = UIMM*8 with a 5-bit UIMM; a misaligned EA takes an alignment exception.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Signal%20Processing%20Engine%20Programming%20Environments%20Manual%20%5BSPEPEM%5D.pdf#page=174
+///   STMicroelectronics:
+///     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics)
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Chapter 7, lwz/lwzx, PDF p. 609, printed p. 609.
+///     lwz rD,D(rA) and lwzx rD,rA,rB; (rA|0) base, D a signed 16-bit field.
+///     Gives lwz D-form and lwzx X-form on one page.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=609
+///     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics)
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Chapter 7, addi, PDF p. 355, printed p. 355.
+///     addi rD,rA,SIMM; rA=0 reads as the value 0; SIMM is a signed 16-bit field.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=355
+///     RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics)
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Chapter 7, evldd, PDF p. 447, printed p. 447.
+///     evldd rD,d(rA); d = UIMM*8 with a 5-bit UIMM.
+///     SSS 2.1 does not name the RM0004 filename.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=447
+///
+/// Applicability:
+///   All PowerPC subtargets. For e200: Book E integer rows and the SPE
+///   rows. No core or silicon revision is checked here.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL
+///
+/// Verification:
+///   No e200 test isolates this map. The X-form path is exercised by
+///   llvm/test/CodeGen/PowerPC/vle/frame.ll (Verifies SRS089, SRS093),
+///   not run for this commit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Comparison of the e200-relevant D-form/X-form pairs with both manuals.
+///   Review: Independent review not performed.
 PPCRegisterInfo::PPCRegisterInfo(const PPCTargetMachine &TM)
   : PPCGenRegisterInfo(TM.isPPC64() ? PPC::LR8 : PPC::LR,
                        TM.isPPC64() ? 0 : 1,
