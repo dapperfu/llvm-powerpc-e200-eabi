@@ -439,6 +439,11 @@ def PPCE200Z710Model : SchedMachineModel {
   // Reference Revision: Rev 0, 10/2013
   // FIXME: Authoritative core reference required.
   let LoadLatency = 3;       // Table 15-3 loads (non-multiple)
+  // Worst-case mispredicted branch: 6 cycles.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   let MispredictPenalty = 6; // Table 15-3 worst-case mispredicted branch
 
   let CompleteModel = 0;
