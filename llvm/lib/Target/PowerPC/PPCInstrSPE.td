@@ -10665,6 +10665,38 @@ def EFSSQRT        : EFXForm_2<711, (outs spe4rc:$RT), (ins spe4rc:$RA),
                                "efssqrt $RT, $RA", IIC_FPSqrtS,
                                [(set f32:$RT, (any_fsqrt f32:$RA))]>;
 let RA = 4 in {
+// EFSCFH is the EFPU2 instruction efscfh.
+// PDF p. 321 lists efscfh with extended opcode 721.
+// A let RA = 4 above the definition sets bits 11:15 to 00100, which is the half-precision field on that row.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Table 6-16 or Table 6-17
+//     PDF p. 321
+//     efscfh extended opcode 721
+//
+// Applicability:
+//   EFPU2 instruction. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode table on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efscfh is primary opcode 4 with extended opcode 0x2D1 in bits 21-31. Bits
 // 11-15 hold 0b00100, which selects the half-precision form. e200z759n3CRM
 // Table 5-17 and e200z760RM Table 5-17 give the same encoding.

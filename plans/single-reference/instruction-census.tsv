@@ -434,7 +434,7 @@ EVFSNMSUB	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10531	evfsnmsub	SPE	implemented
 EFSMAX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10166	efsmax	SPE	implemented and verified	e200z4RM Table 6-17 PDF p. 320 matches the extended opcode.
 EFSMIN	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10206	efsmin	SPE	implemented and verified	e200z4RM Table 6-17 PDF p. 320 matches the extended opcode.
 EFSSQRT	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10248	efssqrt	SPE	implemented and verified	e200z4RM Table 6-17 PDF p. 320 matches the extended opcode.
-EFSCFH	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2386		SPE		not yet read
+EFSCFH	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10706	efscfh	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
 EFSCTH	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2394		SPE		not yet read
 EVFSCFH	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2403		SPE		not yet read
 EVFSCTH	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2411		SPE		not yet read
