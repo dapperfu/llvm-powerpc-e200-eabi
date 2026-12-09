@@ -132,7 +132,7 @@ E_SRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4307	e_srwi	VLE	implemented and ve
 E_SLWI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4603	e_slwi.	VLE	implemented but verification incomplete	The table prints the Rc=0 word for the base mnemonic. The record word is not a separate cell.
 E_RLW_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4643	e_rlw.	VLE	implemented but verification incomplete	The table prints the Rc=0 word for the base mnemonic. The record word is not a separate cell.
 E_RLWI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4683	e_rlwi.	VLE	implemented but verification incomplete	The table prints the Rc=0 word for the base mnemonic. The record word is not a separate cell.
-E_SRWI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1515		VLE		not yet read
+E_SRWI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4723	e_srwi.	VLE	implemented but verification incomplete	The table prints the Rc=0 word for the base mnemonic. The record word is not a separate cell.
 E_MCRF	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4387	e_mcrf	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 NAME	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1537		VLE	outside qualification scope	Multiclass template token. The expanded instructions are the defm rows.
 E_ADD2I_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4494	e_add2i.	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
