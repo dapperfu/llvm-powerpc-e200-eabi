@@ -2,6 +2,46 @@
 # of the MPC57xx e200z446n3 cores (MPC5744P RM, Rev. 6, Table 34-1), in VLE code
 # on the e200z4251n3 and in Book E code. Cores without the feature do not
 # decode them.
+# Table 34-1 lists lbdx and lbdcbx. The following paragraph
+# names e200zX cores. It does not name e200z446n3. The checks
+# stay as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   NXP Semiconductors:
+#     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+#     Document: MPC5744P Reference Manual
+#     Revision: Rev. 6
+#     Date: 06/2016
+#     Section: 34.1 Introduction, Table 34-1
+#     Page: 946
+#     PDF Page: 1308
+#     Table 34-1 lists lbdx and lbdcbx. The next paragraph
+#     names e200zX cores.
+#
+# Applicability:
+#   Chip: MPC5744P
+#   Silicon: unavailable
+#   Core: e200zX, as printed after the table
+#   Restrictions: The checks stay as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The checks were not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 
 # RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 \
 # RUN:   %s | FileCheck %s
