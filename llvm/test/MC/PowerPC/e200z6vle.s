@@ -124,7 +124,47 @@
 #   Review: AI-assisted reference check only. Independent human
 #   review is outstanding.
 # SPE2
-# is absent (MPC5566RM 3.3.6). The Rev. 0 e200z6 model has no multiply-add.
+# is absent (MPC5566RM 3.3.6).
+# Section 3.3.6 is titled Signal Processing Extension APU. It
+# does not print SPE2. The checks stay as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Freescale Semiconductor:
+#     chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf
+#     Document: MPC5566 Microcontroller Reference Manual
+#     Revision: Rev. 2
+#     Date: not printed on this page
+#     Section: 3.3.6 Signal Processing Extension APU (SPE APU)
+#     Page: 3-33
+#     PDF Page: 168
+#     The section describes the SPE APU. It does not print SPE2.
+#
+# Applicability:
+#   Chip: MPC5566
+#   Silicon: unavailable
+#   Core: e200z6
+#   Restrictions: The checks stay as written.
+#
+# Errata:
+#   UNAVAILABLE for this sentence. The e779 page was opened in
+#   another commit and does not discuss section 3.3.6.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The checks were not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
+# The Rev. 0 e200z6 model has no multiply-add.
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z6vle -show-encoding %s \
 # RUN:   | FileCheck %s
