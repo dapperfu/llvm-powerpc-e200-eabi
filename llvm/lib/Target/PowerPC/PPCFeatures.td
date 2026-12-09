@@ -168,12 +168,14 @@ def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
 // Implements: SRS216
 def FeatureGPR64File : SubtargetFeature<"gpr64", "HasGPR64File", "true",
                          "Thirty-two 64-bit general-purpose registers">;
-// The embedded floating point of the MPC57xx e200z4 cores, which have 32-bit
-// GPRs and no SPE APU: the scalar single-precision efs* instructions of EFPU2
-// only, without brinc, the SPE vector (ev*) instructions or efd* (AN4802,
-// Rev. 0, Table 3: 32x32 GPRs, scalar floating point; MPC5744P RM, Rev. 6,
-// 14.3 and Table 15-6). Code generation keeps single precision in the GPRs as
-// with SPE, but the 64-bit SPE vector types are not legal.
+// Scalar-only embedded floating point: the efs* instructions in 32-bit GPRs, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
+// without brinc, ev* or efd*, so the 64-bit SPE vector types are not legal. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
+// AN4802 gives e200z4201n3, e200z4204n3, e200z425n3, e200z425Bn3, e200z4251n3 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
+// and e200z710n3 32x32 GPRs and scalar floating point; vector needs the SPE. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
+// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
+// Reference Location: Section 2.1, Table 3 and text, pages 3-5 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
+// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
+// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
 // Implements: SRS026
 def FeatureOnlyScalarEFP : SubtargetFeature<"efp-scalar-only",
                              "HasOnlyScalarEFP", "true",
