@@ -140,6 +140,13 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Engineering Note: the 1-cycle entry assumes the trap is not taken. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_IntTrapW,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1, 1]>,
+  // Branches take 2 cycles when taken and 1 when not taken. On the File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 73
+  // e200z0h a BTB hit can make a taken branch take 1 cycle. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 73
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 73
+  // Reference Location: Table 4-2, page 4-19; Section 4.3.5, page 4-11 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 73
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 73
+  // Engineering Note: the entry uses the 1-cycle cost; MispredictPenalty File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 73
+  // carries the taken refill. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 73
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z0_BU]>],
                                  [1, 1]>,
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z0_LSU]>],
