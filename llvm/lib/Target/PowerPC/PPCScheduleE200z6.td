@@ -90,6 +90,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263
   InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
+  // isel: latency 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 262
+  // Reference Location: Section 7.7, Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 262
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1, 1]>,
   InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z6_EU]>],
