@@ -238,6 +238,12 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1, 1]>,
+  // e_lmw and e_stmw: stage 16 and latency 17.
+  // FIXME: Not derivable from the chip table's 4 + n/2.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLMW,       [InstrStage<16, [E200Z710_LSU]>],
                                  [17, 1, 1]>,
   InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z710_LSU]>],
