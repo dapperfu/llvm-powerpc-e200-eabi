@@ -129,12 +129,12 @@ class EVXForm_D<bits<11> xo, dag OOL, dag IOL, string asmstr,
 
 let DecoderNamespace = "SPE", Predicates = [HasSPE] in {
 
-// brinc is primary opcode 4 with extended opcode 0x20F in bits 21-31. e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
-// lists it with the SPE APU integer simple instructions, not with the EFPU File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
-// opcodes. e200z759n3CRM Table 6-8 gives the same encoding. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
-// Reference Location: Section 7.7.1, Table 7-11, page 7-207 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// brinc is primary opcode 4 with extended opcode 0x20F in bits 21-31. e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// lists it with the SPE APU integer simple instructions, not with the EFPU File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// opcodes. e200z759n3CRM Table 6-8 gives the same encoding. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// Reference Location: Section 7.7.1, Table 7-11, page 7-207 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
 let Predicates = [HasSPE, HasSPEVector] in
 def BRINC          : EVXForm_1<527, (outs gprc:$RT), (ins gprc:$RA, gprc:$RB),
                                "brinc $RT, $RA, $RB", IIC_IntSimple, []>;
@@ -142,321 +142,321 @@ def BRINC          : EVXForm_1<527, (outs gprc:$RT), (ins gprc:$RA, gprc:$RB),
 // Double-precision floating point: SPE.Embedded Float Scalar Double, absent
 // from the single-precision units (FeatureSPFP).
 let Predicates = [HasSPE, HasSPEFloatDouble] in {
-// efdabs is primary opcode 4 with extended opcode 0x2E4 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdabs is primary opcode 4 with extended opcode 0x2E4 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDABS         : EFXForm_2<740, (outs sperc:$RT), (ins sperc:$RA),
                                 "efdabs $RT, $RA", IIC_FPDGeneral,
                                 [(set f64:$RT, (fabs f64:$RA))]>;
 
-// efdadd is primary opcode 4 with extended opcode 0x2E0 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdadd is primary opcode 4 with extended opcode 0x2E0 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDADD         : EFXForm_1<736, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                 "efdadd $RT, $RA, $RB", IIC_FPAddSub,
                                 [(set f64:$RT, (any_fadd f64:$RA, f64:$RB))]>;
 
-// efdcfs is primary opcode 4 with extended opcode 0x2EF in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcfs is primary opcode 4 with extended opcode 0x2EF in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCFS         : EFXForm_2a<751, (outs sperc:$RT), (ins spe4rc:$RB),
                                 "efdcfs $RT, $RB", IIC_FPDGeneral,
                                 [(set f64:$RT, (any_fpextend f32:$RB))]>;
 
-// efdcfsf is primary opcode 4 with extended opcode 0x2F3 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcfsf is primary opcode 4 with extended opcode 0x2F3 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCFSF        : EFXForm_2a<755, (outs sperc:$RT), (ins spe4rc:$RB),
                                 "efdcfsf $RT, $RB", IIC_FPDGeneral, []>;
 
-// efdcfsi is primary opcode 4 with extended opcode 0x2F1 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcfsi is primary opcode 4 with extended opcode 0x2F1 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCFSI        : EFXForm_2a<753, (outs sperc:$RT), (ins gprc:$RB),
                                 "efdcfsi $RT, $RB", IIC_FPDGeneral,
                                 [(set f64:$RT, (any_sint_to_fp i32:$RB))]>;
 
-// efdcfsid is primary opcode 4 with extended opcode 0x2E3 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcfsid is primary opcode 4 with extended opcode 0x2E3 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCFSID       : EFXForm_2a<739, (outs sperc:$RT), (ins gprc:$RB),
                                 "efdcfsid $RT, $RB", IIC_FPDGeneral,
                                 []>;
 
-// efdcfuf is primary opcode 4 with extended opcode 0x2F2 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcfuf is primary opcode 4 with extended opcode 0x2F2 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCFUF        : EFXForm_2a<754, (outs sperc:$RT), (ins spe4rc:$RB),
                                 "efdcfuf $RT, $RB", IIC_FPDGeneral, []>;
 
-// efdcfui is primary opcode 4 with extended opcode 0x2F0 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcfui is primary opcode 4 with extended opcode 0x2F0 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCFUI        : EFXForm_2a<752, (outs sperc:$RT), (ins gprc:$RB),
                                 "efdcfui $RT, $RB", IIC_FPDGeneral,
                                 [(set f64:$RT, (any_uint_to_fp i32:$RB))]>;
 
-// efdcfuid is primary opcode 4 with extended opcode 0x2E2 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcfuid is primary opcode 4 with extended opcode 0x2E2 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCFUID       : EFXForm_2a<738, (outs sperc:$RT), (ins gprc:$RB),
                                 "efdcfuid $RT, $RB", IIC_FPDGeneral,
                                 []>;
 
 let isCompare = 1 in {
-// efdcmpeq is primary opcode 4 with extended opcode 0x2EE in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcmpeq is primary opcode 4 with extended opcode 0x2EE in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCMPEQ       : EFXForm_3<750, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efdcmpeq $crD, $RA, $RB", IIC_FPDGeneral>;
-// efdcmpgt is primary opcode 4 with extended opcode 0x2EC in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcmpgt is primary opcode 4 with extended opcode 0x2EC in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCMPGT       : EFXForm_3<748, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efdcmpgt $crD, $RA, $RB", IIC_FPDGeneral>;
-// efdcmplt is primary opcode 4 with extended opcode 0x2ED in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdcmplt is primary opcode 4 with extended opcode 0x2ED in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCMPLT       : EFXForm_3<749, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efdcmplt $crD, $RA, $RB", IIC_FPDGeneral>;
 }
 
-// efdctsf is primary opcode 4 with extended opcode 0x2F7 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdctsf is primary opcode 4 with extended opcode 0x2F7 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCTSF        : EFXForm_2a<759, (outs sperc:$RT), (ins spe4rc:$RB),
                                 "efdctsf $RT, $RB", IIC_FPDGeneral, []>;
 
-// efdctsi is primary opcode 4 with extended opcode 0x2F5 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdctsi is primary opcode 4 with extended opcode 0x2F5 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCTSI        : EFXForm_2a<757, (outs gprc:$RT), (ins sperc:$RB),
                                 "efdctsi $RT, $RB", IIC_FPDGeneral,
                                 []>;
 
-// efdctsidz is primary opcode 4 with extended opcode 0x2EB in bits 21-31. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// e200z4 reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// and does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdctsidz is primary opcode 4 with extended opcode 0x2EB in bits 21-31. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// e200z4 reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// and does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCTSIDZ      : EFXForm_2a<747, (outs gprc:$RT), (ins sperc:$RB),
                                 "efdctsidz $RT, $RB", IIC_FPDGeneral,
                                 []>;
 
-// efdctsiz is primary opcode 4 with extended opcode 0x2FA in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdctsiz is primary opcode 4 with extended opcode 0x2FA in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCTSIZ       : EFXForm_2a<762, (outs gprc:$RT), (ins sperc:$RB),
                                 "efdctsiz $RT, $RB", IIC_FPDGeneral,
                                 [(set i32:$RT, (any_fp_to_sint f64:$RB))]>;
 
-// efdctuf is primary opcode 4 with extended opcode 0x2F6 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdctuf is primary opcode 4 with extended opcode 0x2F6 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCTUF        : EFXForm_2a<758, (outs sperc:$RT), (ins spe4rc:$RB),
                                 "efdctuf $RT, $RB", IIC_FPDGeneral, []>;
 
-// efdctui is primary opcode 4 with extended opcode 0x2F4 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdctui is primary opcode 4 with extended opcode 0x2F4 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCTUI        : EFXForm_2a<756, (outs gprc:$RT), (ins sperc:$RB),
                                 "efdctui $RT, $RB", IIC_FPDGeneral,
                                 []>;
 
-// efdctuidz is primary opcode 4 with extended opcode 0x2EA in bits 21-31. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// e200z4 reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// and does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdctuidz is primary opcode 4 with extended opcode 0x2EA in bits 21-31. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// e200z4 reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// and does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCTUIDZ      : EFXForm_2a<746, (outs gprc:$RT), (ins sperc:$RB),
                                 "efdctuidz $RT, $RB", IIC_FPDGeneral,
                                 []>;
 
-// efdctuiz is primary opcode 4 with extended opcode 0x2F8 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdctuiz is primary opcode 4 with extended opcode 0x2F8 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDCTUIZ       : EFXForm_2a<760, (outs gprc:$RT), (ins sperc:$RB),
                                 "efdctuiz $RT, $RB", IIC_FPDGeneral,
                                 [(set i32:$RT, (any_fp_to_uint f64:$RB))]>;
 
-// efddiv is primary opcode 4 with extended opcode 0x2E9 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efddiv is primary opcode 4 with extended opcode 0x2E9 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDDIV         : EFXForm_1<745, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "efddiv $RT, $RA, $RB", IIC_FPDivD,
                                [(set f64:$RT, (any_fdiv f64:$RA, f64:$RB))]>;
 
-// efdmul is primary opcode 4 with extended opcode 0x2E8 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdmul is primary opcode 4 with extended opcode 0x2E8 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDMUL         : EFXForm_1<744, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "efdmul $RT, $RA, $RB", IIC_FPDGeneral,
                                [(set f64:$RT, (any_fmul f64:$RA, f64:$RB))]>;
 
-// efdnabs is primary opcode 4 with extended opcode 0x2E5 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdnabs is primary opcode 4 with extended opcode 0x2E5 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDNABS        : EFXForm_2<741, (outs sperc:$RT), (ins sperc:$RA),
                                "efdnabs $RT, $RA", IIC_FPDGeneral,
                                [(set f64:$RT, (fneg (fabs f64:$RA)))]>;
 
-// efdneg is primary opcode 4 with extended opcode 0x2E6 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdneg is primary opcode 4 with extended opcode 0x2E6 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDNEG         : EFXForm_2<742, (outs sperc:$RT), (ins sperc:$RA),
                                "efdneg $RT, $RA", IIC_FPDGeneral,
                                [(set f64:$RT, (fneg f64:$RA))]>;
 
-// efdsub is primary opcode 4 with extended opcode 0x2E1 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdsub is primary opcode 4 with extended opcode 0x2E1 in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDSUB         : EFXForm_1<737, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "efdsub $RT, $RA, $RB", IIC_FPDGeneral,
                                [(set f64:$RT, (any_fsub f64:$RA, f64:$RB))]>;
 
 let isCompare = 1 in {
-// efdtsteq is primary opcode 4 with extended opcode 0x2FE in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdtsteq is primary opcode 4 with extended opcode 0x2FE in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDTSTEQ       : EFXForm_3<766, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efdtsteq $crD, $RA, $RB", IIC_FPDGeneral>;
-// efdtstgt is primary opcode 4 with extended opcode 0x2FC in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdtstgt is primary opcode 4 with extended opcode 0x2FC in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDTSTGT       : EFXForm_3<764, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efdtstgt $crD, $RA, $RB", IIC_FPDGeneral>;
-// efdtstlt is primary opcode 4 with extended opcode 0x2FD in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 318
+// efdtstlt is primary opcode 4 with extended opcode 0x2FD in bits 21-31. e200z4 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// does not implement it. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6, Table 6-15, page 6-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFDTSTLT       : EFXForm_3<765, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efdtstlt $crD, $RA, $RB", IIC_FPDGeneral>;
 }
 } // Predicates = [HasSPE, HasSPEFloatDouble]
 
 // Single-precision floating point
-// efsabs is primary opcode 4 with extended opcode 0x2C4 in bits 21-31. Bits File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// 16-20 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// efsabs is primary opcode 4 with extended opcode 0x2C4 in bits 21-31. Bits File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// 16-20 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFSABS         : EFXForm_2<708, (outs spe4rc:$RT), (ins spe4rc:$RA),
                                 "efsabs $RT, $RA", IIC_FPSGeneral,
                                 [(set f32:$RT, (fabs f32:$RA))]>;
 
-// efsadd is primary opcode 4 with extended opcode 0x2C0 in bits 21-31. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// efsadd is primary opcode 4 with extended opcode 0x2C0 in bits 21-31. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFSADD         : EFXForm_1<704, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
                                 "efsadd $RT, $RA, $RB", IIC_FPAddSub,
                                 [(set f32:$RT, (any_fadd f32:$RA, f32:$RB))]>;
@@ -511,28 +511,28 @@ def EFSCFUI        : EFXForm_2a<720, (outs spe4rc:$RT), (ins gprc:$RB),
                                 [(set f32:$RT, (any_uint_to_fp i32:$RB))]>;
 
 let isCompare = 1 in {
-// efscmpeq is primary opcode 4 with extended opcode 0x2CE in bits 21-31. crfD File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 5-17 and e200z760RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// efscmpeq is primary opcode 4 with extended opcode 0x2CE in bits 21-31. crfD File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 5-17 and e200z760RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFSCMPEQ       : EFXForm_3<718, (outs crrc:$crD), (ins spe4rc:$RA, spe4rc:$RB),
                                "efscmpeq $crD, $RA, $RB", IIC_FPCompare>;
-// efscmpgt is primary opcode 4 with extended opcode 0x2CC in bits 21-31. crfD File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 5-17 and e200z760RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// efscmpgt is primary opcode 4 with extended opcode 0x2CC in bits 21-31. crfD File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 5-17 and e200z760RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFSCMPGT       : EFXForm_3<716, (outs crrc:$crD), (ins spe4rc:$RA, spe4rc:$RB),
                                "efscmpgt $crD, $RA, $RB", IIC_FPCompare>;
-// efscmplt is primary opcode 4 with extended opcode 0x2CD in bits 21-31. crfD File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 5-17 and e200z760RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 320
+// efscmplt is primary opcode 4 with extended opcode 0x2CD in bits 21-31. crfD File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 5-17 and e200z760RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFSCMPLT       : EFXForm_3<717, (outs crrc:$crD), (ins spe4rc:$RA, spe4rc:$RB),
                                "efscmplt $crD, $RA, $RB", IIC_FPCompare>;
 }
@@ -566,6 +566,12 @@ def EFSCTSIZ       : EFXForm_2a<730, (outs gprc:$RT), (ins spe4rc:$RB),
                                 "efsctsiz $RT, $RB", IIC_FPSGeneral,
                                 [(set i32:$RT, (any_fp_to_sint f32:$RB))]>;
 
+// efsctuf is primary opcode 4 with extended opcode 0x2D6 in bits 21-31. Bits File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// 11-15 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6.2, Table 6-17, page 6-117 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFSCTUF        : EFXForm_2a<726, (outs sperc:$RT), (ins spe4rc:$RB),
                                 "efsctuf $RT, $RB", IIC_FPSGeneral, []>;
 
