@@ -51,6 +51,14 @@ def E200Z4_LSU : FuncUnit; // Load/store unit
 // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
 // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
 def E200Z4_BU  : FuncUnit; // Branch unit
+// One scalar floating-point unit: two FP ops never issue together. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// Reference Location: Section 4.8, page 4-20 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// Engineering Note: Section 4.8 lists dual scalar FP units on the e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// One unit File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// for the e200z4251n3 is not in an authorized core reference. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
 def E200Z4_FPU : FuncUnit; // EFPU2
 
 // Operand cycles are [latency of each result, 1 for each source]: the manual
