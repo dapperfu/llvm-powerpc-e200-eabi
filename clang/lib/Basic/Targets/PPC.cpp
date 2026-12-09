@@ -2125,6 +2125,50 @@ const TargetInfo::AddlRegName GCCAddlRegNames[] = {
     {{"vs60"}, 105}, {{"vs61"}, 106}, {{"vs62"}, 107}, {{"vs63"}, 108},
 };
 
+/// Double Reference: Returns GCCAddlRegNames: vs0-vs31 as 32-63 and vs32-vs63
+/// as 77-108, the VSX register names. No e200 core has VSX.
+///
+/// Requirements:
+///   N/A - Internal Clang implementation detail for VSX. No reqs/ UID covers
+///   it.
+///
+/// References:
+///   NXP/Freescale:
+///     Power Architecture 32-bit ABI Supplement 1.0 Embedded, 1.3, April 19,
+///     2011 (Freescale Semiconductor with IBM, Green Hills, CodeSourcery and
+///     Eager Consulting).
+///     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+///     Section 3.4, Table 3-34 Register Mappings, PDF p. 67, printed p. 59.
+///     32-63 are F0-F31, matching vs0-vs31; V0-V31 are 1124-1155, not 77-108.
+///     Closest section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=67
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 3.2 Register model for 32-bit Book E implementations, PDF p. 47,
+///     printed p. 47. Register model without VSX. Closest section; the page
+///     does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=47
+///
+/// Applicability:
+///   Clang front end, PowerPC targets with VSX. Not an e200 feature.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///   Neither page defines VSX. The vs32-vs63 values are this file's array
+///   indices for v0-v31, not Table 3-34 numbers (DRD-CLANG-PPC-CPP-004).
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang implementation detail.
+///   Review: Independent review not performed.
 ArrayRef<TargetInfo::AddlRegName> PPCTargetInfo::getGCCAddlRegNames() const {
   return llvm::ArrayRef(GCCAddlRegNames);
 }
