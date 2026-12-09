@@ -111,6 +111,9 @@ let Predicates = [IsBookE, HasDecoratedStorage] in {
 // FIXME: Authoritative core reference required.
 def STBDX : XForm_8<31, 643, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "stbdx $RST, $RA, $RB", IIC_LdStStore, []>;
+// sthdx stores the low halfword of rS to address (rB) and sends the
+// decoration in rA with the access (31/675).
+// FIXME: Authoritative core reference required.
 def STHDX : XForm_8<31, 675, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "sthdx $RST, $RA, $RB", IIC_LdStStore, []>;
 def STWDX : XForm_8<31, 707, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
