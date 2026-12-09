@@ -79,8 +79,14 @@ def : ProcessorModel<"g5", G5Model,
 // e200z760 or the e200z759n3. FeatureVLE stays off on e200z446n3 because that
 // core also executes Book E pages.
 
-// e200z0CORERM, Rev. 0 (4/2008): single-issue, 32-bit, VLE-only. SPE is
-// not supported. Soft-float. Chapter 4 is the shared schedule below.
+// The e200z0: single issue, 32-bit, VLE only, with isel and msync and no File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
+// floating-point registers, so code is soft-float. Chapter 4 timing is the File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
+// PPCE200Z0Model schedule. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
+// Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
+// Reference Location: Sections 1.1.1, 2.1, 3.4, 3.7.1, pages 1-1 to 3-3 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
+// Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
+// FIXME: Table 3-3, page 3-6, lists TBU and TBL as unimplemented, but this File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
+// model sets FeatureMFTB. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 34, 56, 57, 60, 63
 def : ProcessorModel<"e200z0", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
