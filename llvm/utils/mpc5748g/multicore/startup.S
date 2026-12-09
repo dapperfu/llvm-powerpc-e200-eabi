@@ -495,6 +495,46 @@ shared_fill:
 	 *   review is outstanding.
 	 */
 	e_li 4, 0x00FE
+	/* 458 is the CCTL3 offset. Section 38.3.92 prints base +
+	 * 1CAh. The displacement was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.92 Core3 Control Register (MC_ME_CCTL3)
+	 *     Page: 1213
+	 *     PDF Page: 1213
+	 *     Address is FFFB_8000h base + 1CAh offset.
+	 *
+	 * Applicability:
+	 *   Chip: MPC5748G
+	 *   Silicon: unavailable
+	 *   Core: The register is named Core3.
+	 *   Restrictions: The displacement stays 458.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_VERIFIED
+	 *
+	 * Verification:
+	 *   The displacement was not changed. This commit did not
+	 *   run a test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	e_sth 4, 458(3)
 	e_lis 4, core2_entry@h
 	e_or2i 4, core2_entry@l
