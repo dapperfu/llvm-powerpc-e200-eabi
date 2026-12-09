@@ -1657,6 +1657,38 @@ def EFSCMPLT       : EFXForm_3<717, (outs crrc:$crD), (ins spe4rc:$RA, spe4rc:$R
                                "efscmplt $crD, $RA, $RB", IIC_FPCompare>;
 }
 
+// EFSCTSF is the SPE instruction efsctsf.
+// SPEPEM Table B-1 lists extended opcode 727 for efsctsf.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 320
+//     efsctsf extended opcode 727
+//
+// Applicability:
+//   SPE or embedded floating-point instruction efsctsf.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efsctsf is primary opcode 4 with extended opcode 0x2D7 in bits 21-31. Bits
 // 11-15 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the
 // same encoding.
