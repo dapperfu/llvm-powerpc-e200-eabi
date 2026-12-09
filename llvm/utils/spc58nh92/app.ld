@@ -315,6 +315,51 @@ MEMORY
      *   Review: AI-assisted reference check only. Independent human
      *   review is outstanding.
      */
+    /* flash_rchw LENGTH is 0x8. Table 126 prints a boot-record
+     * tag at offset 0x0 and the application start address at
+     * offset 0x4. It does not print a record length of 8. The
+     * length was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   STMicroelectronics:
+     *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+     *     Document: RM0452
+     *     Revision: Rev 4
+     *     Date: June 2021
+     *     Section: 8.3.12.2.2 Table 126 Boot record structure searched by the SSCM
+     *     Page: 312
+     *     PDF Page: 312
+     *     Offset 0x0 is the SSCM boot record tag 0x5A, with a
+     *     reserved field on the same row. Offset 0x4 is the
+     *     application start address. This page names the SPC58
+     *     manual and does not print SPC58NH92.
+     *
+     * Applicability:
+     *   Chip: SPC58xHx in RM0452.
+     *   Silicon: unavailable
+     *   Core: e200z4256n3 is the application core named above.
+     *   Restrictions: The length stays 0x8.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_PARTIAL
+     *
+     * Verification:
+     *   The length was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     flash_rchw : ORIGIN = 0x00FC0000, LENGTH = 0x8
     m_text : ORIGIN = 0x01000000, LENGTH = 0x200000
     m_data : ORIGIN = 0x40000000, LENGTH = 0x80000
