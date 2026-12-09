@@ -595,6 +595,11 @@ def EFSCTUIZ       : EFXForm_2a<728, (outs gprc:$RT), (ins spe4rc:$RB),
                                 "efsctuiz $RT, $RB", IIC_FPSGeneral,
                                 [(set i32:$RT, (any_fp_to_uint f32:$RB))]>;
 
+// efsdiv is primary opcode 4 with extended opcode 0x2C9 in bits 21-31. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFSDIV         : EFXForm_1<713, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
                                "efsdiv $RT, $RA, $RB", IIC_FPDivD,
                                [(set f32:$RT, (any_fdiv f32:$RA, f32:$RB))]>;
