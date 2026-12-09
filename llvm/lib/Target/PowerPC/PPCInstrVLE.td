@@ -700,6 +700,11 @@ def SE_BTSTI : VLEForm_IM5<0x33, (outs), (ins vlegprc:$RX, u5imm:$UI5),
 
 // se_srwi, se_srawi, se_slwi (VLEPEM ch. 3; Table B-3: 6800, 6A00, 6C00).
 // se_srawi sets CA.
+// se_srwi is the IM5 form 0x6800 with UI5 in bits 7:11 and RX in bits 12:15.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def SE_SRWI : VLEForm_IM5_tied<0x34, "se_srwi $RX, $UI5", IIC_IntSimple>;
 let Defs = [CARRY] in
 def SE_SRAWI : VLEForm_IM5_tied<0x35, "se_srawi $RX, $UI5", IIC_IntShift>;
