@@ -1409,6 +1409,11 @@ def E_CMPLI : VLEForm_SCI8_cmp<0b001, "e_cmpli $BF, $RA, $SCI8">;
 
 // e_cmph, e_cmphl (VLEPEM ch. 3; Table B-3: 7C00001C, 7C00005C) compare the
 // low-order halfwords and set any CR field.
+// e_cmph is the X form 0x7C00001C: primary opcode 31, extended opcode 14.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_CMPH : XForm_16_ext<31, 14, (outs crrc:$BF), (ins gprc:$RA, gprc:$RB),
                           "e_cmph $BF, $RA, $RB", IIC_IntCompare>;
 def E_CMPHL : XForm_16_ext<31, 46, (outs crrc:$BF), (ins gprc:$RA, gprc:$RB),
