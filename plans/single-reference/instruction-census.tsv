@@ -82,7 +82,7 @@ vleu16imm16d	llvm/lib/Target/PowerPC/PPCInstrVLE.td	826	U16Imm	VLE		not yet read
 vleu16imm16a	llvm/lib/Target/PowerPC/PPCInstrVLE.td	828	U16Imm	VLE		not yet read
 vleadd16iimm	llvm/lib/Target/PowerPC/PPCInstrVLE.td	833		VLE		not yet read
 vles20imm	llvm/lib/Target/PowerPC/PPCInstrVLE.td	843		VLE		not yet read
-E_B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1021		VLE		not yet read
+E_B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2725	e_b	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_BC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1029		VLE		not yet read
 E_BCC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1040		VLE		not yet read
 E_CTRL_DEP	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1055		VLE		not yet read

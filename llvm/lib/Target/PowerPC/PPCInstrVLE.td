@@ -2690,6 +2690,38 @@ let isBranch = 1, isTerminator = 1, hasSideEffects = 0 in {
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let isBarrier = 1 in
+// E_B is the 32-bit VLE instruction e_b.
+// VLEPEM lists opcode column 0x78000000 for e_b.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 117
+//     e_b 0x78000000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_B : VLEForm_BD24<0, (outs), (ins vlebrtarget24:$BD24), "e_b $BD24">;
 // e_bc is the BD15 form 0x7A000000 with BO32 in bits 10:11, BI32 in bits 12:15,
 // BD15 in bits 16:30 and LK in bit 31 (0 here).
