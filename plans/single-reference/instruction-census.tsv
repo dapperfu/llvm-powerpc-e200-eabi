@@ -5,7 +5,7 @@ vlebrtarget24	llvm/lib/Target/PowerPC/PPCInstrVLE.td	50		VLE		not yet read
 vlepred	llvm/lib/Target/PowerPC/PPCInstrVLE.td	54		VLE		not yet read
 SE_ILLEGAL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	192	se_illegal	VLE	implemented and verified	VLEPEM Table B-3 PDF p. 141 matches the C-form word. Privilege column not compared.
 SE_ISYNC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	225	se_isync	VLE	implemented and verified	VLEPEM Table B-3 PDF p. 141 matches the C-form word. Privilege column not compared.
-SE_SC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	178	se_sc	VLE		not yet read
+SE_SC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	258	se_sc	VLE	implemented and verified	VLEPEM Table B-3 PDF p. 141 matches the C-form word. Privilege column not compared.
 SE_RFI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	187	se_rfi	VLE		not yet read
 SE_RFCI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	193	se_rfci	VLE		not yet read
 SE_RFDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	199	se_rfdi	VLE		not yet read
