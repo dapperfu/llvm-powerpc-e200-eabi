@@ -150,7 +150,7 @@ E_AND2IS_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1716		VLE		not yet read
 E_LI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1728		VLE		not yet read
 E_DNH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1774		VLE		not yet read
 E_SC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1782		VLE		not yet read
-SE_DNH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1794	se_dnh	VLE		not yet read
+SE_DNH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3497	se_dnh	VLE	implemented but verification incomplete	e200z4RM PDF p. 102 names se_dnh. The 0x000F word was not on that page.
 SE_B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3508	se_b	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_BC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3541	se_bc	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_BL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3579	se_bl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.

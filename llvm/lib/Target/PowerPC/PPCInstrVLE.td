@@ -3463,6 +3463,37 @@ def E_SC : I<31, (outs), (ins u1imm:$ELEV), "e_sc $ELEV", IIC_SprSC> {
 
 // se_dnh (e200z4 RM 3.11.1; e200z7 RM 3.10.1).
 let Predicates = [HasVLE, HasDNH], hasSideEffects = 1 in
+// SE_DNH is the VLE instruction se_dnh.
+// e200z4RM section 3.11.1 names se_dnh and says it halts when EDBCR[DNH_EN] is set.
+// The opened pages do not show the 16-bit word. The definition's 0x000F was not confirmed from them.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Section 3.11.1
+//     PDF p. 102
+//     se_dnh behavior
+//
+// Applicability:
+//   VLE 16-bit C form. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF p. 102 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Instruction behavior traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_DNH : VLEForm_C<0x000F, "se_dnh", IIC_BrB>;
 
 //===----------------------------------------------------------------------===//
