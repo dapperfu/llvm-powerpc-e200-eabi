@@ -283,6 +283,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStICBI,      [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1]>,
+  // msync: latency 1 plus synchronization time, completion serialized.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-4, page 4-23
+  // Engineering Note: The model has no way to add the variable sync time.
   InstrItinData<IIC_LdStSync,      [InstrStage<1, [E200Z760_LSU]>],
                                  [1]>,
   // Table 4-3: mfspr/mfmsr of an internal register, mfcr, and mtcr are
