@@ -291,6 +291,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
                                  [1]>,
   // Table 4-3: mfspr/mfmsr of an internal register, mfcr, and mtcr are
   // latency 1. Debug SPR moves are latency 4, serialized (IIC_SprM*PMR).
+  // mfcr: latency 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_SprMFCR,       [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z760_EU0, E200Z760_EU1]>],
