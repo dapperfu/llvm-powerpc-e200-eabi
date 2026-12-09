@@ -163,6 +163,13 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1]>,
+  // lwarx takes the 1-cycle load timing. Its address must be word File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 56
+  // aligned or it takes an alignment interrupt. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 56
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 56
+  // Reference Location: Table 4-2, page 4-19; Section 3.4, page 3-2 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 56
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 56
+  // Engineering Note: Table 4-2 does not name lwarx; it is treated as a File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 56
+  // non-multiple load. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 56
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z0_LSU]>],
