@@ -599,40 +599,70 @@ def : ProcessorModel<"e200z425n3", NoSchedModel,
 def : ProcessorModel<"e200z425Bn3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
-// RM0452 describes the e200z4256n3 as a dual-issue VLE core with 32-bit GPRs and EFPU2.
-// The model sets FeatureVLE, FeatureEFPU2, and FeatureOnlyScalarEFP.
-// The page footer says e200z4d while the body names e200z4256n3, so the claim stays partial.
+// The e200z4256n3 model sets FeatureVLE and FeatureEFPU2 and
+// does not set FeatureLSP. RM0452 section 2.1.2 says the
+// SPC58xHx shells use e200z4256n3 cores and that those cores
+// include LSP, and section 14.1 says the fixed-length
+// instruction set is not directly supported. Table 2 prints
+// e200z4256, the chapter header says e200z4d, and these pages
+// do not name a silicon mask.
 //
 // Requirements:
-//   MISSING - Derived architectural requirement
-//   requires formal allocation.
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
 // References:
-//   ST:
-//     e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf
-//     RM0452, Rev 4, June 2021
-//     Overview of the e200z4256n3 and e200z4246
-//     PDF p. 425
-//     Dual-issue VLE design with 32-bit GPRs and EFPU2
+//   STMicroelectronics:
+//     chips/SPC58 H Line Reference Manual [RM0452].pdf
+//     Document: RM0452
+//     Revision: Rev 4
+//     Date: June 2021
+//     Section: 2.1.2 Core features; Table 2; 14.1 Overview of
+//     the e200z4256n3, e200z4246 cores
+//     Page: 58, 425
+//     PDF Page: 58, 425
+//     Table 2 lists Main Core_0, Main Core_2, and Main Core_1
+//     as e200z4256, and Checker Core_2s as e200z4246. Section
+//     2.1.2 then names e200z4256n3 and says all of those cores
+//     include LSP. Section 14.1 says they are dual-issue 32-bit
+//     Power VLE designs with 32-bit GPRs and EFPU2, and that
+//     the fixed-length instruction set is not directly
+//     supported. The chapter header says e200z4d. The cover
+//     names SPC58xHx and does not print SPC58NH92. The pages
+//     name no silicon revision. The cover prints www.st.com.
+//     chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf
+//     Document: DS12304
+//     Revision: Rev 5
+//     Date: June 2021
+//     Section: Features; Part number
+//     Page: 1, 2
+//     PDF Page: 1, 2
+//     The features list says high performance e200z4 triple
+//     core. The part-number table includes SPC58NH92. It does
+//     not print e200z4256n3. The cover prints www.st.com.
 //
 // Applicability:
-//   Core: e200z4256n3. The checker e200z4246 is not a processor model.
-//   Schedule: PPCE200Z4256Model. Issue width is not a cycle-accurate claim.
+//   Chip: SPC58xHx. DS12304 lists the SPC58NH92 orderable.
+//   Silicon: unavailable
+//   Core: e200z4256n3. The checker e200z4246 is not this model.
+//   Restrictions: The model line is unchanged. It does not set
+//   FeatureLSP. RM0452 does not print SPC58NH92.
 //
 // Errata:
-//   NOT_ASSESSED
+//   UNAVAILABLE. No SPC58xHx mask-set errata file was opened
+//   for this comment.
 //
 // Reference Assessment:
-//   SINGLE_PARTIAL
+//   IMPLEMENTATION_MISMATCH
 //
 // Verification:
-//   The body and the footer were both read.
-//   This header commit did not run llvm-lit.
+//   The model line is unchanged. This commit did not run a test.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Processor-model traceability.
-//   Review: AI-assisted reference check only. Independent review outstanding.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
