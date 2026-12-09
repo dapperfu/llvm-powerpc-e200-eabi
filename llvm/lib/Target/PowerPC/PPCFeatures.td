@@ -514,6 +514,41 @@ def FeatureCMPB      : SubtargetFeature<"cmpb", "HasCMPB", "true",
                                         "Enable the cmpb instruction">;
 def FeatureICBT      : SubtargetFeature<"icbt","HasICBT", "true",
                                         "Enable icbt instruction">;
+// This flag turns on Book E instructions and also turns on icbt.
+// e200z0CORERM section 1.1 describes e200 processors as Power Architecture Book E designs.
+// The opened page does not mention icbt, so that implication stays partial.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//   e200z0CORERM, Rev. 0, 4/2008
+//   Section 1.1, printed p. 1-1
+//   PDF p. 23
+//   Power Architecture Book E
+//
+// Applicability:
+//   Extension: Book E
+//   Core: the opened sentence is the family introduction in the e200z0 manual.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF page 23 was read.
+//   This header commit did not run llvm-lit.
+//   FeatureICBT was not given its own header in this commit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureBookE     : SubtargetFeature<"booke", "IsBookE", "true",
                                         "Enable Book E instructions",
                                         [FeatureICBT]>;
