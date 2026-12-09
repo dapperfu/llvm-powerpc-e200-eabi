@@ -700,7 +700,68 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
       //   review is outstanding. File: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf PDF p. 33
       .Case("mpc5644a", "e200z448n3")
-      // SPC58NH92 independent application cores are e200z4256n3 (RM0452).
+      // The name spc58nh92 selects the compiler model e200z4256n3. The File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // H-line datasheet lists this orderable and calls the main CPUs File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // e200z4. The H-line reference manual does not print SPC58NH92; File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // for SPC58xHx it prints e200z4256 in the core table and File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // e200z4256n3 in the following text. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // Requirements: File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   allocation. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // References: File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   STMicroelectronics: File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Document: DS12304 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Revision: Rev 5 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Date: June 2021 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Section: 2.3 Features File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Page: 12/147 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     PDF Page: 12 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     SPC58EHx and SPC58NHx have three main e200z4 CPU complexes, File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     one with a lockstep checker. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Page: 2/147 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     PDF Page: 2 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     The package table lists the orderable SPC58NH92. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Document: RM0452 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Revision: Rev 4 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Date: June 2021 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Section: 2.1 SPC58xHx microcontroller File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     Page: 58/3897 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     PDF Page: 58 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     The core table prints Main Core_0, Core_1, and Core_2 as File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     e200z4256, and Checker Core_2s as e200z4246. The next File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     paragraph says the processing shell is dual e200z4256n3 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     CPUs and the streaming shell includes an e200z4256n3 CPU. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //     This manual does not print the orderable SPC58NH92. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // Applicability: File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   Chip: SPC58NH92 File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   Silicon: unavailable File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   Core: e200z4256n3 for the main cores named in RM0452 prose. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   Restrictions: The datasheet that names this orderable prints File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   e200z4, not e200z4256n3. The reference manual prints the File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   family name SPC58xHx. The checker core in that table is File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   e200z4246, and this alias does not select the checker. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // Errata: File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   UNAVAILABLE. No SPC58NH92 mask-set errata file is in File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   e200_references/chips/. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // Reference Assessment: File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   SINGLE_PARTIAL File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // Verification: File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   This commit did not run that test. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      // Functional Safety: File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
+      //   review is outstanding. File: e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf PDF p. 12, 2; e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf PDF p. 58
       .Case("spc58nh92", "e200z4256n3")
       // Reference:
       //   Document: SPC56EL60 Reference Manual
