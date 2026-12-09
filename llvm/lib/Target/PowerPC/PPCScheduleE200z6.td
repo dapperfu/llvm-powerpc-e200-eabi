@@ -193,6 +193,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // FIXME: mbar also uses this class; Table 7-7 gives it 1 plus sync time. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
+  // lha and lhax: latency 3, throughput 1 for aligned operands. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 262
+  // Reference Location: Section 7.2.3.4, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 262
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z6_LSU]>],
