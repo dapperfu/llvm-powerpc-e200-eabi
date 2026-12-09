@@ -375,6 +375,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_FPGeneral,     [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1]>,
+  // efsabs, efssub, the efs conversions, and the evfscmp compares:
+  // latency 3, throughput 1.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Tables 7-5 and 7-6, pages 7-31 and 7-32
+  // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_FPSGeneral,    [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_FPDGeneral,    [InstrStage<1, [E200Z6_FPU]>],
