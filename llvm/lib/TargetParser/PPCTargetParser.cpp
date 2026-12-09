@@ -212,17 +212,17 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
        "microcontroller 'mpc5746c' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
        "supported variants: e200z4204n3, e200z210n3"},
-      // Implements: SRS234
+      // Implements: SRS238
       {"mpc5777", "MPC5777C and MPC5777M are different parts",
        "supported variants: mpc5777c (application cores are e200z759n3); "
        "mpc5777m does not name one instruction set"},
-      // Implements: SRS234
+      // Implements: SRS238
       {"mpc5777m",
        "microcontroller 'mpc5777m' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
        "supported production cores: e200z710n3 (application), e200z425Bn3 "
        "(I/O); preproduction e200z720n3 is out of scope"},
-      // Implements: SRS234
+      // Implements: SRS238
       // Preproduction MPC5777M rev 1.0 (AN4802 Table 2 footnote: not for
       // production). Out of scope; do not implement from family docs.
       {"e200z720n3",
@@ -230,7 +230,7 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
        "application core (AN4802 Table 2) and is out of scope",
        "use -mcpu=e200z710n3 for production MPC5777M revision 2.0"},
 
-      // Implements: SRS234
+      // Implements: SRS238
       // Lockstep checkers are not independently programmable compile targets.
       {"e200z709",
        "CPU 'e200z709' is the MPC5777M revision 2.0 lockstep checker and is "

@@ -169,7 +169,6 @@ def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
 // Implements: SRS237
-// Implements: SRS236
 def : ProcessorModel<"e200z425Bn3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;

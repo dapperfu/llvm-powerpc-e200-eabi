@@ -1,8 +1,9 @@
 // Family and unsuffixed silicon names do not select one instruction set.
 // e200z4RM Rev. 0 supports e200z446n3. The e200z7 names in this tree include
 // e200z710n3 (MPC5777M rev 2.0), e200z759n3 and e200z760.
-// Verifies: SRS234
+// Verifies: SRS238
 // Verifies: STD113
+// Verifies: STD115
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z4

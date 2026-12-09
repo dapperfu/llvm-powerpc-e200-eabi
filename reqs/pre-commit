@@ -10,7 +10,7 @@ top=$(git rev-parse --show-toplevel) || exit 1
 [ -f "$top/reqs/Makefile" ] || exit 0
 
 stamp="$top/docs/requirements_html/.stamp"
-staged=$(git diff --cached --name-only -- 'reqs/*.sdoc')
+staged=$(git diff --cached --name-only -- reqs | grep '\.sdoc$' || true)
 stale=
 if [ -e "$stamp" ]; then
     stale=$(find "$top/reqs" -name '*.sdoc' -newer "$stamp" -print -quit)

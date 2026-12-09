@@ -83,7 +83,7 @@ def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
                                         "Enable SPE instructions",
                                         [FeatureHardFloat]>;
 // Lightweight Signal Processing (LSP) APU. LSPAPURM Rev. 3.
-// Implements: SRS236
+// Implements: SRS239
 def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
                                   "Enable Lightweight Signal Processing (LSP) "
                                   "APU instructions">;
@@ -507,7 +507,7 @@ def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
 def HasSPE  : Predicate<"Subtarget->hasSPE()">,
               AssemblerPredicate<(all_of FeatureSPE), "spe">;
-// Implements: SRS236
+// Implements: SRS239
 def HasLSP  : Predicate<"Subtarget->hasLSP()">,
               AssemblerPredicate<(all_of FeatureLSP), "lsp">;
 // Implements: SRS240

@@ -158,3 +158,6 @@ SRS225	C2	test	each core processor is named in the Makefile; no test file carrie
 SRS226	C2	test	linker scripts place the data-sheet windows; no test file carries a Verifies comment
 SRS227	C2	test	startup initialises data and starts the other cores; no test file carries a Verifies comment
 SRS228	C2	test	Makefile rebuilds one core and merges the flash file; no test file carries a Verifies comment
+SRS237	C2	test	e200z425Bn3 model is linked; no test file carries a Verifies comment
+SRS239	C2	test	LSP decode is linked; lsp-encoding.s still uses a pending verify comment
+SRS240	C2	test	LSP intrinsics and SPEFSCR aliases are linked; builtin tests still use a pending verify comment
