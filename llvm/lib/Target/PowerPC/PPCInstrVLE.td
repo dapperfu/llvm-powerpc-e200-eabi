@@ -4347,6 +4347,38 @@ def E_SRWI_rec : XForm_10<31, 568, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
 //===----------------------------------------------------------------------===//
 
 let hasSideEffects = 0 in {
+// E_MCRF is the 32-bit VLE instruction e_mcrf.
+// VLEPEM lists opcode column 0x7C000020 for e_mcrf.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 117
+//     e_mcrf 0x7C000020
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_mcrf is the XL form 0x7C000020: primary opcode 31, extended opcode 16.
 // Reference Part Number: e200z3coreRM
 // Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
