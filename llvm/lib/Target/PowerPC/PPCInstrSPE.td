@@ -1505,6 +1505,11 @@ def EVMHOSMF       : EVXForm_1<1039, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 let Defs = [SPEACC] in
 def EVMHOSMFA      : EVXForm_1<1071, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhosmfa $RT, $RA, $RB", IIC_VecComplex, []>;
+// evmhosmfaaw is primary opcode 4 with extended opcode 0x50F in bits 21-31.
+// e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-211
+// Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVMHOSMFAAW    : EVXForm_1<1295, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhosmfaaw $RT, $RA, $RB", IIC_VecComplex, []>;
