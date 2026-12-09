@@ -10207,6 +10207,38 @@ def EFSMIN         : EFXForm_1<689, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$
                                "efsmin $RT, $RA, $RB", IIC_FPSGeneral,
                                [(set f32:$RT, (fminnum f32:$RA, f32:$RB))]>;
 }
+// EFSSQRT is the scalar embedded floating-point instruction efssqrt.
+// e200z4RM Table 6-17 lists extended opcode 711 for efssqrt.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Table 6-17
+//     PDF p. 320
+//     efssqrt extended opcode 711
+//
+// Applicability:
+//   Scalar single-precision EFPU instruction efssqrt. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table 6-17 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efssqrt is primary opcode 4 with extended opcode 0x2C7 in bits 21-31. Bits
 // 16-20 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the
 // same encoding.
