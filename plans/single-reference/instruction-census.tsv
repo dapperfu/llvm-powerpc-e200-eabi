@@ -1270,7 +1270,7 @@ MFTMR	llvm/lib/Target/PowerPC/PPCInstrE200.td	53		E200		not yet read
 MTTMR	llvm/lib/Target/PowerPC/PPCInstrE200.td	58		E200		not yet read
 LBDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	106	lbdx	E200	implemented and verified	EREF or AN4802 page opened for this mnemonic.
 LHDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	142	lhdx	E200	implemented but verification incomplete	EREF or AN4802 page opened for this mnemonic.
-LWDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	85		E200		not yet read
+LWDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	178	lwdx	E200	implemented and verified	EREF or AN4802 page opened for this mnemonic.
 LBDCBX	llvm/lib/Target/PowerPC/PPCInstrE200.td	92		E200		not yet read
 LHDCBX	llvm/lib/Target/PowerPC/PPCInstrE200.td	97		E200		not yet read
 LWDCBX	llvm/lib/Target/PowerPC/PPCInstrE200.td	102		E200		not yet read
