@@ -1,0 +1,678 @@
+mnemonic	table	form	primary	xo	xo_bits	operands	imm5	cr_lo	base_encoding	acc	spefscr	raw
+zvaddih	arith	D	4	512	01000000000	RT,RA,UIMM			0x10000200	0	0	RD      RA   UIMM 0100 0000000           —         —    —       —          —
+zvsubifh	arith	D	4	513	01000000001	RT,RA,UIMM			0x10000201	0	0	RD      RA   UIMM 0100 0000001           —         —    —       —          —
+zvaddh	arith	X	4	516	01000000100	RT,RA,RB			0x10000204	0	0	RD      RA    RB      0100 0000100       —         —    —       —          —
+zvsubfh	arith	X	4	517	01000000101	RT,RA,RB			0x10000205	0	0	RD      RA    RB      0100 0000101       —         —    —       —          —
+zvaddsubfh	arith	X	4	518	01000000110	RT,RA,RB			0x10000206	0	0	RD      RA    RB      0100 0000110       —         —    —       —          —
+zvsubfaddh	arith	X	4	519	01000000111	RT,RA,RB			0x10000207	0	0	RD      RA    RB      0100 0000111       —         —    —       —          —
+zvaddhx	arith	X	4	524	01000001100	RT,RA,RB			0x1000020C	0	0	RD     RA    RB      0100 0001100       —       —    —    —          —
+zvsubfhx	arith	X	4	525	01000001101	RT,RA,RB			0x1000020D	0	0	RD     RA    RB      0100 0001101       —       —    —    —          —
+zvaddsubfhx	arith	X	4	526	01000001110	RT,RA,RB			0x1000020E	0	0	RD     RA    RB      0100 0001110       —       —    —    —          —
+zvsubfaddhx	arith	X	4	527	01000001111	RT,RA,RB			0x1000020F	0	0	RD     RA    RB      0100 0001111       —       —    —    —          —
+zaddwus	arith	X	4	528	01000010000	RT,RA,RB			0x10000210	0	1	RD     RA    RB      0100 0010000       —       —    —    —          —
+zsubfwus	arith	X	4	529	01000010001	RT,RA,RB			0x10000211	0	1	RD     RA    RB      0100 0010001       —       —    —    —          —
+zaddwss	arith	X	4	530	01000010010	RT,RA,RB			0x10000212	0	1	RD     RA    RB      0100 0010010       —       —    —    —          —
+zsubfwss	arith	X	4	531	01000010011	RT,RA,RB			0x10000213	0	1	RD     RA    RB      0100 0010011       —       —    —    —          —
+zvaddhus	arith	X	4	532	01000010100	RT,RA,RB			0x10000214	0	1	RD     RA    RB      0100 0010100       —       —    —    —          —
+zvsubfhus	arith	X	4	533	01000010101	RT,RA,RB			0x10000215	0	1	RD     RA    RB      0100 0010101       —       —    —    —          —
+zvaddhss	arith	X	4	534	01000010110	RT,RA,RB			0x10000216	0	1	RD     RA    RB      0100 0010110       —       —    —    —          —
+zvsubfhss	arith	X	4	535	01000010111	RT,RA,RB			0x10000217	0	1	RD     RA    RB      0100 0010111       —       —    —    —          —
+zvaddsubfhss	arith	X	4	538	01000011010	RT,RA,RB			0x1000021A	0	1	RD     RA    RB      0100 0011010       —       —    —    —          —
+zvsubfaddhss	arith	X	4	539	01000011011	RT,RA,RB			0x1000021B	0	1	RD     RA    RB      0100 0011011       —       —    —    —          —
+zvaddhxss	arith	X	4	540	01000011100	RT,RA,RB			0x1000021C	0	1	RD     RA    RB      0100 0011100       —       —    —    —          —
+zvsubfhxss	arith	X	4	541	01000011101	RT,RA,RB			0x1000021D	0	1	RD     RA    RB      0100 0011101       —       —    —    —          —
+zvaddsubfhxss	arith	X	4	542	01000011110	RT,RA,RB			0x1000021E	0	1	RD     RA    RB      0100 0011110       —       —    —    —          —
+zvsubfaddhxss	arith	X	4	543	01000011111	RT,RA,RB			0x1000021F	0	1	RD     RA    RB      0100 0011111       —       —    —    —          —
+zaddheuw	arith	X	4	544	01000100000	RT,RA,RB			0x10000220	0	0	RD     RA    RB      0100 0100000       —       —    —    —          —
+zsubfheuw	arith	X	4	545	01000100001	RT,RA,RB			0x10000221	0	0	RD     RA    RB      0100 0100001       —       —    —    —          —
+zaddhesw	arith	X	4	546	01000100010	RT,RA,RB			0x10000222	0	0	RD     RA    RB      0100 0100010       —       —    —    —          —
+zsubfhesw	arith	X	4	547	01000100011	RT,RA,RB			0x10000223	0	0	RD     RA    RB      0100 0100011       —       —    —    —          —
+zaddhouw	arith	X	4	548	01000100100	RT,RA,RB			0x10000224	0	0	RD     RA    RB      0100 0100100       —       —    —    —          —
+zsubfhouw	arith	X	4	549	01000100101	RT,RA,RB			0x10000225	0	0	RD     RA    RB      0100 0100101       —       —    —    —          —
+zaddhosw	arith	X	4	550	01000100110	RT,RA,RB			0x10000226	0	0	RD     RA    RB      0100 0100110       —       —    —    —          —
+zsubfhosw	arith	X	4	551	01000100111	RT,RA,RB			0x10000227	0	0	RD     RA    RB      0100 0100111       —       —    —    —          —
+zvmergehih	arith	X	4	556	01000101100	RT,RA,RB			0x1000022C	1	1	RD     RA    RB      0100 0101100       —       —    —    —          —
+zvmergeloh	arith	X	4	557	01000101101	RT,RA,RB			0x1000022D	1	1	RD        RA    RB      0100 0101101       —       —   —    —           —
+zvmergehiloh	arith	X	4	558	01000101110	RT,RA,RB			0x1000022E	1	1	RD        RA    RB      0100 0101110       —       —   —    —           —
+zvmergelohih	arith	X	4	559	01000101111	RT,RA,RB			0x1000022F	1	1	RD        RA    RB      0100 0101111       —       —   —    —           —
+zvcmpgthu	arith	X_crD	4	560	01000110000	crD,RA,RB		00	0x10000230	0	0	crfD 00    RA    RB      0100 0110000       —       —   —    —           —
+zvcmpgths	arith	X_crD	4	560	01000110000	crD,RA,RB		01	0x10000230	0	0	crfD 01    RA    RB      0100 0110000       —       —   —    —           —
+zvcmplthu	arith	X_crD	4	561	01000110001	crD,RA,RB		00	0x10000231	0	0	crfD 00    RA    RB      0100 0110001       —       —   —    —           —
+zvcmplths	arith	X_crD	4	561	01000110001	crD,RA,RB		01	0x10000231	0	0	crfD 01    RA    RB      0100 0110001       —       —   —    —           —
+zvcmpeqh	arith	X_crD	4	562	01000110010	crD,RA,RB		00	0x10000232	0	0	crfD 00    RA    RB      0100 0110010       —       —   —    —           —
+zpkswgshfrs	arith	X	4	568	01000111000	RT,RA,RB			0x10000238	0	0	RD        RA    RB      0100 0111000       —       —   —    —           —
+zpkswgswfrs	arith	X	4	569	01000111001	RT,RA,RB			0x10000239	0	0	RD        RA    RB      0100 0111001       —       —   —    —           —
+zvpkshgwshfrs	arith	X	4	570	01000111010	RT,RA,RB			0x1000023A	0	0	RD        RA    RB      0100 0111010       —       —   —    —           —
+zvpkswshfrs	arith	X	4	571	01000111011	RT,RA,RB			0x1000023B	0	0	RD        RA    RB      0100 0111011       —       —   —    —           —
+zvpkswuhs	arith	X	4	572	01000111100	RT,RA,RB			0x1000023C	0	0	RD        RA    RB      0100 0111100       —       —   —    —           —
+zvpkswshs	arith	X	4	573	01000111101	RT,RA,RB			0x1000023D	0	0	RD        RA    RB      0100 0111101       —       —   —    —           —
+zvpkuwuhs	arith	X	4	574	01000111110	RT,RA,RB			0x1000023E	0	0	RD        RA    RB      0100 0111110       —       —   —    —           —
+zvsplatih	arith	D	4	575	01000111111	RT,SIMM,imm5=00000	00000		0x1000023F	0	0	RD       SIMM 00000 0100 0111111           —       —   —    —           —
+zvsplatfih	arith	D	4	575	01000111111	RT,SIMM,imm5=00001	00001		0x10000A3F	0	0	RD       SIMM 00001 0100 0111111           —       —   —    —           —
+zcntlsw	arith	X_imm	4	575	01000111111	RT,RA,imm5=00101	00101		0x10002A3F	0	0	RD        RA   00101 0100 0111111          —       —   —    —           —
+zvcntlzh	arith	X_imm	4	575	01000111111	RT,RA,imm5=00110	00110		0x1000323F	0	0	RD        RA   00110 0100 0111111          —       —   —    —           —
+zvcntlsh	arith	X_imm	4	575	01000111111	RT,RA,imm5=00111	00111		0x10003A3F	0	0	RD        RA   00111 0100 0111111          —       —   —    —           —
+znegws	arith	X_imm	4	575	01000111111	RT,RA,imm5=01001	01001		0x10004A3F	0	0	RD        RA   01001 0100 0111111          —       —   —    —           —
+zvnegh	arith	X_imm	4	575	01000111111	RT,RA,imm5=01010	01010		0x1000523F	0	0	RD        RA   01010 0100 0111111          —       —   —    —           —
+zvneghs	arith	X_imm	4	575	01000111111	RT,RA,imm5=01011	01011		0x10005A3F	0	0	RD        RA   01011 0100 0111111          —       —   —    —           —
+zvnegho	arith	X_imm	4	575	01000111111	RT,RA,imm5=01100	01100		0x1000623F	0	0	RD        RA   01100 0100 0111111          —       —   —    —           —
+zvneghos	arith	X_imm	4	575	01000111111	RT,RA,imm5=01101	01101		0x10006A3F	0	0	RD     RA   01101 0100 0111111          —       —    —    —          —
+zrndwh	arith	X_imm	4	575	01000111111	RT,RA,imm5=10000	10000		0x1000823F	0	1	RD     RA   10000 0100 0111111          —       —    —    —          —
+zrndwhss	arith	X_imm	4	575	01000111111	RT,RA,imm5=10001	10001		0x10008A3F	0	1	RD     RA   10001 0100 0111111          —       —    —    —          —
+zvabsh	arith	X_imm	4	575	01000111111	RT,RA,imm5=10100	10100		0x1000A23F	0	0	RD     RA   10100 0100 0111111          —       —    —    —          —
+zvabshs	arith	X_imm	4	575	01000111111	RT,RA,imm5=10101	10101		0x1000AA3F	0	0	RD     RA   10101 0100 0111111          —       —    —    —          —
+zabsw	arith	X_imm	4	575	01000111111	RT,RA,imm5=10110	10110		0x1000B23F	0	0	RD     RA   10110 0100 0111111          —       —    —    —          —
+zabsws	arith	X_imm	4	575	01000111111	RT,RA,imm5=10111	10111		0x1000BA3F	0	0	RD     RA   10111 0100 0111111          —       —    —    —          —
+zsatswuw	arith	X_imm	4	575	01000111111	RT,RA,imm5=11000	11000		0x1000C23F	0	1	RD     RA   11000 0100 0111111          —       —    —    —          —
+zsatuwsw	arith	X_imm	4	575	01000111111	RT,RA,imm5=11001	11001		0x1000CA3F	0	1	RD     RA   11001 0100 0111111          —       —    —    —          —
+zsatswuh	arith	X_imm	4	575	01000111111	RT,RA,imm5=11010	11010		0x1000D23F	0	1	RD     RA   11010 0100 0111111          —       —    —    —          —
+zsatswsh	arith	X_imm	4	575	01000111111	RT,RA,imm5=11011	11011		0x1000DA3F	0	1	RD     RA   11011 0100 0111111          —       —    —    —          —
+zvsatshuh	arith	X_imm	4	575	01000111111	RT,RA,imm5=11100	11100		0x1000E23F	0	1	RD     RA   11100 0100 0111111          —       —    —    —          —
+zvsatuhsh	arith	X_imm	4	575	01000111111	RT,RA,imm5=11101	11101		0x1000EA3F	0	1	RD     RA   11101 0100 0111111          —       —    —    —          —
+zsatuwuh	arith	X_imm	4	575	01000111111	RT,RA,imm5=11110	11110		0x1000F23F	0	1	RD     RA   11110 0100 0111111          —       —    —    —          —
+zsatuwsh	arith	X_imm	4	575	01000111111	RT,RA,imm5=11111	11111		0x1000FA3F	0	1	RD     RA   11111 0100 0111111          —       —    —    —          —
+zsatsduw	arith	X	4	608	01001100000	RT,RA,RB			0x10000260	0	1	RD     RA    RB      0100 1100000       —       —    —    —          —
+zsatsdsw	arith	X	4	609	01001100001	RT,RA,RB			0x10000261	0	1	RD     RA    RB      0100 1100001       —       —    —    —          —
+zsatuduw	arith	X	4	610	01001100010	RT,RA,RB			0x10000262	0	1	RD     RA    RB      0100 1100010       —       —    —    —          —
+zvselh	arith	X	4	612	01001100100	RT,RA,RB			0x10000264	0	0	RD     RA    RB      0100 1100100       —       —    —    —          —
+zbrminc	arith	X	4	616	01001101000	RT,RA,RB			0x10000268	0	0	RD     RA    RB      0100 1101000       —       —    —    —          —
+zcircinc	arith	X	4	617	01001101001	RT,RA,RB			0x10000269	0	0	RD     RA    RB      0100 1101001       —       —    —    —          —
+zdivwsf	arith	X	4	619	01001101011	RT,RA,RB			0x1000026B	0	1	RD     RA    RB      0100 1101011       —        —   —    —          —
+zvsrhu	arith	X	4	624	01001110000	RT,RA,RB			0x10000270	0	0	RD     RA    RB      0100 1110000       —        —   —    —          —
+zvsrhs	arith	X	4	625	01001110001	RT,RA,RB			0x10000271	0	0	RD     RA    RB      0100 1110001       —        —   —    —          —
+zvsrhiu	arith	D	4	626	01001110010	RT,RA,UIMM			0x10000272	0	0	RD     RA   UIMM 0100 1110010           —        —   —    —          —
+zvsrhis	arith	D	4	627	01001110011	RT,RA,UIMM			0x10000273	0	0	RD     RA   UIMM 0100 1110011           —        —   —    —          —
+zvslh	arith	X	4	628	01001110100	RT,RA,RB			0x10000274	0	0	RD     RA    RB      0100 1110100       —        —   —    —          —
+zvrlh	arith	X	4	629	01001110101	RT,RA,RB			0x10000275	0	0	RD     RA    RB      0100 1110101       —        —   —    —          —
+zvslhi	arith	D	4	630	01001110110	RT,RA,UIMM			0x10000276	0	0	RD     RA   UIMM 0100 1110110           —        —   —    —          —
+zvrlhi	arith	D	4	631	01001110111	RT,RA,UIMM			0x10000277	0	0	RD     RA   UIMM 0100 1110111           —        —   —    —          —
+zvslhus	arith	X	4	632	01001111000	RT,RA,RB			0x10000278	0	1	RD     RA    RB      0100 1111000       —        —   —    —          —
+zvslhss	arith	X	4	633	01001111001	RT,RA,RB			0x10000279	0	1	RD     RA    RB      0100 1111001       —        —   —    —          —
+zvslhius	arith	D	4	634	01001111010	RT,RA,UIMM			0x1000027A	0	1	RD     RA   UIMM 0100 1111010           —        —   —    —          —
+zvslhiss	arith	D	4	635	01001111011	RT,RA,UIMM			0x1000027B	0	1	RD     RA   UIMM 0100 1111011           —        —   —    —          —
+zslwus	arith	X	4	636	01001111100	RT,RA,RB			0x1000027C	0	1	RD     RA    RB      0100 1111100       —        —   —    —          —
+zslwss	arith	X	4	637	01001111101	RT,RA,RB			0x1000027D	0	1	RD     RA    RB      0100 1111101       —        —   —    —          —
+zslwius	arith	D	4	638	01001111110	RT,RA,UIMM			0x1000027E	0	1	RD     RA   UIMM 0100 1111110           —        —   —    —          —
+zslwiss	arith	D	4	639	01001111111	RT,RA,UIMM			0x1000027F	0	1	RD     RA   UIMM 0100 1111111           —        —   —    —          —
+zaddwgui	arith	X	4	1120	10001100000	RT,RA,RB			0x10000460	0	0	RD     RA    RB      1000 1100000       —       —    —    —          —
+zsubfwgui	arith	X	4	1121	10001100001	RT,RA,RB			0x10000461	0	0	RD     RA    RB      1000 1100001       —       —    —    —          —
+zaddd	arith	X	4	1122	10001100010	RT,RA,RB			0x10000462	0	0	RD     RA    RB      1000 1100010       —       —    —    —          —
+zsubfd	arith	X	4	1123	10001100011	RT,RA,RB			0x10000463	0	0	RD     RA    RB      1000 1100011       —       —    —    —          —
+zvaddsubfw	arith	X	4	1124	10001100100	RT,RA,RB			0x10000464	0	0	RD     RA    RB      1000 1100100       —       —    —    —          —
+zvsubfaddw	arith	X	4	1125	10001100101	RT,RA,RB			0x10000465	0	0	RD     RA    RB      1000 1100101       —       —    —    —          —
+zvaddw	arith	X	4	1126	10001100110	RT,RA,RB			0x10000466	0	0	RD     RA    RB      1000 1100110       —       —    —    —          —
+zvsubfw	arith	X	4	1127	10001100111	RT,RA,RB			0x10000467	0	0	RD     RA    RB      1000 1100111       —       —    —    —          —
+zaddwgsi	arith	X	4	1128	10001101000	RT,RA,RB			0x10000468	0	0	RD     RA    RB      1000 1101000       —       —    —    —          —
+zsubfwgsi	arith	X	4	1129	10001101001	RT,RA,RB			0x10000469	0	0	RD     RA    RB      1000 1101001       —       —    —    —          —
+zadddss	arith	X	4	1130	10001101010	RT,RA,RB			0x1000046A	0	1	RD     RA    RB      1000 1101010       —       —    —    —          —
+zsubfdss	arith	X	4	1131	10001101011	RT,RA,RB			0x1000046B	0	1	RD     RA    RB      1000 1101011       —       —    —    —          —
+zvaddsubfwss	arith	X	4	1132	10001101100	RT,RA,RB			0x1000046C	0	1	RD     RA    RB      1000 1101100       —       —    —     —          —
+zvsubfaddwss	arith	X	4	1133	10001101101	RT,RA,RB			0x1000046D	0	1	RD     RA    RB      1000 1101101       —       —    —     —          —
+zvaddwss	arith	X	4	1134	10001101110	RT,RA,RB			0x1000046E	0	1	RD     RA    RB      1000 1101110       —       —    —     —          —
+zvsubfwss	arith	X	4	1135	10001101111	RT,RA,RB			0x1000046F	0	1	RD     RA    RB      1000 1101111       —       —    —     —          —
+zaddwgsf	arith	X	4	1136	10001110000	RT,RA,RB			0x10000470	0	0	RD     RA    RB      1000 1110000       —       —    —     —          —
+zsubfwgsf	arith	X	4	1137	10001110001	RT,RA,RB			0x10000471	0	0	RD     RA    RB      1000 1110001       —       —    —     —          —
+zadddus	arith	X	4	1138	10001110010	RT,RA,RB			0x10000472	0	1	RD     RA    RB      1000 1110010       —       —    —     —          —
+zsubfdus	arith	X	4	1139	10001110011	RT,RA,RB			0x10000473	0	1	RD     RA    RB      1000 1110011       —       —    —     —          —
+zvaddwus	arith	X	4	1142	10001110110	RT,RA,RB			0x10000476	0	1	RD     RA    RB      1000 1110110       —       —    —     —          —
+zvsubfwus	arith	X	4	1143	10001110111	RT,RA,RB			0x10000477	0	1	RD     RA    RB      1000 1110111       —       —    —     —          —
+zvunpkhgwsf	arith	X_imm	4	1144	10001111000	RT,RA,imm5=00000	00000		0x10000478	0	0	RD     RA   00000 1000 1111000                  —    —     —          —
+zvunpkhsf	arith	X_imm	4	1144	10001111000	RT,RA,imm5=00001	00001		0x10000C78	0	0	RD     RA   00001 1000 1111000 2                —    —     —          —
+zvunpkhui	arith	X_imm	4	1144	10001111000	RT,RA,imm5=00010	00010		0x10001478	0	0	RD     RA   00010 1000 1111000 2                —    —     —          —
+zvunpkhsi	arith	X_imm	4	1144	10001111000	RT,RA,imm5=00011	00011		0x10001C78	0	0	RD     RA   00011 1000 1111000                  —    —     —          —
+zunpkwgsf	arith	X_imm	4	1144	10001111000	RT,RA,imm5=00100	00100		0x10002478	0	0	RD     RA   00100 1000    1111000 2             —    —     —          —
+zvdotphgwasmf	arith	X	4	1160	10010001000	RT,RA,RB			0x10000488	1	1	RD     RA    RB      1001 0001000       —        0   00   0001     0000001
+zvdotphgwasmfr	arith	X	4	1161	10010001001	RT,RA,RB			0x10000489	1	1	RD     RA    RB      1001 0001001       —        1   00   0001     1000001
+zvdotphgwasmfaa	arith	X	4	1162	10010001010	RT,RA,RB			0x1000048A	1	1	RD     RA    RB      1001 0001010       —        0   01   0001     0010001
+zvdotphgwasmfraa	arith	X	4	1163	10010001011	RT,RA,RB			0x1000048B	1	1	RD     RA    RB      1001 0001011       —        1   01   0001     1010001
+zvdotphgwasmfan	arith	X	4	1164	10010001100	RT,RA,RB			0x1000048C	1	1	RD     RA    RB      1001 0001100       —        0   10   0001     0100001
+zvdotphgwasmfran	arith	X	4	1165	10010001101	RT,RA,RB			0x1000048D	1	1	RD     RA    RB      1001 0001101       —        1   10   0001     1100001
+zvmhulgwsmf	arith	X	4	1168	10010010000	RT,RA,RB			0x10000490	1	1	RD     RA    RB      1001 0010000                0   00   0010     0000010
+zvmhulgwsmfr	arith	X	4	1169	10010010001	RT,RA,RB			0x10000491	1	1	RD     RA    RB      1001 0010001                1   00   0010     1000010
+zvmhulgwsmfaa	arith	X	4	1170	10010010010	RT,RA,RB			0x10000492	1	1	RD     RA    RB      1001 0010010                0   01   0010     0010010
+zvmhulgwsmfraa	arith	X	4	1171	10010010011	RT,RA,RB			0x10000493	1	1	RD     RA    RB      1001 0010011 1              1   01   0010     1010010
+zvmhulgwsmfan	arith	X	4	1172	10010010100	RT,RA,RB			0x10000494	1	1	RD     RA    RB      1001 0010100                0   10   0010     0100010
+zvmhulgwsmfran	arith	X	4	1173	10010010101	RT,RA,RB			0x10000495	1	1	RD     RA    RB      1001 0010101                1   10   0010     1100010
+zvmhulgwsmfanp	arith	X	4	1174	10010010110	RT,RA,RB			0x10000496	1	1	RD     RA    RB      1001 0010110 1              0   11   0010     0110010
+zvmhulgwsmfranp	arith	X	4	1175	10010010111	RT,RA,RB			0x10000497	1	1	RD     RA    RB      1001 0010111 1              1   11   0010     1110010
+zmhegwsmf	arith	X	4	1176	10010011000	RT,RA,RB			0x10000498	1	1	RD     RA    RB      1001 0011000       —        0   00   0011     0000011
+zmhegwsmfr	arith	X	4	1177	10010011001	RT,RA,RB			0x10000499	1	1	RD     RA    RB      1001 0011001       —        1   00   0011     1000011
+zmhegwsmfaa	arith	X	4	1178	10010011010	RT,RA,RB			0x1000049A	1	1	RD     RA    RB      1001 0011010       —        0   01   0011     0010011
+zmhegwsmfraa	arith	X	4	1179	10010011011	RT,RA,RB			0x1000049B	1	1	RD     RA    RB      1001 0011011       —        1   01   0011     1010011
+zmhegwsmfan	arith	X	4	1180	10010011100	RT,RA,RB			0x1000049C	1	1	RD     RA    RB      1001 0011100       —        0   10   0011     0100011
+zmhegwsmfran	arith	X	4	1181	10010011101	RT,RA,RB			0x1000049D	1	1	RD     RA    RB      1001 0011101       —        1   10   0011     1100011
+zvdotphxgwasmf	arith	X	4	1192	10010101000	RT,RA,RB			0x100004A8	1	1	RD     RA    RB      1001 0101000       —        0   00   0101     0000101
+zvdotphxgwasmfr	arith	X	4	1193	10010101001	RT,RA,RB			0x100004A9	1	1	RD     RA    RB      1001 0101001       —        1   00   0101     1000101
+zvdotphxgwasmfaa	arith	X	4	1194	10010101010	RT,RA,RB			0x100004AA	1	1	RD     RA    RB      1001 0101010        —       0   01   0101     0010101
+zvdotphxgwasmfraa	arith	X	4	1195	10010101011	RT,RA,RB			0x100004AB	1	1	RD     RA    RB      1001 0101011        —       1   01   0101     1010101
+zvdotphxgwasmfan	arith	X	4	1196	10010101100	RT,RA,RB			0x100004AC	1	1	RD     RA    RB      1001 0101100        —       0   10   0101     0100101
+zvdotphxgwasmfran	arith	X	4	1197	10010101101	RT,RA,RB			0x100004AD	1	1	RD     RA    RB      1001 0101101        —       1   10   0101     1100101
+zvmhllgwsmf	arith	X	4	1200	10010110000	RT,RA,RB			0x100004B0	1	1	RD     RA    RB      1001 0110000 2              0   00   0110     0000110
+zvmhllgwsmfr	arith	X	4	1201	10010110001	RT,RA,RB			0x100004B1	1	1	RD     RA    RB      1001   0110001 2            1   00   0110     1000110
+zvmhllgwsmfaa	arith	X	4	1202	10010110010	RT,RA,RB			0x100004B2	1	1	RD     RA    RB      1001 0110010                0   01   0110     0010110
+zvmhllgwsmfraa	arith	X	4	1203	10010110011	RT,RA,RB			0x100004B3	1	1	RD     RA    RB      1001 0110011                1   01   0110     1010110
+zvmhllgwsmfan	arith	X	4	1204	10010110100	RT,RA,RB			0x100004B4	1	1	RD     RA    RB      1001 0110100 1              0   10   0110     0100110
+zvmhllgwsmfran	arith	X	4	1205	10010110101	RT,RA,RB			0x100004B5	1	1	RD     RA    RB      1001 0110101                1   10   0110     1100110
+zvmhllgwsmfanp	arith	X	4	1206	10010110110	RT,RA,RB			0x100004B6	1	1	RD     RA    RB      1001 0110110                0   11   0110     0110110
+zvmhllgwsmfranp	arith	X	4	1207	10010110111	RT,RA,RB			0x100004B7	1	1	RD     RA    RB      1001 0110111 1              1   11   0110     1110110
+zmheogwsmf	arith	X	4	1208	10010111000	RT,RA,RB			0x100004B8	1	1	RD     RA    RB      1001 0111000        —       0   00   0111     0000111
+zmheogwsmfr	arith	X	4	1209	10010111001	RT,RA,RB			0x100004B9	1	1	RD     RA    RB      1001 0111001        —       1   00   0111     1000111
+zmheogwsmfaa	arith	X	4	1210	10010111010	RT,RA,RB			0x100004BA	1	1	RD     RA    RB      1001 0111010        —       0   01   0111     0010111
+zmheogwsmfraa	arith	X	4	1211	10010111011	RT,RA,RB			0x100004BB	1	1	RD     RA    RB      1001 0111011        —       1   01   0111     1010111
+zmheogwsmfan	arith	X	4	1212	10010111100	RT,RA,RB			0x100004BC	1	1	RD     RA    RB      1001 0111100        —       0   10   0111     0100111
+zmheogwsmfran	arith	X	4	1213	10010111101	RT,RA,RB			0x100004BD	1	1	RD     RA    RB      1001 0111101        —       1   10   0111     1100111
+zvdotphgwssmf	arith	X	4	1224	10011001000	RT,RA,RB			0x100004C8	1	1	RD     RA    RB      1001 1001000        —       0   00   1001     0001001
+zvdotphgwssmfr	arith	X	4	1225	10011001001	RT,RA,RB			0x100004C9	1	1	RD     RA    RB      1001 1001001        —       1   00   1001     1001001
+zvdotphgwssmfaa	arith	X	4	1226	10011001010	RT,RA,RB			0x100004CA	1	1	RD     RA    RB      1001 1001010        —       0   01   1001     0011001
+zvdotphgwssmfraa	arith	X	4	1227	10011001011	RT,RA,RB			0x100004CB	1	1	RD     RA    RB      1001 1001011        —       1   01   1001     1011001
+zvdotphgwssmfan	arith	X	4	1228	10011001100	RT,RA,RB			0x100004CC	1	1	RD     RA    RB      1001 1001100        —       0   10   1001     0101001
+zvdotphgwssmfran	arith	X	4	1229	10011001101	RT,RA,RB			0x100004CD	1	1	RD     RA    RB      1001 1001101        —       1   10   1001     1101001
+zvmhuugwsmf	arith	X	4	1232	10011010000	RT,RA,RB			0x100004D0	1	1	RD     RA    RB      1001 1010000 2              0   00   1010     0001010
+zvmhuugwsmfr	arith	X	4	1233	10011010001	RT,RA,RB			0x100004D1	1	1	RD     RA    RB      1001 1010001 2              1   00   1010     1001010
+zvmhuugwsmfaa	arith	X	4	1234	10011010010	RT,RA,RB			0x100004D2	1	1	RD     RA    RB      1001   1010010 1            0   01   1010     0011010
+zvmhuugwsmfraa	arith	X	4	1235	10011010011	RT,RA,RB			0x100004D3	1	1	RD     RA    RB      1001 1010011                1   01   1010     1011010
+zvmhuugwsmfan	arith	X	4	1236	10011010100	RT,RA,RB			0x100004D4	1	1	RD     RA    RB      1001 1010100                0   10   1010     0101010
+zvmhuugwsmfran	arith	X	4	1237	10011010101	RT,RA,RB			0x100004D5	1	1	RD     RA    RB      1001 1010101 1              1   10   1010     1101010
+zvmhuugwsmfanp	arith	X	4	1238	10011010110	RT,RA,RB			0x100004D6	1	1	RD     RA    RB      1001 1010110                0   11   1010     0111010
+zvmhuugwsmfranp	arith	X	4	1239	10011010111	RT,RA,RB			0x100004D7	1	1	RD     RA    RB      1001 1010111                1   11   1010     1111010
+zmhogwsmf	arith	X	4	1240	10011011000	RT,RA,RB			0x100004D8	1	1	RD     RA    RB      1001 1011000        —       0   00   1011     0001011
+zmhogwsmfr	arith	X	4	1241	10011011001	RT,RA,RB			0x100004D9	1	1	RD     RA    RB      1001 1011001        —       1   00   1011     1001011
+zmhogwsmfaa	arith	X	4	1242	10011011010	RT,RA,RB			0x100004DA	1	1	RD     RA    RB      1001 1011010        —       0   01   1011     0011011
+zmhogwsmfraa	arith	X	4	1243	10011011011	RT,RA,RB			0x100004DB	1	1	RD     RA    RB      1001 1011011        —       1   01   1011     1011011
+zmhogwsmfan	arith	X	4	1244	10011011100	RT,RA,RB			0x100004DC	1	1	RD     RA    RB      1001 1011100        —       0   10   1011     0101011
+zmhogwsmfran	arith	X	4	1245	10011011101	RT,RA,RB			0x100004DD	1	1	RD     RA    RB      1001 1011101        —       1   10   1011     1101011
+zvmhxlgwsmf	arith	X	4	1264	10011110000	RT,RA,RB			0x100004F0	1	1	RD     RA    RB      1001   1110000 2            0   00   1110     0001110
+zvmhxlgwsmfr	arith	X	4	1265	10011110001	RT,RA,RB			0x100004F1	1	1	RD     RA    RB      1001 1110001 2              1   00   1110     1001110
+zvmhxlgwsmfaa	arith	X	4	1266	10011110010	RT,RA,RB			0x100004F2	1	1	RD     RA    RB      1001 1110010 1              0   01   1110     0011110
+zvmhxlgwsmfraa	arith	X	4	1267	10011110011	RT,RA,RB			0x100004F3	1	1	RD     RA    RB      1001   1110011 1            1   01   1110     1011110
+zvmhxlgwsmfan	arith	X	4	1268	10011110100	RT,RA,RB			0x100004F4	1	1	RD     RA    RB      1001 1110100                0   10   1110     0101110
+zvmhxlgwsmfran	arith	X	4	1269	10011110101	RT,RA,RB			0x100004F5	1	1	RD     RA    RB      1001 1110101                1   10   1110     1101110
+zvmhxlgwsmfanp	arith	X	4	1270	10011110110	RT,RA,RB			0x100004F6	1	1	RD     RA    RB      1001 1110110 1              0   11   1110     0111110
+zvmhxlgwsmfranp	arith	X	4	1271	10011110111	RT,RA,RB			0x100004F7	1	1	RD     RA    RB      1001 1110111                1   11   1110     1111110
+zmhegui	arith	X	4	1280	10100000000	RT,RA,RB			0x10000500	1	1	RD     RA    RB      1010 0000000                0   00   0000     0000000
+zvdotphgaui	arith	X	4	1281	10100000001	RT,RA,RB			0x10000501	1	1	RD     RA    RB      1010 0000001                1   00   0000     1000000
+zmheguiaa	arith	X	4	1282	10100000010	RT,RA,RB			0x10000502	1	1	RD     RA    RB      1010 0000010 1              0   01   0000     0010000
+zvdotphgauiaa	arith	X	4	1283	10100000011	RT,RA,RB			0x10000503	1	1	RD     RA    RB      1010 0000011                1   01   0000     1010000
+zmheguian	arith	X	4	1284	10100000100	RT,RA,RB			0x10000504	1	1	RD     RA    RB      1010 0000100                0   10   0000     0100000
+zvdotphgauian	arith	X	4	1285	10100000101	RT,RA,RB			0x10000505	1	1	RD     RA    RB      1010 0000101 1              1   10   0000     1100000
+zmhegsi	arith	X	4	1288	10100001000	RT,RA,RB			0x10000508	1	1	RD     RA    RB      1010 0001000                0   00   0001     0000001
+zvdotphgasi	arith	X	4	1289	10100001001	RT,RA,RB			0x10000509	1	1	RD     RA    RB      1010 0001001 1              1   00   0001     1000001
+zmhegsiaa	arith	X	4	1290	10100001010	RT,RA,RB			0x1000050A	1	1	RD     RA    RB      1010 0001010 1              0   01   0001     0010001
+zvdotphgasiaa	arith	X	4	1291	10100001011	RT,RA,RB			0x1000050B	1	1	RD     RA    RB      1010 0001011                1   01   0001     1010001
+zmhegsian	arith	X	4	1292	10100001100	RT,RA,RB			0x1000050C	1	1	RD     RA    RB      1010 0001100                0   10   0001     0100001
+zvdotphgasian	arith	X	4	1293	10100001101	RT,RA,RB			0x1000050D	1	1	RD     RA    RB      1010 0001101 1              1   10   0001     1100001
+zmhegsui	arith	X	4	1296	10100010000	RT,RA,RB			0x10000510	1	1	RD     RA    RB      1010 0010000                0   00   0010     0000010
+zvdotphgasui	arith	X	4	1297	10100010001	RT,RA,RB			0x10000511	1	1	RD     RA    RB      1010   0010001 1            1   00   0010     1000010
+zmhegsuiaa	arith	X	4	1298	10100010010	RT,RA,RB			0x10000512	1	1	RD     RA    RB      1010 0010010 1              0   01   0010     0010010
+zvdotphgasuiaa	arith	X	4	1299	10100010011	RT,RA,RB			0x10000513	1	1	RD     RA    RB      1010 0010011 1              1   01   0010     1010010
+zmhegsuian	arith	X	4	1300	10100010100	RT,RA,RB			0x10000514	1	1	RD     RA    RB      1010   0010100 1            0   10   0010     0100010
+zvdotphgasuian	arith	X	4	1301	10100010101	RT,RA,RB			0x10000515	1	1	RD     RA    RB      1010 0010101                1   10   0010     1100010
+zmhegsmf	arith	X	4	1304	10100011000	RT,RA,RB			0x10000518	1	1	RD     RA    RB      1010 0011000                0   00   0011     0000011
+zvdotphgasmf	arith	X	4	1305	10100011001	RT,RA,RB			0x10000519	1	1	RD     RA    RB      1010 0011001                1   00   0011     1000011
+zmhegsmfaa	arith	X	4	1306	10100011010	RT,RA,RB			0x1000051A	1	1	RD     RA    RB      1010 0011010 1              0   01   0011     0010011
+zvdotphgasmfaa	arith	X	4	1307	10100011011	RT,RA,RB			0x1000051B	1	1	RD     RA    RB      1010 0011011 1              1   01   0011     1010011
+zmhegsmfan	arith	X	4	1308	10100011100	RT,RA,RB			0x1000051C	1	1	RD     RA    RB      1010 0011100                0   10   0011     0100011
+zvdotphgasmfan	arith	X	4	1309	10100011101	RT,RA,RB			0x1000051D	1	1	RD     RA    RB      1010   0011101 1            1   10   0011     1100011
+zmheogui	arith	X	4	1312	10100100000	RT,RA,RB			0x10000520	1	1	RD     RA    RB      1010 0100000                0   00   0100     0000100
+zvdotphxgaui	arith	X	4	1313	10100100001	RT,RA,RB			0x10000521	1	1	RD     RA    RB      1010 0100001                1   00   0100     1000100
+zmheoguiaa	arith	X	4	1314	10100100010	RT,RA,RB			0x10000522	1	1	RD     RA    RB      1010 0100010                0   01   0100     0010100
+zvdotphxgauiaa	arith	X	4	1315	10100100011	RT,RA,RB			0x10000523	1	1	RD     RA    RB      1010 0100011 1              1   01   0100     1010100
+zmheoguian	arith	X	4	1316	10100100100	RT,RA,RB			0x10000524	1	1	RD     RA    RB      1010 0100100                0   10   0100     0100100
+zvdotphxgauian	arith	X	4	1317	10100100101	RT,RA,RB			0x10000525	1	1	RD     RA    RB      1010 0100101                1   10   0100     1100100
+zmheogsi	arith	X	4	1320	10100101000	RT,RA,RB			0x10000528	1	1	RD     RA    RB      1010 0101000                0   00   0101     0000101
+zvdotphxgasi	arith	X	4	1321	10100101001	RT,RA,RB			0x10000529	1	1	RD     RA    RB      1010   0101001 1            1   00   0101     1000101
+zmheogsiaa	arith	X	4	1322	10100101010	RT,RA,RB			0x1000052A	1	1	RD     RA    RB      1010 0101010 1              0   01   0101     0010101
+zvdotphxgasiaa	arith	X	4	1323	10100101011	RT,RA,RB			0x1000052B	1	1	RD     RA    RB      1010 0101011 1              1   01   0101     1010101
+zmheogsian	arith	X	4	1324	10100101100	RT,RA,RB			0x1000052C	1	1	RD     RA    RB      1010 0101100                0   10   0101     0100101
+zvdotphxgasian	arith	X	4	1325	10100101101	RT,RA,RB			0x1000052D	1	1	RD     RA    RB      1010 0101101                1   10   0101     1100101
+zmheogsui	arith	X	4	1328	10100110000	RT,RA,RB			0x10000530	1	1	RD     RA    RB      1010 0110000 2              0   00   0110     0000110
+zvdotphxgasui	arith	X	4	1329	10100110001	RT,RA,RB			0x10000531	1	1	RD     RA    RB      1010 0110001                1   00   0110     1000110
+zmheogsuiaa	arith	X	4	1330	10100110010	RT,RA,RB			0x10000532	1	1	RD     RA    RB      1010   0110010 1            0   01   0110     0010110
+zvdotphxgasuiaa	arith	X	4	1331	10100110011	RT,RA,RB			0x10000533	1	1	RD     RA    RB      1010 0110011 1              1   01   0110     1010110
+zmheogsuian	arith	X	4	1332	10100110100	RT,RA,RB			0x10000534	1	1	RD     RA    RB      1010 0110100 1              0   10   0110     0100110
+zvdotphxgasuian	arith	X	4	1333	10100110101	RT,RA,RB			0x10000535	1	1	RD     RA    RB      1010   0110101 1            1   10   0110     1100110
+zmheogsmf	arith	X	4	1336	10100111000	RT,RA,RB			0x10000538	1	1	RD     RA    RB      1010 0111000 2              0   00   0111     0000111
+zvdotphxgasmf	arith	X	4	1337	10100111001	RT,RA,RB			0x10000539	1	1	RD     RA    RB      1010 0111001                1   00   0111     1000111
+zmheogsmfaa	arith	X	4	1338	10100111010	RT,RA,RB			0x1000053A	1	1	RD     RA    RB      1010 0111010                0   01   0111     0010111
+zvdotphxgasmfaa	arith	X	4	1339	10100111011	RT,RA,RB			0x1000053B	1	1	RD     RA    RB      1010 0111011 1              1   01   0111     1010111
+zmheogsmfan	arith	X	4	1340	10100111100	RT,RA,RB			0x1000053C	1	1	RD     RA    RB      1010 0111100 1              0   10   0111     0100111
+zvdotphxgasmfan	arith	X	4	1341	10100111101	RT,RA,RB			0x1000053D	1	1	RD     RA    RB      1010 0111101                1   10   0111     1100111
+zmhogui	arith	X	4	1344	10101000000	RT,RA,RB			0x10000540	1	1	RD     RA    RB      1010 1000000 2              0   00   1000     0001000
+zvdotphgsui	arith	X	4	1345	10101000001	RT,RA,RB			0x10000541	1	1	RD     RA    RB      1010   1000001 1            1   00   1000     1001000
+zmhoguiaa	arith	X	4	1346	10101000010	RT,RA,RB			0x10000542	1	1	RD     RA    RB      1010 1000010                0   01   1000     0011000
+zvdotphgsuiaa	arith	X	4	1347	10101000011	RT,RA,RB			0x10000543	1	1	RD     RA    RB      1010 1000011                1   01   1000     1011000
+zmhoguian	arith	X	4	1348	10101000100	RT,RA,RB			0x10000544	1	1	RD     RA    RB      1010 1000100 1              0   10   1000     0101000
+zvdotphgsuian	arith	X	4	1349	10101000101	RT,RA,RB			0x10000545	1	1	RD     RA    RB      1010 1000101                1   10   1000     1101000
+zmhogsi	arith	X	4	1352	10101001000	RT,RA,RB			0x10000548	1	1	RD     RA    RB      1010 1001000 2              0   00   1001     0001001
+zvdotphgssi	arith	X	4	1353	10101001001	RT,RA,RB			0x10000549	1	1	RD     RA    RB      1010 1001001                1   00   1001     1001001
+zmhogsiaa	arith	X	4	1354	10101001010	RT,RA,RB			0x1000054A	1	1	RD     RA    RB      1010   1001010 1            0   01   1001     0011001
+zvdotphgssiaa	arith	X	4	1355	10101001011	RT,RA,RB			0x1000054B	1	1	RD     RA    RB      1010 1001011 1              1   01   1001     1011001
+zmhogsian	arith	X	4	1356	10101001100	RT,RA,RB			0x1000054C	1	1	RD     RA    RB      1010 1001100 1              0   10   1001     0101001
+zvdotphgssian	arith	X	4	1357	10101001101	RT,RA,RB			0x1000054D	1	1	RD     RA    RB      1010 1001101                1   10   1001     1101001
+zmhogsui	arith	X	4	1360	10101010000	RT,RA,RB			0x10000550	1	1	RD     RA    RB      1010 1010000                0   00   1010     0001010
+zvdotphgssui	arith	X	4	1361	10101010001	RT,RA,RB			0x10000551	1	1	RD     RA    RB      1010 1010001 1              1   00   1010     1001010
+zmhogsuiaa	arith	X	4	1362	10101010010	RT,RA,RB			0x10000552	1	1	RD     RA    RB      1010 1010010                0   01   1010     0011010
+zvdotphgssuiaa	arith	X	4	1363	10101010011	RT,RA,RB			0x10000553	1	1	RD     RA    RB      1010   1010011 1            1   01   1010     1011010
+zmhogsuian	arith	X	4	1364	10101010100	RT,RA,RB			0x10000554	1	1	RD     RA    RB      1010 1010100 1              0   10   1010     0101010
+zvdotphgssuian	arith	X	4	1365	10101010101	RT,RA,RB			0x10000555	1	1	RD     RA    RB      1010 1010101 1              1   10   1010     1101010
+zmhogsmf	arith	X	4	1368	10101011000	RT,RA,RB			0x10000558	1	1	RD     RA    RB      1010 1011000                0   00   1011     0001011
+zvdotphgssmf	arith	X	4	1369	10101011001	RT,RA,RB			0x10000559	1	1	RD     RA    RB      1010 1011001 1              1   00   1011     1001011
+zmhogsmfaa	arith	X	4	1370	10101011010	RT,RA,RB			0x1000055A	1	1	RD     RA    RB      1010 1011010                0   01   1011     0011011
+zvdotphgssmfaa	arith	X	4	1371	10101011011	RT,RA,RB			0x1000055B	1	1	RD     RA    RB      1010 1011011                1   01   1011     1011011
+zmhogsmfan	arith	X	4	1372	10101011100	RT,RA,RB			0x1000055C	1	1	RD     RA    RB      1010 1011100 1              0   10   1011     0101011
+zvdotphgssmfan	arith	X	4	1373	10101011101	RT,RA,RB			0x1000055D	1	1	RD     RA    RB      1010 1011101 1              1   10   1011     1101011
+zmwgui	arith	X	4	1376	10101100000	RT,RA,RB			0x10000560	1	1	RD     RA    RB      1010 1100000 2              0   00   1100     0001100
+zmwguiaa	arith	X	4	1378	10101100010	RT,RA,RB			0x10000562	1	1	RD     RA    RB      1010   1100010 1            0   01   1100     0011100
+zmwguiaas	arith	X	4	1379	10101100011	RT,RA,RB			0x10000563	1	1	RD     RA    RB      1010 1100011                1   01   1100     1011100
+zmwguian	arith	X	4	1380	10101100100	RT,RA,RB			0x10000564	1	1	RD     RA    RB      1010 1100100                0   10   1100     0101100
+zmwguians	arith	X	4	1381	10101100101	RT,RA,RB			0x10000565	1	1	RD     RA    RB      1010 1100101 1              1   10   1100     1101100
+zmwgsi	arith	X	4	1384	10101101000	RT,RA,RB			0x10000568	1	1	RD     RA    RB      1010 1101000 2              0   00   1101     0001101
+zmwgsiaa	arith	X	4	1386	10101101010	RT,RA,RB			0x1000056A	1	1	RD     RA    RB      1010 1101010                0   01   1101     0011101
+zmwgsiaas	arith	X	4	1387	10101101011	RT,RA,RB			0x1000056B	1	1	RD     RA    RB      1010   1101011 1            1   01   1101     1011101
+zmwgsian	arith	X	4	1388	10101101100	RT,RA,RB			0x1000056C	1	1	RD     RA    RB      1010 1101100 1              0   10   1101     0101101
+zmwgsians	arith	X	4	1389	10101101101	RT,RA,RB			0x1000056D	1	1	RD     RA    RB      1010 1101101 1              1   10   1101     1101101
+zmwgsui	arith	X	4	1392	10101110000	RT,RA,RB			0x10000570	1	1	RD     RA    RB      1010 1110000 2              0   00   1110     0001110
+zmwgsuiaa	arith	X	4	1394	10101110010	RT,RA,RB			0x10000572	1	1	RD     RA    RB      1010 1110010 1              0   01   1110     0011110
+zmwgsuiaas	arith	X	4	1395	10101110011	RT,RA,RB			0x10000573	1	1	RD     RA    RB      1010 1110011                1   01   1110     1011110
+zmwgsuian	arith	X	4	1396	10101110100	RT,RA,RB			0x10000574	1	1	RD     RA    RB      1010   1110100 1            0   10   1110     0101110
+zmwgsuians	arith	X	4	1397	10101110101	RT,RA,RB			0x10000575	1	1	RD     RA    RB      1010 1110101 1              1   10   1110     1101110
+zmwgsmf	arith	X	4	1400	10101111000	RT,RA,RB			0x10000578	1	1	RD     RA    RB      1010 1111000                0   00   1111     0001111
+zmwgsmfr	arith	X	4	1401	10101111001	RT,RA,RB			0x10000579	1	1	RD     RA    RB      1010 1111001                1   00   1111     1001111
+zmwgsmfaa	arith	X	4	1402	10101111010	RT,RA,RB			0x1000057A	1	1	RD     RA    RB      1010 1111010 1              0   01   1111     0011111
+zmwgsmfraa	arith	X	4	1403	10101111011	RT,RA,RB			0x1000057B	1	1	RD     RA    RB      1010 1111011                1   01   1111     1011111
+zmwgsmfan	arith	X	4	1404	10101111100	RT,RA,RB			0x1000057C	1	1	RD     RA    RB      1010 1111100                0   10   1111     0101111
+zmwgsmfran	arith	X	4	1405	10101111101	RT,RA,RB			0x1000057D	1	1	RD     RA    RB      1010 1111101 1              1   10   1111     1101111
+zvmhului	arith	X	4	1408	10110000000	RT,RA,RB			0x10000580	1	1	RD     RA    RB      1011 0000000                0   00   0000     0000000
+zvmhuluiaa	arith	X	4	1410	10110000010	RT,RA,RB			0x10000582	1	1	RD     RA    RB      1011 0000010 1              0   01   0000     0010000
+zvmhuluiaas	arith	X	4	1411	10110000011	RT,RA,RB			0x10000583	1	1	RD     RA    RB      1011   0000011 1            1   01   0000     1010000
+zvmhuluian	arith	X	4	1412	10110000100	RT,RA,RB			0x10000584	1	1	RD     RA    RB      1011 0000100                0   10   0000     0100000
+zvmhuluians	arith	X	4	1413	10110000101	RT,RA,RB			0x10000585	1	1	RD     RA    RB      1011 0000101                1   10   0000     1100000
+zvmhuluianp	arith	X	4	1414	10110000110	RT,RA,RB			0x10000586	1	1	RD     RA    RB      1011 0000110 1              0   11   0000     0110000
+zvmhuluianps	arith	X	4	1415	10110000111	RT,RA,RB			0x10000587	1	1	RD     RA    RB      1011 0000111                1   11   0000     1110000
+zvmhulsi	arith	X	4	1416	10110001000	RT,RA,RB			0x10000588	1	1	RD     RA    RB      1011 0001000                0   00   0001     0000001
+zvmhulsiaa	arith	X	4	1418	10110001010	RT,RA,RB			0x1000058A	1	1	RD     RA    RB      1011 0001010 1              0   01   0001     0010001
+zvmhulsiaas	arith	X	4	1419	10110001011	RT,RA,RB			0x1000058B	1	1	RD     RA    RB      1011 0001011                1   01   0001     1010001
+zvmhulsian	arith	X	4	1420	10110001100	RT,RA,RB			0x1000058C	1	1	RD     RA    RB      1011   0001100 1            0   10   0001     0100001
+zvmhulsians	arith	X	4	1421	10110001101	RT,RA,RB			0x1000058D	1	1	RD     RA    RB      1011 0001101 1              1   10   0001     1100001
+zvmhulsianp	arith	X	4	1422	10110001110	RT,RA,RB			0x1000058E	1	1	RD     RA    RB      1011 0001110 1              0   11   0001     0110001
+zvmhulsianps	arith	X	4	1423	10110001111	RT,RA,RB			0x1000058F	1	1	RD     RA    RB      1011 0001111                1   11   0001     1110001
+zvmhulsui	arith	X	4	1424	10110010000	RT,RA,RB			0x10000590	1	1	RD     RA    RB      1011 0010000                0   00   0010     0000010
+zvmhulsuiaa	arith	X	4	1426	10110010010	RT,RA,RB			0x10000592	1	1	RD     RA    RB      1011 0010010                0   01   0010     0010010
+zvmhulsuiaas	arith	X	4	1427	10110010011	RT,RA,RB			0x10000593	1	1	RD     RA    RB      1011 0010011 1              1   01   0010     1010010
+zvmhulsuian	arith	X	4	1428	10110010100	RT,RA,RB			0x10000594	1	1	RD     RA    RB      1011 0010100                0   10   0010     0100010
+zvmhulsuians	arith	X	4	1429	10110010101	RT,RA,RB			0x10000595	1	1	RD     RA    RB      1011   0010101 1            1   10   0010     1100010
+zvmhulsuianp	arith	X	4	1430	10110010110	RT,RA,RB			0x10000596	1	1	RD     RA    RB      1011 0010110 1              0   11   0010     0110010
+zvmhulsuianps	arith	X	4	1431	10110010111	RT,RA,RB			0x10000597	1	1	RD     RA    RB      1011 0010111 1              1   11   0010     1110010
+zvmhulsf	arith	X	4	1432	10110011000	RT,RA,RB			0x10000598	1	1	RD     RA    RB      1011   0011000 2            0   00   0011     0000011
+zvmhulsfr	arith	X	4	1433	10110011001	RT,RA,RB			0x10000599	1	1	RD     RA    RB      1011 0011001                1   00   0011     1000011
+zvmhulsfaas	arith	X	4	1434	10110011010	RT,RA,RB			0x1000059A	1	1	RD     RA    RB      1011 0011010                0   01   0011     0010011
+zvmhulsfraas	arith	X	4	1435	10110011011	RT,RA,RB			0x1000059B	1	1	RD     RA    RB      1011 0011011 1              1   01   0011     1010011
+zvmhulsfans	arith	X	4	1436	10110011100	RT,RA,RB			0x1000059C	1	1	RD     RA    RB      1011 0011100                0   10   0011     0100011
+zvmhulsfrans	arith	X	4	1437	10110011101	RT,RA,RB			0x1000059D	1	1	RD     RA    RB      1011 0011101                1   10   0011     1100011
+zvmhulsfanps	arith	X	4	1438	10110011110	RT,RA,RB			0x1000059E	1	1	RD     RA    RB      1011 0011110 1              0   11   0011     0110011
+zvmhulsfranps	arith	X	4	1439	10110011111	RT,RA,RB			0x1000059F	1	1	RD     RA    RB      1011 0011111 1              1   11   0011     1110011
+zvmhllui	arith	X	4	1440	10110100000	RT,RA,RB			0x100005A0	1	1	RD     RA    RB      1011 0100000                0   00   0100     0000100
+zvmhlluiaa	arith	X	4	1442	10110100010	RT,RA,RB			0x100005A2	1	1	RD     RA    RB      1011 0100010 1              0   01   0100     0010100
+zvmhlluiaas	arith	X	4	1443	10110100011	RT,RA,RB			0x100005A3	1	1	RD     RA    RB      1011 0100011 1              1   01   0100     1010100
+zvmhlluian	arith	X	4	1444	10110100100	RT,RA,RB			0x100005A4	1	1	RD     RA    RB      1011   0100100 1            0   10   0100     0100100
+zvmhlluians	arith	X	4	1445	10110100101	RT,RA,RB			0x100005A5	1	1	RD     RA    RB      1011 0100101                1   10   0100     1100100
+zvmhlluianp	arith	X	4	1446	10110100110	RT,RA,RB			0x100005A6	1	1	RD     RA    RB      1011 0100110                0   11   0100     0110100
+zvmhlluianps	arith	X	4	1447	10110100111	RT,RA,RB			0x100005A7	1	1	RD     RA    RB      1011 0100111 1              1   11   0100     1110100
+zvmhllsi	arith	X	4	1448	10110101000	RT,RA,RB			0x100005A8	1	1	RD     RA    RB      1011 0101000                0   00   0101     0000101
+zvmhllsiaa	arith	X	4	1450	10110101010	RT,RA,RB			0x100005AA	1	1	RD     RA    RB      1011 0101010 1              0   01   0101     0010101
+zvmhllsiaas	arith	X	4	1451	10110101011	RT,RA,RB			0x100005AB	1	1	RD     RA    RB      1011 0101011 1              1   01   0101     1010101
+zvmhllsian	arith	X	4	1452	10110101100	RT,RA,RB			0x100005AC	1	1	RD     RA    RB      1011 0101100                0   10   0101     0100101
+zvmhllsians	arith	X	4	1453	10110101101	RT,RA,RB			0x100005AD	1	1	RD     RA    RB      1011   0101101 1            1   10   0101     1100101
+zvmhllsianp	arith	X	4	1454	10110101110	RT,RA,RB			0x100005AE	1	1	RD     RA    RB      1011 0101110 1              0   11   0101     0110101
+zvmhllsianps	arith	X	4	1455	10110101111	RT,RA,RB			0x100005AF	1	1	RD     RA    RB      1011 0101111 1              1   11   0101     1110101
+zvmhllsui	arith	X	4	1456	10110110000	RT,RA,RB			0x100005B0	1	1	RD     RA    RB      1011 0110000                0   00   0110     0000110
+zvmhllsuiaa	arith	X	4	1458	10110110010	RT,RA,RB			0x100005B2	1	1	RD     RA    RB      1011 0110010 1              0   01   0110     0010110
+zvmhllsuiaas	arith	X	4	1459	10110110011	RT,RA,RB			0x100005B3	1	1	RD     RA    RB      1011 0110011                1   01   0110     1010110
+zvmhllsuian	arith	X	4	1460	10110110100	RT,RA,RB			0x100005B4	1	1	RD     RA    RB      1011 0110100 1              0   10   0110     0100110
+zvmhllsuians	arith	X	4	1461	10110110101	RT,RA,RB			0x100005B5	1	1	RD     RA    RB      1011 0110101                1   10   0110     1100110
+zvmhllsuianp	arith	X	4	1462	10110110110	RT,RA,RB			0x100005B6	1	1	RD     RA    RB      1011   0110110 1            0   11   0110     0110110
+zvmhllsuianps	arith	X	4	1463	10110110111	RT,RA,RB			0x100005B7	1	1	RD     RA    RB      1011 0110111 1              1   11   0110     1110110
+zvmhllsf	arith	X	4	1464	10110111000	RT,RA,RB			0x100005B8	1	1	RD     RA    RB      1011 0111000 2              0   00   0111     0000111
+zvmhllsfr	arith	X	4	1465	10110111001	RT,RA,RB			0x100005B9	1	1	RD     RA    RB      1011   0111001 2            1   00   0111     1000111
+zvmhllsfaas	arith	X	4	1466	10110111010	RT,RA,RB			0x100005BA	1	1	RD     RA    RB      1011 0111010                0   01   0111     0010111
+zvmhllsfraas	arith	X	4	1467	10110111011	RT,RA,RB			0x100005BB	1	1	RD     RA    RB      1011 0111011                1   01   0111     1010111
+zvmhllsfans	arith	X	4	1468	10110111100	RT,RA,RB			0x100005BC	1	1	RD     RA    RB      1011 0111100 1              0   10   0111     0100111
+zvmhllsfrans	arith	X	4	1469	10110111101	RT,RA,RB			0x100005BD	1	1	RD     RA    RB      1011 0111101                1   10   0111     1100111
+zvmhllsfanps	arith	X	4	1470	10110111110	RT,RA,RB			0x100005BE	1	1	RD     RA    RB      1011 0111110                0   11   0111     0110111
+zvmhllsfranps	arith	X	4	1471	10110111111	RT,RA,RB			0x100005BF	1	1	RD     RA    RB      1011 0111111 1              1   11   0111     1110111
+zvmhuuui	arith	X	4	1472	10111000000	RT,RA,RB			0x100005C0	1	1	RD     RA    RB      1011 1000000 2              0   00   1000     0001000
+zvmhuuuiaa	arith	X	4	1474	10111000010	RT,RA,RB			0x100005C2	1	1	RD     RA    RB      1011   1000010 1            0   01   1000     0011000
+zvmhuuuiaas	arith	X	4	1475	10111000011	RT,RA,RB			0x100005C3	1	1	RD     RA    RB      1011 1000011 1              1   01   1000     1011000
+zvmhuuuian	arith	X	4	1476	10111000100	RT,RA,RB			0x100005C4	1	1	RD     RA    RB      1011 1000100 1              0   10   1000     0101000
+zvmhuuuians	arith	X	4	1477	10111000101	RT,RA,RB			0x100005C5	1	1	RD     RA    RB      1011   1000101 1            1   10   1000     1101000
+zvmhuuuianp	arith	X	4	1478	10111000110	RT,RA,RB			0x100005C6	1	1	RD     RA    RB      1011 1000110                0   11   1000     0111000
+zvmhuuuianps	arith	X	4	1479	10111000111	RT,RA,RB			0x100005C7	1	1	RD     RA    RB      1011 1000111                1   11   1000     1111000
+zvmhuusi	arith	X	4	1480	10111001000	RT,RA,RB			0x100005C8	1	1	RD     RA    RB      1011 1001000 2              0   00   1001     0001001
+zvmhuusiaa	arith	X	4	1482	10111001010	RT,RA,RB			0x100005CA	1	1	RD     RA    RB      1011 1001010                0   01   1001     0011001
+zvmhuusiaas	arith	X	4	1483	10111001011	RT,RA,RB			0x100005CB	1	1	RD     RA    RB      1011 1001011 1              1   01   1001     1011001
+zvmhuusian	arith	X	4	1484	10111001100	RT,RA,RB			0x100005CC	1	1	RD     RA    RB      1011 1001100 1              0   10   1001     0101001
+zvmhuusians	arith	X	4	1485	10111001101	RT,RA,RB			0x100005CD	1	1	RD     RA    RB      1011 1001101                1   10   1001     1101001
+zvmhuusianp	arith	X	4	1486	10111001110	RT,RA,RB			0x100005CE	1	1	RD     RA    RB      1011   1001110 1            0   11   1001     0111001
+zvmhuusianps	arith	X	4	1487	10111001111	RT,RA,RB			0x100005CF	1	1	RD     RA    RB      1011 1001111 1              1   11   1001     1111001
+zvmhuusui	arith	X	4	1488	10111010000	RT,RA,RB			0x100005D0	1	1	RD     RA    RB      1011 1010000 2              0   00   1010     0001010
+zvmhuusuiaa	arith	X	4	1490	10111010010	RT,RA,RB			0x100005D2	1	1	RD     RA    RB      1011 1010010                0   01   1010     0011010
+zvmhuusuiaas	arith	X	4	1491	10111010011	RT,RA,RB			0x100005D3	1	1	RD     RA    RB      1011 1010011 1              1   01   1010     1011010
+zvmhuusuian	arith	X	4	1492	10111010100	RT,RA,RB			0x100005D4	1	1	RD     RA    RB      1011 1010100                0   10   1010     0101010
+zvmhuusuians	arith	X	4	1493	10111010101	RT,RA,RB			0x100005D5	1	1	RD     RA    RB      1011 1010101 1              1   10   1010     1101010
+zvmhuusuianp	arith	X	4	1494	10111010110	RT,RA,RB			0x100005D6	1	1	RD     RA    RB      1011 1010110                0   11   1010     0111010
+zvmhuusuianps	arith	X	4	1495	10111010111	RT,RA,RB			0x100005D7	1	1	RD     RA    RB      1011   1010111 1            1   11   1010     1111010
+zvmhuusf	arith	X	4	1496	10111011000	RT,RA,RB			0x100005D8	1	1	RD     RA    RB      1011 1011000 2              0   00   1011     0001011
+zvmhuusfr	arith	X	4	1497	10111011001	RT,RA,RB			0x100005D9	1	1	RD     RA    RB      1011 1011001 2              1   00   1011     1001011
+zvmhuusfaas	arith	X	4	1498	10111011010	RT,RA,RB			0x100005DA	1	1	RD     RA    RB      1011   1011010 1            0   01   1011     0011011
+zvmhuusfraas	arith	X	4	1499	10111011011	RT,RA,RB			0x100005DB	1	1	RD     RA    RB      1011 1011011                1   01   1011     1011011
+zvmhuusfans	arith	X	4	1500	10111011100	RT,RA,RB			0x100005DC	1	1	RD     RA    RB      1011 1011100                0   10   1011     0101011
+zvmhuusfrans	arith	X	4	1501	10111011101	RT,RA,RB			0x100005DD	1	1	RD     RA    RB      1011 1011101 1              1   10   1011     1101011
+zvmhuusfanps	arith	X	4	1502	10111011110	RT,RA,RB			0x100005DE	1	1	RD     RA    RB      1011 1011110                0   11   1011     0111011
+zvmhuusfranps	arith	X	4	1503	10111011111	RT,RA,RB			0x100005DF	1	1	RD     RA    RB      1011 1011111                1   11   1011     1111011
+zvmhxlui	arith	X	4	1504	10111100000	RT,RA,RB			0x100005E0	1	1	RD     RA    RB      1011 1100000 2              0   00   1100     0001100
+zvmhxluiaa	arith	X	4	1506	10111100010	RT,RA,RB			0x100005E2	1	1	RD     RA    RB      1011 1100010                0   01   1100     0011100
+zvmhxluiaas	arith	X	4	1507	10111100011	RT,RA,RB			0x100005E3	1	1	RD     RA    RB      1011   1100011 1            1   01   1100     1011100
+zvmhxluian	arith	X	4	1508	10111100100	RT,RA,RB			0x100005E4	1	1	RD     RA    RB      1011 1100100 1              0   10   1100     0101100
+zvmhxluians	arith	X	4	1509	10111100101	RT,RA,RB			0x100005E5	1	1	RD     RA    RB      1011 1100101 1              1   10   1100     1101100
+zvmhxluianp	arith	X	4	1510	10111100110	RT,RA,RB			0x100005E6	1	1	RD     RA    RB      1011   1100110 1            0   11   1100     0111100
+zvmhxluianps	arith	X	4	1511	10111100111	RT,RA,RB			0x100005E7	1	1	RD     RA    RB      1011 1100111                1   11   1100     1111100
+zvmhxlsi	arith	X	4	1512	10111101000	RT,RA,RB			0x100005E8	1	1	RD     RA    RB      1011 1101000                0   00   1101     0001101
+zvmhxlsiaa	arith	X	4	1514	10111101010	RT,RA,RB			0x100005EA	1	1	RD     RA    RB      1011 1101010                0   01   1101     0011101
+zvmhxlsiaas	arith	X	4	1515	10111101011	RT,RA,RB			0x100005EB	1	1	RD     RA    RB      1011 1101011                1   01   1101     1011101
+zvmhxlsian	arith	X	4	1516	10111101100	RT,RA,RB			0x100005EC	1	1	RD     RA    RB      1011 1101100 1              0   10   1101     0101101
+zvmhxlsians	arith	X	4	1517	10111101101	RT,RA,RB			0x100005ED	1	1	RD     RA    RB      1011 1101101 1              1   10   1101     1101101
+zvmhxlsianp	arith	X	4	1518	10111101110	RT,RA,RB			0x100005EE	1	1	RD     RA    RB      1011 1101110                0   11   1101     0111101
+zvmhxlsianps	arith	X	4	1519	10111101111	RT,RA,RB			0x100005EF	1	1	RD     RA    RB      1011   1101111 1            1   11   1101     1111101
+zvmhxlsui	arith	X	4	1520	10111110000	RT,RA,RB			0x100005F0	1	1	RD     RA    RB      1011 1110000 2              0   00   1110     0001110
+zvmhxlsuiaa	arith	X	4	1522	10111110010	RT,RA,RB			0x100005F2	1	1	RD     RA    RB      1011   1110010 1            0   01   1110     0011110
+zvmhxlsuiaas	arith	X	4	1523	10111110011	RT,RA,RB			0x100005F3	1	1	RD     RA    RB      1011 1110011                1   01   1110     1011110
+zvmhxlsuian	arith	X	4	1524	10111110100	RT,RA,RB			0x100005F4	1	1	RD     RA    RB      1011 1110100 1              0   10   1110     0101110
+zvmhxlsuians	arith	X	4	1525	10111110101	RT,RA,RB			0x100005F5	1	1	RD     RA    RB      1011 1110101                1   10   1110     1101110
+zvmhxlsuianp	arith	X	4	1526	10111110110	RT,RA,RB			0x100005F6	1	1	RD     RA    RB      1011 1110110 1              0   11   1110     0111110
+zvmhxlsuianps	arith	X	4	1527	10111110111	RT,RA,RB			0x100005F7	1	1	RD     RA    RB      1011 1110111                1   11   1110     1111110
+zvmhxlsf	arith	X	4	1528	10111111000	RT,RA,RB			0x100005F8	1	1	RD     RA    RB      1011   1111000 2            0   00   1111     0001111
+zvmhxlsfr	arith	X	4	1529	10111111001	RT,RA,RB			0x100005F9	1	1	RD     RA    RB      1011 1111001 2              1   00   1111     1001111
+zvmhxlsfaas	arith	X	4	1530	10111111010	RT,RA,RB			0x100005FA	1	1	RD     RA    RB      1011 1111010 1              0   01   1111     0011111
+zvmhxlsfraas	arith	X	4	1531	10111111011	RT,RA,RB			0x100005FB	1	1	RD     RA    RB      1011   1111011 1            1   01   1111     1011111
+zvmhxlsfans	arith	X	4	1532	10111111100	RT,RA,RB			0x100005FC	1	1	RD     RA    RB      1011 1111100                0   10   1111     0101111
+zvmhxlsfrans	arith	X	4	1533	10111111101	RT,RA,RB			0x100005FD	1	1	RD     RA    RB      1011 1111101                1   10   1111     1101111
+zvmhxlsfanps	arith	X	4	1534	10111111110	RT,RA,RB			0x100005FE	1	1	RD     RA    RB      1011 1111110 1              0   11   1111     0111111
+zvmhxlsfranps	arith	X	4	1535	10111111111	RT,RA,RB			0x100005FF	1	1	RD     RA    RB      1011 1111111                1   11   1111     1111111
+zmheui	arith	X	4	1536	11000000000	RT,RA,RB			0x10000600	1	1	RD     RA    RB      1100 0000000        —       0   00   0000     0000000
+zmheuiaa	arith	X	4	1538	11000000010	RT,RA,RB			0x10000602	1	1	RD     RA    RB      1100 0000010        —       0   01   0000     0010000
+zmheuiaas	arith	X	4	1539	11000000011	RT,RA,RB			0x10000603	1	1	RD     RA    RB      1100 0000011        —       1   01   0000     1010000
+zmheuian	arith	X	4	1540	11000000100	RT,RA,RB			0x10000604	1	1	RD     RA    RB      1100 0000100        —       0   10   0000     0100000
+zmheuians	arith	X	4	1541	11000000101	RT,RA,RB			0x10000605	1	1	RD     RA    RB      1100 0000101        —       1   10   0000     1100000
+zmhesi	arith	X	4	1544	11000001000	RT,RA,RB			0x10000608	1	1	RD     RA    RB      1100 0001000        —       0   00   0001     0000001
+zmhesiaa	arith	X	4	1546	11000001010	RT,RA,RB			0x1000060A	1	1	RD     RA    RB      1100 0001010        —       0   01   0001     0010001
+zmhesiaas	arith	X	4	1547	11000001011	RT,RA,RB			0x1000060B	1	1	RD     RA    RB      1100 0001011        —       1   01   0001     1010001
+zmhesian	arith	X	4	1548	11000001100	RT,RA,RB			0x1000060C	1	1	RD     RA    RB      1100 0001100        —       0   10   0001     0100001
+zmhesians	arith	X	4	1549	11000001101	RT,RA,RB			0x1000060D	1	1	RD     RA    RB      1100 0001101        —       1   10   0001     1100001
+zmhesui	arith	X	4	1552	11000010000	RT,RA,RB			0x10000610	1	1	RD     RA    RB      1100 0010000        —       0   00   0010     0000010
+zmhesuiaa	arith	X	4	1554	11000010010	RT,RA,RB			0x10000612	1	1	RD     RA    RB      1100 0010010        —       0   01   0010     0010010
+zmhesuiaas	arith	X	4	1555	11000010011	RT,RA,RB			0x10000613	1	1	RD     RA    RB      1100 0010011        —       1   01   0010     1010010
+zmhesuian	arith	X	4	1556	11000010100	RT,RA,RB			0x10000614	1	1	RD     RA    RB      1100 0010100        —       0   10   0010     0100010
+zmhesuians	arith	X	4	1557	11000010101	RT,RA,RB			0x10000615	1	1	RD     RA    RB      1100 0010101       —        1   10   0010     1100010
+zmhesf	arith	X	4	1560	11000011000	RT,RA,RB			0x10000618	1	1	RD     RA    RB      1100 0011000       —        0   00   0011     0000011
+zmhesfr	arith	X	4	1561	11000011001	RT,RA,RB			0x10000619	1	1	RD     RA    RB      1100 0011001       —        1   00   0011     1000011
+zmhesfaas	arith	X	4	1562	11000011010	RT,RA,RB			0x1000061A	1	1	RD     RA    RB      1100 0011010       —        0   01   0011     0010011
+zmhesfraas	arith	X	4	1563	11000011011	RT,RA,RB			0x1000061B	1	1	RD     RA    RB      1100 0011011       —        1   01   0011     1010011
+zmhesfans	arith	X	4	1564	11000011100	RT,RA,RB			0x1000061C	1	1	RD     RA    RB      1100 0011100       —        0   10   0011     0100011
+zmhesfrans	arith	X	4	1565	11000011101	RT,RA,RB			0x1000061D	1	1	RD     RA    RB      1100 0011101       —        1   10   0011     1100011
+zmheoui	arith	X	4	1568	11000100000	RT,RA,RB			0x10000620	1	1	RD     RA    RB      1100 0100000       —        0   00   0100     0000100
+zmheouiaa	arith	X	4	1570	11000100010	RT,RA,RB			0x10000622	1	1	RD     RA    RB      1100 0100010       —        0   01   0100     0010100
+zmheouiaas	arith	X	4	1571	11000100011	RT,RA,RB			0x10000623	1	1	RD     RA    RB      1100 0100011       —        1   01   0100     1010100
+zmheouian	arith	X	4	1572	11000100100	RT,RA,RB			0x10000624	1	1	RD     RA    RB      1100 0100100       —        0   10   0100     0100100
+zmheouians	arith	X	4	1573	11000100101	RT,RA,RB			0x10000625	1	1	RD     RA    RB      1100 0100101       —        1   10   0100     1100100
+zmheosi	arith	X	4	1576	11000101000	RT,RA,RB			0x10000628	1	1	RD     RA    RB      1100 0101000       —        0   00   0101     0000101
+zmheosiaa	arith	X	4	1578	11000101010	RT,RA,RB			0x1000062A	1	1	RD     RA    RB      1100 0101010       —        0   01   0101     0010101
+zmheosiaas	arith	X	4	1579	11000101011	RT,RA,RB			0x1000062B	1	1	RD     RA    RB      1100 0101011       —        1   01   0101     1010101
+zmheosian	arith	X	4	1580	11000101100	RT,RA,RB			0x1000062C	1	1	RD     RA    RB      1100 0101100       —        0   10   0101     0100101
+zmheosians	arith	X	4	1581	11000101101	RT,RA,RB			0x1000062D	1	1	RD     RA    RB      1100 0101101       —        1   10   0101     1100101
+zmheosui	arith	X	4	1584	11000110000	RT,RA,RB			0x10000630	1	1	RD     RA    RB      1100 0110000       —        0   00   0110     0000110
+zmheosuiaa	arith	X	4	1586	11000110010	RT,RA,RB			0x10000632	1	1	RD     RA    RB      1100 0110010       —        0   01   0110     0010110
+zmheosuiaas	arith	X	4	1587	11000110011	RT,RA,RB			0x10000633	1	1	RD     RA    RB      1100 0110011       —        1   01   0110     1010110
+zmheosuian	arith	X	4	1588	11000110100	RT,RA,RB			0x10000634	1	1	RD     RA    RB      1100 0110100       —        0   10   0110     0100110
+zmheosuians	arith	X	4	1589	11000110101	RT,RA,RB			0x10000635	1	1	RD     RA    RB      1100 0110101       —        1   10   0110     1100110
+zmheosf	arith	X	4	1592	11000111000	RT,RA,RB			0x10000638	1	1	RD     RA    RB      1100 0111000       —        0   00   0111     0000111
+zmheosfr	arith	X	4	1593	11000111001	RT,RA,RB			0x10000639	1	1	RD     RA    RB      1100 0111001       —        1   00   0111     1000111
+zmheosfaas	arith	X	4	1594	11000111010	RT,RA,RB			0x1000063A	1	1	RD     RA    RB      1100 0111010       —        0   01   0111     0010111
+zmheosfraas	arith	X	4	1595	11000111011	RT,RA,RB			0x1000063B	1	1	RD     RA    RB      1100 0111011       —        1   01   0111     1010111
+zmheosfans	arith	X	4	1596	11000111100	RT,RA,RB			0x1000063C	1	1	RD     RA    RB      1100 0111100       —        0   10   0111     0100111
+zmheosfrans	arith	X	4	1597	11000111101	RT,RA,RB			0x1000063D	1	1	RD     RA    RB      1100 0111101       —        1   10   0111     1100111
+zmhoui	arith	X	4	1600	11001000000	RT,RA,RB			0x10000640	1	1	RD     RA    RB      1100 1000000       —        0   00   1000     0001000
+zmhouiaa	arith	X	4	1602	11001000010	RT,RA,RB			0x10000642	1	1	RD     RA    RB      1100 1000010       —        0   01   1000     0011000
+zmhouiaas	arith	X	4	1603	11001000011	RT,RA,RB			0x10000643	1	1	RD     RA    RB      1100 1000011       —        1   01   1000     1011000
+zmhouian	arith	X	4	1604	11001000100	RT,RA,RB			0x10000644	1	1	RD     RA    RB      1100 1000100       —        0   10   1000     0101000
+zmhouians	arith	X	4	1605	11001000101	RT,RA,RB			0x10000645	1	1	RD     RA    RB      1100 1000101       —        1   10   1000     1101000
+zmhosi	arith	X	4	1608	11001001000	RT,RA,RB			0x10000648	1	1	RD     RA    RB      1100 1001000       —        0   00   1001     0001001
+zmhosiaa	arith	X	4	1610	11001001010	RT,RA,RB			0x1000064A	1	1	RD     RA    RB      1100 1001010       —        0   01   1001     0011001
+zmhosiaas	arith	X	4	1611	11001001011	RT,RA,RB			0x1000064B	1	1	RD     RA    RB      1100 1001011       —        1   01   1001     1011001
+zmhosian	arith	X	4	1612	11001001100	RT,RA,RB			0x1000064C	1	1	RD     RA    RB      1100 1001100       —        0   10   1001     0101001
+zmhosians	arith	X	4	1613	11001001101	RT,RA,RB			0x1000064D	1	1	RD     RA    RB      1100 1001101       —        1   10   1001     1101001
+zmhosui	arith	X	4	1616	11001010000	RT,RA,RB			0x10000650	1	1	RD     RA    RB      1100 1010000       —        0   00   1010     0001010
+zmhosuiaa	arith	X	4	1618	11001010010	RT,RA,RB			0x10000652	1	1	RD     RA    RB      1100 1010010       —        0   01   1010     0011010
+zmhosuiaas	arith	X	4	1619	11001010011	RT,RA,RB			0x10000653	1	1	RD     RA    RB      1100 1010011       —        1   01   1010     1011010
+zmhosuian	arith	X	4	1620	11001010100	RT,RA,RB			0x10000654	1	1	RD     RA    RB      1100 1010100       —        0   10   1010     0101010
+zmhosuians	arith	X	4	1621	11001010101	RT,RA,RB			0x10000655	1	1	RD     RA    RB      1100 1010101       —        1   10   1010     1101010
+zmhosf	arith	X	4	1624	11001011000	RT,RA,RB			0x10000658	1	1	RD     RA    RB      1100 1011000       —        0   00   1011     0001011
+zmhosfr	arith	X	4	1625	11001011001	RT,RA,RB			0x10000659	1	1	RD     RA    RB      1100 1011001       —        1   00   1011     1001011
+zmhosfaas	arith	X	4	1626	11001011010	RT,RA,RB			0x1000065A	1	1	RD     RA    RB      1100 1011010       —        0   01   1011     0011011
+zmhosfraas	arith	X	4	1627	11001011011	RT,RA,RB			0x1000065B	1	1	RD     RA    RB      1100 1011011       —        1   01   1011     1011011
+zmhosfans	arith	X	4	1628	11001011100	RT,RA,RB			0x1000065C	1	1	RD     RA    RB      1100 1011100       —        0   10   1011     0101011
+zmhosfrans	arith	X	4	1629	11001011101	RT,RA,RB			0x1000065D	1	1	RD     RA    RB      1100 1011101       —        1   10   1011     1101011
+zvmhuih	arith	X	4	1632	11001100000	RT,RA,RB			0x10000660	1	1	RD     RA    RB      1100 1100000       —        0   00   1100     0001100
+zvmhuihs	arith	X	4	1633	11001100001	RT,RA,RB			0x10000661	1	1	RD     RA    RB      1100 1100001       —        1   00   1100     1001100
+zvmhuiaah	arith	X	4	1634	11001100010	RT,RA,RB			0x10000662	1	1	RD     RA    RB      1100 1100010       —        0   01   1100     0011100
+zvmhuiaahs	arith	X	4	1635	11001100011	RT,RA,RB			0x10000663	1	1	RD     RA    RB      1100 1100011       —        1   01   1100     1011100
+zvmhuianh	arith	X	4	1636	11001100100	RT,RA,RB			0x10000664	1	1	RD     RA    RB      1100 1100100       —        0   10   1100     0101100
+zvmhuianhs	arith	X	4	1637	11001100101	RT,RA,RB			0x10000665	1	1	RD     RA    RB      1100 1100101       —        1   10   1100     1101100
+zvmhsihs	arith	X	4	1641	11001101001	RT,RA,RB			0x10000669	1	1	RD     RA    RB      1100 1101001       —        1   00   1101     1001101
+zvmhsiaahs	arith	X	4	1643	11001101011	RT,RA,RB			0x1000066B	1	1	RD     RA    RB      1100 1101011       —        1   01   1101     1011101
+zvmhsianhs	arith	X	4	1645	11001101101	RT,RA,RB			0x1000066D	1	1	RD     RA    RB      1100 1101101       —        1   10   1101     1101101
+zvmhsuihs	arith	X	4	1649	11001110001	RT,RA,RB			0x10000671	1	1	RD     RA    RB      1100 1110001                1   00   1110     1001110
+zvmhsuiaahs	arith	X	4	1651	11001110011	RT,RA,RB			0x10000673	1	1	RD     RA    RB      1100 1110011       —        1   01   1110     1011110
+zvmhsuianhs	arith	X	4	1653	11001110101	RT,RA,RB			0x10000675	1	1	RD     RA    RB      1100 1110101       —        1   10   1110     1101110
+zvmhsfh	arith	X	4	1656	11001111000	RT,RA,RB			0x10000678	1	1	RD     RA    RB      1100 1111000       —        0   00   1111     0001111
+zvmhsfrh	arith	X	4	1657	11001111001	RT,RA,RB			0x10000679	1	1	RD     RA    RB      1100 1111001       —        1   00   1111     1001111
+zvmhsfaahs	arith	X	4	1658	11001111010	RT,RA,RB			0x1000067A	1	1	RD     RA    RB      1100 1111010       —        0   01   1111     0011111
+zvmhsfraahs	arith	X	4	1659	11001111011	RT,RA,RB			0x1000067B	1	1	RD     RA    RB      1100 1111011       —        1   01   1111     1011111
+zvmhsfanhs	arith	X	4	1660	11001111100	RT,RA,RB			0x1000067C	1	1	RD     RA    RB      1100 1111100       —        0   10   1111     0101111
+zvmhsfranhs	arith	X	4	1661	11001111101	RT,RA,RB			0x1000067D	1	1	RD     RA    RB      1100 1111101       —        1   10   1111     1101111
+zvdotphaui	arith	X	4	1664	11010000000	RT,RA,RB			0x10000680	1	1	RD     RA    RB      1101 0000000       —        0   00   0000     0000000
+zvdotphauis	arith	X	4	1665	11010000001	RT,RA,RB			0x10000681	1	1	RD     RA    RB      1101 0000001       —        1   00   0000     1000000
+zvdotphauiaa	arith	X	4	1666	11010000010	RT,RA,RB			0x10000682	1	1	RD     RA    RB      1101 0000010       —        0   01   0000     0010000
+zvdotphauiaas	arith	X	4	1667	11010000011	RT,RA,RB			0x10000683	1	1	RD     RA    RB      1101 0000011       —        1   01   0000     1010000
+zvdotphauian	arith	X	4	1668	11010000100	RT,RA,RB			0x10000684	1	1	RD     RA    RB      1101 0000100       —        0   10   0000     0100000
+zvdotphauians	arith	X	4	1669	11010000101	RT,RA,RB			0x10000685	1	1	RD     RA    RB      1101 0000101       —        1   10   0000     1100000
+zvdotphasi	arith	X	4	1672	11010001000	RT,RA,RB			0x10000688	1	1	RD     RA    RB      1101 0001000       —        0   00   0001     0000001
+zvdotphasis	arith	X	4	1673	11010001001	RT,RA,RB			0x10000689	1	1	RD     RA    RB      1101 0001001       —        1   00   0001     1000001
+zvdotphasiaa	arith	X	4	1674	11010001010	RT,RA,RB			0x1000068A	1	1	RD     RA    RB      1101 0001010       —        0   01   0001     0010001
+zvdotphasiaas	arith	X	4	1675	11010001011	RT,RA,RB			0x1000068B	1	1	RD     RA    RB      1101 0001011       —        1   01   0001     1010001
+zvdotphasian	arith	X	4	1676	11010001100	RT,RA,RB			0x1000068C	1	1	RD     RA    RB      1101 0001100       —        0   10   0001     0100001
+zvdotphasians	arith	X	4	1677	11010001101	RT,RA,RB			0x1000068D	1	1	RD     RA    RB      1101 0001101       —        1   10   0001     1100001
+zvdotphasui	arith	X	4	1680	11010010000	RT,RA,RB			0x10000690	1	1	RD     RA    RB      1101 0010000       —        0   00   0010     0000010
+zvdotphasuis	arith	X	4	1681	11010010001	RT,RA,RB			0x10000691	1	1	RD     RA    RB      1101 0010001       —        1   00   0010     1000010
+zvdotphasuiaa	arith	X	4	1682	11010010010	RT,RA,RB			0x10000692	1	1	RD     RA    RB      1101 0010010       —        0   01   0010     0010010
+zvdotphasuiaas	arith	X	4	1683	11010010011	RT,RA,RB			0x10000693	1	1	RD     RA    RB      1101 0010011       —        1   01   0010     1010010
+zvdotphasuian	arith	X	4	1684	11010010100	RT,RA,RB			0x10000694	1	1	RD     RA    RB      1101 0010100       —        0   10   0010     0100010
+zvdotphasuians	arith	X	4	1685	11010010101	RT,RA,RB			0x10000695	1	1	RD     RA    RB      1101 0010101       —        1   10   0010     1100010
+zvdotphasfs	arith	X	4	1688	11010011000	RT,RA,RB			0x10000698	1	1	RD     RA    RB      1101 0011000       —        0   00   0011     0000011
+zvdotphasfrs	arith	X	4	1689	11010011001	RT,RA,RB			0x10000699	1	1	RD     RA    RB      1101 0011001       —        1   00   0011     1000011
+zvdotphasfaas	arith	X	4	1690	11010011010	RT,RA,RB			0x1000069A	1	1	RD     RA    RB      1101 0011010       —        0   01   0011     0010011
+zvdotphasfraas	arith	X	4	1691	11010011011	RT,RA,RB			0x1000069B	1	1	RD     RA    RB      1101 0011011       —        1   01   0011     1010011
+zvdotphasfans	arith	X	4	1692	11010011100	RT,RA,RB			0x1000069C	1	1	RD     RA    RB      1101 0011100       —        0   10   0011     0100011
+zvdotphasfrans	arith	X	4	1693	11010011101	RT,RA,RB			0x1000069D	1	1	RD     RA    RB      1101 0011101       —        1   10   0011     1100011
+zvdotphxaui	arith	X	4	1696	11010100000	RT,RA,RB			0x100006A0	1	1	RD     RA    RB      1101 0100000       —        0   00   0100     0000100
+zvdotphxauis	arith	X	4	1697	11010100001	RT,RA,RB			0x100006A1	1	1	RD     RA    RB      1101 0100001       —        1   00   0100     1000100
+zvdotphxauiaa	arith	X	4	1698	11010100010	RT,RA,RB			0x100006A2	1	1	RD     RA    RB      1101 0100010       —        0   01   0100     0010100
+zvdotphxauiaas	arith	X	4	1699	11010100011	RT,RA,RB			0x100006A3	1	1	RD     RA    RB      1101 0100011       —        1   01   0100     1010100
+zvdotphxauian	arith	X	4	1700	11010100100	RT,RA,RB			0x100006A4	1	1	RD     RA    RB      1101 0100100       —        0   10   0100     0100100
+zvdotphxauians	arith	X	4	1701	11010100101	RT,RA,RB			0x100006A5	1	1	RD     RA    RB      1101 0100101       —        1   10   0100     1100100
+zvdotphxasi	arith	X	4	1704	11010101000	RT,RA,RB			0x100006A8	1	1	RD     RA    RB      1101 0101000       —        0   00   0101     0000101
+zvdotphxasis	arith	X	4	1705	11010101001	RT,RA,RB			0x100006A9	1	1	RD     RA    RB      1101 0101001       —        1   00   0101     1000101
+zvdotphxasiaa	arith	X	4	1706	11010101010	RT,RA,RB			0x100006AA	1	1	RD     RA    RB      1101 0101010       —        0   01   0101     0010101
+zvdotphxasiaas	arith	X	4	1707	11010101011	RT,RA,RB			0x100006AB	1	1	RD     RA    RB      1101 0101011       —        1   01   0101     1010101
+zvdotphxasian	arith	X	4	1708	11010101100	RT,RA,RB			0x100006AC	1	1	RD     RA    RB      1101 0101100       —        0   10   0101     0100101
+zvdotphxasians	arith	X	4	1709	11010101101	RT,RA,RB			0x100006AD	1	1	RD     RA    RB      1101 0101101       —        1   10   0101     1100101
+zvdotphxasui	arith	X	4	1712	11010110000	RT,RA,RB			0x100006B0	1	1	RD     RA    RB      1101 0110000       —        0   00   0110     0000110
+zvdotphxasuis	arith	X	4	1713	11010110001	RT,RA,RB			0x100006B1	1	1	RD     RA    RB      1101 0110001       —        1   00   0110     1000110
+zvdotphxasuiaa	arith	X	4	1714	11010110010	RT,RA,RB			0x100006B2	1	1	RD     RA    RB      1101 0110010       —        0   01   0110     0010110
+zvdotphxasuiaas	arith	X	4	1715	11010110011	RT,RA,RB			0x100006B3	1	1	RD     RA    RB      1101 0110011       —        1   01   0110     1010110
+zvdotphxasuian	arith	X	4	1716	11010110100	RT,RA,RB			0x100006B4	1	1	RD     RA    RB      1101 0110100       —        0   10   0110     0100110
+zvdotphxasuians	arith	X	4	1717	11010110101	RT,RA,RB			0x100006B5	1	1	RD     RA    RB      1101 0110101       —        1   10   0110     1100110
+zvdotphxasfs	arith	X	4	1720	11010111000	RT,RA,RB			0x100006B8	1	1	RD     RA    RB      1101 0111000       —        0   00   0111     0000111
+zvdotphxasfrs	arith	X	4	1721	11010111001	RT,RA,RB			0x100006B9	1	1	RD     RA    RB      1101 0111001       —        1   00   0111     1000111
+zvdotphxasfaas	arith	X	4	1722	11010111010	RT,RA,RB			0x100006BA	1	1	RD     RA    RB      1101 0111010       —        0   01   0111     0010111
+zvdotphxasfraas	arith	X	4	1723	11010111011	RT,RA,RB			0x100006BB	1	1	RD     RA    RB      1101 0111011       —        1   01   0111     1010111
+zvdotphxasfans	arith	X	4	1724	11010111100	RT,RA,RB			0x100006BC	1	1	RD     RA    RB      1101 0111100       —        0   10   0111     0100111
+zvdotphxasfrans	arith	X	4	1725	11010111101	RT,RA,RB			0x100006BD	1	1	RD     RA    RB      1101 0111101       —        1   10   0111     1100111
+zvdotphsui	arith	X	4	1728	11011000000	RT,RA,RB			0x100006C0	1	1	RD     RA    RB      1101 1000000       —        0   00   1000     0001000
+zvdotphsuis	arith	X	4	1729	11011000001	RT,RA,RB			0x100006C1	1	1	RD     RA    RB      1101 1000001       —        1   00   1000     1001000
+zvdotphsuiaa	arith	X	4	1730	11011000010	RT,RA,RB			0x100006C2	1	1	RD     RA    RB      1101 1000010       —        0   01   1000     0011000
+zvdotphsuiaas	arith	X	4	1731	11011000011	RT,RA,RB			0x100006C3	1	1	RD     RA    RB      1101 1000011       —        1   01   1000     1011000
+zvdotphsuian	arith	X	4	1732	11011000100	RT,RA,RB			0x100006C4	1	1	RD     RA    RB      1101 1000100       —        0   10   1000     0101000
+zvdotphsuians	arith	X	4	1733	11011000101	RT,RA,RB			0x100006C5	1	1	RD     RA    RB      1101 1000101       —        1   10   1000     1101000
+zvdotphssi	arith	X	4	1736	11011001000	RT,RA,RB			0x100006C8	1	1	RD     RA    RB      1101 1001000       —        0   00   1001     0001001
+zvdotphssis	arith	X	4	1737	11011001001	RT,RA,RB			0x100006C9	1	1	RD     RA    RB      1101 1001001       —        1   00   1001     1001001
+zvdotphssiaa	arith	X	4	1738	11011001010	RT,RA,RB			0x100006CA	1	1	RD     RA    RB      1101 1001010       —        0   01   1001     0011001
+zvdotphssiaas	arith	X	4	1739	11011001011	RT,RA,RB			0x100006CB	1	1	RD     RA    RB      1101 1001011       —        1   01   1001     1011001
+zvdotphssian	arith	X	4	1740	11011001100	RT,RA,RB			0x100006CC	1	1	RD     RA    RB      1101 1001100       —        0   10   1001     0101001
+zvdotphssians	arith	X	4	1741	11011001101	RT,RA,RB			0x100006CD	1	1	RD     RA    RB      1101 1001101       —        1   10   1001     1101001
+zvdotphssui	arith	X	4	1744	11011010000	RT,RA,RB			0x100006D0	1	1	RD     RA    RB      1101 1010000       —        0   00   1010     0001010
+zvdotphssuis	arith	X	4	1745	11011010001	RT,RA,RB			0x100006D1	1	1	RD     RA    RB      1101 1010001       —        1   00   1010     1001010
+zvdotphssuiaa	arith	X	4	1746	11011010010	RT,RA,RB			0x100006D2	1	1	RD     RA    RB      1101 1010010       —        0   01   1010     0011010
+zvdotphssuiaas	arith	X	4	1747	11011010011	RT,RA,RB			0x100006D3	1	1	RD     RA    RB      1101 1010011       —        1   01   1010     1011010
+zvdotphssuian	arith	X	4	1748	11011010100	RT,RA,RB			0x100006D4	1	1	RD     RA    RB      1101 1010100       —        0   10   1010     0101010
+zvdotphssuians	arith	X	4	1749	11011010101	RT,RA,RB			0x100006D5	1	1	RD     RA    RB      1101 1010101       —        1   10   1010     1101010
+zvdotphssfs	arith	X	4	1752	11011011000	RT,RA,RB			0x100006D8	1	1	RD     RA    RB      1101 1011000       —        0   00   1011     0001011
+zvdotphssfrs	arith	X	4	1753	11011011001	RT,RA,RB			0x100006D9	1	1	RD     RA    RB      1101 1011001       —        1   00   1011     1001011
+zvdotphssfaas	arith	X	4	1754	11011011010	RT,RA,RB			0x100006DA	1	1	RD     RA    RB      1101 1011010       —        0   01   1011     0011011
+zvdotphssfraas	arith	X	4	1755	11011011011	RT,RA,RB			0x100006DB	1	1	RD     RA    RB      1101 1011011       —        1   01   1011     1011011
+zvdotphssfans	arith	X	4	1756	11011011100	RT,RA,RB			0x100006DC	1	1	RD     RA    RB      1101 1011100       —        0   10   1011     0101011
+zvdotphssfrans	arith	X	4	1757	11011011101	RT,RA,RB			0x100006DD	1	1	RD     RA    RB      1101 1011101       —        1   10   1011     1101011
+zmwluis	arith	X	4	1761	11011100001	RT,RA,RB			0x100006E1	1	1	RD     RA    RB      1101 1100001       —        1   00   1100     1001100
+zmwluiaa	arith	X	4	1762	11011100010	RT,RA,RB			0x100006E2	1	1	RD     RA    RB      1101 1100010       —        0   01   1100     0011100
+zmwluiaas	arith	X	4	1763	11011100011	RT,RA,RB			0x100006E3	1	1	RD     RA    RB      1101 1100011       —        1   01   1100     1011100
+zmwluian	arith	X	4	1764	11011100100	RT,RA,RB			0x100006E4	1	1	RD     RA    RB      1101 1100100       —        0   10   1100     0101100
+zmwluians	arith	X	4	1765	11011100101	RT,RA,RB			0x100006E5	1	1	RD     RA    RB      1101 1100101       —        1   10   1100     1101100
+zmwlsis	arith	X	4	1769	11011101001	RT,RA,RB			0x100006E9	1	1	RD     RA    RB      1101 1101001       —        1   00   1101     1001101
+zmwlsiaas	arith	X	4	1771	11011101011	RT,RA,RB			0x100006EB	1	1	RD     RA    RB      1101 1101011       —        1   01   1101     1011101
+zmwlsians	arith	X	4	1773	11011101101	RT,RA,RB			0x100006ED	1	1	RD     RA    RB      1101 1101101       —        1   10   1101     1101101
+zmwlsuis	arith	X	4	1777	11011110001	RT,RA,RB			0x100006F1	1	1	RD     RA    RB      1101 1110001       —        1   00   1110     1001110
+zmwlsuiaas	arith	X	4	1779	11011110011	RT,RA,RB			0x100006F3	1	1	RD     RA    RB      1101 1110011       —        1   01   1110     1011110
+zmwlsuians	arith	X	4	1781	11011110101	RT,RA,RB			0x100006F5	1	1	RD     RA    RB      1101 1110101       —        1   10   1110     1101110
+zmwsf	arith	X	4	1784	11011111000	RT,RA,RB			0x100006F8	1	1	RD     RA    RB      1101 1111000       —        0   00   1111     0001111
+zmwsfr	arith	X	4	1785	11011111001	RT,RA,RB			0x100006F9	1	1	RD     RA    RB      1101 1111001       —        1   00   1111     1001111
+zmwsfaas	arith	X	4	1786	11011111010	RT,RA,RB			0x100006FA	1	1	RD     RA    RB      1101 1111010       —        0   01   1111     0011111
+zmwsfraas	arith	X	4	1787	11011111011	RT,RA,RB			0x100006FB	1	1	RD     RA    RB      1101 1111011       —        1   01   1111     1011111
+zmwsfans	arith	X	4	1788	11011111100	RT,RA,RB			0x100006FC	1	1	RD     RA    RB      1101 1111100          —        0    10    1111       0101111
+zmwsfrans	arith	X	4	1789	11011111101	RT,RA,RB			0x100006FD	1	1	RD     RA    RB      1101 1111101          —        1    10    1111       1101111
+zlddx	ldst	X	4	768	01100000000	RT,RA,RB			0x10000300	0	0	RD       RA           RB       0110     0000000                —
+zldd	ldst	D	4	769	01100000001	RT,RA,UIMM			0x10000301	0	0	RD       RA          UIMM      0110     0000001                —
+zldwx	ldst	X	4	770	01100000010	RT,RA,RB			0x10000302	0	0	RD       RA           RB       0110     0000010                —
+zldw	ldst	D	4	771	01100000011	RT,RA,UIMM			0x10000303	0	0	RD       RA          UIMM      0110     0000011                —
+zldhx	ldst	X	4	772	01100000100	RT,RA,RB			0x10000304	0	0	RD       RA           RB       0110     0000100                —
+zldh	ldst	D	4	773	01100000101	RT,RA,UIMM			0x10000305	0	0	RD       RA          UIMM      0110     0000101                —
+zlwgsfdx	ldst	X	4	776	01100001000	RT,RA,RB			0x10000308	0	0	RD       RA           RB       0110     0001000   17.47 format
+zlwgsfd	ldst	D	4	777	01100001001	RT,RA,UIMM			0x10000309	0	0	RD       RA          UIMM      0110     0001001   17.47 format
+zlwwosdx	ldst	X	4	778	01100001010	RT,RA,RB			0x1000030A	0	0	RD       RA           RB       0110     0001010                —
+zlwwosd	ldst	D	4	779	01100001011	RT,RA,UIMM			0x1000030B	0	0	RD       RA          UIMM      0110     0001011                —
+zlwhsplatwdx	ldst	X	4	780	01100001100	RT,RA,RB			0x1000030C	0	0	RD       RA           RB       0110     0001100                —
+zlwhsplatwd	ldst	D	4	781	01100001101	RT,RA,UIMM			0x1000030D	0	0	RD       RA          UIMM      0110     0001101                —
+zlwhsplatdx	ldst	X	4	782	01100001110	RT,RA,RB			0x1000030E	0	0	RD       RA           RB       0110     0001110                —
+zlwhsplatd	ldst	D	4	783	01100001111	RT,RA,UIMM			0x1000030F	0	0	RD       RA          UIMM      0110     0001111                —
+zlwhgwsfdx	ldst	X	4	784	01100010000	RT,RA,RB			0x10000310	0	0	RD       RA           RB       0110     0010000   pair of 9.23 in rD:rD+1
+zlwhgwsfd	ldst	D	4	785	01100010001	RT,RA,UIMM			0x10000311	0	0	RD       RA      UIMM       0110    0010001   pair of 9.23 in rD:rD+1
+zlwhedx	ldst	X	4	786	01100010010	RT,RA,RB			0x10000312	0	0	RD       RA        RB       0110    0010010              —
+zlwhed	ldst	D	4	787	01100010011	RT,RA,UIMM			0x10000313	0	0	RD       RA      UIMM       0110    0010011              —
+zlwhosdx	ldst	X	4	788	01100010100	RT,RA,RB			0x10000314	0	0	RD       RA        RB       0110    0010100              —
+zlwhosd	ldst	D	4	789	01100010101	RT,RA,UIMM			0x10000315	0	0	RD       RA      UIMM       0110    0010101              —
+zlwhoudx	ldst	X	4	790	01100010110	RT,RA,RB			0x10000316	0	0	RD       RA        RB       0110    0010110              —
+zlwhoud	ldst	D	4	791	01100010111	RT,RA,UIMM			0x10000317	0	0	RD       RA      UIMM       0110    0010111              —
+zlwhx	ldst	X	4	792	01100011000	RT,RA,RB			0x10000318	0	0	RD       RA        RB       0110    0011000              —
+zlwh	ldst	D	4	793	01100011001	RT,RA,UIMM			0x10000319	0	0	RD       RA      UIMM       0110    0011001              —
+zlwwx	ldst	X	4	794	01100011010	RT,RA,RB			0x1000031A	0	0	RD       RA        RB       0110    0011010              —
+zlww	ldst	D	4	795	01100011011	RT,RA,UIMM			0x1000031B	0	0	RD       RA      UIMM       0110    0011011              —
+zlhgwsfx	ldst	X	4	796	01100011100	RT,RA,RB			0x1000031C	0	0	RD       RA        RB       0110    0011100   9.23 format
+zlhgwsf	ldst	D	4	797	01100011101	RT,RA,UIMM			0x1000031D	0	0	RD       RA      UIMM       0110    0011101   9.23 format
+zlhhsplatx	ldst	X	4	798	01100011110	RT,RA,RB			0x1000031E	0	0	RD       RA        RB       0110    0011110              —
+zlhhsplat	ldst	D	4	799	01100011111	RT,RA,UIMM			0x1000031F	0	0	RD       RA      UIMM       0110    0011111              —
+zstddx	ldst	X	4	800	01100100000	RT,RA,RB			0x10000320	0	0	RS       RA        RB       0110    0100000              —
+zstdd	ldst	D	4	801	01100100001	RT,RA,UIMM			0x10000321	0	0	RS       RA      UIMM       0110    0100001              —
+zstdwx	ldst	X	4	802	01100100010	RT,RA,RB			0x10000322	0	0	RS       RA        RB       0110    0100010              —
+zstdw	ldst	D	4	803	01100100011	RT,RA,UIMM			0x10000323	0	0	RS       RA      UIMM       0110    0100011              —
+zstdhx	ldst	X	4	804	01100100100	RT,RA,RB			0x10000324	0	0	RS       RA        RB       0110    0100100              —
+zstdh	ldst	D	4	805	01100100101	RT,RA,UIMM			0x10000325	0	0	RS       RA      UIMM       0110    0100101              —
+zstwhedx	ldst	X	4	808	01100101000	RT,RA,RB			0x10000328	0	0	RS       RA        RB       0110    0101000              —
+zstwhed	ldst	D	4	809	01100101001	RT,RA,UIMM			0x10000329	0	0	RS       RA      UIMM       0110    0101001              —
+zstwhodx	ldst	X	4	810	01100101010	RT,RA,RB			0x1000032A	0	0	RD       RA        RB       0110    0101010              —
+zstwhod	ldst	D	4	811	01100101011	RT,RA,UIMM			0x1000032B	0	0	RD       RA      UIMM       0110    0101011              —
+zlhhex	ldst	X	4	816	01100110000	RT,RA,RB			0x10000330	0	0	RS       RA        RB       0110    0110000              —
+zlhhe	ldst	D	4	817	01100110001	RT,RA,UIMM			0x10000331	0	0	RS       RA      UIMM       0110    0110001              —
+zlhhosx	ldst	X	4	818	01100110010	RT,RA,RB			0x10000332	0	0	RS       RA        RB       0110    0110010                —
+zlhhos	ldst	D	4	819	01100110011	RT,RA,UIMM			0x10000333	0	0	RS       RA      UIMM       0110    0110011                —
+zlhhoux	ldst	X	4	820	01100110100	RT,RA,RB			0x10000334	0	0	RS       RA        RB       0110    0110100                —
+zlhhou	ldst	D	4	821	01100110101	RT,RA,UIMM			0x10000335	0	0	RS       RA      UIMM       0110    0110101                —
+zsthex	ldst	X	4	824	01100111000	RT,RA,RB			0x10000338	0	0	RS       RA        RB       0110    0111000                —
+zsthe	ldst	D	4	825	01100111001	RT,RA,UIMM			0x10000339	0	0	RS       RA      UIMM       0110    0111001                —
+zsthox	ldst	X	4	826	01100111010	RT,RA,RB			0x1000033A	0	0	RS       RA        RB       0110    0111010                —
+zstho	ldst	D	4	827	01100111011	RT,RA,UIMM			0x1000033B	0	0	RS       RA      UIMM       0110    0111011                —
+zstwhx	ldst	X	4	828	01100111100	RT,RA,RB			0x1000033C	0	0	RS       RA        RB       0110    0111100                —
+zstwh	ldst	D	4	829	01100111101	RT,RA,UIMM			0x1000033D	0	0	RS       RA      UIMM       0110    0111101                —
+zstwwx	ldst	X	4	830	01100111110	RT,RA,RB			0x1000033E	0	0	RS       RA        RB       0110    0111110                —
+zstww	ldst	D	4	831	01100111111	RT,RA,UIMM			0x1000033F	0	0	RS       RA      UIMM       0110    0111111                —
+zlddmx	ldst	X	4	832	01101000000	RT,RA,RB			0x10000340	0	0	RD       RA        RB       0110    1000000                —
+zlddu	ldst	D	4	833	01101000001	RT,RA,UIMM			0x10000341	0	0	RD       RA      UIMM       0110    1000001                —
+zldwmx	ldst	X	4	834	01101000010	RT,RA,RB			0x10000342	0	0	RD       RA        RB       0110    1000010                —
+zldwu	ldst	D	4	835	01101000011	RT,RA,UIMM			0x10000343	0	0	RD       RA      UIMM       0110    1000011                —
+zldhmx	ldst	X	4	836	01101000100	RT,RA,RB			0x10000344	0	0	RD       RA        RB       0110    1000100                —
+zldhu	ldst	D	4	837	01101000101	RT,RA,UIMM			0x10000345	0	0	RD       RA      UIMM       0110    1000101                —
+zlwgsfdmx	ldst	X	4	840	01101001000	RT,RA,RB			0x10000348	0	0	RD       RA        RB       0110    1001000   17.47 format
+zlwgsfdu	ldst	D	4	841	01101001001	RT,RA,UIMM			0x10000349	0	0	RD       RA      UIMM       0110    1001001   17.47 format
+zlwwosdmx	ldst	X	4	842	01101001010	RT,RA,RB			0x1000034A	0	0	RD       RA        RB       0110    1001010                —
+zlwwosdu	ldst	D	4	843	01101001011	RT,RA,UIMM			0x1000034B	0	0	RD       RA      UIMM       0110    1001011                —
+zlwhsplatwdmx	ldst	X	4	844	01101001100	RT,RA,RB			0x1000034C	0	0	RD       RA        RB       0110    1001100                —
+zlwhsplatwdu	ldst	D	4	845	01101001101	RT,RA,UIMM			0x1000034D	0	0	RD       RA      UIMM       0110    1001101                —
+zlwhsplatdmx	ldst	X	4	846	01101001110	RT,RA,RB			0x1000034E	0	0	RD       RA        RB       0110    1001110                —
+zlwhsplatdu	ldst	D	4	847	01101001111	RT,RA,UIMM			0x1000034F	0	0	RD       RA      UIMM       0110    1001111                —
+zlwhgwsfdmx	ldst	X	4	848	01101010000	RT,RA,RB			0x10000350	0	0	RD       RA        RB       0110    1010000   pair of 9.23 in rD:rD+1
+zlwhgwsfdu	ldst	D	4	849	01101010001	RT,RA,UIMM			0x10000351	0	0	RD       RA      UIMM       0110    1010001   pair of 9.23 in rD:rD+1
+zlwhedmx	ldst	X	4	850	01101010010	RT,RA,RB			0x10000352	0	0	RD       RA        RB       0110    1010010                —
+zlwhedu	ldst	D	4	851	01101010011	RT,RA,UIMM			0x10000353	0	0	RD       RA      UIMM       0110    1010011              —
+zlwhosdmx	ldst	X	4	852	01101010100	RT,RA,RB			0x10000354	0	0	RD       RA        RB       0110    1010100              —
+zlwhosdu	ldst	D	4	853	01101010101	RT,RA,UIMM			0x10000355	0	0	RD       RA      UIMM       0110    1010101              —
+zlwhoudmx	ldst	X	4	854	01101010110	RT,RA,RB			0x10000356	0	0	RD       RA        RB       0110    1010110              —
+zlwhoudu	ldst	D	4	855	01101010111	RT,RA,UIMM			0x10000357	0	0	RD       RA      UIMM       0110    1010111              —
+zlwhmx	ldst	X	4	856	01101011000	RT,RA,RB			0x10000358	0	0	RD       RA        RB       0110    1011000              —
+zlwhu	ldst	D	4	857	01101011001	RT,RA,UIMM			0x10000359	0	0	RD       RA      UIMM       0110    1011001              —
+zlwwmx	ldst	X	4	858	01101011010	RT,RA,RB			0x1000035A	0	0	RD       RA        RB       0110    1011010              —
+zlwwu	ldst	D	4	859	01101011011	RT,RA,UIMM			0x1000035B	0	0	RD       RA      UIMM       0110    1011011              —
+zlhgwsfmx	ldst	X	4	860	01101011100	RT,RA,RB			0x1000035C	0	0	RD       RA        RB       0110    1011100   9.23 format
+zlhgwsfu	ldst	D	4	861	01101011101	RT,RA,UIMM			0x1000035D	0	0	RD       RA      UIMM       0110    1011101   9.23 format
+zlhhsplatmx	ldst	X	4	862	01101011110	RT,RA,RB			0x1000035E	0	0	RD       RA        RB       0110    1011110              —
+zlhhsplatu	ldst	D	4	863	01101011111	RT,RA,UIMM			0x1000035F	0	0	RD       RA      UIMM       0110    1011111              —
+zstddmx	ldst	X	4	864	01101100000	RT,RA,RB			0x10000360	0	0	RS       RA        RB       0110    1100000              —
+zstddu	ldst	D	4	865	01101100001	RT,RA,UIMM			0x10000361	0	0	RS       RA      UIMM       0110    1100001              —
+zstdwmx	ldst	X	4	866	01101100010	RT,RA,RB			0x10000362	0	0	RS       RA        RB       0110    1100010              —
+zstdwu	ldst	D	4	867	01101100011	RT,RA,UIMM			0x10000363	0	0	RS       RA      UIMM       0110    1100011              —
+zstdhmx	ldst	X	4	868	01101100100	RT,RA,RB			0x10000364	0	0	RS       RA        RB       0110    1100100              —
+zstdhu	ldst	D	4	869	01101100101	RT,RA,UIMM			0x10000365	0	0	RS       RA      UIMM       0110    1100101              —
+zstwhedmx	ldst	X	4	872	01101101000	RT,RA,RB			0x10000368	0	0	RS       RA        RB       0110    1101000              —
+zstwhedu	ldst	D	4	873	01101101001	RT,RA,UIMM			0x10000369	0	0	RS       RA      UIMM       0110    1101001              —
+zstwhodmx	ldst	X	4	874	01101101010	RT,RA,RB			0x1000036A	0	0	RD       RA        RB       0110    1101010              —
+zstwhodu	ldst	D	4	875	01101101011	RT,RA,UIMM			0x1000036B	0	0	RD       RA      UIMM       0110    1101011              —
+zlhhemx	ldst	X	4	880	01101110000	RT,RA,RB			0x10000370	0	0	RS       RA        RB       0110    1110000              —
+zlhheu	ldst	D	4	881	01101110001	RT,RA,UIMM			0x10000371	0	0	RS       RA      UIMM       0110    1110001              —
+zlhhosmx	ldst	X	4	882	01101110010	RT,RA,RB			0x10000372	0	0	RS       RA        RB       0110    1110010              —
+zlhhosu	ldst	D	4	883	01101110011	RT,RA,UIMM			0x10000373	0	0	RS       RA      UIMM       0110    1110011              —
+zlhhoumx	ldst	X	4	884	01101110100	RT,RA,RB			0x10000374	0	0	RS         RA          RB        0110      1110100                —
+zlhhouu	ldst	D	4	885	01101110101	RT,RA,UIMM			0x10000375	0	0	RS         RA        UIMM        0110      1110101                —
+zsthemx	ldst	X	4	888	01101111000	RT,RA,RB			0x10000378	0	0	RS         RA          RB        0110      1111000                —
+zstheu	ldst	D	4	889	01101111001	RT,RA,UIMM			0x10000379	0	0	RS         RA        UIMM        0110      1111001                —
+zsthomx	ldst	X	4	890	01101111010	RT,RA,RB			0x1000037A	0	0	RS         RA          RB        0110      1111010                —
+zsthou	ldst	D	4	891	01101111011	RT,RA,UIMM			0x1000037B	0	0	RS         RA        UIMM        0110      1111011                —
+zstwhmx	ldst	X	4	892	01101111100	RT,RA,RB			0x1000037C	0	0	RS         RA          RB        0110      1111100                —
+zstwhu	ldst	D	4	893	01101111101	RT,RA,UIMM			0x1000037D	0	0	RS         RA        UIMM        0110      1111101                —
+zstwwmx	ldst	X	4	894	01101111110	RT,RA,RB			0x1000037E	0	0	RS         RA          RB        0110      1111110                —
+zstwwu	ldst	D	4	895	01101111111	RT,RA,UIMM			0x1000037F	0	0	RS         RA        UIMM        0110      1111111                —
