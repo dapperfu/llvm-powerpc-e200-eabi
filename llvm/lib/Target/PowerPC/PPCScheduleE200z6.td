@@ -479,6 +479,10 @@ def PPCE200Z6Model : SchedMachineModel {
   // Reference Location: Section 7.1, page 7-2; Section 7.2.3, page 7-10
   // Reference Revision: Rev. 0, 6/2004
   let IssueWidth = 1;
+  // Loads free of data dependencies have latency 3.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.2.3.4, page 7-11; Table 7-1, page 7-23
+  // Reference Revision: Rev. 0, 6/2004
   let LoadLatency = 3;       // Table 7-1.
   let MispredictPenalty = 3; // Table 7-1 branch latency. The common path is 1.
   let CompleteModel = 0;
