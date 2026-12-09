@@ -5353,6 +5353,7 @@ def spe8dis : Operand<iPTR> {   // SPE displacement where the imm is 8-aligned.
 // Applicability: File: none. No architecture PDF defines this object.
 //   SPE load and store displacement. Unverified until the instruction page is read. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   NOT_ASSESSED File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
