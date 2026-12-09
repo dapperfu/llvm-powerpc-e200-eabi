@@ -364,6 +364,12 @@ def PPCE200Z0Model : SchedMachineModel {
   // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   // Engineering Note: LLVM uses the refill time as the mispredict penalty. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   let MispredictPenalty = 2;
+  // Table 4-2 gives times for instruction classes, not for every File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // instruction. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 4.7, Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Engineering Note: the itinerary does not cover every LLVM class. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   let CompleteModel = 0;
   let Itineraries = PPCE200Z0Itineraries;
 }
