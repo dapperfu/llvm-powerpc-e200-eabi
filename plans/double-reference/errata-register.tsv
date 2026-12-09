@@ -1,0 +1,6 @@
+id	manifest_id	repo_path	assessment	applicability	notes
+DRE-000	NONE	NONE	NOT_ASSESSED	Campaign	No errata document has been compared with source code. NOT_ASSESSED is the campaign status. It is not a finding that no errata exist.
+DRE-001	DR-c8b7037d2174	e200_references/chips/MPC5566 Rev 0 Chip Errata [MPC5566_REV0].pdf	NOT_ASSESSED	UNKNOWN	Present in the manifest. Not reviewed against source.
+DRE-002	DR-e44ae62c5d3a	e200_references/chips/MPC5777C Mask Set Errata 2N45H [MPC5777C_2N45H].pdf	NOT_ASSESSED	UNKNOWN	Title page says Rev. 13, 6 June 2025, mask 2N45H, products MPC5777C, MPC5775E, and MPC5775B. Not reviewed against source.
+DRE-003	DR-943594b6e020	e200_references/chips/MPC5777C Mask Set Errata 3N45H [MPC5777C_3N45H].pdf	NOT_ASSESSED	UNKNOWN	Present in the manifest. Not reviewed against source.
+DRE-004	DR-ffb9b6b7cfaa	e200_references/cores/Errata to the e200z6 PowerPC Core Reference Manual [e200z6RMAD].pdf	NOT_ASSESSED	UNKNOWN	Present in the manifest. Not reviewed against source.
