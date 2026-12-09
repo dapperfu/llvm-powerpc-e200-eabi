@@ -509,11 +509,51 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
       //   review is outstanding. File: e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf PDF p. 25, 23
       .Case("mpc5604p", "e200z0h")
-      // Reference:
-      //   Document: MPC5534 Microcontroller Reference Manual
-      //   Document ID: MPC5534RM
-      //   File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf
-      //   Behavior: Single e200z3 application core.
+      // The name mpc5534 selects the compiler model e200z3. The features File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // list for this chip is the e200z3 core processor. That core can run File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // Book E instructions and variable-length instructions. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // Requirements: File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   allocation. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // References: File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   NXP: File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     Document: MPC5534RM File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     Revision: Rev. 2 File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     Date: 04/2012 on the file cover. The cited page does not File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     repeat a date. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     Section: 1.2.2 e200z3 Core Processor File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     Page: 1-6 File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     PDF Page: 59 File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     Single-issue 32-bit CPU. The e200z3 supports Book E and VLE. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     Original publisher: Freescale Semiconductor. The file cover File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //     is the Rev. 2.1, 04/2012 set. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // Applicability: File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   Chip: MPC5534 File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   Silicon: unavailable File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   Core: e200z3 File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   Restrictions: This alias is not e200z6 and not e200z6vle. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   The cited page does not name a silicon mask. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // Errata: File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   UNAVAILABLE. No MPC5534 mask-set errata file is in File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   e200_references/chips/. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // Reference Assessment: File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   SINGLE_VERIFIED File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // Verification: File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   This commit did not run that test. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      // Functional Safety: File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
+      //   review is outstanding. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
       .Case("mpc5534", "e200z3")
       // Reference:
       //   Document: MPC5565 Microcontroller Reference Manual
