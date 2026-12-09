@@ -3046,6 +3046,32 @@ def vleu16imm16d : UImmediateRelocOp<i32, "U16Imm", 16,
 def vleu16imm16a : UImmediateRelocOp<i32, "U16Imm", 16,
                                      "PPC::fixup_ppc_vle_split16a">;
 
+// vleadd16iimm is an assembler operand.
+// It describes an operand field or a memory operand for the assembler.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal operand description.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // The SI operand of e_add16i, which also takes the VLE small-data relocations
 // (VLEPIM Rev. 1, Table 2-5).
 def vleadd16iimm : Operand<i32> {

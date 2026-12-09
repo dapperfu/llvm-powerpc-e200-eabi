@@ -80,7 +80,7 @@ vlememd8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2956		VLE	outside qualification 
 vles16imm16d	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2990		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 vleu16imm16d	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3018		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 vleu16imm16a	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3046		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
-vleadd16iimm	llvm/lib/Target/PowerPC/PPCInstrVLE.td	833		VLE		not yet read
+vleadd16iimm	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3077		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 vles20imm	llvm/lib/Target/PowerPC/PPCInstrVLE.td	843		VLE		not yet read
 E_B	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2725	e_b	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_BC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2765	e_bc	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
