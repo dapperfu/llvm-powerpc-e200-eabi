@@ -10947,6 +10947,38 @@ def EVFSMAX        : EVXForm_1<672, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVFSMIN        : EVXForm_1<673, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsmin $RT, $RA, $RB", IIC_VecComplex, []>;
+// EVFSADDSUB is the EFPU2 instruction evfsaddsub.
+// PDF p. 319 lists evfsaddsub with extended opcode 674.
+// The definition uses that extended opcode. Register fields are not fixed opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Table 6-16 or Table 6-17
+//     PDF p. 319
+//     evfsaddsub extended opcode 674
+//
+// Applicability:
+//   EFPU2 instruction. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode table on PDF p. 319 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evfsaddsub is primary opcode 4 with extended opcode 0x2A2 in bits 21-31.
 // e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
 // Reference Part Number: e200z4RM
