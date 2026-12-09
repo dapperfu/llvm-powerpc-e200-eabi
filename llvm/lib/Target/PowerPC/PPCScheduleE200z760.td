@@ -201,6 +201,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1]>,
+  // Loads with update: latency 3, throughput 1. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Reference Location: Section 4.2.2, page 4-4; Table 4-4, page 4-22 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // Engineering Note: The update result uses cycle 1; the manual gives no File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+  // separate timing for it. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
   InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z760_LSU]>],
