@@ -1064,6 +1064,12 @@ let isCall = 1, hasSideEffects = 0, Defs = [LR], Uses = [RM] in {
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 def E_BL : VLEForm_BD24<1, (outs), (ins vlebrtarget24:$BD24), "e_bl $BD24">;
+// e_bcl is the BD15 form 0x7A000001 with BO32 in bits 10:11, BI32 in bits
+// 12:15, BD15 in bits 16:30 and LK in bit 31 (1 here).
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [LR, CTR], Uses = [CTR, RM] in
 def E_BCL : VLEForm_BD15<1, (outs),
                          (ins u2imm:$BO32, vlecrbitrc:$BI32,
