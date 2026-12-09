@@ -82,13 +82,14 @@ def FeatureAltivec   : SubtargetFeature<"altivec","HasAltivec", "true",
 def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
                                         "Enable SPE instructions",
                                         [FeatureHardFloat]>;
-// The Lightweight Signal Processing (LSP) unit adds a small set of basic math File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// instructions for signal processing. AN4802 lists it only on the e200z225n3, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// e200z225Bn3, e200z425n3, e200z425Bn3 and e200z4251n3. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// Reference Location: Section 2.1, Tables 3 and 4, pages 3-5 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
+// The Lightweight Signal Processing (LSP) unit adds a small set of basic math
+// instructions for signal processing. AN4802 lists it only on the e200z225n3,
+// e200z225Bn3, e200z425n3, e200z425Bn3 and e200z4251n3.
+// Reference Part Number: AN4802
+// Reference Location: Section 2.1, Tables 3 and 4, pages 3-5
+// Reference Revision: Rev 0, 10/2013
+// File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// FIXME: Authoritative core reference required.
 // Implements: SRS239
 def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
                                   "Enable Lightweight Signal Processing (LSP) "
