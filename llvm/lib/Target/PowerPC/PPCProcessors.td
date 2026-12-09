@@ -758,19 +758,48 @@ def : ProcessorModel<"e200z759n3", NoSchedModel,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
                    FeaturePartwordAtomic, FeatureDNH, FeatureVolatileContext,
                    FeatureGPR64File]>;
-// The e200z760 of e200z760RM, Rev. 2 (06/2012). The cover (PDF page 1) names
-// the supported core e200z760n3. That spelling is this one model and is not
-// another processor. Chapter 1 (printed page 1-2, PDF page 45): a 32-bit
-// Power ISA core and the VLE category. Register model (printed page 2-4, PDF
-// page 63): thirty-two 64-bit GPRs, no classic FPRs, embedded integer
-// instructions use the low 32 bits. Chapter 5 (printed page 5-1, PDF page
-// 160): EFPU2. Chapter 6 (printed pages 6-1 and 6-2, PDF pages 274-275): SPE
-// version 2.1 and the 64-bit register file. Chapter 3: isel (3.9), msync
-// (3.5), enhanced reservations (3.13), debug notify halt (3.10.1) and
-// volatile context save/restore (3.14). This is not the e200z7 family model.
-// Implements: SRS213
-// Implements: SRS215
-// e200z760RM, Rev. 2, tables 4-1 through 4-4 and section 6.3.
+// e200z760RM supports the e200z760n3. This definition's token is e200z760.
+// The opened pages describe a dual-issue core, 64-bit GPRs, VLE, and SPE version 2.1.
+// Flags other than those four were not checked on the opened pages.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+//     e200z760RM, Rev. 2, 06/2012
+//     PDF p. 44
+//     Dual-issue Power ISA core with 64-bit GPRs
+//     e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+//     e200z760RM, Rev. 2, 06/2012
+//     PDF p. 45
+//     VLE category
+//     e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+//     e200z760RM, Rev. 2, 06/2012
+//     Chapter 6, printed p. 6-1
+//     PDF p. 274
+//     Signal processing engine version 2.1
+//
+// Applicability:
+//   Core token: e200z760. Manual support name: e200z760n3.
+//   Schedule: PPCE200Z760Model. Not compared with a latency table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF pages 44, 45, and 274 were read.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z760", PPCE200Z760Model,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2, FeatureSPE2,
