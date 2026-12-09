@@ -166,6 +166,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // gives no throughput, so the stage also uses 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z6_EU]>],
                                  [4, 1, 1]>,
+  // No e200z6 instruction uses this doubleword trap class. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
+  // Reference Location: Section 7.7, Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
+  // Engineering Note: td and tdi are not listed; the entry copies the tw File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
+  // trap-taken latency of 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
   InstrItinData<IIC_IntTrapD,      [InstrStage<4, [E200Z6_EU]>],
                                  [4, 1, 1]>,
   // Table 7-1: branch latency 3, and the branch lookahead makes the common
