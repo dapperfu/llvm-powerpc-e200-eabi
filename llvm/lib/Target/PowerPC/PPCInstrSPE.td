@@ -2327,6 +2327,38 @@ def EVADDIW        : EVXForm_1<514, (outs sperc:$RT), (ins u5imm:$RA, sperc:$RB)
 // Reference Location: Section 7.7.3, Table 7-13, page 7-210
 // Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
+// EVADDSMIAAW is the SPE instruction evaddsmiaaw.
+// SPEPEM Table B-1 lists extended opcode 1225 for evaddsmiaaw.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 321
+//     evaddsmiaaw extended opcode 1225
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evaddsmiaaw.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVADDSMIAAW    : EVXForm_2<1225, (outs sperc:$RT), (ins sperc:$RA),
                                "evaddsmiaaw $RT, $RA", IIC_VecComplex, []>;
 // evaddssiaaw is primary opcode 4 with extended opcode 0x4C1 in bits 21-31.
