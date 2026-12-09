@@ -314,62 +314,39 @@ def : ProcessorModel<"e200z446n3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext]>;
-// The e200z4d model uses the core name printed for the SPC56EL60. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// Section 18.2 says that core has signal-processing extension version File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// 1.1 and embedded floating point version 2. The model keeps Book E, File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// and the manual also says the core supports variable-length encoding. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// Requirements: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   allocation. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// References: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   STMicroelectronics: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Document: RM0032 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Revision: DocID15265 Rev 13 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Date: February 2014 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Section: 18.2 Features File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Page: 407/1454 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     PDF Page: 407 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Signal processing extension unit, version 1.1, and embedded File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     floating-point unit, version 2, using the 64-bit general-purpose File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     register file. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Section: 2.5.1 High-performance e200z4d core File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Page: 71/1454 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     PDF Page: 71 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Full support for the Power Architecture instruction set and File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     variable-length encoding. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Section: 5.2 Lock Step Mode (LSM) File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Page: 164/1454 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     PDF Page: 164 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//     Both cores execute the same commands in lockstep. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// Applicability: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   Chip: SPC56EL60 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   Silicon: unavailable File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   Core: e200z4d File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   Restrictions: FeatureVLE is not on this model line. The manual File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   says the core supports variable-length encoding. This comment did File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   not search the manual for a per-instruction latency table. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   NoSchedModel is unchanged. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// Errata: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   UNAVAILABLE. No SPC56EL60 mask-set errata file is in File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   e200_references/chips/. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// Reference Assessment: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   SINGLE_VERIFIED File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// Verification: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   clang/test/Driver/ppc-e200-silicon-aliases.c checks the spc56el60 File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   alias. This commit did not run that test. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-// Functional Safety: File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   Evidence: Device-to-core configuration traceability. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   Review: AI-assisted reference check only. Independent human File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
-//   review is outstanding. File: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf PDF p. 407, 71, 164
+// RM0032 describes the e200z4d as dual-issue, with 64-bit GPRs, VLE, and SPE.
+// The model sets FeatureGPR64File and does not set FeatureVLE.
+// The missing VLE flag is SRD-012. NoSchedModel does not record dual issue.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   ST:
+//     e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf
+//     RM0032, Rev 13, February 2014
+//     Chapter 18
+//     PDF p. 405
+//     e200z4d core complex overview
+//
+// Applicability:
+//   Core: e200z4d. The manual does not use an n3 suffix for this name.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_MISMATCH
+//
+// Verification:
+//   SRD-012 records FeatureVLE.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z4d", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
