@@ -2315,6 +2315,56 @@ bool PPCTargetInfo::isValidClonesFeatureName(StringRef FeatureStr) const {
       .Default(false);
 }
 
+/// Double Reference: Sets Opts.AltiVec when AltiVec is on. Keeps the 64-bit
+/// IEEE double long double that handleTargetFeatures set for SPE, and otherwise
+/// selects IEEE quad or IBM double-double. Sets IEEE128, and applies the
+/// AIX-only quadword atomics and extended AltiVec ABI.
+///
+/// Requirements:
+///   N/A - No UID is mapped. IRS029 (long double format of PPC32ABI-EMB) is
+///   related and is not mapped to this file.
+///
+/// References:
+///   NXP/Freescale:
+///     Power Architecture 32-bit ABI Supplement 1.0 Embedded, 1.3, April 19,
+///     2011 (Freescale Semiconductor with IBM, Green Hills, CodeSourcery and
+///     Eager Consulting).
+///     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+///     Section 3.1.2, Table 3-10 Long Double Is Double Type, PDF p. 16, printed
+///     p. 8. Table 3-10: long double may be double. The page names
+///     ATR-LONG-DOUBLE-IS-DOUBLE and ATR-LONG-DOUBLE-IBM as the choices; the
+///     text of the IBM choice was not on the pages read.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=16
+///   STMicroelectronics:
+///     UM0438, Variable-Length Encoding (VLE) extension programming interface
+///     manual, Rev 1, July 2007 (STMicroelectronics).
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Chapter 2 Application Binary Interface, 2.1 Instruction and data
+///     representation, PDF p. 12, printed p. 12. The VLE ABI defers to the e500
+///     ABI and does not state long double. Closest ST section.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=12
+///
+/// Applicability:
+///   Clang front end, all PowerPC targets. On e200 the long double branch
+///   depends on whether an SPE-family feature is on.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   SINGLE_NXP
+///   Only the NXP-side ABI supplement addresses long double. The 64-bit IEEE
+///   choice for SPE matches Table 3-10. PPCEABI 1.0 states a 16-byte long
+///   double (DRD-CLANG-PPC-CPP-001).
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Traceability of e200 front-end target configuration to
+///   manufacturer pages.
+///   Review: Independent review not performed.
 void PPCTargetInfo::adjust(DiagnosticsEngine &Diags, LangOptions &Opts,
                            const TargetInfo *Aux) {
   if (HasAltivec)
