@@ -1358,3 +1358,4 @@ E_CRNOR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4434	e_crnor	VLE	implemented and 
 E_CRANDC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4472	e_crandc	VLE	implemented and verified	VLEPEM XL opcode column matches the zero-operand word.
 E_CRXOR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4510	e_crxor	VLE	implemented and verified	VLEPEM XL opcode column matches the zero-operand word.
 E_CRNAND	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4548	e_crnand	VLE	implemented and verified	VLEPEM XL opcode column matches the zero-operand word.
+E_CRAND	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4586	e_crand	VLE	implemented and verified	VLEPEM XL opcode column matches the zero-operand word.
