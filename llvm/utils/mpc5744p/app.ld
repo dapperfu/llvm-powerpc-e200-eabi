@@ -213,6 +213,48 @@ app_entry = 0x01000000;
 
 MEMORY
 {
+    /* flash_rchw starts at 0x00FA0000. Table 2-9 calls that
+     * address 64 KB high flash memory block 0, boot location 2.
+     * The row does not print RCHW. The origin was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+     *     Document: MPC5744P Reference Manual Addendum
+     *     Revision: Rev. 2
+     *     Date: 10/2017
+     *     Section: 2.3.1.3 Table 2-9 Flash memory map
+     *     Page: 85
+     *     PDF Page: 86
+     *     0x00FA0000 through 0x00FAFFFF is 64 KB high flash
+     *     memory block 0, boot location 2.
+     *
+     * Applicability:
+     *   Chip: MPC5744P
+     *   Silicon: unavailable
+     *   Core: e200z4251n3 is the application core named above.
+     *   Restrictions: The origin stays 0x00FA0000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_PARTIAL
+     *
+     * Verification:
+     *   The origin was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     flash_rchw : ORIGIN = 0x00FA0000, LENGTH = 0x8
     m_text : ORIGIN = 0x01000000, LENGTH = 0x200000
     m_data : ORIGIN = 0x40000000, LENGTH = 0x60000
