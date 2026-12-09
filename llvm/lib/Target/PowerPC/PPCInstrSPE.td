@@ -2233,6 +2233,12 @@ let isAsmParserOnly = 1 in {
 def SPELWZ        : DForm_1<32, (outs spe4rc:$RST), (ins (memri $D, $RA):$addr),
                             "lwz $RST, $addr", IIC_LdStLoad,
                             [(set f32:$RST, (load iaddr:$addr))]>;
+// lwzx loads an f32 held in a GPR; it is the X-form lwzx, primary opcode 31
+// with extended opcode 23 in bits 21-30. Only the assembly parser matches this
+// alias.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 3.18.1, Table 3-5, page 3-29
+// Reference Revision: Rev. 0, 10/2009
 def SPELWZX       : XForm_1<31,  23, (outs spe4rc:$RST), (ins (memrr $RA, $RB):$addr),
                             "lwzx $RST, $addr", IIC_LdStLoad,
                             [(set f32:$RST, (load xaddr:$addr))]>;
