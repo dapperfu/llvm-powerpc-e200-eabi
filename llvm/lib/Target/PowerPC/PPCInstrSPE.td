@@ -2394,6 +2394,12 @@ def EFSCFH         : EFXForm_1<721, (outs spe4rc:$RT), (ins gprc:$RB),
 def EFSCTH         : EFXForm_1<725, (outs gprc:$RT), (ins spe4rc:$RB),
                                "efscth $RT, $RB", IIC_FPSGeneral, []>;
 let Predicates = [HasSPE, HasEFPU2, HasSPEVector] in {
+// evfscfh is primary opcode 4 with extended opcode 0x291 in bits 21-31. Bits
+// 11-15 hold 0b00100, which selects the half-precision form. e200z759n3CRM
+// Table 5-16 and e200z760RM Table 5-16 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-115
+// Reference Revision: Rev. 0, 10/2009
 def EVFSCFH        : EVXForm_1<657, (outs sperc:$RT), (ins sperc:$RB),
                                "evfscfh $RT, $RB", IIC_VecComplex, []>;
 def EVFSCTH        : EVXForm_1<661, (outs sperc:$RT), (ins sperc:$RB),
