@@ -13,7 +13,7 @@ SE_RFMCI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	391	se_rfmci	VLE	implemented and
 SE_BLR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	436	se_blr	VLE	implemented and verified	VLEPEM Table B-3 PDF p. 141 matches the C-form word. Privilege column not compared.
 SE_BCTR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	475	se_bctr	VLE	implemented and verified	VLEPEM Table B-3 PDF p. 141 matches the C-form word. Privilege column not compared.
 SE_BLRL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	516	se_blrl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_BCTRL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	241	se_bctrl	VLE		not yet read
+SE_BCTRL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	555	se_bctrl	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_NOT	llvm/lib/Target/PowerPC/PPCInstrVLE.td	531	se_not	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_NEG	llvm/lib/Target/PowerPC/PPCInstrVLE.td	564	se_neg	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_EXTZB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	598	se_extzb	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
