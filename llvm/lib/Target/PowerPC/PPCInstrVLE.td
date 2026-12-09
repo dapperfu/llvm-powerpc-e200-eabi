@@ -1030,6 +1030,12 @@ def E_BC : VLEForm_BD15<0, (outs),
                         (ins u2imm:$BO32, vlecrbitrc:$BI32,
                              vlebrtarget15:$BD15),
                         "e_bc $BO32, $BI32, $BD15">;
+// E_BCC is e_bc (0x7A000000) written from a branch predicate. BO32 is 0b0x and
+// the predicate and CR field give BI32, so it tests one bit of CR0-CR3.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let isCodeGenOnly = 1 in
 def E_BCC : VLEForm_BD15_pred<0, (outs),
                               (ins (vlepred $BIBO, $CR):$cond,
