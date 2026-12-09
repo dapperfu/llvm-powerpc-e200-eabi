@@ -86,6 +86,47 @@
 //   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc560b50 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z0H
+// Table 1-1 prints a 32-bit e200z0h for the MPC5604P. This page
+// names Freescale Semiconductor and Rev. 6. The RUN line stays
+// as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   Freescale Semiconductor:
+//     chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf
+//     Document: MPC5604P Microcontroller Reference Manual
+//     Revision: Rev. 6
+//     Date: not printed on this page
+//     Section: 1.3 Features, Table 1-1
+//     Page: 23
+//     PDF Page: 25
+//     The processor-core row is 32-bit e200z0h, and the
+//     instruction set is VLE. Section 1.1 on PDF page 23,
+//     printed page 21, calls the core the Harvard-bus e200z0.
+//
+// Applicability:
+//   Chip: MPC5604P
+//   Silicon: unavailable
+//   Core: e200z0h
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5604p %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z0H
 // Z0H: "-target-cpu" "e200z0h"
