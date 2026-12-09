@@ -448,6 +448,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Engineering Note: The entry copies the Table 7-5 latency of 3.
   InstrItinData<IIC_VecFP,         [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1]>,
+  // No e200z6 instruction uses this class; evfscmpeq, evfscmpgt, and
+  // evfscmplt use IIC_FPSGeneral.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7.1.4, Table 7-5, page 7-31
+  // Engineering Note: The entry copies the Table 7-5 latency of 3.
   InstrItinData<IIC_VecFPCompare,  [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1]>,
   // Table 7-4: SPE multiply and MAC latency 3, throughput 1. evdivws and
