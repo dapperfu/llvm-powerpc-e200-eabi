@@ -678,18 +678,40 @@ def FeatureVolatileContext : SubtargetFeature<"volatile-context",
                                "HasVolatileContext", "true",
                                "Enable the VLE volatile context save and "
                                "restore instructions">;
-// The Debug Notify Halt instructions dnh, e_dnh and se_dnh move the core into File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// a debug halted state when an external debugger has enabled it. e_dnh and File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// se_dnh exist only in VLE pages. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// Reference Location: Section 3.11.1, page 3-8 (e200z446n3) File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// Reference Part Number: e200z759n3CRM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// Reference Location: Section 3.10.1, page 71 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// Reference Revision: Rev. 2, January 2015 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// Reference Location: Section 3.10.1, page 3-7 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
-// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
+// This flag turns on the debug notify halt instructions.
+// e200z4RM section 3.11.1 names dnh, e_dnh, and se_dnh.
+// The page says those instructions connect non-halted execution to an external debug facility.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//   e200z4RM, Rev. 0, 10/2009
+//   Section 3.11.1, printed p. 3-8
+//   PDF p. 100
+//   dnh, e_dnh, and se_dnh
+//
+// Applicability:
+//   Extension: debug notify halt
+//   Core: e200z4RM supports e200z446n3. e_dnh and se_dnh are the VLE forms named on this page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   PDF page 100 was read.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureDNH       : SubtargetFeature<"dnh", "HasDNH", "true",
                          "Enable the Debug Notify Halt instructions">;
 // The 32-bit VLE system call e_sc. No e200 core reference manual and not File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
