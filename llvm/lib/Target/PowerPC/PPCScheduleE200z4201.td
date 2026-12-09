@@ -285,6 +285,13 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStStore,     [InstrStage<1, [E200Z4201_LSU]>],
                                  [2, 1, 1, 1]>,
+  // stbcx., sthcx., stwcx.: 2-cycle latency.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-4, page 4-25
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4201n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z4201_LSU]>],
                                  [2, 1, 1, 1]>,
   InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z4201_LSU]>],
