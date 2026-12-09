@@ -1796,6 +1796,11 @@ def EVMWLUSIAAW    : EVXForm_1<1344, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVMWLUSIANW    : EVXForm_1<1472, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmwlusianw $RT, $RA, $RB", IIC_VecComplex, []>;
+// evmwsmf is primary opcode 4 with extended opcode 0x45B in bits 21-31.
+// e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-212
+// Reference Revision: Rev. 0, 10/2009
 def EVMWSMF        : EVXForm_1<1115, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmwsmf $RT, $RA, $RB", IIC_VecComplex, []>;
 let Defs = [SPEACC] in
