@@ -2949,6 +2949,38 @@ def E_LHA : DForm_1<14, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
 // FIXME: Authoritative core reference required.
 def E_LWZ : DForm_1<20, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lwz $RST, $addr", IIC_LdStLoad, []>;
+// E_LHZ is the 32-bit VLE instruction e_lhz.
+// VLEPEM lists opcode column 0x58000000 for e_lhz.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 117
+//     e_lhz 0x58000000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_lhz is the D form with primary opcode 22 (0x58000000).
 // Reference Part Number: e200z3coreRM
 // Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
