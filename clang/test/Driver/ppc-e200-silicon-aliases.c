@@ -423,6 +423,44 @@
 // RUN:   | FileCheck %s --check-prefix=Z759
 // Z759: "-target-cpu" "e200z759n3"
 
+// Section 1.2.2 names the e200z3 core processor. This page names
+// Freescale Semiconductor and Rev. 2. The RUN line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   Freescale Semiconductor:
+//     chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf
+//     Document: MPC5534 Microcontroller Reference Manual
+//     Revision: Rev. 2
+//     Date: not printed on this page
+//     Section: 1.2.2 e200z3 Core Processor
+//     Page: 1-6
+//     PDF Page: 59
+//     The section heading is e200z3 Core Processor.
+//
+// Applicability:
+//   Chip: MPC5534
+//   Silicon: unavailable
+//   Core: e200z3
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5534 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z3
 // Z3: "-target-cpu" "e200z3"
