@@ -12027,6 +12027,32 @@ def SPEAddr2 : ComplexPattern<iPTR, 2, "SelectSPEAddr2", [], []>;
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SPEAddr4 : ComplexPattern<iPTR, 2, "SelectSPEAddr4", [], []>;
+// SPEAddr8 is an LLVM selection helper.
+// It is a pattern fragment, a custom inserter, an immediate predicate, or an address matcher.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal to instruction selection.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SPEAddr8 : ComplexPattern<iPTR, 2, "SelectSPEAddr8", [], []>;
 
 // SPE intrinsics (SPE2PIM 3.7.1, 3.7.2). Loads and stores use the D form when
