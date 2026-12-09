@@ -19,7 +19,12 @@
 // bit 6 set, the high bit of the rD field (here RST = 16), and keep that
 // encoding in VLE code (VLEPEM Table B-3 has the three Book E rows).
 let Predicates = [IsBookE, HasMPU], hasSideEffects = 1, RST = 16 in {
-// mpure: MAS0-MAS3 = MPU(MAS0[INST, SHD, ESEL]) (15.9.3).
+// mpure copies the MPU entry picked by MAS0[INST, SHD, ESEL] into MAS0-MAS3. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
+// It is the tlbre word with bit 6 set, so it encodes as 0x7E000764. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
+// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
+// Reference Location: Section 2.2, Table 5, page 6 (e200z4251n3 MPU) File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
+// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
+// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 def MPURE   : XForm_0<31, 946, (outs), (ins), "mpure", IIC_LdStLoad, []>;
 // mpuwe: MPU(MAS0[INST, SHD, ESEL]) = MAS0-MAS3 (15.9.4).
 def MPUWE   : XForm_0<31, 978, (outs), (ins), "mpuwe", IIC_LdStLoad, []>;
