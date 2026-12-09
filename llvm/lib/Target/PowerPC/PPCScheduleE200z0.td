@@ -17,6 +17,11 @@
 //
 //===----------------------------------------------------------------------===//
 
+// The integer unit runs adds, subtracts, compares, shifts, rotates, File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+// multiplies and divides. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+// Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+// Reference Location: Section 4.2.1, pages 4-4 and 4-5 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+// Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
 def E200Z0_IU : FuncUnit; // Integer unit
 def E200Z0_LSU : FuncUnit; // Load/store unit
 def E200Z0_BU : FuncUnit; // Branch unit
