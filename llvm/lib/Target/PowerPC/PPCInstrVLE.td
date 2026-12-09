@@ -1191,6 +1191,12 @@ def E_LHAU : VLEForm_D8<0x03, (outs gprc:$RST, ptr_rc_nor0:$ea_result),
                         IIC_LdStLHAU>, RegConstraint<"$RA = $ea_result">;
 }
 let mayStore = 1 in {
+// e_stbu is the D8 form 0x18010400 with XO 0x04 in bits 16:23 and D8 in bits
+// 24:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_STBU : VLEForm_D8<0x04, (outs ptr_rc_nor0:$ea_res),
                         (ins gprc:$RST, (vlememd8 $D8, $RA):$addr),
                         "e_stbu $RST, $addr", IIC_LdStSTU>,
