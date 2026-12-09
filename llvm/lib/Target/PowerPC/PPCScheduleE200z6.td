@@ -129,6 +129,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
   InstrItinData<IIC_IntMulHWU,     [InstrStage<1, [E200Z6_EU]>],
                                  [3, 1, 1]>,
+  // mulli: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
+  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
   InstrItinData<IIC_IntMulLI,      [InstrStage<1, [E200Z6_EU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_IntMulHD,      [InstrStage<1, [E200Z6_EU]>],
