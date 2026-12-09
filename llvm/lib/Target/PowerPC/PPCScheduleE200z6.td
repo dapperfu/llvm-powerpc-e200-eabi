@@ -417,6 +417,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Engineering Note: The entry copies the efsdiv latency of 12.
   InstrItinData<IIC_FPDivS,        [InstrStage<12, [E200Z6_FPU]>],
                                  [12, 1, 1]>,
+  // efsdiv and evfsdiv: latency 12, throughput 12, blocking.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Tables 7-5 and 7-6, pages 7-31 and 7-32
+  // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_FPDivD,        [InstrStage<12, [E200Z6_FPU]>],
                                  [12, 1, 1]>,
   // Table 7-2: simple SPE integer (absolute, add, logical, shift, merge)
