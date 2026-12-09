@@ -874,6 +874,12 @@ def EVFSADD        : EVXForm_1<640, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVFSCFSF       : EVXForm_2a<659, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfscfsf $RT, $RB", IIC_VecComplex, []>;
+// evfscfsi is primary opcode 4 with extended opcode 0x291 in bits 21-31. Bits
+// 11-15 must be 0. e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the
+// same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-115
+// Reference Revision: Rev. 0, 10/2009
 def EVFSCFSI       : EVXForm_2a<657, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfscfsi $RT, $RB", IIC_VecComplex,
                                 []>;
