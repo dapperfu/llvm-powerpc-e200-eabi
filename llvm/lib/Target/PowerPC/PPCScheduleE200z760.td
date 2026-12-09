@@ -119,6 +119,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Section 4.2.1 and table 4-3: multiply result latency 3, throughput 1.
   // A record-form CR is latency 4. Record and non-record forms share this
   // class, which uses the result latency.
+  // Multiply: result latency 3, throughput 1. Record-form CR is ready at 4. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntMulHW,      [InstrStage<1, [E200Z760_EU1]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_IntMulHWU,     [InstrStage<1, [E200Z760_EU1]>],
