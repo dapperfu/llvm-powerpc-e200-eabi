@@ -103,8 +103,53 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
       //   review is outstanding. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
       .Case("mpc5744p", "e200z4251n3")
-      // The MPC5743R device name selects its core (IRS047). The match is
-      // that spelling. It is not a family name and it is not the e200z4251n3.
+      // The name mpc5743r selects the compiler model e200z425n3 for the File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // MPC5743R. The note on disk names that device's Core 0 as an File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // e200z425, and it does not print the n3 suffix. This name is not File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // the MPC5744P core. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // Requirements: File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   IRS047 File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   SRS180 File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // References: File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   NXP: File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     Document: AN5234 File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     Revision: Rev. 2 File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     Date: May 2016 File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     Section: 2.3 MPC574xR cores File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     Page: 8 File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     PDF Page: 8 File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     Table 5. MPC5743R Core 0 is e200z425. Core C is e200z424. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     Core 1 is e200z425 and is not for application code after boot. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     The MPC5746R Reference Manual named in section 2 is not in File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //     e200_references/chips/. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // Applicability: File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   Chip: MPC5743R File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   Silicon: unavailable File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   Core: e200z425 in Table 5. Compiler spelling e200z425n3. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   Restrictions: The alias is one spelling. It does not select File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   the lockstep e200z424 or the MPC5744P e200z4251n3. Table 5 File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   does not print e200z425n3. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // Errata: File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   UNAVAILABLE. No MPC5743R mask-set errata file is in File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   e200_references/chips/. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // Reference Assessment: File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   SINGLE_PARTIAL File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // Verification: File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   clang/test/Driver/ppc-e200z425n3.c checks this alias. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   This commit did not run that test. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      // Functional Safety: File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
+      //   review is outstanding. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
       // Implements: IRS047
       // Implements: SRS180
       .Case("mpc5743r", "e200z425n3")
