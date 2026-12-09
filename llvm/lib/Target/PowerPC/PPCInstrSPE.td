@@ -1956,6 +1956,11 @@ def EVNOR          : EVXForm_1<536, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 def EVOR           : EVXForm_1<535, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evor $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
+// evorc is primary opcode 4 with extended opcode 0x21B in bits 21-31.
+// e200z759n3CRM Table 6-8 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-208
+// Reference Revision: Rev. 0, 10/2009
 def EVORC          : EVXForm_1<539, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evorc $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
