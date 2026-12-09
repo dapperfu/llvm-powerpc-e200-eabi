@@ -1523,7 +1523,11 @@ def E_SRWI_rec : XForm_10<31, 568, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
 //===----------------------------------------------------------------------===//
 
 let hasSideEffects = 0 in {
-// e_mcrf (VLEPEM ch. 3; Table B-3: 7C000020).
+// e_mcrf is the XL form 0x7C000020: primary opcode 31, extended opcode 16.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_MCRF : XLForm_3<31, 16, (outs crrc:$BF), (ins crrc:$BFA),
                       "e_mcrf $BF, $BFA", IIC_BrMCR>;
 
