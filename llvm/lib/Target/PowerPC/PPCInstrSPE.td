@@ -2173,6 +2173,11 @@ def EVSTWWOX       : EVXForm_1<828, (outs), (ins sperc:$RT, (memrr $RA, $RB):$ds
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVSUBFSSIAAW   : EVXForm_2<1219, (outs sperc:$RT), (ins sperc:$RA),
                                "evsubfssiaaw $RT, $RA", IIC_VecComplex, []>;
+// evsubfsmiaaw is primary opcode 4 with extended opcode 0x4CB in bits 21-31.
+// Bits 16-20 must be 0. e200z759n3CRM Table 6-10 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.3, Table 7-13, page 7-213
+// Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
 def EVSUBFSMIAAW   : EVXForm_2<1227, (outs sperc:$RT), (ins sperc:$RA),
                                "evsubfsmiaaw $RT, $RA", IIC_VecComplex, []>;
