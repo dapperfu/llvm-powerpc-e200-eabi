@@ -101,8 +101,12 @@ def : ProcessorModel<"e200z0", PPCE200Z0Model,
 def : ProcessorModel<"e200z0h", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
-// e200z1 Power Architecture Core RM, Rev. 0: Table 3-1, 3.6, 3.9.1. No
-// floating-point unit, so code is soft-float.
+// The e200z1: single issue, 32-bit Book E with the VLE APU, isel and msync.
+// Book E floating-point instructions trap (Table 3-1), so code is soft-float.
+// VLE pages are selected per page, so FeatureVLE stays off; -mvle sets it.
+// Reference Part Number: e200z1RM
+// Reference Location: Sections 1.1, 2.4.6.1, 3.1, 3.6, 3.9.1, pages 1-1 to 3-4
+// Reference Revision: Rev. 0, 09/2008
 def : ProcessorModel<"e200z1", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
