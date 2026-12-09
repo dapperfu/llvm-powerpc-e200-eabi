@@ -1013,6 +1013,11 @@ def EVFSNABS        : EVXForm_2<645, (outs sperc:$RT), (ins sperc:$RA),
 def EVFSNEG         : EVXForm_2<646, (outs sperc:$RT), (ins sperc:$RA),
                                "evfsneg $RT, $RA", IIC_VecGeneral,
                                []>;
+// evfssub is primary opcode 4 with extended opcode 0x281 in bits 21-31.
+// e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-114
+// Reference Revision: Rev. 0, 10/2009
 def EVFSSUB         : EVXForm_1<641, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfssub $RT, $RA, $RB", IIC_VecComplex,
                                []>;
