@@ -6805,6 +6805,38 @@ def EVMHOSSFANW    : EVXForm_1<1415, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 // Reference Location: Section 7.7.3, Table 7-13, page 7-211
 // Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
+// EVMHOSSIAAW is the SPE instruction evmhossiaaw.
+// SPEPEM Table B-1 lists extended opcode 1285 for evmhossiaaw.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 324
+//     evmhossiaaw extended opcode 1285
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evmhossiaaw.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 324 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVMHOSSIAAW    : EVXForm_1<1285, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhossiaaw $RT, $RA, $RB", IIC_VecComplex, []>;
 // evmhossianw is primary opcode 4 with extended opcode 0x585 in bits 21-31.
