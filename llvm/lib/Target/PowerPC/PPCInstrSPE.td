@@ -941,6 +941,38 @@ def EFDCTUI        : EFXForm_2a<756, (outs gprc:$RT), (ins sperc:$RB),
                                 "efdctui $RT, $RB", IIC_FPDGeneral,
                                 []>;
 
+// EFDCTUIDZ is the SPE instruction efdctuidz.
+// PDF p. 97 shows efdctuidz with the 11-bit extended opcode 746.
+// The definition uses that extended opcode. Operand fields are not fixed opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Instruction diagram
+//     PDF p. 97
+//     efdctuidz extended opcode 746
+//
+// Applicability:
+//   SPE instruction efdctuidz.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 97 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efdctuidz is primary opcode 4 with extended opcode 0x2EA in bits 21-31.
 // e200z4 reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision
 // and does not implement it.
