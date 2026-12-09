@@ -166,6 +166,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Engineering Note: No not-taken time is printed; the model uses 4 always. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
                                  [4, 1, 1]>,
+  // td and tdi class. It copies the tw row. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Engineering Note: td and tdi are 64-bit traps that Table 4-4 does not File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // list for this core. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntTrapD,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
                                  [4, 1, 1]>,
   // Table 4-3: branch 6/4/1. The common path is 1. MispredictPenalty is the
