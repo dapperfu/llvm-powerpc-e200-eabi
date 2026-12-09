@@ -221,13 +221,46 @@ def FeatureSPFP : SubtargetFeature<"spfp", "HasSPFP", "true",
                     "Enable only single-precision SPE embedded floating point "
                     "(no efd* instructions)",
                     [FeatureSPE]>;
-// The eight embedded floating-point multiply-add instructions efs[n]madd, File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 39 to 40
-// efs[n]msub and their evfs* vector forms. The e200z3 family has them. The File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 39 to 40
-// e200z6 with VLE has them per EB689, which is not a core manual. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 39 to 40
-// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 39 to 40
-// Reference Location: Section 1.3, Table 1-1, pages 1-7 to 1-8 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 39 to 40
-// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 39 to 40
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 39 to 40
+// This flag turns on the embedded floating-point multiply-add forms.
+// e200z3coreRM Table 1-1 lists efsmadd, evfsmadd, efsnmadd, and evfsnmadd.
+// Which other cores implement the same eight forms was not re-opened here.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+//   e200z3coreRM, Rev. 2, 06/2008
+//   Section 1.3, Table 1-1, printed p. 1-7
+//   PDF p. 39
+//   Embedded floating-point instructions are listed in Table 1-1
+//   e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+//   e200z3coreRM, Rev. 2, 06/2008
+//   Table 1-1 continued, printed p. 1-8
+//   PDF p. 40
+//   Single-precision multiply-add and negative multiply-add forms
+//
+// Applicability:
+//   Extension: embedded floating-point multiply-add
+//   Core: the opened table is the e200z3 family table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   PDF pages 39 and 40 were read.
+//   This header commit did not run llvm-lit.
+//   EB689 was not opened for this commit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureEFPMulAdd : SubtargetFeature<"efp-madd", "HasEFPMulAdd", "true",
                          "Enable the embedded floating-point multiply-add "
                          "instructions",
