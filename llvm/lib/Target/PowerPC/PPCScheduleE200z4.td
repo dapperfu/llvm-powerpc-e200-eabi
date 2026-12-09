@@ -457,6 +457,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_FPGeneral,     [InstrStage<1, [E200Z4_FPU]>],
                                  [2, 1, 1]>, // efs*: latency 2, throughput 1
+  // efsabs, efsmax, efsmin, conversions: 2-cycle latency, 1 per cycle. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 6.5.2, Table 6-14, page 6-112 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 6-14 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_FPSGeneral,    [InstrStage<1, [E200Z4_FPU]>],
                                  [2, 1, 1]>, // efs*: latency 2, throughput 1
   InstrItinData<IIC_FPDGeneral,    [InstrStage<1, [E200Z4_FPU]>],
