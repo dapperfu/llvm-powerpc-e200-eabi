@@ -1409,6 +1409,38 @@ def EFSCFD         : EFXForm_2a<719, (outs spe4rc:$RT), (ins sperc:$RB),
 def EFSCFSF        : EFXForm_2a<723, (outs spe4rc:$RT), (ins spe4rc:$RB),
                                 "efscfsf $RT, $RB", IIC_FPSGeneral, []>;
 
+// EFSCFSI is the SPE instruction efscfsi.
+// SPEPEM Table B-1 lists extended opcode 721 for efscfsi.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 320
+//     efscfsi extended opcode 721
+//
+// Applicability:
+//   SPE or embedded floating-point instruction efscfsi.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efscfsi is primary opcode 4 with extended opcode 0x2D1 in bits 21-31. Bits
 // 11-15 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the
 // same encoding.
