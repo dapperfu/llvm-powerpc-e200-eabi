@@ -1697,6 +1697,12 @@ def E_OR2IS : VLEForm_I16L<0x1A, (outs gprc:$RT),
                            (ins gprc:$RTi, vleu16imm16a:$IMM),
                            "e_or2is $RT, $IMM", IIC_IntSimple>,
               RegConstraint<"$RTi = $RT">;
+// e_lis is the I16L form 0x7000E000 with XO 0x1C in bits 16:20 and RD in bits
+// 6:10. UI bits 0:4 go in 11:15 and bits 5:15 in 21:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let isReMaterializable = 1, isAsCheapAsAMove = 1, isMoveImm = 1 in
 def E_LIS : VLEForm_I16L<0x1C, (outs gprc:$RT), (ins vleu16imm16a:$IMM),
                          "e_lis $RT, $IMM", IIC_IntSimple>;
