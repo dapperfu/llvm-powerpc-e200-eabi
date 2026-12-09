@@ -205,6 +205,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
+  // lbzu, lhzu, and lwzu: load data latency 3, throughput 1, aligned. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Engineering Note: The updated base register gets cycle 1; chapter 7 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // gives no separate time for it. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z6_LSU]>],
