@@ -211,6 +211,52 @@ void ppc::getPPCTargetFeatures(const Driver &D, const llvm::Triple &Triple,
   }
 }
 
+/// Double Reference: getPPCReadGOTPtrMode.
+/// Returns SecurePlt when -msecure-plt is given or the triple
+/// defaults to secure PLT, otherwise Bss. The caller turns
+/// SecurePlt into the +secure-plt feature.
+///
+/// Requirements:
+///   N/A - Driver implementation detail of the PPC32 PIC/PLT model.
+///   No reqs/ UID covers secure PLT.
+///
+/// References:
+///   NXP/Freescale:
+///     Power Architecture 32-bit ABI Supplement 1.0 Embedded,
+///     Rev 1.3, April 19, 2011 (Freescale Semiconductor and IBM).
+///     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+///     Preface, PDF p. 8, printed p. viii.
+///     Secure-PLT is an optional ABI software feature that may
+///     or may not be present in an implementation. The page does
+///     not define this driver option.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=8
+///   STMicroelectronics:
+///     RM0004, DocID13694 Rev 2, May 2015.
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 4.6.6.1.2, PDF p. 206, printed p. 206.
+///     Closest section: mfspr and se_mflr move from LR, used by
+///     PIC GOT-pointer sequences. The page does not define this
+///     unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=206
+///
+/// Applicability:
+///   Clang driver, 32-bit PowerPC ELF triples. Bare-metal e200
+///   EABI links do not use a PLT; the value only sets a feature.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   N/A
+///   ABI software option; neither manufacturer page defines it.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver unit.
+///   Review: Independent review not performed.
 ppc::ReadGOTPtrMode ppc::getPPCReadGOTPtrMode(const Driver &D, const llvm::Triple &Triple,
                                               const ArgList &Args) {
   if (Args.getLastArg(options::OPT_msecure_plt))
