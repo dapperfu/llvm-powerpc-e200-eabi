@@ -700,6 +700,47 @@ PPC_VLE_SHARED(X, 0x7C000584, 0xFC0007FF, "stwdcbx")
 
 // Thread management registers: Power ISA 2.07B Book III-E 3.7.2;
 // MPC5744P RM Figure 15-2.
+// Figure 15-2 is the supervisor DCR, TMR, and PMR model and
+// prints TMCFG0 as TMR 16. It does not print the mftmr or
+// mttmr encodings. Those encodings stay as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+//     Document: MPC5744P Reference Manual
+//     Revision: Rev. 6
+//     Date: 06/2016
+//     Section: Figure 15-2
+//     Page: 368
+//     PDF Page: 730
+//     The figure is the e200z4251n3 supervisor-mode DCR and
+//     PMR model. It prints TMCFG0 as TMR 16. The date was
+//     read on PDF page 1308 of this file.
+//
+// Applicability:
+//   Chip: MPC5744P
+//   Silicon: unavailable
+//   Core: e200z4251n3, as named on the figure
+//   Restrictions: The encodings stay as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The encodings were not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 PPC_VLE_SHARED(XFX, 0x7C0002DC, 0xFC0007FF, "mftmr")
 PPC_VLE_SHARED(XFX, 0x7C0003DC, 0xFC0007FF, "mttmr")
 
