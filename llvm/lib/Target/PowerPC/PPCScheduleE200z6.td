@@ -21,34 +21,34 @@
 
 // Chapter 7: one integer pipe, one load/store pipe, one branch, and the SPE
 // and embedded floating-point pipes. IssueWidth below is 1.
-// The integer unit runs add, logical, compare, shift, rotate, multiply, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
-// and divide instructions. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
-// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
-// Reference Location: Section 7.1, page 7-2; Section 7.2.3.1, page 7-10 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
-// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
+// The integer unit runs add, logical, compare, shift, rotate, multiply, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// and divide instructions. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Location: Section 7.1, page 7-2; Section 7.2.3.1, page 7-10 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
 def E200Z6_EU  : FuncUnit;
-// The load/store unit runs loads, stores, SPE vector loads and stores, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// and the cache and TLB instructions. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// Reference Location: Section 7.1, page 7-2; Section 7.2.3.4, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// The load/store unit runs loads, stores, SPE vector loads and stores, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// and the cache and TLB instructions. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Location: Section 7.1, page 7-2; Section 7.2.3.4, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
 def E200Z6_LSU : FuncUnit;
-// The branch unit resolves branch predictions and updates LR and CTR. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// Reference Location: Section 7.1, page 7-2; Section 7.2.3.5, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// The branch unit resolves branch predictions and updates LR and CTR. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Location: Section 7.1, page 7-2; Section 7.2.3.5, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
 def E200Z6_BU  : FuncUnit;
-// One unit stands for the embedded scalar and vector floating-point units. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
-// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
-// Reference Location: Section 7.1, Figure 7-1, pages 7-1 and 7-2 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
-// Engineering Note: The manual shows two units; this model merges them File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
-// into one. Issue is one instruction per cycle either way. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
+// One unit stands for the embedded scalar and vector floating-point units. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Location: Section 7.1, Figure 7-1, pages 7-1 and 7-2 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Engineering Note: The manual shows two units; this model merges them File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// into one. Issue is one instruction per cycle either way. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
 def E200Z6_FPU : FuncUnit;
-// The SPE unit runs the 64-bit SIMD integer instructions; SPE loads and File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// stores go to the load/store unit. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// Reference Location: Section 7.1, page 7-2; Section 7.2.3.2, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
-// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// The SPE unit runs the 64-bit SIMD integer instructions; SPE loads and File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// stores go to the load/store unit. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Location: Section 7.1, page 7-2; Section 7.2.3.2, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
 def E200Z6_SPE : FuncUnit;
 
 // Table 7-1 (Book E), tables 7-2 through 7-6 (SPE and embedded floating
@@ -58,151 +58,151 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   [E200Z6_EU, E200Z6_LSU, E200Z6_BU, E200Z6_FPU, E200Z6_SPE], [], [
   // Table 7-1: integer arithmetic, logical, shift, rotate, compare, and CR
   // logical are latency 1, throughput 1.
-  // add, and, or, neg, extsb, and the other simple integer ops: latency 1, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-33 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // add, and, or, neg, extsb, and the other simple integer ops: latency 1, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-33 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntSimple,     [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
-  // addc, adde, andi., cntlzw, rlwinm, slw, srw, and similar ops: latency 1, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // Reference Location: Table 7-1, page 7-23; Table 7-7, pages 7-33 to 7-36 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // addc, adde, andi., cntlzw, rlwinm, slw, srw, and similar ops: latency 1, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, pages 7-33 to 7-36 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntGeneral,    [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
-  // cmp, cmpi, cmpl, and cmpli: latency 1, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261
-  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-33 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261
+  // cmp, cmpi, cmpl, and cmpli: latency 1, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-33 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntCompare,    [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
-  // rlwimi: latency 1, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263
-  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-35 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263
+  // rlwimi: latency 1, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-35 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntRotate,     [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
-  // sraw and srawi: latency 1, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263
-  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-35 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 263
+  // sraw and srawi: latency 1, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-35 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
-  // isel: latency 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 262
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 262
-  // Reference Location: Section 7.7, Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 262
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 262
+  // isel: latency 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1, 1]>,
-  // crand, cror, crxor, and the other CR logical ops: latency 1, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261
-  // throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261
-  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-33 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261
+  // crand, cror, crxor, and the other CR logical ops: latency 1, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-33 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
-  // mcrf: latency 1, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // mcrf: latency 1, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
-  // mcrxr, mtcrf, and mtocrf: latency 1, the mtcr value of Table 7-1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // FIXME: Table 7-7 gives mtcrf latency 2, so the two tables disagree. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // mcrxr, mtcrf, and mtocrf: latency 1, the mtcr value of Table 7-1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // FIXME: Table 7-7 gives mtcrf latency 2, so the two tables disagree. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
   // Table 7-1: integer multiply latency 3, throughput 1.
-  // mulhw and mullw: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
-  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
+  // mulhw and mullw: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntMulHW,      [InstrStage<1, [E200Z6_EU]>],
                                  [3, 1, 1]>,
-  // mulhwu: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
-  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
+  // mulhwu: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntMulHWU,     [InstrStage<1, [E200Z6_EU]>],
                                  [3, 1, 1]>,
-  // mulli: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
-  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
+  // mulli: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntMulLI,      [InstrStage<1, [E200Z6_EU]>],
                                  [3, 1, 1]>,
-  // No e200z6 instruction uses this doubleword multiply class. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // Reference Location: Section 7.7, Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // Engineering Note: Table 7-1 and Table 7-7 list no doubleword multiply; File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
-  // the entry copies the word multiply latency of 3. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // No e200z6 instruction uses this doubleword multiply class. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Engineering Note: Table 7-1 and Table 7-7 list no doubleword multiply; File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // the entry copies the word multiply latency of 3. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntMulHD,      [InstrStage<1, [E200Z6_EU]>],
                                  [3, 1, 1]>,
   // Table 7-1 and table 7-7: integer divide 6-16, blocking. The high end
   // is the stage length.
-  // divw and divwu take 6 to 16 cycles and block the integer unit. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
-  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
-  // Engineering Note: One itinerary holds one value, so the stage uses the File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
-  // 16-cycle worst case. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 261
+  // divw and divwu take 6 to 16 cycles and block the integer unit. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Engineering Note: One itinerary holds one value, so the stage uses the File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // 16-cycle worst case. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
   InstrItinData<IIC_IntDivW,       [InstrStage<16, [E200Z6_EU]>],
                                  [16, 1, 1]>,
-  // No e200z6 instruction uses this doubleword divide class. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
-  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
-  // Engineering Note: Chapter 7 lists no doubleword divide; the entry copies File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
-  // the 16-cycle word divide worst case. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251
+  // No e200z6 instruction uses this doubleword divide class. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Location: Section 7.2.3.1, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Engineering Note: Chapter 7 lists no doubleword divide; the entry copies File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // the 16-cycle word divide worst case. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
   InstrItinData<IIC_IntDivD,       [InstrStage<16, [E200Z6_EU]>],
                                  [16, 1, 1]>,
   // Table 7-1: tw/twi latency 4 when the trap is taken.
-  // tw and twi: latency 4 when the trap is taken. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
-  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-36 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
-  // Engineering Note: No time is given for a trap not taken, and Table 7-1 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
-  // gives no throughput, so the stage also uses 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
+  // tw and twi: latency 4 when the trap is taken. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-36 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Engineering Note: No time is given for a trap not taken, and Table 7-1 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // gives no throughput, so the stage also uses 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z6_EU]>],
                                  [4, 1, 1]>,
-  // No e200z6 instruction uses this doubleword trap class. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
-  // Reference Location: Section 7.7, Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
-  // Engineering Note: td and tdi are not listed; the entry copies the tw File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
-  // trap-taken latency of 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251
+  // No e200z6 instruction uses this doubleword trap class. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Engineering Note: td and tdi are not listed; the entry copies the tw File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // trap-taken latency of 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_IntTrapD,      [InstrStage<4, [E200Z6_EU]>],
                                  [4, 1, 1]>,
   // Table 7-1: branch latency 3, and the branch lookahead makes the common
   // path 1. MispredictPenalty carries the 3.
-  // Branches take 3 cycles, or 1 when the BTB fetches the target early. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
-  // This entry uses 1; MispredictPenalty carries the 3. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
-  // Reference Location: Table 7-1, page 7-23; Section 7.3.3, page 7-13 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
-  // Engineering Note: Correctly predicted taken branches are the common case File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
-  // in loops, which the BTB targets. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
-  // FIXME: rfci, rfdi, and sc also use this class; Table 7-7 gives them 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 241, 251, 261, 263
+  // Branches take 3 cycles, or 1 when the BTB fetches the target early. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // This entry uses 1; MispredictPenalty carries the 3. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Location: Table 7-1, page 7-23; Section 7.3.3, page 7-13 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Engineering Note: Correctly predicted taken branches are the common case File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // in loops, which the BTB targets. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // FIXME: rfci, rfdi, and sc also use this class; Table 7-7 gives them 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z6_BU]>],
                                  [1, 1]>,
   // Table 7-1: loads and stores (other than multiple) latency 3, throughput 1.
-  // lbz, lhz, lwz and the indexed and byte-reversed forms, and SPE vector File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
-  // loads: latency 3, throughput 1 for aligned operands. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
-  // Reference Location: Section 7.2.3.4; Tables 7-1 and 7-3, pages 7-11 to 7-27 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
-  // FIXME: mbar also uses this class; Table 7-7 gives it 1 plus sync time. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
+  // lbz, lhz, lwz and the indexed and byte-reversed forms, and SPE vector File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // loads: latency 3, throughput 1 for aligned operands. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Location: Section 7.2.3.4; Tables 7-1 and 7-3, pages 7-11 to 7-27 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // FIXME: mbar also uses this class; Table 7-7 gives it 1 plus sync time. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
-  // lha and lhax: latency 3, throughput 1 for aligned operands. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 262
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 262
-  // Reference Location: Section 7.2.3.4, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 262
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 262
+  // lha and lhax: latency 3, throughput 1 for aligned operands. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Location: Section 7.2.3.4, page 7-11; Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
-  // lwarx: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // Reference Location: Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
-  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // lwarx: latency 3, throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
   // lbzu, lhzu, and lwzu: load data latency 3, throughput 1, aligned. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
@@ -219,6 +219,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // gives no separate time for it. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1, 1]>,
+  // lhau: load data latency 3, throughput 1, aligned. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // Engineering Note: The updated base register gets cycle 1; chapter 7 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
+  // gives no separate time for it. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230 to 231, 251, 262
   InstrItinData<IIC_LdStLHAU,      [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStLHAUX,     [InstrStage<1, [E200Z6_LSU]>],
