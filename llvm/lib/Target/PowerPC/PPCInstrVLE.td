@@ -3345,6 +3345,38 @@ def SE_DNH : VLEForm_C<0x000F, "se_dnh", IIC_BrB>;
 // CR0. With LK = 1, CIA + 2 is placed into the LR (VLEPEM 2.1.2).
 let isBranch = 1, isTerminator = 1, hasSideEffects = 0 in {
 let isBarrier = 1 in
+// SE_B is the VLE instruction se_b.
+// VLEPEM lists it as BD8_b with opcode column 0xE800.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 133
+//     se_b 0xE800
+//
+// Applicability:
+//   VLE short form BD8_b. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 133 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_B : VLEForm_BD8_b<0, (outs), (ins vlebrtarget8:$BD8), "se_b $BD8">;
 def SE_BC : VLEForm_BD8_bc<(outs),
                            (ins u1imm:$BO16, vlecr0bitrc:$BI16,
