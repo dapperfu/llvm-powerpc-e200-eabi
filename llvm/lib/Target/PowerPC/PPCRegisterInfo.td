@@ -4378,6 +4378,37 @@ def vlegprc : RegisterOperand<VLEGPRC> {
   let ParserMatchClass = PPCRegVLEGPRCAsmOperand;
   let EncoderMethod = "getVLEGPREncoding";
 }
+// This assembler class accepts a VLE condition-register field. VLEPEM limits those fields to CR0 through CR3. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// Requirements: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   N/A - Assembler matcher for VLECRRC. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// References: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   NXP/Freescale: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//     VLE Programming Environments Manual, Rev. 0, 07/2007. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//     PDF p. 25, printed p. 2-5, section 2.3.1.1. Branch and some compare instructions are limited to CR0 through CR3. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   STMicroelectronics: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//     N/A. No RM0004 sentence for this limit was read in this pass. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//     No ST PDF path is cited. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// Applicability: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   Assembler matcher for VLE CR fields. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// Errata: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   NOT_ASSESSED File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// Reference Assessment: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   SINGLE_NXP File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// Verification: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   This commit ran the comment-only check and did not run llvm-lit. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// Functional Safety: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+//   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
 def PPCRegVLECRRCAsmOperand : AsmOperandClass {
   let Name = "RegVLECRRC"; let PredicateMethod = "isVLECCRegNumber";
 }
