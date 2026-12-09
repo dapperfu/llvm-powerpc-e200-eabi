@@ -43,6 +43,39 @@ static const CPUInfo *getCPUInfoByName(StringRef CPU) {
 }
 
 // Implements: IRS002
+// This function rewrites a few device and family spellings to one exact CPU name.
+// AN4802 Table 3 prints distinct cores such as e200z420n3, e200z4201n3, and e200z4204n3.
+// Each case comment below is not re-opened by this function header.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Table 3, p. 4
+//     PDF p. 4
+//     Distinct e200z420 spellings
+//
+// Applicability:
+//   Parser aliases. Classic PowerPC cases in this function are outside the e200 pass.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   AN4802 page 4 was read. Individual alias pages were not re-opened here.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Alias traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 StringRef normalizeCPUName(StringRef CPUName) {
   // Clang/LLVM does not actually support code generation
   // for the 405 CPU. However, there are uses of this CPU ID
