@@ -29478,6 +29478,39 @@ def EVXTRB : SPE2Form_RT_RA_I16_18_I31_19_20<0x1000024A,
 def EVXTRD : SPE2Form_RT_RA_RB_I29_31<0x10000258,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB, u3imm_nz:$I29_31),
     "evxtrd $RT, $RA, $RB, $I29_31", IIC_VecGeneral>;
+// EVXTRH is the SPE2 mnemonic evxtrh.
+// SPE2PIM Rev. 1.0-2 describes the programming interface.
+// PDF p. 27 names instruction fields. It is not an opcode map, so this encoding stays unverified.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
+//     SPE2PIM, Rev. 1.0-2, 08/2013
+//     Section 3.4 Instruction fields
+//     PDF p. 27
+//     Field names, not opcode bits
+//
+// Applicability:
+//   SPE2 instruction evxtrh. Core availability was not re-opened for this mnemonic.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   SPE2PIM was scanned for the word opcode. The hits are field and RTL text.
+//   The bits in this definition were not compared to a published pattern. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding gap.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-957
 def EVXTRH : SPE2Form_RT_RA_I17_18_I19_20<0x1000024F,
     (outs sperc:$RT), (ins sperc:$RA, u2imm:$I19_20, u2imm:$I17_18),
