@@ -367,6 +367,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPGeneral,     [InstrStage<1, [E200Z710_FPU]>],
                                  [4, 1, 1]>,
+  // EFPU single-precision operations use latency 4, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPSGeneral,    [InstrStage<1, [E200Z710_FPU]>],
                                  [4, 1, 1]>,
   InstrItinData<IIC_FPDGeneral,    [InstrStage<1, [E200Z710_FPU]>],
