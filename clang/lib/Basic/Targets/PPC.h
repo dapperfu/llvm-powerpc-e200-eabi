@@ -9,69 +9,69 @@
 // This file declares PPC TargetInfo objects.
 //
 //===----------------------------------------------------------------------===//
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// PPC.h declares the Clang front-end description of PowerPC targets. For File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// e200 it adds the ArchDefineE200 flag and the e200 processor list, the File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// HasVLE, HasLSP, HasSPE2 and HasOnlyScalarEFP feature flags, the mapping of File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// the e200z760 spelling in setCPU, and the powerpc*-*-eabi type choices of File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// PPC32TargetInfo (IsEABI and the integer-type-by-width overrides). File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Requirements: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   SRS103: The front end SHALL use the type sizes, alignments, signedness and File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   floating-point formats of the IRS binary interface, and the predefined File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   limit macros and the freestanding headers SHALL agree with them. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   SRS104: The front end SHALL predefine the target identification macros of File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   the IRS and SHALL NOT predefine a macro that identifies a feature the File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   processor does not have. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   SRS213 and IRS057: e200z760 and e200z760n3 select one processor model. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   SRS232: the e200z710n3 processor model. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Each is carried on its declaration below. HasLSP, HasSPE2, File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   HasOnlyScalarEFP and several e200 names have no naming requirement File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   (SRS212/SSS040 deviations in reqs/trace/file_register.tsv). File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   N/A - the rest of the file is upstream LLVM for other PowerPC targets. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// References: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   NXP/Freescale: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     Power Architecture 32-bit ABI Supplement 1.0 - Embedded, 1.3, File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     April 19, 2011; Freescale Semiconductor and IBM. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     Section 6.1.3, PDF p. 103, printed p. 95. ptrdiff_t is int, size_t File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     unsigned int, wchar_t long. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=103 File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     Section 6.1.3, PDF p. 104, printed p. 96. wint_t is unsigned int; File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     int32_t and int_least32_t are long; int_fast8_t to int_fast32_t are File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     int; intptr_t is int; the unsigned ones follow. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=104 File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   STMicroelectronics: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     RM0004, DocID13694 Rev 2, May 2015. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     Sections 4.1.1 and 4.1.2, PDF p. 134, printed p. 134. Memory operands File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     are bytes, half words, words and double words, aligned to their File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     length. The page does not define C types, predefined macros or File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     processor names. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/e200_references/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=134 File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Neither manufacturer defines the ArchDefine flags, setCPU or the File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   e200z760 spelling; those are Clang design. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Applicability: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Clang front end, PowerPC targets. The type choices apply only to File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   powerpc*-unknown-eabi and powerpc*-unknown-eabihf. No core or silicon File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   revision is checked here. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Errata: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   N/A File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Reference Assessment: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   IMPLEMENTATION_DERIVED File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Verification: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   This commit ran the comment-only check and did not run llvm-lit. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   clang/test/Preprocessor/ppc-eabi-types.c verifies SRS103. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Functional Safety: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Evidence: Configuration management of the PowerPC target description. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Review: Independent review not performed. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 103, 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
+//
+// PPC.h declares the Clang front-end description of PowerPC targets. For
+// e200 it adds the ArchDefineE200 flag and the e200 processor list, the
+// HasVLE, HasLSP, HasSPE2 and HasOnlyScalarEFP feature flags, the mapping of
+// the e200z760 spelling in setCPU, and the powerpc*-*-eabi type choices of
+// PPC32TargetInfo (IsEABI and the integer-type-by-width overrides).
+//
+// Requirements:
+//   SRS103: The front end SHALL use the type sizes, alignments, signedness and
+//   floating-point formats of the IRS binary interface, and the predefined
+//   limit macros and the freestanding headers SHALL agree with them.
+//   SRS104: The front end SHALL predefine the target identification macros of
+//   the IRS and SHALL NOT predefine a macro that identifies a feature the
+//   processor does not have.
+//   SRS213 and IRS057: e200z760 and e200z760n3 select one processor model.
+//   SRS232: the e200z710n3 processor model.
+//   Each is carried on its declaration below. HasLSP, HasSPE2,
+//   HasOnlyScalarEFP and several e200 names have no naming requirement
+//   (SRS212/SSS040 deviations in reqs/trace/file_register.tsv).
+//   N/A - the rest of the file is upstream LLVM for other PowerPC targets.
+//
+// References:
+//   NXP/Freescale:
+//     Power Architecture 32-bit ABI Supplement 1.0 - Embedded, 1.3,
+//     April 19, 2011; Freescale Semiconductor and IBM.
+//     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+//     Section 6.1.3, PDF p. 103, printed p. 95. ptrdiff_t is int, size_t
+//     unsigned int, wchar_t long.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=103
+//     Section 6.1.3, PDF p. 104, printed p. 96. wint_t is unsigned int;
+//     int32_t and int_least32_t are long; int_fast8_t to int_fast32_t are
+//     int; intptr_t is int; the unsigned ones follow.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=104
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015.
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     Sections 4.1.1 and 4.1.2, PDF p. 134, printed p. 134. Memory operands
+//     are bytes, half words, words and double words, aligned to their
+//     length. The page does not define C types, predefined macros or
+//     processor names.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=134
+//   Neither manufacturer defines the ArchDefine flags, setCPU or the
+//   e200z760 spelling; those are Clang design.
+//
+// Applicability:
+//   Clang front end, PowerPC targets. The type choices apply only to
+//   powerpc*-unknown-eabi and powerpc*-unknown-eabihf. No core or silicon
+//   revision is checked here.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//   clang/test/Preprocessor/ppc-eabi-types.c verifies SRS103.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of the PowerPC target description.
+//   Review: Independent review not performed.
 
 #ifndef LLVM_CLANG_LIB_BASIC_TARGETS_PPC_H
 #define LLVM_CLANG_LIB_BASIC_TARGETS_PPC_H
