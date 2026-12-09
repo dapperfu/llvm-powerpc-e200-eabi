@@ -417,39 +417,67 @@ def : ProcessorModel<"e200z448n3", PPCE200Z448Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext, FeatureGPR64File]>;
-// AN4802 Table 3 lists the e200z4251n3 as Book E No, dual issue, 32x32, with LSP and scalar floating point.
-// AN4802 is an application note. A core reference manual was not opened for this model.
-// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+// The e200z4251n3 model sets FeatureBookE and FeatureVLE.
+// MPC5744PRM section 14.2 says Main Core_0 uses an e200z4251n3 and
+// that the fixed-length instruction set is not directly supported,
+// and section 14.3 lists EFPU2 and LSP. AN4802 Table 3 prints Book
+// E as No for this core, and neither page names a silicon mask.
 //
 // Requirements:
-//   MISSING - Derived architectural requirement
-//   requires formal allocation.
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
 // References:
-//   Freescale:
-//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-//     AN4802, Rev 0, 10/2013
-//     Section 2.1, Table 3
-//     PDF p. 4
-//     Book E, issue width, register width, signal processing, and floating point
+//   NXP:
+//     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+//     Document: MPC5744PRM
+//     Revision: Rev. 6, 06/2016, inside the Rev. 6.1, 10/2017 set
+//     Date: 06/2016 on the cited pages; set date 10/2017
+//     Section: 14.2 Overview of e200z4251n3 and e200z424 cores;
+//     14.3 Features
+//     Page: 355, 356
+//     PDF Page: 717, 718
+//     Main Core_0 uses an e200z4251n3. The cores are dual-issue
+//     32-bit Power VLE designs, and the base fixed-length
+//     instruction set is not directly supported. Section 14.3
+//     lists EFPU2 and LSP. These pages do not name a silicon
+//     revision. The cited pages name NXP as the publisher.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: Table 3
+//     Page: 4
+//     PDF Page: 4
+//     The MPC5744P revision 2.0 Core 0 row lists e200z4251n3 with
+//     Book E No, dual issue, 32x32, LSP, and scalar floating point.
+//     Revision 2.0 in the table is not a silicon mask. The page
+//     names Freescale as the publisher. This is a core note beside
+//     MPC5744PRM.
 //
 // Applicability:
-//   Core: e200z4251n3. A family name is not this model.
+//   Chip: MPC5744P
+//   Silicon: unavailable
+//   Core: e200z4251n3
+//   Restrictions: The model line is unchanged. It sets
+//   FeatureBookE. The chip page says the fixed-length set is not
+//   directly supported, and AN4802 prints Book E as No.
 //
 // Errata:
-//   NOT_ASSESSED
+//   UNAVAILABLE. No MPC5744P mask-set errata file was opened for
+//   this comment.
 //
 // Reference Assessment:
-//   SINGLE_PARTIAL
+//   IMPLEMENTATION_MISMATCH
 //
 // Verification:
-//   SRD-009 records the Book E column.
-//   This header commit did not run llvm-lit.
+//   The model line is unchanged. This commit did not run a test.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Processor-model traceability.
-//   Review: AI-assisted reference check only. Independent review outstanding.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
