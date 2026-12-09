@@ -9,58 +9,58 @@
 // This file provides defines to build up the PPC target parser's logic.
 //
 //===----------------------------------------------------------------------===//
-// File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// PPCTargetParser.def lists the processor names the target parser accepts File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// (PPC_CPU) and the __builtin_cpu_is / __builtin_cpu_supports data for Linux File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// (PPC_LNX_FEATURE, AT_HWCAP/AT_HWCAP2 bits) and AIX (PPC_AIX_FEATURE, File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// PPC_AIX_CLONES_*, PPC_SYSTEMCONFIG_TYPE). Every e200 row uses File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// BUILTIN_PPC_UNSUPPORTED on both operating systems: the e200 name selects a File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// processor model, and no runtime CPU test is generated for it. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   SRS004: The software SHALL define a processor model for the e200z4251n3 core. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   SRS180, SRS203, SRS204, SRS213, SRS214, SRS232, SRS233, SRS237, SRS238, File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   IRS047, IRS053, IRS057, IRS058: carried on the PPC_CPU rows below. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   MISSING - no requirement admits e200z0, e200z0h, e200z1, e200z3, File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   e200z446n3, e200z448n3, e200z4256n3, e200z4201n3, e200z7260n3, e200z6 or File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   e200z6vle. SRS212 conflicts; see DRD-PPCTARGETPARSER-DEF-001. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   N/A - the Linux and AIX feature tables are upstream LLVM data. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// References: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   NXP/Freescale: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     EREF 2.0, Rev. 0, 09/2011, document EREF_RM. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     Section 3.6.7, PDF p. 105-106, printed p. 3-49 to 3-50. The PVR File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     (MANID, TYPE, VERSION, Revision) identifies the core; the SVR File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     identifies the device. The page does not define -mcpu names or File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     AT_HWCAP bits. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/e200_references/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=105 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   STMicroelectronics: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     RM0004, DocID13694 Rev 2, May 2015. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     Section 3.7.4, PDF p. 76, printed p. 76. The PVR Version (bits 32-47) File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     and Revision (bits 48-63) identify the processor. The page does not File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     define -mcpu names or AT_HWCAP bits. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/e200_references/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=76 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 filename. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// Applicability: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   Clang driver and LLVM target parser, all PowerPC targets. The e200 rows File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   name cores; no silicon revision or PVR value is checked. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// Errata: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   N/A File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// Reference Assessment: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   IMPLEMENTATION_DERIVED File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// Verification: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   This commit ran the comment-only check and did not run llvm-lit. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-// Functional Safety: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   Evidence: Configuration management of the processor-name table. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
-//   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 105; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 76
+//
+// PPCTargetParser.def lists the processor names the target parser accepts
+// (PPC_CPU) and the __builtin_cpu_is / __builtin_cpu_supports data for Linux
+// (PPC_LNX_FEATURE, AT_HWCAP/AT_HWCAP2 bits) and AIX (PPC_AIX_FEATURE,
+// PPC_AIX_CLONES_*, PPC_SYSTEMCONFIG_TYPE). Every e200 row uses
+// BUILTIN_PPC_UNSUPPORTED on both operating systems: the e200 name selects a
+// processor model, and no runtime CPU test is generated for it.
+//
+// Requirements:
+//   SRS004: The software SHALL define a processor model for the e200z4251n3 core.
+//   SRS180, SRS203, SRS204, SRS213, SRS214, SRS232, SRS233, SRS237, SRS238,
+//   IRS047, IRS053, IRS057, IRS058: carried on the PPC_CPU rows below.
+//   MISSING - no requirement admits e200z0, e200z0h, e200z1, e200z3,
+//   e200z446n3, e200z448n3, e200z4256n3, e200z4201n3, e200z7260n3, e200z6 or
+//   e200z6vle. SRS212 conflicts; see DRD-PPCTARGETPARSER-DEF-001.
+//   N/A - the Linux and AIX feature tables are upstream LLVM data.
+//
+// References:
+//   NXP/Freescale:
+//     EREF 2.0, Rev. 0, 09/2011, document EREF_RM.
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     Section 3.6.7, PDF p. 105-106, printed p. 3-49 to 3-50. The PVR
+//     (MANID, TYPE, VERSION, Revision) identifies the core; the SVR
+//     identifies the device. The page does not define -mcpu names or
+//     AT_HWCAP bits.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=105
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015.
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     Section 3.7.4, PDF p. 76, printed p. 76. The PVR Version (bits 32-47)
+//     and Revision (bits 48-63) identify the processor. The page does not
+//     define -mcpu names or AT_HWCAP bits.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=76
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 filename.
+//
+// Applicability:
+//   Clang driver and LLVM target parser, all PowerPC targets. The e200 rows
+//   name cores; no silicon revision or PVR value is checked.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of the processor-name table.
+//   Review: Independent review not performed.
 
 // NOTE: NO INCLUDE GUARD DESIRED!
 
