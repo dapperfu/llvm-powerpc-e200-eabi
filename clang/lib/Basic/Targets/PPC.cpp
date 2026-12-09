@@ -714,7 +714,56 @@ e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
                          const std::vector<std::string> &FeaturesVec) {
   StringRef Canon = llvm::PPC::normalizeCPUName(CPU);
   // e200z446n3 and e200z448n3 execute Book E and, with -mvle, VLE.
-  // The MPC5744P, MPC5743R, SPC58NH92, and e200z0 cores are VLE only.
+  // The VLEOnly list classifies e200z425n3, the MPC5743R main core,
+  // as a core that cannot disable VLE. MPC5746RRM section 7.1 says
+  // Main Core_0 and Main Core_1 are e200z425n3, and section 8.1 says
+  // that core implements VLE, with EFPU2 and an LSP APU. Those pages
+  // do not say the fixed-length PowerISA 2.06 set is unsupported, and
+  // they do not name a silicon revision.
+  //
+  // Requirements:
+  //   SRS182, IRS048.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5746RRM.pdf
+  //     Document: MPC5746RRM
+  //     Revision: Rev. 6, 03/2016, inside the Rev. 6.2, 06/2017 set
+  //     Date: 03/2016 on the cited pages; set date 06/2017
+  //     Section: 7.1 Introduction; 8.1 Overview of the e200z425n3 core
+  //     Page: 149, 157
+  //     PDF Page: 746, 754
+  //     Section 7.1 says both main cores use an e200z425n3 and Checker
+  //     Core_0s is an e200z424 in lockstep with Main Core_0. Section
+  //     8.1 prints e200z425n3 with VLE, EFPU2, and an LSP APU. These
+  //     pages do not name a silicon revision. The Rev. 6 pages name
+  //     Freescale as the publisher. The set cover names NXP.
+  //
+  // Applicability:
+  //   Chip: MPC5743R
+  //   Silicon: unavailable
+  //   Core: e200z425n3
+  //   Restrictions: The VLEOnly comparisons are unchanged. The same
+  //   list also names e200z4251n3, e200z4256n3, e200z0, e200z0h,
+  //   e200z4201n3, and e200z7260n3. Those names are not this citation.
+  //
+  // Errata:
+  //   UNAVAILABLE. No MPC5743R or MPC5746R mask-set errata file is
+  //   in e200_references/chips/.
+  //
+  // Reference Assessment:
+  //   SINGLE_PARTIAL
+  //
+  // Verification:
+  //   clang/test/Driver/ppc-e200z425n3.c checks that -mno-vle is
+  //   rejected for -mcpu=e200z425n3. This commit did not run that
+  //   test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   bool VLEOptional = Canon == "e200z446n3" || Canon == "e200z448n3" ||
                      Canon == "e200z4d";
   bool VLEOnly = Canon == "e200z4251n3" || Canon == "e200z425n3" ||
