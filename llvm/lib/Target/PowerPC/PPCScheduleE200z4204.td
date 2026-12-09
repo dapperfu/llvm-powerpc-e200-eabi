@@ -85,10 +85,58 @@
 //===----------------------------------------------------------------------===//
 
 def PPCE200Z4204Model : SchedMachineModel {
-  // Two instructions can issue per cycle.
-  // Reference Part Number: AN4802
-  // Reference Location: Section 2.1, Table 3, page 4
-  // Reference Revision: Rev 0, 10/2013
+  // IssueWidth is 2. Section 58.1 says the z4204n3 core is
+  // dual-issue. AN4802 prints the MPC5748G row as
+  // e200z4204n3 and Dual.
+  //
+  // Requirements:
+  //   MISSING - Derived device-specific requirement requires formal
+  //   allocation.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+  //     Document: MPC5748G Reference Manual
+  //     Revision: Rev. 7.1
+  //     Date: 01/2019
+  //     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+  //     Page: 2867
+  //     PDF Page: 2867
+  //     The z4204n3 core is a dual-issue core. This device
+  //     uses two of those cores.
+  //     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  //     Document: AN4802
+  //     Revision: Rev 0
+  //     Date: 10/2013
+  //     Section: Table 3
+  //     Page: 4
+  //     PDF Page: 4
+  //     The MPC5748G revision 1.0 row lists e200z4204n3 and
+  //     Dual. The footer names Freescale Semiconductor.
+  //     The 1.0 value is that table column, not a silicon mask.
+  //
+  // Applicability:
+  //   Chip: MPC5748G
+  //   Silicon: unavailable
+  //   Core: e200z4204n3
+  //   Restrictions: IssueWidth stays 2.
+  //
+  // Errata:
+  //   UNAVAILABLE. No mask-set errata file was opened.
+  //
+  // Reference Assessment:
+  //   SINGLE_VERIFIED
+  //
+  // Verification:
+  //   IssueWidth was not changed. This commit did not run a
+  //   test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
+  //
   let IssueWidth = 2;
   let CompleteModel = 0;
 }
