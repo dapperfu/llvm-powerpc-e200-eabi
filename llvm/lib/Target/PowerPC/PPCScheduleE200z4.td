@@ -315,6 +315,8 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_LdStLMW,       [InstrStage<16, [E200Z4_LSU]>],
                                  [17, 1, 1]>, // 2 + n/2, at most 32 words
+  // dcbf, dcbst, dcbt and other data cache ops: 1 cycle.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z4_LSU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_LdStDCBI,      [InstrStage<1, [E200Z4_LSU]>],
