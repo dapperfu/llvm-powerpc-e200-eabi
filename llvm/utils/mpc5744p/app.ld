@@ -345,6 +345,48 @@ MEMORY
      *   Review: AI-assisted reference check only. Independent human
      *   review is outstanding.
      */
+    /* m_text LENGTH is 0x200000, which is 2048 KB. Table 2-6
+     * prints that as the used size of large flash. The allocated
+     * size on the same row is 16 MB. The length was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+     *     Document: MPC5744P Reference Manual Addendum
+     *     Revision: Rev. 2
+     *     Date: 10/2017
+     *     Section: 2.3.1 Table 2-6 Overview memory map
+     *     Page: 77
+     *     PDF Page: 78
+     *     Large flash at 0x01000000 through 0x01FFFFFF has
+     *     allocated size 16 MB and used size 2048 KB.
+     *
+     * Applicability:
+     *   Chip: MPC5744P
+     *   Silicon: unavailable
+     *   Core: e200z4251n3 is the application core named above.
+     *   Restrictions: The length stays 0x200000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_VERIFIED
+     *
+     * Verification:
+     *   The length was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     m_text : ORIGIN = 0x01000000, LENGTH = 0x200000
     m_data : ORIGIN = 0x40000000, LENGTH = 0x60000
 }
