@@ -1214,6 +1214,59 @@ static bool ppcUserFeaturesCheck(DiagnosticsEngine &Diags,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+///
+/// Double Reference: For the VLE-only and VLE-optional e200z4 and e200z0
+/// models, rejects a 64-bit triple, an option that enables a hardware feature
+/// the model does not imply (longcall, secure-plt and hard-float stay allowed),
+/// and -mno-vle for a VLE-only model.
+///
+/// Requirements:
+///   SRS007, SRS107, SRS182 and IRS048 are already linked above this function.
+///   This header adds no link.
+///
+/// References:
+///   NXP/Freescale:
+///     MPC5744PRM, MPC5744P Reference Manual, Rev. 6, 06/2016 on the page
+///     footer; the manifest records 6.1, 10/2017 (NXP Semiconductors).
+///     e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+///     Section 2.1.2 Core features, PDF p. 446, printed p. 84. The z425n3 is
+///     VLE; the base PowerISA 2.06 fixed-length 32-bit set is not directly
+///     supported; EFPU2 and LSP APUs are present.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/chips/MPC5744P%20Reference%20Manual%20%5BMPC5744PRM%5D.pdf#page=446
+///   STMicroelectronics:
+///     UM0438, Variable-Length Encoding (VLE) extension programming interface
+///     manual, Rev 1, July 2007 (STMicroelectronics).
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Chapter 2 Application Binary Interface, 2.1 Instruction and data
+///     representation, PDF p. 12, printed p. 12. VLE or Book E is selected per
+///     page and both can coexist. Closest ST section; it does not name a
+///     VLE-only core.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=12
+///
+/// Applicability:
+///   VLE only: e200z4251n3, e200z425n3, e200z4256n3, e200z0, e200z0h,
+///   e200z4201n3, e200z7260n3. VLE optional: e200z446n3, e200z448n3, e200z4d.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   SINGLE_NXP
+///   The NXP chip manual states that the MPC5744P core runs VLE only, which the
+///   -mno-vle rejection enforces. No opened ST page names a VLE-only core. The
+///   other cores in the list were not checked against their own manuals in this
+///   commit.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit. Related
+///   tests, not run: clang/test/Driver/ppc-e200-contradictory-features.c,
+///   ppc-e200z425n3.c, s32r-cpu.c.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Traceability of e200 front-end target configuration to
+///   manufacturer pages.
+///   Review: Independent review not performed.
 // Implements: SRS007
 // Implements: SRS107
 // Implements: SRS182
