@@ -29404,6 +29404,39 @@ def EVUNPKLOHUI : SPE2Form_RT_RA<0x1000321C,
 def EVUNPKLOWGSF : SPE2Form_RT_RA<0x1000621C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpklowgsf $RT, $RA", IIC_VecGeneral>;
+// EVXTRB is the SPE2 mnemonic evxtrb.
+// SPE2PIM Rev. 1.0-2 describes the programming interface.
+// PDF p. 27 names instruction fields. It is not an opcode map, so this encoding stays unverified.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
+//     SPE2PIM, Rev. 1.0-2, 08/2013
+//     Section 3.4 Instruction fields
+//     PDF p. 27
+//     Field names, not opcode bits
+//
+// Applicability:
+//   SPE2 instruction evxtrb. Core availability was not re-opened for this mnemonic.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   SPE2PIM was scanned for the word opcode. The hits are field and RTL text.
+//   The bits in this definition were not compared to a published pattern. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding gap.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-955
 def EVXTRB : SPE2Form_RT_RA_I16_18_I31_19_20<0x1000024A,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I31_19_20, u3imm:$I16_18),
