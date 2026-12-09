@@ -4025,6 +4025,38 @@ def EVFSTSTLT       : EVXForm_3<669, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB
                                "evfststlt $crD, $RA, $RB", IIC_VecGeneral, []>;
 }
 
+// EVLDD is the SPE instruction evldd.
+// SPEPEM Table B-1 lists extended opcode 769 for evldd.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 322
+//     evldd extended opcode 769
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evldd.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 322 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evldd is primary opcode 4 with extended opcode 0x301 in bits 21-31. UIMM is
 // in bits 16-20. e200z759n3CRM Table 6-9 gives the same encoding.
 // Reference Part Number: e200z4RM
