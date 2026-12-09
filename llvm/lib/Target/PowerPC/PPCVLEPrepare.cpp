@@ -90,6 +90,51 @@ private:
 
 char PPCVLEPrepare::ID = 0;
 
+/// Registers the pass with LLVM under the name ppc-vle-prepare, so tests and
+/// llc -run-pass can run it by itself. The pass only reads and rewrites
+/// machine instructions; it is not an analysis.
+///
+/// Requirements:
+///   N/A - Internal LLVM implementation detail.
+///   Pass registration does not define processor behavior.
+///
+/// References:
+///   NXP/Freescale:
+///     instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Rev. 0, 07/2007
+///     Section 3.1, p. 3-1
+///     PDF p. 33, Table 3-1 Non-VLE Instructions Listed by Mnemonic
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=33
+///     This page lists the Book E instructions VLE keeps. It does not define
+///     LLVM pass registration.
+///
+///   STMicroelectronics:
+///     cores/e200z3 PowerPC Core Reference Manual [UM0434].pdf
+///     Rev 2, Nov 2013
+///     Section 5.13 (Table 112 follows Table 111), p. 142
+///     PDF p. 141, Table 112 Full instruction listing
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/cores/e200z3%20PowerPC%20Core%20Reference%20Manual%20%5BUM0434%5D.pdf#page=141
+///     This page starts the e200z3 instruction list, VLE included. It does
+///     not define LLVM pass registration.
+///
+/// Applicability:
+///   LLVM PowerPC back end, all subtargets. The pass does work only when the
+///   subtarget has VLE (see runOnMachineFunction).
+///
+/// Errata:
+///   N/A - Pass registration has no hardware behavior.
+///
+/// Reference Assessment:
+///   N/A - Neither manufacturer defines LLVM pass registration.
+///
+/// Verification:
+///   llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir runs the pass by this name
+///   (-run-pass=ppc-vle-prepare). This commit ran the comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of an LLVM implementation detail.
+///   Review: Independent review not performed.
 INITIALIZE_PASS(PPCVLEPrepare, DEBUG_TYPE, "PowerPC VLE Preparation", false,
                 false)
 
