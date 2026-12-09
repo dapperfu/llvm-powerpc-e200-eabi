@@ -121,6 +121,56 @@ ENTRY(_start)
  *   review is outstanding.
  */
 __STACK_SIZE = 4096;
+/* core1_entry is 0x011C0000. Table 2 starts 256 KB code
+ * flash block 7 at that address and does not name Core 1.
+ * The assignment was not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 2 NVM Memory Map 1
+ *     Page: 7
+ *     PDF Page: 7
+ *     0x011C0000 through 0x011FFFFF is 256 KB code flash
+ *     block 7, available in the MPC5748 column.
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+ *     Page: 2867
+ *     PDF Page: 2867
+ *     The page does not number Core 1.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: Section 58.1 does not number Core 1.
+ *   Restrictions: The symbol stays 0x011C0000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 core1_entry = 0x011C0000;
 __SRAM_BASE_ADDR = 0x40040000;
 __SRAM_SIZE = 0x40000;
