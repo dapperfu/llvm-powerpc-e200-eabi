@@ -1617,6 +1617,12 @@ def E_ADD2IS : VLEForm_I16A<0x12, (outs gprc:$RA),
                             (ins gprc:$RAi, vles16imm16d:$IMM),
                             "e_add2is $RA, $IMM", IIC_IntSimple>,
                RegConstraint<"$RAi = $RA">;
+// e_cmp16i is the I16A form 0x70009800 with XO 0x13 in bits 16:20. The 16-bit
+// immediate is split: bits 0:4 in 6:10 and bits 5:15 in 21:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CR0] in
 def E_CMP16I : VLEForm_I16A<0x13, (outs), (ins gprc:$RA, vles16imm16d:$IMM),
                             "e_cmp16i $RA, $IMM", IIC_IntCompare>;
