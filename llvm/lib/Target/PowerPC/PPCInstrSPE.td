@@ -738,6 +738,11 @@ def EVADDW         : EVXForm_1<512, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 def EVAND          : EVXForm_1<529, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evand $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
+// evandc is primary opcode 4 with extended opcode 0x212 in bits 21-31.
+// e200z759n3CRM Table 6-8 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-207
+// Reference Revision: Rev. 0, 10/2009
 def EVANDC         : EVXForm_1<530, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evandc $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
