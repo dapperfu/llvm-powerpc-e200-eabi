@@ -359,6 +359,48 @@ MEMORY
      *   review is outstanding.
      */
     m_text : ORIGIN = 0x01380000, LENGTH = 0x200000
+    /* m_data starts at 0x40080000. Table 4 starts a 256 KB
+     * RAM row at that address. The row does not name a core.
+     * The origin was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+     *     Document: MPC5748G
+     *     Revision: Rev. 6
+     *     Date: 11/2018
+     *     Section: Table 4 RAM Memory Map
+     *     Page: 8
+     *     PDF Page: 8
+     *     0x40080000 through 0x400BFFFF is 256 KB, available in
+     *     the MPC5748G column.
+     *
+     * Applicability:
+     *   Chip: MPC5748G
+     *   Silicon: unavailable
+     *   Core: The RAM row does not name a core.
+     *   Restrictions: The origin stays 0x40080000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_VERIFIED
+     *
+     * Verification:
+     *   The origin was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     m_data : ORIGIN = 0x40080000, LENGTH = 0x40000
 }
 
