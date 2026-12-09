@@ -5496,6 +5496,7 @@ class SPEDisNZ<Operand disp> : Operand<iPTR> {
 // Applicability: File: none. No architecture PDF defines this object.
 //   SPE update-form addressing. Unverified in this pass. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   NOT_ASSESSED File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
