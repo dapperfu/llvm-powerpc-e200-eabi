@@ -10,56 +10,56 @@
 /// Defines the clang::TargetInfo interface.
 ///
 //===----------------------------------------------------------------------===//
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// TargetInfo.h declares the front-end description of a target: type widths, File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// alignments, signedness, floating-point formats, predefined macros and File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// target features. For e200 the hook getFastIntTypeByWidth selects the type File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// of int_fastN_t/uint_fastN_t. Its default returns the least-width type; the File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// PPC32 EABI target in clang/lib/Basic/Targets/PPC.h overrides it. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Requirements: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   SRS103: The front end SHALL use the type sizes, alignments, signedness and File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   floating-point formats of the IRS binary interface, and the predefined File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   limit macros and the freestanding headers SHALL agree with them. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Carried on getFastIntTypeByWidth below. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   N/A - the rest of the file is upstream LLVM for all targets. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// References: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   NXP/Freescale: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     Power Architecture 32-bit ABI Supplement 1.0 - Embedded, 1.3, File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     April 19, 2011; Freescale and IBM with other authors. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     Section 6.1.3, PDF p. 104, printed p. 96. int_fast8_t, int_fast16_t File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     and int_fast32_t are int; int_fast64_t is long long; the unsigned File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     ones are unsigned int and unsigned long long. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=104 File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   STMicroelectronics: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     RM0004, DocID13694 Rev 2, May 2015. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     Section 4.1.1, PDF p. 134, printed p. 134. Memory operands are bytes, File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     half words, words and double words. The page does not define C types File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     or int_fastN_t. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/e200_references/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=134 File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//     SSS 2.1 does not name the RM0004 filename. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Applicability: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Clang front end, all targets. The e200 values come from the PPC32 EABI File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   override; no core or silicon revision is checked here. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Errata: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   N/A File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Reference Assessment: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   IMPLEMENTATION_DERIVED File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Verification: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   This commit ran the comment-only check and did not run llvm-lit. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   clang/test/Preprocessor/ppc-eabi-types.c verifies SRS103. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-// Functional Safety: File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Evidence: Configuration management of the target type interface. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
-//   Review: Independent review not performed. File: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf PDF p. 104; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 134
+//
+// TargetInfo.h declares the front-end description of a target: type widths,
+// alignments, signedness, floating-point formats, predefined macros and
+// target features. For e200 the hook getFastIntTypeByWidth selects the type
+// of int_fastN_t/uint_fastN_t. Its default returns the least-width type; the
+// PPC32 EABI target in clang/lib/Basic/Targets/PPC.h overrides it.
+//
+// Requirements:
+//   SRS103: The front end SHALL use the type sizes, alignments, signedness and
+//   floating-point formats of the IRS binary interface, and the predefined
+//   limit macros and the freestanding headers SHALL agree with them.
+//   Carried on getFastIntTypeByWidth below.
+//   N/A - the rest of the file is upstream LLVM for all targets.
+//
+// References:
+//   NXP/Freescale:
+//     Power Architecture 32-bit ABI Supplement 1.0 - Embedded, 1.3,
+//     April 19, 2011; Freescale and IBM with other authors.
+//     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+//     Section 6.1.3, PDF p. 104, printed p. 96. int_fast8_t, int_fast16_t
+//     and int_fast32_t are int; int_fast64_t is long long; the unsigned
+//     ones are unsigned int and unsigned long long.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=104
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015.
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     Section 4.1.1, PDF p. 134, printed p. 134. Memory operands are bytes,
+//     half words, words and double words. The page does not define C types
+//     or int_fastN_t.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=134
+//     SSS 2.1 does not name the RM0004 filename.
+//
+// Applicability:
+//   Clang front end, all targets. The e200 values come from the PPC32 EABI
+//   override; no core or silicon revision is checked here.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//   clang/test/Preprocessor/ppc-eabi-types.c verifies SRS103.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of the target type interface.
+//   Review: Independent review not performed.
 
 #ifndef LLVM_CLANG_BASIC_TARGETINFO_H
 #define LLVM_CLANG_BASIC_TARGETINFO_H
