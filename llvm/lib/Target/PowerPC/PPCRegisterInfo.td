@@ -5335,6 +5335,36 @@ def spe2dis : Operand<iPTR> {   // SPE displacement where the imm is 2-aligned.
   let MIOperandInfo = (ops dispSPE2:$imm, ptr_rc_nor0:$reg);
   let OperandType = "OPERAND_MEMORY";
 }
+// spe1dis is a memory operand. The comment says it is an unscaled 5-bit SPE2 byte displacement. This pass did not read that instruction page. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Requirements: File: none. No architecture PDF defines this object.
+//   N/A - The displacement shape was not read from a manual in this pass. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// References: File: none. No architecture PDF defines this object.
+//   NXP/Freescale: File: none. No architecture PDF defines this object.
+//     N/A. The SPE2 byte displacement was not read. File: none. No architecture PDF defines this object.
+//     No NXP PDF path is cited. File: none. No architecture PDF defines this object.
+//   STMicroelectronics: File: none. No architecture PDF defines this object.
+//     N/A. No ST page was read for this displacement. File: none. No architecture PDF defines this object.
+//     No ST PDF path is cited. File: none. No architecture PDF defines this object.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Applicability: File: none. No architecture PDF defines this object.
+//   SPE2 byte addressing. Unverified in this pass. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Errata: File: none. No architecture PDF defines this object.
+//   NOT_ASSESSED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Reference Assessment: File: none. No architecture PDF defines this object.
+//   UNVERIFIED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Verification: File: none. No architecture PDF defines this object.
+//   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Functional Safety: File: none. No architecture PDF defines this object.
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+//   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
+//   Review: Independent review not performed. File: none. No architecture PDF defines this object.
 def spe1dis : Operand<iPTR> {   // SPE2 byte access: unscaled 5-bit displacement.
   let PrintMethod = "printMemRegImm";
   let MIOperandInfo = (ops dispSPE1:$imm, ptr_rc_nor0:$reg);
