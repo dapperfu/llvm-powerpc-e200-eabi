@@ -5331,6 +5331,38 @@ def EVMHESMF       : EVXForm_1<1035, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 // Reference Location: Section 7.7.3, Table 7-13, page 7-210
 // Reference Revision: Rev. 0, 10/2009
 let Defs = [SPEACC] in
+// EVMHESMFA is the SPE instruction evmhesmfa.
+// SPEPEM Table B-1 lists extended opcode 1067 for evmhesmfa.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 323
+//     evmhesmfa extended opcode 1067
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evmhesmfa.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 323 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVMHESMFA      : EVXForm_1<1067, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhesmfa $RT, $RA, $RB", IIC_VecComplex, []>;
 // evmhesmfaaw is primary opcode 4 with extended opcode 0x50B in bits 21-31.
