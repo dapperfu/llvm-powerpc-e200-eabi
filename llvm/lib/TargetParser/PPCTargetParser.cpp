@@ -555,11 +555,56 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
       //   review is outstanding. File: e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf PDF p. 59
       .Case("mpc5534", "e200z3")
-      // Reference:
-      //   Document: MPC5565 Microcontroller Reference Manual
-      //   Document ID: MPC5565RM
-      //   File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf
-      //   Behavior: e200z6 with VLE (same compiler spelling as MPC5566).
+      // The name mpc5565 selects the compiler model e200z6vle. The File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // feature list says this chip has an e200z6 core and variable-length File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // encoding. e200z6vle is the compiler name for that pair. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // Requirements: File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   allocation. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // References: File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   NXP: File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     Document: MPC5565RM File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     Revision: Rev. 2 File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     Date: 05/2012 on the file cover. The cited page footer does File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     not repeat the revision or the date. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     Section: 1.2 Features File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     Page: 1-3 File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     PDF Page: 38 File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     High-performance e200z6 core processor, with VLE File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     enhancements. Original publisher: Freescale Semiconductor. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     The file cover is the Rev. 1.1, 05/2012 set, and it names File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     the manual inside as Rev. 2. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     Section: 3.1.3 Features File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     Page: 3-3 File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     PDF Page: 110 File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //     The e200z6 core implements the VLE APU. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // Applicability: File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   Chip: MPC5565 File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   Silicon: unavailable File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   Core: e200z6 with VLE. Compiler spelling e200z6vle. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   Restrictions: The manual does not print e200z6vle. This alias File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   is not the e200z6 model used where VLE is absent. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // Errata: File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   UNAVAILABLE. No MPC5565 mask-set errata file is in File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   e200_references/chips/. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // Reference Assessment: File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   SINGLE_VERIFIED File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // Verification: File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   This commit did not run that test. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      // Functional Safety: File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
+      //   review is outstanding. File: e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf PDF p. 38, 110
       .Case("mpc5565", "e200z6vle")
       // SPC564A80 is one e200z448n3 (RM0029).
       .Case("spc564a80", "e200z448n3")
