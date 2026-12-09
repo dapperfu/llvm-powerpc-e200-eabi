@@ -1813,6 +1813,38 @@ def SE_SUBI : VLEForm_OIM5_tied<0x12, "se_subi $RX, $OIM5", IIC_IntGeneral>;
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let Defs = [CR0] in
+// SE_SUBI_rec is the VLE instruction se_subi..
+// PDF p. 106 shows bits 0 through 5 as 001001 and bit 6 as Rc. Rc = 1 is opcode 0x13.
+// The definition uses that encoding. Operand fields other than the record or link bit are not in this sentence.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction diagram
+//     PDF p. 106
+//     se_subi.
+//
+// Applicability:
+//   VLE instruction se_subi.. Core availability is not on this page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 106 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_SUBI_rec : VLEForm_OIM5_tied<0x13, "se_subi. $RX, $OIM5",
                                     IIC_IntGeneral>;
 
