@@ -152,4 +152,6 @@ include "PPCScheduleE200z4204.td"
 include "PPCScheduleE200z4256.td"
 include "PPCScheduleE200z448.td"
 include "PPCScheduleE200z6.td"
+// Implements: SRS233
+include "PPCScheduleE200z710.td"
 include "PPCScheduleE200z760.td"

@@ -198,6 +198,25 @@ def : ProcessorModel<"e200z4204n3", PPCE200Z4204Model,
 // Implements: SRS221
 def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
                   [DirectiveE200, FeatureVLE]>;
+// The e200z710n3 of MPC5777M revision 2.0 (production).
+// Reference:
+//   Document: MPC5777M Reference Manual
+//   Document ID: MPC5777MRM Rev. 4.3
+//   File: e200_references/chips/MPC5777M Reference Manual Rev 4.3
+//         [MPC5777MRM].pdf
+//   Chapter: 13 (core complex), 15 (e200z710n3)
+//   Section: 15.1 — single-issue 32-bit Power ISA 2.06 VLE, 32-bit GPRs,
+//            EFPU2 scalar in the GPRs; no standalone e200z710 core RM exists
+//            or is required (architecture is embedded in the device RM).
+//   Document: AN4802 Rev. 0 Table 2/3 — Rev2 production; Single Issue;
+//            Book E No; SPE/LSP No; EFPU Scalar. Must not inherit dual-issue
+//            from preproduction e200z720n3 (Rev1, out of scope).
+// Implements: SRS232
+// Implements: SRS233
+// Implements: SRS235
+def : ProcessorModel<"e200z710n3", PPCE200Z710Model,
+                  [DirectiveE200, FeatureVLE, FeatureEFPU2,
+                   FeatureOnlyScalarEFP]>;
 // The e200z759n3 of e200z759n3CRM, Rev. 2 (January 2015),
 // e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf.
 // Chapter 1 (printed pages 23-24, PDF pages

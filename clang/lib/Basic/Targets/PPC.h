@@ -183,10 +183,11 @@ public:
                         ArchDefinePwr6 | ArchDefinePwr5x | ArchDefinePwr5 |
                         ArchDefinePwr4 | ArchDefinePpcgr | ArchDefinePpcsq)
               .Cases({"8548", "e500"}, ArchDefineE500)
+              // Implements: SRS232
               .Cases({"e200z0", "e200z0h", "e200z1", "e200z3", "e200z446n3",
                       "e200z448n3", "e200z4d", "e200z4251n3", "e200z425n3",
-                      "e200z4256n3", "e200z4204n3", "e200z210n3", "e200z759n3",
-                      "e200z760", "e200z6", "e200z6vle"},
+                      "e200z4256n3", "e200z4204n3", "e200z210n3", "e200z710n3",
+                      "e200z759n3", "e200z760", "e200z6", "e200z6vle"},
                      ArchDefineE200)
               .Default(ArchDefineNone);
     }

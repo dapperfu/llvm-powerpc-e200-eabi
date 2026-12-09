@@ -170,7 +170,7 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
        "supported variants: e200z4204n3, e200z4251n3, e200z4256n3, "
        "e200z425n3, e200z446n3, e200z448n3, e200z4d"},
       {"e200z7", "specify an exact supported e200z7 processor variant",
-       "supported variants: e200z759n3, e200z760"},
+       "supported variants: e200z710n3, e200z759n3, e200z760"},
       {"e200z759", "the exact name is e200z759n3",
        "supported variants: e200z759n3"},
       {"mpc5748g",
@@ -181,36 +181,46 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
        "microcontroller 'mpc5746c' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
        "supported variants: e200z4204n3, e200z210n3"},
+      // Implements: SRS234
       {"mpc5777", "MPC5777C and MPC5777M are different parts",
        "supported variants: mpc5777c (application cores are e200z759n3); "
        "mpc5777m does not name one instruction set"},
+      // Implements: SRS234
       {"mpc5777m",
        "microcontroller 'mpc5777m' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
-       "documented exact names (AN4802 Table 2) are stubbed and rejected: "
-       "e200z710n3, e200z720n3, e200z425Bn3 (no dedicated core RM in "
-       "e200_references/)"},
-      // Stubbed exact names: known from AN4802 / MPC5777MRM but no
-      // e200z710 / e200z720 / e200z425B core reference manual is in
-      // e200_references/. Do not invent ProcessorModels for them.
-      {"e200z710n3",
-       "CPU 'e200z710n3' is documented for MPC5777M (AN4802 Table 2) but is "
-       "stubbed: no dedicated e200z710 core reference manual is in "
-       "e200_references/",
-       "blocked until a core RM is added; do not use -mcpu=e200z710n3"},
+       "supported production application core: e200z710n3; e200z425Bn3 "
+       "(I/O) is stubbed (LSP encodings unpublished); preproduction "
+       "e200z720n3 is out of scope"},
+      // Implements: SRS234
+      // Preproduction MPC5777M rev 1.0 (AN4802 Table 2 footnote: not for
+      // production). Out of scope; do not implement from family docs.
       {"e200z720n3",
-       "CPU 'e200z720n3' is documented for MPC5777M (AN4802 Table 2) but is "
-       "stubbed: no dedicated e200z720 core reference manual is in "
-       "e200_references/",
-       "blocked until a core RM is added; do not use -mcpu=e200z720n3"},
+       "CPU 'e200z720n3' is the preproduction MPC5777M revision 1.0 "
+       "application core (AN4802 Table 2) and is out of scope",
+       "use -mcpu=e200z710n3 for production MPC5777M revision 2.0"},
+      // Implements: SRS234
+      // Production I/O core on MPC5777M rev 2.0; hard-stubbed until LSP
+      // encodings are published for this tree (no silent alias).
       {"e200z425Bn3",
-       "CPU 'e200z425Bn3' is documented for MPC5777M (AN4802 Table 2) but is "
-       "stubbed: no dedicated e200z425B core reference manual is in "
-       "e200_references/; LSP encodings are also unpublished",
-       "blocked until a core RM is added; do not use -mcpu=e200z425Bn3"},
+       "CPU 'e200z425Bn3' is the MPC5777M revision 2.0 I/O core but is "
+       "stubbed: LSP encodings are unpublished",
+       "blocked until LSP encodings are published; do not use "
+       "-mcpu=e200z425Bn3"},
       {"e200z425bn3",
        "CPU 'e200z425bn3' is the same stub as e200z425Bn3 (case fold)",
-       "blocked until a core RM is added; do not use -mcpu=e200z425Bn3"},
+       "blocked until LSP encodings are published; do not use "
+       "-mcpu=e200z425Bn3"},
+      // Implements: SRS234
+      // Lockstep checkers are not independently programmable compile targets.
+      {"e200z709",
+       "CPU 'e200z709' is the MPC5777M revision 2.0 lockstep checker and is "
+       "not an independently programmable compiler target",
+       "use -mcpu=e200z710n3 for the application cores"},
+      {"e200z719",
+       "CPU 'e200z719' is the preproduction MPC5777M revision 1.0 lockstep "
+       "checker and is out of scope",
+       "use -mcpu=e200z710n3 for production MPC5777M revision 2.0"},
   };
   for (const E200AmbiguousCPU &Row : Table)
     if (Row.Name == CPU)

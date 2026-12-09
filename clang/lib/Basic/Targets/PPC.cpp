@@ -431,9 +431,13 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // Implements: SRS214
   // Implements: SRS217
   // Implements: IRS049
+  // e200z710n3 begins with e200z7; that six-character family macro must not
+  // be emitted for this exact production core (MPC5777MRM Rev. 4.3 ch. 15).
+  // Implements: SRS232
   if ((ArchDefs & ArchDefineE200) && CPU != "e200z4204n3" &&
-      CPU != "e200z210n3" && CPU != "e200z760" && CPU != "e200z759n3" &&
-      CPU != "e200z425n3" && CPU != "e200z4256n3" && CPU != "e200z448n3")
+      CPU != "e200z210n3" && CPU != "e200z710n3" && CPU != "e200z760" &&
+      CPU != "e200z759n3" && CPU != "e200z425n3" && CPU != "e200z4256n3" &&
+      CPU != "e200z448n3")
     Builder.defineMacro("__PPC" + StringRef(CPU).take_front(6).upper() + "__");
   if (ArchDefs & ArchDefineFuture)
     Builder.defineMacro("_ARCH_PWR_FUTURE");
@@ -461,12 +465,12 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // is defined.
   // Implements: IRS055
   // Implements: IRS056
-  if (CPU == "e200z4204n3" || CPU == "e200z210n3") {
+  if (CPU == "e200z4204n3" || CPU == "e200z210n3" || CPU == "e200z710n3") {
     Builder.undefineMacro("__BIG_ENDIAN__");
     Builder.undefineMacro("__LITTLE_ENDIAN__");
   }
   if (HasSPE || FloatABI == SoftFloat || CPU == "e200z4204n3" ||
-      CPU == "e200z210n3")
+      CPU == "e200z210n3" || CPU == "e200z710n3")
     Builder.defineMacro("__NO_FPRS__");
   if (FloatABI == SoftFloat) {
     Builder.defineMacro("_SOFT_FLOAT");

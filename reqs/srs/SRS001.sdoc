@@ -2993,6 +2993,64 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SSS074
 
+[REQUIREMENT]
+UID: SRS232
+TITLE: e200z710n3 processor model
+STATEMENT: >>>
+The software SHALL define a processor model for the e200z710n3 of MPC5777M revision 2.0, and every tool that takes a target processor SHALL accept that name. MPC5777MRM Rev. 4.3 Chapter 15 is the authority for that model. The software SHALL NOT require a standalone e200z710 core reference manual.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The name is accepted, appears in the list of supported processors, and is reported as a different processor from e200z759n3 and e200z4251n3.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS076
+- TYPE: Parent
+  VALUE: SSS077
+
+[REQUIREMENT]
+UID: SRS233
+TITLE: Feature bounds of the e200z710n3
+STATEMENT: >>>
+Selecting the e200z710n3 processor SHALL enable the Variable-Length Encoding instruction set and scalar EFPU2 in the general-purpose registers, as MPC5777MRM Rev. 4.3 Chapter 15 records, and SHALL disable Book E encodings that are not part of that VLE set, SPE, LSP, classic floating-point registers, vector floating point and 64-bit general-purpose registers. The software SHALL schedule for a single-issue pipeline and SHALL NOT apply the dual-issue characteristics of the preproduction e200z720n3.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: An integer function contains a VLE instruction. A single-precision add is an efs* mnemonic. An SPE mnemonic, an LSP mnemonic and a non-VLE Book E encoding are rejected. The attached SchedMachineModel has IssueWidth 1.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS076
+- TYPE: Parent
+  VALUE: SSS077
+
+[REQUIREMENT]
+UID: SRS234
+TITLE: Preproduction and checker MPC5777 names are rejected
+STATEMENT: >>>
+The software SHALL reject the target processor names e200z720n3, e200z719, e200z709, e200z425Bn3, mpc5777m and mpc5777, and SHALL produce no output file for those names. The diagnostic for e200z720n3 SHALL state that preproduction MPC5777M revision 1.0 is out of scope. The diagnostic for e200z425Bn3 SHALL state that LSP encodings are unpublished. The diagnostic for mpc5777m SHALL state that the part is heterogeneous and SHALL name e200z710n3 as the supported application-core spelling. The diagnostic for mpc5777 SHALL state that MPC5777C and MPC5777M are different parts. The software SHALL NOT silently substitute another architecture for any of those names.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each named request fails with the stated diagnostic class and leaves no output file.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS075
+- TYPE: Parent
+  VALUE: SSS076
+
+[REQUIREMENT]
+UID: SRS235
+TITLE: MPC5777 additions do not change other processors
+STATEMENT: >>>
+Selecting the e200z710n3 SHALL NOT change the instructions, registers or features selected for any other supported processor. The addition of MPC5777M revision 2.0 support SHALL NOT change the behaviour of the toolchain for the e200z759n3, the e200z4251n3, the e200z4204n3, the e200z210n3, or any processor of the baseline LLVM release outside the MPC5777 rules of SSS076.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Recorded outputs for the named processors match the outputs from before e200z710n3 support was added.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS076
+
 [[/SECTION]]
 
 [[SECTION]]

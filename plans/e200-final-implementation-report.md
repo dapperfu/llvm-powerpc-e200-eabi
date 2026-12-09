@@ -23,7 +23,7 @@ Authority: `e200_references/`. Hardware / QEMU smoke deferred.
 | MPC5553 / MPC5554 | e200z6 | mpc5553 / mpc5554 | Partial |
 | MPC5565 / MPC5566 | e200z6vle | mpc5565 / mpc5566 | Partial |
 | MPC5674F / MPC5676R | e200z760 (chip: e200z7+SPE2) | mpc5674f / mpc5676r | Partial |
-| MPC5777M | multi-ISA (AN4802) | rejected | Blocked (alias) |
+| MPC5777M rev 2.0 | e200z710n3 (×2); e200z425Bn3 with LSP (LSPAPURM) | rejected (`mpc5777m`) | Partial |
 
 ## This pass completed
 
@@ -38,7 +38,9 @@ Authority: `e200_references/`. Hardware / QEMU smoke deferred.
 ## Remaining blockers
 
 - SPE2 full opcode bit census vs manuals
-- Dedicated ProcessorModels for MPC5777M exact names (`e200z710n3`, `e200z720n3`, `e200z425Bn3`)
-- Scheduling models where manuals omit latencies
+- `e200z425Bn3` selectable with FeatureLSP (LSPAPURM Rev. 3); `NoSchedModel`
+- Scheduling models where manuals omit latencies (`e200z759n3`, `e200z4d`, …)
 - `ppc-e200-baremetal.c` environment path mismatch
 - QEMU / UART / CAN / GPIO smoke (deferred)
+
+Preproduction MPC5777M rev 1.0 (`e200z720n3`, `e200z719`) is out of scope, not a documentation blocker. `e200z710n3` uses MPC5777MRM Rev 4.3 ch. 15 (no standalone core RM required).

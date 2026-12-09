@@ -31,6 +31,8 @@ def PPCE200Z4204Model : SchedMachineModel;
 def PPCE200Z4256Model : SchedMachineModel;
 def PPCE200Z448Model : SchedMachineModel;
 def PPCE200Z6Model : SchedMachineModel;
+// Implements: SRS233
+def PPCE200Z710Model : SchedMachineModel;
 def PPCE200Z760Model : SchedMachineModel;
 def PPCE500Model : SchedMachineModel;
 def PPCE500mcModel : SchedMachineModel;

@@ -1,6 +1,8 @@
 // Family and unsuffixed silicon names do not select one instruction set.
-// e200z4RM Rev. 0 supports e200z446n3. The e200z7 names in this tree are
-// e200z759n3 and e200z760. MPC5777C and MPC5777M are different parts.
+// e200z4RM Rev. 0 supports e200z446n3. The e200z7 names in this tree include
+// e200z710n3 (MPC5777M rev 2.0), e200z759n3 and e200z760.
+// Verifies: SRS234
+// Verifies: STD113
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z4
@@ -14,7 +16,7 @@
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z7
 // Z7: error: CPU 'e200z7' is ambiguous
 // Z7: note: specify an exact supported e200z7 processor variant
-// Z7: note: supported variants: e200z759n3, e200z760
+// Z7: note: supported variants: e200z710n3, e200z759n3, e200z760
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z759 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z759
@@ -32,26 +34,31 @@
 // RUN:   2>&1 | FileCheck %s --check-prefix=M5777
 // M5777: error: CPU 'mpc5777m' is ambiguous
 // M5777: note: microcontroller 'mpc5777m' contains multiple programmable CPU architectures
-// M5777: note: documented exact names (AN4802 Table 2) are stubbed and rejected
+// M5777: note: supported production cores: e200z710n3 (application), e200z425Bn3
 
-// Stubbed MPC5777M exact names: known from AN4802, no core RM in tree.
-// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z710n3 \
-// RUN:   2>&1 | FileCheck %s --check-prefix=Z710
-// RUN: not %clang -c --target=powerpc-unknown-eabi %s -mcpu=e200z710n3 -o %t.z710.o
-// RUN: not test -f %t.z710.o
-// Z710: error: CPU 'e200z710n3' is ambiguous
-// Z710: no dedicated e200z710 core reference manual
-// Z710: blocked until a core RM is added
-
+// Preproduction MPC5777M rev 1.0 is out of scope (AN4802 Table 2 footnote).
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z720n3 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z720
+// RUN: not %clang -c --target=powerpc-unknown-eabi %s -mcpu=e200z720n3 -o %t.z720.o
+// RUN: not test -f %t.z720.o
 // Z720: error: CPU 'e200z720n3' is ambiguous
-// Z720: no dedicated e200z720 core reference manual
+// Z720: preproduction MPC5777M revision 1.0
+// Z720: out of scope
 
-// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z425Bn3 \
-// RUN:   2>&1 | FileCheck %s --check-prefix=Z425B
-// Z425B: error: CPU 'e200z425Bn3' is ambiguous
-// Z425B: no dedicated e200z425B core reference manual
+// Production I/O core: accepted once LSPAPURM encodings are wired (SRS238 / STD115).
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z425Bn3 // RUN:   2>&1 | FileCheck %s --check-prefix=Z425B
+// Z425B: "-cc1"
+// Z425B-SAME: "-target-cpu" "e200z425Bn3"
+
+// Lockstep checkers are not compile targets.
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z709 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z709
+// Z709: error: CPU 'e200z709' is ambiguous
+// Z709: lockstep checker
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z719 \
+// RUN:   2>&1 | FileCheck %s --check-prefix=Z719
+// Z719: error: CPU 'e200z719' is ambiguous
+// Z719: out of scope
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5748g \
 // RUN:   2>&1 | FileCheck %s --check-prefix=G5748

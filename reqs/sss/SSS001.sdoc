@@ -960,6 +960,36 @@ COMMENT: >>>
 Qualification method: Demonstration. Acceptance: A C program that calls printf and sqrt is compiled and linked for each such variant from the installation tree, and from a copy of the tree at another path, with no include or library option other than the choice of console.
 <<<
 
+[REQUIREMENT]
+UID: SSS075
+TITLE: Preproduction MPC5777M silicon is out of scope
+STATEMENT: >>>
+The toolchain SHALL NOT support MPC5777M silicon revision 1.0 or any preproduction, engineering-sample, or superseded core of that device. The names e200z720n3 and e200z719 SHALL NOT select a target processor. AN4802 Rev. 0 Table 2 footnote states that MPC5777M revision 1 is not intended for production; that revision SHALL remain out of scope even when described in reference documents present in the repository.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Requests for e200z720n3 and e200z719 fail with no output file. No ProcessorModel exists for those names.
+<<<
+
+[REQUIREMENT]
+UID: SSS076
+TITLE: MPC5777M revision 2.0 production cores
+STATEMENT: >>>
+Among the MPC5777 family the toolchain SHALL support production MPC5777M silicon revision 2.0 and production MPC5777C. For MPC5777M revision 2.0 the independently programmable application cores SHALL be selectable as e200z710n3. The I/O processor e200z425Bn3 SHALL be named as a production core of that device but SHALL NOT be a selectable target until a requirement cites a published encoding of its Lightweight Signal Processing (LSP) instructions. The lockstep checker cores e200z709 and e200z719 SHALL NOT be selectable target processors. The names mpc5777m and mpc5777 SHALL NOT select a processor. The alias mpc5777c SHALL continue to select e200z759n3. Support for microcontrollers outside the MPC5777 family SHALL remain unchanged by these rules.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: e200z710n3 is accepted. e200z425Bn3, e200z709, e200z719, mpc5777m and mpc5777 fail. mpc5777c selects e200z759n3. Outputs for non-5777 processors match those from before these requirements were added.
+<<<
+
+[REQUIREMENT]
+UID: SSS077
+TITLE: Authority for the e200z710n3
+STATEMENT: >>>
+The authority for the e200z710n3 SHALL be MPC5777MRM, Rev. 4.3, Chapters 13 and 15, in e200_references/chips/, together with AN4802 Rev. 0 for the distinction between production revision 2.0 and preproduction revision 1.0. The absence of a standalone e200z710 core reference manual SHALL NOT be treated as a documentation gap or as a reason to reject e200z710n3. The toolchain SHALL NOT invent encodings, scheduling, or errata workarounds that those documents do not publish.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: Source comments that define the e200z710n3 cite MPC5777MRM Rev. 4.3 Chapter 15 and AN4802. No requirement or diagnostic states that a dedicated e200z710 core RM is required.
+<<<
+
 [[/SECTION]]
 
 [[SECTION]]

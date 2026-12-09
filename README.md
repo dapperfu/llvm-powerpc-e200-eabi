@@ -16,7 +16,7 @@ The usecase is absurdly narrow. There are probably dozens of people on Earth who
 
 ## Best practices we actually practice
 
-- **Reference files in-tree.** ISA and chip authority lives in the [`e200_references/`](e200_references/) submodule. We refuse to invent encodings from family labels when a dedicated core RM is missing.
+- **Reference files in-tree.** ISA and chip authority lives in the [`e200_references/`](e200_references/) submodule. We refuse to invent encodings from family labels. Some production cores (notably `e200z710n3`) are documented only inside the device RM; that is enough when the chapter is complete.
 - **Requirements on GitHub Pages.** Published requirements: [https://dapperfu.github.io/llvm-project/requirements_html/html/index.html](https://dapperfu.github.io/llvm-project/requirements_html/html/index.html). Index and notes: [https://dapperfu.github.io/llvm-project/](https://dapperfu.github.io/llvm-project/).
 - **Comments that link.** Source cites manuals and carries `Implements:` / `Verifies:` UIDs so a search finds the requirement and the code that claims it.
 - **Traceability artifact.** [`plans/e200-traceability-index.tsv`](plans/e200-traceability-index.tsv) ties work to references and status.
@@ -34,10 +34,10 @@ What is blocked, and what blocks it. Partial cores with manuals are tracked in t
 
 | What | Blocker |
 |---|---|
-| `-mcpu=e200z710n3` | MPC5777M application core (AN4802); no dedicated e200z710 core RM in `e200_references/`; stub / hard fail |
-| `-mcpu=e200z720n3` | MPC5777M Rev. 1 application core (AN4802); no dedicated e200z720 core RM; stub / hard fail |
-| `-mcpu=e200z425Bn3` | MPC5777M I/O core (AN4802); no dedicated e200z425B core RM; LSP unpublished; stub / hard fail |
-| `-mcpu=mpc5777m` | Heterogeneous multi-ISA part; chip alias rejected |
+| `-mcpu=e200z720n3` / `e200z719` | Preproduction MPC5777M rev 1.0 (AN4802 Table 2 footnote); **out of scope** |
+| `-mcpu=e200z709` | Production lockstep checker; not an independently programmable `-mcpu` |
+| `-mcpu=mpc5777m` | Heterogeneous multi-ISA part; hard error (use `e200z710n3` for rev 2.0 app cores) |
+| `-mcpu=mpc5777` | Ambiguous C vs M; hard error |
 | SPE2 full opcode bit census | Incomplete bit verification vs e200z760RM / SPEPEM for every SPE2 mnemonic; encodings stay Partial / unverified |
 | `e200z759n3` schedule | No attached `SchedMachineModel` (hard stop; do not copy z760); default LLVM scheduling only |
 | `e200z4d` schedule | RM0032 has no usable latency table; `NoSchedModel` hard stop |
@@ -45,7 +45,7 @@ What is blocked, and what blocks it. Partial cores with manuals are tracked in t
 | Truncated S32R274 RM | PDF does not open; out of the 17-chip target list |
 | QEMU / UART / CAN / GPIO smoke | Deferred; no hardware / SIL Verified cells |
 
-Do not invent instruction sets for stubbed names from family labels.
+Among the MPC5777 family, only **production** silicon is in scope: MPC5777M **rev 2.0** (`e200z710n3` application cores; `e200z425Bn3` I/O with LSP from LSPAPURM Rev. 3; authority for z710 is MPC5777MRM Rev. 4.3 ch. 15 — NXP did not publish a standalone e200z710 core RM) and MPC5777C (`e200z759n3`). Preproduction rev 1.0 is excluded. Do not invent instruction sets for stubbed or out-of-scope names. LSP is also enabled on `e200z4251n3` and `e200z425n3`.
 
 ### Scheduling policy
 

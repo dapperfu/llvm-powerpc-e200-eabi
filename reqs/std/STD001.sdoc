@@ -1948,6 +1948,58 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SRS178
 
+[REQUIREMENT]
+UID: STD111
+TITLE: e200z710n3 is accepted
+STATEMENT: >>>
+The test SHALL request e200z710n3 on the driver and on the standalone tools that take a target processor, and SHALL confirm that each accepts that name and reports a processor distinct from e200z759n3.
+<<<
+COMMENT: >>>
+Pass criterion: Each tool accepts e200z710n3 and reports it as a different processor from e200z759n3. Verifies: SRS232.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS232
+
+[REQUIREMENT]
+UID: STD112
+TITLE: e200z710n3 feature bounds
+STATEMENT: >>>
+The test SHALL compile an integer function and a single-precision add for e200z710n3, SHALL assemble a VLE return and an efs* mnemonic, and SHALL reject an SPE mnemonic and a non-VLE Book E encoding for that processor.
+<<<
+COMMENT: >>>
+Pass criterion: The integer object contains a VLE instruction, the single-precision add is an efs* mnemonic, and the SPE and non-VLE Book E cases fail. Verifies: SRS233.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS233
+
+[REQUIREMENT]
+UID: STD113
+TITLE: Preproduction and checker MPC5777 names fail
+STATEMENT: >>>
+The test SHALL request e200z720n3, e200z719, e200z709, e200z425Bn3, mpc5777m and mpc5777 on the driver, and SHALL confirm that each fails with no output file and that the diagnostics match SRS234.
+<<<
+COMMENT: >>>
+Pass criterion: Each request fails, leaves no output file, and matches the diagnostic text required by SRS234. Verifies: SRS234.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS234
+
+[REQUIREMENT]
+UID: STD114
+TITLE: e200z710n3 does not change other processors
+STATEMENT: >>>
+The test SHALL compare recorded outputs for e200z759n3, e200z4251n3, e200z4204n3 and e200z210n3 against the baselines taken before e200z710n3 support was added, and SHALL confirm that selecting e200z710n3 does not alter the feature set of those processors.
+<<<
+COMMENT: >>>
+Pass criterion: The named processors keep their prior feature sets and object outputs. Verifies: SRS235.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS235
+
 [[/SECTION]]
 
 [[SECTION]]
