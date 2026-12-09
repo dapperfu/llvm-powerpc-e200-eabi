@@ -203,6 +203,55 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
       //   review is outstanding. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
       .Case("mpc5566", "e200z6vle")
+      // The name mpc5674f selects the compiler model e200z760. The File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // manual's overview calls the core an e200z7. A later table points File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // at the e200z760n3 reference manual for this chip, and it does not File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // print the spelling e200z760. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // Requirements: File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   allocation. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // References: File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   NXP: File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     Document: MPC5674FRM File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     Revision: Rev. 7 File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     Date: Feb 2015 File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     Section: Chapter 1 Device Overview, before section 1.1 File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     Page: 1-1 File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     PDF Page: 48 File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     The e200z7 core of the MPC5674F. Original publisher: File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     Freescale Semiconductor. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     Section: 12.4.5.3 MMU Assist Registers, Table 12-7 File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     Page: 12-16 File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     PDF Page: 413 File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //     The IPROT note cites the e200z760n3 reference manual. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // Applicability: File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   Chip: MPC5674F File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   Silicon: unavailable File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   Core: overview says e200z7. Table 12-7 cites e200z760n3. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   Compiler spelling e200z760. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   Restrictions: The manual does not print e200z760 without n3. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   The title page also names MPC5673F. This alias is only mpc5674f. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // Errata: File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   UNAVAILABLE. No MPC5674F mask-set errata file is in File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   e200_references/chips/. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // Reference Assessment: File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   SINGLE_PARTIAL File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // Verification: File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   clang/test/Driver/ppc-mpc5566-cpu.c also checks this alias. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   This commit did not run that test. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      // Functional Safety: File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
+      //   review is outstanding. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
       .Case("mpc5674f", "e200z760")
       // MPC5553/5554 share the e200z6 core (MPC5553_MPC5554_RM Rev. 5.1).
       .Case("mpc5553", "e200z6")
