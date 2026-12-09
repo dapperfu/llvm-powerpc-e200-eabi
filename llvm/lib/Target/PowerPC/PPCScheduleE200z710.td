@@ -182,6 +182,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1]>,
+  // Loads with update use latency 3; the update uses 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
   InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z710_LSU]>],
