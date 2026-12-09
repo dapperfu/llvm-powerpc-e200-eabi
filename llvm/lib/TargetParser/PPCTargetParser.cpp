@@ -253,7 +253,58 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
       //   review is outstanding. File: e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf PDF p. 48, 413
       .Case("mpc5674f", "e200z760")
-      // MPC5553/5554 share the e200z6 core (MPC5553_MPC5554_RM Rev. 5.1).
+      // The name mpc5553 selects the compiler model e200z6. The family File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // table says this chip's core is an e200z6 and that variable-length File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // instructions are not supported. That is why this name does not File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // select the VLE model used for the MPC5566. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // Requirements: File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   allocation. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // References: File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   NXP: File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     Document: MPC5553_MPC5554_RM File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     Revision: Rev. 5 File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     Date: 03/2012 on the file cover. The cited page does not File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     repeat a date. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     Section: 1.4 MPC5500 Family Comparison, Table 1-1 File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     Page: 1-12 File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     PDF Page: 33 File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     MPC5553 core is e200z6. Variable Length Instruction Support File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     is No. Original publisher: Freescale Semiconductor. The file File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     cover is the Rev. 5.1, 03/2012 set. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     Section: 1.5.1 e200z6 Core Overview File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     Page: 1-13 File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     PDF Page: 34 File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //     The MPC5553 and MPC5554 use the e200z6 core. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // Applicability: File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   Chip: MPC5553 File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   Silicon: unavailable File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   Core: e200z6 File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   Restrictions: Table 1-1 says variable-length instruction File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   support is No. This alias is not e200z6vle. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // Errata: File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   UNAVAILABLE. No MPC5553 mask-set errata file is in File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   e200_references/chips/. PDF pages 1-32 of this manual, which File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   hold the bound addendum, do not change Table 1-1 or the File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   e200z6 core name. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // Reference Assessment: File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   SINGLE_VERIFIED File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // Verification: File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   This commit did not run that test. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      // Functional Safety: File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
+      //   review is outstanding. File: e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf PDF p. 33, 34
       .Case("mpc5553", "e200z6")
       .Case("mpc5554", "e200z6")
       // MPC5607B and SPC560B50 print e200z0h as the application core.
