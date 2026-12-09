@@ -1012,6 +1012,11 @@ let DecoderNamespace = "VLE", Predicates = [HasVLE], VLE = 1 in {
 // decrement the CTR (VLEPEM Table 2-5). With LK = 1, CIA + 4 is placed into
 // the LR (VLEPEM 2.1.2).
 let isBranch = 1, isTerminator = 1, hasSideEffects = 0 in {
+// e_b is the BD24 form 0x78000000: BD24 is bits 7:30 and LK is bit 31 (0 here).
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let isBarrier = 1 in
 def E_B : VLEForm_BD24<0, (outs), (ins vlebrtarget24:$BD24), "e_b $BD24">;
 let Defs = [CTR], Uses = [CTR] in
