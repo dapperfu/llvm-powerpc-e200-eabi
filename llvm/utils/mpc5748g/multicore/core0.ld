@@ -121,6 +121,57 @@ ENTRY(_start)
  *   review is outstanding.
  */
 __STACK_SIZE = 4096;
+/* core0_entry is 0x01000000. Table 2 and Table 3-2 start
+ * 256 KB code flash block 0 at that address and do not name
+ * a core. The assignment was not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 2 NVM Memory Map 1
+ *     Page: 7
+ *     PDF Page: 7
+ *     0x01000000 through 0x0103FFFF is 256 KB code flash
+ *     block 0, available in the MPC5748 column.
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: Table 3-2 NVM memory map
+ *     Page: 127
+ *     PDF Page: 127
+ *     0x01000000 through 0x0103FFFF is 256 KB code flash.
+ *     The row does not name Core 0.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: Section 58.1 does not number this address to a core.
+ *   Restrictions: The symbol stays 0x01000000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 core0_entry = 0x01000000;
 core1_entry = 0x011C0000;
 core2_entry = 0x01380000;
