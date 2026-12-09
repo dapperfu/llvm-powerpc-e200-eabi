@@ -1148,6 +1148,51 @@ ToolChain::CXXStdlibType BareMetal::GetDefaultCXXStdlibType() const {
 // The PowerPC EABI targets link with lld, which handles the embedded PowerPC
 // and VLE relocations and sections, so that no GNU toolchain is needed. Like
 // the other bare-metal targets they use compiler-rt.
+///
+/// Double Reference: BareMetal::getDefaultLinker.
+/// Returns "ld.lld" for PowerPC EABI triples, else the Generic_ELF default.
+///
+/// Requirements:
+///   SRS106 (existing Implements: SRS106 tag on this definition).
+///
+/// References:
+///   NXP/Freescale:
+///     PPCEABI, PowerPC EABI Version 1.0, 01/10/95 (Freescale
+///     Semiconductor; (c) 1995 Motorola; IBM contact also named).
+///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf
+///     Chapter 4, Object File Processing, PDF p. 17, printed p. 10:
+///     an EABI static linker accepts EABI and SVR4 relocatable objects and produces EABI objects.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=17
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007, VLE programming interface manual.
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Section 2.2.2, VLE identification, PDF p. 15, printed p. 15:
+///     the linker keeps SHF_PPC_VLE sections in separate output sections.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=15
+///
+/// Applicability:
+///   Clang driver on the host for bare-metal triples. The PowerPC EABI
+///   path applies to every e200 core through powerpc-unknown-eabi; the
+///   MPC5744P (e200z4251n3) is the SRS106 target.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   IMPLEMENTATION_DERIVED
+///   The default must be a static linker that accepts EABI objects
+///   (PPCEABI Ch. 4) and keeps VLE sections in their own output sections
+///   (UM0438 2.2.2). Choosing ld.lld is LLVM's; that lld meets both is
+///   not verified here (lld/ELF/Arch/PPC.cpp).
+///
+/// Verification:
+///   Existing tests: clang/test/Driver/ppc-e200-baremetal.c (Verifies: SRS106).
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver detail.
+///   Review: Independent review not performed.
 // Implements: SRS106
 const char *BareMetal::getDefaultLinker() const {
   if (isPPCBareMetal(getTriple()))
