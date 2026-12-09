@@ -472,7 +472,7 @@ SPEu2timm	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12142		SPE	outside qualificatio
 SPEu3timm	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12169		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
 SPEu4timm	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12196		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
 SPEu3nztimm	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12223		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
-SPEu5nztimm	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2720		SPE		not yet read
+SPEu5nztimm	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12250		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
 SPEdisp2	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2721		SPE		not yet read
 SPEdisp4	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2724		SPE		not yet read
 SPEdisp8	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2727		SPE		not yet read

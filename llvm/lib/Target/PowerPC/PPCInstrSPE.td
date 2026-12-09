@@ -12221,6 +12221,32 @@ def SPEu4timm : TImmLeaf<i32, [{ return isUInt<4>(Imm); }]>;
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SPEu3nztimm : TImmLeaf<i32, [{ return Imm >= 1 && Imm <= 7; }]>;
+// SPEu5nztimm is an LLVM selection helper.
+// It is a pattern fragment, a custom inserter, an immediate predicate, or an address matcher.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal to instruction selection.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SPEu5nztimm : TImmLeaf<i32, [{ return Imm >= 1 && Imm <= 31; }]>;
 def SPEdisp2 : SDNodeXForm<timm, [{
   return CurDAG->getTargetConstant(N->getZExtValue() * 2, SDLoc(N), MVT::i32);
