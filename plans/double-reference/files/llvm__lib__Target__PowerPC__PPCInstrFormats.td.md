@@ -6,7 +6,7 @@ Inventory: 192 units (`unit-inventory.tsv`, phase 1, kind `tablegen-class`, disc
 
 ## Progress cursor
 
-Last committed unit: none (note created before the first header commit).
+Last committed unit: `IXFormMemOp` (47970159bc84). Next: the following inventory unit.
 
 ## Method
 
