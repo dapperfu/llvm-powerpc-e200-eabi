@@ -15,6 +15,13 @@
 //===----------------------------------------------------------------------===//
 
 def PPCE200Z448Model : SchedMachineModel {
+  // Two instructions can issue per cycle.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 1.1, page 1-1
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Section 1.1 covers the e200z446n3; the e200z448n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   let IssueWidth = 2;
   let LoadLatency = 2; // one load-to-use bubble
   let CompleteModel = 0;
