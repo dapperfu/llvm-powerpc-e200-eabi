@@ -1234,6 +1234,12 @@ def E_STWU : VLEForm_D8<0x06, (outs ptr_rc_nor0:$ea_res),
 let mayLoad = 1 in
 def E_LMW : VLEForm_D8<0x08, (outs gprc:$RST), (ins (vlememd8 $D8, $RA):$addr),
                        "e_lmw $RST, $addr", IIC_LdStLMW>;
+// e_stmw is the D8 form 0x18000900 with XO 0x09 in bits 16:23 and D8 in bits
+// 24:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let mayStore = 1 in
 def E_STMW : VLEForm_D8<0x09, (outs),
                         (ins gprc:$RST, (vlememd8 $D8, $RA):$addr),
