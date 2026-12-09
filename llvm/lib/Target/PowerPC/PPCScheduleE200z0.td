@@ -88,6 +88,12 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1, 1]>,
+  // mtcrf (mtcr) takes 1 cycle. mcrxr has no Table 4-2 row and is File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
+  // completion serialized, which this entry does not model. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
+  // Reference Location: Table 4-2, page 4-19; Section 4.5.1, page 4-14 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
+  // Engineering Note: mcrxr reuses the 1-cycle mtcr timing. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
   InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_IntMulHW,      [InstrStage<4, [E200Z0_IU]>],
