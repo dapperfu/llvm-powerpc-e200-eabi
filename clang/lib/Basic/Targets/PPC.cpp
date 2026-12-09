@@ -1621,6 +1621,60 @@ bool PPCTargetInfo::hasFeature(StringRef Feature) const {
       .Default(false);
 }
 
+/// Double Reference: Applies one feature switch and its implications: enabling
+/// efpu2 or spe2 also enables spe, and disabling spe disables efpu2 and spe2.
+/// The VSX family implications are upstream.
+///
+/// Requirements:
+///   N/A - No reqs/ UID states these implications. SRS220 requires SPE vector
+///   instructions to be disabled for the e200z4204n3; see
+///   DRD-CLANG-PPC-CPP-003.
+///
+/// References:
+///   NXP/Freescale:
+///     SPE2PIM, Enhanced SPE and Embedded Floating-Point Version 2 APU
+///     Programming Interface Manual, Rev. 1.0-2 (Freescale Semiconductor).
+///     e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
+///     Section 2.2.1, Table 2-1 Data Types, PDF p. 13, printed p. 2-1. SPE2
+///     data types include every SPE type plus 8-bit element types.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Enhanced%20SPE%20and%20Embedded%20Floating-Point%20Version%202%20APU%20Programming%20Interface%20Manual%20%5BSPE2PIM%5D.pdf#page=13
+///     SPE2PIM, Enhanced SPE and Embedded Floating-Point Version 2 APU
+///     Programming Interface Manual, Rev. 1.0-2 (Freescale Semiconductor).
+///     e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
+///     Section 3.7.1 SPE2 Intrinsic Definitions, PDF p. 34, printed p. 3-16.
+///     The SPE2 intrinsic list begins with __brinc, an SPE instruction.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Enhanced%20SPE%20and%20Embedded%20Floating-Point%20Version%202%20APU%20Programming%20Interface%20Manual%20%5BSPE2PIM%5D.pdf#page=34
+///   STMicroelectronics:
+///     PM0045, SPE APU programming interface manual, Doc ID 13881 Rev 3
+///     (STMicroelectronics).
+///     e200_references/instructions/Signal Processing Engine APU Programming Interface Manual [PM0045].pdf
+///     Section 2.2.1, Table 1 Data types, PDF p. 15, printed p. 15. SPE data
+///     types only; no 8-bit element types and no SPE2.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Signal%20Processing%20Engine%20APU%20Programming%20Interface%20Manual%20%5BPM0045%5D.pdf#page=15
+///
+/// Applicability:
+///   Clang front end, PowerPC targets; spe, efpu2 and spe2 on e200.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   SINGLE_NXP
+///   spe2 implying spe is supported by the NXP SPE2PIM only; PM0045 describes
+///   SPE alone, which fits SPE2 being a superset but does not say so. efpu2
+///   implying spe is an LLVM modeling choice the opened pages do not support
+///   (DRD-CLANG-PPC-CPP-003).
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit. Related
+///   tests, not run: clang/test/Driver/ppc-features.cpp,
+///   clang/test/Driver/s32r-cpu.c.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Traceability of e200 front-end target configuration to
+///   manufacturer pages.
+///   Review: Independent review not performed.
 void PPCTargetInfo::setFeatureEnabled(llvm::StringMap<bool> &Features,
                                       StringRef Name, bool Enabled) const {
   if (Enabled) {
