@@ -5088,7 +5088,49 @@ def : E200SPRReadAlias<"svr", 1023>;
 
 // Registers of the MPC57xx e200z4 cores that the tables above lack (MPC5744P
 // RM, Rev. 6, Figures 15-1 and 15-3, 15.9.7 and 15.9.8). The configuration
-// registers are read-only. Figure 15-1 gives SIR as SPR 992 and Figure 15-3
+// registers are read-only.
+// Section 15.9.7 prints MPU0CFG as read-only SPR 692. Section 15.9.8
+// prints MPU0CSR0 as read/write SPR 1014. The comment and the aliases
+// stay as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+//     Document: MPC5744P Reference Manual
+//     Revision: Rev. 6
+//     Date: 06/2016
+//     Section: 15.9.7 MPU0CFG and 15.9.8 MPU0CSR0
+//     Page: 420 and 421
+//     PDF Page: 782 and 783
+//     MPU0CFG is a 32-bit read-only register, SPR 692.
+//     MPU0CSR0 is SPR 1014 and the figure says Read/Write.
+//     The date was read on PDF page 535 of this file.
+//
+// Applicability:
+//   Chip: MPC5744P
+//   Silicon: unavailable
+//   Core: e200z4251n3, as named on these pages
+//   Restrictions: The aliases stay as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The aliases were not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
+// Figure 15-1 gives SIR as SPR 992 and Figure 15-3
 // as 962; 992 is used.
 def : E200SPRReadAlias<"tir", 446>;
 defm : E200SPRAlias<"npidr", 517>;
