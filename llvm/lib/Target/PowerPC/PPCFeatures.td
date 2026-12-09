@@ -597,18 +597,45 @@ def FeatureMSYNC     : SubtargetFeature<"msync", "HasOnlyMSYNC", "true",
                               [FeatureBookE]>;
 def FeatureE500      : SubtargetFeature<"e500", "IsE500", "true",
                                         "Enable E500/E500mc instructions">;
-// The Variable-Length Encoding (VLE) category: the 16-bit se_ and 32-bit e_ File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// instructions, generated when this is set (as with -mvle). The e200z0 and File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// e200z0h implement only VLE, and most MPC57xx cores are VLE only. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// Reference Location: Section 1.1, page 1-1 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// Reference Part Number: AN4802 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// Reference Location: Section 2.1, Table 3 Book E column and text, page 4 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// Engineering Note: VLE cores are Book E implementations, so this implies File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// FeatureBookE. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
-// Implements: SRS005
+// This flag turns on the 16-bit and 32-bit variable-length encodings and implies Book E.
+// e200z0CORERM section 1.1 describes the e200z0 and e200z0h as VLE-only Book E designs.
+// AN4802 says the earlier e200z0 was VLE only and most new MPC57xx cores are VLE only.
+//
+// Requirements:
+//   SRS005
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//   e200z0CORERM, Rev. 0, 4/2008
+//   Section 1.1, printed p. 1-1
+//   PDF p. 23
+//   VLE-only Book E design with 32-bit GPRs
+//   Freescale:
+//   e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//   AN4802, Rev 0, 10/2013
+//   Section 2, p. 4
+//   PDF p. 4
+//   Book E and VLE paragraph
+//
+// Applicability:
+//   Extension: VLE
+//   Core: e200z0 and e200z0h on the core manual. AN4802 speaks about the MPC57xx family.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   MULTI_VERIFIED
+//
+// Verification:
+//   PDF page 23 and AN4802 page 4 were read.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureVLE       : SubtargetFeature<"vle", "HasVLE", "true",
                          "Enable Variable-Length Encoding (VLE) instructions",
                          [FeatureBookE]>;
