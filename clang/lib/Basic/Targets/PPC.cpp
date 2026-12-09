@@ -1018,8 +1018,53 @@ e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
   if (!VLEOptional && !VLEOnly)
     return true;
   CPU = Canon;
-  // These cores are the 32-bit PowerPC EABI. e200z7260n3 still has a 64-bit
-  // GPR file for SPE2 (S32R274RM Rev. 4, Table 13-1). That is not powerpc64.
+  // A 64-bit target triple is rejected for every core this function
+  // classifies, and that test is unchanged. The e200z7260n3 note had
+  // pointed at S32R274RM for a 64-bit GPR file. That PDF does not open,
+  // so the GPR width and SPE2 claim were not re-established.
+  //
+  // Requirements:
+  //   MISSING - Derived device-specific requirement requires formal
+  //   allocation.
+  //
+  // References:
+  //   NXP:
+  //     chips/S32R274 Series Reference Manual Rev 4 (truncated
+  //     download) [S32R274RM].pdf
+  //     Document: S32R274RM
+  //     Revision: unavailable
+  //     Date: unavailable
+  //     Section: unavailable
+  //     Page: unavailable
+  //     PDF Page: unavailable
+  //     pdftotext reports no trailer dictionary and a null pages
+  //     object. No page was read. The filename says the download is
+  //     truncated.
+  //
+  // Applicability:
+  //   Chip: S32R274
+  //   Silicon: unavailable
+  //   Core: e200z7260n3
+  //   Restrictions: The 64-bit rejection is unchanged. It is not
+  //   limited to e200z7260n3. The device-to-core link was not
+  //   re-established.
+  //
+  // Errata:
+  //   UNAVAILABLE. No S32R274 mask-set errata file was opened for
+  //   this comment.
+  //
+  // Reference Assessment:
+  //   SOURCE_MISSING
+  //
+  // Verification:
+  //   clang/test/Driver/s32r-cpu.c checks -mcpu=e200z7260n3. This
+  //   commit did not run that test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   if (Triple.isArch64Bit()) {
     Diags.Report(diag::err_opt_not_valid_on_target) << ("-mcpu=" + CPU).str();
     return false;
