@@ -443,7 +443,7 @@ EVFSMAX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10909	evfsmax	SPE	implemented and
 EVFSMIN	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10948	evfsmin	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
 EVFSADDSUB	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10987	evfsaddsub	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
 EVFSSUBADD	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11026	evfssubadd	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
-EVFSSUM	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2457		SPE		not yet read
+EVFSSUM	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11065	evfssum	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
 EVFSDIFF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2464		SPE		not yet read
 EVFSSUMDIFF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2471		SPE		not yet read
 EVFSDIFFSUM	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2478		SPE		not yet read
