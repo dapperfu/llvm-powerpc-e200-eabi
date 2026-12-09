@@ -596,6 +596,48 @@ public:
     UpdateOther.clear();
 
     // The object writer does not record an MPC5748G processor name.
+    // The MPC5748GRM cover names the MPC5748G family. The opened
+    // reference manual and data sheet do not specify an object-file
+    // processor name. The writer call stays as written.
+    //
+    // Requirements:
+    //   MISSING - Derived device-specific requirement requires formal
+    //   allocation.
+    //
+    // References:
+    //   NXP:
+    //     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+    //     Document: MPC5748G Reference Manual
+    //     Revision: Rev. 7.1
+    //     Date: 01/2019
+    //     Section: cover
+    //     Page: cover, unnumbered
+    //     PDF Page: 1
+    //     The cover supports MPC5747C, MPC5748C, MPC5746G,
+    //     MPC5747G, and MPC5748G. A text search of this manual
+    //     and of the MPC5748G data sheet, Rev. 6, 11/2018, found
+    //     no object-file processor-name requirement.
+    //
+    // Applicability:
+    //   Chip: MPC5748G
+    //   Silicon: unavailable
+    //   Core: unavailable on the cover
+    //   Restrictions: The writer call stays as written.
+    //
+    // Errata:
+    //   UNAVAILABLE. No mask-set errata file was opened.
+    //
+    // Reference Assessment:
+    //   SINGLE_PARTIAL
+    //
+    // Verification:
+    //   The writer call was not changed. This commit did not run a test.
+    //
+    // Functional Safety:
+    //   Objective: ASIL-D / SIL 4 tool qualification support.
+    //   Evidence: Device-to-core configuration traceability.
+    //   Review: AI-assisted reference check only. Independent human
+    //   review is outstanding.
     // Implements: SRS223
     static_cast<PPCELFStreamer &>(Streamer).emitAPUInfo();
   }
