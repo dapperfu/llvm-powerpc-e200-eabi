@@ -2294,6 +2294,11 @@ def EFSNMADD       : EFXForm_1<714, (outs spe4rc:$RT),
                                (ins spe4rc:$RTi, spe4rc:$RA, spe4rc:$RB),
                                "efsnmadd $RT, $RA, $RB", IIC_FPFused, []>,
                      RegConstraint<"$RTi = $RT">;
+// efsnmsub is primary opcode 4 with extended opcode 0x2CB in bits 21-31.
+// e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116
+// Reference Revision: Rev. 0, 10/2009
 def EFSNMSUB       : EFXForm_1<715, (outs spe4rc:$RT),
                                (ins spe4rc:$RTi, spe4rc:$RA, spe4rc:$RB),
                                "efsnmsub $RT, $RA, $RB", IIC_FPFused, []>,
