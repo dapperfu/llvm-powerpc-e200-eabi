@@ -3539,6 +3539,38 @@ let hasSideEffects = 0 in {
 def E_ADD16I : DForm_2<7, (outs gprc:$RST), (ins gprc:$RA, vleadd16iimm:$D),
                        "e_add16i $RST, $RA, $D", IIC_IntSimple, []>;
 
+// E_ADDI is the 32-bit VLE instruction e_addi.
+// VLEPEM lists opcode column 0x18008000 for e_addi.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 116
+//     e_addi 0x18008000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 116 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_addi[.], e_addic[.], e_mulli, e_subfic[.] (VLEPEM ch. 3; Table B-3:
 // 18008000-1800B000). e_addic[.] and e_subfic[.] set CA (VLEPEM 2.4.4).
 // e_addi is the SCI8 form 0x18008000: XO is bits 16:19, Rc is bit 20, and F,
