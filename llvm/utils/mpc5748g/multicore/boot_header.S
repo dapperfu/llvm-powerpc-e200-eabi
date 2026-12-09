@@ -130,6 +130,54 @@ RCHW1:
 	.long 0x005A000B
 
 	.section .cpu2_reset, "a", @progbits
+/* This word is the CPU2 reset vector. Table 57-4 puts that
+ * vector at offset 04h and does not name core2_entry. The
+ * word was not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: Table 57-4 Boot header structure
+ *     Page: 2841
+ *     PDF Page: 2841
+ *     Offset 04h is the CPU2 reset vector.
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: Table 57-7 MPC5748G core to BAF CPUn relationships
+ *     Page: 2842
+ *     PDF Page: 2842
+ *     CPU2 is e200z210 (Z2).
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: Table 57-7 names CPU2 as e200z210 (Z2).
+ *   Restrictions: The stored symbol stays core2_entry.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   The word was not changed. This commit did not run a test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 	.long core2_entry
 
 	.section .cpu0_reset, "a", @progbits
