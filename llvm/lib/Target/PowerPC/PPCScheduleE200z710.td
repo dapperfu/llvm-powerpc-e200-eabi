@@ -73,6 +73,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
   InstrItinData<IIC_IntCompare,    [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
+  // Integer rotate use latency 1, throughput 1. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
   InstrItinData<IIC_IntRotate,     [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z710_EU]>],
