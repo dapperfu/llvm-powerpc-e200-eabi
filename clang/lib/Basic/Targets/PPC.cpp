@@ -499,6 +499,73 @@ static void defineXLCompatMacros(MacroBuilder &Builder) {
 
 /// PPCTargetInfo::getTargetDefines - Return a set of the PowerPC-specific
 /// #defines that are not tied to a specific subtarget.
+///
+/// Double Reference: Predefines the PowerPC target macros. For e200 it defines
+/// __NO_LWSYNC__, the __PPCE200Zn__ family macro except for the exact cores it
+/// lists, __VLE__ and __PPCVLE__ for VLE, __SPE__ only when SPE is on and not
+/// scalar-only, and __NO_FPRS__. It removes both endian macros for e200z4204n3,
+/// e200z210n3 and e200z710n3.
+///
+/// Requirements:
+///   SRS104 and IRS011 are already linked above this function. SRS213, SRS214,
+///   SRS217, IRS049, SRS232, IRS055 and IRS056 are already linked inside it.
+///   This header adds no link.
+///
+/// References:
+///   NXP/Freescale:
+///     SPE2PIM, Enhanced SPE and Embedded Floating-Point Version 2 APU
+///     Programming Interface Manual, Rev. 1.0-2 (Freescale Semiconductor).
+///     e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
+///     Section 2.2.5 Programming Interface, PDF p. 17, printed p. 2-5. If an
+///     implementation provides __SPE__, define it with a nonzero value. Clang
+///     defines __SPE__ as 1.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Enhanced%20SPE%20and%20Embedded%20Floating-Point%20Version%202%20APU%20Programming%20Interface%20Manual%20%5BSPE2PIM%5D.pdf#page=17
+///     e200z4RM, e200z4 Power Architecture Core Reference Manual, Rev. 0,
+///     10/2009 (Freescale Semiconductor).
+///     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+///     Section 3.6 Memory Synchronization and Reservation Instructions, PDF p.
+///     95, printed p. 3-3. msync and mbar are the synchronization instructions;
+///     lwsync is not listed.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/cores/e200z4%20Power%20Architecture%20Core%20Reference%20Manual%20%5Be200z4RM%5D.pdf#page=95
+///   STMicroelectronics:
+///     PM0045, SPE APU programming interface manual, Doc ID 13881 Rev 3
+///     (STMicroelectronics).
+///     e200_references/instructions/Signal Processing Engine APU Programming Interface Manual [PM0045].pdf
+///     Section 2.2.5 Programming interface, PDF p. 18, printed p. 18. Same
+///     __SPE__ rule as the NXP page.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Signal%20Processing%20Engine%20APU%20Programming%20Interface%20Manual%20%5BPM0045%5D.pdf#page=18
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 3.7.1 HID0, Table 22 HID0 field descriptions, LWSYNC_EN, PDF p.
+///     75, printed p. 75. msync performs Book E synchronization unless the
+///     implementation-dependent HID0[LWSYNC_EN] bit is set.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=75
+///
+/// Applicability:
+///   Clang front end, PowerPC targets. The e200 branches apply to
+///   ArchDefineE200 processors and to the CPU names in the conditions.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL
+///   The __SPE__ rule is the same on both sides and matches the code. Both
+///   sides give msync, not lwsync, as the e200 or Book E sync, which supports
+///   __NO_LWSYNC__. __VLE__, __PPCVLE__, __PPCE200Zn__ and the endian removal
+///   are GCC-compatibility or project decisions that neither page defines.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit. Related
+///   tests, not run: clang/test/Preprocessor/ppc-e200.c, ppc-e200z425n3.c,
+///   ppc-e200z710n3.c, ppc-e200z760.c, ppc-mpc5748g.c.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Traceability of e200 front-end target configuration to
+///   manufacturer pages.
+///   Review: Independent review not performed.
 // Implements: SRS104
 // Implements: IRS011
 void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
