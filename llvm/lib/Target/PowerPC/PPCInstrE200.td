@@ -440,6 +440,37 @@ def DSN : XForm_1a<31, 483, (outs), (ins gprc:$RA, gprc:$RB),
                    "dsn $RA, $RB", IIC_LdStStore, []>;
 }
 let Predicates = [IsBookE, HasDecoratedCacheBypass] in {
+// STBDCBX is the instruction stbdcbx.
+// PDF p. 244 lists stbdx and does not list stbdcbx. A search of this manual found no stbdcbx.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     EREF 2.0, Rev. 0, 09/2011
+//     Opcode or feature table
+//     PDF p. 244
+//     stbdcbx
+//
+// Applicability:
+//   e200 core-specific instruction stbdcbx.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // stbdcbx is stbdx with instruction bit 30 clear (31/642). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.

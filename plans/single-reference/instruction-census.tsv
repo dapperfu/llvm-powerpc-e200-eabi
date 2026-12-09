@@ -1278,7 +1278,7 @@ STBDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	236	stbdx	E200	implemented and ver
 STHDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	272	sthdx	E200	implemented and verified	EREF or AN4802 page opened for this mnemonic.
 STWDX	llvm/lib/Target/PowerPC/PPCInstrE200.td	308	stwdx	E200	implemented and verified	EREF or AN4802 page opened for this mnemonic.
 DSN	llvm/lib/Target/PowerPC/PPCInstrE200.td	346	dsn	E200	implemented but verification incomplete	EREF or AN4802 page opened for this mnemonic.
-STBDCBX	llvm/lib/Target/PowerPC/PPCInstrE200.td	136		E200		not yet read
+STBDCBX	llvm/lib/Target/PowerPC/PPCInstrE200.td	477	stbdcbx	E200	blocked by missing reference material	EREF or AN4802 page opened for this mnemonic.
 STHDCBX	llvm/lib/Target/PowerPC/PPCInstrE200.td	141		E200		not yet read
 STWDCBX	llvm/lib/Target/PowerPC/PPCInstrE200.td	146		E200		not yet read
 ZVADDIH	llvm/lib/Target/PowerPC/PPCInstrLSP.td	81		LSP		not yet read
