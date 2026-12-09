@@ -8548,6 +8548,38 @@ def EVNOR          : EVXForm_1<536, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 def EVOR           : EVXForm_1<535, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evor $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
+// EVORC is the SPE instruction evorc.
+// SPEPEM Table B-1 lists extended opcode 539 for evorc.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 325
+//     evorc extended opcode 539
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evorc.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 325 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evorc is primary opcode 4 with extended opcode 0x21B in bits 21-31.
 // e200z759n3CRM Table 6-8 gives the same encoding.
 // Reference Part Number: e200z4RM

@@ -385,7 +385,7 @@ EVNAND	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8426	evnand	SPE	implemented and ve
 EVNEG	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8467	evneg	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVNOR	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8508	evnor	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVOR	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8548	evor	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EVORC	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1964		SPE		not yet read
+EVORC	llvm/lib/Target/PowerPC/PPCInstrSPE.td	8588	evorc	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVRLWI	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1973		SPE		not yet read
 EVRLW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1980		SPE		not yet read
 EVRNDW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	1989		SPE		not yet read
