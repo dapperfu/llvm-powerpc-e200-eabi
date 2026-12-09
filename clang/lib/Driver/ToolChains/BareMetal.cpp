@@ -86,6 +86,56 @@ static bool isRISCVBareMetal(const llvm::Triple &Triple) {
 }
 
 /// Is the triple powerpc[64][le]-*-none-eabi?
+///
+/// Double Reference: isPPCBareMetal.
+/// True for powerpc, powerpcle, powerpc64 and powerpc64le with unknown
+/// OS and EABI environment. Selects this toolchain for powerpc-unknown-eabi.
+///
+/// Requirements:
+///   SRS106 admits this file. This unit takes part in the SRS106 path
+///   (toolchain's own linker and runtime); it carries no Implements tag.
+///
+/// References:
+///   NXP/Freescale:
+///     PPCEABI, PowerPC EABI Version 1.0, 01/10/95 (Freescale
+///     Semiconductor; (c) 1995 Motorola; IBM contact also named).
+///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf
+///     Chapter 1, Introduction and Overview, PDF p. 8, printed p. 1:
+///     the EABI is the system interface for embedded 32-bit PowerPC implementations.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=8
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007, VLE programming interface manual.
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Section 1.1, Application Binary Interface, PDF p. 11, printed p. 11:
+///     VLE extends the PowerPC ABIs; VLE instructions are big-endian only.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=11
+///
+/// Applicability:
+///   Clang driver on the host for bare-metal triples. The PowerPC EABI
+///   path applies to every e200 core through powerpc-unknown-eabi; the
+///   MPC5744P (e200z4251n3) is the SRS106 target.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL
+///   Both pages support a bare-metal PowerPC EABI target: PPCEABI defines
+///   the EABI for embedded 32-bit PowerPC, and UM0438 extends the PowerPC
+///   ABIs for VLE, big-endian only. Neither covers the 64-bit or
+///   little-endian triples this test also accepts (DRD-BAREMETAL-CPP-001).
+///
+/// Verification:
+///   Existing tests: clang/test/Driver/ppc-e200-baremetal.c; clang/test/Driver/baremetal.cpp.
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver detail.
+///   Review: Independent review not performed.
+///
+/// Discrepancies: DRD-BAREMETAL-CPP-001 (see
+///   plans/double-reference/files/clang__lib__Driver__ToolChains__BareMetal.cpp.md).
 static bool isPPCBareMetal(const llvm::Triple &Triple) {
   return Triple.isPPC() && Triple.getOS() == llvm::Triple::UnknownOS &&
          Triple.getEnvironment() == llvm::Triple::EABI;
