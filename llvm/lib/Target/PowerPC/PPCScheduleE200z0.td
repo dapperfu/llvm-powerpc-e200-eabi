@@ -237,6 +237,12 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // FIXME: The itinerary models 1 cycle and does not scale with n. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_LdStLMW,       [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1]>,
+  // Cache management instructions such as dcbf, dcbt and dcbtst are File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 55
+  // not supported and execute as no-ops. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 55
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 55
+  // Reference Location: Section 3.2, Table 3-2, page 3-1 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 55
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 55
+  // Engineering Note: 1 cycle is assumed for the no-op. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 55
   InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_LdStDCBI,      [InstrStage<1, [E200Z0_LSU]>],
