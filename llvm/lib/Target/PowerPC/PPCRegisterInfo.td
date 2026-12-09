@@ -3056,6 +3056,7 @@ def FpRC : PPCRegisterClassWithSize<[ppcf128], 128,
 // Applicability: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
 //   Altivec register class in the PowerPC backend. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
 //   NOT_ASSESSED File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
