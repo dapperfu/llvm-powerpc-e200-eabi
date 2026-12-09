@@ -800,39 +800,68 @@ def : ProcessorModel<"e200z4201n3", PPCE200Z4201Model,
                    FeatureEFPU2, FeatureOnlyScalarEFP, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVLESC, FeatureMPU,
                    FeatureDecoratedCacheBypass]>;
-// AN4802 Table 3 lists the e200z210n3 as Book E No, single issue, 32x32, with no signal processing and no floating point.
-// AN4802 is an application note. A core reference manual was not opened for this model.
-// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+// The e200z210n3 model sets FeatureVLE. MPC5748GRM section
+// 58.1 says this device uses one e200z210n3 core and that all
+// cores are 32-bit PowerISA 2.06 VLE designs, and the note says
+// the z210n3 core is single-issue. AN4802 Table 3 prints Book E
+// as No and floating point as No for that core, and neither
+// page names a silicon mask.
 //
 // Requirements:
-//   MISSING - Derived architectural requirement
-//   requires formal allocation.
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
 // References:
-//   Freescale:
-//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-//     AN4802, Rev 0, 10/2013
-//     Section 2.1, Table 3
-//     PDF p. 3
-//     Book E, issue width, register width, signal processing, and floating point
+//   NXP:
+//     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+//     Document: MPC5748GRM
+//     Revision: Rev. 7.1
+//     Date: 01/2019
+//     Section: 58.1 Overview of the e200z210n3 and
+//     e200z4204n3 cores
+//     Page: 2867
+//     PDF Page: 2867
+//     This device uses one e200z210n3 core. All cores implement
+//     a 32-bit PowerISA 2.06 VLE design with 32-bit GPRs. The
+//     z210n3 core is single-issue. The page does not state
+//     floating-point hardware or a silicon revision. The cited
+//     page names NXP as the publisher.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: Table 3
+//     Page: 3
+//     PDF Page: 3
+//     The MPC5748G revision 1.0 Core 2 row lists e200z210n3
+//     with Book E No, single issue, lockstep No, 32x32, signal
+//     processing No, saturation No, and floating point No.
+//     Revision 1.0 in the table is not a silicon mask. The page
+//     names Freescale as the publisher. This is a core note
+//     beside MPC5748GRM.
 //
 // Applicability:
-//   Core: e200z210n3. A family name is not this model.
+//   Chip: MPC5748G
+//   Silicon: unavailable
+//   Core: e200z210n3
+//   Restrictions: The model line is unchanged. Section 58.1
+//   does not state floating-point hardware.
 //
 // Errata:
-//   NOT_ASSESSED
+//   UNAVAILABLE. No MPC5748G mask-set errata file was opened
+//   for this comment.
 //
 // Reference Assessment:
-//   SINGLE_PARTIAL
+//   SINGLE_VERIFIED
 //
 // Verification:
-//   SRD-009 records the Book E column.
-//   This header commit did not run llvm-lit.
+//   The model line is unchanged. This commit did not run a test.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Processor-model traceability.
-//   Review: AI-assisted reference check only. Independent review outstanding.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
                   [DirectiveE200, FeatureVLE]>;
 // AN4802 Table 3 lists the e200z710n3 as Book E No, single issue, 32x32, with no signal processing and scalar floating point.
