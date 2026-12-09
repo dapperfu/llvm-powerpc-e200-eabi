@@ -390,6 +390,11 @@ def SE_CMP : VLEForm_RR_cmp<0x0C, "se_cmp $RX, $RY">;
 // Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
 // FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
 def SE_CMPL : VLEForm_RR_cmp<0x0D, "se_cmpl $RX, $RY">;
+// se_cmph is the RR form 0x0E00 with RY in bits 8:11 and RX in bits 12:15. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list) File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
 def SE_CMPH : VLEForm_RR_cmp<0x0E, "se_cmph $RX, $RY">;
 def SE_CMPHL : VLEForm_RR_cmp<0x0F, "se_cmphl $RX, $RY">;
 
