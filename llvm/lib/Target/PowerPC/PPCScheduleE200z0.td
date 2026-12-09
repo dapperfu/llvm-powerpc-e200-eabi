@@ -320,6 +320,12 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // FIXME: The itinerary models 1 cycle. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 76
   InstrItinData<IIC_SprMTMSR,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
+  // isync and se_isync are refetch serialized: they force a pipeline File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // refill after they complete. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // Reference Location: Section 4.5.3, page 4-15 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // Engineering Note: the 1-cycle entry is a lower bound. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
   InstrItinData<IIC_SprISYNC,      [InstrStage<1, [E200Z0_IU]>],
                                  [1]>,
   InstrItinData<IIC_SprRFI,        [InstrStage<1, [E200Z0_BU]>],
