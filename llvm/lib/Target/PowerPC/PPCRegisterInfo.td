@@ -2865,6 +2865,36 @@ def SPERC : PPCRegisterClass<[f64, v2i32, v4i16, v8i8, v1i64, v2f32], 64,
 // rA of the SPE2 modify-form loads and stores: all 64 bits are used (mode,
 // offset and length in a0:31, the index in a32:63) and rA = 0 is illegal
 // (SPE2PIM 3.2.3).
+// SPERC_NOR0 is SPERC without S0. The comment above it says SPE2 modify-form loads and stores reject rA 0 and cites SPE2PIM section 3.2.3. This pass did not read that section. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Requirements: File: none. No architecture PDF defines this object.
+//   N/A - The SPE2 rule cited by the older comment was not read. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// References: File: none. No architecture PDF defines this object.
+//   NXP/Freescale: File: none. No architecture PDF defines this object.
+//     N/A for this pass. SPE2PIM section 3.2.3 was not read. File: none. No architecture PDF defines this object.
+//     No NXP PDF path is cited. File: none. No architecture PDF defines this object.
+//   STMicroelectronics: File: none. No architecture PDF defines this object.
+//     N/A for this pass. No ST page was read for the SPE2 modify-form rA rule. File: none. No architecture PDF defines this object.
+//     No ST PDF path is cited. File: none. No architecture PDF defines this object.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Applicability: File: none. No architecture PDF defines this object.
+//   SPE2 modify-form loads and stores, if the unread section says rA 0 is illegal. Not confirmed here. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Errata: File: none. No architecture PDF defines this object.
+//   NOT_ASSESSED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Reference Assessment: File: none. No architecture PDF defines this object.
+//   UNVERIFIED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Verification: File: none. No architecture PDF defines this object.
+//   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Functional Safety: File: none. No architecture PDF defines this object.
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+//   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
+//   Review: Independent review not performed. File: none. No architecture PDF defines this object.
 def SPERC_NOR0 : PPCRegisterClass<[f64, v2i32, v4i16, v8i8, v1i64, v2f32], 64,
                    (sub SPERC, S0)>;
 
