@@ -165,6 +165,46 @@ emit([('X', 0x7C000000 | xo << 1, mask('X', 31, mnem) | 0x7C000000 | xo << 1,
 # 3.7.2 and the primary opcode 31 map of Appendix D: extended opcodes 366 and
 # 494). Primary opcode 31 XFX-form words; the VLE-only e200z4251n3 has TMCFG0,
 # TMR 16 (MPC5744P RM Figure 15-2).
+# Figure 15-2 prints TMCFG0 TMR 16 on the e200z4251n3
+# supervisor model. The figure does not say VLE-only.
+# The comment stays as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   NXP Semiconductors:
+#     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+#     Document: MPC5744P Reference Manual
+#     Revision: Rev. 6
+#     Date: 06/2016
+#     Section: Figure 15-2
+#     Page: 368
+#     PDF Page: 730
+#     TMCFG0 TMR 16. The figure title is e200z4251n3
+#     Supervisor Mode Programmer's Model DCRs and PMRs.
+#
+# Applicability:
+#   Chip: MPC5744P
+#   Silicon: unavailable
+#   Core: e200z4251n3
+#   Restrictions: The comment stays as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The comment was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 TM_EXTRA = [(366, 'mftmr'), (494, 'mttmr')]
 sys.stdout.write('\n// Thread management registers: Power ISA 2.07B Book III-E 3.7.2;\n'
                  '// MPC5744P RM Figure 15-2.\n')
