@@ -469,7 +469,39 @@ def FeatureFPRND     : SubtargetFeature<"fprnd", "HasFPRND", "true",
 def FeatureFPCVT     : SubtargetFeature<"fpcvt", "HasFPCVT", "true",
   "Enable fc[ft]* (unsigned and single-precision) and lfiwzx instructions",
                                         [FeatureFPU]>;
-// Implements: SRS005
+// This flag turns on the isel instruction.
+// e200z1RM section 3.9 says the e200 core implements the Freescale EIS isel APU.
+// The page says that APU extends the Power Architecture Book E instruction set.
+//
+// Requirements:
+//   SRS005
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z1 Power Architecture Core Reference Manual [e200z1RM].pdf
+//   e200z1RM, Rev. 0, 09/2008
+//   Section 3.9
+//   PDF p. 58
+//   Freescale EIS isel APU
+//
+// Applicability:
+//   Extension: isel
+//   Core: e200z1RM supports e200z1. Other cores are named on their processor models.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   PDF page 58 was read.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureISEL      : SubtargetFeature<"isel","HasISEL", "true",
                                         "Enable the isel instruction">;
 def FeatureBPERMD    : SubtargetFeature<"bpermd", "HasBPERMD", "true",
