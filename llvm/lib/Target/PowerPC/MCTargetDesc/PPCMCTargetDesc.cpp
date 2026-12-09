@@ -242,8 +242,53 @@ static MCRegisterInfo *createPPCMCRegisterInfo(const Triple &TT) {
   return X;
 }
 
-// Names that do not identify one instruction set. The generic e200z4 model
-// stays the e200z4 reference-manual core and is not in this list.
+// The name mpc5748g is rejected because it does not name one core.
+// Section 58.1 says this device uses two e200z4204n3 cores and one
+// e200z210n3 core. That page does not print the orderable mpc5748g,
+// and this comment leaves the comparisons unchanged.
+//
+// Requirements:
+//   SRS207, IRS054.
+//
+// References:
+//   NXP:
+//     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+//     Document: MPC5748GRM
+//     Revision: Rev. 7.1
+//     Date: 01/2019
+//     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+//     Page: 2867
+//     PDF Page: 2867
+//     This device uses two e200z4204n3 cores and one e200z210n3
+//     core. The cover lists MPC5747C, MPC5748C, MPC5746G, MPC5747G,
+//     and MPC5748G.
+//
+// Applicability:
+//   Chip: MPC5748G
+//   Silicon: unavailable
+//   Core: two e200z4204n3 and one e200z210n3
+//   Restrictions: The body page says this device and does not repeat
+//   the orderable. The same function also rejects sister-part and
+//   family spellings. Those comparisons are unchanged.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5748G mask-set errata file was opened for
+//   this comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   clang/test/Driver/ppc-mpc5748g.c checks that -mcpu=mpc5748g is
+//   rejected. This commit did not run that test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
+// The generic e200z4 model stays the e200z4 reference-manual core
+// and is not in this list.
 // Implements: SRS207
 // Implements: SRS209
 // Implements: IRS054
