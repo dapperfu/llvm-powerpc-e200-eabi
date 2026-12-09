@@ -483,6 +483,14 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPCompare,     [InstrStage<1, [E200Z4201_FPU]>],
                                  [2, 1, 1]>,
+  // efsmadd family: 2-cycle latency; rD is also a source.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 6.5.2, Table 6-14, page 6-113
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Full rate needs a new rD in back-to-back ops; not
+  // modeled.
+  // Table 6-14 covers the e200z446n3; the e200z4201n3 is assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPFused,       [InstrStage<1, [E200Z4201_FPU]>],
                                  [2, 1, 1, 1]>,
   // Table 14-8: efsdiv latency 13, blocking.
