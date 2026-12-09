@@ -44,6 +44,11 @@ def E200Z6_BU  : FuncUnit;
 // Engineering Note: The manual shows two units; this model merges them File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
 // into one. Issue is one instruction per cycle either way. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 229 to 230
 def E200Z6_FPU : FuncUnit;
+// The SPE unit runs the 64-bit SIMD integer instructions; SPE loads and File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// stores go to the load/store unit. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// Reference Location: Section 7.1, page 7-2; Section 7.2.3.2, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
 def E200Z6_SPE : FuncUnit;
 
 // Table 7-1 (Book E), tables 7-2 through 7-6 (SPE and embedded floating
