@@ -58,6 +58,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   [E200Z6_EU, E200Z6_LSU, E200Z6_BU, E200Z6_FPU, E200Z6_SPE], [], [
   // Table 7-1: integer arithmetic, logical, shift, rotate, compare, and CR
   // logical are latency 1, throughput 1.
+  // add, and, or, neg, extsb, and the other simple integer ops: latency 1, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // throughput 1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-33 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
   InstrItinData<IIC_IntSimple,     [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_IntGeneral,    [InstrStage<1, [E200Z6_EU]>],
