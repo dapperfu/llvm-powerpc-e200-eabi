@@ -286,14 +286,25 @@ def validate_block(body: str, uids: set[str], manifest: set[str]) -> list[str]:
     if assessment not in {"N/A", ""} and paths:
         if not PAGE_RE.search(references):
             errors.append("cited PDF has no PDF p. field")
-    for page in PAGE_RE.findall(body):
-        number = int(page)
-        if number < 1:
-            errors.append("PDF page is not a positive integer")
-        for rel in paths:
-            count = pdf_page_count(rel.rstrip(".,)"))
+    # A page number belongs to the PDF path above it, not to every cited file.
+    current_pdf = None
+    for line in references.splitlines():
+        found_paths = [item.rstrip(".,)") for item in PDF_RE.findall(line)]
+        if found_paths:
+            current_pdf = found_paths[-1]
+        for page in PAGE_RE.findall(line):
+            number = int(page)
+            if number < 1:
+                errors.append("PDF page is not a positive integer")
+                continue
+            if current_pdf is None:
+                errors.append("PDF p. %d appears before a PDF path" % number)
+                continue
+            count = pdf_page_count(current_pdf)
             if count is not None and number > count:
-                errors.append("PDF p. %d is past %d pages in %s" % (number, count, rel))
+                errors.append(
+                    "PDF p. %d is past %d pages in %s" % (number, count, current_pdf)
+                )
     return errors
 
 
