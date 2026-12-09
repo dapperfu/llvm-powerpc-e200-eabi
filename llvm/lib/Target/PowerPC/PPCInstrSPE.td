@@ -823,6 +823,11 @@ def EVDIVWU        : EVXForm_1<1223, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
                                "evdivwu $RT, $RA, $RB", IIC_VecComplex,
                                []>;
 
+// eveqv is primary opcode 4 with extended opcode 0x219 in bits 21-31.
+// e200z759n3CRM Table 6-8 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-207
+// Reference Revision: Rev. 0, 10/2009
 def EVEQV          : EVXForm_1<537, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "eveqv $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
