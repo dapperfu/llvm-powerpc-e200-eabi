@@ -20,6 +20,52 @@ using namespace clang::driver::tools;
 using namespace clang;
 using namespace llvm::opt;
 
+/// Double Reference: getPPCAsmModeForCPU.
+/// Maps a -mcpu name to the assembler mode option the driver passes
+/// to an external assembler: -mpower7 .. -mpower11 for the IBM
+/// server processors (and ppc64le), -many for every other name,
+/// e200 cores included.
+///
+/// Requirements:
+///   N/A - Driver implementation detail for IBM POWER processors.
+///   No reqs/ UID covers assembler mode selection; e200 names take
+///   the -many default.
+///
+/// References:
+///   NXP/Freescale:
+///     EREF 2.0, Rev. 0, 09/2011 (Freescale Semiconductor).
+///     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+///     Section 1.1 and 1.1.1, PDF p. 36, printed p. 1-1.
+///     Closest section: Book III-S (server, PowerPC 2.02
+///     lineage) versus Book III-E (embedded). The page does not
+///     define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=36
+///   STMicroelectronics:
+///     RM0004, DocID13694 Rev 2, May 2015.
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 4.2 Instruction set summary, PDF p. 135, printed p. 135.
+///     Closest section: instruction functional categories. The
+///     page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=135
+///
+/// Applicability:
+///   Clang driver on the host, all PowerPC triples. e200 names
+///   fall to -many; the mapping names no e200 core.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   N/A
+///   Assembler option spelling; neither manufacturer defines it.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver unit.
+///   Review: Independent review not performed.
 const char *ppc::getPPCAsmModeForCPU(StringRef Name) {
   return llvm::StringSwitch<const char *>(Name)
       .Case("pwr7", "-mpower7")
