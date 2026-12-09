@@ -379,6 +379,46 @@
 // RUN:   | FileCheck %s --check-prefix=Z6
 // Z6: "-target-cpu" "e200z6"
 
+// The core table prints e200z759n3 for Core0 and Core1. This
+// page names NXP Semiconductors and Rev. 8, 11/2016. The RUN
+// line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/MPC5777C Reference Manual [MPC5777CRM].pdf
+//     Document: MPC5777C Reference Manual
+//     Revision: Rev. 8
+//     Date: 11/2016
+//     Section: e200z7 Core Complex Overview
+//     Page: 169
+//     PDF Page: 187
+//     Core0 and Core1 are e200z759n3. The checker core on the
+//     same table is e200z758.
+//
+// Applicability:
+//   Chip: MPC5777C
+//   Silicon: unavailable
+//   Core: e200z759n3
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5777c %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z759
 // Z759: "-target-cpu" "e200z759n3"
