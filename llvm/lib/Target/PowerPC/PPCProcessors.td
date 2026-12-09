@@ -504,68 +504,39 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                    FeatureOnlyScalarEFP, FeatureLSP, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext, FeatureVLESC,
                    FeatureMPU, FeatureDecoratedCacheBypass]>;
-// The e200z425n3 model is the processor the tree uses for the
-// MPC5743R main core. MPC5746RRM section 8.1 prints that spelling
-// with VLE, EFPU2, and an LSP APU, and Table 2-1 names the
-// MPC5743R. AN5234 Table 5 prints Core 0 as e200z425 with an
-// e200z424 lock-step core, and no cited page names a silicon
-// revision.
+// AN4802 Table 3 lists the e200z425n3 as Book E No, dual issue, 32x32, with LSP and scalar floating point.
+// AN4802 is an application note. A core reference manual was not opened for this model.
+// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
 //
 // Requirements:
-//   SRS180.
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
 //
 // References:
-//   NXP:
-//     chips/MPC5746RRM.pdf
-//     Document: MPC5746RRM
-//     Revision: Rev. 6, 03/2016, inside the Rev. 6.2, 06/2017 set
-//     Date: 03/2016 on the cited pages; set date 06/2017
-//     Section: 2.5 Core features; 2.8 Feature list, Table 2-1;
-//     7.1 Introduction; 8.1 Overview of the e200z425n3 core
-//     Page: 100, 102, 103, 149, 157
-//     PDF Page: 697, 699, 700, 746, 754
-//     Section 8.1 prints e200z425n3 with VLE, EFPU2, and an LSP
-//     APU. Section 7.1 says Main Core_0 and Main Core_1 use an
-//     e200z425n3 core and Checker Core_0s is an e200z424 lock-step
-//     core. Section 2.5 prints two e200z425 CPUs and one e200z424.
-//     Table 2-1 names an MPC5743R column. These pages do not name
-//     a silicon revision. The Rev. 6 pages name Freescale as the
-//     publisher. The set cover names NXP.
-//     chips/MPC5743R Single-Core Initialization [AN5234].pdf
-//     Document number: AN5234
-//     Revision: Rev. 2
-//     Date: May 2016
-//     Section: 2.3 MPC574xR cores, Table 5
-//     Page: 8
-//     PDF Page: 8
-//     Table 5 prints MPC5743R Core 0 and Core 1 as e200z425.
-//     Core C is an e200z424 lock-step core and cannot be used as
-//     a standalone core. Table 5 does not print e200z425n3.
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2.1, Table 3
+//     PDF p. 4
+//     Book E, issue width, register width, signal processing, and floating point
 //
 // Applicability:
-//   Chip: MPC5743R
-//   Silicon: unavailable
-//   Core: e200z425n3
-//   Restrictions: The model line is unchanged. FeatureLSP remains.
-//   NoSchedModel is unchanged.
+//   Core: e200z425n3. A family name is not this model.
 //
 // Errata:
-//   UNAVAILABLE. No MPC5743R or MPC5746R mask-set errata file is
-//   in e200_references/chips/.
+//   NOT_ASSESSED
 //
 // Reference Assessment:
-//   SINGLE_VERIFIED
+//   SINGLE_PARTIAL
 //
 // Verification:
-//   clang/test/Driver/ppc-e200z425n3.c checks -mcpu=e200z425n3.
-//   This commit did not run that test.
+//   SRD-009 records the Book E column.
+//   This header commit did not run llvm-lit.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Device-to-core configuration traceability.
-//   Review: AI-assisted reference check only. Independent human
-//   review is outstanding.
-// Implements: SRS180
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
