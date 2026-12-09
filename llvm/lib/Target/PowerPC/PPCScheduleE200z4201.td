@@ -530,6 +530,13 @@ def PPCE200Z4201Model : SchedMachineModel {
   // assumed to match.
   // FIXME: Authoritative core reference required.
   let LoadLatency = 2;       // Table 13-1 and Table 14-5.
+  // A mispredicted branch costs at most 3 cycles.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-3, page 4-21
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Table 4-3 covers the e200z446n3; the e200z4201n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   let MispredictPenalty = 3; // Table 14-5 worst-case mispredicted branch.
   let CompleteModel = 0;
   let Itineraries = PPCE200Z4201Itineraries;
