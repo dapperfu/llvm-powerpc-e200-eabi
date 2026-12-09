@@ -283,9 +283,9 @@ def FeatureVolatileContext : SubtargetFeature<"volatile-context",
 // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 100; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 69; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 100
 def FeatureDNH       : SubtargetFeature<"dnh", "HasDNH", "true",
                          "Enable the Debug Notify Halt instructions">;
-// The 32-bit VLE system call e_sc (Power ISA 2.07B Book VLE 4.3), which
-// VLEPEM Rev. 0 and the e200z1-z7 RMs do not have; the MPC57xx e200z4251n3
-// lists it (MPC5744P RM, Rev. 6, Table 15-5).
+// The 32-bit VLE system call e_sc. No e200 core reference manual and not File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// AN4802 lists it. It is set on the e200z4251n3, e200z4201n3 and e200z7260n3. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
 // Implements: SRS005
 def FeatureVLESC     : SubtargetFeature<"vle-esc", "HasVLESC", "true",
                          "Enable the 32-bit VLE system call e_sc",
