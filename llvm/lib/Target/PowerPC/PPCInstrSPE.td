@@ -970,6 +970,12 @@ def EVFSCTUF        : EVXForm_2a<662, (outs sperc:$RT), (ins sperc:$RB),
 def EVFSCTUI        : EVXForm_2a<660, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfsctui $RT, $RB", IIC_VecComplex,
                                 []>;
+// evfsctuiz is primary opcode 4 with extended opcode 0x298 in bits 21-31. Bits
+// 11-15 must be 0. e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the
+// same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-115
+// Reference Revision: Rev. 0, 10/2009
 def EVFSCTUIZ       : EVXForm_2a<664, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfsctuiz $RT, $RB", IIC_VecComplex,
                                 []>;
