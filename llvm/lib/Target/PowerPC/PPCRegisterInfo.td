@@ -1842,6 +1842,7 @@ def FP   : GPR<0 /* arbitrary */, "**FRAME POINTER**">;
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM frame pointer in 64-bit mode. Not an e200 architectural register. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
