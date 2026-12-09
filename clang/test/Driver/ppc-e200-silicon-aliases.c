@@ -43,6 +43,47 @@
 //   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5607b %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z0H
+// Table 5 prints e200z0h on the SPC560B50 columns. The cover
+// prints www.st.com, DocID14629 Rev 9, and July 2015. The RUN
+// line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   STMicroelectronics:
+//     chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf
+//     Document: RM0017
+//     Revision: DocID14629 Rev 9
+//     Date: July 2015
+//     Section: Table 5, SPC560Bx and SPC560Cx device comparison
+//     Page: not printed in the extracted table page
+//     PDF Page: 47
+//     The CPU row is e200z0h, and the columns include
+//     SPC560B50L1, SPC560B50L3, SPC560B50L5, and SPC560B50B2.
+//     The cover, PDF page 1, prints www.st.com.
+//
+// Applicability:
+//   Chip: SPC560B50
+//   Silicon: unavailable
+//   Core: e200z0h
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc560b50 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z0H
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5604p %s 2>&1 \
