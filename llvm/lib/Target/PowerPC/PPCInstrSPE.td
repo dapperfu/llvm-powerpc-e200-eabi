@@ -9789,6 +9789,38 @@ def EVSUBFUSIAAW   : EVXForm_2<1218, (outs sperc:$RT), (ins sperc:$RA),
 def EVSUBFW        : EVXForm_1<516, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evsubfw $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
+// EVSUBIFW is the SPE instruction evsubifw.
+// SPEPEM Table B-1 lists extended opcode 518 for evsubifw.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 326
+//     evsubifw extended opcode 518
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evsubifw.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 326 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evsubifw is primary opcode 4 with extended opcode 0x206 in bits 21-31. UIMM
 // is in bits 11-15 and rB in bits 16-20. e200z759n3CRM Table 6-8 gives the same
 // encoding.
