@@ -1126,6 +1126,11 @@ def E_LHZ : DForm_1<22, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lhz $RST, $addr", IIC_LdStLoad, []>;
 }
 let mayStore = 1 in {
+// e_stb is the D form with primary opcode 13 (0x34000000).
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_STB : DForm_1<13, (outs), (ins gprc:$RST, (memri $D, $RA):$addr),
                     "e_stb $RST, $addr", IIC_LdStStore, []>;
 def E_STW : DForm_1<21, (outs), (ins gprc:$RST, (memri $D, $RA):$addr),
