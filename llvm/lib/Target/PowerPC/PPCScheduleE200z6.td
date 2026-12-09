@@ -474,6 +474,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
 // e200z6 machine model. Single issue (e200z6RM chapter 7; MPC5566RM 1.5.1).
 
 def PPCE200Z6Model : SchedMachineModel {
+  // The core dispatches one instruction per cycle, with no parallel issue.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.1, page 7-2; Section 7.2.3, page 7-10
+  // Reference Revision: Rev. 0, 6/2004
   let IssueWidth = 1;
   let LoadLatency = 3;       // Table 7-1.
   let MispredictPenalty = 3; // Table 7-1 branch latency. The common path is 1.
