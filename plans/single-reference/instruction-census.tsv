@@ -159,7 +159,7 @@ E_CLRRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6668		VLE	implemented but verifi
 E_EXTLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6697		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
 E_EXTRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6726		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
 E_INSLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6755		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
-E_INSRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1907		VLE		not yet read
+E_INSRWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6784		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
 E_CLRLSLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1909		VLE		not yet read
 E_SUB16I	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1914		VLE		not yet read
 E_SUB2I_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1916		VLE		not yet read
