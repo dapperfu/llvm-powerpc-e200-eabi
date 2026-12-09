@@ -1289,6 +1289,11 @@ let Defs = [CARRY] in
 def E_ADDIC : VLEForm_SCI8<0x12, (outs gprc:$RST),
                            (ins gprc:$RA, vlesci8:$SCI8),
                            "e_addic $RST, $RA, $SCI8", IIC_IntGeneral>;
+// e_addic. is e_addic with Rc (bit 20) set, so it is the SCI8 form 0x18009800.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CARRY, CR0] in
 def E_ADDIC_rec : VLEForm_SCI8<0x13, (outs gprc:$RST),
                                (ins gprc:$RA, vlesci8:$SCI8),
