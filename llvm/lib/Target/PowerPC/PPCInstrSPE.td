@@ -2304,6 +2304,11 @@ def EFSNMSUB       : EFXForm_1<715, (outs spe4rc:$RT),
                                "efsnmsub $RT, $RA, $RB", IIC_FPFused, []>,
                      RegConstraint<"$RTi = $RT">;
 let Predicates = [HasSPE, HasEFPMulAdd, HasSPEVector] in {
+// evfsmadd is primary opcode 4 with extended opcode 0x282 in bits 21-31.
+// e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-114
+// Reference Revision: Rev. 0, 10/2009
 def EVFSMADD       : EVXForm_1<642, (outs sperc:$RT),
                                (ins sperc:$RTi, sperc:$RA, sperc:$RB),
                                "evfsmadd $RT, $RA, $RB", IIC_VecComplex, []>,
