@@ -57,7 +57,7 @@ SE_CMPLI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1678	se_cmpli	VLE	implemented an
 SE_SUBI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1712	se_subi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_SUBI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	645		VLE		not yet read
 SE_CMPI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1762	se_cmpi	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_BMASKI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	662		VLE		not yet read
+SE_BMASKI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1796	se_bmaski	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_ANDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	669		VLE		not yet read
 SE_BCLRI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	678		VLE		not yet read
 SE_BGENI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	684		VLE		not yet read
