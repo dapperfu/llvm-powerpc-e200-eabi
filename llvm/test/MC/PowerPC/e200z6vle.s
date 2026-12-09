@@ -179,6 +179,48 @@ efsmadd 5, 3, 4
 evfsnmsub 5, 3, 4
 
 # VLE stays off until -mvle. SPE2, EFPU2, and double precision stay off.
+# Section 3.3.6 describes the SPE APU and scalar
+# single-precision on the lower half of the GPRs. It does not
+# say those features stay off. The checks stay as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Freescale Semiconductor:
+#     chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf
+#     Document: MPC5566 Microcontroller Reference Manual
+#     Revision: Rev. 2
+#     Date: not printed on this page
+#     Section: 3.3.6 Signal Processing Extension APU (SPE APU)
+#     Page: 3-33
+#     PDF Page: 168
+#     Scalar floating-point instructions operate on the lower
+#     half of the GPRs. Vector floating-point instructions
+#     operate on two 32-bit single-precision values.
+#
+# Applicability:
+#   Chip: MPC5566
+#   Silicon: unavailable
+#   Core: e200z6
+#   Restrictions: The checks stay as written.
+#
+# Errata:
+#   UNAVAILABLE for this sentence. The e779 page does not
+#   discuss this compiler default.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The checks were not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 # RUN: echo 'e_add16i 3, 3, 1' | not llvm-mc -triple=powerpc-unknown-eabi \
 # RUN:   -mcpu=e200z6vle 2>&1 | FileCheck %s --check-prefix=OFF
 # RUN: echo 'e_add16i 3, 3, 1' | llvm-mc -triple=powerpc-unknown-eabi \
