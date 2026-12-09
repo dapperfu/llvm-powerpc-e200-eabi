@@ -49,7 +49,57 @@
 #   Evidence: Device-to-core configuration traceability.
 #   Review: AI-assisted reference check only. Independent human
 #   review is outstanding.
-# Memory and RCHW come from MPC5744PRM Rev. 6.1. Composition of multiple
+# Memory and RCHW come from MPC5744PRM Rev. 6.1.
+# The opened file footer prints Rev. 6, 06/2016, and the addendum
+# footer prints Rev. 2, 10/2017. Table 2-6 is the device memory map,
+# and section 56.4.5.2 describes the RCHW. This sentence stays
+# Rev. 6.1 and states no address.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   NXP:
+#     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+#     Document: MPC5744P Reference Manual Addendum
+#     Revision: Rev. 2
+#     Date: 10/2017
+#     Section: Table 2-6 Overview memory map
+#     Page: 77
+#     PDF Page: 78
+#     The table shows the device memory map for the MPC5744P.
+#   NXP:
+#     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+#     Document: MPC5744P Reference Manual
+#     Revision: Rev. 6
+#     Date: 06/2016
+#     Section: 56.4.5.2 Reset Configuration Half-Word
+#     Page: 2233
+#     PDF Page: 2595
+#     Each boot sector contains the RCHW at offset 00h.
+#
+# Applicability:
+#   Chip: MPC5744P
+#   Silicon: unavailable
+#   Core: the core named on the line above
+#   Restrictions: The revision token stays Rev. 6.1.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The revision token was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
+# Composition of multiple
 # ELFs with srec_cat is not required for this lockstep part; flash.srec is
 # produced with llvm-objcopy. If a multi-image merge is needed elsewhere,
 # srec_cat is currently absent from PATH in this environment.
