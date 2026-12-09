@@ -235,7 +235,7 @@ EVAND	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2562	evand	SPE	implemented and veri
 EVANDC	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2602	evandc	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVCMPEQ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2645	evcmpeq	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVCMPGTS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2685	evcmpgts	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EVCMPGTU	llvm/lib/Target/PowerPC/PPCInstrSPE.td	773		SPE		not yet read
+EVCMPGTU	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2725	evcmpgtu	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVCMPLTS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	781		SPE		not yet read
 EVCMPLTU	llvm/lib/Target/PowerPC/PPCInstrSPE.td	789		SPE		not yet read
 EVCNTLSW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	798		SPE		not yet read
