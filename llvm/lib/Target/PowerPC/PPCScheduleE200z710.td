@@ -352,6 +352,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprRFI,        [InstrStage<6, [E200Z710_BU]>],
                                  [6]>,
+  // se_sc and e_sc use latency 4.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprSC,         [InstrStage<4, [E200Z710_BU]>],
                                  [4]>,
   // Table 15-6: efs* latency 4, throughput 1; efsdiv blocking 13
