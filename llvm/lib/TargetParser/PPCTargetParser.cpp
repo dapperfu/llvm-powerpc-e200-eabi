@@ -922,17 +922,48 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
       //   review is outstanding. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
       .Case("mpc5676r", "e200z760")
-      // S32R372 has two computation cores of one architecture.
-      // Reference:
-      //   Document: S32R372 Data Sheet
-      //   Revision: Rev. 4, 08/2018
-      //   Table: Table 1 (CPUs: 2x e200z7260; SIMD: SPE2 + EFP2)
-      //   Document: Safety Manual for S32R372
-      //   Document ID: S32R372SM
-      //   Revision: Rev. 3.1, 08/2018
-      //   Section: 5.6.4 (each performance core is an e200z7260n3)
-      // S32R274 is not rewritten: Core_0 is e200z4201n3 and Core_1/2 are
-      // e200z7260n3 (S32R274RM Rev. 4, Table 13-1). See ambiguousE200CPU.
+      // The name s32r372 selects the compiler model e200z7260n3. The File: none. No architecture PDF defines this object.
+      // data sheet and safety manual named for this part are not in the File: none. No architecture PDF defines this object.
+      // reference collection, so this check cannot confirm the core. File: none. No architecture PDF defines this object.
+      // The S32R274 manual is a different part and is not used here. File: none. No architecture PDF defines this object.
+      // File: none. No architecture PDF defines this object.
+      // Requirements: File: none. No architecture PDF defines this object.
+      //   MISSING - Derived device-specific requirement requires formal File: none. No architecture PDF defines this object.
+      //   allocation. File: none. No architecture PDF defines this object.
+      // File: none. No architecture PDF defines this object.
+      // References: File: none. No architecture PDF defines this object.
+      //   NXP: File: none. No architecture PDF defines this object.
+      //     SOURCE_MISSING. The previous comment named an S32R372 data File: none. No architecture PDF defines this object.
+      //     sheet, Rev. 4, 08/2018, Table 1, and safety manual File: none. No architecture PDF defines this object.
+      //     S32R372SM, Rev. 3.1, 08/2018, section 5.6.4. Neither file is File: none. No architecture PDF defines this object.
+      //     in e200_references/chips/. Those revision, date, table, and File: none. No architecture PDF defines this object.
+      //     section values were not re-established. The manufacturer File: none. No architecture PDF defines this object.
+      //     was not confirmed from a file in this collection. File: none. No architecture PDF defines this object.
+      // File: none. No architecture PDF defines this object.
+      // Applicability: File: none. No architecture PDF defines this object.
+      //   Chip: S32R372 File: none. No architecture PDF defines this object.
+      //   Silicon: unavailable File: none. No architecture PDF defines this object.
+      //   Core: e200z7260n3 in the source mapping. Not confirmed from a File: none. No architecture PDF defines this object.
+      //   chip manual in this collection. File: none. No architecture PDF defines this object.
+      //   Restrictions: S32R274 is a different part. Its manual is not File: none. No architecture PDF defines this object.
+      //   evidence for this alias. File: none. No architecture PDF defines this object.
+      // File: none. No architecture PDF defines this object.
+      // Errata: File: none. No architecture PDF defines this object.
+      //   UNAVAILABLE. No S32R372 mask-set errata file is in File: none. No architecture PDF defines this object.
+      //   e200_references/chips/. File: none. No architecture PDF defines this object.
+      // File: none. No architecture PDF defines this object.
+      // Reference Assessment: File: none. No architecture PDF defines this object.
+      //   SOURCE_MISSING File: none. No architecture PDF defines this object.
+      // File: none. No architecture PDF defines this object.
+      // Verification: File: none. No architecture PDF defines this object.
+      //   clang/test/Driver/s32r-cpu.c checks this alias. This commit File: none. No architecture PDF defines this object.
+      //   did not run that test. File: none. No architecture PDF defines this object.
+      // File: none. No architecture PDF defines this object.
+      // Functional Safety: File: none. No architecture PDF defines this object.
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+      //   Evidence: Device-to-core configuration traceability. File: none. No architecture PDF defines this object.
+      //   Review: AI-assisted reference check only. Independent human File: none. No architecture PDF defines this object.
+      //   review is outstanding. File: none. No architecture PDF defines this object.
       .Case("s32r372", "e200z7260n3")
       // mpc5748g / mpc5746c are not processors: see ambiguousE200CPU.
       // Implements: SRS207
