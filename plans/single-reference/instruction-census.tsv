@@ -1351,7 +1351,7 @@ ZSUBFWGSF	llvm/lib/Target/PowerPC/PPCInstrLSP.td	193		LSP	implemented and verifi
 ZVUNPKHGWSF	llvm/lib/Target/PowerPC/PPCInstrLSP.td	198		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 234 extended opcode 1144 matches the generated definition. The generated body was not edited.
 ZVUNPKHSF	llvm/lib/Target/PowerPC/PPCInstrLSP.td	199		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 234 extended opcode 1144 matches the generated definition. The generated body was not edited.
 ZVUNPKHUI	llvm/lib/Target/PowerPC/PPCInstrLSP.td	200		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 234 extended opcode 1144 matches the generated definition. The generated body was not edited.
-ZVUNPKHSI	llvm/lib/Target/PowerPC/PPCInstrLSP.td	201		LSP		not yet read
+ZVUNPKHSI	llvm/lib/Target/PowerPC/PPCInstrLSP.td	201		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 234 extended opcode 1144 matches the generated definition. The generated body was not edited.
 ZUNPKWGSF	llvm/lib/Target/PowerPC/PPCInstrLSP.td	202		LSP		not yet read
 LSPu5imm	llvm/lib/Target/PowerPC/PPCInstrLSP.td	762		LSP		not yet read
 E_CRNOR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4434	e_crnor	VLE	implemented and verified	VLEPEM XL opcode column matches the zero-operand word.
