@@ -45,7 +45,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 | `e200z448n3` | yes | manual has VLE; model omits FeatureVLE (SRD-013) | SPE 1.1 | EFPU2 | `PPCE200Z448Model` | Partial | RM0029 / MPC5644ARM |
 | `e200z4251n3` | no | only | no (LSP yes) | scalar EFPU2 | `PPCE200Z4Model` | Partial; model lists FeatureBookE (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 4 |
 | `e200z425n3` | no | only | no (LSP yes) | scalar EFPU2 | `NoSchedModel` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 4 |
-| `e200z4256n3` | no | only | no | scalar EFPU2 | `PPCE200Z4256Model` (issue width) | Partial | RM0452 |
+| `e200z4256n3` | no | only | no | scalar EFPU2 | `PPCE200Z4256Model` (issue width) | Partial | RM0452 Rev 4, PDF p. 425 |
 | `e200z4204n3` | no | only | no | scalar efs* | `PPCE200Z4204Model` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 4 |
 | `e200z4201n3` | no | only | no | scalar | `PPCE200Z4201Model` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 4 |
 | `e200z210n3` | no | only | no | no | `PPCE200Z210Model` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 3 |

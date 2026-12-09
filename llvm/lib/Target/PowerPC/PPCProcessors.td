@@ -500,9 +500,40 @@ def : ProcessorModel<"e200z425n3", NoSchedModel,
 def : ProcessorModel<"e200z425Bn3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
-// e200z4256n3 of SPC58NH92 (RM0452). VLE only, dual issue, 32-bit GPRs,
-// scalar EFPU2. No SPE. LSP encodings are unpublished and are not enabled.
-// Schedule is PPCE200Z4256Model (issue width only; latencies not printed).
+// RM0452 describes the e200z4256n3 as a dual-issue VLE core with 32-bit GPRs and EFPU2.
+// The model sets FeatureVLE, FeatureEFPU2, and FeatureOnlyScalarEFP.
+// The page footer says e200z4d while the body names e200z4256n3, so the claim stays partial.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   ST:
+//     e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf
+//     RM0452, Rev 4, June 2021
+//     Overview of the e200z4256n3 and e200z4246
+//     PDF p. 425
+//     Dual-issue VLE design with 32-bit GPRs and EFPU2
+//
+// Applicability:
+//   Core: e200z4256n3. The checker e200z4246 is not a processor model.
+//   Schedule: PPCE200Z4256Model. Issue width is not a cycle-accurate claim.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The body and the footer were both read.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
