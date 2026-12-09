@@ -169,7 +169,7 @@ E_SUBIC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6960		VLE	implemented but verific
 E_SUBIC_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6989		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
 E_CMPWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	7021		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
 E_CMPLWI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	7050		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
-E_LA	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1934		VLE		not yet read
+E_LA	llvm/lib/Target/PowerPC/PPCInstrVLE.td	7081		VLE	implemented but verification incomplete	Assembler pseudo. The expanded encoding was not checked against a simplified-mnemonic table.
 CFENCE_VLE	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6102		VLE	outside qualification scope	Compiler fence expanded after register allocation. It is not a VLE opcode.
 BRINC	llvm/lib/Target/PowerPC/PPCInstrSPE.td	171	brinc	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFDABS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	216	efdabs	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.

@@ -7050,6 +7050,33 @@ def E_CMPWI : VLEAsmPseudo<"e_cmpwi $cr, $rA, $imm",
 def E_CMPLWI : VLEAsmPseudo<"e_cmplwi $cr, $rA, $imm",
                             (ins vlecrrc:$cr, gprc:$rA, s32imm:$imm)>;
 
+// E_LA is an assembler pseudo.
+// The assembler parser expands it before emitting a real instruction.
+// The simplified-mnemonic table named in the nearby comment was not opened for this definition.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Assembler syntax. The emitted opcode is the instruction it expands to.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The definition was read. The cited simplified-mnemonic page was not opened. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // Load address (VLEPIM A.9.2): e_la rD,d(rA) is e_add16i rD,rA,d.
 def E_LA : VLEAsmPseudo<"e_la $rD, $addr",
                         (ins gprc:$rD, (memri $d, $rA):$addr)> {
