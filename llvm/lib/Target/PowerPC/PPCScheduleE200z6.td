@@ -484,6 +484,12 @@ def PPCE200Z6Model : SchedMachineModel {
   // Reference Location: Section 7.2.3.4, page 7-11; Table 7-1, page 7-23
   // Reference Revision: Rev. 0, 6/2004
   let LoadLatency = 3;       // Table 7-1.
+  // A taken branch with no prediction takes 3 cycles to refill the
+  // pipeline.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.3.3, page 7-13; Table 7-1, page 7-23
+  // Engineering Note: The manual gives no separate mispredict cost, so this
+  // refill time is used.
   let MispredictPenalty = 3; // Table 7-1 branch latency. The common path is 1.
   let CompleteModel = 0;
   let Itineraries = PPCE200Z6Itineraries;
