@@ -2350,6 +2350,11 @@ def EVFSNMSUB      : EVXForm_1<651, (outs sperc:$RT),
 // Implements: SRS022
 let DecoderNamespace = "SPE", Predicates = [HasSPE, HasEFPU2] in {
 let isCommutable = 1 in {
+// efsmax is primary opcode 4 with extended opcode 0x2B0 in bits 21-31.
+// e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116
+// Reference Revision: Rev. 0, 10/2009
 def EFSMAX         : EFXForm_1<688, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
                                "efsmax $RT, $RA, $RB", IIC_FPSGeneral,
                                [(set f32:$RT, (fmaxnum f32:$RA, f32:$RB))]>;
