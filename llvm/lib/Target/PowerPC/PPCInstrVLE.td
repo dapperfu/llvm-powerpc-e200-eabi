@@ -6608,6 +6608,33 @@ class VLEAsmPseudo<string asm, dag iops> : PPCAsmPseudo<asm, iops> {
   let Predicates = [HasVLE];
 }
 
+// E_ROTRWI is an assembler pseudo.
+// The assembler parser expands it before emitting a real instruction.
+// The simplified-mnemonic table named in the nearby comment was not opened for this definition.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Assembler syntax. The emitted opcode is the instruction it expands to.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The definition was read. The cited simplified-mnemonic page was not opened. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // Rotate and shift (VLEPIM A.3, Table A-23).
 def E_ROTRWI : VLEAsmPseudo<"e_rotrwi $rA, $rS, $n",
                             (ins gprc:$rA, gprc:$rS, u5imm:$n)>;
