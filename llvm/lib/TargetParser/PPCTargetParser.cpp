@@ -870,11 +870,57 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
       //   review is outstanding. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187
       .Case("mpc5777c", "e200z759n3")
-      // Reference:
-      //   Document: MPC5676R Microcontroller Reference Manual
-      //   Document ID: MPC5676RRM
-      //   File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf
-      //   Behavior: Two identical e200z7 cores; LLVM model is e200z760 (SPE2).
+      // The name mpc5676r selects the compiler model e200z760. The File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // manual says this chip has two identical e200z7 cores with the File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // signal processing extension. It does not print e200z760 or SPE2. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // Requirements: File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   MISSING - Derived device-specific requirement requires formal File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   allocation. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // References: File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   NXP: File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Document: MPC5676RRM File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Revision: Rev 5 File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Date: 9/2012 on the cover. The cited page footer repeats File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Rev 5 and does not repeat the date. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Section: Chapter 1, Device Overview File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Page: 1-1 File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     PDF Page: 23 File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Two e200z7 host processor cores. They support the standard File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Power Architecture instruction set, VLE, and additional DSP File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     instructions. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Section: 1.7 Features Summary File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Page: 1-5 File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     PDF Page: 27 File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Two identical e200z7 CPU core complexes, each with signal File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     processing extension (SPE) instruction support. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //     Original publisher: Freescale Semiconductor. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // Applicability: File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   Chip: MPC5676R File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   Silicon: unavailable File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   Core: e200z7 with SPE. Compiler spelling e200z760. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   Restrictions: The manual does not print e200z760 or SPE2. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   The title page lists only the MPC5676R. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // Errata: File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   UNAVAILABLE. No MPC5676R mask-set errata file is in File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   e200_references/chips/. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // Reference Assessment: File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   SINGLE_PARTIAL File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // Verification: File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   clang/test/Driver/ppc-e200-silicon-aliases.c checks this alias. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   This commit did not run that test. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      // Functional Safety: File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
+      //   review is outstanding. File: e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf PDF p. 23, 27
       .Case("mpc5676r", "e200z760")
       // S32R372 has two computation cores of one architecture.
       // Reference:
