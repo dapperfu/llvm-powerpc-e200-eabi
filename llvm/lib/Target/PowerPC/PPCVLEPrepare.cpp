@@ -140,6 +140,50 @@ INITIALIZE_PASS(PPCVLEPrepare, DEBUG_TYPE, "PowerPC VLE Preparation", false,
 
 FunctionPass *llvm::createPPCVLEPreparePass() { return new PPCVLEPrepare(); }
 
+/// Returns true if a 32-bit value fits the VLE SCI8 immediate. SCI8 is one
+/// 8-bit byte placed at byte 0, 1, 2 or 3, with every other bit equal to the
+/// F bit. The test uses the same encoder as the assembler.
+///
+/// Requirements:
+///   MISSING - No UID is allocated to this helper. The file register lists
+///   SRS059 for this file; SCI8 range checks need a derived requirement.
+///
+/// References:
+///   NXP/Freescale:
+///     instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Rev. 0, 07/2007
+///     Section 3.2, p. 3-5
+///     PDF p. 37, Table 3-2, F, SCL, UI8 (SCI8 format) row
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=37
+///
+///   STMicroelectronics:
+///     cores/e200z3 PowerPC Core Reference Manual [UM0434].pdf
+///     Rev 2, Nov 2013
+///     Section 5.13, p. 153
+///     PDF p. 152, Table 112 rows e_cmpi, e_cmpli, e_mulli
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/cores/e200z3%20PowerPC%20Core%20Reference%20Manual%20%5BUM0434%5D.pdf#page=152
+///     This page lists the SCI8 instructions by name only. No ST document in
+///     e200_references defines the SCI8 format.
+///
+/// Applicability:
+///   VLE, all e200 cores with the VLE APU. Book E code does not use SCI8.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   SINGLE_NXP - Only VLEPEM defines SCI8. The value test itself is in
+///   PPC::encodeVLESCI8, which this helper calls.
+///
+/// Verification:
+///   llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir: immediates with an SCI8
+///   encoding are left unchanged. This commit ran the comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Architectural specification traceability; instruction
+///   encoding range selection.
+///   Review: Independent review not performed.
 static bool isSCI8(uint32_t Value) {
   return PPC::encodeVLESCI8(Value).has_value();
 }
