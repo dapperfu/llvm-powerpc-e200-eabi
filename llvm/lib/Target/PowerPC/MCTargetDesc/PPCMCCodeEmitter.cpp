@@ -347,6 +347,32 @@ PPCMCCodeEmitter::getVLEAdd16IImmEncoding(const MCInst &MI, unsigned OpNo,
 
 // Implements: SRS027
 unsigned
+// getVLESCI8Encoding encodes an SCI8 immediate.
+// The function calls PPC::encodeVLESCI8.
+// The SCI8 scale and fill bits were not read from a page in this pass.
+//
+// Requirements:
+//   SRS027
+//
+// References:
+//   None.
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The function was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 PPCMCCodeEmitter::getVLESCI8Encoding(const MCInst &MI, unsigned OpNo,
                                      SmallVectorImpl<MCFixup> &Fixups,
                                      const MCSubtargetInfo &STI) const {
