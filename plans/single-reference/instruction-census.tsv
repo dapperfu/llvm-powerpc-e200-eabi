@@ -419,7 +419,7 @@ EVSUBFUSIAAW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	9750	evsubfusiaaw	SPE	implem
 EVSUBFW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	9789	evsubfw	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVSUBIFW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	9830	evsubifw	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVXOR	llvm/lib/Target/PowerPC/PPCInstrSPE.td	9869	evxor	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-SPELWZ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2233		SPE		not yet read
+SPELWZ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	10196	lwz	SPE	implemented but verification incomplete	Book E lwz used with an SPE register class. The integer opcode was not re-opened as an SPE encoding.
 SPELWZX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2242		SPE		not yet read
 SPESTW	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2250		SPE		not yet read
 SPESTWX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2259		SPE		not yet read
