@@ -17,7 +17,20 @@ Inventory: 9 units (`unit-inventory.tsv` lines 214-222, phase 1, discovery
 
 ## Progress cursor
 
-Last committed unit: none (note created before the first header commit).
+Last committed unit: 9 of 9, RegisterOperand def inside PPCRegOperand,
+commit c70d7ca2f4d0. File complete.
+
+| # | Symbol | Commit | Assessment |
+|---|---|---|---|
+| 1 | PPCRegisterClass | fa0d894b9354 | IMPLEMENTATION_DERIVED |
+| 2 | PPCNonAllocatableRegisterClass | 2c49f7ef3a74 | IMPLEMENTATION_DERIVED |
+| 3 | PPCRegisterClassWithSize | e26667884a99 | IMPLEMENTATION_DERIVED |
+| 4 | PPCRegisterClassWithPriority | 3904c2c7b180 | N/A (MMA only, no e200 user) |
+| 5 | PPCGPRRegisterClass | 89537a2db313 | DUAL_PARTIAL |
+| 6 | PPCRegOperandOnly | 162452c8a504 | IMPLEMENTATION_DERIVED |
+| 7 | PPCRegOperand | 60af96b2a961 | IMPLEMENTATION_DERIVED |
+| 8 | PPCReg#NAME#AsmOperand | ea6ceeac4e9d | IMPLEMENTATION_DERIVED |
+| 9 | PPCRegOperand RegisterOperand | c70d7ca2f4d0 | IMPLEMENTATION_DERIVED |
 
 ## References opened
 
@@ -84,4 +97,32 @@ has the same bytes as `Programmer's Reference Manual for Book E Processors [RM00
 
 ## Checker and tblgen results
 
-(filled in at the checkpoint)
+- Before each of the 9 header commits:
+  `python3 plans/tools/double_reference_check.py --comment-only llvm/lib/Target/PowerPC/PPCRegisterClasses.td`
+  returned `comment tokens unchanged; added and removed lines are // comments`.
+  The checker's `validate_block()` on each new block returned only
+  `reference path is not in the manifest or the tree` findings for the
+  `e200_references/blob/7855265.../...pdf` text inside the GitHub links
+  (2 per block, 4 for unit 5). No other schema finding.
+- Full mode after the last commit (`python3 plans/tools/double_reference_check.py`):
+  20 lines name this file, all the same link finding (9 blocks). No
+  missing-header finding for this file.
+- llvm-tblgen (`build-e200/bin/llvm-tblgen`, built 2026-12-08 20:22): the
+  PowerPC `.td` files of the working tree were copied twice to the
+  scratchpad, one copy with this file as of d0e9979c38a5 (before the
+  headers) and one as of c70d7ca2f4d0. `PPC.td` was run with
+  `-gen-register-info`, `-gen-asm-matcher` and `-print-records`
+  (`-I <copy> -I llvm/lib/Target/PowerPC -I llvm/include`). All rc 0. The
+  four register-info `.inc` files (Enums 14839, MCDesc 215219, Header
+  10999, TargetDesc 547854 bytes), the asm matcher (1127421 bytes) and the
+  record dump (35498216 bytes) are byte-identical between the two copies.
+  Other sessions' uncommitted `.td` edits were in both copies, so the
+  comparison isolates this file.
+- llvm-lit: not run (no build by decision).
+
+## File checkpoint
+
+- Units: 9; headers with both NXP/Freescale and ST links: 9; gaps: 0.
+- Assessments: IMPLEMENTATION_DERIVED 7, DUAL_PARTIAL 1, N/A 1.
+- Discrepancies: DRD-PPCREGISTERCLASSES-TD-001 (open).
+- Independent review: not performed.
