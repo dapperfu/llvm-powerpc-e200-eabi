@@ -3699,6 +3699,38 @@ def EVFSCTUI        : EVXForm_2a<660, (outs sperc:$RT), (ins sperc:$RB),
 def EVFSCTUIZ       : EVXForm_2a<664, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfsctuiz $RT, $RB", IIC_VecComplex,
                                 []>;
+// EVFSDIV is the SPE instruction evfsdiv.
+// SPEPEM Table B-1 lists extended opcode 649 for evfsdiv.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 322
+//     evfsdiv extended opcode 649
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evfsdiv.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 322 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evfsdiv is primary opcode 4 with extended opcode 0x289 in bits 21-31.
 // e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
 // Reference Part Number: e200z4RM
