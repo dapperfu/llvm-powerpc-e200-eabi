@@ -27,6 +27,11 @@
 // Reference Location: Section 7.1, page 7-2; Section 7.2.3.1, page 7-10 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
 // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
 def E200Z6_EU  : FuncUnit;
+// The load/store unit runs loads, stores, SPE vector loads and stores, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// and the cache and TLB instructions. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// Reference Location: Section 7.1, page 7-2; Section 7.2.3.4, page 7-11 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
+// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 239
 def E200Z6_LSU : FuncUnit;
 def E200Z6_BU  : FuncUnit;
 def E200Z6_FPU : FuncUnit;
