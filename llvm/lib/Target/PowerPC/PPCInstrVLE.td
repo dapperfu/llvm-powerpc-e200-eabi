@@ -967,13 +967,38 @@ def SE_MTAR : VLEForm_RR<0x02, (outs vlealtgprc:$RX), (ins vlegprc:$RY),
 def SE_MFAR : VLEForm_RR<0x03, (outs vlegprc:$RX), (ins vlealtgprc:$RY),
                          "se_mfar $RX, $RY", IIC_IntSimple>;
 
-// se_add, se_mullw, se_sub, se_subf (VLEPEM ch. 3; Table B-3: 0400-0700).
-// se_sub computes RX - RY and se_subf computes RY - RX.
-// se_add is the RR form 0x0400 with RY in bits 8:11 and RX in bits 12:15.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-55 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_ADD is the VLE instruction se_add.
+// VLEPEM lists it as RR_tied with opcode column 0x0400.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 133
+//     se_add 0x0400
+//
+// Applicability:
+//   VLE short form RR_tied. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 133 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_ADD : VLEForm_RR_tied<0x04, "se_add $RX, $RY", IIC_IntSimple>;
 // se_mullw is the RR form 0x0500 with RY in bits 8:11 and RX in bits 12:15.
 // Reference Part Number: e200z3coreRM

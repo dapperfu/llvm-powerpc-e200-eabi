@@ -27,7 +27,7 @@ SE_MTCTR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	858	se_mtctr	VLE	implemented and
 SE_MR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	899	se_mr	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_MTAR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	933	se_mtar	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_MFAR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	967	se_mfar	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_ADD	llvm/lib/Target/PowerPC/PPCInstrVLE.td	360		VLE		not yet read
+SE_ADD	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1002	se_add	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_MULLW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	366		VLE		not yet read
 SE_SUB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	372		VLE		not yet read
 SE_SUBF	llvm/lib/Target/PowerPC/PPCInstrVLE.td	378		VLE		not yet read
