@@ -39,7 +39,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 |---|---|---|---|---|---|---|---|
 | `e200z0` / `e200z0h` | manual is VLE-only; FeatureVLE implies Book E (SRD-005) | only | no | no | `PPCE200Z0Model` | Partial; FeatureMFTB is SRD-001 | `e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf` |
 | `e200z1` | yes | manual implements VLE; model omits FeatureVLE (SRD-006) | no | no | none | Partial | `.../e200z1 Power Architecture Core Reference Manual [e200z1RM].pdf` |
-| `e200z3` | yes | optional | SPE APU | SPFP | none | Partial | `.../e200z3 PowerPC Core Reference Manual [UM0434].pdf` / `e200z3coreRM` |
+| `e200z3` | yes | manual implements VLE; model omits FeatureVLE (SRD-007) | SPE APU | SPFP | none | Partial; GPR file is SRD-002 | `.../e200z3 PowerPC Core Reference Manual [UM0434].pdf` / `e200z3coreRM` |
 | `e200z4d` | yes | yes | SPE 1.1 | (chip) | none yet | Partial (new) | RM0032 device section; not an n3 cover name |
 | `e200z446n3` | yes | optional | SPE 1.1 | EFPU2 | none applied | Partial | `.../e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf` |
 | `e200z448n3` | yes | optional | SPE 1.1 | EFPU2 | `PPCE200Z448Model` | Partial | RM0029 / MPC5644ARM |

@@ -219,14 +219,50 @@ def : ProcessorModel<"e200z0h", PPCE200Z0Model,
 def : ProcessorModel<"e200z1", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
-// The e200z3: single issue, 32-bit Book E with VLE pages, isel, msync, the File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
-// SPE and single-precision scalar and vector embedded floating point with the File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
-// multiply-add instructions. Power ISA floating point traps, so no FPRs. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
-// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
-// Reference Location: Sections 1.1, 1.3, 1.4, 3.7, pages 1-3, 1-7 to 1-8, 3-4 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
-// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
-// FIXME: Section 1.1, page 1-3, gives 64-bit GPRs, but this model does not File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
-// set FeatureGPR64File. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 35, 39 to 40, 132
+// The e200z3 is single-issue, with 64-bit GPRs, the VLE category, and embedded floating point.
+// The model sets the single-precision and multiply-add flags and does not set FeatureVLE or FeatureGPR64File.
+// Those two gaps are SRD-007 and SRD-002. The feature list was not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+//     e200z3coreRM, Rev. 2, 06/2008
+//     Printed p. 1-3
+//     PDF p. 35
+//     Single-issue design with 64-bit GPRs
+//     e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+//     e200z3coreRM, Rev. 2, 06/2008
+//     Feature list, printed p. 1-4
+//     PDF p. 36
+//     VLE category
+//     e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+//     e200z3coreRM, Rev. 2, 06/2008
+//     Section 3.10.6, printed p. 3-15
+//     PDF p. 143
+//     Scalar and vector single-precision floating point
+//
+// Applicability:
+//   Core: e200z3. The same manual also names e200z335, which is not a model.
+//   Schedule: NoSchedModel.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_MISMATCH
+//
+// Verification:
+//   SRD-002 records the register file. SRD-007 records FeatureVLE.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP, FeatureEFPMulAdd]>;
