@@ -104,4 +104,47 @@ RCHW:
 	 */
 	.short 0x015A
 	.short 0
+	/* app_entry is stored at offset 0x04. Section 56.4.5.2
+	 * boots from the application start address at that offset
+	 * after a valid BOOT_ID. The directive was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+	 *     Document: MPC5744P Reference Manual
+	 *     Revision: Rev. 6
+	 *     Date: 06/2016
+	 *     Section: 56.4.5.2 Reset Configuration Half-Word
+	 *     Page: 2233
+	 *     PDF Page: 2595
+	 *     A valid BOOT_ID boots from the application start
+	 *     address at offset 04h in the boot sector.
+	 *
+	 * Applicability:
+	 *   Chip: MPC5744P
+	 *   Silicon: unavailable
+	 *   Core: e200z4251n3 is the application core named by the
+	 *   linker comment.
+	 *   Restrictions: The directive stays .long app_entry.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_VERIFIED
+	 *
+	 * Verification:
+	 *   The directive was not changed. This commit did not run a
+	 *   test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	.long app_entry
