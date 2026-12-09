@@ -2150,6 +2150,11 @@ def EVSTWWE        : EVXForm_D<825, (outs), (ins sperc:$RT, (spe4dis $D, $RA):$d
 // Reference Revision: Rev. 0, 10/2009
 def EVSTWWEX       : EVXForm_1<824, (outs), (ins sperc:$RT, (memrr $RA, $RB):$dst),
                                "evstwwex $RT, $dst", IIC_LdStStore, []>;
+// evstwwo is primary opcode 4 with extended opcode 0x33D in bits 21-31. UIMM is
+// in bits 16-20. e200z759n3CRM Table 6-9 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.2, Table 7-12, page 7-210
+// Reference Revision: Rev. 0, 10/2009
 def EVSTWWO        : EVXForm_D<829, (outs), (ins sperc:$RT, (spe4dis $D, $RA):$dst),
                                "evstwwo $RT, $dst", IIC_LdStStore, []>;
 def EVSTWWOX       : EVXForm_1<828, (outs), (ins sperc:$RT, (memrr $RA, $RB):$dst),
