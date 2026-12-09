@@ -338,6 +338,14 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 1, 08/2011
   InstrItinData<IIC_SprMFPMR,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
                                  [4, 1]>,
+  // mtpmr writes a performance monitor register. Latency 4 is borrowed
+  // from the debug and optional-unit SPR row.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Engineering Note: Neither timing table lists mtpmr.
+  // Reference Part Number: AN4341
+  // Reference Location: Section 3, page 3
+  // Reference Revision: Rev. 1, 08/2011
   InstrItinData<IIC_SprMTPMR,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
                                  [4, 1]>,
   // Table 4-3: mtmsr, wrtee, and wrteei are latency 6, serialized.
