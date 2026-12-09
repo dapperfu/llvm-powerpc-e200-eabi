@@ -448,7 +448,7 @@ EVFSDIFF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11104	evfsdiff	SPE	implemented a
 EVFSSUMDIFF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11143	evfssumdiff	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
 EVFSDIFFSUM	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11182	evfsdiffsum	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
 EVFSADDX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11221	evfsaddx	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
-EVFSSUBX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2492		SPE		not yet read
+EVFSSUBX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	11260	evfssubx	SPE	implemented and verified	e200z4RM opcode table extended opcode matches the definition.
 EVFSADDSUBX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2499		SPE		not yet read
 EVFSSUBADDX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2506		SPE		not yet read
 EVFSMULX	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2513		SPE		not yet read
