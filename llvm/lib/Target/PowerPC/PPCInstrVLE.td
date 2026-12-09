@@ -1653,6 +1653,12 @@ def E_CMPL16I : VLEForm_I16A<0x15, (outs), (ins gprc:$RA, vleu16imm16d:$IMM),
 // FIXME: Authoritative core reference required.
 def E_CMPH16I : VLEForm_I16A<0x16, (outs), (ins gprc:$RA, vles16imm16d:$IMM),
                              "e_cmph16i $RA, $IMM", IIC_IntCompare>;
+// e_cmphl16i is the I16A form 0x7000B800 with XO 0x17 in bits 16:20. The 16-bit
+// immediate is split: bits 0:4 in 6:10 and bits 5:15 in 21:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_CMPHL16I : VLEForm_I16A<0x17, (outs),
                               (ins gprc:$RA, vleu16imm16d:$IMM),
                               "e_cmphl16i $RA, $IMM", IIC_IntCompare>;
