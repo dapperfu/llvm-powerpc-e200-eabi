@@ -303,7 +303,38 @@ PPC_CPU("e200z1",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
 //   Evidence: CPU-name traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 PPC_CPU("e200z3",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
-// e200z4RM, Rev. 0, supports e200z446n3. The name e200z4 is not a processor.
+// Parser row for e200z446n3. The manual names the core. It does not define this -mcpu spelling.
+// The overview names the e200z446n3.
+// The row selects that processor model and marks both operating-system builtin tests unsupported.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     PDF p. 43
+//     The overview names the e200z446n3
+//
+// Applicability:
+//   Core: e200z446n3. This row is the parser spelling, not a second core.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The cited page was opened while the processor model was documented.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: CPU-name traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 PPC_CPU("e200z446n3",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
 PPC_CPU("e200z448n3",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
 // Implements: SRS004
