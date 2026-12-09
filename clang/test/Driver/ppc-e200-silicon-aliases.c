@@ -2,6 +2,45 @@
 
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z0h %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z0H
+// Table 2-1 prints e200z0h for the MPC5607B. This page names
+// Freescale Semiconductor and Rev. 7.1. The RUN line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   Freescale Semiconductor:
+//     chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf
+//     Document: MPC5607B Microcontroller Reference Manual
+//     Revision: Rev. 7.1
+//     Date: not printed on this page
+//     Section: 2.2 MPC5607B device comparison, Table 2-1
+//     Page: 33
+//     PDF Page: 44
+//     The CPU row is e200z0h. The same page says the host core
+//     only implements the VLE APU.
+//
+// Applicability:
+//   Chip: MPC5607B
+//   Silicon: unavailable
+//   Core: e200z0h
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5607b %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z0H
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc560b50 %s 2>&1 \
