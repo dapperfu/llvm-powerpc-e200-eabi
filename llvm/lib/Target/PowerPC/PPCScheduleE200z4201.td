@@ -329,6 +329,8 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStDCBI,      [InstrStage<1, [E200Z4201_LSU]>],
                                  [1, 1, 1]>,
+  // icbi: modeled as 1 cycle.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStICBI,      [InstrStage<1, [E200Z4201_LSU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_LdStSync,      [InstrStage<1, [E200Z4201_LSU]>],
