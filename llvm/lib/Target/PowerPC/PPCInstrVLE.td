@@ -1140,6 +1140,11 @@ def E_STB : DForm_1<13, (outs), (ins gprc:$RST, (memri $D, $RA):$addr),
 // FIXME: Authoritative core reference required.
 def E_STW : DForm_1<21, (outs), (ins gprc:$RST, (memri $D, $RA):$addr),
                     "e_stw $RST, $addr", IIC_LdStStore, []>;
+// e_sth is the D form with primary opcode 23 (0x5C000000).
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_STH : DForm_1<23, (outs), (ins gprc:$RST, (memri $D, $RA):$addr),
                     "e_sth $RST, $addr", IIC_LdStStore, []>;
 }
