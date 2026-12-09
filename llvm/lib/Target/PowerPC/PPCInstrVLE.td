@@ -4267,6 +4267,38 @@ def E_RLW : XForm_6<31, 280, (outs gprc:$RA), (ins gprc:$RST, gprc:$RB),
 // FIXME: Authoritative core reference required.
 def E_RLWI : XForm_10<31, 312, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
                       "e_rlwi $RA, $RST, $RB", IIC_IntRotate, []>;
+// E_SRWI is the 32-bit VLE instruction e_srwi.
+// VLEPEM lists opcode column 0x7C000470 for e_srwi.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_srwi 0x7C000470
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_srwi is the X form 0x7C000470: primary opcode 31, extended opcode 568.
 // Reference Part Number: e200z3coreRM
 // Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
