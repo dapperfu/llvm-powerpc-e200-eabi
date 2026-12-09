@@ -5490,6 +5490,38 @@ def EVMHESMI       : EVXForm_1<1033, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 // Reference Location: Section 7.7.3, Table 7-13, page 7-210
 // Reference Revision: Rev. 0, 10/2009
 let Defs = [SPEACC] in
+// EVMHESMIA is the SPE instruction evmhesmia.
+// SPEPEM Table B-1 lists extended opcode 1065 for evmhesmia.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 323
+//     evmhesmia extended opcode 1065
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evmhesmia.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 323 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVMHESMIA      : EVXForm_1<1065, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhesmia $RT, $RA, $RB", IIC_VecComplex, []>;
 // evmhesmiaaw is primary opcode 4 with extended opcode 0x509 in bits 21-31.
