@@ -399,6 +399,38 @@ def EFDCFSID       : EFXForm_2a<739, (outs sperc:$RT), (ins gprc:$RB),
                                 "efdcfsid $RT, $RB", IIC_FPDGeneral,
                                 []>;
 
+// EFDCFUF is the SPE instruction efdcfuf.
+// SPEPEM Table B-1 lists extended opcode 754 for efdcfuf.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 319
+//     efdcfuf extended opcode 754
+//
+// Applicability:
+//   SPE or embedded floating-point instruction efdcfuf.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 319 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // efdcfuf is primary opcode 4 with extended opcode 0x2F2 in bits 21-31. e200z4
 // reserves 0x2E0-0x2FF (bits 21-28 0b010111xx) for EFP double precision and
 // does not implement it.
