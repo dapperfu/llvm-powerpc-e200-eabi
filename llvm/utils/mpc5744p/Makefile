@@ -1,4 +1,54 @@
 # One ELF for the MPC5744P lockstep application core (e200z4251n3).
+# Chapter 7.2 names Main Core_0 as an e200z425n3 and Checker Core_0s
+# as an e200z424 in lock step. The addendum names the e200z4251n3.
+# This line stays e200z4251n3.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   NXP:
+#     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+#     Document: MPC5744P Reference Manual
+#     Revision: Rev. 6
+#     Date: 06/2016
+#     Section: 7.2 Core modules
+#     Page: 173
+#     PDF Page: 535
+#     The Main Core_0 uses an e200z425n3 core. Checker Core_0s
+#     uses an e200z424 core in lock step.
+#   NXP:
+#     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+#     Document: MPC5744P Reference Manual Addendum
+#     Revision: Rev. 2
+#     Date: 10/2017
+#     Section: Core Detailed Description
+#     Page: 118
+#     PDF Page: 119
+#     The e200z4251n3 and e200z424 are dual-issue, 32-bit Power
+#     VLE compliant designs.
+#
+# Applicability:
+#   Chip: MPC5744P
+#   Silicon: unavailable
+#   Core: e200z4251n3 as written on this line
+#   Restrictions: The core token stays as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The core token was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 # Memory and RCHW come from MPC5744PRM Rev. 6.1. Composition of multiple
 # ELFs with srec_cat is not required for this lockstep part; flash.srec is
 # produced with llvm-objcopy. If a multi-image merge is needed elsewhere,
