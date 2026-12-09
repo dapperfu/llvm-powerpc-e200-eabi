@@ -8838,6 +8838,38 @@ def EVSLW          : EVXForm_1<548, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVSPLATFI      : EVXForm_2<555, (outs sperc:$RT), (ins s5imm:$RA),
                                "evsplatfi $RT, $RA", IIC_VecGeneral, []>;
+// EVSPLATI is the SPE instruction evsplati.
+// SPEPEM Table B-1 lists extended opcode 553 for evsplati.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 326
+//     evsplati extended opcode 553
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evsplati.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 326 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evsplati is primary opcode 4 with extended opcode 0x229 in bits 21-31. SIMM
 // is in bits 11-15 and bits 16-20 must be 0. e200z759n3CRM Table 6-8 gives the
 // same encoding.
