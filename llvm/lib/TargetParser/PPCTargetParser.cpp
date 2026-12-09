@@ -57,7 +57,51 @@ StringRef normalizeCPUName(StringRef CPUName) {
       .Case("G4", "g4")
       .Case("G4+", "g4+")
       .Case("8548", "e500")
-      // The MPC5744P device name selects its core (IRS002).
+      // The name mpc5744p tells the compiler to use the MPC5744P main File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // core. That core is the e200z4251n3. The lockstep checker is a File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // different core, and this name does not select it. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // Requirements: File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   IRS002 File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // References: File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   NXP: File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //     e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //     Document: MPC5744PRM File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //     Revision: Rev. 6 File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //     Date: 06/2016 File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //     Section: 14.1 Introduction File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //     Page: 355 File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //     PDF Page: 717 File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //     Main Core_0 uses an e200z4251n3 core. Checker Core_0s is an File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //     e200z424 core. The PDF cover is the Rev. 6.1, 10/2017 set. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // Applicability: File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   Chip: MPC5744P File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   Silicon: unavailable File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   Core: e200z4251n3 (Main Core_0) File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   Restrictions: This alias does not select Checker Core_0s File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   (e200z424). The cited page does not name a silicon mask. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // Errata: File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   UNAVAILABLE. No MPC5744P mask-set errata file is in File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   e200_references/chips/. The manual addendum, MPC5744PRMAD File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   Rev. 2, 10/2017, Table 1-1, printed p. 14, PDF p. 15, adds File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   that the checker core can be disabled by the soc_conf DCF File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   record. That note does not change the Main Core_0 identity. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // Reference Assessment: File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   SINGLE_VERIFIED File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // Verification: File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   clang/test/Driver/ppc-mpc5744p-cpu.c checks this alias. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   This commit did not run that test. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      // Functional Safety: File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
+      //   review is outstanding. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
       .Case("mpc5744p", "e200z4251n3")
       // The MPC5743R device name selects its core (IRS047). The match is
       // that spelling. It is not a family name and it is not the e200z4251n3.
