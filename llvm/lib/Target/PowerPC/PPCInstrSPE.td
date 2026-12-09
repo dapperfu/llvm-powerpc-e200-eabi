@@ -2242,6 +2242,11 @@ def SPELWZ        : DForm_1<32, (outs spe4rc:$RST), (ins (memri $D, $RA):$addr),
 def SPELWZX       : XForm_1<31,  23, (outs spe4rc:$RST), (ins (memrr $RA, $RB):$addr),
                             "lwzx $RST, $addr", IIC_LdStLoad,
                             [(set f32:$RST, (load xaddr:$addr))]>;
+// stw stores an f32 held in a GPR; it is the D-form stw, primary opcode 36.
+// Only the assembly parser matches this alias.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 3.18.1, Table 3-5, page 3-32
+// Reference Revision: Rev. 0, 10/2009
 def SPESTW        : DForm_1<36, (outs), (ins spe4rc:$RST, (memri $D, $RA):$addr),
                             "stw $RST, $addr", IIC_LdStStore,
                             [(store f32:$RST, iaddr:$addr)]>;
