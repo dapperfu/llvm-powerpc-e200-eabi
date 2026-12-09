@@ -1283,7 +1283,7 @@ STHDCBX	llvm/lib/Target/PowerPC/PPCInstrE200.td	513	sthdcbx	E200	blocked by miss
 STWDCBX	llvm/lib/Target/PowerPC/PPCInstrE200.td	549	stwdcbx	E200	blocked by missing reference material	EREF or AN4802 page opened for this mnemonic.
 ZVADDIH	llvm/lib/Target/PowerPC/PPCInstrLSP.td	81		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 225 extended opcode 512 matches the generated definition. The generated body was not edited.
 ZVSUBIFH	llvm/lib/Target/PowerPC/PPCInstrLSP.td	82		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 225 extended opcode 513 matches the generated definition. The generated body was not edited.
-ZVADDH	llvm/lib/Target/PowerPC/PPCInstrLSP.td	83		LSP		not yet read
+ZVADDH	llvm/lib/Target/PowerPC/PPCInstrLSP.td	83		LSP	implemented and verified	LSPAPURM Rev. 3 Table 15 PDF p. 225 extended opcode 516 matches the generated definition. The generated body was not edited.
 ZVSUBFH	llvm/lib/Target/PowerPC/PPCInstrLSP.td	84		LSP		not yet read
 ZVADDSUBFH	llvm/lib/Target/PowerPC/PPCInstrLSP.td	85		LSP		not yet read
 ZVSUBFADDH	llvm/lib/Target/PowerPC/PPCInstrLSP.td	86		LSP		not yet read
