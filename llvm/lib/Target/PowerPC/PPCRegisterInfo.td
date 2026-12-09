@@ -2902,6 +2902,7 @@ def SPERC : PPCRegisterClass<[f64, v2i32, v4i16, v8i8, v1i64, v2f32], 64,
 // Applicability: File: none. No architecture PDF defines this object.
 //   SPE2 modify-form loads and stores, if the unread section says rA 0 is illegal. Not confirmed here. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   NOT_ASSESSED File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
