@@ -4,7 +4,9 @@ Inventory: 10 units (`unit-inventory.tsv` lines 4375-4384, phase 3, discovery `P
 
 ## Progress cursor
 
-Last committed unit: none (note created before the first header commit).
+Last committed unit: rewriteCompare (unit 5 of 10, commit 2befc29788d1). Next: rewriteWithRegister.
+
+Commits so far: a88036df2367 INITIALIZE_PASS (N/A), 1bda38bf4c9a isSCI8 (SINGLE_NXP), b3db0e33a6e0 needsWideImm (SINGLE_NXP), e8c0f2816701 loadImm (IMPLEMENTATION_DERIVED), 2befc29788d1 rewriteCompare (DUAL_PARTIAL).
 
 Order: INITIALIZE_PASS, isSCI8, needsWideImm, loadImm, rewriteCompare, rewriteWithRegister, rewriteTied, rewriteLoadImm20, rewrite, runOnMachineFunction.
 
