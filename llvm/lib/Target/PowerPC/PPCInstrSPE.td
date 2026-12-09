@@ -1039,6 +1039,12 @@ def EVFSTSTEQ       : EVXForm_3<670, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB
 // Reference Revision: Rev. 0, 10/2009
 def EVFSTSTGT       : EVXForm_3<668, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "evfststgt $crD, $RA, $RB", IIC_VecGeneral, []>;
+// evfststlt is primary opcode 4 with extended opcode 0x29D in bits 21-31. crfD
+// is in bits 6-8 and bits 9-10 are 0. e200z759n3CRM Table 5-16 and e200z760RM
+// Table 5-16 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-115
+// Reference Revision: Rev. 0, 10/2009
 def EVFSTSTLT       : EVXForm_3<669, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "evfststlt $crD, $RA, $RB", IIC_VecGeneral, []>;
 }
