@@ -720,7 +720,11 @@ def SE_SRAWI : VLEForm_IM5_tied<0x35, "se_srawi $RX, $UI5", IIC_IntShift>;
 // FIXME: Authoritative core reference required.
 def SE_SLWI : VLEForm_IM5_tied<0x36, "se_slwi $RX, $UI5", IIC_IntSimple>;
 
-// se_li (VLEPEM ch. 3; Table B-3: 4800): GPR(RX) <- zero-extended UI7.
+// se_li is the IM7 form 0x4800 with UI7 in bits 5:11 and RX in bits 12:15.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let isReMaterializable = 1, isAsCheapAsAMove = 1, isMoveImm = 1 in
 def SE_LI : VLEForm_IM7<0x09, (outs vlegprc:$RX), (ins u7imm:$UI7),
                         "se_li $RX, $UI7", IIC_IntSimple>;
