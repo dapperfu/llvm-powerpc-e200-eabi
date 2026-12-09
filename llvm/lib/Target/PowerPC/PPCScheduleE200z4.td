@@ -539,6 +539,13 @@ def PPCE200Z4Model : SchedMachineModel {
   // Reference Location: Section 2.1, Table 3, page 4
   // Reference Revision: Rev 0, 10/2013
   let IssueWidth = 2;        // Dual issue (15.3).
+  // Loads have 2-cycle latency: one load-to-use bubble.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 1.4, page 1-12
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Section 1.4 covers the e200z446n3; the e200z4251n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   let LoadLatency = 2;       // Table 15-3. Overridden by OperandCycles when
                              // the itineraries are queried.
   let MispredictPenalty = 3; // Table 15-3: worst-case mispredicted branch.
