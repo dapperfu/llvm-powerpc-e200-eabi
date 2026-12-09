@@ -2281,6 +2281,38 @@ def EVABS          : EVXForm_2<520, (outs sperc:$RT), (ins sperc:$RA),
                                "evabs $RT, $RA", IIC_VecGeneral,
                                []>;
 
+// EVADDIW is the SPE instruction evaddiw.
+// SPEPEM Table B-1 lists extended opcode 514 for evaddiw.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 321
+//     evaddiw extended opcode 514
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evaddiw.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evaddiw is primary opcode 4 with extended opcode 0x202 in bits 21-31. UIMM is
 // in bits 11-15 and rB in bits 16-20. e200z759n3CRM Table 6-8 gives the same
 // encoding.
