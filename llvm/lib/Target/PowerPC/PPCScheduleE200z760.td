@@ -51,6 +51,10 @@ def E200Z760_BU  : FuncUnit;
 // Engineering Note: Table 4-1 does not let scalar and vector float issue in File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
 // the same cycle, so the model shares one unit. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
 def E200Z760_FPU : FuncUnit;
+// Vector integer (SPE) unit. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 137
+// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 137
+// Reference Location: Section 4.2, page 4-4 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 137
+// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 137
 def E200Z760_SPE : FuncUnit;
 
 def PPCE200Z760Itineraries : ProcessorItineraries<
