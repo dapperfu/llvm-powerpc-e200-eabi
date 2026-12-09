@@ -1399,6 +1399,12 @@ let hasSideEffects = 0 in {
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 def E_CMPI : VLEForm_SCI8_cmp<0b000, "e_cmpi $BF, $RA, $SCI8">;
+// e_cmpli is the SCI8 form 0x1880A800 with 0b001 in bits 6:8 and BF32 in bits
+// 9:10, so it can set only CR0-CR3.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_CMPLI : VLEForm_SCI8_cmp<0b001, "e_cmpli $BF, $RA, $SCI8">;
 
 // e_cmph, e_cmphl (VLEPEM ch. 3; Table B-3: 7C00001C, 7C00005C) compare the
