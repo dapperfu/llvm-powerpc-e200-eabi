@@ -2865,6 +2865,32 @@ def vlesci8 : Operand<i32> {
   let OperandType = "OPERAND_IMMEDIATE";
 }
 
+// PPCDispD8Operand is an assembler operand.
+// It describes an operand field or a memory operand for the assembler.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal operand description.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // D8 (VLEPEM Table 3-2): an 8-bit signed displacement added to GPR(RA), or to
 // 0 if RA = 0.
 def PPCDispD8Operand : AsmOperandClass {
