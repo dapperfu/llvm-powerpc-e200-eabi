@@ -1251,8 +1251,11 @@ def E_STMW : VLEForm_D8<0x09, (outs),
 //===----------------------------------------------------------------------===//
 
 let hasSideEffects = 0 in {
-// e_add16i (VLEPEM ch. 3; Table B-3: 1C000000): GPR(RD) <- GPR(RA) + EXTS(SI).
-// RA = 0 is not a special case.
+// e_add16i is the D form with primary opcode 7 (0x1C000000).
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_ADD16I : DForm_2<7, (outs gprc:$RST), (ins gprc:$RA, vleadd16iimm:$D),
                        "e_add16i $RST, $RA, $D", IIC_IntSimple, []>;
 
