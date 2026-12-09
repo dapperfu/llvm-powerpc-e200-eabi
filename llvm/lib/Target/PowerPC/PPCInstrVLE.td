@@ -157,12 +157,38 @@ class VLEForm_RR_cmp<bits<8> opcode, string asmstr>
 //===----------------------------------------------------------------------===//
 
 let hasSideEffects = 1 in {
-// se_illegal, se_isync, se_sc (VLEPEM ch. 3; Table B-3: 0000, 0001, 0002).
-// se_illegal is the 16-bit C-form word 0x0000.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_ILLEGAL is the 16-bit VLE C-form instruction se_illegal.
+// VLEPEM Table B-3 lists C 0000 as se_illegal.
+// The definition places that word in bits 0 through 15. The LK variants are not this row.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table B-3
+//     PDF p. 141
+//     C 0000 se_illegal Illegal
+//
+// Applicability:
+//   VLE 16-bit C form. Core availability is not restated on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-3 on PDF p. 141 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_ILLEGAL : VLEForm_C<0x0000, "se_illegal", IIC_BrB>;
 // se_isync is the 16-bit C-form word 0x0001.
 // Reference Part Number: e200z3coreRM
