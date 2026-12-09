@@ -3506,6 +3506,38 @@ let isBarrier = 1 in
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_B : VLEForm_BD8_b<0, (outs), (ins vlebrtarget8:$BD8), "se_b $BD8">;
+// SE_BC is the VLE instruction se_bc.
+// PDF p. 45 shows bits 0 through 4 as 11100, then BO16, BI16, and BD8. The class fixes those opcode bits.
+// The definition uses that encoding. Operand fields other than the record or link bit are not in this sentence.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction diagram
+//     PDF p. 45
+//     se_bc
+//
+// Applicability:
+//   VLE instruction se_bc. Core availability is not on this page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 45 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_BC : VLEForm_BD8_bc<(outs),
                            (ins u1imm:$BO16, vlecr0bitrc:$BI16,
                                 vlebrtarget8:$BD8),
