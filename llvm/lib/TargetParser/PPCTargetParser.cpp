@@ -965,7 +965,54 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Review: AI-assisted reference check only. Independent human File: none. No architecture PDF defines this object.
       //   review is outstanding. File: none. No architecture PDF defines this object.
       .Case("s32r372", "e200z7260n3")
-      // mpc5748g / mpc5746c are not processors: see ambiguousE200CPU.
+      // The name mpc5748g is not rewritten to one core in this function. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // The manual says this device has two e200z4204n3 cores and one File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // e200z210n3 core. The rejection text is in ambiguousE200CPU. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // Requirements: File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   SRS207 File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   IRS052 File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // References: File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   NXP: File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     Document: MPC5748GRM File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     Revision: Rev. 7.1 File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     Date: 01/2019 File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     Page: 2867 File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     PDF Page: 2867 File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     This device uses two e200z4204n3 cores and one e200z210n3 File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     core. The page says "this device" and does not repeat the File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     orderable MPC5748G. The title page says the manual also File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //     supports MPC5747C, MPC5748C, MPC5746G, and MPC5747G. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // Applicability: File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   Chip: MPC5748G File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   Silicon: unavailable File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   Core: two e200z4204n3 and one e200z210n3. This function does File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   not select either spelling. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   Restrictions: The cited page does not name the orderable, and File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   it does not number the cores. The title page lists other File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   orderables. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // Errata: File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   UNAVAILABLE. No MPC5748G mask-set errata file is in File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   e200_references/chips/. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // Reference Assessment: File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   SINGLE_PARTIAL File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // Verification: File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   clang/test/Driver/ppc-e200-ambiguous.c and File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   clang/test/Driver/ppc-mpc5748g.c check that this name is File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   rejected. This commit did not run those tests. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      // Functional Safety: File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
+      //   review is outstanding. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
       // Implements: SRS207
       // Implements: IRS052
       .Case("ppc970", "970")
