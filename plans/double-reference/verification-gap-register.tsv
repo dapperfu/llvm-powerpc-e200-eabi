@@ -1,0 +1,5 @@
+id	item	status	evidence
+DRV-001	Phase 0 compiler tests	NOT_RUN	llvm-lit, llvm-tblgen, and the PowerPC regression suite were not run while the baseline, manifest, path map, and inventory were written.
+DRV-002	Normalized header verification links	GAP	The unit inventory records 11152 provisional units and 0 normalized headers. Those counts come from a text scan, not from a Clang AST.
+DRV-003	Clang AST unit discovery	UNAVAILABLE	clang -fsyntax-only on llvm/lib/Target/PowerPC/PPC.h stops in llvm/include/llvm/IR/Attributes.h because FirstConstantRangeAttr is undeclared. No compilation database for the PowerPC target was found.
+DRV-004	S32R274 manual text	UNAVAILABLE	pdftotext failed on e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf. Title-page fields are unknown. Manifest id DR-3c8471b456dd.
