@@ -329,6 +329,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // the class cannot tell them apart, so 1 is used.
   InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1]>,
+  // mftb has no row in chapter 7.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7, Table 7-1, page 7-23
+  // Engineering Note: The time base is an internal non-debug SPR, so the
+  // mfspr latency of 1 is used.
   InstrItinData<IIC_SprMFTB,       [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z6_EU]>],
