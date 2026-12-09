@@ -316,6 +316,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z710_EU]>],
                                  [1, 1]>,
+  // mfpmr copies the debug SPR latency 4.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMFPMR,      [InstrStage<4, [E200Z710_EU]>],
                                  [4, 1]>,
   InstrItinData<IIC_SprMTPMR,      [InstrStage<4, [E200Z710_EU]>],
