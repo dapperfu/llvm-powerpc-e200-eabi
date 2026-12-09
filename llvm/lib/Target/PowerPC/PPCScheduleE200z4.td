@@ -43,6 +43,13 @@ def E200Z4_EU1 : FuncUnit; // Integer execution unit 1, with multiply and divide
 // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
 // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
 def E200Z4_LSU : FuncUnit; // Load/store unit
+// The branch unit executes branches and exception returns. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// Reference Location: Section 4.8, page 4-20 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// Engineering Note: Section 4.8 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
 def E200Z4_BU  : FuncUnit; // Branch unit
 def E200Z4_FPU : FuncUnit; // EFPU2
 
