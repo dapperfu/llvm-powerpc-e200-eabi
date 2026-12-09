@@ -864,39 +864,77 @@ def : ProcessorModel<"e200z4201n3", PPCE200Z4201Model,
 //   review is outstanding.
 def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
                   [DirectiveE200, FeatureVLE]>;
-// AN4802 Table 3 lists the e200z710n3 as Book E No, single issue, 32x32, with no signal processing and scalar floating point.
-// AN4802 is an application note. A core reference manual was not opened for this model.
-// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+// The e200z710n3 model sets FeatureVLE, FeatureEFPU2, and
+// FeatureOnlyScalarEFP. MPC5777MRM section 15.1 says this
+// core is a single-issue 32-bit Power ISA 2.06 VLE design
+// with 32-bit GPRs and an EFPU2 APU for single-precision
+// operations on those registers, and Table 7-1 says Main
+// Core_0 and Main Core_1 use that core. AN4802 Table 3
+// prints Book E as No and floating point as Scalar, and
+// section 15.1 does not name a silicon mask.
 //
 // Requirements:
-//   MISSING - Derived architectural requirement
-//   requires formal allocation.
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
 // References:
-//   Freescale:
-//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-//     AN4802, Rev 0, 10/2013
-//     Section 2.1, Table 3
-//     PDF p. 4
-//     Book E, issue width, register width, signal processing, and floating point
+//   NXP:
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777MRM
+//     Revision: Rev. 4.3 on the set cover. The cited pages
+//     say Rev. 4, 04/2015.
+//     Date: 01/2017 on the set cover
+//     Section: 7.2 Table 7-1
+//     Page: 195
+//     PDF Page: 251
+//     Main Core_0 and Main Core_1 use an e200z710n3 core.
+//     Checker Core_0s is a lockstep checker of Main Core_0.
+//     The page does not name a silicon revision. The cited
+//     page names NXP as the publisher.
+//     Section: 15.1 Overview of the e200z710n3 core
+//     Page: 551
+//     PDF Page: 607
+//     The e200z710n3 is a single-issue 32-bit Power ISA 2.06
+//     VLE design with 32-bit GPRs. An EFPU2 APU supports
+//     single-precision operations using those registers. The
+//     page does not say the fixed-length set is unsupported
+//     and does not name a silicon revision.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: Table 3
+//     Page: 4
+//     PDF Page: 4
+//     The MPC5777M revision 2.0 Core 0/1 row lists e200z710n3
+//     with Book E No, single issue, lockstep Delayed, 32x32,
+//     signal processing No, saturation Yes, and floating point
+//     Scalar. The revision cell is not a silicon mask. The
+//     page names Freescale as the publisher. This is a core
+//     note beside MPC5777MRM.
 //
 // Applicability:
-//   Core: e200z710n3. A family name is not this model.
+//   Chip: MPC5777M
+//   Silicon: unavailable
+//   Core: e200z710n3
+//   Restrictions: The model line is unchanged. Section 15.1
+//   does not state a silicon revision.
 //
 // Errata:
-//   NOT_ASSESSED
+//   UNAVAILABLE. No MPC5777M mask-set errata file was opened
+//   for this comment.
 //
 // Reference Assessment:
-//   SINGLE_PARTIAL
+//   SINGLE_VERIFIED
 //
 // Verification:
-//   SRD-009 records the Book E column.
-//   This header commit did not run llvm-lit.
+//   The model line is unchanged. This commit did not run a test.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Processor-model traceability.
-//   Review: AI-assisted reference check only. Independent review outstanding.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : ProcessorModel<"e200z710n3", PPCE200Z710Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
