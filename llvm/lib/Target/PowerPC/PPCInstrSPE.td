@@ -2845,6 +2845,38 @@ def EVCMPLTU       : EVXForm_3<562, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVCNTLSW       : EVXForm_2<526, (outs sperc:$RT), (ins sperc:$RA),
                                "evcntlsw $RT, $RA", IIC_VecGeneral, []>;
+// EVCNTLZW is the SPE instruction evcntlzw.
+// SPEPEM Table B-1 lists extended opcode 525 for evcntlzw.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 321
+//     evcntlzw extended opcode 525
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evcntlzw.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evcntlzw is primary opcode 4 with extended opcode 0x20D in bits 21-31. Bits
 // 16-20 must be 0. e200z759n3CRM Table 6-8 gives the same encoding.
 // Reference Part Number: e200z4RM
