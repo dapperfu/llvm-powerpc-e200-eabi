@@ -498,6 +498,14 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPFused,       [InstrStage<1, [E200Z4_FPU]>],
                                  [2, 1, 1, 1]>, // efsmadd family; rD is also a source
+  // Single-precision divide row: 13 cycles, blocking.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 6.5.2, Table 6-14, page 6-113
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: efsdiv uses IIC_FPDivD in this backend; this row matches
+  // it.
+  // Table 6-14 covers the e200z446n3; the e200z4251n3 is assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPDivS,        [InstrStage<13, [E200Z4_FPU]>],
                                  [13, 1, 1]>, // efsdiv: blocking
   InstrItinData<IIC_FPDivD,        [InstrStage<13, [E200Z4_FPU]>],
