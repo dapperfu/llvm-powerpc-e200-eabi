@@ -410,6 +410,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_FPFused,       [InstrStage<1, [E200Z6_FPU]>],
                                  [3, 1, 1, 1]>,
+  // No e200z6 instruction uses this class; efsdiv and evfsdiv use
+  // IIC_FPDivD.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7.1.5, Table 7-6, page 7-32
+  // Engineering Note: The entry copies the efsdiv latency of 12.
   InstrItinData<IIC_FPDivS,        [InstrStage<12, [E200Z6_FPU]>],
                                  [12, 1, 1]>,
   InstrItinData<IIC_FPDivD,        [InstrStage<12, [E200Z6_FPU]>],
