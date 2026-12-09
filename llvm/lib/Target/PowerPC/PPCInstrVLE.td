@@ -1000,11 +1000,38 @@ def SE_MFAR : VLEForm_RR<0x03, (outs vlegprc:$RX), (ins vlealtgprc:$RY),
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_ADD : VLEForm_RR_tied<0x04, "se_add $RX, $RY", IIC_IntSimple>;
-// se_mullw is the RR form 0x0500 with RY in bits 8:11 and RX in bits 12:15.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_MULLW is the VLE instruction se_mullw.
+// VLEPEM lists it as RR_tied with opcode column 0x0500.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 134
+//     se_mullw 0x0500
+//
+// Applicability:
+//   VLE short form RR_tied. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 134 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_MULLW : VLEForm_RR_tied<0x05, "se_mullw $RX, $RY", IIC_IntMulHW>;
 // se_sub is the RR form 0x0600 with RY in bits 8:11 and RX in bits 12:15.
 // Reference Part Number: e200z3coreRM
