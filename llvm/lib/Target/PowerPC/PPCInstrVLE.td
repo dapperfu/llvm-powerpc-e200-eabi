@@ -1199,11 +1199,38 @@ def SE_CMPL : VLEForm_RR_cmp<0x0D, "se_cmpl $RX, $RY">;
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_CMPH : VLEForm_RR_cmp<0x0E, "se_cmph $RX, $RY">;
-// se_cmphl is the RR form 0x0F00 with RY in bits 8:11 and RX in bits 12:15.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_CMPHL is the VLE instruction se_cmphl.
+// VLEPEM lists it as RR_cmp with opcode column 0x0F00.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 133
+//     se_cmphl 0x0F00
+//
+// Applicability:
+//   VLE short form RR_cmp. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 133 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_CMPHL : VLEForm_RR_cmp<0x0F, "se_cmphl $RX, $RY">;
 
 // se_srw, se_sraw, se_slw (VLEPEM ch. 3; Table B-3: 4000-4200). se_sraw sets
