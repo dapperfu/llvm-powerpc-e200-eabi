@@ -70,7 +70,7 @@ SE_LI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2117	se_li	VLE	implemented and veri
 SE_LBZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2160	se_lbz	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_STB	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2194	se_stb	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_LHZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2228	se_lhz	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-SE_STH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	770		VLE		not yet read
+SE_STH	llvm/lib/Target/PowerPC/PPCInstrVLE.td	2262	se_sth	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_LWZ	llvm/lib/Target/PowerPC/PPCInstrVLE.td	778		VLE		not yet read
 SE_STW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	786		VLE		not yet read
 vlesci8	llvm/lib/Target/PowerPC/PPCInstrVLE.td	798		VLE		not yet read
