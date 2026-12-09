@@ -9675,6 +9675,38 @@ def EVSUBFSMIAAW   : EVXForm_2<1227, (outs sperc:$RT), (ins sperc:$RA),
 // Reference Location: Section 7.7.3, Table 7-13, page 7-213
 // Reference Revision: Rev. 0, 10/2009
 let Uses = [SPEACC], Defs = [SPEACC] in
+// EVSUBFUMIAAW is the SPE instruction evsubfumiaaw.
+// SPEPEM Table B-1 lists extended opcode 1226 for evsubfumiaaw.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 326
+//     evsubfumiaaw extended opcode 1226
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evsubfumiaaw.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 326 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVSUBFUMIAAW   : EVXForm_2<1226, (outs sperc:$RT), (ins sperc:$RA),
                                "evsubfumiaaw $RT, $RA", IIC_VecComplex, []>;
 // evsubfusiaaw is primary opcode 4 with extended opcode 0x4C2 in bits 21-31.
