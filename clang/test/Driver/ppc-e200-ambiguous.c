@@ -177,6 +177,57 @@
 // C5777: note: MPC5777C and MPC5777M are different parts
 // C5777: note: supported variants: mpc5777c (application cores are e200z759n3); mpc5777m does not name one instruction set
 
+// This driver test rejects mpc5777m, and the note names e200z710n3
+// and e200z425Bn3. MPC5777MRM section 7.2 Table 7-1 says the two
+// main cores use e200z710n3 and Peripheral Core_2 uses e200z425Bn3.
+// The same table names Checker Core_0s as e200z709, and the page
+// does not name a silicon mask.
+// Verifies: SRS234
+// Verifies: SRS238
+//
+// Requirements:
+//   SRS234.
+//   SRS238.
+//
+// References:
+//   NXP:
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777MRM
+//     Revision: Rev. 4, 04/2015, inside the Rev. 4.3, 01/2017 set
+//     Date: 04/2015 on the cited page; set date 01/2017
+//     Section: 7.2 Core modules, Table 7-1
+//     Page: 195
+//     PDF Page: 251
+//     Main Core_0 and Main Core_1 use an e200z710n3. Checker
+//     Core_0s uses an e200z709 in lock step with Main Core_0.
+//     Peripheral Core_2 employs an e200z425Bn3. The page does not
+//     name a silicon revision. The cited page names NXP as the
+//     publisher.
+//
+// Applicability:
+//   Chip: MPC5777M
+//   Silicon: unavailable
+//   Core: e200z710n3 and e200z425Bn3
+//   Restrictions: The check lines are unchanged. The note does
+//   not list the e200z709 checker.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5777M mask-set errata file was opened for
+//   this comment.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
+//
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5777m \
 // RUN:   2>&1 | FileCheck %s --check-prefix=M5777
 // M5777: error: CPU 'mpc5777m' is ambiguous
