@@ -170,6 +170,11 @@ def SE_ILLEGAL : VLEForm_C<0x0000, "se_illegal", IIC_BrB>;
 // Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
 // FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
 def SE_ISYNC : VLEForm_C<0x0001, "se_isync", IIC_SprISYNC>;
+// se_sc is the 16-bit C-form word 0x0002. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
+// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list) File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
 def SE_SC : VLEForm_C<0x0002, "se_sc", IIC_SprSC>;
 
 // se_rfi, se_rfci, se_rfdi, se_rfmci: privileged returns from interrupts
