@@ -5317,6 +5317,7 @@ def memrix16 : Operand<iPTR> { // memri, imm is 16-aligned, 12-bit, Inst{16:27}
 // Applicability: File: none. No architecture PDF defines this object.
 //   SPE load and store displacement. Unverified until the instruction page is read. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   NOT_ASSESSED File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
