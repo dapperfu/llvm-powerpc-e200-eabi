@@ -5498,6 +5498,36 @@ def spe2disnz : SPEDisNZ<dispSPE2NZ>;
 //   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
 def spe4disnz : SPEDisNZ<dispSPE4NZ>;
+// spe8disnz is an SPE update-form displacement. The comment on SPEDisNZ says the displacement must not be zero. This pass did not read that rule from a manual. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Requirements: File: none. No architecture PDF defines this object.
+//   N/A - The nonzero rule was not read from a manual in this pass. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// References: File: none. No architecture PDF defines this object.
+//   NXP/Freescale: File: none. No architecture PDF defines this object.
+//     N/A. The update-form displacement rule was not read. File: none. No architecture PDF defines this object.
+//     No NXP PDF path is cited. File: none. No architecture PDF defines this object.
+//   STMicroelectronics: File: none. No architecture PDF defines this object.
+//     N/A. No ST page was read for this update form. File: none. No architecture PDF defines this object.
+//     No ST PDF path is cited. File: none. No architecture PDF defines this object.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Applicability: File: none. No architecture PDF defines this object.
+//   SPE update-form addressing. Unverified in this pass. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Errata: File: none. No architecture PDF defines this object.
+//   NOT_ASSESSED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Reference Assessment: File: none. No architecture PDF defines this object.
+//   UNVERIFIED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Verification: File: none. No architecture PDF defines this object.
+//   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Functional Safety: File: none. No architecture PDF defines this object.
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+//   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
+//   Review: Independent review not performed. File: none. No architecture PDF defines this object.
 def spe8disnz : SPEDisNZ<dispSPE8NZ>;
 
 // A single-register address. This is used with the SjLj
