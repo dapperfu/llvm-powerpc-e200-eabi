@@ -121,8 +121,11 @@ def STHDX : XForm_8<31, 675, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // FIXME: Authoritative core reference required.
 def STWDX : XForm_8<31, 707, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "stwdx $RST, $RA, $RB", IIC_LdStStore, []>;
-// dsn is treated like a store for translation, ordering and debug (EREF 2.0,
-// dsn).
+// dsn sends the decoration in rA to address (rB) with no data. It is treated
+// like a store for translation, ordering and debug.
+// FIXME: Authoritative core reference required.
+// FIXME: EREF 2.0 gives extended opcode 473; Power ISA 2.07B and NXP GNU as
+// give 483, which is used here.
 def DSN : XForm_1a<31, 483, (outs), (ins gprc:$RA, gprc:$RB),
                    "dsn $RA, $RB", IIC_LdStStore, []>;
 }
