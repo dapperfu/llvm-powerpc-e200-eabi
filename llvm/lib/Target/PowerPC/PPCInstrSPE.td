@@ -8066,6 +8066,38 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def EVMWSMIAN      : EVXForm_1<1497, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmwsmian $RT, $RA, $RB", IIC_VecComplex, []>;
+// EVMWSSF is the SPE instruction evmwssf.
+// SPEPEM Table B-1 lists extended opcode 1107 for evmwssf.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 325
+//     evmwssf extended opcode 1107
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evmwssf.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 325 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evmwssf is primary opcode 4 with extended opcode 0x453 in bits 21-31.
 // e200z759n3CRM Table 6-10 gives the same encoding.
 // Reference Part Number: e200z4RM
