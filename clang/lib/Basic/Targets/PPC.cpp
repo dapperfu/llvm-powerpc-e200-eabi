@@ -39,6 +39,69 @@ static constexpr auto BuiltinInfos = Builtin::MakeInfos<NumBuiltins>({
 
 /// handleTargetFeatures - Perform initialization based on the user
 /// configured set of features.
+///
+/// Double Reference: Turns the -target-feature list into PPCTargetInfo state.
+/// For e200 it records +vle, +lsp, +efp-scalar-only, +spe, +efpu2 and +spe2,
+/// makes long double the 64-bit IEEE double for any SPE-family feature, and
+/// forces soft float for the e200z210n3.
+///
+/// Requirements:
+///   SRS220, SRS221 and IRS056 are already linked by the Implements lines
+///   inside this function. This header adds no link. The long double choice is
+///   the subject of IRS029, which reqs/trace/file_register.tsv does not map to
+///   this file.
+///
+/// References:
+///   NXP/Freescale:
+///     EREF 2.0, A Programmer's Reference Manual for Freescale Power
+///     Architecture Processors, Rev. 0, 09/2011 (Freescale Semiconductor).
+///     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+///     Section 1.1.5.3.1, Table 1-2 PowerISA category acronyms, PDF p. 42,
+///     printed p. 1-7. Lists SP, SP.FS, SP.FD, SP.FV and VLE as separate
+///     categories. It does not name LSP or SPE2.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=42
+///     Power Architecture 32-bit ABI Supplement 1.0 Embedded, 1.3, April 19,
+///     2011 (Freescale Semiconductor with IBM, Green Hills, CodeSourcery and
+///     Eager Consulting).
+///     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+///     Section 3.1.2, Table 3-10 Long Double Is Double Type, PDF p. 16, printed
+///     p. 8. Table 3-10 allows long double to be double: 8 bytes, doubleword
+///     aligned.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=16
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Sections 2.1.1 Auxiliary processing units and 2.2 Instruction set, PDF
+///     p. 34, printed p. 34. Lists the SPE APU and the embedded vector, scalar
+///     single and scalar double floating-point APUs as separate APUs. It does
+///     not name VLE, LSP or SPE2 and says nothing of long double.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=34
+///
+/// Applicability:
+///   Clang front end, PowerPC targets. The e200 branches are +vle, +lsp,
+///   +efp-scalar-only, +spe, +efpu2, +spe2 and -mcpu=e200z210n3.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL
+///   Both manufacturers treat SPE and embedded floating point as optional
+///   units. The LSP, SPE2 and long double branches have NXP-side text only, and
+///   the feature spellings are LLVM names. See DRD-CLANG-PPC-CPP-001 (long
+///   double) and DRD-CLANG-PPC-CPP-003 (efpu2 sets HasSPE).
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit. Related
+///   tests, not run: clang/test/Driver/ppc-features.cpp (efpu2),
+///   clang/test/Driver/s32r-cpu.c (spe2).
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Traceability of e200 front-end target configuration to
+///   manufacturer pages.
+///   Review: Independent review not performed.
 bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
                                          DiagnosticsEngine &Diags) {
   FloatABI = HardFloat;
