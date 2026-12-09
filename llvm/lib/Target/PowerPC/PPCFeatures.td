@@ -552,6 +552,46 @@ def FeatureICBT      : SubtargetFeature<"icbt","HasICBT", "true",
 def FeatureBookE     : SubtargetFeature<"booke", "IsBookE", "true",
                                         "Enable Book E instructions",
                                         [FeatureICBT]>;
+// This flag says the core has msync where a generic core would have sync.
+// e200z0CORERM section 3.4 defines msync as the memory barrier and says mbar matches it.
+// The same manual still prints a sync instruction in a power-saving sequence on PDF page 179.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//   e200z0CORERM, Rev. 0, 4/2008
+//   Section 3.4, printed p. 3-2
+//   PDF p. 56
+//   msync memory synchronization
+//   e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//   e200z0CORERM, Rev. 0, 4/2008
+//   Power-saving program sequence
+//   PDF p. 179
+//   The sequence prints sync, mtmsr, and isync
+//
+// Applicability:
+//   Extension: msync
+//   Core: e200z0 and e200z0h are the cores of e200z0CORERM.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF pages 56 and 179 were read.
+//   SRD-004 records the sync sentence against this flag.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureMSYNC     : SubtargetFeature<"msync", "HasOnlyMSYNC", "true",
                               "Has only the msync instruction instead of sync",
                               [FeatureBookE]>;
