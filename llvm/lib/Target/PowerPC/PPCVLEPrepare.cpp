@@ -190,7 +190,51 @@ static bool isSCI8(uint32_t Value) {
 
 /// Return true if operand \p OpNo of \p MI is an immediate that, sign- or
 /// zero-extended from 16 bits and shifted left by \p Shift, has no SCI8
-/// encoding (VLEPEM 3.2, Table 3-2).
+/// encoding. Such an instruction needs a 16-bit immediate form (SI or UI) or a
+/// register, so this pass rewrites it; a symbol operand returns false.
+///
+/// Requirements:
+///   MISSING - No UID is allocated to this helper. The file register lists
+///   SRS059 for this file; SCI8 range checks need a derived requirement.
+///
+/// References:
+///   NXP/Freescale:
+///     instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Rev. 0, 07/2007
+///     Section 3.2, p. 3-5
+///     PDF p. 37, Table 3-2, SCI8, SI (D, I16A format) and UI (I16A, I16L
+///     format) rows
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=37
+///
+///   STMicroelectronics:
+///     cores/e200z3 PowerPC Core Reference Manual [UM0434].pdf
+///     Rev 2, Nov 2013
+///     Section 5.13, p. 153
+///     PDF p. 152, Table 112 rows e_cmp16i, e_cmpi, e_mull2i, e_mulli,
+///     e_or2i, e_or2is
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/cores/e200z3%20PowerPC%20Core%20Reference%20Manual%20%5BUM0434%5D.pdf#page=152
+///     This page shows that both the SCI8 and the 16-bit immediate forms
+///     exist. It gives no immediate ranges.
+///
+/// Applicability:
+///   VLE APU, all e200 cores that implement VLE.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   SINGLE_NXP - Only VLEPEM gives the SCI8, SI and UI ranges.
+///
+/// Verification:
+///   llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir: compares, register_forms
+///   and tied_forms check an SCI8 value left alone and a wider value
+///   rewritten. This commit ran the comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Architectural specification traceability; instruction
+///   encoding range selection.
+///   Review: Independent review not performed.
 static bool needsWideImm(const MachineInstr &MI, unsigned OpNo, unsigned Shift,
                          bool Signed) {
   const MachineOperand &MO = MI.getOperand(OpNo);
