@@ -50,6 +50,46 @@ LLVM_ABI StringRef exactE200z760Spelling(StringRef CPU);
 // Stubbed MPC5777M exact names (no dedicated core RM in e200_references)
 // are listed here so -mcpu= fails with a reference-deficiency note instead
 // of a generic unknown-CPU list.
+// No e200z710 manual is in e200_references/cores. The chip manual
+// section 15.1 names the e200z710n3. The list was not changed.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777M Reference Manual
+//     Revision: Rev. 4
+//     Date: 04/2015
+//     Section: 15.1 Overview of the e200z710n3 core
+//     Page: 551
+//     PDF Page: 607
+//     The page names the e200z710n3. The filename says Rev 4.3.
+//     This page footer says Rev. 4. No core manual for this
+//     name is in e200_references/cores.
+//
+// Applicability:
+//   Chip: MPC5777M
+//   Silicon: unavailable
+//   Core: e200z710n3, as named in section 15.1
+//   Restrictions: The list stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The list was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 struct E200AmbiguousCPU {
   StringRef Name;
   StringRef What;
