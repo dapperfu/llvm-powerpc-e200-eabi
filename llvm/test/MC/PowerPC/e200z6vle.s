@@ -1,4 +1,44 @@
 # MPC5566RM, Rev. 2, Table 1-1 names the core e200z6 and sets VLE to yes.
+# Table 1-1 prints e200z6 and VLE Y for the MPC5566 column.
+# It does not print the spelling e200z6vle. The checks stay as
+# written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Freescale Semiconductor:
+#     chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf
+#     Document: MPC5566 Microcontroller Reference Manual
+#     Revision: Rev. 2
+#     Date: not printed on this page
+#     Section: 1.4 Table 1-1, MPC5554 and MPC5566 Comparison
+#     Page: 1-11
+#     PDF Page: 68
+#     The MPC5566 column is PowerPC core e200z6 and Variable
+#     Length Encoding (VLE) Y.
+#
+# Applicability:
+#   Chip: MPC5566
+#   Silicon: unavailable
+#   Core: e200z6 with VLE. The check expects e200z6vle.
+#   Restrictions: The checks stay as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened for this sentence.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The checks were not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 # The addendum title is "e200z6 with VLE" (e200z6RMAD1). e200z6vle is that
 # compiler spelling. mpc5566 selects it. Book E is the default instruction
 # set. Erratum e779 (MPC55660CE) adds the eight EB689 multiply-adds. SPE2
