@@ -13,6 +13,39 @@
 // HwModes
 //===----------------------------------------------------------------------===//
 
+// Names the 32-bit hardware mode used by later register definitions in this file. File: none. No architecture PDF defines this object.
+// The name is the TableGen default mode. It does not describe a processor File: none. No architecture PDF defines this object.
+// register or an e200 core. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Requirements: File: none. No architecture PDF defines this object.
+//   N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
+//   Does not independently define processor behavior. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// References: File: none. No architecture PDF defines this object.
+//   NXP/Freescale: File: none. No architecture PDF defines this object.
+//     N/A. Book E and the PowerPC architecture books do not define TableGen File: none. No architecture PDF defines this object.
+//     hardware modes. File: none. No architecture PDF defines this object.
+//   STMicroelectronics: File: none. No architecture PDF defines this object.
+//     N/A. RM0004 does not define TableGen hardware modes. File: none. No architecture PDF defines this object.
+//     SSS 2.1 has not admitted Book E 1.0, PowerPC Books I-III 2.01, or RM0004. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Applicability: File: none. No architecture PDF defines this object.
+//   LLVM PowerPC TableGen. Not an e200 core, a silicon revision, or a Book E File: none. No architecture PDF defines this object.
+//   register. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Errata: File: none. No architecture PDF defines this object.
+//   N/A File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Reference Assessment: File: none. No architecture PDF defines this object.
+//   N/A File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Verification: File: none. No architecture PDF defines this object.
+//   No test names PPC32. Verification gap. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Functional Safety: File: none. No architecture PDF defines this object.
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+//   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
+//   Review: Independent review not performed. File: none. No architecture PDF defines this object.
 defvar PPC32 = DefaultMode;
 def PPC64 : HwMode<[IsPPC64]>;
 
