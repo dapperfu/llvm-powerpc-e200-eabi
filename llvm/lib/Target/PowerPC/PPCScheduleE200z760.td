@@ -45,6 +45,11 @@ def E200Z760_LSU : FuncUnit;
 // Reference Location: Section 4.1.3, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
 // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
 def E200Z760_BU  : FuncUnit;
+// One unit for scalar and vector EFPU floating point. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// Reference Location: Section 4.1, Table 4-1, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// Engineering Note: Table 4-1 does not let scalar and vector float issue in File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// the same cycle, so the model shares one unit. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
 def E200Z760_FPU : FuncUnit;
 def E200Z760_SPE : FuncUnit;
 
