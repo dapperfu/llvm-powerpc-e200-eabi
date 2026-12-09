@@ -413,6 +413,61 @@ MEMORY
      *   Review: AI-assisted reference check only. Independent human
      *   review is outstanding.
      */
+    /* m_text LENGTH is 0x200000. From 0x01000000 through
+     * 0x011FFFFF, Table 6 and the SPC58xH92 column print
+     * contiguous code flash, and the last 256 KB is in another
+     * RWW partition. The length was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   STMicroelectronics:
+     *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+     *     Document: RM0452
+     *     Revision: Rev 4
+     *     Date: June 2021
+     *     Section: 5.1 Table 6 Flash memory map
+     *     Page: 77, 78
+     *     PDF Page: 77, 78
+     *     Code flash rows run from 0x01000000 through
+     *     0x011BFFFF in partition 0-1, then 0x011C0000 through
+     *     0x011FFFFF is 256 KB in partition 0-4. This page names
+     *     SPC58xHx.
+     *     chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf
+     *     Document: DS12304
+     *     Revision: Rev 5
+     *     Date: June 2021
+     *     Section: Table 75 Code Flash Options contiguous
+     *     Page: 135
+     *     PDF Page: 135
+     *     The SPC58xH92 column prints those same rows, including
+     *     256 KB from 0x011C0000 through 0x011FFFFF.
+     *
+     * Applicability:
+     *   Chip: SPC58xHx in RM0452. The DS12304 column is
+     *   SPC58xH92.
+     *   Silicon: unavailable
+     *   Core: e200z4256n3 is the application core named above.
+     *   Restrictions: The length stays 0x200000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_VERIFIED
+     *
+     * Verification:
+     *   The length was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     m_text : ORIGIN = 0x01000000, LENGTH = 0x200000
     m_data : ORIGIN = 0x40000000, LENGTH = 0x80000
 }
