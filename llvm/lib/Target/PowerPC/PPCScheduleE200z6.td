@@ -159,6 +159,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   InstrItinData<IIC_IntDivD,       [InstrStage<16, [E200Z6_EU]>],
                                  [16, 1, 1]>,
   // Table 7-1: tw/twi latency 4 when the trap is taken.
+  // tw and twi: latency 4 when the trap is taken. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-36 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
+  // Engineering Note: No time is given for a trap not taken, and Table 7-1 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
+  // gives no throughput, so the stage also uses 4. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 264
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z6_EU]>],
                                  [4, 1, 1]>,
   InstrItinData<IIC_IntTrapD,      [InstrStage<4, [E200Z6_EU]>],
