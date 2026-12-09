@@ -320,14 +320,58 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                    FeatureOnlyScalarEFP, FeatureLSP, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext, FeatureVLESC,
                    FeatureMPU, FeatureDecoratedCacheBypass]>;
-// The e200z425n3 of the MPC5743R. AN4658, Rev. 2.0, as recorded in SSS001,
-// identifies that core as VLE only, with no Book E encodings and no SPE, and
-// with the LSP extension. e200_references/chips/MPC5748G Research Note.md
-// section 5 records the same core as 32-bit, dual-issue, and scalar embedded
-// floating point. LSP encodings are unpublished (SSS054), so they are not
-// enabled. The time base is not a feature SSS047 allows this core to generate.
-// This is not the e200z4251n3 and not the e200z4 family model. The pipeline
-// cost model waits on a chip RM that prints latencies for this core.
+// The e200z425n3 model is the processor the tree uses for the
+// MPC5743R main core. AN5234 Table 5 prints that device's Core 0
+// as e200z425, with an e200z424 lock-step core, and does not print
+// e200z425n3. AN4658 and the MPC5746R reference manual are not in
+// this collection, so the earlier VLE-only, Book E, SPE, and LSP
+// claims were not re-established.
+//
+// Requirements:
+//   SRS180.
+//
+// References:
+//   NXP:
+//     chips/MPC5743R Single-Core Initialization [AN5234].pdf
+//     Document: AN5234
+//     Revision: Rev. 2
+//     Date: May 2016
+//     Section: 2.3 MPC574xR cores, Table 5
+//     Page: 8
+//     PDF Page: 8
+//     MPC5743R Core 0 and Core 1 are e200z425. Core C is an
+//     e200z424 lock-step core and cannot be used as a standalone
+//     core. The page does not print e200z425n3.
+//     AN4658, Rev. 2.0, August 2017, is not in e200_references/.
+//     Revision, date, section, and page for that note are
+//     unavailable here.
+//     MPC5746RRM is not in e200_references/. Its revision, date,
+//     section, and page are unavailable.
+//
+// Applicability:
+//   Chip: MPC5743R
+//   Silicon: unavailable
+//   Core: e200z425n3
+//   Restrictions: The model line is unchanged. FeatureLSP remains.
+//   No opened page states whether this core implements LSP.
+//   NoSchedModel is unchanged.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5743R mask-set errata file is in
+//   e200_references/chips/.
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   clang/test/Driver/ppc-e200z425n3.c checks -mcpu=e200z425n3.
+//   This commit did not run that test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // Implements: SRS180
 def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
