@@ -128,11 +128,16 @@ deb:
 	PATH="$(dir $(CMAKE)):$$PATH" $(ROOT)/plans/tools/build_e200_runtimes.sh \
 	  $(BUILD) $(BUILD)/e200-rt
 	cp -a $(BUILD)/lib/clang-runtimes $(STAGE)$(DEB_LLVM_DIR)/lib/
-	# $(DEB_PREFIX)/bin: every tool as <triple>-<tool>, a relative link
-	# into the LLVM install tree.
+	# $(DEB_PREFIX)/bin: every executable as <triple>-<tool>, a relative
+	# link into the LLVM install tree. Replace that directory on every
+	# run so a name left by an earlier staging cannot stop the links.
+	# The .cfg file beside the tools is not a tool.
+	rm -rf $(STAGE)$(DEB_PREFIX)/bin
 	mkdir -p $(STAGE)$(DEB_PREFIX)/bin
 	for tool in $(STAGE)$(DEB_LLVM_DIR)/bin/*; do \
-	  ln -sr $$tool $(STAGE)$(DEB_PREFIX)/bin/$(DEB_TRIPLE)-$${tool##*/} || exit 1; \
+	  if [ -L "$$tool" ] || { [ -f "$$tool" ] && [ -x "$$tool" ]; }; then \
+	    ln -sfnr "$$tool" "$(STAGE)$(DEB_PREFIX)/bin/$(DEB_TRIPLE)-$${tool##*/}" || exit 1; \
+	  fi; \
 	done
 	# EWL by default: clang reads <normalized triple>.cfg from its own
 	# directory for its target, by whatever name it is run.
