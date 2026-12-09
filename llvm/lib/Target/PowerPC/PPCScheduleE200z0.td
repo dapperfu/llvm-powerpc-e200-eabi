@@ -157,6 +157,10 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1]>,
+  // Algebraic halfword loads take the 1-cycle load timing. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 4.7, Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z0_LSU]>],
