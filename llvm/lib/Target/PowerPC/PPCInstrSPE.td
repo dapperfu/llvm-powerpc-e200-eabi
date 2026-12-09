@@ -10829,6 +10829,38 @@ def EVFSCTH        : EVXForm_1<661, (outs sperc:$RT), (ins sperc:$RB),
 }
 }
 let Predicates = [HasSPE, HasEFPU2, HasSPEVector] in {
+// EVFSSQRT is the EFPU2 instruction evfssqrt.
+// PDF p. 318 lists evfssqrt with extended opcode 647.
+// The definition uses that extended opcode. Register fields are not fixed opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Table 6-16 or Table 6-17
+//     PDF p. 318
+//     evfssqrt extended opcode 647
+//
+// Applicability:
+//   EFPU2 instruction. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode table on PDF p. 318 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evfssqrt is primary opcode 4 with extended opcode 0x287 in bits 21-31. Bits
 // 16-20 must be 0. e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the
 // same encoding.
