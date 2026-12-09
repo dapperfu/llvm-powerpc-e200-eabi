@@ -479,7 +479,7 @@ SPEdisp8	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12335		SPE	outside qualification
 SPEpred_all	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12364		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
 SPEpred_any	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12391		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
 SPEpred_upper	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12418		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
-SPEpred_lower	llvm/lib/Target/PowerPC/PPCInstrSPE.td	2733		SPE		not yet read
+SPEpred_lower	llvm/lib/Target/PowerPC/PPCInstrSPE.td	12445		SPE	outside qualification scope	Selection pattern, immediate predicate, or address helper. Not an instruction encoding.
 CIRCINC	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	197	circinc	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVABSB	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	234	evabsb	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVABSBS	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	271	evabsbs	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
