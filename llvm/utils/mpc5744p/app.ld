@@ -434,6 +434,52 @@ MEMORY
      *   Review: AI-assisted reference check only. Independent human
      *   review is outstanding.
      */
+    /* m_data LENGTH is 0x60000, which is 384 KB. Table 2-10
+     * gives MPC5744P system RAM through 0x4005FFFF, and Table
+     * 2-6 prints 384 KB. The length was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+     *     Document: MPC5744P Reference Manual Addendum
+     *     Revision: Rev. 2
+     *     Date: 10/2017
+     *     Section: 2.3.1.3 Table 2-10 RAM memory map
+     *     Page: 87
+     *     PDF Page: 88
+     *     The MPC5744P system RAM rows end at 0x4005FFFF. The
+     *     next address, 0x40060000, is reserved.
+     *     Section: 2.3.1 Table 2-6 Overview memory map
+     *     Page: 78
+     *     PDF Page: 79
+     *     System RAM is 0x40000000 through 0x4005FFFF, 384 KB.
+     *
+     * Applicability:
+     *   Chip: MPC5744P
+     *   Silicon: unavailable
+     *   Core: e200z4251n3 is the application core named above.
+     *   Restrictions: The length stays 0x60000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_VERIFIED
+     *
+     * Verification:
+     *   The length was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     m_data : ORIGIN = 0x40000000, LENGTH = 0x60000
 }
 
