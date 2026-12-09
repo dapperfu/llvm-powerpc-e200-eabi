@@ -349,6 +349,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   InstrItinData<IIC_SprMTPMR,      [InstrStage<4, [E200Z760_EU0, E200Z760_EU1]>],
                                  [4, 1]>,
   // Table 4-3: mtmsr, wrtee, and wrteei are latency 6, serialized.
+  // mtmsr, wrtee and wrteei: latency 6, completion serialized.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_SprMTMSR,      [InstrStage<6, [E200Z760_EU0, E200Z760_EU1]>],
                                  [6, 1]>,
   // Table 4-3: rfi, rfci, rfdi, and rfmci are latency 6. sc is latency 4.
