@@ -166,6 +166,56 @@ char PPCVLESizeReduction::ID = 0;
 INITIALIZE_PASS(PPCVLESizeReduction, DEBUG_TYPE, "PowerPC VLE Size Reduction",
                 false, false)
 
+/// Double Reference: returns a new PPCVLESizeReduction pass object.
+/// PPCPassConfig::addPreEmitPass2 adds it after PPCVLEConversion and before
+/// branch selection, at every optimization level; the caller owns the object
+/// through the pass manager.
+///
+/// Requirements:
+///   N/A - Internal LLVM implementation detail. PPCTargetMachine.cpp marks
+///   addPreEmitPass2 as Implements: SRS097; the factory itself selects no
+///   instruction.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM, Variable-Length Encoding (VLE) Programming Environments Manual,
+///     Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     2.2.1 Overview, PDF p. 23, printed p. 2-3. Closest section: the 16-bit
+///     formats name GPR0-GPR7 and GPR24-GPR31 and set CR0. The page does not
+///     define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=23
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     12.1 Overview, PDF p. 701, printed p. 701. Closest section: the same
+///     16-bit register and CR0 limits. The page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=701
+///     SSS 2.1 has not admitted RM0004 or UM0438.
+///
+/// Applicability:
+///   LLVM PowerPC back end on the host, every subtarget; the pass returns early
+///   unless the subtarget has VLE.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   N/A
+///   Neither manufacturer defines LLVM pass construction.
+///
+/// Verification:
+///   Every llc run for powerpc-unknown-eabi constructs the pass, for example
+///   llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir (Verifies: SRS099)
+///   and llvm/test/CodeGen/PowerPC/vle/size-reduction.ll (Verifies: SRS097,
+///   SRS099, SRS101). Not run in this session; this commit ran only the
+///   comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of an LLVM implementation detail.
+///   Review: Independent review not performed.
 FunctionPass *llvm::createPPCVLESizeReductionPass() {
   return new PPCVLESizeReduction();
 }
