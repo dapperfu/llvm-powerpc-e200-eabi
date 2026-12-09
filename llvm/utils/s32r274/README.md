@@ -1,0 +1,34 @@
+# S32R274 and S32R372 execution domains
+
+Each programmable core is a separate translation. The lockstep checker is not
+one of them.
+
+```
+S32R274 Core_0   -mcpu=e200z4201n3
+S32R274 Core_1   -mcpu=e200z7260n3
+S32R274 Core_2   -mcpu=e200z7260n3
+S32R372 Core_0   -mcpu=e200z7260n3
+S32R372 Core_1   -mcpu=e200z7260n3
+```
+
+`-mcpu=s32r274` is a compile error. `-mcpu=s32r372` is the e200z7260n3 alias.
+`-mcpu=e200z419` is a compile error: S32R274 Reference Manual, Rev. 4,
+chapter 13, Checker Core_0s runs the Core_0 instruction stream and has no
+separate image.
+
+## What this directory does not contain
+
+A per-core flash linker script. Chapter 7, Table 7-2, gives the BAM serial
+download window only:
+
+| Entity | Printed address |
+| --- | --- |
+| BAM entry | 0xFFFF_C000 |
+| RAM reserved by the BAM | 0x4000_0000-0x4000_00FF |
+| Download base | 0x4000_0100 |
+
+The BAM exit field in the recovered text is `0xFFFF_COCE`. That glyph is not
+a trustworthy hex digit, so it is not used as a linker symbol. The flash
+block assignment was an attachment and is not in the recovered streams.
+S32R372RM is not in the tree, so the S32R274 window is not reused for that
+device. Image combination stays outside LLVM.
