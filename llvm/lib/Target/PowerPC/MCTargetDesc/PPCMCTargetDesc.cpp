@@ -276,9 +276,63 @@ static MCSubtargetInfo *createPPCMCSubtargetInfo(const Triple &TT,
               "for the MPC5748G\n";
     exit(1);
   }
-  // Device names rewrite to the one core they name (mpc5566 is e200z6vle,
-  // mpc5674f is e200z760). A family prefix such as e200z7 does not.
+  // The name mpc5566 selects the compiler model e200z6vle. Table 1-1
+  // prints the MPC5566 core as e200z6 and variable-length encoding as
+  // present. The manual does not print the spelling e200z6vle, and
+  // this comment leaves the call unchanged.
+  //
+  // Requirements:
+  //   MISSING - Derived device-specific requirement requires formal
+  //   allocation.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf
+  //     Document: MPC5566RM
+  //     Revision: Rev. 2, inside the Rev. 2.1, 05/2012 set
+  //     Date: 05/2012
+  //     Section: 1.4 MPC5500 Family Comparison, Table 1-1
+  //     Page: 1-11
+  //     PDF Page: 68
+  //     The MPC5566 PowerPC core is e200z6 and Variable Length
+  //     Encoding is Y. Original publisher: Freescale Semiconductor.
+  //     chips/MPC5566 Rev 0 Chip Errata [MPC5566_REV0].pdf
+  //     Document: MPC5566_REV0
+  //     Revision: Rev. 30 APR 2013
+  //     Date: 30 April 2013
+  //     Section: e1581 and e2044
+  //     Page: 22 and 21
+  //     PDF Page: 22 and 21
+  //     e1581 says variable-length encoding was added to the e200z6
+  //     core. e2044 says the core was renamed from e500z6 to e200z6.
+  //     The report applies to mask REV0.
+  //
+  // Applicability:
+  //   Chip: MPC5566
+  //   Silicon: mask REV0 for the errata. The cited manual page does
+  //   not name a mask.
+  //   Core: e200z6 with variable-length encoding. Compiler spelling
+  //   e200z6vle.
+  //   Restrictions: Table 1-1 does not print e200z6vle.
+  //
+  // Errata:
+  //   APPLICABLE. Mask REV0 items e1581 and e2044 are information
+  //   notes about this core name and variable-length encoding.
+  //
+  // Reference Assessment:
+  //   SINGLE_VERIFIED
+  //
+  // Verification:
+  //   clang/test/Driver/ppc-mpc5566-cpu.c checks -mcpu=mpc5566. This
+  //   commit did not run that test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   // The cover spelling is the one e200z760 model.
+  // A family prefix such as e200z7 does not select one core.
   // Implements: SRS213
   // Implements: IRS057
   CPU = PPC::exactE200z760Spelling(PPC::normalizeCPUName(CPU));
