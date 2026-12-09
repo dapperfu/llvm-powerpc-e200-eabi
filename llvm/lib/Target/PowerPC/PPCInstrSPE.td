@@ -2421,6 +2421,11 @@ let Predicates = [HasSPE, HasEFPU2, HasSPEVector] in {
 // Reference Revision: Rev. 0, 10/2009
 def EVFSSQRT       : EVXForm_2<647, (outs sperc:$RT), (ins sperc:$RA),
                                "evfssqrt $RT, $RA", IIC_FPSqrtS, []>;
+// evfsmax is primary opcode 4 with extended opcode 0x2A0 in bits 21-31.
+// e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-115
+// Reference Revision: Rev. 0, 10/2009
 def EVFSMAX        : EVXForm_1<672, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsmax $RT, $RA, $RB", IIC_VecComplex, []>;
 def EVFSMIN        : EVXForm_1<673, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
