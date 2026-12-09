@@ -2367,6 +2367,12 @@ def EFSMIN         : EFXForm_1<689, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$
                                "efsmin $RT, $RA, $RB", IIC_FPSGeneral,
                                [(set f32:$RT, (fminnum f32:$RA, f32:$RB))]>;
 }
+// efssqrt is primary opcode 4 with extended opcode 0x2C7 in bits 21-31. Bits
+// 16-20 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the
+// same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116
+// Reference Revision: Rev. 0, 10/2009
 def EFSSQRT        : EFXForm_2<711, (outs spe4rc:$RT), (ins spe4rc:$RA),
                                "efssqrt $RT, $RA", IIC_FPSqrtS,
                                [(set f32:$RT, (any_fsqrt f32:$RA))]>;
