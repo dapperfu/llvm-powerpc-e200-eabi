@@ -261,6 +261,38 @@ unsigned PPCMCCodeEmitter::getVLEGPREncoding(const MCInst &MI, unsigned OpNo,
 // The ARX and ARY fields of the 16-bit VLE formats encode GPR8-GPR23 as 0-15
 // (VLEPEM Table A-1).
 unsigned
+// getVLEAltGPREncoding encodes an alternate VLE GPR field.
+// PDF p. 109 names ARX and ARY as GPR8 through GPR23.
+// The function subtracts 8. The extracted sentence does not say that GPR8 is encoded as 0.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table A-1
+//     PDF p. 109
+//     ARX ARY range
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   Table A-1 on PDF p. 109 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 PPCMCCodeEmitter::getVLEAltGPREncoding(const MCInst &MI, unsigned OpNo,
                                        SmallVectorImpl<MCFixup> &Fixups,
                                        const MCSubtargetInfo &STI) const {
