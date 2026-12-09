@@ -435,6 +435,10 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Table 7-5 gives them latency 3.
   InstrItinData<IIC_VecGeneral,    [InstrStage<1, [E200Z6_SPE]>],
                                  [1, 1, 1]>,
+  // No e200z6 instruction uses this class.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7.1.1, Table 7-2, pages 7-24 and 7-25
+  // Engineering Note: The entry copies the SPE simple integer latency of 1.
   InstrItinData<IIC_VecPerm,       [InstrStage<1, [E200Z6_SPE]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_VecFP,         [InstrStage<1, [E200Z6_FPU]>],
