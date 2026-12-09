@@ -763,8 +763,38 @@ PPC_CPU("e200z760",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
 //   Evidence: CPU-name traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 PPC_CPU("e200z6",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
-// MPC5566RM, Rev. 2, Table 1-1 and section 3.4. The device name mpc5566
-// rewrites to this row. It is not a second processor.
+// Parser row for e200z6vle. The manual names the core. It does not define this -mcpu spelling.
+// The addendum names the e200z6 with VLE.
+// The row selects that processor model and marks both operating-system builtin tests unsupported.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/Addendum to the e200z6 PowerPC Core Reference Manual [e200z6RMAD1].pdf
+//     e200z6 VLE addendum, 2006
+//     PDF p. 1
+//     The addendum names the e200z6 with VLE
+//
+// Applicability:
+//   Core: e200z6vle. This row is the parser spelling, not a second core.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The cited page was opened while the processor model was documented.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: CPU-name traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 PPC_CPU("e200z6vle",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
 PPC_CPU("e500",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
 PPC_CPU("e500mc",BUILTIN_PPC_UNSUPPORTED,0,BUILTIN_PPC_UNSUPPORTED,0)
