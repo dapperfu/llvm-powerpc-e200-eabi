@@ -2054,6 +2054,49 @@ const TargetInfo::GCCRegAlias PPCTargetInfo::GCCRegAliases[] = {
     {{"fr31"}, "f31"}, {{"cc"}, "cr0"},
 };
 
+/// Double Reference: Returns GCCRegAliases: 0-31 and sp for the GPRs (sp is
+/// r1), fr0-fr31 for f0-f31, and cc for cr0.
+///
+/// Requirements:
+///   N/A - No UID is mapped to this function. SRS111 is related; see
+///   DRD-CLANG-PPC-CPP-005.
+///
+/// References:
+///   NXP/Freescale:
+///     Power Architecture 32-bit ABI Supplement 1.0 Embedded, 1.3, April 19,
+///     2011 (Freescale Semiconductor with IBM, Green Hills, CodeSourcery and
+///     Eager Consulting).
+///     e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf
+///     Section 3.4, Table 3-34 Register Mappings, PDF p. 67, printed p. 59.
+///     Register names R0-R31, F0-F31 and CR that the aliases resolve to.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=67
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 3.2 Register model for 32-bit Book E implementations, PDF p. 47,
+///     printed p. 47. GPR, FPR and CR register model.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=47
+///
+/// Applicability:
+///   Clang front end, all PowerPC targets.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   IMPLEMENTATION_DERIVED
+///   The alias spellings are GCC assembler conventions. The pages give the
+///   registers the aliases resolve to, not the aliases. sp as r1 follows the
+///   ABI stack-pointer use, which these pages do not state.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang implementation detail.
+///   Review: Independent review not performed.
 ArrayRef<TargetInfo::GCCRegAlias> PPCTargetInfo::getGCCRegAliases() const {
   return llvm::ArrayRef(GCCRegAliases);
 }
