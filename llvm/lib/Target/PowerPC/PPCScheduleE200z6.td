@@ -491,6 +491,12 @@ def PPCE200Z6Model : SchedMachineModel {
   // Engineering Note: The manual gives no separate mispredict cost, so this
   // refill time is used.
   let MispredictPenalty = 3; // Table 7-1 branch latency. The common path is 1.
+  // Chapter 7 does not give timing for every instruction, so the model is
+  // not complete.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Section 7.7, page 7-22
+  // Engineering Note: isync and tlbsync classes have no entry and use LLVM
+  // defaults.
   let CompleteModel = 0;
   let Itineraries = PPCE200Z6Itineraries;
 }
