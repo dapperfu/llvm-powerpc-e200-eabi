@@ -1,7 +1,55 @@
 /* Implements: SRS227 */
-/* One startup for every core. The linker script names this core's SRAM,
-   data, and entry. Core 0 also writes the shared window and starts the
-   other two cores. MAIN and RELEASE_CORES come from the compiler command. */
+/* Section 58.1 describes two e200z4204n3 cores and one
+ * e200z210n3 core, and it does not number Core 0. The opened
+ * RAM table does not print a shared window for one core to
+ * start the other two. The startup text was not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+ *     Page: 2867
+ *     PDF Page: 2867
+ *     Two e200z4204n3 cores at up to 160 MHz and one
+ *     e200z210n3 core at up to 80 MHz.
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 4 RAM Memory Map
+ *     Page: 8
+ *     PDF Page: 8
+ *     The RAM rows do not name a shared window or Core 0.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: Section 58.1 does not number Core 0.
+ *   Restrictions: No instruction was changed.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   No instruction was changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 
 	.section .startup, "ax", @progbits
 	.globl _start
