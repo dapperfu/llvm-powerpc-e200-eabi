@@ -111,6 +111,47 @@ emit([('EVX', 0x10000000 | xo, bits(0, 5) | bits(21, 31) | 0x10000000 | xo,
 # primary opcode 4 or 31). The extended opcodes of lbdx to stwdx and dsn are
 # those of Power ISA 2.07B Book II ch. 8 (EREF 2.0 gives dsn as 473, an
 # error); the cache-bypass forms are those of MPC5744P RM Table 34-1.
+# Table 34-1 lists the cache-bypass loads and stores lbdcbx,
+# lhdcbx, lwdcbx, stbdcbx, sthdcbx, and stwdcbx. The same page
+# calls those the cache bypass forms. The comment stays as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   NXP Semiconductors:
+#     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+#     Document: MPC5744P Reference Manual
+#     Revision: Rev. 6
+#     Date: 06/2016
+#     Section: 34.1 Table 34-1
+#     Page: 946
+#     PDF Page: 1308
+#     Table 34-1 lists lbdcbx, lhdcbx, lwdcbx, stbdcbx,
+#     sthdcbx, and stwdcbx. The page calls them the cache
+#     bypass decoration load and store instructions.
+#
+# Applicability:
+#   Chip: MPC5744P
+#   Silicon: unavailable
+#   Core: e200zX cores, as printed on this page
+#   Restrictions: The comment stays as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SINGLE_VERIFIED
+#
+# Verification:
+#   The comment was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 DS_EXTRA = [(515, 'lbdx'), (547, 'lhdx'), (579, 'lwdx'),
             (643, 'stbdx'), (675, 'sthdx'), (707, 'stwdx'), (483, 'dsn'),
             (514, 'lbdcbx'), (546, 'lhdcbx'), (578, 'lwdcbx'),
