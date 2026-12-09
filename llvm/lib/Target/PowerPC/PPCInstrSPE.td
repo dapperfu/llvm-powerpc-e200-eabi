@@ -1332,6 +1332,38 @@ def EFSADD         : EFXForm_1<704, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$
 // Reference Location: Section 6.6.2, Table 6-17, page 6-117
 // Reference Revision: Rev. 0, 10/2009
 let Predicates = [HasSPE, HasSPEFloatDouble] in
+// EFSCFD is the SPE instruction efscfd.
+// SPEPEM Table B-1 lists extended opcode 719 for efscfd.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 320
+//     efscfd extended opcode 719
+//
+// Applicability:
+//   SPE or embedded floating-point instruction efscfd.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 320 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EFSCFD         : EFXForm_2a<719, (outs spe4rc:$RT), (ins sperc:$RB),
                                 "efscfd $RT, $RB", IIC_FPSGeneral,
                                 [(set f32:$RT, (any_fpround f64:$RB))]>;
