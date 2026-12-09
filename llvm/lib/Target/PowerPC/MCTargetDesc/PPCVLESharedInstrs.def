@@ -644,6 +644,46 @@ PPC_VLE_SHARED(EVX, 0x100402D5, 0xFC1F07FF, "efscth")
 
 // Decorated storage: Power ISA 2.07B Book II ch. 8 and Book VLE ch. 7;
 // the cache-bypass forms of MPC5744P RM Table 34-1.
+// Table 34-1 lists lbdx and the lbdcbx form. The page calls the
+// dcbx forms cache-bypass loads and stores. The encodings stay
+// as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+//     Document: MPC5744P Reference Manual
+//     Revision: Rev. 6
+//     Date: 06/2016
+//     Section: Table 34-1
+//     Page: 946
+//     PDF Page: 1308
+//     The table lists lbdx and lbdcbx. The cache bypass
+//     decoration is the dcbx load and store forms.
+//
+// Applicability:
+//   Chip: MPC5744P
+//   Silicon: unavailable
+//   Core: unavailable on this page
+//   Restrictions: The encodings stay as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The encodings were not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 PPC_VLE_SHARED(X, 0x7C000406, 0xFC0007FF, "lbdx")
 PPC_VLE_SHARED(X, 0x7C000446, 0xFC0007FF, "lhdx")
 PPC_VLE_SHARED(X, 0x7C000486, 0xFC0007FF, "lwdx")
