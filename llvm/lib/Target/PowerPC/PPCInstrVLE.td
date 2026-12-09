@@ -279,6 +279,11 @@ def SE_EXTSB : VLEForm_R_tied<0x00D, "se_extsb $RX", IIC_IntSimple>;
 // Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
 // FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
 def SE_EXTZH : VLEForm_R_tied<0x00E, "se_extzh $RX", IIC_IntSimple>;
+// se_extsh is the R form 0x00F0 with RX in bits 12:15. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list) File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
 def SE_EXTSH : VLEForm_R_tied<0x00F, "se_extsh $RX", IIC_IntSimple>;
 
 // se_mflr, se_mtlr, se_mfctr, se_mtctr (VLEPEM ch. 3; Table B-3: 0080-00B0).
