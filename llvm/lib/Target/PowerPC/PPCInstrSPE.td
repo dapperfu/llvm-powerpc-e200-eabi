@@ -613,6 +613,12 @@ def EFSMUL         : EFXForm_1<712, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$
                                "efsmul $RT, $RA, $RB", IIC_FPGeneral,
                                [(set f32:$RT, (any_fmul f32:$RA, f32:$RB))]>;
 
+// efsnabs is primary opcode 4 with extended opcode 0x2C5 in bits 21-31. Bits File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// 16-20 must be 0. e200z759n3CRM Table 5-17 and e200z760RM Table 5-17 give the File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 6.6.2, Table 6-17, page 6-116 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def EFSNABS        : EFXForm_2<709, (outs spe4rc:$RT), (ins spe4rc:$RA),
                                "efsnabs $RT, $RA", IIC_FPGeneral,
                                [(set f32:$RT, (fneg (fabs f32:$RA)))]>;
