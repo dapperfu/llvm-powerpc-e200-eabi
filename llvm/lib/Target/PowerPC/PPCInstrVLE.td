@@ -619,6 +619,12 @@ let hasSideEffects = 0 in {
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 def SE_ADDI : VLEForm_OIM5_tied<0x10, "se_addi $RX, $OIM5", IIC_IntSimple>;
+// se_cmpli is the OIM5 form 0x2200 with OIM5 in bits 7:11 and RX in bits 12:15.
+// OIM5 holds the immediate minus one, so it covers 1 to 32.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let Defs = [CR0] in
 def SE_CMPLI : VLEForm_OIM5<0x11, (outs), (ins vlegprc:$RX, vleoimm5:$OIM5),
                             "se_cmpli $RX, $OIM5", IIC_IntCompare>;
