@@ -25,6 +25,10 @@
 //
 //===----------------------------------------------------------------------===//
 
+// The single integer execution unit. AN4802 lists this core as single issue. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+// Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
+// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4
 def E200Z710_EU  : FuncUnit; // Integer execution unit (single-issue)
 def E200Z710_LSU : FuncUnit; // Load/store unit
 def E200Z710_BU  : FuncUnit; // Branch unit
