@@ -537,39 +537,65 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
 def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
-// AN4802 Table 3 lists the e200z425Bn3 as Book E No, dual issue, 32x32, with LSP and scalar floating point.
-// AN4802 is an application note. A core reference manual was not opened for this model.
-// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+// The e200z425Bn3 model sets FeatureVLE, FeatureEFPU2, and
+// FeatureLSP. MPC5777MRM section 7.2 says Peripheral Core_2
+// employs an e200z425Bn3. AN4802 Table 3 prints that core on the
+// MPC5777M revision 1.0 row with Book E No, LSP, and scalar
+// floating point, and neither page names a silicon mask.
 //
 // Requirements:
-//   MISSING - Derived architectural requirement
-//   requires formal allocation.
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
 // References:
-//   Freescale:
-//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-//     AN4802, Rev 0, 10/2013
-//     Section 2.1, Table 3
-//     PDF p. 4
-//     Book E, issue width, register width, signal processing, and floating point
+//   NXP:
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777MRM
+//     Revision: Rev. 4, 04/2015, inside the Rev. 4.3, 01/2017 set
+//     Date: 04/2015 on the cited page; set date 01/2017
+//     Section: 7.2 Core modules, Table 7-1
+//     Page: 195
+//     PDF Page: 251
+//     Peripheral Core_2 employs an e200z425Bn3 and is generally
+//     used to control various I/O modules. The page does not name
+//     a silicon revision. The cited page names NXP as the
+//     publisher.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: Table 3
+//     Page: 4
+//     PDF Page: 4
+//     The MPC5777M revision 1.0 Core 2 row lists e200z425Bn3 with
+//     Book E No, dual issue, 32x32, LSP, and scalar floating
+//     point. Revision 1.0 in the table is not a silicon mask.
+//     The page names Freescale as the publisher. This is a core
+//     note beside MPC5777MRM.
 //
 // Applicability:
-//   Core: e200z425Bn3. A family name is not this model.
+//   Chip: MPC5777M
+//   Silicon: unavailable
+//   Core: e200z425Bn3
+//   Restrictions: The model line is unchanged. Table 7-1 does
+//   not list LSP or EFPU2. The AN4802 feature row is revision
+//   1.0.
 //
 // Errata:
-//   NOT_ASSESSED
+//   UNAVAILABLE. No MPC5777M mask-set errata file was opened for
+//   this comment.
 //
 // Reference Assessment:
 //   SINGLE_PARTIAL
 //
 // Verification:
-//   SRD-009 records the Book E column.
-//   This header commit did not run llvm-lit.
+//   The model line is unchanged. This commit did not run a test.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Processor-model traceability.
-//   Review: AI-assisted reference check only. Independent review outstanding.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : ProcessorModel<"e200z425Bn3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
