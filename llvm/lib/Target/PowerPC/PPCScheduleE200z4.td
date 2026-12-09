@@ -439,6 +439,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_SprRFI,        [InstrStage<3, [E200Z4_BU]>],
                                  [3]>,
+  // sc: 4 cycles, then refetch. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-3, page 4-21 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-3 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_SprSC,         [InstrStage<4, [E200Z4_BU]>],
                                  [4]>,
   InstrItinData<IIC_FPGeneral,     [InstrStage<1, [E200Z4_FPU]>],
