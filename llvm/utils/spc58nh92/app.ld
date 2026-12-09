@@ -361,6 +361,58 @@ MEMORY
      *   review is outstanding.
      */
     flash_rchw : ORIGIN = 0x00FC0000, LENGTH = 0x8
+    /* m_text starts at 0x01000000. That address is the start of
+     * 128 KB Code Flash block8 in RM0452 Table 6 and of a 128 KB
+     * block in the SPC58xH92 column. The origin was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   STMicroelectronics:
+     *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+     *     Document: RM0452
+     *     Revision: Rev 4
+     *     Date: June 2021
+     *     Section: 5.1 Table 6 Flash memory map
+     *     Page: 77
+     *     PDF Page: 77
+     *     0x01000000 through 0x0101FFFF is 128 KB Code Flash
+     *     block8. This page names SPC58xHx.
+     *     chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf
+     *     Document: DS12304
+     *     Revision: Rev 5
+     *     Date: June 2021
+     *     Section: Table 75 Code Flash Options contiguous
+     *     Page: 135
+     *     PDF Page: 135
+     *     The SPC58xH92 column prints 128 KB from 0x01000000
+     *     through 0x0101FFFF.
+     *
+     * Applicability:
+     *   Chip: SPC58xHx in RM0452. The DS12304 column is
+     *   SPC58xH92.
+     *   Silicon: unavailable
+     *   Core: e200z4256n3 is the application core named above.
+     *   Restrictions: The origin stays 0x01000000.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_VERIFIED
+     *
+     * Verification:
+     *   The origin was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     m_text : ORIGIN = 0x01000000, LENGTH = 0x200000
     m_data : ORIGIN = 0x40000000, LENGTH = 0x80000
 }
