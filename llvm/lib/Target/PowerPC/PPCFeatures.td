@@ -394,15 +394,41 @@ def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureGPR64File : SubtargetFeature<"gpr64", "HasGPR64File", "true",
                          "Thirty-two 64-bit general-purpose registers">;
-// Scalar-only embedded floating point: the efs* instructions in 32-bit GPRs, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// without brinc, ev* or efd*, so the 64-bit SPE vector types are not legal. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// AN4802 gives e200z4201n3, e200z4204n3, e200z425n3, e200z425Bn3, e200z4251n3 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// and e200z710n3 32x32 GPRs and scalar floating point; vector needs the SPE. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// Reference Location: Section 2.1, Table 3 and text, pages 3-5 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
-// Implements: SRS026
+// This flag marks scalar-only embedded floating point and implies FeatureSPFP.
+// AN4802 Table 3 uses a Scalar column for several 32-bit e200zx cores.
+// The flag does not remove FeatureSPE. A core manual for this predicate was not opened.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//   AN4802, Rev 0, 10/2013
+//   Section 2, Table 3, p. 4
+//   PDF p. 4
+//   Scalar and Vector columns
+//
+// Applicability:
+//   Extension: scalar embedded floating point
+//   Core: exact model rows are recorded with each processor model, not on this flag.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   AN4802 page 4 was read. It is an application note.
+//   This header commit did not run llvm-lit.
+//   SRS026 is a processor instruction-set requirement and is not this flag.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureOnlyScalarEFP : SubtargetFeature<"efp-scalar-only",
                              "HasOnlyScalarEFP", "true",
                              "Has only the scalar single-precision embedded "
