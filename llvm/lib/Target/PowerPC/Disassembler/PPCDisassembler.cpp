@@ -75,6 +75,33 @@ static DecodeStatus decodeCondBrTarget(MCInst &Inst, unsigned Imm,
 
 // VLE branch displacements are signed halfword counts (VLEPEM Table 3-2).
 template <unsigned Width>
+// decodeVLEBranchTarget decodes a VLE branch displacement.
+// The function sign-extends the field that the caller passes.
+// The halfword scaling cited in the older comment was not re-read from a page in this pass.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The function was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 static DecodeStatus decodeVLEBranchTarget(MCInst &Inst, unsigned Imm,
                                           uint64_t /*Address*/,
                                           const MCDisassembler * /*Decoder*/) {
