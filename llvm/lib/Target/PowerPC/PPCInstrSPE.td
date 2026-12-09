@@ -461,9 +461,12 @@ def EFSADD         : EFXForm_1<704, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$
                                 "efsadd $RT, $RA, $RB", IIC_FPAddSub,
                                 [(set f32:$RT, (any_fadd f32:$RA, f32:$RB))]>;
 
-// efscfd reads a double-precision operand: the e200z4, e200z759n3 and e200z7
-// RMs mark it "optional, not implemented" (e200z4 RM Table 6-17) and the
-// e200z3 and e200z6 tables do not list it.
+// efscfd is primary opcode 4 with extended opcode 0x2CF in bits 21-31. Bits File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 321; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// 11-15 must be 0. e200z4RM marks it "optional, not implemented". e200z759n3CRM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 321; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// Table 5-17 and e200z760RM Table 5-17 give the same encoding. File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 321; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 321; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// Reference Location: Section 6.6.2, Table 6-17, page 6-117 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 321; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 321; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf
 let Predicates = [HasSPE, HasSPEFloatDouble] in
 def EFSCFD         : EFXForm_2a<719, (outs spe4rc:$RT), (ins sperc:$RB),
                                 "efscfd $RT, $RB", IIC_FPSGeneral,
