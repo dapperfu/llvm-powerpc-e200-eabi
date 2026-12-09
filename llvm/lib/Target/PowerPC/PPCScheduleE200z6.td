@@ -344,6 +344,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1]>,
   // Table 7-1: mtmsr, wrtee, and wrteei are latency 4, serialized.
+  // mtmsr, wrtee, and wrteei: latency 4, throughput 4, completion
+  // serialized.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, pages 7-34 and 7-36
+  // Engineering Note: The extra serialization cycles ('&') are not modeled.
   InstrItinData<IIC_SprMTMSR,      [InstrStage<4, [E200Z6_EU]>],
                                  [4, 1]>,
   // Table 7-1: rfi, rfci, and rfdi are latency 4. sc is latency 4.
