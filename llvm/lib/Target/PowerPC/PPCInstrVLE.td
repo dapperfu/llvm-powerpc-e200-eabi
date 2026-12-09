@@ -1392,6 +1392,12 @@ def E_XORI_rec : VLEForm_SCI8<0x1D, (outs gprc:$RA),
 let hasSideEffects = 0 in {
 // e_cmpi, e_cmpli (VLEPEM ch. 3; Table B-3: 1800A800, 1880A800) set one of
 // CR0-CR3 (VLEPEM 2.3.1.1.1).
+// e_cmpi is the SCI8 form 0x1800A800 with 0b000 in bits 6:8 and BF32 in bits
+// 9:10, so it can set only CR0-CR3.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_CMPI : VLEForm_SCI8_cmp<0b000, "e_cmpi $BF, $RA, $SCI8">;
 def E_CMPLI : VLEForm_SCI8_cmp<0b001, "e_cmpli $BF, $RA, $SCI8">;
 
