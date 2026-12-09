@@ -331,6 +331,66 @@
 // Z719: error: CPU 'e200z719' is ambiguous
 // Z719: out of scope
 
+// This driver test rejects mpc5748g, and the note names e200z4204n3
+// for Core 0/1 and e200z210n3 for Core 2. MPC5748GRM section 58.1
+// says this device uses two e200z4204n3 cores and one e200z210n3
+// core. AN4802 Table 2 lists those cores in the Core 0, Core 1, and
+// Core 2 columns, and neither page names a silicon mask.
+// Verifies: SRS207
+// Verifies: IRS054
+//
+// Requirements:
+//   SRS207, IRS054.
+//
+// References:
+//   NXP:
+//     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+//     Document: MPC5748GRM
+//     Revision: Rev. 7.1
+//     Date: 01/2019
+//     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+//     Page: 2867
+//     PDF Page: 2867
+//     This device uses two e200z4204n3 cores and one e200z210n3
+//     core. The page does not name a silicon revision. The cited
+//     page names NXP as the publisher.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: 1.1 Table 2
+//     Page: 2
+//     PDF Page: 2
+//     The MPC5748G revision 1 row lists e200z4204n3, e200z4204n3,
+//     and e200z210n3. Footnote 4 on the Core 0 cell says that core
+//     is the initial default boot core. The row has no lock-step
+//     core. Revision 1 is not a silicon mask. The page names
+//     Freescale as the publisher. This is a core note beside
+//     MPC5748GRM.
+//
+// Applicability:
+//   Chip: MPC5748G
+//   Silicon: unavailable
+//   Core: e200z4204n3 and e200z210n3
+//   Restrictions: The check lines are unchanged.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5748G mask-set errata file was opened for
+//   this comment.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
+//
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5748g \
 // RUN:   2>&1 | FileCheck %s --check-prefix=G5748
 // G5748: error: CPU 'mpc5748g' is ambiguous
