@@ -161,6 +161,54 @@ __SRAM_BASE_ADDR = 0x40000000;
  *   review is outstanding.
  */
 __SRAM_SIZE = 0x60000;
+/* app_entry is 0x01000000. Table 2-6 starts large flash
+ * there, and Table 2-9 calls that address 256 KB flash
+ * memory block 0, boot location 4. The assignment was not
+ * changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+ *     Document: MPC5744P Reference Manual Addendum
+ *     Revision: Rev. 2
+ *     Date: 10/2017
+ *     Section: 2.3.1 Table 2-6 Overview memory map
+ *     Page: 77
+ *     PDF Page: 78
+ *     Large flash memory blocks start at 0x01000000. The used
+ *     size column prints 2048 KB.
+ *     Section: 2.3.1.3 Table 2-9 Flash memory map
+ *     Page: 85
+ *     PDF Page: 86
+ *     0x01000000 through 0x0103FFFF is 256 KB flash memory
+ *     block 0, boot location 4.
+ *
+ * Applicability:
+ *   Chip: MPC5744P
+ *   Silicon: unavailable
+ *   Core: e200z4251n3 is the application core named above.
+ *   Restrictions: The symbol stays 0x01000000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_VERIFIED
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 app_entry = 0x01000000;
 
 MEMORY
