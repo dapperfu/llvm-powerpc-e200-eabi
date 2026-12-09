@@ -265,19 +265,40 @@ def FeatureEFPMulAdd : SubtargetFeature<"efp-madd", "HasEFPMulAdd", "true",
                          "Enable the embedded floating-point multiply-add "
                          "instructions",
                          [FeatureSPE]>;
-// Embedded Floating-Point Unit version 2 (EFPU2): single precision only, with File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// multiply-add, min, max, square root, half-precision conversions and more File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// vector forms. The three manuals below have the same opcode tables. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Reference Location: Chapter 6, Tables 6-16 and 6-17, pages 6-114 to 6-117 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Reference Part Number: e200z759n3CRM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Reference Location: Chapter 5, Tables 5-16 and 5-17, pages 257 to 260 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Reference Revision: Rev. 2, January 2015 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Reference Location: Chapter 5, Tables 5-16 and 5-17, pages 5-111 to 5-114 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 205; 318 to 321; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 141; 255 to 258; e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 160; 270 to 273
-// Implements: SRS005
+// This flag turns on the embedded floating-point instructions tabulated as EFPU.
+// e200z4RM PDF page 320 lists efsmin, efssqrt, and efsmadd with primary opcode 4.
+// Those opened pages do not use the name EFPU2, and the flag implies single-precision and multiply-add.
+//
+// Requirements:
+//   SRS005
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//   e200z4RM, Rev. 0, 10/2009
+//   Chapter 6 opcode table, printed p. 6-116
+//   PDF p. 320
+//   efsmin, efssqrt, and efsmadd rows
+//
+// Applicability:
+//   Extension: EFPU forms named by the e200z446n3 manual
+//   Core: e200z4RM supports e200z446n3. Other manuals were not opened for this flag.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   PDF page 320 was read. Pages 318 through 321 were searched for those mnemonics.
+//   This header commit did not run llvm-lit.
+//   SRS005 calls this feature scalar. The flag also implies FeatureSPFP.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
                                         "Enable Embedded Floating-Point APU 2 instructions",
                                         [FeatureSPFP, FeatureEFPMulAdd]>;
