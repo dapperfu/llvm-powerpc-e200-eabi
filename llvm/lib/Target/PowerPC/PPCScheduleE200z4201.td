@@ -52,6 +52,13 @@ def E200Z4201_EU1 : FuncUnit; // multiply and divide
 // assumed to match.
 // FIXME: Authoritative core reference required.
 def E200Z4201_LSU : FuncUnit;
+// The branch unit executes branches and exception returns.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 4.8, page 4-20
+// Reference Revision: Rev. 0, 10/2009
+// Engineering Note: Section 4.8 covers the e200z446n3; the e200z4201n3 is
+// assumed to match.
+// FIXME: Authoritative core reference required.
 def E200Z4201_BU  : FuncUnit;
 def E200Z4201_FPU : FuncUnit;
 
