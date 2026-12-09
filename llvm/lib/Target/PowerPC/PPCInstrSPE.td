@@ -1948,6 +1948,11 @@ def EVNEG          : EVXForm_2<521, (outs sperc:$RT), (ins sperc:$RA),
 def EVNOR          : EVXForm_1<536, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evnor $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
+// evor is primary opcode 4 with extended opcode 0x217 in bits 21-31.
+// e200z759n3CRM Table 6-8 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-208
+// Reference Revision: Rev. 0, 10/2009
 def EVOR           : EVXForm_1<535, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evor $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
