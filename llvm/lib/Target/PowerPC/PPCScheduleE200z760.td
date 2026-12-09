@@ -39,6 +39,11 @@ def E200Z760_EU1 : FuncUnit; // multiply and divide
 // Reference Location: Section 4.1, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
 // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
 def E200Z760_LSU : FuncUnit;
+// Branch unit, with a 32-entry branch target buffer and a 3-entry return File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// stack. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// Reference Location: Section 4.1.3, page 4-3 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
+// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 136
 def E200Z760_BU  : FuncUnit;
 def E200Z760_FPU : FuncUnit;
 def E200Z760_SPE : FuncUnit;
