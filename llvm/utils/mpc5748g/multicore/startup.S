@@ -323,6 +323,48 @@ shared_fill:
 	 *   review is outstanding.
 	 */
 	e_or2i 3, 0x8000
+	/* 0x00FE is written to CCTL2. Section 38.3.91 names the
+	 * SAFE, DRUN, and RUNx bits and does not print 0x00FE.
+	 * The immediate was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.91 Core2 Control Register (MC_ME_CCTL2)
+	 *     Page: 1211
+	 *     PDF Page: 1211
+	 *     The page names STOP0, RUN3, RUN2, RUN1, RUN0, DRUN,
+	 *     and SAFE. It does not print 0x00FE.
+	 *
+	 * Applicability:
+	 *   Chip: MPC5748G
+	 *   Silicon: unavailable
+	 *   Core: The register is named Core2.
+	 *   Restrictions: The immediate stays 0x00FE.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_PARTIAL
+	 *
+	 * Verification:
+	 *   The immediate was not changed. This commit did not
+	 *   run a test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	e_li 4, 0x00FE
 	e_sth 4, 456(3)
 	e_lis 4, core1_entry@h
