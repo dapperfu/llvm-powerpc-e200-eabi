@@ -177,8 +177,85 @@ FunctionPass *llvm::createPPCVLEConversionPass() {
   return new PPCVLEConversion();
 }
 
-/// Return the VLE opcode that takes the same operands as the Book E opcode
-/// \p Opc, or 0 if there is none.
+/// Returns the VLE opcode that takes the same operands as the Book E opcode
+/// \p Opc, or 0 if there is none. Only the opcode changes: D-form loads and
+/// stores, rotates, CR logical instructions, branches, isync, and mftb (read
+/// with mfspr, because VLEPEM Table 3-1 lists mfspr and not mftb).
+///
+/// Requirements:
+///   MISSING - No requirement names this helper. It supports SRS061 (loads
+///   and stores), SRS063 (branches) and SRS073 (only available instructions)
+///   through PPCVLEConversion::convert; it carries no Implements link.
+///
+/// References:
+///   NXP/Freescale:
+///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
+///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     2.2.1 Overview, printed p. 2-3, PDF p. 23: same semantics; most
+///     opcode 31 instructions keep their encoding.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=23
+///     Table 3-1 Non-VLE Instructions, printed p. 3-3, PDF p. 35: mfspr is
+///     listed; mftb appears nowhere in VLEPEM.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=35
+///     Table 3-2 D field (16-bit signed), printed p. 3-5, PDF p. 37.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=37
+///     e_lbz D form, printed p. 3-39, PDF p. 71.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=71
+///     e_lwz D form, printed p. 3-44, PDF p. 76.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=76
+///     e_rlwimi, printed p. 3-61, PDF p. 93.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=93
+///     e_rlwinm, printed p. 3-62, PDF p. 94.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=94
+///     e_crand, e_crandc, e_creqv (crbD,crbA,crbB), printed p. 3-29, PDF p. 61.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=61
+///     e_mcrf crD,crS, printed p. 3-45, PDF p. 77.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=77
+///     e_b, e_bl BD24, printed p. 3-12, PDF p. 44.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=44
+///     se_bctr, se_bctrl, printed p. 3-15, PDF p. 47.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=47
+///     se_blr, se_blrl, printed p. 3-17, PDF p. 49.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=49
+///     2.5.1: se_isync has the semantics of isync, printed p. 2-10, PDF p. 30.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=30
+///   STMicroelectronics:
+///     UM0438 Rev 1, July 2007 (STMicroelectronics).
+///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
+///     Section 3 Instruction set, printed p. 20, PDF p. 20: same semantics as
+///     Book E; opcode 31 instructions encoded identically.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
+///     Section 3, printed p. 21, PDF p. 21: e_ prefix where the encoding
+///     differs; e_stw example.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=21
+///     A.4 Table 13 Branch instructions (e_b, e_bl, se_blr, se_bctr),
+///     printed p. 25, PDF p. 25.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=25
+///     UM0438 Section 3 defers each instruction definition to the EREF; no
+///     STMicroelectronics PDF in the submodule gives the e_lbz..e_stw, e_rlw*,
+///     e_cr* or se_isync pages. The MFTB row cites Power ISA 2.07B Book III-E
+///     Table 134 in the source; that IBM page was not opened in this session.
+///
+/// Applicability:
+///   VLE code on every VLE subtarget (e200z0..e200z7 VLE models). The SPE rows
+///   (SPELWZ, SPESTW) apply where SPE or EFPU2 places single-precision values
+///   in GPRs. Not used when the subtarget has no VLE.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   DUAL_PARTIAL
+///   VLEPEM supports every row; UM0438 supports the e_ naming, the shared
+///   semantics and the branch rows only. Same-lineage publications.
+///
+/// Verification:
+///   Comment-only check. Verification gap: no test was run in this session.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Architectural specification traceability; instruction selection.
+///   Review: Independent review not performed.
 static unsigned getVLEOpcodeSameOperands(unsigned Opc) {
   switch (Opc) {
   default:
