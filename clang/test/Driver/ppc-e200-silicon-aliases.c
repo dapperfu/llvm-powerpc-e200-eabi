@@ -144,6 +144,56 @@
 
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=e200z4256n3 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z4256
+// The data sheet lists SPC58NH92 orderables. RM0452 section
+// 2.1.2 names an e200z4256n3 on a page that says SPC58xHx.
+// The RUN line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   STMicroelectronics:
+//     chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf
+//     Document: DS12304
+//     Revision: Rev 5
+//     Date: June 2021
+//     Section: ordering table
+//     Page: 2
+//     PDF Page: 2
+//     The table lists SPC58NH92E5, SPC58NH92E7, SPC58NH92C3,
+//     and SPC58NH92C5. The cover prints www.st.com.
+//   STMicroelectronics:
+//     chips/SPC58 H Line Reference Manual [RM0452].pdf
+//     Document: RM0452
+//     Revision: Rev 4
+//     Date: not printed on this page
+//     Section: 2.1.2 Core features
+//     Page: 58
+//     PDF Page: 58
+//     The processing shell consists of dual e200z4256n3 CPUs.
+//     The page names SPC58xHx, not SPC58NH92.
+//
+// Applicability:
+//   Chip: SPC58NH92 on the data sheet; SPC58xHx on the manual page
+//   Silicon: unavailable
+//   Core: e200z4256n3 on the manual page
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=spc58nh92 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z4256
 // Z4256: "-target-cpu" "e200z4256n3"
