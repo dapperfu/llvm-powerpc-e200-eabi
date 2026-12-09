@@ -165,6 +165,11 @@ def PPCE200Z7260Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
   InstrItinData<IIC_LdStLHAUX,     [InstrStage<1, [E200Z7260_LSU]>],
                                  [3, 1, 1, 1]>,
+  // Load/store: latency 3, fully pipelined. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Reference Location: Section 2.1, Table 3, page 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
   InstrItinData<IIC_LdStStore,     [InstrStage<1, [E200Z7260_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z7260_LSU]>],
