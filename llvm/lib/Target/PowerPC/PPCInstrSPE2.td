@@ -26088,6 +26088,39 @@ def EVSTWBX : SPE2Form_RT_RA_RB<0x1000033A,
     "evstwbx $RT, $addr", IIC_LdStStore>;
 // SPE2PIM p. 3-862
 let mayStore = 1 in
+// EVSTWHEMX is the SPE2 mnemonic evstwhemx.
+// SPE2PIM Rev. 1.0-2 describes the programming interface.
+// PDF p. 27 names instruction fields. It is not an opcode map, so this encoding stays unverified.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
+//     SPE2PIM, Rev. 1.0-2, 08/2013
+//     Section 3.4 Instruction fields
+//     PDF p. 27
+//     Field names, not opcode bits
+//
+// Applicability:
+//   SPE2 instruction evstwhemx. Core availability was not re-opened for this mnemonic.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   SPE2PIM was scanned for the word opcode. The hits are field and RTL text.
+//   The bits in this definition were not compared to a published pattern. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding gap.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def EVSTWHEMX : SPE2Form_RT_RA_RB<0x10000370,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstwhemx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
