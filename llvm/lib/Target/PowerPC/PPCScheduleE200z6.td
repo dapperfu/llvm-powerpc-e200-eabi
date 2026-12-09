@@ -185,6 +185,12 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z6_BU]>],
                                  [1, 1]>,
   // Table 7-1: loads and stores (other than multiple) latency 3, throughput 1.
+  // lbz, lhz, lwz and the indexed and byte-reversed forms, and SPE vector File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
+  // loads: latency 3, throughput 1 for aligned operands. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
+  // Reference Location: Section 7.2.3.4; Tables 7-1 and 7-3, pages 7-11 to 7-27 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
+  // FIXME: mbar also uses this class; Table 7-7 gives it 1 plus sync time. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 254 to 255, 262
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z6_LSU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z6_LSU]>],
