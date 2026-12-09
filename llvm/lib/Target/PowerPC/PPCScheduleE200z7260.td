@@ -101,12 +101,60 @@ def E200Z7260_SPE : FuncUnit;
 def PPCE200Z7260Itineraries : ProcessorItineraries<
   [E200Z7260_EU0, E200Z7260_EU1, E200Z7260_LSU, E200Z7260_BU, E200Z7260_SPE],
   [], [
-  // Section 15.1: most integer instructions execute in a single clock.
-  // Single-cycle integer operation: latency 1.
-  // Reference Part Number: AN4802
-  // Reference Location: Section 2.1, Table 3, page 4
-  // Reference Revision: Rev 0, 10/2013
-  // FIXME: Authoritative core reference required.
+  // The IIC_IntSimple itinerary uses latency 1. The comment
+  // attributed that latency to section 15.1, and the S32R274
+  // manual does not open. AN4802 Table 3 does not print an
+  // integer-instruction latency.
+  //
+  // Requirements:
+  //   MISSING - Derived device-specific requirement requires formal
+  //   allocation.
+  //
+  // References:
+  //   NXP:
+  //     chips/S32R274 Series Reference Manual Rev 4 (truncated
+  //     download) [S32R274RM].pdf
+  //     Document: S32R274RM
+  //     Revision: unavailable
+  //     Date: unavailable
+  //     Section: 15.1 was named by the previous comment
+  //     Page: unavailable
+  //     PDF Page: unavailable
+  //     The file does not open. No page was read.
+  //     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+  //     Document: AN4802
+  //     Revision: Rev 0
+  //     Date: 10/2013
+  //     Section: Table 3
+  //     Page: 4
+  //     PDF Page: 4
+  //     The MPC5775K row lists e200z7260n3 and does not print
+  //     an integer-instruction latency. The page names
+  //     Freescale as the publisher. This note does not replace
+  //     the S32R274 manual.
+  //
+  // Applicability:
+  //   Chip: unavailable
+  //   Silicon: unavailable
+  //   Core: e200z7260n3
+  //   Restrictions: The IIC_IntSimple itinerary line is unchanged.
+  //
+  // Errata:
+  //   UNAVAILABLE. No mask-set errata file was opened for this
+  //   comment.
+  //
+  // Reference Assessment:
+  //   SOURCE_MISSING
+  //
+  // Verification:
+  //   The itinerary line is unchanged. This commit did not run
+  //   a test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   InstrItinData<IIC_IntSimple,     [InstrStage<1, [E200Z7260_EU0, E200Z7260_EU1]>],
                                  [1, 1, 1]>,
   // Single-cycle integer operation: latency 1.
