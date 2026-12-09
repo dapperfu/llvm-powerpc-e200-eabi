@@ -1162,6 +1162,38 @@ StringRef exactE200z760Spelling(StringRef CPU) {
   return CPU;
 }
 
+// This function rejects family names and device names that are not one core.
+// AN4802 Table 3 prints e200z420n3 apart from e200z4201n3 and e200z4204n3.
+// The e200z7 entry is the family rejection. Each other row was not re-opened here.
+//
+// Requirements:
+//   SRS217
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Table 3, p. 4
+//     PDF p. 4
+//     e200z420n3, e200z4201n3, and e200z4204n3 are different rows
+//
+// Applicability:
+//   Rejected spellings. Exact processor models are not in this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   AN4802 page 4 was read. The other rejection rows were not re-opened.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Rejected-name traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
   // Whole-string match. e200z446n3, e200z759n3 and e200z760 are processors
   // and are not in this table. e200z4RM Rev. 0 supports e200z446n3. The
