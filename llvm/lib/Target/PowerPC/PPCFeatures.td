@@ -721,15 +721,39 @@ def FeatureDNH       : SubtargetFeature<"dnh", "HasDNH", "true",
 def FeatureVLESC     : SubtargetFeature<"vle-esc", "HasVLESC", "true",
                          "Enable the 32-bit VLE system call e_sc",
                          [FeatureVLE]>;
-// The core memory protection unit (MPU) of MPC57xx e200 cores, in place of an File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
-// MMU: mpure, mpuwe and mpusync read, write and synchronize its entries File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
-// through the MAS registers. AN4802 gives a 24-entry MPU to the e200z4251n3, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
-// e200z4201n3 and e200z7260n3, which set this, and to the e200z425n3, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
-// e200z425Bn3 and e200z710n3, which do not. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
-// Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
-// Reference Location: Section 2.2, Table 5, pages 5-6 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
-// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 5 and 6
+// This flag turns on mpure, mpuwe, and mpusync.
+// AN4802 Table 5 gives a 24-entry memory protection unit to more cores than this sentence identifies.
+// The opened table does not show those three instruction encodings.
+//
+// Requirements:
+//   SRS005
+//
+// References:
+//   Freescale:
+//   e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//   AN4802, Rev 0, 10/2013
+//   Table 5, p. 6
+//   PDF p. 6
+//   24-entry MPU column and the MPU paragraph
+//
+// Applicability:
+//   Extension: core MPU
+//   Core: which processor models set this flag is recorded on those models.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   AN4802 page 6 was read. It is an application note.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureMPU       : SubtargetFeature<"mpu", "HasMPU", "true",
                          "Enable the e200 core MPU instructions mpure, mpuwe "
                          "and mpusync",
