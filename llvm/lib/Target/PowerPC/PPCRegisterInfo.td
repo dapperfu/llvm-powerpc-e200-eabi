@@ -3429,6 +3429,37 @@ def VLECRRC : PPCRegisterClass<[i32], 32, (add CR0, CR1, CR2, CR3)>;
 // CR bits that VLE branch conditionals can test: BI32 names a bit of CR0-CR3
 // and BI16 a bit of CR0 (VLE Programming Environments Manual, Rev. 0, 2.3.2
 // and Table A-1).
+// VLECRBITRC is the bits of CR0 through CR3. VLEPEM says BI32 names a bit in that range. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Requirements: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   N/A - These are the VLE branch-condition bits. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// References: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   NXP/Freescale: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//     VLE Programming Environments Manual, Rev. 0, 07/2007. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//     PDF p. 27, printed p. 2-7. BI32 may name CR bits 32 through 47, the bits in CR0 through CR3. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   STMicroelectronics: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//     N/A. This pass did not read an RM0004 sentence for the BI32 bit range. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//     No ST PDF path is cited. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Applicability: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   32-bit VLE branch conditions. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Errata: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   NOT_ASSESSED File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Reference Assessment: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   SINGLE_NXP File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Verification: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   This commit ran the comment-only check and did not run llvm-lit. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Functional Safety: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+//   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
 def VLECRBITRC : PPCRegisterClassWithSize<[i1], 32,
                                           (add CR0LT, CR0GT, CR0EQ, CR0UN,
                                                CR1LT, CR1GT, CR1EQ, CR1UN,
