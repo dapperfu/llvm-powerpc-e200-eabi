@@ -1394,6 +1394,57 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
       {"mpc5777", "MPC5777C and MPC5777M are different parts",
        "supported variants: mpc5777c (application cores are e200z759n3); "
        "mpc5777m does not name one instruction set"},
+      // The name mpc5777m is rejected, and the note names e200z710n3 File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // and e200z425Bn3. Table 7-1 uses those names for the main cores File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // and the peripheral core. Table 2-1 prints e200z710 and e200z425, File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // and the pages searched do not show e200z720n3. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // Requirements: File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   SRS238 File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // References: File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   NXP: File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Document: MPC5777MRM File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Revision: Rev. 4 on the cited pages. The file cover is the File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Rev. 4.3, 01/2017 set. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Date: 04/2015 on the cited pages File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Section: 7.2 Core modules, Table 7-1 File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Page: 195 File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     PDF Page: 251 File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Main Core_0 and Main Core_1 are e200z710n3. Peripheral File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Core_2 is e200z425Bn3. Checker Core_0s is e200z709. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Section: 2.1 MPC5777M microcontroller, Table 2-1 File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Page: 115 File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     PDF Page: 171 File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     Core0 and Core1 are printed as e200z710. Core2 is printed File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //     as e200z425. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // Applicability: File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   Chip: MPC5777M File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   Silicon: unavailable File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   Core: e200z710n3 and e200z425Bn3 in Table 7-1. The note also File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   says preproduction e200z720n3 is out of scope. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   Restrictions: Table 2-1 drops the n3 and B suffixes. A search File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   of PDF pages 1 through 1200 did not find e200z720n3. That File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   search did not cover the rest of the file. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // Errata: File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   UNAVAILABLE. No MPC5777M mask-set errata file is in File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   e200_references/chips/. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // Reference Assessment: File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   SINGLE_PARTIAL File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // Verification: File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   clang/test/Driver/ppc-e200-ambiguous.c checks this name. This File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   commit did not run that test. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      // Functional Safety: File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
+      //   review is outstanding. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
       // Implements: SRS238
       {"mpc5777m",
        "microcontroller 'mpc5777m' contains multiple programmable CPU "
