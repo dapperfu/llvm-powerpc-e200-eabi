@@ -149,6 +149,12 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // carries the taken refill. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 73
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z0_BU]>],
                                  [1, 1]>,
+  // Loads take 1 cycle with a throughput of 1. A load that feeds the File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+  // address of the next load or store adds a 1-cycle stall, which File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+  // this entry does not model. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+  // Reference Location: Table 4-2, page 4-19; Section 4.2.2, page 4-5 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z0_LSU]>],
