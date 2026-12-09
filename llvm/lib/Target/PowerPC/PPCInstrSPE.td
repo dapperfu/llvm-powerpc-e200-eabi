@@ -995,6 +995,12 @@ def EVFSDIV         : EVXForm_1<649, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB
 def EVFSMUL         : EVXForm_1<648, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsmul $RT, $RA, $RB", IIC_VecComplex,
                                []>;
+// evfsnabs is primary opcode 4 with extended opcode 0x285 in bits 21-31. Bits
+// 16-20 must be 0. e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the
+// same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-114
+// Reference Revision: Rev. 0, 10/2009
 def EVFSNABS        : EVXForm_2<645, (outs sperc:$RT), (ins sperc:$RA),
                                "evfsnabs $RT, $RA", IIC_VecGeneral,
                                []>;
