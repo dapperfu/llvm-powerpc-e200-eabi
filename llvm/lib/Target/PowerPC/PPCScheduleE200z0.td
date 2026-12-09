@@ -275,6 +275,12 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_SprMFCR,       [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
+  // mfocrf uses the 1-cycle mfcr timing. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 4.7, Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Engineering Note: e200z0CORERM does not mention mfocrf. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMFMSR,      [InstrStage<1, [E200Z0_IU]>],
