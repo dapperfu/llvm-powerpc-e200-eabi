@@ -651,7 +651,7 @@ EVDOTPHASUSI	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	6435	evdotphasusi	SPE2	bloc
 EVDOTPHASUSIA	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	6473	evdotphasusia	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVDOTPHASUSIAAW	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	6511	evdotphasusiaaw	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVDOTPHASUSIAAW3	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	6549	evdotphasusiaaw3	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
-EVDOTPHAUMI	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	910		SPE2		not yet read
+EVDOTPHAUMI	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	6586	evdotphaumi	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVDOTPHAUMIA	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	915		SPE2		not yet read
 EVDOTPHAUMIAAW	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	920		SPE2		not yet read
 EVDOTPHAUMIAAW3	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	925		SPE2		not yet read
