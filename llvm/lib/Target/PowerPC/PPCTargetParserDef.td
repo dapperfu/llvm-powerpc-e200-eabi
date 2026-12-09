@@ -381,6 +381,51 @@ def P8Model : SchedMachineModel;
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
 def P9Model : SchedMachineModel;
+// PPC440Model is the empty scheduling model that the 440 processors in
+// PPCProcessors.td name.
+// The record has no fields. The TargetParser tables do not read it; the code
+// generator uses the model in PPCSchedule440.td.
+//
+// Requirements:
+//   N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
+//
+// References:
+//   NXP/Freescale:
+//     EREF 2.0, EREF_RM Rev. 0, 09/2011 (Freescale-authored).
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     Section 4.2, PDF p. 212, printed p. 4-4. Instruction groupings do not
+//     name the execution unit; scheduling information is in the instruction
+//     timing chapter of the core reference manual.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=212
+//   STMicroelectronics:
+//     RM0004, DocID13694 Rev 2, May 2015.
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     Section 4.2, PDF p. 135, printed p. 135. The note says instruction
+//     groupings do not name the execution unit; scheduling information is in
+//     the execution chapter for the implementation.
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=135
+//   Neither page defines PPC440Model. They are the closest pages opened.
+//   EREF and RM0004 share the Book E lineage; agreement is not independent
+//   verification.
+//
+// Applicability:
+//   TargetParser table generation only. No e200 core.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   N/A
+//   An empty placeholder carries no processor behavior to compare with either
+//   manual.
+//
+// Verification:
+//   This commit ran the comment-only check and did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 def PPC440Model : SchedMachineModel;
 def PPCA2Model : SchedMachineModel;
 // Implements: SRS011
