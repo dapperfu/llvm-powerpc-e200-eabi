@@ -522,7 +522,7 @@ EVADDSUBFHX	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	1605	evaddsubfhx	SPE2	blocke
 EVADDSUBFHXSS	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	1642	evaddsubfhxss	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVADDSUBFW	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	1679	evaddsubfw	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVADDSUBFWSS	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	1716	evaddsubfwss	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
-EVADDSUBFWX	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	334		SPE2		not yet read
+EVADDSUBFWX	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	1753	evaddsubfwx	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVADDSUBFWXSS	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	338		SPE2		not yet read
 EVADDUSIAA	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	343		SPE2		not yet read
 EVADDWEGSF	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	347		SPE2		not yet read
