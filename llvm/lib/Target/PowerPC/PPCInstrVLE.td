@@ -3499,6 +3499,38 @@ def E_STMW : VLEForm_D8<0x09, (outs),
 //===----------------------------------------------------------------------===//
 
 let hasSideEffects = 0 in {
+// E_ADD16I is the 32-bit VLE instruction e_add16i.
+// VLEPEM lists opcode column 0x1C000000 for e_add16i.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 116
+//     e_add16i 0x1C000000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 116 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_add16i is the D form with primary opcode 7 (0x1C000000).
 // Reference Part Number: e200z3coreRM
 // Reference Location: Table 3-13, page 3-51 (e200z3 instruction list)
