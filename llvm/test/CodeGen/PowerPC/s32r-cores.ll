@@ -166,6 +166,47 @@
 ;   reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
 ;   Document: S32R274 Reference Manual, Rev. 4, 05/2018
 ;   Table: Table 13-1 and Table 14-8
+; The named S32R274 manual does not open, and the collection copy
+; does not open. Table 13-1 and Table 14-8 were not read. The
+; lines above stay as written.
+;
+; Requirements:
+;   MISSING - Derived device-specific requirement requires formal
+;   allocation.
+;
+; References:
+;   Manufacturer unavailable. The named manual was not opened.
+;     reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
+;     Document: S32R274 Reference Manual
+;     Revision: unavailable
+;     Date: unavailable
+;     Section: unavailable
+;     Page: unavailable
+;     PDF Page: unavailable
+;     pdfinfo reports a missing trailer. The collection file
+;     chips/S32R274 Series Reference Manual Rev 4 (truncated
+;     download) [S32R274RM].pdf fails the same way.
+;
+; Applicability:
+;   Chip: S32R274
+;   Silicon: unavailable
+;   Core: unavailable from the unopened manual
+;   Restrictions: The lines above stay as written.
+;
+; Errata:
+;   UNAVAILABLE. No mask-set errata file was opened.
+;
+; Reference Assessment:
+;   SOURCE_MISSING
+;
+; Verification:
+;   The lines above were not changed. This commit did not run a test.
+;
+; Functional Safety:
+;   Objective: ASIL-D / SIL 4 tool qualification support.
+;   Evidence: Device-to-core configuration traceability.
+;   Review: AI-assisted reference check only. Independent human
+;   review is outstanding.
 
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z7260n3 %s -o - | FileCheck %s --check-prefix=BOTH
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4201n3 %s -o - | FileCheck %s --check-prefix=BOTH
