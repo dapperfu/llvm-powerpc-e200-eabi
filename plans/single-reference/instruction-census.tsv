@@ -1363,3 +1363,4 @@ E_CREQV	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4624	e_creqv	VLE	implemented and 
 E_CRORC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4662	e_crorc	VLE	implemented and verified	VLEPEM XL opcode column matches the zero-operand word.
 E_CROR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	4700	e_cror	VLE	implemented and verified	VLEPEM XL opcode column matches the zero-operand word.
 GPRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6383	e_lmv/e_stmv gprw	VLE	implemented and verified	e200z4RM bit string matches the volatile-context set field and extended opcode.
+SPRW	llvm/lib/Target/PowerPC/PPCInstrVLE.td	6415	e_lmv/e_stmv sprw	VLE	implemented and verified	e200z4RM bit string matches the volatile-context set field and extended opcode.
