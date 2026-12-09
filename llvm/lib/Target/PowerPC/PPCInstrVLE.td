@@ -1677,6 +1677,32 @@ class VLEForm_BD8_b<bit lk, dag OOL, dag IOL, string asmstr>
 
 // OIM5 (VLEPEM Table 3-2): an immediate in the range 1-32, encoded as 0-31.
 def PPCVLEOImm5AsmOperand : ImmediateAsmOperand<"isVLEOImm5">;
+// vleoimm5 is an assembler operand.
+// It describes an operand field or a memory operand for the assembler.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal operand description.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def vleoimm5 : Operand<i32> {
   let PrintMethod = "printUImmOperand<6>";
   let EncoderMethod = "getVLEOImm5Encoding";

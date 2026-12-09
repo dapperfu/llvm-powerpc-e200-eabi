@@ -42,7 +42,7 @@ SE_OR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1438	se_or	VLE	implemented and veri
 SE_ANDC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1471	se_andc	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_AND	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1504	se_and	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
 SE_AND_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1543	se_and.	VLE	implemented and verified	VLEPEM opcode column matches the zero-operand word.
-vleoimm5	llvm/lib/Target/PowerPC/PPCInstrVLE.td	487		VLE		not yet read
+vleoimm5	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1706		VLE	outside qualification scope	Assembler operand or memory operand. Not an instruction encoding.
 PPCDispSD4BOperand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	503		VLE		not yet read
 PPCDispSD4HOperand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	507		VLE		not yet read
 PPCDispSD4WOperand	llvm/lib/Target/PowerPC/PPCInstrVLE.td	511		VLE		not yet read
