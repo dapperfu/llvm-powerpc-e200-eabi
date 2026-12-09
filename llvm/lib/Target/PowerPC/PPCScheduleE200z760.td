@@ -496,6 +496,10 @@ def PPCE200Z760Model : SchedMachineModel {
   // Reference Location: Section 4.2.2, page 4-4
   // Reference Revision: Rev. 2, 06/2012
   let LoadLatency = 3;       // Section 4.2.2 and table 4-3.
+  // Worst-case mispredicted branch: 6 cycles.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Table 4-3, page 4-20
+  // Reference Revision: Rev. 2, 06/2012
   let MispredictPenalty = 6; // Table 4-3 worst-case branch. The common path is 1.
   let CompleteModel = 0;
   let Itineraries = PPCE200Z760Itineraries;
