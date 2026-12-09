@@ -18,47 +18,47 @@
 // 15-2: two integer execution units, of which only the second multiplies and
 // divides (14.4.2); one load/store unit; one branch unit; one embedded
 // floating-point unit. A divide blocks the units until it finishes.
-// Integer unit 0: simple integer, compare and CR operations. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Reference Location: Section 4.8, page 4-20 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Engineering Note: Section 4.8 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// Integer unit 0: simple integer, compare and CR operations. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 4.8, page 4-20 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Engineering Note: Section 4.8 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def E200Z4_EU0 : FuncUnit; // Integer execution unit 0
-// Integer unit 1: also the only multiply and divide unit. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
-// Reference Location: Section 1.4, page 1-12 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
-// Engineering Note: e200z4RM puts the divider in integer unit 1 on the File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
-// e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
-// No authorized reference says the multiplier is single. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
+// Integer unit 1: also the only multiply and divide unit. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 1.4, page 1-12 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Engineering Note: e200z4RM puts the divider in integer unit 1 on the File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// No authorized reference says the multiplier is single. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def E200Z4_EU1 : FuncUnit; // Integer execution unit 1, with multiply and divide
-// The core has a single load/store unit. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
-// Reference Location: Section 4.1, page 4-1 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
-// Engineering Note: Section 4.1 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
-// assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
+// The core has a single load/store unit. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 4.1, page 4-1 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Engineering Note: Section 4.1 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def E200Z4_LSU : FuncUnit; // Load/store unit
-// The branch unit executes branches and exception returns. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Reference Location: Section 4.8, page 4-20 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Engineering Note: Section 4.8 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// The branch unit executes branches and exception returns. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 4.8, page 4-20 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Engineering Note: Section 4.8 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def E200Z4_BU  : FuncUnit; // Branch unit
-// One scalar floating-point unit: two FP ops never issue together. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Reference Location: Section 4.8, page 4-20 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// Engineering Note: Section 4.8 lists dual scalar FP units on the e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// One unit File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// for the e200z4251n3 is not in an authorized core reference. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
-// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 154
+// One scalar floating-point unit: two FP ops never issue together. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Location: Section 4.8, page 4-20 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// Engineering Note: Section 4.8 lists dual scalar FP units on the e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// One unit File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// for the e200z4251n3 is not in an authorized core reference. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
 def E200Z4_FPU : FuncUnit; // EFPU2
 
 // Operand cycles are [latency of each result, 1 for each source]: the manual
@@ -110,13 +110,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z4_EU0, E200Z4_EU1]>],
                                  [1, 1, 1]>,
-  // isel: 1-cycle latency on either integer unit. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // isel: 1-cycle latency on either integer unit. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z4_EU0, E200Z4_EU1]>],
                                  [1, 1, 1, 1]>,
   // CR logical ops: 1-cycle latency, 1 per cycle. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
@@ -137,13 +137,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z4_EU0, E200Z4_EU1]>],
                                  [1, 1, 1]>,
-  // mcrxr and mtcrf: modeled with 1-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Reference Location: Section 4.9, Table 4-4, page 4-24 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Engineering Note: Table 4-4 gives mcrxr 1 and mtcrf 2 on the e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // FIXME: mtcrf latency 2 is not modeled. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
+  // mcrxr and mtcrf: modeled with 1-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-24 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 gives mcrxr 1 and mtcrf 2 on the e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: mtcrf latency 2 is not modeled. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z4_EU0, E200Z4_EU1]>],
                                  [1, 1, 1]>,
   // mulhw: 2-cycle latency, 1 per cycle, integer unit 1 only. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
@@ -212,58 +212,58 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1]>, // loads: latency 2, throughput 1
-  // lha and similar loads: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // lha and similar loads: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1]>, // loads: latency 2, throughput 1
-  // lbarx, lharx, lwarx: 2-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // lbarx, lharx, lwarx: 2-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1]>, // loads: latency 2, throughput 1
-  // Loads with update: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // Loads with update: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1, 1]>,
-  // Indexed loads with update: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // Indexed loads with update: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1, 1]>,
-  // lhau: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // lhau: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStLHAU,      [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1, 1]>,
-  // lhaux: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 157
+  // lhaux: 2-cycle latency when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-23 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStLHAUX,     [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1, 1]>,
   // Stores: 2-cycle latency, 1 per cycle, when aligned. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
@@ -275,33 +275,33 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_LdStStore,     [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1, 1]>, // stores: latency 2, throughput 1
-  // stbcx., sthcx., stwcx.: 2-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Reference Location: Section 4.9, Table 4-4, page 4-25 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // stbcx., sthcx., stwcx.: 2-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-25 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z4_LSU]>],
                                  [2, 1, 1, 1]>, // stores: latency 2, throughput 1
-  // e_stbu, e_sthu, e_stwu: modeled with 1-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Reference Location: Section 4.9, Table 4-4, page 4-25 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Engineering Note: Table 4-4 gives 2 for stbu, sthu and stwu on the File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // FIXME: Store-with-update latency 2 is not modeled. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // e_stbu, e_sthu, e_stwu: modeled with 1-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-25 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 gives 2 for stbu, sthu and stwu on the File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Store-with-update latency 2 is not modeled. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z4_LSU]>],
                                  [1, 1, 1, 1]>,
-  // stbux, sthux, stwux: modeled with 1-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Reference Location: Section 4.9, Table 4-4, page 4-25 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // Engineering Note: Table 4-4 gives 2 for stbux, sthux and stwux on the File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // FIXME: Store-with-update latency 2 is not modeled. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 159
+  // stbux, sthux, stwux: modeled with 1-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-25 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 gives 2 for stbux, sthux and stwux on the File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // e200z446n3. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Store-with-update latency 2 is not modeled. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z4_LSU]>],
                                  [1, 1, 1, 1]>,
   // lmw/stmw take 2 + n/2 cycles (issue 1 + n/2) for n words. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
@@ -327,13 +327,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStICBI,      [InstrStage<1, [E200Z4_LSU]>],
                                  [1, 1, 1]>,
-  // msync: 1 cycle plus synchronization; the wait is not modeled. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Reference Location: Section 4.9, Table 4-4, page 4-24 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
+  // msync: 1 cycle plus synchronization; the wait is not modeled. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-24 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-4 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_LdStSync,      [InstrStage<1, [E200Z4_LSU]>],
                                  [1]>, // msync, mbar: plus synchronization
   // mfcr: 1-cycle latency. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
@@ -382,13 +382,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_SprMFTB,       [InstrStage<1, [E200Z4_EU0, E200Z4_EU1]>],
                                  [1, 1]>,
-  // mtspr: 1 cycle for internal SPRs; debug SPRs take 4. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Reference Location: Section 4.9, Table 4-4, page 4-24 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Engineering Note: The model uses the internal-SPR time for every mtspr. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // Table 4-4 covers the e200z446n3; the e200z4251n3 is assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
-  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
+  // mtspr: 1 cycle for internal SPRs; debug SPRs take 4. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-4, page 4-24 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: The model uses the internal-SPR time for every mtspr. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Table 4-4 covers the e200z446n3; the e200z4251n3 is assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z4_EU0, E200Z4_EU1]>],
                                  [1, 1]>,
   // mfpmr: modeled as an optional-unit register move, 4 cycles. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
@@ -411,6 +411,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_SprMTPMR,      [InstrStage<4, [E200Z4_EU0, E200Z4_EU1]>],
                                  [4, 1]>, // optional unit registers: 4, serialized
+  // mtmsr, wrtee, wrteei: 3 cycles plus serialization. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Location: Section 4.9, Table 4-3, page 4-21 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // Engineering Note: Table 4-3 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
   InstrItinData<IIC_SprMTMSR,      [InstrStage<3, [E200Z4_EU0, E200Z4_EU1]>],
                                  [3, 1]>, // mtmsr, wrtee, wrteei: 3, serialized
   InstrItinData<IIC_SprISYNC,      [InstrStage<6, [E200Z4_EU0, E200Z4_EU1]>],
