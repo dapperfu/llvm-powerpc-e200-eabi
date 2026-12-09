@@ -614,22 +614,39 @@ def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z4204n3", PPCE200Z4204Model,
                   [DirectiveE200, FeatureVLE, FeatureOnlyScalarEFP]>;
-// The e200z4201n3 safety core of the S32R274 (Core_0). Checker Core_0 is an
-// e200z419 and is not a processor model.
-// Reference:
-//   reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
-//   Document: S32R274 Reference Manual
-//   Revision: Rev. 4, 05/2018
-//   Chapter: 13, 14
-//   Section: 13.2, 14.1
-//   Table: Table 13-1
-//   Behavior: VLE only (Book E support No). Dual issue. 32-bit GPR file.
-//             EFPU2 scalar timing is Table 14-8 (efs*, including efsmax and
-//             efssqrt). SPE2 is No. AN4802 Rev. 0 Table 3 records the same
-//             core name as scalar floating point, 32x32 GPRs, no signal
-//             processing. The "scalar and vector" words in the Table 13-1
-//             EFPU2 row describe the APU; the GPR file is 32-bit, so vector
-//             forms are not enabled. This is not the e200z4204n3.
+// AN4802 Table 3 lists the e200z4201n3 as Book E No, dual issue, 32x32, with no signal processing and scalar floating point.
+// AN4802 is an application note. A core reference manual was not opened for this model.
+// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2.1, Table 3
+//     PDF p. 4
+//     Book E, issue width, register width, signal processing, and floating point
+//
+// Applicability:
+//   Core: e200z4201n3. A family name is not this model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   SRD-009 records the Book E column.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z4201n3", PPCE200Z4201Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureEFPU2, FeatureOnlyScalarEFP, FeaturePartwordAtomic,
