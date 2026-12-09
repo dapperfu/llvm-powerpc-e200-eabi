@@ -372,6 +372,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // latency 4, throughput 1. Divide and square root are latency 9, blocking.
   // Table 4-3 has no floating-point row; 4.2.3 is the pipeline section that
   // states these numbers.
+  // EFPU add, subtract, compare and multiply: latency 4, throughput 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.3, pages 4-4 and 4-5
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_FPGeneral,     [InstrStage<1, [E200Z760_FPU]>],
                                  [4, 1, 1]>,
   InstrItinData<IIC_FPSGeneral,    [InstrStage<1, [E200Z760_FPU]>],
