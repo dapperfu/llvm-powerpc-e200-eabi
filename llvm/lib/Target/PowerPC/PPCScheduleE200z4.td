@@ -35,6 +35,13 @@ def E200Z4_EU0 : FuncUnit; // Integer execution unit 0
 // No authorized reference says the multiplier is single. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
 // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 54
 def E200Z4_EU1 : FuncUnit; // Integer execution unit 1, with multiply and divide
+// The core has a single load/store unit. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
+// Reference Location: Section 4.1, page 4-1 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
+// Engineering Note: Section 4.1 covers the e200z446n3; the e200z4251n3 is File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
+// assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 135
 def E200Z4_LSU : FuncUnit; // Load/store unit
 def E200Z4_BU  : FuncUnit; // Branch unit
 def E200Z4_FPU : FuncUnit; // EFPU2
