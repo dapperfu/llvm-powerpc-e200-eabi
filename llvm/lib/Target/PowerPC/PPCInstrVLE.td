@@ -6930,6 +6930,33 @@ def E_SUB2IS : VLEAsmPseudo<"e_sub2is $rA, $imm", (ins gprc:$rA, s16imm:$imm)>;
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def E_SUBI : VLEAsmPseudo<"e_subi $rD, $rA, $imm",
                           (ins gprc:$rD, gprc:$rA, s32imm:$imm)>;
+// E_SUBIC is an assembler pseudo.
+// The assembler parser expands it before emitting a real instruction.
+// The simplified-mnemonic table named in the nearby comment was not opened for this definition.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Assembler syntax. The emitted opcode is the instruction it expands to.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The definition was read. The cited simplified-mnemonic page was not opened. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_SUBIC : VLEAsmPseudo<"e_subic $rD, $rA, $imm",
                            (ins gprc:$rD, gprc:$rA, s32imm:$imm)>;
 def E_SUBIC_rec : VLEAsmPseudo<"e_subic. $rD, $rA, $imm",
