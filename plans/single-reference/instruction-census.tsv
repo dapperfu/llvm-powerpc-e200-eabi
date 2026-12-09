@@ -115,7 +115,7 @@ E_SUBFIC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3725	e_subfic	VLE	implemented an
 E_SUBFIC_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1327		VLE		not yet read
 E_ANDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3779	e_andi	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_ANDI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1348		VLE		not yet read
-E_ORI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1357		VLE		not yet read
+E_ORI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3829	e_ori	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_ORI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1365		VLE		not yet read
 E_XORI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1374		VLE		not yet read
 E_XORI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1383		VLE		not yet read
