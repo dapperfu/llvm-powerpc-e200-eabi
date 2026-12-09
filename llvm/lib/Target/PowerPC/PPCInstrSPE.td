@@ -9196,6 +9196,38 @@ def EVSTDH         : EVXForm_D<805, (outs), (ins sperc:$RT, (spe8dis $D, $RA):$d
 // Reference Revision: Rev. 0, 10/2009
 def EVSTDHX        : EVXForm_1<804, (outs), (ins sperc:$RT, (memrr $RA, $RB):$dst),
                                "evstdhx $RT, $dst", IIC_LdStStore, []>;
+// EVSTDW is the SPE instruction evstdw.
+// SPEPEM Table B-1 lists extended opcode 803 for evstdw.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 326
+//     evstdw extended opcode 803
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evstdw.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 326 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evstdw is primary opcode 4 with extended opcode 0x323 in bits 21-31. UIMM is
 // in bits 16-20. e200z759n3CRM Table 6-9 gives the same encoding.
 // Reference Part Number: e200z4RM
