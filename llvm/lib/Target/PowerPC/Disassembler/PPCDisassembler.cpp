@@ -536,6 +536,38 @@ static DecodeStatus decodeVLEOImm5Operand(MCInst &Inst, uint64_t Imm,
 // SD4 holds a displacement scaled by the size of the access (VLEPEM
 // Table 3-2).
 template <unsigned Shift>
+// decodeVLEDispSD4Operand decodes an SD4 displacement.
+// PDF p. 110 shifts a byte displacement by 0, a halfword displacement by 1, and a word displacement by 2.
+// The function shifts the field left by that count.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table A-1
+//     PDF p. 110
+//     SD4 scale
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table A-1 on PDF p. 110 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 static DecodeStatus decodeVLEDispSD4Operand(MCInst &Inst, uint64_t Imm,
                                             int64_t Address,
                                             const MCDisassembler *Decoder) {
