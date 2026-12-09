@@ -592,6 +592,45 @@
 //   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5674f %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z760
+// The opened pages call the host cores e200z7. A text search
+// of this manual found no e200z760. The RUN line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   Freescale Semiconductor:
+//     chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf
+//     Document: MPC5676R Microcontroller Reference Manual
+//     Revision: Rev 5
+//     Date: not printed on these pages
+//     Section: device overview and feature list
+//     Page: 1-1 and 1-5
+//     PDF Page: 23 and 27
+//     The two e200z7 host processor cores of the MPC5676R.
+//     The feature list repeats two e200z7 CPU core complexes.
+//
+// Applicability:
+//   Chip: MPC5676R
+//   Silicon: unavailable
+//   Core: e200z7 on these pages. The check expects e200z760.
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5676r %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z760
 // Z760: "-target-cpu" "e200z760"
