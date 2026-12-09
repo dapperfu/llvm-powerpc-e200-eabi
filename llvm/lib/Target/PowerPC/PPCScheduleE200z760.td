@@ -447,6 +447,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_VecGeneral,    [InstrStage<1, [E200Z760_SPE]>],
                                  [1, 1, 1]>,
+  // Vector permute class. It copies the SPE data arrangement latency 1.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 6.3.7, Table 6-21, pages 6-36 to 6-38
+  // Engineering Note: No SPE definition uses this class today.
   InstrItinData<IIC_VecPerm,       [InstrStage<1, [E200Z760_SPE]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_VecFP,         [InstrStage<1, [E200Z760_FPU]>],
