@@ -3008,6 +3008,38 @@ def EVEQV          : EVXForm_1<537, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
                                "eveqv $RT, $RA, $RB", IIC_VecGeneral,
                                []>;
 
+// EVEXTSB is the SPE instruction evextsb.
+// SPEPEM Table B-1 lists extended opcode 522 for evextsb.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 321
+//     evextsb extended opcode 522
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evextsb.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evextsb is primary opcode 4 with extended opcode 0x20A in bits 21-31. Bits
 // 16-20 must be 0. e200z759n3CRM Table 6-8 gives the same encoding.
 // Reference Part Number: e200z4RM
