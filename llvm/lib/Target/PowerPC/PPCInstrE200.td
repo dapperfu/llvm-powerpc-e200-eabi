@@ -95,6 +95,37 @@ def MPURE   : XForm_0<31, 946, (outs), (ins), "mpure", IIC_LdStLoad, []>;
 // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 def MPUWE   : XForm_0<31, 978, (outs), (ins), "mpuwe", IIC_LdStLoad, []>;
+// MPUSYNC is the instruction mpusync.
+// AN4802 PDF p. 6 describes the MPU and entry counts. It does not give the mpusync encoding.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Opcode or feature table
+//     PDF p. 6
+//     mpusync
+//
+// Applicability:
+//   e200 core-specific instruction mpusync.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // mpusync is the MPU synchronize instruction; the e200z4251n3 treats it as a File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // privileged no-op. It is the tlbsync word with bit 6 set (0x7E00046C). File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
