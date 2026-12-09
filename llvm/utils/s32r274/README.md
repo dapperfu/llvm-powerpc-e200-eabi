@@ -137,6 +137,49 @@ Functional Safety:
 
 ```
 S32R372 Core_0   -mcpu=e200z7260n3
+```
+
+The Core_0 line names e200z7260n3 for S32R372. No S32R372
+manual is in e200_references/chips, and the S32R274 file is
+not used for this part. The line was not changed.
+
+Requirements:
+  MISSING - Derived device-specific requirement requires formal
+  allocation.
+
+References:
+  SOURCE_MISSING:
+    No S32R372 manual is in e200_references/chips.
+    Document: unavailable
+    Revision: unavailable
+    Date: unavailable
+    Section: unavailable
+    Page: unavailable
+    PDF Page: unavailable
+    The S32R274 PDF was not used as a substitute.
+
+Applicability:
+  Chip: S32R372
+  Silicon: unavailable
+  Core: e200z7260n3, as written on the line above
+  Restrictions: The core name and mapping token stay as written.
+
+Errata:
+  UNAVAILABLE. No mask-set errata file was opened.
+
+Reference Assessment:
+  SOURCE_MISSING
+
+Verification:
+  The line was not changed. This commit did not run a test.
+
+Functional Safety:
+  Objective: ASIL-D / SIL 4 tool qualification support.
+  Evidence: Device-to-core configuration traceability.
+  Review: AI-assisted reference check only. Independent human
+  review is outstanding.
+
+```
 S32R372 Core_1   -mcpu=e200z7260n3
 ```
 
