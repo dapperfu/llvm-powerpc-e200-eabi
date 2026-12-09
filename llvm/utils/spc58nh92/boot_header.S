@@ -69,6 +69,52 @@
 	.section .rchw, "a", @progbits
 	.globl RCHW
 RCHW:
+	/* 0x015A sets VLE and BOOT_ID 0x5A. Figure 1996 numbers
+	 * the half-word from bit 0 at the left through bit 15.
+	 * Bit 7 is VLE and bits 8 through 15 are BOOT_ID. The
+	 * half-word was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   STMicroelectronics:
+	 *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+	 *     Document: RM0452
+	 *     Revision: Rev 4
+	 *     Date: June 2021
+	 *     Section: 61.3.5.2 Figure 1996 Reset Configuration Half-Word
+	 *     Page: 3085
+	 *     PDF Page: 3085
+	 *     Bit 7 is VLE. Bits 8 through 15 are BOOT_ID. Section
+	 *     61.3.5.2 on page 3084 says BOOT_ID 0x5A is bootable
+	 *     and the VLE flag is 1 when the device supports only
+	 *     VLE. This page does not print SPC58NH92.
+	 *
+	 * Applicability:
+	 *   Chip: SPC58xHx in RM0452.
+	 *   Silicon: unavailable
+	 *   Core: e200z4256n3 is the lockstep application core named
+	 *   by the linker comment.
+	 *   Restrictions: The half-word stays 0x015A.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_VERIFIED
+	 *
+	 * Verification:
+	 *   The half-word was not changed. This commit did not run a
+	 *   test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	.short 0x015A
 	.short 0
 	.long app_entry
