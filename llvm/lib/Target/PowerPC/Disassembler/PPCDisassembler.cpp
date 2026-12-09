@@ -190,6 +190,38 @@ static DecodeStatus DecodeGPRCRegisterClass(MCInst &Inst, uint64_t RegNo,
   return decodeRegisterClass(Inst, RegNo, RRegs);
 }
 
+// DecodeVLEGPRCRegisterClass decodes a 16-bit VLE GPR field.
+// PDF p. 110 encodes R0 as 0000 and R24 as 1000.
+// The function maps a field below 8 to that GPR and any other field to the number plus 16.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table A-1
+//     PDF p. 110
+//     RX RY RZ encoding
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table A-1 on PDF p. 110 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // The RX, RY and RZ fields of the 16-bit VLE formats encode GPR0-GPR7 as 0-7
 // and GPR24-GPR31 as 8-15 (VLEPEM Table A-1).
 static DecodeStatus DecodeVLEGPRCRegisterClass(MCInst &Inst, uint64_t RegNo,
