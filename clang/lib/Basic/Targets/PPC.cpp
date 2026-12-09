@@ -428,7 +428,51 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // prefix is the family macro, not these cores (e200z760RM cover, PDF page
   // 1; e200z759n3CRM chapter 1, printed page 23, PDF page 21).
   // e200z425n3 begins with the six characters e200z4. That prefix is the
-  // family macro, not the MPC5743R core (AN4658, as recorded in SSS001).
+  // family macro, not the MPC5743R core. MPC5746RRM section 8.1 prints
+  // the core as e200z425n3, and Table 2-1 names the MPC5743R. No cited
+  // page names a silicon revision.
+  //
+  // Requirements:
+  //   IRS049.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5746RRM.pdf
+  //     Document: MPC5746RRM
+  //     Revision: Rev. 6, 03/2016, inside the Rev. 6.2, 06/2017 set
+  //     Date: 03/2016 on the cited pages; set date 06/2017
+  //     Section: 2.8 Feature list, Table 2-1; 8.1 Overview of the
+  //     e200z425n3 core
+  //     Page: 102, 103, 157
+  //     PDF Page: 699, 700, 754
+  //     Section 8.1 prints e200z425n3 with VLE, EFPU2, and an LSP APU.
+  //     Table 2-1 names an MPC5743R column. These pages do not name a
+  //     silicon revision. The Rev. 6 pages name Freescale as the
+  //     publisher. The set cover names NXP.
+  //
+  // Applicability:
+  //   Chip: MPC5743R
+  //   Silicon: unavailable
+  //   Core: e200z425n3
+  //   Restrictions: The six-character prefix test is unchanged.
+  //
+  // Errata:
+  //   UNAVAILABLE. No MPC5743R or MPC5746R mask-set errata file is
+  //   in e200_references/chips/.
+  //
+  // Reference Assessment:
+  //   SINGLE_VERIFIED
+  //
+  // Verification:
+  //   clang/test/Preprocessor/ppc-e200z425n3.c checks that
+  //   __PPCE200Z4__ is not defined for -target-cpu e200z425n3.
+  //   This commit did not run that test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   // Implements: SRS213
   // Implements: SRS214
   // Implements: SRS217
