@@ -4578,6 +4578,38 @@ let Defs = [CR0] in
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def E_CMP16I : VLEForm_I16A<0x13, (outs), (ins gprc:$RA, vles16imm16d:$IMM),
                             "e_cmp16i $RA, $IMM", IIC_IntCompare>;
+// E_MULL2I is the 32-bit VLE instruction e_mull2i.
+// VLEPEM lists opcode column 0x7000A000 for e_mull2i.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_mull2i 0x7000A000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_mull2i is the I16A form 0x7000A000 with XO 0x14 in bits 16:20. The 16-bit
 // immediate is split: bits 0:4 in 6:10 and bits 5:15 in 21:31.
 // Reference Part Number: e200z3coreRM
