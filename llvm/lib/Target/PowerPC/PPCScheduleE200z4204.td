@@ -21,6 +21,10 @@
 //===----------------------------------------------------------------------===//
 
 def PPCE200Z4204Model : SchedMachineModel {
+  // Two instructions can issue per cycle.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
   let IssueWidth = 2;
   let CompleteModel = 0;
 }
