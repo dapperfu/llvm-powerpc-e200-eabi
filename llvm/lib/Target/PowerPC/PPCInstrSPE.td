@@ -1079,6 +1079,11 @@ def EVLDH          : EVXForm_D<773, (outs sperc:$RT), (ins (spe8dis $D, $RA):$ds
 // Reference Revision: Rev. 0, 10/2009
 def EVLDHX         : EVXForm_1<772, (outs sperc:$RT), (ins (memrr $RA, $RB):$src),
                                "evldhx $RT, $src", IIC_LdStLoad, []>;
+// evldw is primary opcode 4 with extended opcode 0x303 in bits 21-31. UIMM is
+// in bits 16-20. e200z759n3CRM Table 6-9 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.2, Table 7-12, page 7-209
+// Reference Revision: Rev. 0, 10/2009
 def EVLDW          : EVXForm_D<771, (outs sperc:$RT), (ins (spe8dis $D, $RA):$dst),
                                "evldw $RT, $dst", IIC_LdStLoad,
                                []>;
