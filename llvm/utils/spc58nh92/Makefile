@@ -40,7 +40,49 @@
 #   Evidence: Device-to-core configuration traceability.
 #   Review: AI-assisted reference check only. Independent human
 #   review is outstanding.
-# Memory and RCHW come from SPC58NH92RM Rev. 6.1. Composition of multiple
+# Memory and RCHW come from SPC58NH92RM Rev. 6.1.
+# No file named SPC58NH92RM Rev. 6.1 is in the reference collection.
+# RM0452 Rev 4 was not used as that document. This sentence stays
+# as written and states no address.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Manufacturer unavailable. The named manual was not opened.
+#     No file named SPC58NH92RM Rev. 6.1 was opened.
+#     Document: SPC58NH92RM
+#     Revision: Rev. 6.1, as written on this line
+#     Date: unavailable
+#     Section: unavailable
+#     Page: unavailable
+#     PDF Page: unavailable
+#     The named manual was not opened. The collection file
+#     chips/SPC58 H Line Reference Manual [RM0452].pdf is Rev 4
+#     and was not used as a substitute.
+#
+# Applicability:
+#   Chip: SPC58NH92, as written on this line
+#   Silicon: unavailable
+#   Core: unavailable from the named manual
+#   Restrictions: The sentence stays as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SOURCE_MISSING
+#
+# Verification:
+#   The sentence was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
+# Composition of multiple
 # ELFs with srec_cat is not required for this lockstep part; flash.srec is
 # produced with llvm-objcopy. If a multi-image merge is needed elsewhere,
 # srec_cat is currently absent from PATH in this environment.
