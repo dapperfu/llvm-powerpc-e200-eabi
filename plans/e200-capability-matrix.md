@@ -47,7 +47,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 | `e200z425n3` | no | only | no (LSP yes) | scalar EFPU2 | `NoSchedModel` | Partial | AN4658; LSPAPURM Rev. 3 |
 | `e200z4256n3` | no | only | no | scalar EFPU2 | `PPCE200Z4256Model` (issue width) | Partial | RM0452 |
 | `e200z4204n3` | no | only | no | scalar efs* | none | Partial | AN4802; MPC5748GRM / MPC5746CRM |
-| `e200z210n3` | no | only | no | no | none | Partial | AN4802 |
+| `e200z210n3` | no | only | no | no | `PPCE200Z210Model` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 3 |
 | `e200z6` | yes | no | SPE | SPFP | `PPCE200Z6Model` | Partial | `.../e200z6 PowerPC Core Reference Manual [e200z6RM].pdf` |
 | `e200z6vle` | yes | optional | SPE | SPFP + muladd | `PPCE200Z6Model` | Partial | e200z6RMAD1; MPC5566RM |
 | `e200z759n3` | yes | yes | SPE 1.1 | EFPU2 | none | Partial | `.../e200z759n3 Core Reference Manual [e200z759n3CRM].pdf` |

@@ -615,13 +615,39 @@ def : ProcessorModel<"e200z4201n3", PPCE200Z4201Model,
                    FeatureEFPU2, FeatureOnlyScalarEFP, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVLESC, FeatureMPU,
                    FeatureDecoratedCacheBypass]>;
-// MPC5748G Core 2 (AN4802 Rev. 0, Table 2 and Table 3). Single issue, 32-bit
-// GPRs, VLE, no Book E encodings outside that VLE set, no signal processing,
-// no hardware floating point. Floating-point operations are library calls.
-// EDUCATED GUESS: PPCE200Z210Model IssueWidth=1 from AN4802 Table 3 Single
-// Issue only; no latency table in e200_references/ for this exact core.
-// Implements: SRS204
-// Implements: SRS221
+// AN4802 Table 3 lists the e200z210n3 as Book E No, single issue, 32x32, with no signal processing and no floating point.
+// AN4802 is an application note. A core reference manual was not opened for this model.
+// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2.1, Table 3
+//     PDF p. 3
+//     Book E, issue width, register width, signal processing, and floating point
+//
+// Applicability:
+//   Core: e200z210n3. A family name is not this model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   SRD-009 records the Book E column.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
                   [DirectiveE200, FeatureVLE]>;
 // The e200z710n3 of MPC5777M revision 2.0 (production).
