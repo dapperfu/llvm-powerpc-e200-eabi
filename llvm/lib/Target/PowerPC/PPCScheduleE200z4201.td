@@ -203,7 +203,14 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [4, 1, 1]>,
-  // Table 14-5: branch 3/2/1. The common path is 1. MispredictPenalty is 3.
+  // Branches take 3, 2 or 1 cycles by prediction; the model uses 1.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-3, page 4-21
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: 1 is the correctly predicted case; MispredictPenalty
+  // holds 3.
+  // Table 4-3 covers the e200z446n3; the e200z4201n3 is assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z4201_BU]>],
                                  [1, 1]>,
   // Table 14-5: loads and stores (non-multiple) latency 2, throughput 1.
