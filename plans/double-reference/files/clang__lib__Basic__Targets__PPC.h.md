@@ -11,7 +11,7 @@ The e200 changes in this file (against merge-base 24b1941da3f6, restored by comm
 
 ## Progress cursor
 
-Last committed unit: none (note created before the header commit).
+Last committed unit: PPC.h file unit (inventory line 8345), commit af1e340610c0. File complete: 1 of 1 units documented.
 
 ## References opened
 
@@ -42,4 +42,14 @@ None found against the manuals. Comparison of every EABI type in `PPC32TargetInf
 
 ## Checker results
 
-(filled in at the checkpoint)
+- `python3 plans/tools/double_reference_check.py --comment-only clang/lib/Basic/Targets/PPC.h` before commit af1e340610c0: output `A reference path that exists is not technical validation of the cited page.` / `comment tokens unchanged; added and removed lines are // comments`, rc 0.
+- llvm-tblgen: not applicable (C++ header).
+- llvm-lit / ninja: not run (decision: no builds in the shared checkout).
+
+## File checkpoint
+
+| Unit | Commit | Assessment | Both links | Discrepancies |
+|---|---|---|---|---|
+| PPC.h (file, line 8345) | af1e340610c0 | IMPLEMENTATION_DERIVED | yes (ABI PDF pp. 103, 104; RM0004 PDF p. 134) | none |
+
+Totals: 1 unit; IMPLEMENTATION_DERIVED 1; discrepancies 0; gaps: none unhandled (generated regions: none).
