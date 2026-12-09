@@ -3455,6 +3455,38 @@ def EVFSCMPLT      : EVXForm_3<653, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
                                "evfscmplt $crD, $RA, $RB", IIC_FPSGeneral, []>;
 }
 
+// EVFSCTSF is the SPE instruction evfsctsf.
+// SPEPEM Table B-1 lists extended opcode 663 for evfsctsf.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 321
+//     evfsctsf extended opcode 663
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evfsctsf.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 321 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evfsctsf is primary opcode 4 with extended opcode 0x297 in bits 21-31. Bits
 // 11-15 must be 0. e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the
 // same encoding.

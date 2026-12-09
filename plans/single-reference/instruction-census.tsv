@@ -254,7 +254,7 @@ EVFSCFUI	llvm/lib/Target/PowerPC/PPCInstrSPE.td	3332	evfscfui	SPE	implemented an
 EVFSCMPEQ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	3374	evfscmpeq	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVFSCMPGT	llvm/lib/Target/PowerPC/PPCInstrSPE.td	3414	evfscmpgt	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVFSCMPLT	llvm/lib/Target/PowerPC/PPCInstrSPE.td	3454	evfscmplt	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EVFSCTSF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	936		SPE		not yet read
+EVFSCTSF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	3496	evfsctsf	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EVFSCTSI	llvm/lib/Target/PowerPC/PPCInstrSPE.td	944		SPE		not yet read
 EVFSCTSIZ	llvm/lib/Target/PowerPC/PPCInstrSPE.td	953		SPE		not yet read
 EVFSCTUF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	962		SPE		not yet read
