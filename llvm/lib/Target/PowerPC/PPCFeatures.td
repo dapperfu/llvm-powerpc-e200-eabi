@@ -346,22 +346,52 @@ def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
 def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
                                    "Enable SPE2 instructions",
                                    [FeatureSPE]>;
-// Thirty-two 64-bit GPRs. Book E integer instructions use the low 32 bits and File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// SPE and EFPU instructions use all 64. This is not Feature64Bit: the machine File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// stays 32-bit. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Reference Location: Section 2.1, page 2-4 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Reference Part Number: e200z759n3CRM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Reference Location: Section 2.1, page 33 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Reference Revision: Rev. 2, January 2015 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Reference Part Number: AN4802 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Reference Location: Section 2.1, Table 3, page 4 (e200z7260n3: 32x64) File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Reference Revision: Rev 0, 10/2013 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// FIXME: e200z4RM, Rev. 0, page 1-1 gives the e200z446n3 64-bit GPRs, but File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// the e200z446n3 processor model does not set this feature. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 63; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf PDF p. 31; e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 4; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 43
-// Implements: SRS215
-// Implements: SRS216
+// This flag selects thirty-two 64-bit general-purpose registers on a 32-bit machine.
+// e200z4RM describes 64-bit GPRs, including the e200z446n3 SPE register extension.
+// e200z3coreRM also describes 64-bit GPRs. The e200z3 and e200z446n3 models do not set this flag.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//   e200z4RM, Rev. 0, 10/2009
+//   Printed p. 1-1
+//   PDF p. 43
+//   32-bit design with 64-bit general-purpose registers
+//   e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//   e200z4RM, Rev. 0, 10/2009
+//   Section 2.1, printed p. 2-1
+//   PDF p. 57
+//   e200z446n3 extends the GPRs to 64 bits for SPE
+//   Freescale:
+//   e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf
+//   e200z3coreRM, Rev. 2, 06/2008
+//   Printed p. 1-3
+//   PDF p. 35
+//   32-bit design with 64-bit general-purpose registers
+//
+// Applicability:
+//   Extension: 64-bit GPR file
+//   Core: the opened pages name the e200z4 family, the e200z446n3, and the e200z3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   MULTI_VERIFIED
+//
+// Verification:
+//   PDF pages 43, 57, and 35 were read.
+//   SRD-002 records the e200z3 model. SRD-003 records the e200z446n3 model.
+//   This header commit did not change either feature list and did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureGPR64File : SubtargetFeature<"gpr64", "HasGPR64File", "true",
                          "Thirty-two 64-bit general-purpose registers">;
 // Scalar-only embedded floating point: the efs* instructions in 32-bit GPRs, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3, 4 and 5
