@@ -382,6 +382,58 @@ __SRAM_BASE_ADDR = 0x40000000;
  *   review is outstanding.
  */
 __SRAM_SIZE = 0x3F000;
+/* __SHARED_BASE is 0x4003F000. Table 4 prints a 128 KB row
+ * from 0x40020000 through 0x4003FFFF and does not print
+ * 0x4003F000. The assignment was not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 4 RAM Memory Map
+ *     Page: 8
+ *     PDF Page: 8
+ *     0x40020000 through 0x4003FFFF is 128 KB and available
+ *     in the MPC5748G column. The next row starts at
+ *     0x40040000.
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: Table 3-1 System memory map
+ *     Page: 125
+ *     PDF Page: 125
+ *     System RAM runs from 0x40000000 through 0x400BFFFF.
+ *     0x4003F000 is not printed as its own address.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: The RAM rows do not name a core.
+ *   Restrictions: The symbol stays 0x4003F000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 __SHARED_BASE = 0x4003F000;
 __SHARED_SIZE = 0x1000;
 
