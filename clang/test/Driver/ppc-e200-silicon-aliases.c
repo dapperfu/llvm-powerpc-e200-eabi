@@ -334,6 +334,47 @@
 //   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5553 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z6
+// Table 1-1 prints e200z6 for the MPC5554 column, and section
+// 1.5.1 says the MPC5554 uses the e200z6 core. This page names
+// Freescale Semiconductor. The RUN line stays as written.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   Freescale Semiconductor:
+//     chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf
+//     Document: MPC5553/MPC5554 Microcontroller Reference Manual
+//     Revision: Rev. 5
+//     Date: not printed on this page
+//     Section: 1.4 Table 1-1, and 1.5.1 e200z6 Core Overview
+//     Page: 1-12 and 1-13
+//     PDF Page: 33 and 34
+//     The MPC5554 column is e200z6. Section 1.5.1 says the
+//     MPC5553 and MPC5554 use the e200z6 core. Table 1-1
+//     prints Variable Length Instruction Support No for MPC5554.
+//
+// Applicability:
+//   Chip: MPC5554
+//   Silicon: unavailable
+//   Core: e200z6
+//   Restrictions: The RUN line stays as written.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The RUN line was not changed. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi -mcpu=mpc5554 %s 2>&1 \
 // RUN:   | FileCheck %s --check-prefix=Z6
 // Z6: "-target-cpu" "e200z6"
