@@ -68,6 +68,56 @@
 # HELP-DAG: {{ e200z446n3 - Select the e200z446n3 processor}}
 
 # A label is accepted. The object does not record the processor.
+# The data sheet and the reference-manual cover name the
+# device and its CPUs. Neither defines an object file or a
+# processor record in one. The line stays as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Manufacturer not printed on the reference-manual cover:
+#     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+#     Document: MPC5748G Reference Manual
+#     Revision: Rev. 7.1
+#     Date: 01/2019
+#     Section: cover
+#     Page: cover
+#     PDF Page: 1
+#     Supports MPC5747C, MPC5748C, MPC5746G, MPC5747G, and
+#     MPC5748G. The cover does not define an object file.
+#   NXP Semiconductors:
+#     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+#     Document: MPC5748G Microcontroller Data Sheet
+#     Revision: Rev. 6
+#     Date: 11/2018
+#     Section: Features
+#     Page: not numbered on this page
+#     PDF Page: 1
+#     The features list names e200Z4 and e200Z2 CPUs. It does
+#     not define an object file. Document Number MPC5748G.
+#
+# Applicability:
+#   Chip: MPC5748G
+#   Silicon: unavailable
+#   Core: e200Z4 and e200Z2, as printed on the data sheet
+#   Restrictions: The line stays as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The line was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj %s -o %t420.o
 # RUN: llvm-readobj -S %t420.o | FileCheck %s --check-prefix=NOCPU
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj %s -o %t210.o
