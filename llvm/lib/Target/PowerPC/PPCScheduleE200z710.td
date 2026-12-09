@@ -246,6 +246,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLMW,       [InstrStage<16, [E200Z710_LSU]>],
                                  [17, 1, 1]>,
+  // Cache block operations use latency 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z710_LSU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_LdStDCBI,      [InstrStage<1, [E200Z710_LSU]>],
