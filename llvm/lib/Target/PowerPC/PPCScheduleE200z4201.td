@@ -429,7 +429,13 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprISYNC,      [InstrStage<6, [E200Z4201_EU0]>],
                                  [6]>,
-  // Table 14-5: se_rfi, se_rfci, se_rfdi, se_rfmci latency 3.
+  // rfi, rfci, rfdi, rfmci: 3 cycles, then refetch.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-3, page 4-21
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Table 4-3 covers the e200z446n3; the e200z4201n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprRFI,        [InstrStage<3, [E200Z4201_BU]>],
                                  [3]>,
   // Table 14-5: se_sc, e_sc latency 4.
