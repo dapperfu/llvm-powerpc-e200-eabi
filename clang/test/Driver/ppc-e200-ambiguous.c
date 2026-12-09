@@ -194,7 +194,67 @@
 // Z720: preproduction MPC5777M revision 1.0
 // Z720: out of scope
 
-// Production I/O core: accepted once LSPAPURM encodings are wired (SRS238 / STD115).
+// This driver test accepts e200z425Bn3. MPC5777MRM section 7.2
+// Table 7-1 says Peripheral Core_2 employs an e200z425Bn3 and is
+// generally used to control I/O modules. AN4802 Table 2 lists that
+// core on the MPC5777M revision 2 row, these pages do not name a
+// silicon mask, and LSPAPURM was not opened for this comment.
+// Verifies: SRS238
+//
+// Requirements:
+//   SRS238.
+//
+// References:
+//   NXP:
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777MRM
+//     Revision: Rev. 4, 04/2015, inside the Rev. 4.3, 01/2017 set
+//     Date: 04/2015 on the cited page; set date 01/2017
+//     Section: 7.2 Core modules, Table 7-1
+//     Page: 195
+//     PDF Page: 251
+//     Peripheral Core_2 employs an e200z425Bn3 and is generally
+//     used to control various I/O modules. The page does not name
+//     a silicon revision. The cited page names NXP as the
+//     publisher.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: 1.1 Table 2
+//     Page: 2, 3
+//     PDF Page: 2, 3
+//     The MPC5777M revision 2 row lists e200z425Bn3 in the Core 2
+//     column with footnote 4. Footnote 4 says that core is the
+//     initial default boot core that executes code from the Boot
+//     Assist Flash. Revision 2 in the table is not a silicon mask.
+//     The pages name Freescale as the publisher. This is a core
+//     note beside MPC5777MRM.
+//
+// Applicability:
+//   Chip: MPC5777M
+//   Silicon: unavailable
+//   Core: e200z425Bn3
+//   Restrictions: The check lines are unchanged.
+//   instructions/LSPAPURM.pdf is in the collection and was not
+//   opened, so it is not the authority for this sentence.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5777M mask-set errata file was opened for
+//   this comment.
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z425Bn3 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z425B
 // Z425B: "-cc1"
