@@ -135,6 +135,9 @@ let Predicates = [IsBookE, HasDecoratedCacheBypass] in {
 // FIXME: Authoritative core reference required.
 def STBDCBX : XForm_8<31, 642, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                       "stbdcbx $RST, $RA, $RB", IIC_LdStStore, []>;
+// sthdcbx is sthdx with instruction bit 30 clear (31/674). It treats the
+// access as cache inhibited, whatever the storage attributes are.
+// FIXME: Authoritative core reference required.
 def STHDCBX : XForm_8<31, 674, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                       "sthdcbx $RST, $RA, $RB", IIC_LdStStore, []>;
 def STWDCBX : XForm_8<31, 706, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
