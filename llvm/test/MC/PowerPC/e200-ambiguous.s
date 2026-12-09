@@ -30,6 +30,48 @@
 # Z425B-NOT: error:
 # Z425B: se_blr
 # Z720: error: CPU 'e200z720n3' is ambiguous
+# Appendix A of the revision 4 notes adds the core name
+# e200z720n3, then changes that name to e200z710n3. These
+# pages do not say preproduction or device revision 1.0.
+# The line stays as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   NXP Semiconductors:
+#     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+#     Document: MPC5777M Reference Manual
+#     Revision: Rev. 4, as printed on these pages
+#     Date: 04/2015
+#     Section: Appendix A, Release Notes for Revision 4
+#     Page: 4645 and 4649
+#     PDF Page: 4701 and 4705
+#     PDF page 4701, section A.1, added the name of the core
+#     (e200z720n3). PDF page 4705, section A.13, changed the
+#     e200z720n3 core name to e200z710n3.
+#
+# Applicability:
+#   Chip: MPC5777M
+#   Silicon: unavailable
+#   Core: e200z720n3, later named e200z710n3 in these notes
+#   Restrictions: The line stays as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   IMPLEMENTATION_MISMATCH
+#
+# Verification:
+#   The line was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 # Z720: preproduction MPC5777M revision 1.0
 # Z720: out of scope
 
