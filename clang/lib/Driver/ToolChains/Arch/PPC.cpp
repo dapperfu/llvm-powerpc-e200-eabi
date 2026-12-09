@@ -82,6 +82,61 @@ const char *ppc::getPPCAsmModeForCPU(StringRef Name) {
       .Default("-many");
 }
 
+/// Double Reference: getPPCTargetFeatures.
+/// Builds the target feature list. It first rejects an ambiguous
+/// e200 family or unsuffixed name (one diagnostic and two notes,
+/// then returns without features), adds +spe for the SPE subarch
+/// triple, applies -m feature options, adds -hard-float for the
+/// soft-float ABI and +secure-plt for the secure-PLT GOT mode, and
+/// checks the AIX-only TLS and ptrgl options.
+///
+/// Requirements:
+///   SRS217 (the name e200z7 is rejected), IRS058 (e200z759n3
+///   processor option), IRS059 (e200z7 rejected on the command
+///   line): the existing // Implements: lines in the body.
+///   This commit does not implement or verify them; it adds the
+///   header only.
+///
+/// References:
+///   NXP/Freescale:
+///     AN4802, Qorivva MPC57xx e200zx Core Differences, Rev 0,
+///     10/2013 (Freescale Semiconductor).
+///     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+///     Table 3 (continued), PDF p. 4, printed p. 4.
+///     e200z710n3, e200z720n3, e200z7260n3 and e200z759n3 differ
+///     in Book E support, issue width, GPR width, SPE (none, SPE2,
+///     SPE1.1) and floating point, so the family name alone does
+///     not select one instruction set.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/cores/MPC57xx%20e200zx%20Core%20Differences%20%5BAN4802%5D.pdf#page=4
+///   STMicroelectronics:
+///     PM0045, Doc ID 13881 Rev 3, September 2013.
+///     e200_references/instructions/Signal Processing Engine APU Programming Interface Manual [PM0045].pdf
+///     Sections 2.1 and 2.2, PDF p. 15, printed p. 15.
+///     High-level language interface to the SPE APU (closest ST
+///     section for +spe). The page does not define the ambiguity
+///     rule or the driver feature names.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Signal%20Processing%20Engine%20APU%20Programming%20Interface%20Manual%20%5BPM0045%5D.pdf#page=15
+///
+/// Applicability:
+///   Clang driver, all PowerPC triples. The ambiguity check
+///   applies to e200 family and unsuffixed names; +spe applies to
+///   the powerpcspe subarch; the AIX checks do not apply to e200.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   IMPLEMENTATION_DERIVED
+///   The rejection of family names is derived from the NXP core
+///   variation table; the ST page supports SPE use only.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver unit.
+///   Review: Independent review not performed.
 void ppc::getPPCTargetFeatures(const Driver &D, const llvm::Triple &Triple,
                                const ArgList &Args,
                                std::vector<StringRef> &Features) {
