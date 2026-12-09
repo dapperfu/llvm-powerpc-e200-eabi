@@ -1666,6 +1666,12 @@ def E_CMPHL16I : VLEForm_I16A<0x17, (outs),
 
 // e_or2i, e_and2i., e_or2is, e_lis, e_and2is. (VLEPEM ch. 3; Table B-3:
 // 7000C000-7000E800).
+// e_or2i is the I16L form 0x7000C000 with XO 0x18 in bits 16:20 and RD in bits
+// 6:10. UI bits 0:4 go in 11:15 and bits 5:15 in 21:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_OR2I : VLEForm_I16L<0x18, (outs gprc:$RT),
                           (ins gprc:$RTi, vleu16imm16a:$IMM),
                           "e_or2i $RT, $IMM", IIC_IntSimple>,
