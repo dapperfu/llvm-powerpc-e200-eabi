@@ -183,6 +183,46 @@ Functional Safety:
 S32R372 Core_1   -mcpu=e200z7260n3
 ```
 
+The Core_1 line names e200z7260n3 for S32R372. No S32R372
+manual is in e200_references/chips, and the S32R274 file is
+not used for this part. The line was not changed.
+
+Requirements:
+  MISSING - Derived device-specific requirement requires formal
+  allocation.
+
+References:
+  SOURCE_MISSING:
+    No S32R372 manual is in e200_references/chips.
+    Document: unavailable
+    Revision: unavailable
+    Date: unavailable
+    Section: unavailable
+    Page: unavailable
+    PDF Page: unavailable
+    The S32R274 PDF was not used as a substitute.
+
+Applicability:
+  Chip: S32R372
+  Silicon: unavailable
+  Core: e200z7260n3, as written on the line above
+  Restrictions: The core name and mapping token stay as written.
+
+Errata:
+  UNAVAILABLE. No mask-set errata file was opened.
+
+Reference Assessment:
+  SOURCE_MISSING
+
+Verification:
+  The line was not changed. This commit did not run a test.
+
+Functional Safety:
+  Objective: ASIL-D / SIL 4 tool qualification support.
+  Evidence: Device-to-core configuration traceability.
+  Review: AI-assisted reference check only. Independent human
+  review is outstanding.
+
 `-mcpu=s32r274` is a compile error. `-mcpu=s32r372` is the e200z7260n3 alias.
 `-mcpu=e200z419` is a compile error: S32R274 Reference Manual, Rev. 4,
 chapter 13, Checker Core_0s runs the Core_0 instruction stream and has no
