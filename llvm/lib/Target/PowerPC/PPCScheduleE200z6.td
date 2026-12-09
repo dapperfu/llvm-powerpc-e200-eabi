@@ -336,6 +336,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // mfspr latency of 1 is used.
   InstrItinData<IIC_SprMFTB,       [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1]>,
+  // mtspr, mtlr, and mtctr of internal SPRs: latency 1, throughput 1.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, page 7-35
+  // Engineering Note: Debug and optional-unit SPRs take 3 plus serialization;
+  // the class cannot tell them apart, so 1 is used.
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1]>,
   // Table 7-1: mtmsr, wrtee, and wrteei are latency 4, serialized.
