@@ -730,39 +730,71 @@ def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
 //   review is outstanding.
 def : ProcessorModel<"e200z4204n3", PPCE200Z4204Model,
                   [DirectiveE200, FeatureVLE, FeatureOnlyScalarEFP]>;
-// AN4802 Table 3 lists the e200z4201n3 as Book E No, dual issue, 32x32, with no signal processing and scalar floating point.
-// AN4802 is an application note. A core reference manual was not opened for this model.
-// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+// The e200z4201n3 model sets FeatureVLE and FeatureEFPU2.
+// AN4802 Table 3 lists that core for MPC5744P revision 1.0 and
+// for the MPC5775K, with Book E No and floating point Scalar.
+// No opened chip manual prints e200z4201n3, and the table does
+// not name a silicon mask.
 //
 // Requirements:
-//   MISSING - Derived architectural requirement
-//   requires formal allocation.
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
 // References:
-//   Freescale:
-//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-//     AN4802, Rev 0, 10/2013
-//     Section 2.1, Table 3
-//     PDF p. 4
-//     Book E, issue width, register width, signal processing, and floating point
+//   NXP:
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: Table 3
+//     Page: 4
+//     PDF Page: 4
+//     The MPC5744P revision 1.0 Core 0 row and the MPC5775K
+//     Core 0 row list e200z4201n3, Book E No, dual issue,
+//     32x32, and floating point Scalar. Revision cells are not
+//     silicon masks. The page names Freescale as the publisher.
+//     This note does not replace a chip manual.
+//     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+//     Document: MPC5744PRM
+//     Revision: Rev. 6.1 on the set cover
+//     Date: 10/2017 on the set cover
+//     Section: full-text search
+//     Page: unavailable
+//     PDF Page: unavailable
+//     A text search of this manual found no e200z4201 string.
+//     chips/S32R274 Series Reference Manual Rev 4 (truncated
+//     download) [S32R274RM].pdf
+//     Document: S32R274RM
+//     Revision: unavailable
+//     Date: unavailable
+//     Section: unavailable
+//     Page: unavailable
+//     PDF Page: unavailable
+//     The file does not open. No page was read.
 //
 // Applicability:
-//   Core: e200z4201n3. A family name is not this model.
+//   Chip: unavailable. AN4802 names MPC5744P revision 1.0 and
+//   the MPC5775K. No MPC5775K manual is in
+//   e200_references/chips.
+//   Silicon: unavailable
+//   Core: e200z4201n3
+//   Restrictions: The model line is unchanged.
 //
 // Errata:
-//   NOT_ASSESSED
+//   UNAVAILABLE. No mask-set errata file was opened for this
+//   comment.
 //
 // Reference Assessment:
-//   SINGLE_PARTIAL
+//   SOURCE_MISSING
 //
 // Verification:
-//   SRD-009 records the Book E column.
-//   This header commit did not run llvm-lit.
+//   The model line is unchanged. This commit did not run a test.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Processor-model traceability.
-//   Review: AI-assisted reference check only. Independent review outstanding.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : ProcessorModel<"e200z4201n3", PPCE200Z4201Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureEFPU2, FeatureOnlyScalarEFP, FeaturePartwordAtomic,
