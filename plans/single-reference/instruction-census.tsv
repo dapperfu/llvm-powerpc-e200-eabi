@@ -1264,7 +1264,7 @@ EVXTRB	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	29441	evxtrb	SPE2	blocked by miss
 EVXTRD	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	29478	evxtrd	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 EVXTRH	llvm/lib/Target/PowerPC/PPCInstrSPE2.td	29515	evxtrh	SPE2	blocked by missing reference material	SPE2PIM PDF p. 27 has field names and no opcode map.
 MPURE	llvm/lib/Target/PowerPC/PPCInstrE200.td	59	mpure	E200	blocked by missing reference material	EREF or AN4802 page opened for this mnemonic.
-MPUWE	llvm/lib/Target/PowerPC/PPCInstrE200.td	35	mpuwe	E200		not yet read
+MPUWE	llvm/lib/Target/PowerPC/PPCInstrE200.td	97	mpuwe	E200	blocked by missing reference material	EREF or AN4802 page opened for this mnemonic.
 MPUSYNC	llvm/lib/Target/PowerPC/PPCInstrE200.td	42	mpusync	E200		not yet read
 MFTMR	llvm/lib/Target/PowerPC/PPCInstrE200.td	53		E200		not yet read
 MTTMR	llvm/lib/Target/PowerPC/PPCInstrE200.td	58		E200		not yet read
