@@ -5099,6 +5099,7 @@ def memri34 : Operand<iPTR> { // memri, imm is a 34-bit value.
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM memory operand. Not an e200 Book E addressing form. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
