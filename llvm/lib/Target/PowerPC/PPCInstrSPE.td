@@ -129,8 +129,12 @@ class EVXForm_D<bits<11> xo, dag OOL, dag IOL, string asmstr,
 
 let DecoderNamespace = "SPE", Predicates = [HasSPE] in {
 
-// brinc belongs to the SPE APU, not to the embedded floating point (SPEPEM
-// Table B-1; absent from MPC5744P RM Table 15-5).
+// brinc is primary opcode 4 with extended opcode 0x20F in bits 21-31. e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// lists it with the SPE APU integer simple instructions, not with the EFPU File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// opcodes. e200z759n3CRM Table 6-8 gives the same encoding. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// Reference Location: Section 7.7.1, Table 7-11, page 7-207 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 529; e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
 let Predicates = [HasSPE, HasSPEVector] in
 def BRINC          : EVXForm_1<527, (outs gprc:$RT), (ins gprc:$RA, gprc:$RB),
                                "brinc $RT, $RA, $RB", IIC_IntSimple, []>;
