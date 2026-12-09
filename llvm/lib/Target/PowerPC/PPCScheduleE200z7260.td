@@ -6,29 +6,65 @@
 //
 //===----------------------------------------------------------------------===//
 //
-// Scheduling for the e200z7260n3 computation core of the S32R274.
+// The schedule header says the e200z7260n3 is the computation
+// core of the S32R274. The S32R274 manual in e200_references
+// does not open, so the pipeline and table sentences in the
+// previous header were not re-read. AN4802 Table 3 lists this
+// core for the MPC5775K and does not print instruction latency.
 //
-// Reference:
-//   reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
-//   Document: S32R274 Reference Manual
-//   Revision: Rev. 4, 05/2018
-//   Chapter: 13 (Core Complex Overview), 15 (e200z7260n3), 20 (SPE 2.1)
-//   Section: 13.4 (ten-stage pipeline, four execution stages)
-//            15.1 (dual-issue; most integer instructions take one clock;
-//                  single-cycle branches in many cases; divide blocks)
-//   Table: Table 13-1 (dual issue; 3-cycle load latency; 64-bit GPR file)
-//          Table 20-14 through Table 20-21 (simple SPE integer latency 1,
-//          throughput 1)
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
-// Table 15-4 is introduced as the e200z7260n3 dual-issue matrix, but its
-// printed title still names e200z425n3/e200z720n3. Those cores are not in
-// this device. The column text is not used as a latency. This model is not
-// PPCE200Z760Model: the e200z760 is a different core (Book E plus VLE, its
-// own pipeline chapter).
+// References:
+//   NXP:
+//     chips/S32R274 Series Reference Manual Rev 4 (truncated
+//     download) [S32R274RM].pdf
+//     Document: S32R274RM
+//     Revision: unavailable
+//     Date: unavailable
+//     Section: unavailable
+//     Page: unavailable
+//     PDF Page: unavailable
+//     The file does not open. No page was read. The old path
+//     reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
+//     is not in the controlled collection.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: Table 3
+//     Page: 4
+//     PDF Page: 4
+//     The MPC5775K revision 1.0/1.1 Core 1/2 row lists
+//     e200z7260n3. The row does not print instruction latency.
+//     The page names Freescale as the publisher. This note does
+//     not replace the S32R274 manual.
 //
-// Multiply, SPE MAC, and vector floating-point latencies are not taken from
-// another core. CompleteModel stays 0 until a table that names this core
-// prints those numbers.
+// Applicability:
+//   Chip: unavailable. The previous header named the S32R274.
+//   AN4802 names the MPC5775K. No MPC5775K manual is in
+//   e200_references/chips.
+//   Silicon: unavailable
+//   Core: e200z7260n3
+//   Restrictions: No itinerary or model line was changed.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened for this
+//   comment.
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   No itinerary or model line was changed. This commit did not
+//   run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 //
 //===----------------------------------------------------------------------===//
 
