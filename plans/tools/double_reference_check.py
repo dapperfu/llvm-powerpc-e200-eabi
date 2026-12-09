@@ -52,7 +52,7 @@ LABELS = [
     "Functional Safety:",
 ]
 UID_RE = re.compile(r"\b((?:SSS|SRS|IRS|STD|STP|OCD)\d+)\b")
-PDF_RE = re.compile(r"(e200_references/\S+?\.pdf)")
+PDF_RE = re.compile(r"(e200_references/.+?\.pdf)")
 PAGE_RE = re.compile(r"PDF p\.\s*(\d+)")
 TD_RE = re.compile(
     r"^(?:let\b.*\bin\s+)?(def|class|defvar|multiclass|defm)\b\s*"
@@ -239,14 +239,22 @@ def _value_after(section: str) -> str:
     return ""
 
 
+_PAGE_COUNTS: dict[str, int | None] = {}
+
+
 def pdf_page_count(rel: str) -> int | None:
+    if rel in _PAGE_COUNTS:
+        return _PAGE_COUNTS[rel]
     full = os.path.join(ROOT, rel)
+    count: int | None
     try:
         from pypdf import PdfReader
 
-        return len(PdfReader(full).pages)
+        count = len(PdfReader(full).pages)
     except Exception:
-        return None
+        count = None
+    _PAGE_COUNTS[rel] = count
+    return count
 
 
 def validate_block(body: str, uids: set[str], manifest: set[str]) -> list[str]:
