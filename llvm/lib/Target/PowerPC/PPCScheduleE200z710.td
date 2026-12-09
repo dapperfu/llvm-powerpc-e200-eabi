@@ -210,6 +210,11 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLHAUX,     [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1, 1]>,
+  // Stores use latency 3, throughput 1.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStStore,     [InstrStage<1, [E200Z710_LSU]>],
                                  [3, 1, 1, 1]>,
   InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z710_LSU]>],
