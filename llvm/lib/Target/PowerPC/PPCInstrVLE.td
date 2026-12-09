@@ -209,6 +209,11 @@ def SE_RFMCI : VLEForm_C<0x000B, "se_rfmci", IIC_SprRFI>;
 // bit 15; with LK = 1, CIA + 2 is placed into the LR (VLEPEM 2.1.2).
 let isBranch = 1, isIndirectBranch = 1, isTerminator = 1, isBarrier = 1,
     hasSideEffects = 0 in {
+// se_blr is the 16-bit C-form word 0x0004. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Part Number: e200z3coreRM File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list) File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
+// FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 184
 let isReturn = 1, Uses = [LR, RM] in
 def SE_BLR : VLEForm_C<0x0004, "se_blr", IIC_BrB>;
 let Uses = [CTR] in
