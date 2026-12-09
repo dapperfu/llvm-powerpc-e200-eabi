@@ -1749,6 +1749,32 @@ def PPCDispSD4BOperand : AsmOperandClass {
   let Name = "DispSD4B"; let PredicateMethod = "isUImm<4>";
   let RenderMethod = "addImmOperands";
 }
+// PPCDispSD4HOperand is an assembler operand.
+// It describes an operand field or a memory operand for the assembler.
+// It does not define an instruction opcode.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal operand description.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   N/A
+//
+// Verification:
+//   The definition was read. No architectural page is claimed. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def PPCDispSD4HOperand : AsmOperandClass {
   let Name = "DispSD4H"; let PredicateMethod = "isU5ImmX2";
   let RenderMethod = "addImmOperands";
