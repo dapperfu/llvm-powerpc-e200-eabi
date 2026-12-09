@@ -65,6 +65,46 @@ class PPCRegisterClass<list<ValueType> regTypes, int alignment, dag regList>
 //===----------------------------------------------------------------------===//
 
 // Register class that is not allocatable
+// PPCNonAllocatableRegisterClass is a PPCRegisterClass with
+// isAllocatable = 0, so the register allocator never assigns its members.
+// PPCRegisterInfo.td uses it for CTR, LR, CARRY/XER, GPRC32 and the
+// VFH/FH halves.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//   Does not independently define processor behavior.
+//
+// References:
+//   NXP/Freescale: EREF 2.0, Rev. 0, 09/2011, Freescale Semiconductor
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     Section 3.3.1 General-Purpose Registers (GPRs), page 3-14, PDF p. 70
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=70
+//   STMicroelectronics: RM0004, DocID13694 Rev 2, May 2015
+//     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+//     Section 3.3.1 General purpose registers (GPRs), page 56, PDF p. 56
+//     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=56
+//   EREF PDF p. 70 also starts 3.3.2 Integer Exception Register (XER).
+//   Neither manual defines allocatability; it is a compiler property.
+//   SSS 2.1 has not admitted RM0004 (execution plan, Conflicts).
+//   The second RM0004 copy in the submodule has the same SHA-256.
+//
+// Applicability:
+//   LLVM PowerPC TableGen, every subtarget.
+//
+// Errata:
+//   N/A
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED - The behavior comes from LLVM TableGen,
+//   not from either manual.
+//
+// Verification:
+//   No test names this class. Verification gap.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Configuration management of an LLVM implementation detail.
+//   Review: Independent review not performed.
 class PPCNonAllocatableRegisterClass<list<ValueType> regTypes, int alignment,
                                      dag regList>
   : PPCRegisterClass<regTypes, alignment, regList> {
