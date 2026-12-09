@@ -131,14 +131,50 @@ def : ProcessorModel<"g5", G5Model,
 def : ProcessorModel<"e200z0", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
-// The e200z0h: the e200z0 instruction set plus a branch target buffer, a File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
-// 4-entry instruction buffer and separate instruction and data buses. Chapter File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
-// 4 has no separate e200z0h cycle table, so it uses PPCE200Z0Model. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
-// Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
-// Reference Location: Sections 1.1.1, 1.1.2 and 4.1, pages 1-1 to 1-2, 4-1 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
-// Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
-// FIXME: Table 3-3, page 3-6, lists TBU and TBL as unimplemented, but this File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
-// model sets FeatureMFTB. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 23, 24, 63, 60
+// The e200z0h adds a branch target buffer, a 4-entry instruction buffer, and a separate data bus.
+// It is otherwise the same VLE-only core as the e200z0, including isel and no FPRs.
+// It also sets FeatureMFTB, and FeatureVLE implies Book E. SRD-001 and SRD-005 already record both.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//     e200z0CORERM, Rev. 0, 4/2008
+//     Section 1.1, printed p. 1-1
+//     PDF p. 23
+//     Branch target buffer and a separate data bus, e200z0h only
+//     e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//     e200z0CORERM, Rev. 0, 4/2008
+//     Printed p. 1-2
+//     PDF p. 24
+//     Four-entry instruction buffer on e200z0h
+//     e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf
+//     e200z0CORERM, Rev. 0, 4/2008
+//     Section 3.5
+//     PDF p. 57
+//     Branch prediction uses the branch target buffer
+//
+// Applicability:
+//   Core: e200z0h. Not the e200z0 model.
+//   Schedule: PPCE200Z0Model. Chapter 4 was not compared instruction by instruction.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_MISMATCH
+//
+// Verification:
+//   SRD-001 and SRD-005 name this model with e200z0.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z0h", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
