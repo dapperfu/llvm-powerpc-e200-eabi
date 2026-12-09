@@ -4495,6 +4495,38 @@ def E_ADD2I_rec : VLEForm_I16A<0x11, (outs gprc:$RA),
                                (ins gprc:$RAi, vles16imm16d:$IMM),
                                "e_add2i. $RA, $IMM", IIC_IntGeneral>,
                   RegConstraint<"$RAi = $RA">;
+// E_ADD2IS is the 32-bit VLE instruction e_add2is.
+// VLEPEM lists opcode column 0x70009000 for e_add2is.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 116
+//     e_add2is 0x70009000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 116 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_add2is is the I16A form 0x70009000 with XO 0x12 in bits 16:20. The 16-bit
 // immediate is split: bits 0:4 in 6:10 and bits 5:15 in 21:31.
 // Reference Part Number: e200z3coreRM
