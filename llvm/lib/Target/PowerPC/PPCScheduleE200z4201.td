@@ -1,0 +1,159 @@
+//===-- PPCScheduleE200z4201.td - e200z4201n3 Scheduling -*- tablegen -*-===//
+//
+// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
+// See https://llvm.org/LICENSE.txt for license information.
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+//
+//===----------------------------------------------------------------------===//
+//
+// Scheduling for the e200z4201n3 safety core of the S32R274.
+//
+// Reference:
+//   reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
+//   Document: S32R274 Reference Manual
+//   Revision: Rev. 4, 05/2018
+//   Chapter: 13 (Core Complex Overview), 14 (e200z4201n3)
+//   Section: 13.4 (five-stage pipeline, two execution stages)
+//   Table: Table 13-1 (dual issue; 2-cycle load latency)
+//          Table 14-5 (instruction class cycle counts)
+//          Table 14-6 (se_isync latency 6)
+//          Table 14-8 (EFPU scalar timing)
+//
+// This is not PPCE200Z4204Model and not PPCE200Z4Model. Latencies below are
+// the class rows of those tables. A per-mnemonic row that shares an LLVM
+// itinerary class uses that class latency. Divide uses the high end of the
+// printed 4-14 range. Load/store multiple is "2 + n/2"; one itinerary cannot
+// vary n, so the fixed term is used.
+//
+//===----------------------------------------------------------------------===//
+
+def E200Z4201_EU0 : FuncUnit;
+def E200Z4201_EU1 : FuncUnit; // multiply and divide
+def E200Z4201_LSU : FuncUnit;
+def E200Z4201_BU  : FuncUnit;
+def E200Z4201_FPU : FuncUnit;
+
+// Table 14-5. Simple integer may issue on either unit. Multiply and divide
+// are excluded from both issue slots at once, so they occupy EU1 only.
+def PPCE200Z4201Itineraries : ProcessorItineraries<
+  [E200Z4201_EU0, E200Z4201_EU1, E200Z4201_LSU, E200Z4201_BU, E200Z4201_FPU],
+  [], [
+  InstrItinData<IIC_IntSimple,     [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntGeneral,    [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntCompare,    [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntRotate,     [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntShift,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1, 1, 1]>,
+  InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1, 1]>,
+  // Table 14-5: multiply latency 2, throughput 1.
+  InstrItinData<IIC_IntMulHW,      [InstrStage<1, [E200Z4201_EU1]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_IntMulHWU,     [InstrStage<1, [E200Z4201_EU1]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_IntMulLI,      [InstrStage<1, [E200Z4201_EU1]>],
+                                 [2, 1, 1]>,
+  // Table 14-5: divide 4-14, data-dependent, not pipelined.
+  InstrItinData<IIC_IntDivW,       [InstrStage<14, [E200Z4201_EU1]>],
+                                 [14, 1, 1]>,
+  InstrItinData<IIC_IntTrapW,      [InstrStage<4, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [4, 1, 1]>,
+  // Table 14-5: branch 3/2/1. The common path is 1. MispredictPenalty is 3.
+  InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z4201_BU]>],
+                                 [1, 1]>,
+  // Table 14-5: loads and stores (non-multiple) latency 2, throughput 1.
+  InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_LdStLWARX,     [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_LdStLoadUpd,   [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLoadUpdX,  [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLHAU,      [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLHAUX,     [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1, 1]>,
+  InstrItinData<IIC_LdStStore,     [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1, 1]>,
+  InstrItinData<IIC_LdStSTWCX,     [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1, 1]>,
+  InstrItinData<IIC_LdStSTU,       [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1, 1]>,
+  InstrItinData<IIC_LdStSTUX,      [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1, 1]>,
+  InstrItinData<IIC_LdStLMW,       [InstrStage<1, [E200Z4201_LSU]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z4201_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStDCBI,      [InstrStage<1, [E200Z4201_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStICBI,      [InstrStage<1, [E200Z4201_LSU]>],
+                                 [1, 1, 1]>,
+  InstrItinData<IIC_LdStSync,      [InstrStage<1, [E200Z4201_LSU]>],
+                                 [1]>,
+  InstrItinData<IIC_SprMFCR,       [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFCRF,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1]>,
+  // Table 14-5: mfmsr and internal mfspr latency 1. Debug SPR moves are 4.
+  InstrItinData<IIC_SprMFMSR,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
+                                 [1, 1]>,
+  InstrItinData<IIC_SprMFPMR,      [InstrStage<4, [E200Z4201_EU0]>],
+                                 [4, 1]>,
+  InstrItinData<IIC_SprMTPMR,      [InstrStage<4, [E200Z4201_EU0]>],
+                                 [4, 1]>,
+  // Table 14-5: mtmsr, wrtee, wrteei latency 3, serialized.
+  InstrItinData<IIC_SprMTMSR,      [InstrStage<3, [E200Z4201_EU0]>],
+                                 [3, 1]>,
+  // Table 14-6: se_isync latency 6, refetch.
+  InstrItinData<IIC_SprISYNC,      [InstrStage<6, [E200Z4201_EU0]>],
+                                 [6]>,
+  // Table 14-5: se_rfi, se_rfci, se_rfdi, se_rfmci latency 3.
+  InstrItinData<IIC_SprRFI,        [InstrStage<3, [E200Z4201_BU]>],
+                                 [3]>,
+  // Table 14-5: se_sc, e_sc latency 4.
+  InstrItinData<IIC_SprSC,         [InstrStage<4, [E200Z4201_BU]>],
+                                 [4]>,
+  // Table 14-8: scalar efs* latency 2, throughput 1.
+  InstrItinData<IIC_FPGeneral,     [InstrStage<1, [E200Z4201_FPU]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_FPSGeneral,    [InstrStage<1, [E200Z4201_FPU]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_FPAddSub,      [InstrStage<1, [E200Z4201_FPU]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_FPCompare,     [InstrStage<1, [E200Z4201_FPU]>],
+                                 [2, 1, 1]>,
+  InstrItinData<IIC_FPFused,       [InstrStage<1, [E200Z4201_FPU]>],
+                                 [2, 1, 1, 1]>,
+  // Table 14-8: efsdiv latency 13, blocking.
+  InstrItinData<IIC_FPDivS,        [InstrStage<13, [E200Z4201_FPU]>],
+                                 [13, 1, 1]>,
+  // Table 14-8: efssqrt latency 11, blocking.
+  InstrItinData<IIC_FPSqrtS,       [InstrStage<11, [E200Z4201_FPU]>],
+                                 [11, 1]>
+]>;
+
+def PPCE200Z4201Model : SchedMachineModel {
+  let IssueWidth = 2;        // Table 13-1, dual issue.
+  let LoadLatency = 2;       // Table 13-1 and Table 14-5.
+  let MispredictPenalty = 3; // Table 14-5 worst-case mispredicted branch.
+  let CompleteModel = 0;
+  let Itineraries = PPCE200Z4201Itineraries;
+}
