@@ -135,6 +135,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 239, 251, 263
   InstrItinData<IIC_IntMulLI,      [InstrStage<1, [E200Z6_EU]>],
                                  [3, 1, 1]>,
+  // No e200z6 instruction uses this doubleword multiply class. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // Reference Location: Section 7.7, Table 7-1, page 7-23 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // Engineering Note: Table 7-1 and Table 7-7 list no doubleword multiply; File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
+  // the entry copies the word multiply latency of 3. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 261 to 264
   InstrItinData<IIC_IntMulHD,      [InstrStage<1, [E200Z6_EU]>],
                                  [3, 1, 1]>,
   // Table 7-1 and table 7-7: integer divide 6-16, blocking. The high end
