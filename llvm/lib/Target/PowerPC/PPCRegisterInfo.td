@@ -3829,6 +3829,7 @@ def CARRYRC : PPCNonAllocatableRegisterClass<[i32], 32, (add CARRY, XER)> {
 // Applicability: File: none. No architecture PDF defines this object.
 //   Compiler pairs for 64-bit PowerPC. Not a 32-bit e200 register class. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
