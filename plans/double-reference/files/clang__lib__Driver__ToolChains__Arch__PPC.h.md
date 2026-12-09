@@ -6,7 +6,7 @@ Inventory: 1 unit (`unit-inventory.tsv` line 4, phase 4, kind `file`, symbol `PP
 
 ## Progress cursor
 
-Last committed unit: none (note created before the header commit).
+Last committed unit: `PPC.h` (file unit, commit a2060627ee94). File complete: 1 of 1 inventory units documented.
 
 ## References opened
 
@@ -67,4 +67,11 @@ No discrepancy was found between the manuals and the declarations: both manuals 
 
 ## Checker results
 
-(filled in at the checkpoint)
+File checkpoint, 2026-12-08:
+
+- `python3 plans/tools/double_reference_check.py --comment-only clang/lib/Driver/ToolChains/Arch/PPC.h` before commit a2060627ee94: exit 0, output
+  `A reference path that exists is not technical validation of the cited page.` /
+  `comment tokens unchanged; added and removed lines are // comments`
+- llvm-tblgen: not applicable (C++ header).
+- Assessment counts: IMPLEMENTATION_DERIVED 1; N/A 0; other 0.
+- Gaps: none (no generated region in this file).
