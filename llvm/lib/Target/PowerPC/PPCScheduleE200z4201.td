@@ -213,7 +213,13 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z4201_BU]>],
                                  [1, 1]>,
-  // Table 14-5: loads and stores (non-multiple) latency 2, throughput 1.
+  // Loads: 2-cycle latency, 1 per cycle, when aligned.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-3, page 4-21
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: Table 4-3 covers the e200z446n3; the e200z4201n3 is
+  // assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStLoad,      [InstrStage<1, [E200Z4201_LSU]>],
                                  [2, 1, 1]>,
   InstrItinData<IIC_LdStLHA,       [InstrStage<1, [E200Z4201_LSU]>],
