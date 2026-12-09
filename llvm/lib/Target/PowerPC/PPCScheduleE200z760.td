@@ -415,6 +415,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // classic FPU, so the entry should not be reached.
   InstrItinData<IIC_FPDivS,        [InstrStage<9, [E200Z760_FPU]>],
                                  [9, 1, 1]>,
+  // EFPU divide: latency 9, blocking.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.3, pages 4-4 and 4-5
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_FPDivD,        [InstrStage<9, [E200Z760_FPU]>],
                                  [9, 1, 1]>,
   InstrItinData<IIC_FPSqrtS,       [InstrStage<9, [E200Z760_FPU]>],
