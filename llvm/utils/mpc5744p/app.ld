@@ -1,8 +1,64 @@
-/* MPC5744P lockstep application core e200z4251n3.
-   Memory map: MPC5744PRM Rev. 6.1 Table 2-6 (addendum overview).
-   Boot sector RCHW at 0x00FA0000 (boot location 2). Code in large flash
-   at 0x01000000. System RAM 0x40000000, 384 KB. Lockstep checker has no
-   separate ELF. */
+/* The opening comment says the MPC5744P lockstep
+ * application core is an e200z4251n3. Section 14.1 says
+ * Main Core_0 uses that core and Checker Core_0s runs in
+ * lock step with it. Addendum Table 2-6 starts large flash
+ * at 0x01000000 and system RAM at 0x40000000 for 384 KB,
+ * and Table 2-9 calls 0x00FA0000 boot location 2.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+ *     Document: MPC5744P Reference Manual
+ *     Revision: Rev. 6, 06/2016, on the core page. The memory
+ *     tables are in the addendum, Rev. 2, 10/2017.
+ *     Date: 06/2016 on the core page. 10/2017 on the addendum
+ *     pages.
+ *     Section: 14.1 Introduction
+ *     Page: 355
+ *     PDF Page: 717
+ *     Main Core_0 uses an e200z4251n3 core. Checker Core_0s
+ *     operates in lock step with Main Core_0. The manual does
+ *     not discuss ELF files.
+ *     Section: 2.3.1 Table 2-6 Overview memory map
+ *     Page: 77, 78
+ *     PDF Page: 78, 79
+ *     Large flash starts at 0x01000000. System RAM is
+ *     0x40000000 through 0x4005FFFF, 384 KB. These pages do
+ *     not print Rev. 6.1. They print Addendum Rev. 2.
+ *     Section: 2.3.1.3 Table 2-9 Flash memory map
+ *     Page: 85
+ *     PDF Page: 86
+ *     0x00FA0000 through 0x00FAFFFF is 64 KB high flash
+ *     memory block 0, boot location 2. This row does not
+ *     print RCHW.
+ *
+ * Applicability:
+ *   Chip: MPC5744P
+ *   Silicon: unavailable
+ *   Core: e200z4251n3, with checker e200z424 named in the
+ *   same overview.
+ *   Restrictions: No memory address or size was changed.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   SINGLE_PARTIAL
+ *
+ * Verification:
+ *   No memory region, address, or section command was changed.
+ *   This commit did not run a test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 
 OUTPUT_FORMAT(elf32-powerpc)
 OUTPUT_ARCH(powerpc)
