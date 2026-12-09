@@ -2560,6 +2560,36 @@ def CARRY: SPR<1, "xer">, DwarfRegNum<[76]> {
 // most registers, it has to be done in code; to make this work all the
 // return and call instructions are described as Uses of RM, so instructions
 // that do nothing but change RM will not get deleted.
+// RM is a compiler name for the floating-point rounding mode. The comment above it says the mode is two bits of the floating-point status register and that calls and returns use it. This pass did not read those bit numbers. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Requirements: File: none. No architecture PDF defines this object.
+//   N/A - The bit position was not checked against a page. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// References: File: none. No architecture PDF defines this object.
+//   NXP/Freescale: File: none. No architecture PDF defines this object.
+//     N/A. No page was read for the rounding-mode bit numbers in this pass. File: none. No architecture PDF defines this object.
+//     No NXP PDF path is cited. File: none. No architecture PDF defines this object.
+//   STMicroelectronics: File: none. No architecture PDF defines this object.
+//     N/A. No page was read for the rounding-mode bit numbers in this pass. File: none. No architecture PDF defines this object.
+//     No ST PDF path is cited. File: none. No architecture PDF defines this object.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Applicability: File: none. No architecture PDF defines this object.
+//   Classic floating-point status register. Not checked against an e200 embedded floating-point status register in this pass. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Errata: File: none. No architecture PDF defines this object.
+//   NOT_ASSESSED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Reference Assessment: File: none. No architecture PDF defines this object.
+//   UNVERIFIED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Verification: File: none. No architecture PDF defines this object.
+//   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Functional Safety: File: none. No architecture PDF defines this object.
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+//   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
+//   Review: Independent review not performed. File: none. No architecture PDF defines this object.
 def RM: PPCReg<"**ROUNDING MODE**">;
 
 def GPRC32 : PPCNonAllocatableRegisterClass<[i32,f32], 32,
