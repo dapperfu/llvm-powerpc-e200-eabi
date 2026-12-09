@@ -331,6 +331,60 @@ static MCSubtargetInfo *createPPCMCSubtargetInfo(const Triple &TT,
   //   Evidence: Device-to-core configuration traceability.
   //   Review: AI-assisted reference check only. Independent human
   //   review is outstanding.
+
+  // The name mpc5674f selects the compiler model e200z760. Chapter 1
+  // calls the MPC5674F core an e200z7, and Table 1-1 prints that
+  // column as z7 with variable-length encoding. Chapter 12 titles the
+  // same core e200z7 and cites the e200z760n3 reference manual, and
+  // this comment leaves the call unchanged.
+  //
+  // Requirements:
+  //   MISSING - Derived device-specific requirement requires formal
+  //   allocation.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5674F Microcontroller Reference Manual Rev 7
+  //     [MPC5674FRM].pdf
+  //     Document: MPC5674FRM
+  //     Revision: Rev. 7
+  //     Date: Feb 2015
+  //     Section: 1.1.1, Table 1-1
+  //     Page: 1-1
+  //     PDF Page: 48
+  //     The e200z7 core of the MPC5674F. The MPC5674F column is core
+  //     z7 and VLE Yes. Original publisher: Freescale Semiconductor.
+  //     Section: Chapter 12, Core (e200z7) Overview
+  //     Page: 12-16
+  //     PDF Page: 413
+  //     One cache entry is described by reference to the e200z760n3
+  //     reference manual. Page 12-18, PDF page 415, cites that same
+  //     manual for the guarded attribute.
+  //
+  // Applicability:
+  //   Chip: MPC5674F
+  //   Silicon: unavailable
+  //   Core: e200z7 in the device manual. Compiler spelling e200z760.
+  //   Restrictions: The device manual does not print e200z760 as the
+  //   core name. The call is unchanged.
+  //
+  // Errata:
+  //   UNAVAILABLE. No MPC5674F mask-set errata file is in
+  //   e200_references/chips/.
+  //
+  // Reference Assessment:
+  //   SINGLE_PARTIAL
+  //
+  // Verification:
+  //   clang/test/Driver/ppc-mpc5566-cpu.c checks -mcpu=mpc5674f. This
+  //   commit did not run that test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
+
   // The cover spelling is the one e200z760 model.
   // A family prefix such as e200z7 does not select one core.
   // Implements: SRS213
