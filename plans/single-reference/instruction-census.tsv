@@ -175,7 +175,7 @@ BRINC	llvm/lib/Target/PowerPC/PPCInstrSPE.td	171	brinc	SPE	implemented and verif
 EFDABS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	216	efdabs	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFDADD	llvm/lib/Target/PowerPC/PPCInstrSPE.td	259	efdadd	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFDCFS	llvm/lib/Target/PowerPC/PPCInstrSPE.td	302	efdcfs	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
-EFDCFSF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	185		SPE		not yet read
+EFDCFSF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	345	efdcfsf	SPE	implemented and verified	SPEPEM Table B-1 extended opcode matches the definition.
 EFDCFSI	llvm/lib/Target/PowerPC/PPCInstrSPE.td	195		SPE		not yet read
 EFDCFSID	llvm/lib/Target/PowerPC/PPCInstrSPE.td	206		SPE		not yet read
 EFDCFUF	llvm/lib/Target/PowerPC/PPCInstrSPE.td	217		SPE		not yet read
