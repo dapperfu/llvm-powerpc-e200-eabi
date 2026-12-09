@@ -529,11 +529,38 @@ let hasSideEffects = 0 in {
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_NOT : VLEForm_R_tied<0x002, "se_not $RX", IIC_IntSimple>;
-// se_neg is the R form 0x0030 with RX in bits 12:15.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-57 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_NEG is the VLE instruction se_neg.
+// VLEPEM lists it as R_tied with opcode column 0x0030.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 134
+//     se_neg 0x0030
+//
+// Applicability:
+//   VLE short form R_tied. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 134 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_NEG : VLEForm_R_tied<0x003, "se_neg $RX", IIC_IntSimple>;
 
 // se_extzb, se_extsb, se_extzh, se_extsh (VLEPEM ch. 3; Table B-3: 00C0-00F0).
