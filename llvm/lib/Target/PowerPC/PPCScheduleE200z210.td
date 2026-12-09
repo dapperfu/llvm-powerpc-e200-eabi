@@ -19,6 +19,10 @@
 //===----------------------------------------------------------------------===//
 
 def PPCE200Z210Model : SchedMachineModel {
+  // AN4802 lists the MPC5748G Core 2 e200z210n3 as single issue. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // Reference Location: Section 2.1, Table 3, page 3 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
   let IssueWidth = 1;
   let CompleteModel = 0;
 }
