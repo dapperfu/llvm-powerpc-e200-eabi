@@ -322,6 +322,35 @@ let Namespace = "PPC" in {
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
   def sub_64 : SubRegIndex<64>;
+  // sub_64_hi_phony is the high 64-bit lane of a 128-bit compiler register. The name says the lane is phony. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Requirements: File: none. No architecture PDF defines this object.
+  //   N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
+  //   Does not independently define processor behavior. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // References: File: none. No architecture PDF defines this object.
+  //   NXP/Freescale: File: none. No architecture PDF defines this object.
+  //     N/A. This object is a TableGen or compiler detail. File: none. No architecture PDF defines this object.
+  //   STMicroelectronics: File: none. No architecture PDF defines this object.
+  //     N/A. RM0004 does not define this TableGen or compiler detail. File: none. No architecture PDF defines this object.
+  //     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Applicability: File: none. No architecture PDF defines this object.
+  //   Compiler coverage lane. This pass did not read an AltiVec manual page for this lane. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Errata: File: none. No architecture PDF defines this object.
+  //   N/A File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Reference Assessment: File: none. No architecture PDF defines this object.
+  //   N/A File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Verification: File: none. No architecture PDF defines this object.
+  //   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Functional Safety: File: none. No architecture PDF defines this object.
+  //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+  //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
+  //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
   def sub_64_hi_phony : SubRegIndex<64,64>;
   def sub_vsx0 : SubRegIndex<128>;
   def sub_vsx1 : SubRegIndex<128, 128>;
