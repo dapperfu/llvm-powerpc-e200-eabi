@@ -5230,6 +5230,36 @@ def memrix16 : Operand<iPTR> { // memri, imm is 16-aligned, 12-bit, Inst{16:27}
   let MIOperandInfo = (ops dispRIX16:$imm, ptr_rc_nor0:$reg);
   let OperandType = "OPERAND_MEMORY";
 }
+// spe8dis is an SPE memory operand. The comment says the displacement is 8-aligned. This pass did not read the SPE instruction page that states that alignment. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Requirements: File: none. No architecture PDF defines this object.
+//   N/A - The alignment was not read from a manual in this pass. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// References: File: none. No architecture PDF defines this object.
+//   NXP/Freescale: File: none. No architecture PDF defines this object.
+//     N/A. The SPE displacement alignment was not read. File: none. No architecture PDF defines this object.
+//     No NXP PDF path is cited. File: none. No architecture PDF defines this object.
+//   STMicroelectronics: File: none. No architecture PDF defines this object.
+//     N/A. No ST page was read for this alignment. File: none. No architecture PDF defines this object.
+//     No ST PDF path is cited. File: none. No architecture PDF defines this object.
+//     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Applicability: File: none. No architecture PDF defines this object.
+//   SPE load and store displacement. Unverified until the instruction page is read. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Errata: File: none. No architecture PDF defines this object.
+//   NOT_ASSESSED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Reference Assessment: File: none. No architecture PDF defines this object.
+//   UNVERIFIED File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Verification: File: none. No architecture PDF defines this object.
+//   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+// File: none. No architecture PDF defines this object.
+// Functional Safety: File: none. No architecture PDF defines this object.
+//   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+//   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
+//   Review: Independent review not performed. File: none. No architecture PDF defines this object.
 def spe8dis : Operand<iPTR> {   // SPE displacement where the imm is 8-aligned.
   let PrintMethod = "printMemRegImm";
   let MIOperandInfo = (ops dispSPE8:$imm, ptr_rc_nor0:$reg);
