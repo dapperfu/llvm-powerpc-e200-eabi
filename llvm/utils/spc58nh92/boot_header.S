@@ -117,4 +117,52 @@ RCHW:
 	 */
 	.short 0x015A
 	.short 0
+	/* app_entry is stored at offset 0x04. Section 61.3.5.2
+	 * boots from the application start address at that offset
+	 * after a valid BOOT_ID. The directive was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   STMicroelectronics:
+	 *     chips/SPC58 H Line Reference Manual [RM0452].pdf
+	 *     Document: RM0452
+	 *     Revision: Rev 4
+	 *     Date: June 2021
+	 *     Section: 61.3.5.2 Reset Configuration Half-Word
+	 *     Page: 3085
+	 *     PDF Page: 3085
+	 *     A valid BOOT_ID boots from the application start
+	 *     address at offset 0x04 in the boot sector.
+	 *     Section: 8.3.12.2.2 Table 126 Boot record structure
+	 *     Page: 312
+	 *     PDF Page: 312
+	 *     Offset 0x4 is the application start address. This
+	 *     page does not print SPC58NH92.
+	 *
+	 * Applicability:
+	 *   Chip: SPC58xHx in RM0452.
+	 *   Silicon: unavailable
+	 *   Core: e200z4256n3 is the lockstep application core named
+	 *   by the linker comment.
+	 *   Restrictions: The directive stays .long app_entry.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_VERIFIED
+	 *
+	 * Verification:
+	 *   The directive was not changed. This commit did not run a
+	 *   test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	.long app_entry
