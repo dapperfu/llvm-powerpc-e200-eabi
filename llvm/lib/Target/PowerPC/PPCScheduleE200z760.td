@@ -408,6 +408,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_FPFused,       [InstrStage<1, [E200Z760_FPU]>],
                                  [4, 1, 1, 1]>,
+  // Classic single divide class. It copies the EFPU divide latency 9.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.2.3, pages 4-4 and 4-5
+  // Engineering Note: Only fdivs uses this class, and this core has no
+  // classic FPU, so the entry should not be reached.
   InstrItinData<IIC_FPDivS,        [InstrStage<9, [E200Z760_FPU]>],
                                  [9, 1, 1]>,
   InstrItinData<IIC_FPDivD,        [InstrStage<9, [E200Z760_FPU]>],
