@@ -1510,8 +1510,65 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
        "application core (AN4802 Table 2) and is out of scope",
        "use -mcpu=e200z710n3 for production MPC5777M revision 2.0"},
 
+      // The name e200z709 is rejected because it is the lock-step File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // checker, not an independent core. AN4802 Table 2 puts e200z709 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // on the MPC5777M revision 2 lock-step column for Core 0. The File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // MPC5777M manual's Table 7-1 also calls Checker Core_0s an File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // e200z709 in lock step with Main Core_0. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // Requirements: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   SRS238 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // References: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   NXP: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Document: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Revision: Rev 0 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Date: 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Section: 1.1 MPC57xx core instantiations File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Page: 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     PDF Page: 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     The lock-step core cannot be used as an independent core. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Table 2, same page: MPC5777M revision 2 lock-step column is File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Core 0 (e200z709). Table 3, printed page 4, PDF page 4, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     prints MPC5777M 2.0 Core 0/1 as e200z710n3. Original File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     publisher: Freescale Semiconductor. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Document: MPC5777MRM File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Revision: Rev. 4 on the cited page. The file cover is the File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Rev. 4.3, 01/2017 set. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Date: 04/2015 on the cited page File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Section: 7.2 Core modules, Table 7-1 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Page: 195 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     PDF Page: 251 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     Checker Core_0s uses an e200z709 core and, when enabled, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //     runs in lock step with Main Core_0. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // Applicability: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   Chip: MPC5777M File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   Silicon: revision 2 / 2.0 in AN4802. The cited manual page File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   does not repeat that revision. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   Core: e200z709 lock-step checker for Core 0 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   Restrictions: This row does not make e200z709 a compiler File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   target. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // Errata: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   UNAVAILABLE. No MPC5777M mask-set errata file is in File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   e200_references/chips/. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // Reference Assessment: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   MULTI_VERIFIED File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // Verification: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   clang/test/Driver/ppc-e200-ambiguous.c checks this name. This File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   commit did not run that test. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      // Functional Safety: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
+      //   review is outstanding. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
       // Implements: SRS238
-      // Lockstep checkers are not independently programmable compile targets.
       {"e200z709",
        "CPU 'e200z709' is the MPC5777M revision 2.0 lockstep checker and is "
        "not an independently programmable compiler target",
