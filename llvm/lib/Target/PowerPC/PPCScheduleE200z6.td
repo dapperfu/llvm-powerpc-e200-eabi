@@ -21,6 +21,11 @@
 
 // Chapter 7: one integer pipe, one load/store pipe, one branch, and the SPE
 // and embedded floating-point pipes. IssueWidth below is 1.
+// The integer unit runs add, logical, compare, shift, rotate, multiply, File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
+// and divide instructions. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
+// Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
+// Reference Location: Section 7.1, page 7-2; Section 7.2.3.1, page 7-10 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
+// Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 230, 238 to 239
 def E200Z6_EU  : FuncUnit;
 def E200Z6_LSU : FuncUnit;
 def E200Z6_BU  : FuncUnit;
