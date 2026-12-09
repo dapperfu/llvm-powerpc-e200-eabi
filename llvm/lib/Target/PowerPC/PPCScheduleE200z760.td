@@ -485,6 +485,32 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
 //===----------------------------------------------------------------------===//
 // e200z760 machine model. Dual issue (table 4-1).
 
+// PPCE200Z760Model is the scheduling model.
+// The named latencies in this file were not re-read from a core manual in this pass.
+// CompleteModel stays as written. A comment in the file is not a new page check.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal scheduling model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The model definition was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Model classification.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def PPCE200Z760Model : SchedMachineModel {
   // Dual issue: two instructions per cycle.
   // Reference Part Number: e200z760RM
