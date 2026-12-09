@@ -3598,6 +3598,38 @@ def E_ADDI_rec : VLEForm_SCI8<0x11, (outs gprc:$RST),
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let Defs = [CARRY] in
+// E_ADDIC is the 32-bit VLE instruction e_addic.
+// VLEPEM lists opcode column 0x18009000 for e_addic.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 116
+//     e_addic 0x18009000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 116 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_ADDIC : VLEForm_SCI8<0x12, (outs gprc:$RST),
                            (ins gprc:$RA, vlesci8:$SCI8),
                            "e_addic $RST, $RA, $SCI8", IIC_IntGeneral>;
