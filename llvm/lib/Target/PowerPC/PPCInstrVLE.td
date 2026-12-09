@@ -1475,6 +1475,11 @@ def E_RLW : XForm_6<31, 280, (outs gprc:$RA), (ins gprc:$RST, gprc:$RB),
 // FIXME: Authoritative core reference required.
 def E_RLWI : XForm_10<31, 312, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
                       "e_rlwi $RA, $RST, $RB", IIC_IntRotate, []>;
+// e_srwi is the X form 0x7C000470: primary opcode 31, extended opcode 568.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_SRWI : XForm_10<31, 568, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
                       "e_srwi $RA, $RST, $RB", IIC_IntShift, []>;
 let Defs = [CR0] in {
