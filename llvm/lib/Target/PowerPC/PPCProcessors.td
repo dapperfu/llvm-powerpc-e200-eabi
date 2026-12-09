@@ -365,40 +365,54 @@ def : ProcessorModel<"e200z4d", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext, FeatureGPR64File]>;
-// RM0029 lists the e200z448n3 as dual issue, with VLE and thirty-two 64-bit GPRs.
-// The model sets FeatureGPR64File and does not set FeatureVLE.
-// The missing VLE flag is SRD-013. The schedule file is not a cycle-accurate claim.
+// The e200z448n3 model sets FeatureGPR64File and does not set
+// FeatureVLE. RM0029 section 1.4.2 says the SPC564A74xx and
+// SPC564A80xx use an e200z448n3 with variable-length encoding and
+// thirty-two 64-bit GPRs. The page also lists an SPE APU, and it
+// does not name a silicon mask.
 //
 // Requirements:
-//   MISSING - Derived architectural requirement
-//   requires formal allocation.
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
 //
 // References:
-//   ST:
-//     e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf
-//     RM0029, Rev 8, September 2013
-//     Introduction
-//     PDF p. 74
-//     e200z448n3 core bullets
+//   STMicroelectronics:
+//     chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf
+//     Document: RM0029
+//     Revision: Doc ID 15177 Rev 8
+//     Date: September 2013
+//     Section: 1.4.2 e200z4 core
+//     Page: 74
+//     PDF Page: 74
+//     SPC564A74xx and SPC564A80xx devices have an e200z448n3 core.
+//     The bullets include variable-length encoding, thirty-two
+//     64-bit general purpose registers, an SPE APU, and
+//     single-precision floating point, scalar and vector. The page
+//     does not name a silicon revision. The cover prints www.st.com.
 //
 // Applicability:
-//   Core: e200z448n3.
-//   Schedule: PPCE200Z448Model.
+//   Chip: SPC564A74xx and SPC564A80xx
+//   Silicon: unavailable
+//   Core: e200z448n3
+//   Restrictions: The model line is unchanged. It sets
+//   FeatureGPR64File and does not set FeatureVLE. The page lists
+//   an SPE APU, and the model line has no SPE feature.
 //
 // Errata:
-//   NOT_ASSESSED
+//   UNAVAILABLE. No SPC564A74xx or SPC564A80xx mask-set errata
+//   file was opened for this comment.
 //
 // Reference Assessment:
 //   IMPLEMENTATION_MISMATCH
 //
 // Verification:
-//   SRD-013 records FeatureVLE.
-//   This header commit did not run llvm-lit.
+//   The model line is unchanged. This commit did not run a test.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
-//   Evidence: Processor-model traceability.
-//   Review: AI-assisted reference check only. Independent review outstanding.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 def : ProcessorModel<"e200z448n3", PPCE200Z448Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
