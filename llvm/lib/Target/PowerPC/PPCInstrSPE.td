@@ -10491,6 +10491,38 @@ def EVFSNMADD      : EVXForm_1<650, (outs sperc:$RT),
                                (ins sperc:$RTi, sperc:$RA, sperc:$RB),
                                "evfsnmadd $RT, $RA, $RB", IIC_VecComplex, []>,
                      RegConstraint<"$RTi = $RT">;
+// EVFSNMSUB is the EFPU2 instruction evfsnmsub.
+// PDF p. 318 lists evfsnmsub with extended opcode 651.
+// The definition uses that extended opcode. Register fields are not fixed opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf
+//     e200z4RM, Rev. 0, 10/2009
+//     Table 6-16 or Table 6-17
+//     PDF p. 318
+//     evfsnmsub extended opcode 651
+//
+// Applicability:
+//   EFPU2 instruction. The manual supports e200z446n3.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode table on PDF p. 318 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evfsnmsub is primary opcode 4 with extended opcode 0x28B in bits 21-31.
 // e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
 // Reference Part Number: e200z4RM
