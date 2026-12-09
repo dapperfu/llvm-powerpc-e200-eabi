@@ -6,12 +6,67 @@
 //
 //===----------------------------------------------------------------------===//
 //
-// This file defines the itinerary class data for the e200z4251n3, the core
-// of the MPC5744P.
+// The PPCE200Z4Model header says this schedule is the
+// e200z4251n3, the core of the MPC5744P. MPC5744PRM section
+// 14.2 says Main Core_0 uses an e200z4251n3 core and that the
+// core is dual issue, and section 15.3 says two execution
+// units allow dual issue of most instructions. Section 14.4
+// says the core uses a five-stage pipeline, and the timing
+// tables named in the old header were not re-read.
 //
-// All information is derived from the "MPC5744P Reference Manual", Rev. 6,
-// 06/2016: 14.4 (microarchitecture), 15.3 and Table 15-2 (dual issue), and
-// 15.4 with Tables 15-3 to 15-6 (instruction timing).
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/MPC5744P Reference Manual [MPC5744PRM].pdf
+//     Document: MPC5744PRM
+//     Revision: Rev. 6
+//     Date: 06/2016
+//     Section: 14.2 Overview of e200z4251n3 and e200z424 cores
+//     Page: 355
+//     PDF Page: 717
+//     Main Core_0 uses an e200z4251n3 core. The e200z4251n3
+//     and e200z424 are dual-issue 32-bit Power VLE designs.
+//     The checker is e200z424. The page does not name a
+//     silicon revision. The cited page names NXP as the
+//     publisher.
+//     Section: 14.4 Microarchitecture summary
+//     Page: 357
+//     PDF Page: 719
+//     The e200z4251n3 and e200z424 use a five-stage
+//     instruction pipeline with two execution stages.
+//     Section: 15.3 Dual-issue operation; Table 15-2
+//     Page: 371
+//     PDF Page: 733
+//     Two execution units allow dual issue of most
+//     instructions. One load/store unit is provided. One
+//     integer multiply and divide unit is provided.
+//
+// Applicability:
+//   Chip: MPC5744P
+//   Silicon: unavailable
+//   Core: e200z4251n3
+//   Restrictions: The itinerary lines are unchanged. Tables
+//   15-3 through 15-6 were not re-read.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5744P mask-set errata file was opened
+//   for this comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The itinerary lines are unchanged. This commit did not run
+//   a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 //
 //===----------------------------------------------------------------------===//
 // The core issues up to two instructions per cycle, in order (15.3). Table
