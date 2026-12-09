@@ -1,5 +1,43 @@
 # The core MPU instructions of the MPC57xx e200z446n3 cores (MPC5744P RM, Rev. 6,
 # 15.9.3 to 15.9.5), in VLE code on the e200z4251n3 and in Book E code.
+# Sections 15.9.3 to 15.9.5 name mpure, mpuwe, and mpusync in the
+# e200z4251n3 chapter. The checks stay as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   NXP Semiconductors:
+#     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+#     Document: MPC5744P Reference Manual
+#     Revision: Rev. 6
+#     Date: 06/2016
+#     Section: 15.9.3, 15.9.4, and 15.9.5
+#     Page: 418 and 419
+#     PDF Page: 780 and 781
+#     The sections are titled mpure, mpuwe, and mpusync.
+#
+# Applicability:
+#   Chip: MPC5744P
+#   Silicon: unavailable
+#   Core: e200z4251n3, the core of this chapter
+#   Restrictions: The checks stay as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The checks were not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 
 # RUN: llvm-mc --disassemble -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 \
 # RUN:   %s | FileCheck %s
