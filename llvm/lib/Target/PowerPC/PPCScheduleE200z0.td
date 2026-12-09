@@ -260,6 +260,13 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Engineering Note: 1 cycle is assumed for the no-op. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 55
   InstrItinData<IIC_LdStICBI,      [InstrStage<1, [E200Z0_LSU]>],
                                  [1, 1, 1]>,
+  // msync waits for all earlier instructions and memory accesses to File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // finish, and mbar behaves the same. Its cost depends on what is File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // still outstanding. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // Reference Location: Section 3.4, page 3-2; Section 4.5.2, page 4-15 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
+  // Engineering Note: the 1-cycle entry is a lower bound. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 77
   InstrItinData<IIC_LdStSync,      [InstrStage<1, [E200Z0_LSU]>],
                                  [1]>,
   InstrItinData<IIC_SprMFCR,       [InstrStage<1, [E200Z0_IU]>],
