@@ -691,6 +691,57 @@ MEMORY
      *   review is outstanding.
      */
     cpu2_reset_vec : ORIGIN = 0x00FA0004, LENGTH = 0x4
+    /* cpu0_reset_vec starts at 0x00FA0010. That address is
+     * inside the 16 KB block at 0x00FA0000 and is not printed
+     * as its own row. The origin was not changed.
+     *
+     * Requirements:
+     *   MISSING - Derived device-specific requirement requires formal
+     *   allocation.
+     *
+     * References:
+     *   NXP:
+     *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+     *     Document: MPC5748G Reference Manual
+     *     Revision: Rev. 7.1
+     *     Date: 01/2019
+     *     Section: Table 3-2 NVM memory map
+     *     Page: 126
+     *     PDF Page: 126
+     *     0x00FA0000 through 0x00FA3FFF is one 16 KB code
+     *     flash block. 0x00FA0010 is not a printed start
+     *     address, and the row does not name CPU0.
+     *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+     *     Document: MPC5748G
+     *     Revision: Rev. 6
+     *     Date: 11/2018
+     *     Section: Table 3 NVM Memory Map 2
+     *     Page: 8
+     *     PDF Page: 8
+     *     The same range is one 16 KB data flash row.
+     *
+     * Applicability:
+     *   Chip: MPC5748G
+     *   Silicon: unavailable
+     *   Core: Section 58.1 does not number a CPU0.
+     *   Restrictions: The origin stays 0x00FA0010.
+     *
+     * Errata:
+     *   UNAVAILABLE. No mask-set errata file was opened.
+     *
+     * Reference Assessment:
+     *   SINGLE_PARTIAL
+     *
+     * Verification:
+     *   The origin was not changed. This commit did not run a
+     *   test.
+     *
+     * Functional Safety:
+     *   Objective: ASIL-D / SIL 4 tool qualification support.
+     *   Evidence: Device-to-core configuration traceability.
+     *   Review: AI-assisted reference check only. Independent human
+     *   review is outstanding.
+     */
     cpu0_reset_vec : ORIGIN = 0x00FA0010, LENGTH = 0x4
     cpu1_reset_vec : ORIGIN = 0x00FA0014, LENGTH = 0x4
     m_text : ORIGIN = 0x01000000, LENGTH = 0x1C0000
