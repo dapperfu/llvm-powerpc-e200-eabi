@@ -540,7 +540,39 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
 def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
-// Implements: SRS237
+// AN4802 Table 3 lists the e200z425Bn3 as Book E No, dual issue, 32x32, with LSP and scalar floating point.
+// AN4802 is an application note. A core reference manual was not opened for this model.
+// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2.1, Table 3
+//     PDF p. 4
+//     Book E, issue width, register width, signal processing, and floating point
+//
+// Applicability:
+//   Core: e200z425Bn3. A family name is not this model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   SRD-009 records the Book E column.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z425Bn3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;

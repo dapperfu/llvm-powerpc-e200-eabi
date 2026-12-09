@@ -55,7 +55,7 @@ Also retained (regression / related): MPC5744P `e200z4251n3` (+ checker `e200z42
 | `e200z760` | yes | yes | SPE2 | EFPU2 | `PPCE200Z760Model` | Partial | `.../e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf` |
 | `e200z710n3` | no | only | no | scalar EFPU2 | `PPCE200Z710Model` (MRM ch. 15) | Partial | MPC5777MRM Rev 4.3 ch. 15 (no standalone core RM; not a gap) |
 | `e200z720n3` / `e200z719` | — | — | — | — | N/A | **Out of scope** (preproduction rev 1.0) | AN4802 Table 2 footnote |
-| `e200z425Bn3` | no | only | no (LSP yes) | scalar EFPU2 | `NoSchedModel` | Partial (LSP MC+IR+builtins; no sched) | MPC5777MRM Rev 4.3 ch. 14; LSPAPURM Rev. 3 |
+| `e200z425Bn3` | no | only | no (LSP yes) | scalar EFPU2 | `NoSchedModel` | Partial; Book E column is No (SRD-009) | AN4802 Rev 0 Table 3, PDF p. 4 |
 | `e200z709` | — | — | — | — | N/A | **Not a `-mcpu`** (lockstep checker) | MPC5777MRM Rev 4.3 ch. 13 |
 
 ## Dedup / citation inventory (Phase 0)
