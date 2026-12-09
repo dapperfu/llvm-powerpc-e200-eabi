@@ -76,6 +76,10 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
   // Engineering Note: 1 cycle is assumed from the simple integer row. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_IntISEL,       [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1, 1, 1]>,
+  // Condition register logical operations take 1 cycle. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Location: Section 4.7, Table 4-2, page 4-19 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
+  // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
   InstrItinData<IIC_BrCR,          [InstrStage<1, [E200Z0_IU]>],
                                  [1, 1, 1]>,
   InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z0_IU]>],
