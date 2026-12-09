@@ -4,7 +4,7 @@ Inventory: 26 units (`unit-inventory.tsv` lines 2576-2601, phase 2, discovery `P
 
 ## Progress cursor
 
-Last committed unit: 0 of 26 (none). Next unit: `G3Itineraries` (line 16).
+Last committed unit: 10 of 26, `PPCA2Model`, commit a114a0f83571. Next unit: `PPCE200Z0Model`.
 
 ## References opened
 
