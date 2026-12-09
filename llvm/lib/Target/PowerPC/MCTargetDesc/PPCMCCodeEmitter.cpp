@@ -360,6 +360,38 @@ PPCMCCodeEmitter::getVLESCI8Encoding(const MCInst &MI, unsigned OpNo,
 // OIM5 holds an immediate in the range 1-32 encoded as 0-31 (VLEPEM
 // Table 3-2).
 unsigned
+// getVLEOImm5Encoding encodes an OIM5 immediate.
+// PDF p. 110 says OIM5 holds 1 through 32 encoded as 0 through 31.
+// The function subtracts 1 from an immediate in that range.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table A-1
+//     PDF p. 110
+//     OIM5 encoding
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table A-1 on PDF p. 110 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 PPCMCCodeEmitter::getVLEOImm5Encoding(const MCInst &MI, unsigned OpNo,
                                       SmallVectorImpl<MCFixup> &Fixups,
                                       const MCSubtargetInfo &STI) const {
