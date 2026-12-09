@@ -5,6 +5,48 @@
 # The boot header follows the MPC55xx/MPC56xx boot assist module: the reset
 # configuration halfword (RCHW) with BOOT_ID 0x5A and the VLE bit, then the
 # reset vector (device reference manuals; not in reference/).
+# MPC5607B section 5.1.1 prints an RCHW whose BOOT_ID must
+# be 0x5A, followed by a 32-bit reset vector. Figure 5-2
+# labels bits 0-7 Reserved and does not print a VLE bit
+# or the name MPC55xx. The comment stays as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Freescale Semiconductor:
+#     chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf
+#     Document: MPC5607B Microcontroller Reference Manual
+#     Revision: Rev. 7.1
+#     Date: not printed on these pages
+#     Section: 5.1.1 Flash memory boot, Figure 5-2, Table 5-2
+#     Page: 82 and 83
+#     PDF Page: 93 and 94
+#     The RCHW contains a BOOT_ID field that must be 0x5A.
+#     The following field is a 32-bit reset vector. Figure
+#     5-2 labels bits 0-7 Reserved and bits 8-15 BOOT_ID.
+#
+# Applicability:
+#   Chip: MPC5607B
+#   Silicon: unavailable
+#   Core: e200z0h, as printed on page 83
+#   Restrictions: The comment stays as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened.
+#
+# Reference Assessment:
+#   IMPLEMENTATION_MISMATCH
+#
+# Verification:
+#   The comment was not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
 
 	.section .rchw, "a"
 	.globl __rchw
