@@ -1473,6 +1473,35 @@ foreach Index = { 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30 } in
 // Note: the register names are v0-v31 or vs32-vs63 depending on the use.
 //       Custom C++ code is used to produce the correct name and encoding.
 foreach Index = 0-31 in {
+  // VF0 through VF31 are 64-bit subregisters of the vector registers. The comment above them says custom C++ prints the name. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Requirements: File: none. No architecture PDF defines this object.
+  //   N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
+  //   Does not independently define processor behavior. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // References: File: none. No architecture PDF defines this object.
+  //   NXP/Freescale: File: none. No architecture PDF defines this object.
+  //     N/A. This object is a TableGen or compiler detail. File: none. No architecture PDF defines this object.
+  //   STMicroelectronics: File: none. No architecture PDF defines this object.
+  //     N/A. RM0004 does not define this TableGen or compiler detail. File: none. No architecture PDF defines this object.
+  //     SSS 2.1 names EREF and VLEPEM. It does not name the RM0004 or Book E 1.0 filenames. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Applicability: File: none. No architecture PDF defines this object.
+  //   Compiler Altivec or VSX lane. This pass did not read an AltiVec manual page for this name. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Errata: File: none. No architecture PDF defines this object.
+  //   N/A File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Reference Assessment: File: none. No architecture PDF defines this object.
+  //   N/A File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Verification: File: none. No architecture PDF defines this object.
+  //   This commit ran the comment-only check and did not run llvm-lit. File: none. No architecture PDF defines this object.
+  // File: none. No architecture PDF defines this object.
+  // Functional Safety: File: none. No architecture PDF defines this object.
+  //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
+  //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
+  //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
   def VF#Index : VF<Index, "v" #Index>,
                  DwarfRegNum<[!add(Index, 77), !add(Index, 77)]>;
 }
