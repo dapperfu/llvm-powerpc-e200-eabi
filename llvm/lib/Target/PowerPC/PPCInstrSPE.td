@@ -4380,6 +4380,38 @@ def EVLHHESPLATX   : EVXForm_1<776, (outs sperc:$RT), (ins (memrr $RA, $RB):$src
 // Reference Revision: Rev. 0, 10/2009
 def EVLHHOUSPLAT   : EVXForm_D<781, (outs sperc:$RT), (ins (spe2dis $D, $RA):$dst),
                                "evlhhousplat $RT, $dst", IIC_LdStLoad, []>;
+// EVLHHOUSPLATX is the SPE instruction evlhhousplatx.
+// SPEPEM Table B-1 lists extended opcode 780 for evlhhousplatx.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 322
+//     evlhhousplatx extended opcode 780
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evlhhousplatx.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 322 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evlhhousplatx is primary opcode 4 with extended opcode 0x30C in bits 21-31.
 // e200z759n3CRM Table 6-9 gives the same encoding.
 // Reference Part Number: e200z4RM
