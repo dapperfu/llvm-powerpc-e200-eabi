@@ -797,6 +797,11 @@ def EVCMPLTU       : EVXForm_3<562, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVCNTLSW       : EVXForm_2<526, (outs sperc:$RT), (ins sperc:$RA),
                                "evcntlsw $RT, $RA", IIC_VecGeneral, []>;
+// evcntlzw is primary opcode 4 with extended opcode 0x20D in bits 21-31. Bits
+// 16-20 must be 0. e200z759n3CRM Table 6-8 gives the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-207
+// Reference Revision: Rev. 0, 10/2009
 def EVCNTLZW       : EVXForm_2<525, (outs sperc:$RT), (ins sperc:$RA),
                                "evcntlzw $RT, $RA", IIC_VecGeneral,
                                []>;
