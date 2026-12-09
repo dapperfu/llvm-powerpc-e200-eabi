@@ -1,9 +1,94 @@
-// Family and unsuffixed silicon names do not select one instruction set.
-// e200z4RM Rev. 0 supports e200z446n3. The e200z7 names in this tree include
-// e200z710n3 (MPC5777M rev 2.0), e200z759n3 and e200z760.
-// Verifies: SRS238
-// Verifies: STD113
-// Verifies: STD115
+// This driver test rejects the unsuffixed names e200z4, e200z7, and
+// e200z759. The e200z4RM Rev. 0 cover supports e200z446n3 and names no
+// microcontroller, and MPC5777MRM section 15.1 names e200z710n3 without
+// printing device revision 2.0. The e200z759n3 and e200z760 covers name
+// those cores, and the e200z7260n3 entry in the e200z7 note was not
+// re-established because the S32R274 PDF does not open.
+// Verifies: SRS207
+// Verifies: SRS217
+//
+// Requirements:
+//   SRS207, SRS217.
+//
+// References:
+//   NXP:
+//     cores/e200z4 Power Architecture Core Reference Manual
+//     [e200z4RM].pdf
+//     Document: e200z4RM
+//     Revision: Rev. 0
+//     Date: 10/2009
+//     Section: cover
+//     Page: 1
+//     PDF Page: 1
+//     The cover supports e200z446n3 and names no microcontroller.
+//     This is the core manual for that sentence, not a chip
+//     substitute. The cover names Freescale as the publisher.
+//     Legacy Freescale is recorded as NXP.
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777MRM
+//     Revision: Rev. 4, 04/2015, inside the Rev. 4.3, 01/2017 set
+//     Date: 04/2015 on the cited page; set date 01/2017
+//     Section: 15.1 Overview of the e200z710n3 core
+//     Page: 551
+//     PDF Page: 607
+//     The page names e200z710n3. It does not print device revision
+//     2.0. Other "revision 2.0" text in this set is the M_TTCAN IP
+//     and the AMBA specification, not this core. The cited page
+//     names NXP as the publisher.
+//     cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf
+//     Document: e200z759n3CRM
+//     Revision: Rev. 2
+//     Date: January 2015
+//     Section: cover
+//     Page: 1
+//     PDF Page: 1
+//     The cover supports e200z759n3 and names no microcontroller.
+//     cores/e200z760n3 Power Architecture Core Reference Manual
+//     [e200z760RM].pdf
+//     Document: e200z760RM
+//     Revision: Rev. 2
+//     Date: 06/2012
+//     Section: cover
+//     Page: 1
+//     PDF Page: 1
+//     The cover supports e200z760n3. It does not print the spelling
+//     e200z760 and it does not name a microcontroller.
+//     chips/S32R274 Series Reference Manual Rev 4 (truncated
+//     download) [S32R274RM].pdf
+//     Document: S32R274RM
+//     Revision: unavailable
+//     Date: unavailable
+//     Section: unavailable
+//     Page: unavailable
+//     PDF Page: unavailable
+//     pdftotext reports no trailer dictionary and a null pages
+//     object. No page was read. The filename says the download is
+//     truncated.
+//
+// Applicability:
+//   Chip: MPC5777M for the e200z710n3 sentence. The e200z4RM,
+//   e200z759n3, and e200z760 covers name no microcontroller.
+//   Silicon: unavailable
+//   Core: e200z446n3, e200z710n3, e200z759n3, e200z760n3
+//   Restrictions: The check lines are unchanged. The e200z7260n3
+//   name in the e200z7 note is not this citation.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened for this
+//   comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The expectations in this file are unchanged. This commit did
+//   not run the test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 \
 // RUN:   2>&1 | FileCheck %s --check-prefix=Z4
