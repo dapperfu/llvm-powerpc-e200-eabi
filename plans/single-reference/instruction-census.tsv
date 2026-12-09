@@ -114,7 +114,7 @@ E_MULLI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3683	e_mulli	VLE	implemented and 
 E_SUBFIC	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3725	e_subfic	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_SUBFIC_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3895	e_subfic.	VLE	implemented but verification incomplete	The table prints the Rc=0 word for the base mnemonic. The record word is not a separate cell.
 E_ANDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3779	e_andi	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
-E_ANDI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1348		VLE		not yet read
+E_ANDI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3980	e_andi.	VLE	implemented but verification incomplete	The table prints the Rc=0 word for the base mnemonic. The record word is not a separate cell.
 E_ORI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3829	e_ori	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
 E_ORI_rec	llvm/lib/Target/PowerPC/PPCInstrVLE.td	1365		VLE		not yet read
 E_XORI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	3878	e_xori	VLE	implemented and verified	VLEPEM 32-bit opcode column matches the zero-operand word.
