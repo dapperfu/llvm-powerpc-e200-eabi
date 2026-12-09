@@ -2470,6 +2470,11 @@ def EVFSDIFF       : EVXForm_1<677, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVFSSUMDIFF    : EVXForm_1<678, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfssumdiff $RT, $RA, $RB", IIC_VecComplex, []>;
+// evfsdiffsum is primary opcode 4 with extended opcode 0x2A7 in bits 21-31.
+// e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-115
+// Reference Revision: Rev. 0, 10/2009
 def EVFSDIFFSUM    : EVXForm_1<679, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsdiffsum $RT, $RA, $RB", IIC_VecComplex, []>;
 def EVFSADDX       : EVXForm_1<680, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
