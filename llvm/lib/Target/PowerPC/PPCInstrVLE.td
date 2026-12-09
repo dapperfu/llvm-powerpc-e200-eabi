@@ -2793,6 +2793,38 @@ def E_CTRL_DEP : VLEForm_BD15_pred<0, (outs),
                                         vlebrtarget15:$BD15),
                                    "e_b${cond:cc} ${cond:reg}, $BD15">;
 let isCall = 1, hasSideEffects = 0, Defs = [LR], Uses = [RM] in {
+// E_BL is the VLE instruction e_bl.
+// PDF p. 44 shows e_bl as BD24 with LK = 1 and bits 0:6 as 0111100.
+// VLEForm_BD24 with lk = 1 uses those bits. The branch displacement is not a fixed opcode bit.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//   e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//   VLEPEM, Rev. 0, 07/2007
+//   Instruction diagram
+//   PDF p. 44
+//   e_bl LK = 1
+//
+// Applicability:
+//   VLE BD24 form. Core availability is not on this page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 44 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_bl is the BD24 form 0x78000001: BD24 is bits 7:30 and LK is bit 31 (1
 // here).
 // Reference Part Number: e200z3coreRM
