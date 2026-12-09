@@ -329,6 +329,58 @@ core2_entry = 0x01380000;
  *   review is outstanding.
  */
 __SRAM_BASE_ADDR = 0x40000000;
+/* __SRAM_SIZE is 0x3F000. Table 3-1 prints 768 KB of system
+ * RAM from 0x40000000 through 0x400BFFFF. The first four
+ * Table 4 rows sum to 256 KB through 0x4003FFFF. No opened
+ * row is 0x3F000. The assignment was not changed.
+ *
+ * Requirements:
+ *   MISSING - Derived device-specific requirement requires formal
+ *   allocation.
+ *
+ * References:
+ *   NXP:
+ *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+ *     Document: MPC5748G Reference Manual
+ *     Revision: Rev. 7.1
+ *     Date: 01/2019
+ *     Section: Table 3-1 System memory map
+ *     Page: 125
+ *     PDF Page: 125
+ *     0x40000000 through 0x400BFFFF is 768 KB system RAM.
+ *     chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf
+ *     Document: MPC5748G
+ *     Revision: Rev. 6
+ *     Date: 11/2018
+ *     Section: Table 4 RAM Memory Map
+ *     Page: 8
+ *     PDF Page: 8
+ *     The MPC5748G rows are 8 KB, 56 KB, 64 KB, and 128 KB
+ *     from 0x40000000 through 0x4003FFFF, then 256 KB rows.
+ *     None of those sizes is 0x3F000.
+ *
+ * Applicability:
+ *   Chip: MPC5748G
+ *   Silicon: unavailable
+ *   Core: The RAM rows do not name a core.
+ *   Restrictions: The symbol stays 0x3F000.
+ *
+ * Errata:
+ *   UNAVAILABLE. No mask-set errata file was opened.
+ *
+ * Reference Assessment:
+ *   IMPLEMENTATION_MISMATCH
+ *
+ * Verification:
+ *   The assignment was not changed. This commit did not run a
+ *   test.
+ *
+ * Functional Safety:
+ *   Objective: ASIL-D / SIL 4 tool qualification support.
+ *   Evidence: Device-to-core configuration traceability.
+ *   Review: AI-assisted reference check only. Independent human
+ *   review is outstanding.
+ */
 __SRAM_SIZE = 0x3F000;
 __SHARED_BASE = 0x4003F000;
 __SHARED_SIZE = 0x1000;
