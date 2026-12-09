@@ -748,6 +748,47 @@ shared_fill:
 	 *   review is outstanding.
 	 */
 	e_srwi 6, 5, 16
+	/* The left-shift count is 16. Section 38.3.2 prints the
+	 * control key at bits 16-31 and does not print a shift
+	 * count. The count was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.2 Mode Control Register (MC_ME_MCTL)
+	 *     Page: 1097
+	 *     PDF Page: 1097
+	 *     Bits 16-31 are the control key.
+	 *
+	 * Applicability:
+	 *   Chip: MPC5748G
+	 *   Silicon: unavailable
+	 *   Core: The register does not name a core.
+	 *   Restrictions: The count stays 16.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_PARTIAL
+	 *
+	 * Verification:
+	 *   The count was not changed. This commit did not run a
+	 *   test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	e_slwi 6, 6, 16
 	/* 0x5AF0 is the MC_ME_MCTL key. Section 38.3.2 prints
 	 * KEY 0x5AF0. The immediate was not changed.
