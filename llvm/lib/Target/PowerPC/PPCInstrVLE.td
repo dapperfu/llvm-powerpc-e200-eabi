@@ -1643,6 +1643,38 @@ def SE_ADDI : VLEForm_OIM5_tied<0x10, "se_addi $RX, $OIM5", IIC_IntSimple>;
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let Defs = [CR0] in
+// SE_CMPLI is the VLE instruction se_cmpli.
+// VLEPEM lists it as OIM5 with opcode column 0x2200.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 133
+//     se_cmpli 0x2200
+//
+// Applicability:
+//   VLE short form OIM5. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 133 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_CMPLI : VLEForm_OIM5<0x11, (outs), (ins vlegprc:$RX, vleoimm5:$OIM5),
                             "se_cmpli $RX, $OIM5", IIC_IntCompare>;
 // se_subi is the OIM5 form 0x2400 with OIM5 in bits 7:11 and RX in bits 12:15.
