@@ -6,7 +6,18 @@ Inventory: 116 units (`unit-inventory.tsv`, phase 2, kind `tablegen-def`, discov
 
 ## Progress cursor
 
-Last committed unit: none (note created before the first header commit).
+Last committed unit: none. No header has been written to PPCSchedule.td yet; resume at IIC_IntSimple (line 12).
+
+Session stopped on the usage limit (2026-12-08) after the reference reading and the per-unit plan. Planned assessments (data draft was in a session scratchpad, not committed):
+
+- DUAL_MATCH: IIC_IntISEL, IIC_IntTrapW, IIC_SprMTMSR (both core manuals name exactly the same members in one row).
+- DUAL_PARTIAL: the other integer, branch, load/store, SPR, SPE and EFPU classes that have e200 members; IIC_LdStDCBF, IIC_LdStICBI, IIC_SprTLBSYNC (optional instruction tables); IIC_SprMFTB (EREF p. 504 / RM0004 p. 954); IIC_SprMFPMR (EREF p. 502 / RM0004 p. 616); IIC_SprMTPMR (EREF p. 517 / RM0004 p. 622).
+- SINGLE_NXP: IIC_FPSqrtS (efssqrt and evfssqrt are only in e200z4RM).
+- UNVERIFIED: IIC_FPDGeneral (efd* is in neither scalar FP table).
+- IMPLEMENTATION_DERIVED: IIC_SprMFCRF (mfocrf is in neither table).
+- N/A: 64-bit, classic FP, AltiVec/VSX/MMA, SLB/server, segment-register, Power ISA 3.x and unused classes.
+
+Page corrections found while checking the draft: the reservation text (lwarx, lbarx, lharx, stbcx., sthcx.) in e200z4RM Section 3.6 is on PDF 96 (printed 3-4), not PDF 95. The UM0434 statement that VLE instructions are listed by root mnemonic is on PDF 221. Neither e200z4RM Table 6-14 nor UM0434 Table 163 lists efscfd.
 
 ## Method
 
@@ -42,7 +53,16 @@ The manifest records the RM0004 alias `instructions/rm0004-programmers-reference
 
 ## Discrepancies
 
-(None recorded yet.)
+Candidates found but not yet written in the charter section 11 format (they need full records before the unit commits that cite them):
+
+- DRD-PPCSCHEDULE-TD-001: rfi and the se_rf* forms are keyed IIC_SprRFI, but Book E rfci, rfdi and rfmci are keyed IIC_BrB. e200z4RM Table 4-3 (PDF 155) and the UM0434 class table (PDF 220) time rfi, rfci and rfdi (plus rfmci on e200z4) in one row. Failure mode: incorrect timing assumptions only.
+- DRD-PPCSCHEDULE-TD-002: Book E sc is keyed IIC_BrB, while e_sc and se_sc are keyed IIC_SprSC. Both manuals give sc its own row, separate from branches.
+- DRD-PPCSCHEDULE-TD-003: IIC_LdStLoad also holds mbar, tlbre, tlbwe, tlbsx, tlbivax, icbt, dcbtls, dcbtstls and icbtls. The manuals time mbar like msync (z4 PDF 95, z3 PDF 110) and list the TLB and cache-locking operations as optional (Table 3-2, Table 101).
+- DRD-PPCSCHEDULE-TD-004: IIC_LdStStore also holds dcblc and icblc, which both manuals list as optional cache-locking instructions.
+- DRD-PPCSCHEDULE-TD-005 (manual internal): UM0434 Table 158 (PDF 222) has the rows "lbzux, e_lha", "lbzx, e_lhau", "lha, e_lhz" and "lhau, e_lhzu". These pair instructions that are not equivalent, which contradicts the table's own statement that VLE forms are listed by their root mnemonic.
+- DRD-PPCSCHEDULE-TD-006 (manual internal): UM0434 Section 8.7.1 (PDF 231) refers to Table 159 for vector FP timing, but that timing is in Table 162. UM0434 Table 163 (PDF 232) lists efsdiv twice.
+- DRD-PPCSCHEDULE-TD-007 (manual internal): e200z4RM Section 7.6.2 (PDF 524) says "Table 7-7" for SPE load/store timing, but that timing is in Table 7-8.
+- DRD-PPCSCHEDULE-TD-008: efsmul, efsnabs and efsneg are keyed IIC_FPGeneral, while the other efs* operations are keyed IIC_FPSGeneral or IIC_FPAddSub. Both manuals time them at the common scalar latency. Whether the e200 schedules give these keys different values has not been checked.
 
 ## Verification gaps
 
