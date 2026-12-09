@@ -175,6 +175,10 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
                                  [4, 1, 1]>,
   // Table 4-3: branch 6/4/1. The common path is 1. MispredictPenalty is the
   // worst case, 6.
+  // Branch: 6/4/1 cycles. Correct lookahead gives 1, which the model uses. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Engineering Note: The 6-cycle mispredict is in MispredictPenalty. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_BrB,           [InstrStage<1, [E200Z760_BU]>],
                                  [1, 1]>,
   // Section 4.2.2 and table 4-3: loads and stores latency 3, throughput 1.
