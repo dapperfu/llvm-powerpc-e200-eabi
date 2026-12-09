@@ -1553,6 +1553,50 @@ bool PPCTargetInfo::initFeatureMap(
   return TargetInfo::initFeatureMap(Features, Diags, CPU, FeaturesVec);
 }
 
+/// Double Reference: Reports whether a named target feature is active, from the
+/// state handleTargetFeatures set, including hard-float, spe, spe2, lsp and
+/// vle.
+///
+/// Requirements:
+///   N/A - No reqs/ UID names these query strings.
+///
+/// References:
+///   NXP/Freescale:
+///     EREF 2.0, A Programmer's Reference Manual for Freescale Power
+///     Architecture Processors, Rev. 0, 09/2011 (Freescale Semiconductor).
+///     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+///     Section 1.1.5.3.1, Table 1-2 PowerISA category acronyms, PDF p. 42,
+///     printed p. 1-7. Category names; the LLVM spellings differ. Closest
+///     section; the page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer's%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=42
+///   STMicroelectronics:
+///     RM0004, Programmer's reference manual for Book E processors, DocID13694
+///     Rev 2, May 2015 (STMicroelectronics).
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Sections 2.1.1 Auxiliary processing units and 2.2 Instruction set, PDF
+///     p. 34, printed p. 34. APU names. Closest section; the page does not
+///     define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=34
+///
+/// Applicability:
+///   Clang front end, PowerPC targets.
+///
+/// Errata:
+///   N/A
+///
+/// Reference Assessment:
+///   IMPLEMENTATION_DERIVED
+///   The query strings are LLVM feature names. The units they stand for (SPE,
+///   embedded floating point, VLE) appear on both pages; LSP only in NXP
+///   documents. spe reports true when efpu2 is on (DRD-CLANG-PPC-CPP-003).
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang implementation detail.
+///   Review: Independent review not performed.
 bool PPCTargetInfo::hasFeature(StringRef Feature) const {
   return llvm::StringSwitch<bool>(Feature)
       .Case("powerpc", true)
