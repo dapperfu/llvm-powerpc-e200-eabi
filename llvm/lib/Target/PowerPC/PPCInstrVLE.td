@@ -1431,6 +1431,12 @@ def E_CMPHL : XForm_16_ext<31, 46, (outs crrc:$BF), (ins gprc:$RA, gprc:$RB),
 
 let hasSideEffects = 0 in {
 // e_rlwimi, e_rlwinm (VLEPEM ch. 3; Table B-3: 74000000, 74000001).
+// e_rlwimi is the M form 0x74000000 with SH, MB and ME in bits 16:30. Bit 31 is
+// 0 for e_rlwimi and 1 for e_rlwinm.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_RLWIMI : VLEForm_M<0, (outs gprc:$RA),
                          (ins gprc:$RAi, gprc:$RS, u5imm:$SH, u5imm:$MB,
                               u5imm:$ME),
