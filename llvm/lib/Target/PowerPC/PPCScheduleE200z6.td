@@ -358,6 +358,12 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004
   InstrItinData<IIC_SprRFI,        [InstrStage<4, [E200Z6_BU]>],
                                  [4]>,
+  // se_sc and e_sc: latency 4, the sc value of Table 7-7.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Table 7-1, page 7-23; Table 7-7, page 7-35
+  // Engineering Note: The VLE addendum gives no timing, so the Book E value
+  // is assumed.
+  // FIXME: The Book E sc uses IIC_BrB, not this class.
   InstrItinData<IIC_SprSC,         [InstrStage<4, [E200Z6_BU]>],
                                  [4]>,
   // Table 7-6: scalar embedded floating point latency 3, throughput 1.
