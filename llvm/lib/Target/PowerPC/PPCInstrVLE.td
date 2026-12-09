@@ -1687,6 +1687,12 @@ def E_AND2I_rec : VLEForm_I16L<0x19, (outs gprc:$RT),
                                (ins gprc:$RTi, vleu16imm16a:$IMM),
                                "e_and2i. $RT, $IMM", IIC_IntGeneral>,
                   RegConstraint<"$RTi = $RT">;
+// e_or2is is the I16L form 0x7000D000 with XO 0x1A in bits 16:20 and RD in bits
+// 6:10. UI bits 0:4 go in 11:15 and bits 5:15 in 21:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_OR2IS : VLEForm_I16L<0x1A, (outs gprc:$RT),
                            (ins gprc:$RTi, vleu16imm16a:$IMM),
                            "e_or2is $RT, $IMM", IIC_IntSimple>,
