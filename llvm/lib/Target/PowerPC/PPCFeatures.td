@@ -303,11 +303,11 @@ def FeatureMPU       : SubtargetFeature<"mpu", "HasMPU", "true",
                          "Enable the e200 core MPU instructions mpure, mpuwe "
                          "and mpusync",
                          [FeatureBookE]>;
-// The Decorated Storage category: loads and stores that send a decoration
-// (rA) with the address (rB) to the device, and the notify dsn (Power ISA
-// 2.07B Book II ch. 8; EREF 2.0 4.6.1.2.9). The MPC57xx e200z4 cores issue
-// them to the Decorated Storage Memory Controller (MPC5744P RM, Rev. 6,
-// ch. 34).
+// The Decorated Storage category: loads and stores that send a decoration in File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// rA with the address in rB to the memory controller, and the notify dsn. No File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// e200 core reference manual and not AN4802 describes it. The e200z4251n3, File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// e200z4201n3 and e200z7260n3 get it through FeatureDecoratedCacheBypass. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
 // Implements: SRS005
 def FeatureDecoratedStorage : SubtargetFeature<"decorated-storage",
                          "HasDecoratedStorage", "true",
