@@ -681,8 +681,12 @@ def EVABS          : EVXForm_2<520, (outs sperc:$RT), (ins sperc:$RA),
                                "evabs $RT, $RA", IIC_VecGeneral,
                                []>;
 
-// evaddiw rD,rB,UIMM has UIMM in bits 11-15 and rB in bits 16-20 (SPEPEM
-// Table B-1).
+// evaddiw is primary opcode 4 with extended opcode 0x202 in bits 21-31. UIMM is
+// in bits 11-15 and rB in bits 16-20. e200z759n3CRM Table 6-8 gives the same
+// encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 7.7.1, Table 7-11, page 7-207
+// Reference Revision: Rev. 0, 10/2009
 def EVADDIW        : EVXForm_1<514, (outs sperc:$RT), (ins u5imm:$RA, sperc:$RB),
                                "evaddiw $RT, $RB, $RA", IIC_VecGeneral, []>;
 let Uses = [SPEACC], Defs = [SPEACC] in
