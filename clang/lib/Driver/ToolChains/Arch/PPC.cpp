@@ -371,6 +371,48 @@ ppc::FloatABI ppc::getPPCFloatABI(const Driver &D, const llvm::Triple &Triple,
   return ABI;
 }
 
+/// Double Reference: hasPPCAbiArg.
+/// Returns true when the last -mabi= option equals Value.
+///
+/// Requirements:
+///   N/A - Driver option query. No reqs/ UID covers -mabi= matching.
+///
+/// References:
+///   NXP/Freescale:
+///     PPCEABI, PowerPC EABI 32-Bit Implementation, Version 1.0,
+///     01/10/95 (Freescale Semiconductor; IBM co-contact).
+///     e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf
+///     Foreword, PDF p. 4, printed p. iii.
+///     Closest section: the EABI defines conventions for
+///     interoperability of conforming software. The page does not
+///     define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/PowerPC%20Embedded%20Application%20Binary%20Interface%2032-Bit%20Implementation%20%5BPPCEABI%5D.pdf#page=4
+///   STMicroelectronics:
+///     RM0004, DocID13694 Rev 2, May 2015.
+///     e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf
+///     Section 3.1 Register model overview, PDF p. 46, printed p. 46.
+///     Closest section: GPR and FPR register files that an ABI
+///     assigns. The page does not define this unit.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer's%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=46
+///
+/// Applicability:
+///   Clang driver on the host, all PowerPC triples. No e200 core
+///   is selected.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   N/A
+///   Option string comparison; neither manufacturer defines it.
+///
+/// Verification:
+///   This commit ran the comment-only check and did not run llvm-lit.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Configuration management of a Clang driver unit.
+///   Review: Independent review not performed.
 bool ppc::hasPPCAbiArg(const ArgList &Args, const char *Value) {
   Arg *A = Args.getLastArg(options::OPT_mabi_EQ);
   return A && (A->getValue() == StringRef(Value));
