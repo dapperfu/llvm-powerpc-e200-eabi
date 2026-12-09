@@ -10,7 +10,7 @@ SE_RFI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	187	se_rfi	VLE		not yet read
 SE_RFCI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	193	se_rfci	VLE		not yet read
 SE_RFDI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	199	se_rfdi	VLE		not yet read
 SE_RFMCI	llvm/lib/Target/PowerPC/PPCInstrVLE.td	205	se_rfmci	VLE		not yet read
-SE_BLR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	218	se_blr	VLE		not yet read
+SE_BLR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	330	se_blr	VLE	implemented and verified	VLEPEM Table B-3 PDF p. 141 matches the C-form word. Privilege column not compared.
 SE_BCTR	llvm/lib/Target/PowerPC/PPCInstrVLE.td	225	se_bctr	VLE		not yet read
 SE_BLRL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	234	se_blrl	VLE		not yet read
 SE_BCTRL	llvm/lib/Target/PowerPC/PPCInstrVLE.td	241	se_bctrl	VLE		not yet read

@@ -295,6 +295,38 @@ let isBranch = 1, isIndirectBranch = 1, isTerminator = 1, isBarrier = 1,
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let isReturn = 1, Uses = [LR, RM] in
+// SE_BLR is the 16-bit VLE C-form instruction se_blr.
+// VLEPEM Table B-3 lists C 0004 as se_blr.
+// The definition places that word in bits 0 through 15. The LK variants are not this row.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table B-3
+//     PDF p. 141
+//     C 0004 se_blr Branch To Link Register
+//
+// Applicability:
+//   VLE 16-bit C form. Core availability is not restated on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-3 on PDF p. 141 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_BLR : VLEForm_C<0x0004, "se_blr", IIC_BrB>;
 // se_bctr is the 16-bit C-form word 0x0006.
 // Reference Part Number: e200z3coreRM
