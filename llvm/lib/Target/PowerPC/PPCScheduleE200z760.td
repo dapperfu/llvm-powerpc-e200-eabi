@@ -137,6 +137,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 2, 06/2012 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntMulLI,      [InstrStage<1, [E200Z760_EU1]>],
                                  [3, 1, 1]>,
+  // 64-bit multiply class. It copies the word multiply row. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Part Number: e200z760RM File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Reference Location: Section 4.7, Table 4-3, page 4-20 File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // Engineering Note: Table 4-4 lists no 64-bit multiply, so this entry File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
+  // should not be reached on this core. File: e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf PDF p. 153
   InstrItinData<IIC_IntMulHD,      [InstrStage<1, [E200Z760_EU1]>],
                                  [3, 1, 1]>,
   // Section 4.2.1 and table 4-3: integer divide 4-15, blocking. The high
