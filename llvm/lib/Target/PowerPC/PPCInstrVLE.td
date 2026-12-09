@@ -4965,6 +4965,38 @@ def E_AND2IS_rec : VLEForm_I16L<0x1D, (outs gprc:$RT),
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let isReMaterializable = 1, isAsCheapAsAMove = 1, isMoveImm = 1 in
+// E_LI is the 32-bit VLE instruction e_li.
+// VLEPEM lists opcode column 0x70000000 for e_li.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 117
+//     e_li 0x70000000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_LI : VLEForm_LI20<(outs gprc:$RT), (ins vles20imm:$LI20),
                         "e_li $RT, $LI20", IIC_IntSimple>;
 }
