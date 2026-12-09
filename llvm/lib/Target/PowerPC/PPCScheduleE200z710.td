@@ -6,22 +6,72 @@
 //
 //===----------------------------------------------------------------------===//
 //
-// Scheduling for the e200z710n3 of MPC5777M revision 2.0.
+// The PPCE200Z710Model header says this schedule is the
+// e200z710n3 of MPC5777M revision 2.0. MPC5777MRM section
+// 15.1 says the e200z710n3 is a single-issue 32-bit Power ISA
+// 2.06 VLE design, and Table 7-1 says Main Core_0 and Main
+// Core_1 use that core. Section 15.1 does not print device
+// revision 2.0, and the AN4802 revision cell 2.0 is not a
+// silicon mask.
 //
-// Reference:
-//   Document: MPC5777M Reference Manual
-//   Document ID: MPC5777MRM Rev. 4.3
-//   File: e200_references/chips/MPC5777M Reference Manual Rev 4.3
-//         [MPC5777MRM].pdf
-//   Chapter: 15 (Core description — e200z710n3)
-//   Section: 15.1 (single-issue), 15.4 Table 15-3 (class cycle counts),
-//            Table 15-6 (EFPU scalar timing)
-//   Document: Qorivva MPC57xx e200zx Core Differences
-//   Document ID: AN4802 Rev. 0
-//   File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-//   Table: Table 3 — e200z710n3 Single Issue (must not use e200z720 dual-issue)
+// Requirements:
+//   SRS233: The software shall schedule for a single-issue
+//   pipeline and shall not apply the dual-issue characteristics
+//   of the preproduction e200z720n3.
 //
-// Implements: SRS233
+// References:
+//   NXP:
+//     chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf
+//     Document: MPC5777MRM
+//     Revision: Rev. 4.3 on the set cover. The cited pages
+//     say Rev. 4, 04/2015.
+//     Date: 01/2017 on the set cover
+//     Section: 7.2 Table 7-1
+//     Page: 195
+//     PDF Page: 251
+//     Main Core_0 and Main Core_1 use an e200z710n3 core.
+//     The page does not print device revision 2.0. The cited
+//     page names NXP as the publisher.
+//     Section: 15.1 Overview of the e200z710n3 core
+//     Page: 551
+//     PDF Page: 607
+//     The e200z710n3 is a single-issue 32-bit Power ISA 2.06
+//     VLE design with 32-bit GPRs. The page does not print
+//     device revision 2.0 or a silicon revision.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: Table 3
+//     Page: 4
+//     PDF Page: 4
+//     The MPC5777M revision 2.0 Core 0/1 row lists e200z710n3
+//     and Single. The revision cell is not a silicon mask.
+//     The page names Freescale as the publisher. This is a
+//     core note beside MPC5777MRM.
+//
+// Applicability:
+//   Chip: MPC5777M
+//   Silicon: unavailable
+//   Core: e200z710n3
+//   Restrictions: The model lines are unchanged. Section 15.1
+//   does not state device revision 2.0.
+//
+// Errata:
+//   UNAVAILABLE. No MPC5777M mask-set errata file was opened
+//   for this comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The model lines are unchanged. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 //
 //===----------------------------------------------------------------------===//
 
