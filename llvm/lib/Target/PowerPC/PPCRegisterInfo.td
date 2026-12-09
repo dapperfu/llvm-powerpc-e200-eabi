@@ -4955,6 +4955,7 @@ def ptr_rc_nor0 : RegisterOperand<ptr_rc_nor0_by_hwmode> {
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM matcher for an index register. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
