@@ -109,6 +109,11 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
   InstrItinData<IIC_BrMCR,         [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
+  // mcrxr, mtcrf, and mtocrf: latency 1, the mtcr value of Table 7-1. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // Reference Part Number: e200z6RM File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // Reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-34 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // Reference Revision: Rev. 0, 6/2004 File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
+  // FIXME: Table 7-7 gives mtcrf latency 2, so the two tables disagree. File: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf PDF p. 251, 262
   InstrItinData<IIC_BrMCRX,        [InstrStage<1, [E200Z6_EU]>],
                                  [1, 1, 1]>,
   // Table 7-1: integer multiply latency 3, throughput 1.
