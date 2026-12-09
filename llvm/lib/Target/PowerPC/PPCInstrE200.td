@@ -512,6 +512,37 @@ def STBDCBX : XForm_8<31, 642, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // FIXME: Authoritative core reference required.
 def STHDCBX : XForm_8<31, 674, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                       "sthdcbx $RST, $RA, $RB", IIC_LdStStore, []>;
+// STWDCBX is the instruction stwdcbx.
+// PDF p. 244 lists stwdx and does not list stwdcbx. A search of this manual found no stwdcbx.
+// The definition text is unchanged.
+//
+// Requirements:
+//   SRS023
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+//     EREF 2.0, Rev. 0, 09/2011
+//     Opcode or feature table
+//     PDF p. 244
+//     stwdcbx
+//
+// Applicability:
+//   e200 core-specific instruction stwdcbx.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SOURCE_MISSING
+//
+// Verification:
+//   The cited page was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // stwdcbx is stwdx with instruction bit 30 clear (31/706). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.
