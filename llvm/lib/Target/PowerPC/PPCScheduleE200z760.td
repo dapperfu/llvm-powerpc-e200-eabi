@@ -501,6 +501,10 @@ def PPCE200Z760Model : SchedMachineModel {
   // Reference Location: Section 4.7, Table 4-3, page 4-20
   // Reference Revision: Rev. 2, 06/2012
   let MispredictPenalty = 6; // Table 4-3 worst-case branch. The common path is 1.
+  // Marked incomplete: several classes have no printed timing.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Tables 4-3 and 4-4
+  // Engineering Note: Cache block, mfocrf and 64-bit classes are placeholders.
   let CompleteModel = 0;
   let Itineraries = PPCE200Z760Itineraries;
 }
