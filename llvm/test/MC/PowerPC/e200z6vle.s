@@ -82,7 +82,48 @@
 #   Review: AI-assisted reference check only. Independent human
 #   review is outstanding.
 # Book E is the default instruction
-# set. Erratum e779 (MPC55660CE) adds the eight EB689 multiply-adds. SPE2
+# set. Erratum e779 (MPC55660CE) adds the eight EB689 multiply-adds.
+# Erratum e779 lists eight SPE instructions. The page does not
+# print EB689. The checks stay as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Freescale Semiconductor, Inc.:
+#     chips/MPC5566 Rev 0 Chip Errata [MPC5566_REV0].pdf
+#     Document: MPC55660CE, Mask Set Errata for Mask REV0
+#     Revision: Rev. 30 APR 2013
+#     Date: 30 APR 2013
+#     Section: e779, e200z6: New SPE Instructions Added
+#     Page: 22
+#     PDF Page: 22
+#     e200z6 cores that support VLE also have additional
+#     instructions. The page lists eight SPE instructions.
+#
+# Applicability:
+#   Chip: MPC5566
+#   Silicon: mask REV0, as printed on the cover
+#   Core: e200z6 cores that support VLE
+#   Restrictions: The checks stay as written.
+#
+# Errata:
+#   e779 was opened. It is typed Information. No other mask-set
+#   file was opened.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The checks were not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
+# SPE2
 # is absent (MPC5566RM 3.3.6). The Rev. 0 e200z6 model has no multiply-add.
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z6vle -show-encoding %s \
