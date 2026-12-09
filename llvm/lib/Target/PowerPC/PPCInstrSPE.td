@@ -9157,6 +9157,38 @@ def EVSTDDX        : EVXForm_1<800, (outs), (ins sperc:$RT, (memrr $RA, $RB):$ds
 // Reference Revision: Rev. 0, 10/2009
 def EVSTDH         : EVXForm_D<805, (outs), (ins sperc:$RT, (spe8dis $D, $RA):$dst),
                                "evstdh $RT, $dst", IIC_LdStStore, []>;
+// EVSTDHX is the SPE instruction evstdhx.
+// SPEPEM Table B-1 lists extended opcode 804 for evstdhx.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 326
+//     evstdhx extended opcode 804
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evstdhx.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 326 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evstdhx is primary opcode 4 with extended opcode 0x324 in bits 21-31.
 // e200z759n3CRM Table 6-9 gives the same encoding.
 // Reference Part Number: e200z4RM
