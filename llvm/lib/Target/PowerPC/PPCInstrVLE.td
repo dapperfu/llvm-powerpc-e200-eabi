@@ -197,6 +197,11 @@ def SE_RFCI : VLEForm_C<0x0009, "se_rfci", IIC_SprRFI>;
 // Reference Revision: Rev. 2, 06/2008 File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
 // FIXME: Authoritative core reference required. File: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf PDF p. 185
 def SE_RFDI : VLEForm_C<0x000A, "se_rfdi", IIC_SprRFI>;
+// se_rfmci returns from a machine check interrupt: MSR gets MCSRR1 and the PC File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 44
+// gets MCSRR0. It is the C-form word 0x000B. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 44
+// Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 44
+// Reference Location: Section 3.12, page 3-11 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 44
+// Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 44
 def SE_RFMCI : VLEForm_C<0x000B, "se_rfmci", IIC_SprRFI>;
 }
 
