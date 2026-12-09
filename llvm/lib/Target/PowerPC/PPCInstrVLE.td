@@ -1454,6 +1454,11 @@ def E_RLWINM : VLEForm_M<1, (outs gprc:$RA),
 
 // e_slwi[.], e_rlw[.], e_rlwi[.], e_srwi[.] (VLEPEM ch. 3; Table B-3:
 // 7C000070, 7C000230, 7C000270, 7C000470).
+// e_slwi is the X form 0x7C000070: primary opcode 31, extended opcode 56.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-53 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_SLWI : XForm_10<31, 56, (outs gprc:$RA), (ins gprc:$RST, u5imm:$RB),
                       "e_slwi $RA, $RST, $RB", IIC_IntShift, []>;
 def E_RLW : XForm_6<31, 280, (outs gprc:$RA), (ins gprc:$RST, gprc:$RB),
