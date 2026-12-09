@@ -534,6 +534,10 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
 
 // Implements: SRS011
 def PPCE200Z4Model : SchedMachineModel {
+  // Two instructions can issue per cycle.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
   let IssueWidth = 2;        // Dual issue (15.3).
   let LoadLatency = 2;       // Table 15-3. Overridden by OperandCycles when
                              // the itineraries are queried.
