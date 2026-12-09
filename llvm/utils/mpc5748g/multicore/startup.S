@@ -583,6 +583,46 @@ shared_fill:
 	e_lwz 5, 4(3)
 	e_srwi 6, 5, 16
 	e_slwi 6, 6, 16
+	/* 0x5AF0 is the MC_ME_MCTL key. Section 38.3.2 prints
+	 * KEY 0x5AF0. The immediate was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.2 Mode Control Register (MC_ME_MCTL)
+	 *     Page: 1096
+	 *     PDF Page: 1096
+	 *     KEY is 0101101011110000 (0x5AF0).
+	 *
+	 * Applicability:
+	 *   Chip: MPC5748G
+	 *   Silicon: unavailable
+	 *   Core: The register does not name a core.
+	 *   Restrictions: The immediate stays 0x5AF0.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_VERIFIED
+	 *
+	 * Verification:
+	 *   The immediate was not changed. This commit did not
+	 *   run a test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	e_or2i 6, 0x5AF0
 	e_stw 6, 4(3)
 	e_srwi 6, 5, 16
