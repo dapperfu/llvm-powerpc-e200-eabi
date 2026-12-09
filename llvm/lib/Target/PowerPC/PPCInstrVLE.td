@@ -4744,6 +4744,38 @@ def E_CMPHL16I : VLEForm_I16A<0x17, (outs),
                               "e_cmphl16i $RA, $IMM", IIC_IntCompare>;
 }
 
+// E_OR2I is the 32-bit VLE instruction e_or2i.
+// VLEPEM lists opcode column 0x7000C000 for e_or2i.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_or2i 0x7000C000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_or2i, e_and2i., e_or2is, e_lis, e_and2is. (VLEPEM ch. 3; Table B-3:
 // 7000C000-7000E800).
 // e_or2i is the I16L form 0x7000C000 with XO 0x18 in bits 16:20 and RD in bits
