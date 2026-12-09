@@ -6,15 +6,78 @@
 //
 //===----------------------------------------------------------------------===//
 //
-// EDUCATED GUESS (not cycle-accurate; CompleteModel = 0):
-//   Document: Qorivva MPC57xx e200zx Core Differences
-//   Document ID: AN4802 Rev. 0
-//   File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-//   Table: Table 3 (e200zx cores instruction differences)
-//   Behavior: MPC5748G / MPC5746C Core 2 e200z210n3 is Single Issue.
-//   No per-instruction latency table for this exact core is in
-//   e200_references/. IssueWidth = 1 is taken from that Single Issue cell
-//   only. Latencies are not invented.
+// The PPCE200Z210Model header says the MPC5748G and the
+// MPC5746C use an e200z210n3 that is single issue.
+// MPC5748GRM section 58.1 and MPC5746CRM section 61.1
+// each say this device uses one e200z210n3 core and that the
+// z210n3 core is single issue. AN4802 Table 3 prints Core 2
+// for the MPC5748G revision 1.0 row, and the chip pages do
+// not number that core.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+//     Document: MPC5748GRM
+//     Revision: Rev. 7.1
+//     Date: 01/2019
+//     Section: 58.1 Overview of the e200z210n3 and
+//     e200z4204n3 cores
+//     Page: 2867
+//     PDF Page: 2867
+//     This device uses one e200z210n3 core. The z210n3 core
+//     is single issue. The page does not number it Core 2
+//     and does not name a silicon revision. The cited page
+//     names NXP as the publisher.
+//     chips/MPC5746C Reference Manual [MPC5746CRM].pdf
+//     Document: MPC5746CRM
+//     Revision: Rev. 6.1
+//     Date: 01/2019
+//     Section: 61.1 Overview of the e200z210n3 and
+//     e200z4204n3 cores
+//     Page: 2411
+//     PDF Page: 2411
+//     This device uses one e200z210n3 core. The z210n3 core
+//     is single issue. The page does not number it Core 2
+//     and does not name a silicon revision. The cited page
+//     names NXP as the publisher.
+//     cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     Document: AN4802
+//     Revision: Rev 0
+//     Date: 10/2013
+//     Section: Table 3
+//     Page: 3
+//     PDF Page: 3
+//     The MPC5748G revision 1.0 Core 2 row lists e200z210n3
+//     and Single. Revision 1.0 is not a silicon mask. The
+//     page does not print an MPC5746C row for this core. The
+//     page names Freescale as the publisher. This is a core
+//     note beside the chip manuals.
+//
+// Applicability:
+//   Chip: MPC5748G and MPC5746C
+//   Silicon: unavailable
+//   Core: e200z210n3
+//   Restrictions: The model lines are unchanged.
+//
+// Errata:
+//   UNAVAILABLE. No mask-set errata file was opened for this
+//   comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The model lines are unchanged. This commit did not run a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 //
 //===----------------------------------------------------------------------===//
 
