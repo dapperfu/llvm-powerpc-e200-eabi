@@ -2980,6 +2980,7 @@ def F8RC : PPCRegisterClass<[f64], 64, (add (sequence "F%u", 0, 13),
 // Applicability: File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
 //   Classic 32-bit floating-point view of the FPR file. Not e200 embedded single precision. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
 // File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
 //   NOT_ASSESSED File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
 // File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
