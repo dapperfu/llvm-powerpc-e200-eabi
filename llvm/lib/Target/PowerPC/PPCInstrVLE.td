@@ -190,11 +190,38 @@ let hasSideEffects = 1 in {
 //   Evidence: Encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_ILLEGAL : VLEForm_C<0x0000, "se_illegal", IIC_BrB>;
-// se_isync is the 16-bit C-form word 0x0001.
-// Reference Part Number: e200z3coreRM
-// Reference Location: Table 3-13, page 3-56 (e200z3 instruction list)
-// Reference Revision: Rev. 2, 06/2008
-// FIXME: Authoritative core reference required.
+// SE_ISYNC is the 16-bit VLE C-form instruction se_isync.
+// VLEPEM Table B-3 lists C 0001 as se_isync.
+// The definition places that word in bits 0 through 15. The LK variants are not this row.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Table B-3
+//     PDF p. 141
+//     C 0001 se_isync Instruction Synchronize
+//
+// Applicability:
+//   VLE 16-bit C form. Core availability is not restated on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-3 on PDF p. 141 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_ISYNC : VLEForm_C<0x0001, "se_isync", IIC_SprISYNC>;
 // se_sc is the 16-bit C-form word 0x0002.
 // Reference Part Number: e200z3coreRM
