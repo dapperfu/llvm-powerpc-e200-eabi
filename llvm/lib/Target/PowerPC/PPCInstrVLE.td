@@ -3935,6 +3935,38 @@ let hasSideEffects = 0 in {
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 def E_CMPI : VLEForm_SCI8_cmp<0b000, "e_cmpi $BF, $RA, $SCI8">;
+// E_CMPLI is the 32-bit VLE instruction e_cmpli.
+// VLEPEM lists opcode column 0x1880A800 for e_cmpli.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 117
+//     e_cmpli 0x1880A800
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 117 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_cmpli is the SCI8 form 0x1880A800 with 0b001 in bits 6:8 and BF32 in bits
 // 9:10, so it can set only CR0-CR3.
 // Reference Part Number: e200z3coreRM
