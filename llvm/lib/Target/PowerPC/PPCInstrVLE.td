@@ -1348,6 +1348,12 @@ let Defs = [CR0] in
 def E_ANDI_rec : VLEForm_SCI8<0x19, (outs gprc:$RA),
                               (ins gprc:$RST, vlesci8:$SCI8),
                               "e_andi. $RA, $RST, $SCI8", IIC_IntGeneral>;
+// e_ori is the SCI8 form 0x1800D000: XO is bits 16:19, Rc is bit 20, and F, SCL
+// and UI8 are bits 21:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_ORI : VLEForm_SCI8<0x1A, (outs gprc:$RA), (ins gprc:$RST, vlesci8:$SCI8),
                          "e_ori $RA, $RST, $SCI8", IIC_IntSimple>;
 let Defs = [CR0] in
