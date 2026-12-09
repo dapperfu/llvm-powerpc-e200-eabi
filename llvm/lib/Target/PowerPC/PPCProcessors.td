@@ -687,21 +687,39 @@ def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
 def : ProcessorModel<"e200z710n3", PPCE200Z710Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
-// The e200z7260n3 computation core of the S32R274 (Core_1 and Core_2) and of
-// the S32R372 (both computation cores). Not the e200z760: that core implements
-// Book E and VLE. This core's Book E support is No.
-// Reference:
-//   reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
-//   Document: S32R274 Reference Manual
-//   Revision: Rev. 4, 05/2018
-//   Chapter: 13, 15, 20
-//   Section: 15.1, 20.1
-//   Table: Table 13-1
-//   Behavior: VLE only, dual issue, 64-bit GPR file, SPE version 2.1, EFPU2.
-//             Chapter 20 is "signal processing engine, version 2.1" and uses
-//             the 64-bit GPRs. SPE and EFPU share SPEFSCR, including the
-//             high-half status bits. AN4802 Rev. 0 Table 3 records this core
-//             as 32x64, SPE2, vector floating point, Book E No.
+// AN4802 Table 3 lists the e200z7260n3 as Book E No, dual issue, 32x64, with SPE2 and vector floating point.
+// AN4802 is an application note. A core reference manual was not opened for this model.
+// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2.1, Table 3
+//     PDF p. 4
+//     Book E, issue width, register width, signal processing, and floating point
+//
+// Applicability:
+//   Core: e200z7260n3. A family name is not this model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   SRD-009 records the Book E column.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z7260n3", PPCE200Z7260Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureEFPU2, FeatureSPE2, FeatureGPR64File,
