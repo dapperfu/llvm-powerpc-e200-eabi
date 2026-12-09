@@ -262,6 +262,11 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // not modeled.
   InstrItinData<IIC_LdStLMW,       [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1]>,
+  // Cache block operation class. Latency 3 copies the load row.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 4.7, Tables 4-3 and 4-4, pages 4-20 to 4-24
+  // Engineering Note: Neither table lists cache block instructions.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_LdStDCBF,      [InstrStage<1, [E200Z760_LSU]>],
                                  [3, 1, 1]>,
   InstrItinData<IIC_LdStDCBI,      [InstrStage<1, [E200Z760_LSU]>],
