@@ -1153,6 +1153,12 @@ def E_STH : DForm_1<23, (outs), (ins gprc:$RST, (memri $D, $RA):$addr),
 // Table B-3: 18000000-18000600). rA = 0 or rA = rD are invalid forms
 // (VLEPEM 2.4.1).
 let mayLoad = 1 in {
+// e_lbzu is the D8 form 0x18010000 with XO 0x00 in bits 16:23 and D8 in bits
+// 24:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def E_LBZU : VLEForm_D8<0x00, (outs gprc:$RST, ptr_rc_nor0:$ea_result),
                         (ins (vlememd8 $D8, $RA):$addr), "e_lbzu $RST, $addr",
                         IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_result">;
