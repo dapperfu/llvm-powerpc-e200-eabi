@@ -580,6 +580,48 @@ shared_fill:
 	e_sth 4, 458(3)
 	e_lis 4, core2_entry@h
 	e_or2i 4, core2_entry@l
+	/* The immediate is 1. Section 38.3.95 prints RMC bit 31
+	 * as 1 when Z2 is reset on the next mode change. The
+	 * immediate was not changed.
+	 *
+	 * Requirements:
+	 *   MISSING - Derived device-specific requirement requires formal
+	 *   allocation.
+	 *
+	 * References:
+	 *   NXP:
+	 *     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+	 *     Document: MPC5748G Reference Manual
+	 *     Revision: Rev. 7.1
+	 *     Date: 01/2019
+	 *     Section: 38.3.95 CORE3 Address Register (MC_ME_CADDR3)
+	 *     Page: 1217
+	 *     PDF Page: 1217
+	 *     RMC bit 31 equal to 1 resets Z2 on the next mode
+	 *     change that runs the core. Equal to 0 does not.
+	 *
+	 * Applicability:
+	 *   Chip: MPC5748G
+	 *   Silicon: unavailable
+	 *   Core: The field description names Z2.
+	 *   Restrictions: The immediate stays 1.
+	 *
+	 * Errata:
+	 *   UNAVAILABLE. No mask-set errata file was opened.
+	 *
+	 * Reference Assessment:
+	 *   SINGLE_VERIFIED
+	 *
+	 * Verification:
+	 *   The immediate was not changed. This commit did not
+	 *   run a test.
+	 *
+	 * Functional Safety:
+	 *   Objective: ASIL-D / SIL 4 tool qualification support.
+	 *   Evidence: Device-to-core configuration traceability.
+	 *   Review: AI-assisted reference check only. Independent human
+	 *   review is outstanding.
+	 */
 	e_add16i 4, 4, 1
 	/* 492 is the CADDR3 offset. Section 38.3.95 prints base +
 	 * 1ECh. The displacement was not changed.
