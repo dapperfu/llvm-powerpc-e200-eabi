@@ -426,78 +426,39 @@ def : ProcessorModel<"e200z448n3", PPCE200Z448Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
                    FeatureDNH, FeatureVolatileContext, FeatureGPR64File]>;
-// The e200z4251n3 model is the Main Core_0 named in MPC5744PRM File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// section 14.1, and AN4802 Table 2 prints that same core for File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// MPC5744P revision 2. Section 14.2 says the core is variable-length File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// encoding only and that the base fixed-length PowerISA 2.06 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// instruction set is not directly supported. The model line still File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// enables Book E instructions, which this comment leaves unchanged. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// Requirements: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   SRS001, SRS004, SRS006, SRS008. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// References: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   NXP: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Document: MPC5744PRM File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Revision: Rev. 6, inside the Rev. 6.1, 10/2017 set File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Date: 06/2016 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Section: 14.1 Introduction and 14.2 Overview of e200z4251n3 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     and e200z424 cores File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Page: 355 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     PDF Page: 717 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Main Core_0 uses an e200z4251n3 core. Checker Core_0s is an File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     e200z424 core in lock step. The cores have 32-bit general File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     purpose registers and an EFPU2 APU. The base fixed-length File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     instruction set is not directly supported. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Section: 14.3 Features File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Page: 356 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     PDF Page: 718 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Lists the EFPU2 APU, a memory protection unit, and the File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     lightweight signal processing extension APU. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Document: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Revision: Rev 0 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Date: 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Section: Table 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Page: 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     PDF Page: 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     MPC5744P revision 2 Core 0 is e200z4251n3 and the lock-step File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     core is e200z424. Revision 1, marked by footnote 3, is File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     e200z4201n3. Original publisher: Freescale Semiconductor. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Page: 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     PDF Page: 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//     Footnote 3: this revision is not intended for production. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// Applicability: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   Chip: MPC5744P File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   Silicon: revision 2 in AN4802 Table 2. The cited RM pages do File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   not name a mask. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   Core: e200z4251n3 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   Restrictions: FeatureBookE remains on the model line. Tables File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   15-5 and 15-6, section 15.9, chapter 34, and Figure 15-1 were File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   not rechecked. The schedule model was not rechecked. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// Errata: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   UNAVAILABLE. No MPC5744P mask-set errata file is in File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   e200_references/chips/. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// Reference Assessment: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   IMPLEMENTATION_MISMATCH File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// Verification: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   clang/test/Driver/ppc-e200.c checks -mcpu=e200z4251n3. This File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   commit did not run that test. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// Functional Safety: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   Evidence: Device-to-core configuration traceability. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   Review: AI-assisted reference check only. Independent human File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-//   review is outstanding. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 718
-// Implements: SRS004
-// Implements: SRS006
-// Implements: SRS001
-// Implements: SRS008
+// AN4802 Table 3 lists the e200z4251n3 as Book E No, dual issue, 32x32, with LSP and scalar floating point.
+// AN4802 is an application note. A core reference manual was not opened for this model.
+// FeatureVLE implies Book E, and Table 3 prints Book E as No. That gap is SRD-009.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
+//     AN4802, Rev 0, 10/2013
+//     Section 2.1, Table 3
+//     PDF p. 4
+//     Book E, issue width, register width, signal processing, and floating point
+//
+// Applicability:
+//   Core: e200z4251n3. A family name is not this model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   SRD-009 records the Book E column.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Processor-model traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
