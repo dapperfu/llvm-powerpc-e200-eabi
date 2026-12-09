@@ -211,6 +211,10 @@ def PPCE200Z7260Itineraries : ProcessorItineraries<
 ]>;
 
 def PPCE200Z7260Model : SchedMachineModel {
+  // Dual issue.
+  // Reference Part Number: AN4802
+  // Reference Location: Section 2.1, Table 3, page 4
+  // Reference Revision: Rev 0, 10/2013
   let IssueWidth = 2;  // Table 13-1 and section 15.1.
   let LoadLatency = 3; // Table 13-1.
   let CompleteModel = 0;
