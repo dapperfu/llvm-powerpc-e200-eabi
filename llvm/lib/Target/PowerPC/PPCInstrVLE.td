@@ -433,6 +433,11 @@ def SE_SLW : VLEForm_RR_tied<0x42, "se_slw $RX, $RY", IIC_IntGeneral>;
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 def SE_OR : VLEForm_RR_tied<0x44, "se_or $RX, $RY", IIC_IntSimple>;
+// se_andc is the RR form 0x4500 with RY in bits 8:11 and RX in bits 12:15.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-55 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 def SE_ANDC : VLEForm_RR_tied<0x45, "se_andc $RX, $RY", IIC_IntGeneral>;
 def SE_AND : VLEForm_RR_tied<0x46, "se_and $RX, $RY", IIC_IntGeneral>;
 let Defs = [CR0] in
