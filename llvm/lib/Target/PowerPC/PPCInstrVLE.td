@@ -6696,6 +6696,33 @@ def E_CLRRWI : VLEAsmPseudo<"e_clrrwi $rA, $rS, $n",
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def E_EXTLWI : VLEAsmPseudo<"e_extlwi $rA, $rS, $n, $b",
                             (ins gprc:$rA, gprc:$rS, u5imm:$n, u5imm:$b)>;
+// E_EXTRWI is an assembler pseudo.
+// The assembler parser expands it before emitting a real instruction.
+// The simplified-mnemonic table named in the nearby comment was not opened for this definition.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Assembler syntax. The emitted opcode is the instruction it expands to.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The definition was read. The cited simplified-mnemonic page was not opened. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def E_EXTRWI : VLEAsmPseudo<"e_extrwi $rA, $rS, $n, $b",
                             (ins gprc:$rA, gprc:$rS, u5imm:$n, u5imm:$b)>;
 def E_INSLWI : VLEAsmPseudo<"e_inslwi $rA, $rS, $n, $b",
