@@ -382,6 +382,13 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 155
   InstrItinData<IIC_SprMFTB,       [InstrStage<1, [E200Z4_EU0, E200Z4_EU1]>],
                                  [1, 1]>,
+  // mtspr: 1 cycle for internal SPRs; debug SPRs take 4. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
+  // Reference Part Number: e200z4RM File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
+  // Reference Location: Section 4.9, Table 4-4, page 4-24 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
+  // Reference Revision: Rev. 0, 10/2009 File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
+  // Engineering Note: The model uses the internal-SPR time for every mtspr. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
+  // Table 4-4 covers the e200z446n3; the e200z4251n3 is assumed to match. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
+  // FIXME: Authoritative core reference required. File: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 158
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z4_EU0, E200Z4_EU1]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMFPMR,      [InstrStage<4, [E200Z4_EU0, E200Z4_EU1]>],
