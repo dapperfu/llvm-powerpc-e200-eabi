@@ -1,5 +1,46 @@
 ; S32R274 cores. Both are VLE. Single precision is scalar EFPU2 in the GPRs.
-; Double precision is a library call. The computation core is e200z7260n3.
+; Double precision is a library call.
+; The named S32R274 manual does not open, and the collection copy
+; does not open. These sentences stay as written.
+;
+; Requirements:
+;   MISSING - Derived device-specific requirement requires formal
+;   allocation.
+;
+; References:
+;   Manufacturer unavailable. The named manual was not opened.
+;     reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf
+;     Document: S32R274 Reference Manual
+;     Revision: Rev. 4, as written below
+;     Date: unavailable
+;     Section: unavailable
+;     Page: unavailable
+;     PDF Page: unavailable
+;     pdfinfo reports a missing trailer. The collection file
+;     chips/S32R274 Series Reference Manual Rev 4 (truncated
+;     download) [S32R274RM].pdf fails the same way.
+;
+; Applicability:
+;   Chip: S32R274
+;   Silicon: unavailable
+;   Core: unavailable from the unopened manual
+;   Restrictions: These sentences stay as written.
+;
+; Errata:
+;   UNAVAILABLE. No mask-set errata file was opened.
+;
+; Reference Assessment:
+;   SOURCE_MISSING
+;
+; Verification:
+;   These sentences were not changed. This commit did not run a test.
+;
+; Functional Safety:
+;   Objective: ASIL-D / SIL 4 tool qualification support.
+;   Evidence: Device-to-core configuration traceability.
+;   Review: AI-assisted reference check only. Independent human
+;   review is outstanding.
+; The computation core is e200z7260n3.
 ; The named S32R274 manual does not open, and the collection copy
 ; does not open. The core name stays as written.
 ;
