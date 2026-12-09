@@ -495,6 +495,47 @@ unsigned PPCTTIImpl::getCacheLineSize() const {
 
   // The e200 caches have 32-byte lines (MPC5744P RM, Rev. 6, 15.7.4 and
   // 15.7.5, L1CFG0[DCBSIZE] and L1CFG1[ICBSIZE]; e200z4 RM, L1CFG0).
+  // L1CFG0[DCBSIZE] prints a 32-byte data-cache block, and
+  // L1CFG1[ICBSIZE] prints a 32-byte instruction-cache block.
+  // The return stays 32. The e200z4 half of this note was not opened.
+  //
+  // Requirements:
+  //   MISSING - Derived device-specific requirement requires formal
+  //   allocation.
+  //
+  // References:
+  //   NXP:
+  //     reference/chips/MPC5744P/MPC5744PRM-6.1.pdf
+  //     Document: MPC5744P Reference Manual
+  //     Revision: Rev. 6
+  //     Date: 06/2016
+  //     Section: 15.7.4 L1CFG0 and 15.7.5 L1CFG1
+  //     Page: 393 and 394
+  //     PDF Page: 755 and 756
+  //     DCBSIZE value 00 is a 32-byte data-cache block. ICBSIZE
+  //     value 00 is a 32-byte instruction-cache block. The date
+  //     was read on PDF page 733 of this file.
+  //
+  // Applicability:
+  //   Chip: MPC5744P
+  //   Silicon: unavailable
+  //   Core: the core described in chapter 15 of this manual
+  //   Restrictions: The return value stays 32.
+  //
+  // Errata:
+  //   UNAVAILABLE. No mask-set errata file was opened.
+  //
+  // Reference Assessment:
+  //   SINGLE_PARTIAL
+  //
+  // Verification:
+  //   The return value was not changed. This commit did not run a test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   if (Directive == PPC::DIR_E200)
     return 32;
 
