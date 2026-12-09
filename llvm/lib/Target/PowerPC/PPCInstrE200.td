@@ -52,6 +52,9 @@ let Predicates = [IsBookE] in {
 // FIXME: Authoritative core reference required.
 def MFTMR : XFXForm_1<31, 366, (outs gprc:$RST), (ins i32imm:$SPR),
                       "mftmr $RST, $SPR", IIC_SprMFSPR>;
+// mttmr copies rS into a thread management register. The 10-bit TMR number
+// is split into swapped 5-bit halves like an SPR number (31/494).
+// FIXME: Authoritative core reference required.
 def MTTMR : XFXForm_1<31, 494, (outs), (ins i32imm:$SPR, gprc:$RST),
                       "mttmr $SPR, $RST", IIC_SprMTSPR>;
 }
