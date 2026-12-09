@@ -1573,6 +1573,60 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
        "CPU 'e200z709' is the MPC5777M revision 2.0 lockstep checker and is "
        "not an independently programmable compiler target",
        "use -mcpu=e200z710n3 for the application cores"},
+      // The name e200z719 is rejected as the preproduction lock-step File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // checker. AN4802 Table 2 says MPC5777M revision 1, which footnote File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // 3 says is not intended for production, has lock-step Core 0 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // (e200z719). Table 3 prints that device revision as 1.0 for the File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // e200z720n3 cores and does not repeat this checker name. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // Requirements: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   SRS238 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // References: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   NXP: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     Document: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     Revision: Rev 0 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     Date: 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     Section: 1.1 MPC57xx core instantiations, Table 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     Page: 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     PDF Page: 2 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     MPC5777M revision 1, marked with footnote 3, lists the File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     lock-step core as Core 0 (e200z719). Footnote 3 says this File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     revision is not intended for production. Section 1.1 says File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     the lock-step core cannot be used as an independent core. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     Original publisher: Freescale Semiconductor. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     Section: 2 Differences between MPC57xx e200zx cores, Table 3 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     Page: 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     PDF Page: 4 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     MPC5777M 1.0 Core 0/1 is e200z720n3. That table does not File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //     print e200z719. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // Applicability: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   Chip: MPC5777M File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   Silicon: revision 1 / 1.0. Footnote 3 says it is not intended File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   for production. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   Core: e200z719 lock-step checker for Core 0 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   Restrictions: This row does not make e200z719 a compiler File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   target. Table 3 does not print this name. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // Errata: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   UNAVAILABLE. No MPC5777M mask-set errata file is in File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   e200_references/chips/. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // Reference Assessment: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   SINGLE_VERIFIED File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // Verification: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   clang/test/Driver/ppc-e200-ambiguous.c checks this name. This File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   commit did not run that test. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // Functional Safety: File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   Evidence: Device-to-core configuration traceability. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   Review: AI-assisted reference check only. Independent human File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      //   review is outstanding. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // Implements: SRS238 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
       {"e200z719",
        "CPU 'e200z719' is the preproduction MPC5777M revision 1.0 lockstep "
        "checker and is out of scope",
