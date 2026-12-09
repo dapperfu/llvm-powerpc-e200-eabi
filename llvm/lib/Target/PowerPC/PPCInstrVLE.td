@@ -2082,6 +2082,38 @@ def SE_SLWI : VLEForm_IM5_tied<0x36, "se_slwi $RX, $UI5", IIC_IntSimple>;
 // Reference Revision: Rev. 2, 06/2008
 // FIXME: Authoritative core reference required.
 let isReMaterializable = 1, isAsCheapAsAMove = 1, isMoveImm = 1 in
+// SE_LI is the VLE instruction se_li.
+// VLEPEM lists it as IM7 with opcode column 0x4800.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 134
+//     se_li 0x4800
+//
+// Applicability:
+//   VLE short form IM7. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 134 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_LI : VLEForm_IM7<0x09, (outs vlegprc:$RX), (ins u7imm:$UI7),
                         "se_li $RX, $UI7", IIC_IntSimple>;
 }
