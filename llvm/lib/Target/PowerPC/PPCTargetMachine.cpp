@@ -77,7 +77,7 @@ LLVMInitializePowerPCTarget() {
   initializePPCMIPeepholePass(PR);
   initializePPCLowerMASSVEntriesPass(PR);
   initializePPCGenScalarMASSEntriesPass(PR);
-  initializePPCExpandAtomicPseudoPass(PR);
+  initializePPCExpandAtomicPseudoLegacyPass(PR);
   initializePPCVLEBaseSelectPass(PR);
   initializePPCVLEConversionPass(PR);
   initializePPCVLEPreparePass(PR);
@@ -508,7 +508,7 @@ void PPCPassConfig::addPreEmitPass2() {
   // Schedule the expansion of AMOs at the last possible moment, avoiding the
   // possibility for other passes to break the requirements for forward
   // progress in the LL/SC block.
-  addPass(createPPCExpandAtomicPseudoPass());
+  addPass(createPPCExpandAtomicPseudoLegacyPass());
   // Rewrite Book E instructions as VLE ones once nothing else creates Book E
   // instructions; branch selection needs the final instructions and sizes.
   addPass(createPPCVLEConversionPass());
