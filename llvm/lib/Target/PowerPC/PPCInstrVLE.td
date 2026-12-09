@@ -3837,6 +3837,38 @@ let Defs = [CR0] in
 def E_ORI_rec : VLEForm_SCI8<0x1B, (outs gprc:$RA),
                              (ins gprc:$RST, vlesci8:$SCI8),
                              "e_ori. $RA, $RST, $SCI8", IIC_IntGeneral>;
+// E_XORI is the 32-bit VLE instruction e_xori.
+// VLEPEM lists opcode column 0x1800E000 for e_xori.
+// That column uses zeros in the operand fields. The definition uses the same opcode bits.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction set table
+//     PDF p. 118
+//     e_xori 0x1800E000
+//
+// Applicability:
+//   VLE 32-bit form. Core availability is not on this table row.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The opcode column on PDF p. 118 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // e_xori is the SCI8 form 0x1800E000: XO is bits 16:19, Rc is bit 20, and F,
 // SCL and UI8 are bits 21:31.
 // Reference Part Number: e200z3coreRM
