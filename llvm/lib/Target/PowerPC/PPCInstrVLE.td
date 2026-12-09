@@ -3512,6 +3512,38 @@ def SE_BC : VLEForm_BD8_bc<(outs),
                            "se_bc $BO16, $BI16, $BD8">;
 }
 let isCall = 1, hasSideEffects = 0, Defs = [LR], Uses = [RM] in
+// SE_BL is the VLE instruction se_bl.
+// PDF p. 44 shows bits 0 through 6 as 1110100 and bit 7 as LK. LK = 1 with BD8 = 0 is the word 0xE900.
+// The definition uses that encoding. Operand fields other than the record or link bit are not in this sentence.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+//     VLEPEM, Rev. 0, 07/2007
+//     Instruction diagram
+//     PDF p. 44
+//     se_bl
+//
+// Applicability:
+//   VLE instruction se_bl. Core availability is not on this page.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   The diagram on PDF p. 44 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def SE_BL : VLEForm_BD8_b<1, (outs), (ins vlebrtarget8:$BD8), "se_bl $BD8">;
 
 //===----------------------------------------------------------------------===//
