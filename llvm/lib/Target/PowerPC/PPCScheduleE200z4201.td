@@ -378,6 +378,13 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
   // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMFSPR,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [1, 1]>,
+  // mtspr: 1 cycle for internal SPRs; debug SPRs take 4.
+  // Reference Part Number: e200z4RM
+  // Reference Location: Section 4.9, Table 4-4, page 4-24
+  // Reference Revision: Rev. 0, 10/2009
+  // Engineering Note: The model uses the internal-SPR time for every mtspr.
+  // Table 4-4 covers the e200z446n3; the e200z4201n3 is assumed to match.
+  // FIXME: Authoritative core reference required.
   InstrItinData<IIC_SprMTSPR,      [InstrStage<1, [E200Z4201_EU0, E200Z4201_EU1]>],
                                  [1, 1]>,
   InstrItinData<IIC_SprMFPMR,      [InstrStage<4, [E200Z4201_EU0]>],
