@@ -5445,6 +5445,38 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def EVMHESMFANW    : EVXForm_1<1419, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evmhesmfanw $RT, $RA, $RB", IIC_VecComplex, []>;
+// EVMHESMI is the SPE instruction evmhesmi.
+// SPEPEM Table B-1 lists extended opcode 1033 for evmhesmi.
+// The definition uses that extended opcode. The bits were not changed.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   Freescale:
+//     e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+//     SPEPEM, Rev. 0, 01/2008
+//     Table B-1
+//     PDF p. 323
+//     evmhesmi extended opcode 1033
+//
+// Applicability:
+//   SPE or embedded floating-point instruction evmhesmi.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   SINGLE_VERIFIED
+//
+// Verification:
+//   Table B-1 on PDF p. 323 was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 // evmhesmi is primary opcode 4 with extended opcode 0x409 in bits 21-31.
 // e200z759n3CRM Table 6-10 gives the same encoding.
 // Reference Part Number: e200z4RM
