@@ -24,5 +24,12 @@ def PPCE200Z210Model : SchedMachineModel {
   // Reference Location: Section 2.1, Table 3, page 3 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
   // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
   let IssueWidth = 1;
+  // No authorized document gives instruction timing for the File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // e200z210n3, so this model has no latency data. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // Reference Part Number: AN4802 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // Reference Location: Section 2.1, Table 3, page 3 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // Engineering Note: e200z0 timing is not reused for this core. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
+  // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 3
   let CompleteModel = 0;
 }
