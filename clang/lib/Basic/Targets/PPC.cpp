@@ -511,7 +511,53 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   // It has no -mcpu for the MPC57xx e200z4 variants such as the e200z4251n3
   // and builds for them with -mcpu=e200z4, so they define __PPCE200Z4__.
   // The six-character prefix is the e200z1/e200z3/e200z4 family macro NXP GCC
-  // defines. The MPC5748G configurations are not those cores.
+  // defines. The MPC5748G names e200z4204n3 and e200z210n3 are
+  // excluded from that six-character family macro, and the comparison
+  // is unchanged. MPC5748GRM section 58.1 says this device uses two
+  // e200z4204n3 cores and one e200z210n3 core. Those names are longer
+  // than the e200z4 and e200z2 prefixes, and the page does not name a
+  // silicon revision.
+  //
+  // Requirements:
+  //   IRS055, IRS056.
+  //
+  // References:
+  //   NXP:
+  //     chips/MPC5748G Reference Manual [MPC5748GRM].pdf
+  //     Document: MPC5748GRM
+  //     Revision: Rev. 7.1
+  //     Date: 01/2019
+  //     Section: 58.1 Overview of the e200z210n3 and e200z4204n3 cores
+  //     Page: 2867
+  //     PDF Page: 2867
+  //     This device uses two e200z4204n3 cores and one e200z210n3
+  //     core. The page does not print the six-character family
+  //     prefixes as the core names, and it does not name a silicon
+  //     revision.
+  //
+  // Applicability:
+  //   Chip: MPC5748G
+  //   Silicon: unavailable
+  //   Core: e200z4204n3 and e200z210n3
+  //   Restrictions: The prefix comparison is unchanged.
+  //
+  // Errata:
+  //   UNAVAILABLE. No MPC5748G mask-set errata file was opened
+  //   for this comment.
+  //
+  // Reference Assessment:
+  //   SINGLE_VERIFIED
+  //
+  // Verification:
+  //   clang/test/Preprocessor/ppc-mpc5748g.c dumps macros for
+  //   -target-cpu e200z4204n3 and e200z210n3. This commit did not
+  //   run that test.
+  //
+  // Functional Safety:
+  //   Objective: ASIL-D / SIL 4 tool qualification support.
+  //   Evidence: Device-to-core configuration traceability.
+  //   Review: AI-assisted reference check only. Independent human
+  //   review is outstanding.
   // e200z760 and e200z759n3 both begin with the six characters e200z7. That
   // prefix is the family macro, not these cores (e200z760RM cover, PDF page
   // 1; e200z759n3CRM chapter 1, printed page 23, PDF page 21).
