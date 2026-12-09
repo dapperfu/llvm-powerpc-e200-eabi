@@ -244,6 +244,51 @@ static bool needsWideImm(const MachineInstr &MI, unsigned OpNo, unsigned Shift,
   return !isSCI8(static_cast<uint32_t>(Imm << Shift));
 }
 
+/// Loads a 16-bit signed constant into a new virtual register just before
+/// \p MI and returns that register. It emits Book E li (addi from zero);
+/// PPCVLEConversion later turns it into se_li or e_li.
+///
+/// Requirements:
+///   MISSING - No UID is allocated to this helper. SRS059 (constant
+///   materialisation) is the closest; the helper feeds addc, subfc and tw.
+///
+/// References:
+///   NXP/Freescale:
+///     instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
+///     Rev. 0, 07/2007
+///     Chapter 3 instruction pages, _lix, p. 3-42
+///     PDF p. 74, e_li rD,LI20 and se_li rX,UI7
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=74
+///
+///   STMicroelectronics:
+///     cores/e200z3 PowerPC Core Reference Manual [UM0434].pdf
+///     Rev 2, Nov 2013
+///     Section 8.7, p. 223
+///     PDF p. 222, Table 158 row e_li, e_lis, se_li ("The UISA defines li as
+///     a simplified mnemonic for addi")
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/cores/e200z3%20PowerPC%20Core%20Reference%20Manual%20%5BUM0434%5D.pdf#page=222
+///
+/// Applicability:
+///   VLE APU, all e200 cores that implement VLE. The value is always in the
+///   16-bit signed range, which e_li covers.
+///
+/// Errata:
+///   NOT_ASSESSED
+///
+/// Reference Assessment:
+///   IMPLEMENTATION_DERIVED - Both pages show that VLE loads small constants
+///   with e_li or se_li and that li is addi. Creating a virtual register is an
+///   LLVM detail.
+///
+/// Verification:
+///   llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir, register_forms (LI before
+///   ADDC, ADDC_rec, SUBFC and TW). This commit ran the comment-only check.
+///
+/// Functional Safety:
+///   Objective: ASIL-D / SIL 4 tool qualification support.
+///   Evidence: Architectural specification traceability; register
+///   allocation input (virtual register creation).
+///   Review: Independent review not performed.
 Register PPCVLEPrepare::loadImm(MachineInstr &MI, int64_t Imm) {
   Register Reg = MRI->createVirtualRegister(&PPC::GPRCRegClass);
   BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), TII->get(PPC::LI), Reg)
