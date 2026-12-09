@@ -714,10 +714,46 @@ def FeatureVolatileContext : SubtargetFeature<"volatile-context",
 //   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureDNH       : SubtargetFeature<"dnh", "HasDNH", "true",
                          "Enable the Debug Notify Halt instructions">;
-// The 32-bit VLE system call e_sc. No e200 core reference manual and not File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// AN4802 lists it. It is set on the e200z4251n3, e200z4201n3 and e200z7260n3. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf
-// Implements: SRS005
+// This flag turns on the 32-bit VLE system call e_sc and implies FeatureVLE.
+// MPC5746R and MPC5746C timing tables list e_sc with the 32-bit mnemonics.
+// Those pages do not name e200z4251n3, e200z4201n3, or e200z7260n3.
+//
+// Requirements:
+//   SRS005
+//
+// References:
+//   NXP:
+//   e200_references/chips/MPC5746RRM.pdf
+//   MPC5746R Reference Manual, Rev. 6, 03/2016, inside the Rev. 6.2, 06/2017 set
+//   Table 8-4, printed p. 169
+//   PDF p. 766
+//   e_sc row in the 32-bit timing table
+//   NXP:
+//   e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf
+//   MPC5746C Reference Manual, Rev. 6.1, 01/2019
+//   Instruction timing table, printed p. 2432
+//   PDF p. 2432
+//   se_sc and e_sc in the class timing table
+//
+// Applicability:
+//   Extension: 32-bit VLE system call
+//   Core: the opened pages are device timing tables, not a core feature list.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   MULTI_VERIFIED
+//
+// Verification:
+//   PDF pages 766 and 2432 were read.
+//   The encoding fields were not on those timing rows.
+//   This header commit did not run llvm-lit.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Feature traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def FeatureVLESC     : SubtargetFeature<"vle-esc", "HasVLESC", "true",
                          "Enable the 32-bit VLE system call e_sc",
                          [FeatureVLE]>;
