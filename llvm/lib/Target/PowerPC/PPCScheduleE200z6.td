@@ -518,6 +518,32 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
 //===----------------------------------------------------------------------===//
 // e200z6 machine model. Single issue (e200z6RM chapter 7; MPC5566RM 1.5.1).
 
+// PPCE200Z6Model is the scheduling model.
+// The named latencies in this file were not re-read from a core manual in this pass.
+// CompleteModel stays as written. A comment in the file is not a new page check.
+//
+// Requirements:
+//   N/A - Internal LLVM implementation detail.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   Internal scheduling model.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The model definition was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Model classification.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 def PPCE200Z6Model : SchedMachineModel {
   // The core dispatches one instruction per cycle, with no parallel issue.
   // Reference Part Number: e200z6RM
