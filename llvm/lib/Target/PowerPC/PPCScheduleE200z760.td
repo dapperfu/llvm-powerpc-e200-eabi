@@ -472,6 +472,12 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // this class. Table 6-15: evdivws, evdivwu, evdivwsf, evdivwuf, evdivs,
   // and evdivu are 12-32, data-dependent, and blocking. They share
   // IIC_VecComplex, so this class follows the multiply row.
+  // SPE multiply, MAC and dot product, and vector float add and multiply:
+  // latency 4, throughput 1.
+  // FIXME: evdiv* (12-32, blocking) and evmra/evmar (1) share this class.
+  // Reference Part Number: e200z760RM
+  // Reference Location: Section 6.3, Tables 6-15, 6-22 to 6-24
+  // Reference Revision: Rev. 2, 06/2012
   InstrItinData<IIC_VecComplex,    [InstrStage<1, [E200Z760_SPE]>],
                                  [4, 1, 1]>
 ]>;
