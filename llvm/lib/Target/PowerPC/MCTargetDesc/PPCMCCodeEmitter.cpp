@@ -361,6 +361,33 @@ PPCMCCodeEmitter::getVLEBranchEncoding(const MCInst &MI, unsigned OpNo,
 // low21 field (bits 11:31, so rA as well) from the start of the instruction
 // (VLEPIM Rev. 1, Table 2-2, Table 2-5 and the note after it).
 uint64_t
+// getVLEAdd16IImmEncoding emits the e_add16i immediate.
+// A small-data expression uses the VLE SDA21 fixup. Any other expression uses the half16 fixup.
+// The VLEPIM relocation tables named in the older comment were not opened in this pass.
+//
+// Requirements:
+//   MISSING - Derived architectural requirement
+//   requires formal allocation.
+//
+// References:
+//   None.
+//
+// Applicability:
+//   VLE field encoding. Core availability is not on this table.
+//
+// Errata:
+//   NOT_ASSESSED
+//
+// Reference Assessment:
+//   IMPLEMENTATION_DERIVED
+//
+// Verification:
+//   The function was read. llvm-lit was not run.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Field-encoding traceability.
+//   Review: AI-assisted reference check only. Independent review outstanding.
 PPCMCCodeEmitter::getVLEAdd16IImmEncoding(const MCInst &MI, unsigned OpNo,
                                           SmallVectorImpl<MCFixup> &Fixups,
                                           const MCSubtargetInfo &STI) const {
