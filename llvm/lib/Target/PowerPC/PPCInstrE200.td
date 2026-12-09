@@ -69,6 +69,9 @@ def MTTMR : XFXForm_1<31, 494, (outs), (ins i32imm:$SPR, gprc:$RST),
 let hasSideEffects = 1 in {
 let mayLoad = 1 in {
 let Predicates = [IsBookE, HasDecoratedStorage] in {
+// lbdx loads a byte from address (rB) into rT, zero-extended, and sends the
+// decoration in rA with the access (31/515).
+// FIXME: Authoritative core reference required.
 def LBDX : XForm_1<31, 515, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                    "lbdx $RST, $RA, $RB", IIC_LdStLoad, []>;
 def LHDX : XForm_1<31, 547, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
