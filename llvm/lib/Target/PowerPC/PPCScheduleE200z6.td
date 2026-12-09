@@ -6,10 +6,55 @@
 //
 //===----------------------------------------------------------------------===//
 //
-// Itinerary for the e200z6 pipeline. e200z6RM, Rev. 0, chapter 7: one issue
-// per cycle, seven stages. MPC5566RM, Rev. 2, section 1.5.1 uses that same
-// pipeline. e200z6 and e200z6vle share this model. The VLE addendum
-// (e200z6RMAD1) has no pipeline chapter.
+// The e200z6 schedule header says the MPC5566 uses the same
+// seven-stage pipeline as the e200z6. MPC5566RM section 1.5.1
+// says the device uses the e200z6 core and that the CPU uses a
+// seven-stage pipeline. That section does not say one
+// instruction issues per cycle, and it does not name a silicon
+// mask.
+//
+// Requirements:
+//   MISSING - Derived device-specific requirement requires formal
+//   allocation.
+//
+// References:
+//   NXP:
+//     chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf
+//     Document: MPC5566RM
+//     Revision: Rev. 2 on the cited page. The set cover says
+//     Rev. 2.1, 05/2012.
+//     Date: 05/2012 on the set cover
+//     Section: 1.5.1 e200z6 Core Overview
+//     Page: 1-12
+//     PDF Page: 69
+//     The device uses the e200z6 core. The e200z6 CPU uses a
+//     seven-stage pipeline. The page does not say one
+//     instruction issues per cycle and does not name a silicon
+//     revision. The cited page names Freescale as the publisher.
+//
+// Applicability:
+//   Chip: MPC5566
+//   Silicon: unavailable
+//   Core: e200z6
+//   Restrictions: The itinerary lines are unchanged. Section
+//   1.5.1 does not state issue width.
+//
+// Errata:
+//   UNAVAILABLE. The MPC5566 Rev 0 errata file was not opened
+//   for this comment.
+//
+// Reference Assessment:
+//   SINGLE_PARTIAL
+//
+// Verification:
+//   The itinerary lines are unchanged. This commit did not run
+//   a test.
+//
+// Functional Safety:
+//   Objective: ASIL-D / SIL 4 tool qualification support.
+//   Evidence: Device-to-core configuration traceability.
+//   Review: AI-assisted reference check only. Independent human
+//   review is outstanding.
 //
 // A stage length of 1 with a larger OperandCycles entry is a pipelined
 // instruction: the unit can accept another instruction on the next cycle,
