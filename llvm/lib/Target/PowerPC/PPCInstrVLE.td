@@ -1225,6 +1225,12 @@ def E_STWU : VLEForm_D8<0x06, (outs ptr_rc_nor0:$ea_res),
 
 // e_lmw, e_stmw (VLEPEM ch. 3; Table B-3: 18000800, 18000900) load or store
 // GPR(rD) through GPR(31).
+// e_lmw is the D8 form 0x18000800 with XO 0x08 in bits 16:23 and D8 in bits
+// 24:31.
+// Reference Part Number: e200z3coreRM
+// Reference Location: Table 3-13, page 3-52 (e200z3 instruction list)
+// Reference Revision: Rev. 2, 06/2008
+// FIXME: Authoritative core reference required.
 let mayLoad = 1 in
 def E_LMW : VLEForm_D8<0x08, (outs gprc:$RST), (ins (vlememd8 $D8, $RA):$addr),
                        "e_lmw $RST, $addr", IIC_LdStLMW>;
