@@ -40,7 +40,48 @@
 #   Review: AI-assisted reference check only. Independent human
 #   review is outstanding.
 # The addendum title is "e200z6 with VLE" (e200z6RMAD1). e200z6vle is that
-# compiler spelling. mpc5566 selects it. Book E is the default instruction
+# compiler spelling. mpc5566 selects it.
+# The addendum cover prints e200z6 with VLE and document
+# number e200z6RMAD1. It does not print e200z6vle or
+# MPC5566. The checks stay as written.
+#
+# Requirements:
+#   MISSING - Derived device-specific requirement requires formal
+#   allocation.
+#
+# References:
+#   Freescale Semiconductor:
+#     cores/Addendum to the e200z6 PowerPC Core Reference Manual [e200z6RMAD1].pdf
+#     Document: Addendum to the e200z6 PowerPC Core Reference Manual
+#     Revision: Rev. 1
+#     Date: 10/2006
+#     Section: cover
+#     Page: cover
+#     PDF Page: 1
+#     The title line is e200z6 with VLE. Document Number
+#     e200z6RMAD1.
+#
+# Applicability:
+#   Chip: not named on this cover
+#   Silicon: unavailable
+#   Core: e200z6 with VLE
+#   Restrictions: The checks stay as written.
+#
+# Errata:
+#   UNAVAILABLE. No mask-set errata file was opened for this sentence.
+#
+# Reference Assessment:
+#   SINGLE_PARTIAL
+#
+# Verification:
+#   The checks were not changed. This commit did not run a test.
+#
+# Functional Safety:
+#   Objective: ASIL-D / SIL 4 tool qualification support.
+#   Evidence: Device-to-core configuration traceability.
+#   Review: AI-assisted reference check only. Independent human
+#   review is outstanding.
+# Book E is the default instruction
 # set. Erratum e779 (MPC55660CE) adds the eight EB689 multiply-adds. SPE2
 # is absent (MPC5566RM 3.3.6). The Rev. 0 e200z6 model has no multiply-add.
 
