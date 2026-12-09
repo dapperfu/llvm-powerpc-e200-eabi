@@ -130,6 +130,9 @@ def DSN : XForm_1a<31, 483, (outs), (ins gprc:$RA, gprc:$RB),
                    "dsn $RA, $RB", IIC_LdStStore, []>;
 }
 let Predicates = [IsBookE, HasDecoratedCacheBypass] in {
+// stbdcbx is stbdx with instruction bit 30 clear (31/642). It treats the
+// access as cache inhibited, whatever the storage attributes are.
+// FIXME: Authoritative core reference required.
 def STBDCBX : XForm_8<31, 642, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                       "stbdcbx $RST, $RA, $RB", IIC_LdStStore, []>;
 def STHDCBX : XForm_8<31, 674, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
