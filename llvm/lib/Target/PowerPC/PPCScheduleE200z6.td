@@ -459,6 +459,13 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
   // evdivwu in the same table are 12-32 and data-dependent. They share
   // IIC_VecComplex with the multiplies, so this class follows the multiply
   // row. Table 7-3: SPE loads and stores are the load/store classes above.
+  // SPE multiply and multiply-accumulate, and evfsadd, evfsmul, evfssub,
+  // and the evfs conversions: latency 3, throughput 1.
+  // Reference Part Number: e200z6RM
+  // Reference Location: Tables 7-4 and 7-5, pages 7-27 to 7-31
+  // Reference Revision: Rev. 0, 6/2004
+  // FIXME: evdivws and evdivwu (12 to 32, blocking), and the 1-cycle
+  // evaddsmiaaw and evsubfsmiaaw families and evmra, are modeled as 3.
   InstrItinData<IIC_VecComplex,    [InstrStage<1, [E200Z6_SPE]>],
                                  [3, 1, 1]>
 ]>;
