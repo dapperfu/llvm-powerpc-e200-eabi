@@ -2512,6 +2512,11 @@ def EVFSSUBADDX    : EVXForm_1<683, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 // Reference Revision: Rev. 0, 10/2009
 def EVFSMULX       : EVXForm_1<684, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsmulx $RT, $RA, $RB", IIC_VecComplex, []>;
+// evfsmule is primary opcode 4 with extended opcode 0x2AE in bits 21-31.
+// e200z759n3CRM Table 5-16 and e200z760RM Table 5-16 give the same encoding.
+// Reference Part Number: e200z4RM
+// Reference Location: Section 6.6.1, Table 6-16, page 6-116
+// Reference Revision: Rev. 0, 10/2009
 def EVFSMULE       : EVXForm_1<686, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsmule $RT, $RA, $RB", IIC_VecComplex, []>;
 def EVFSMULO       : EVXForm_1<687, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
