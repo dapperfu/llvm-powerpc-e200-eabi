@@ -4614,6 +4614,7 @@ def PPCRegVLECR0BITRCAsmOperand : AsmOperandClass {
 // Applicability: File: none. No architecture PDF defines this object.
 //   LLVM operand for the CR0 bit class documented above. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
+//   Core availability: this block does not name an exact e200 core.
 // Errata: File: none. No architecture PDF defines this object.
 //   N/A File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
