@@ -347,4 +347,5 @@ mtsvr 3
 # ERR: [[@LINE+1]]:1: error: invalid instruction
 mtdberc0 3
 .endif
-# Verifies: SRS014
+# Records the e200 behavior covered by booke-e200-spr.
+# [Req: SRS014]
