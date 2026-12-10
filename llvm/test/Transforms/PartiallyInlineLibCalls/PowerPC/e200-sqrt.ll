@@ -17,4 +17,5 @@ define float @f(float %x) {
 }
 
 declare float @sqrtf(float)
-; Verifies: SRS081
+; Records the e200 behavior covered by e200-sqrt.
+; [Req: SRS081]
