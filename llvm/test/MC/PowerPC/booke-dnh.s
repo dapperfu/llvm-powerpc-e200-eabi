@@ -11,4 +11,5 @@
 # NODNH: error: instruction use requires an option to be enabled
 # VLE: error: instruction is not available in VLE code
 dnh 1, 2
-# Verifies: SRS023
+# Records the e200 behavior covered by booke-dnh.
+# [Req: SRS023]
