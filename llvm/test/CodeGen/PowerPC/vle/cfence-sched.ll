@@ -25,4 +25,5 @@ define i32 @f(ptr %p, i32 %a) {
   %sel = select i1 %cmp, i32 0, i32 %a
   ret i32 %sel
 }
-; Verifies: SRS067
+; Records the e200 behavior covered by cfence-sched.
+; [Req: SRS067]
