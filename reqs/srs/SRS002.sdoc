@@ -1,0 +1,307 @@
+[DOCUMENT]
+TITLE: e200 LLVM toolchain baseline: shared architectural requirements
+VERSION: 1.0
+DATE: 2026-12-09
+OPTIONS:
+  ENABLE_MID: False
+
+[[SECTION]]
+TITLE: 1 Scope
+
+[TEXT]
+STATEMENT: >>>
+These software requirements specify shared architectural behavior for the e200 baseline. Processor rows in SRS003 apply them. Instruction encodings are not invented. An inventory row whose citation is GAP is implementation evidence.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 3 Requirements
+
+[REQUIREMENT]
+UID: SRS241
+TITLE: PowerPC EABI calling convention
+STATEMENT: >>>
+For a processor whose capability row marks the PowerPC EABI Required, the toolchain SHALL generate, assemble, and link code that follows PPCEABI and PPC32ABI-EMB for data layout, stack alignment, register preservation, parameter passing, and return values, using the floating-point mode selected for that processor. The toolchain SHALL NOT apply the calling convention of a different architecture family.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS242
+TITLE: Book E facilities distinct from classic encoding
+STATEMENT: >>>
+The toolchain SHALL provide only those Book E facilities that the selected processor's cited manual assigns to that processor. The toolchain SHALL NOT treat a Prohibited classic instruction encoding as the absence of every Book E facility. Where the capability row marks Book E facilities Unknown, the toolchain SHALL NOT enable or reject a Book E facility solely because the encoding mode is VLE.
+<<<
+COMMENT: >>>
+Qualification method: Analysis. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS243
+TITLE: Classic 32-bit instruction encoding
+STATEMENT: >>>
+When a processor capability row marks classic instruction encoding Required, the toolchain SHALL accept and generate the 32-bit base encodings that the processor's cited manual includes. When that row marks classic instruction encoding Prohibited, the toolchain SHALL reject a request to select that encoding and SHALL NOT emit an instruction word that the cited manual places outside the VLE set.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS244
+TITLE: VLE instruction encoding
+STATEMENT: >>>
+When a processor capability row marks VLE Required, the toolchain SHALL accept and generate the 16-bit and 32-bit VLE encodings that VLEPEM and the processor's cited manual define for that processor. When that row marks VLE Prohibited, the toolchain SHALL reject a VLE mnemonic and SHALL NOT emit a VLE instruction. Mnemonics in reqs/trace/instruction-inventory.tsv whose manual citation is GAP SHALL NOT become architectural obligations under this requirement.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS245
+TITLE: SPE instruction family
+STATEMENT: >>>
+When a processor capability row marks SPE Required, the toolchain SHALL accept each SPE mnemonic whose inventory row names family SRS245 and whose architectural applicability for that processor is Required, with the operand and register limits of the cited SPE manual. When the row marks SPE Prohibited, the toolchain SHALL reject SPE mnemonics. When the row marks SPE Unknown, an inventory row SHALL NOT by itself require the mnemonic to be accepted or rejected. SPE floating-point operations SHALL be distinguished from EFPU, EFPU2, and classic floating-point register operations.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS246
+TITLE: SPE2 instruction family
+STATEMENT: >>>
+When a processor capability row marks SPE2 Required, the toolchain SHALL accept each SPE2 mnemonic whose inventory row names family SRS246 and whose architectural applicability for that processor is Required. When the row marks SPE2 Prohibited, the toolchain SHALL reject SPE2 mnemonics. A bit pattern whose manual citation is GAP SHALL be recorded as unverified and SHALL NOT be reported as a verified encoding. SPE2PIM is the mnemonic authority. e200z760RM chapter 6 is the authority that the e200z760 includes SPE version 2.1.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS247
+TITLE: Embedded floating-point operations
+STATEMENT: >>>
+When a processor capability row marks embedded floating point Required, the toolchain SHALL select the scalar or vector single-precision embedded floating-point operations that the cited manual names, using general-purpose registers when that manual says the operations use those registers. The toolchain SHALL NOT treat those operations as classic PowerPC floating-point register operations. When the row marks embedded floating point Prohibited, the toolchain SHALL NOT emit those instructions.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS248
+TITLE: EFPU2 operations
+STATEMENT: >>>
+When a processor capability row marks EFPU2 Required, the toolchain SHALL select EFPU2 operations within the limits stated in that row, including a scalar-only limit when the row states one. When the row marks EFPU2 Prohibited, the toolchain SHALL NOT emit an EFPU2 instruction. EFPU2 SHALL be distinguished from SPE, from SPE2, and from classic floating-point registers.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS249
+TITLE: LSP operations
+STATEMENT: >>>
+When a processor capability row marks LSP Required, the toolchain SHALL assemble, disassemble, and generate the LSP instructions whose encodings LSPAPURM, Rev. 3, 12/2012, publishes, as SSS078 requires. When the row marks LSP Prohibited, the toolchain SHALL reject an LSP mnemonic. When the row marks LSP Unknown, this requirement SHALL NOT add or remove an LSP instruction for that processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS250
+TITLE: Hardware floating-point mode
+STATEMENT: >>>
+When -mhard-float is selected and the processor capability row marks hardware floating-point mode Required, the toolchain SHALL select hardware floating-point instructions from the facility that row names and SHALL NOT assume that classic PowerPC floating-point registers exist unless that row marks classic floating-point registers Required. When the row marks hardware floating-point mode Prohibited, the toolchain SHALL reject -mhard-float, SHALL report an error, and SHALL NOT emit a hardware floating-point instruction. When the row marks hardware floating-point mode Unknown, this requirement SHALL NOT be read as acceptance or rejection of -mhard-float.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS251
+TITLE: Software floating-point mode
+STATEMENT: >>>
+When -msoft-float is selected and the processor capability row marks software floating-point mode Required, the toolchain SHALL implement float and double arithmetic by calls to software runtime routines and SHALL NOT emit a hardware floating-point instruction. When the row marks software floating-point mode Prohibited, the toolchain SHALL reject -msoft-float and SHALL report an error. When the row marks software floating-point mode Unknown, this requirement SHALL NOT be read as acceptance or rejection of -msoft-float. A mandatory hard-float configuration SHALL NOT by itself mark software floating-point mode Prohibited.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS252
+TITLE: General-purpose register file
+STATEMENT: >>>
+The toolchain SHALL expose the general-purpose register width named in the selected processor's capability row. When that row marks a 64-bit general-purpose register file Prohibited, the toolchain SHALL NOT expose 64-bit general-purpose registers for that processor. When the width is Unknown, this requirement SHALL NOT assign a width.
+<<<
+COMMENT: >>>
+Qualification method: Analysis. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS253
+TITLE: Special-purpose registers
+STATEMENT: >>>
+The toolchain SHALL accept a special-purpose register access that the selected processor's cited manual defines, and SHALL reject an SPR encoding that manual does not define. Where the manual section for an SPR family has not been transcribed, the inventory citation SHALL remain GAP and this requirement SHALL NOT invent the encoding.
+<<<
+COMMENT: >>>
+Qualification method: Analysis. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS254
+TITLE: Atomic operations
+STATEMENT: >>>
+When a processor capability row marks part-word atomics Required, the toolchain SHALL accept the reservation and atomic instructions that the cited manual lists for that processor. When the row marks atomics Unknown, this requirement SHALL NOT add or remove an atomic instruction. When the row marks atomics Prohibited, the toolchain SHALL reject those instructions.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS255
+TITLE: Synchronization instructions
+STATEMENT: >>>
+When a processor capability row marks msync Required and lwsync Prohibited, the toolchain SHALL accept msync and SHALL NOT emit lwsync for that processor. Where the row marks synchronization Unknown, this requirement SHALL NOT choose a synchronization instruction. e200z4RM section 3.6 is not by itself authority for a different processor.
+<<<
+COMMENT: >>>
+Qualification method: Analysis. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS256
+TITLE: Instruction scheduling model
+STATEMENT: >>>
+When a processor capability row names a scheduling model, the toolchain SHALL use that model. When the row names NoSchedModel, the toolchain SHALL NOT invent pipeline latencies for that processor. When the row marks scheduling Unknown, the toolchain SHALL NOT claim that a latency table has been checked.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS257
+TITLE: ELF and EABI object metadata
+STATEMENT: >>>
+The toolchain SHALL emit a 32-bit PowerPC ELF object with machine type EM_PPC for each processor in this baseline. When the selected encoding is VLE, the toolchain SHALL mark VLE code with the VLE section and segment flags that the cited VLE ABI description defines. Relocation and attribute values whose manual section is GAP SHALL remain open and SHALL NOT be invented.
+<<<
+COMMENT: >>>
+Qualification method: Analysis. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS258
+TITLE: Explicit VLE selection
+STATEMENT: >>>
+When the driver accepts -mvle for a processor, the toolchain SHALL select VLE encoding for compilation, assembly, and disassembly. The toolchain SHALL reject -mvle when that processor's capability row marks VLE Prohibited, SHALL report an error, and SHALL NOT write an output file.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS259
+TITLE: Explicit classic encoding selection
+STATEMENT: >>>
+When the driver accepts -mno-vle for a processor, the toolchain SHALL select classic 32-bit encoding and SHALL NOT emit a VLE instruction. The toolchain SHALL reject -mno-vle when that processor's capability row marks classic instruction encoding Prohibited, SHALL report an error, and SHALL NOT write an output file.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS260
+TITLE: Incompatible encoding diagnostic
+STATEMENT: >>>
+The toolchain SHALL report an error and SHALL NOT write an output file when a selected encoding mode is Prohibited for the selected processor. The toolchain SHALL NOT emit an instruction that the selected processor's capability row marks Prohibited.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS261
+TITLE: Incompatible floating-point diagnostic
+STATEMENT: >>>
+The toolchain SHALL report an error and SHALL NOT write an output file when -mhard-float is combined with a processor whose hardware floating-point mode is Prohibited, and when -msoft-float is combined with a processor whose software floating-point mode is Prohibited. A mode marked Unknown SHALL NOT be diagnosed as an error by this requirement, and SHALL NOT be treated as allowed by this requirement.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS262
+TITLE: Mnemonic inventory
+STATEMENT: >>>
+The file reqs/trace/instruction-inventory.tsv SHALL list each mnemonic transcribed for families SRS244, SRS245, SRS246, SRS247, SRS248, and SRS249. A row whose manual citation is GAP records an implementation mnemonic and SHALL NOT be an architectural obligation. The toolchain SHALL accept a listed mnemonic for a processor only when that processor's capability row marks the family Required and the row's architectural applicability is Required. The toolchain SHALL reject a listed mnemonic when that applicability is Prohibited.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: The behavior named in the statement is observed for a processor whose row marks the family Required, and the opposite behavior is observed when the row marks it Prohibited. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: TableGen and ProcessorModel text were inspected. Tests were not executed in this baseline. Gaps: Manual pages not transcribed in this baseline remain GAP.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[[/SECTION]]
