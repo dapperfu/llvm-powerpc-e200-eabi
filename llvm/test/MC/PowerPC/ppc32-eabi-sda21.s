@@ -41,5 +41,6 @@ z:
 # ERR: [[#@LINE+1]]:13: error: unsupported relocation type
   ori 3, 3, x@sda21
 .endif
-# Verifies: SRS045
-# Verifies: IRS015
+# Records the e200 behavior covered by ppc32-eabi-sda21.
+# [Req: SRS045]
+# [Req: IRS015]
