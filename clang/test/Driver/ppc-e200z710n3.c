@@ -5,7 +5,8 @@
 // APU. The cited page does not print a silicon revision or the
 // revision 2.0 named in SRS232, and AN4802 is not the authority
 // for this sentence.
-// Verifies: SRS232
+// Records the e200 behavior covered by ppc-e200z710n3.
+// [Req: SRS232]
 //
 // Requirements:
 //   SRS232.
