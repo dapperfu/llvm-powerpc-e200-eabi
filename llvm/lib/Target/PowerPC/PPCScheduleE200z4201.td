@@ -77,6 +77,7 @@
 // Engineering Note: Section 4.8 covers the e200z446n3; the e200z4201n3 is
 // assumed to match.
 // FIXME: Authoritative core reference required.
+// Defines the E200Z4201_EU0 scheduling model.
 def E200Z4201_EU0 : FuncUnit;
 // Integer unit 1: also the only multiply and divide unit.
 // Reference Part Number: e200z4RM
@@ -86,6 +87,7 @@ def E200Z4201_EU0 : FuncUnit;
 // e200z446n3.
 // No authorized reference says the multiplier is single.
 // FIXME: Authoritative core reference required.
+// Defines the multiply and divide in this e200 schedule.
 def E200Z4201_EU1 : FuncUnit; // multiply and divide
 // The core has a single load/store unit.
 // Reference Part Number: e200z4RM
@@ -94,6 +96,7 @@ def E200Z4201_EU1 : FuncUnit; // multiply and divide
 // Engineering Note: Section 4.1 covers the e200z446n3; the e200z4201n3 is
 // assumed to match.
 // FIXME: Authoritative core reference required.
+// Defines the E200Z4201_LSU scheduling model.
 def E200Z4201_LSU : FuncUnit;
 // The branch unit executes branches and exception returns.
 // Reference Part Number: e200z4RM
@@ -102,6 +105,7 @@ def E200Z4201_LSU : FuncUnit;
 // Engineering Note: Section 4.8 covers the e200z446n3; the e200z4201n3 is
 // assumed to match.
 // FIXME: Authoritative core reference required.
+// Defines the E200Z4201_BU scheduling model.
 def E200Z4201_BU  : FuncUnit;
 // One scalar floating-point unit: two FP ops never issue together.
 // Reference Part Number: e200z4RM
@@ -111,10 +115,12 @@ def E200Z4201_BU  : FuncUnit;
 // One unit
 // for the e200z4201n3 is not in an authorized core reference.
 // FIXME: Authoritative core reference required.
+// Defines the E200Z4201_FPU scheduling model.
 def E200Z4201_FPU : FuncUnit;
 
 // Table 14-5. Simple integer may issue on either unit. Multiply and divide
 // are excluded from both issue slots at once, so they occupy EU1 only.
+// Defines the engineering Note: Table 4-3 covers the e200z446n3; the e200z4201n3 is in this e200 schedule.
 def PPCE200Z4201Itineraries : ProcessorItineraries<
   [E200Z4201_EU0, E200Z4201_EU1, E200Z4201_LSU, E200Z4201_BU, E200Z4201_FPU],
   [], [
@@ -585,6 +591,7 @@ def PPCE200Z4201Itineraries : ProcessorItineraries<
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the table 13-1, dual issue in this e200 schedule.
 def PPCE200Z4201Model : SchedMachineModel {
   // Two instructions can issue per cycle.
   // Reference Part Number: AN4802
