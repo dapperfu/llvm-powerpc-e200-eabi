@@ -66,6 +66,7 @@ def : ProcessorModel<"970", G5Model,
                    FeatureFRES, FeatureFRSQRTE, FeatureSTFIWX,
                    Feature64BitSupport /*, Feature64BitRegs */,
                    FeatureMFTB]>;
+// Defines the g5 instruction.
 def : ProcessorModel<"g5", G5Model,
                   [Directive970, FeatureAltivec,
                    FeatureMFOCRF, FeatureFSqrt, FeatureSTFIWX,
@@ -128,6 +129,8 @@ def : ProcessorModel<"g5", G5Model,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Processor-model traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Core: e200z0. e200z0h is the next model.
+// [Reference: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf, p. 23, Table 3-3]
 def : ProcessorModel<"e200z0", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
@@ -175,6 +178,8 @@ def : ProcessorModel<"e200z0", PPCE200Z0Model,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Processor-model traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// The e200z0h adds a branch target buffer, a 4-entry instruction buffer, and a separate data bus.
+// [Reference: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf, p. 23, Section 1.1]
 def : ProcessorModel<"e200z0h", PPCE200Z0Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
@@ -216,6 +221,8 @@ def : ProcessorModel<"e200z0h", PPCE200Z0Model,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Processor-model traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// The e200z1 is a single-issue 32-bit Book E core with 32-bit GPRs and the VLE APU.
+// [Reference: e200_references/cores/e200z1 Power Architecture Core Reference Manual [e200z1RM].pdf, p. 21, Section 3.9]
 def : ProcessorModel<"e200z1", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB]>;
@@ -263,6 +270,8 @@ def : ProcessorModel<"e200z1", NoSchedModel,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Processor-model traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// The e200z3 is single-issue, with 64-bit GPRs, the VLE category, and embedded floating point.
+// [Reference: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf, p. 35, Section 3.10.6]
 def : ProcessorModel<"e200z3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP, FeatureEFPMulAdd]>;
@@ -310,6 +319,8 @@ def : ProcessorModel<"e200z3", NoSchedModel,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Processor-model traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// The e200z446n3 manual describes a dual-issue core with 64-bit GPRs and VLE.
+// [Reference: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf, p. 43, Section 2.1]
 def : ProcessorModel<"e200z446n3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
@@ -361,6 +372,7 @@ def : ProcessorModel<"e200z446n3", NoSchedModel,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// The model line is unchanged. This commit did not run a test.
 def : ProcessorModel<"e200z4d", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
@@ -413,6 +425,7 @@ def : ProcessorModel<"e200z4d", NoSchedModel,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// SPC564A74xx and SPC564A80xx devices have an e200z448n3 core.
 def : ProcessorModel<"e200z448n3", PPCE200Z448Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureEFPU2, FeaturePartwordAtomic,
@@ -478,6 +491,8 @@ def : ProcessorModel<"e200z448n3", PPCE200Z448Model,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// Book E No, dual issue, 32x32, LSP, and scalar floating point.
+// [Req: SRS004]
 def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
@@ -534,6 +549,8 @@ def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// The model line is unchanged. This commit did not run a test.
+// [Req: SRS180]
 def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
@@ -596,6 +613,8 @@ def : ProcessorModel<"e200z425n3", NoSchedModel,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// The model line is unchanged. This commit did not run a test.
+// [Req: SRS237]
 def : ProcessorModel<"e200z425Bn3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
@@ -663,6 +682,7 @@ def : ProcessorModel<"e200z425Bn3", NoSchedModel,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// Chip: SPC58xHx. DS12304 lists the SPC58NH92 orderable.
 def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
@@ -728,6 +748,8 @@ def : ProcessorModel<"e200z4256n3", PPCE200Z4256Model,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// The model line is unchanged. This commit did not run a test.
+// [Req: SRS203]
 def : ProcessorModel<"e200z4204n3", PPCE200Z4204Model,
                   [DirectiveE200, FeatureVLE, FeatureOnlyScalarEFP]>;
 // The e200z4201n3 model sets FeatureVLE and FeatureEFPU2.
@@ -795,6 +817,7 @@ def : ProcessorModel<"e200z4204n3", PPCE200Z4204Model,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// This note does not replace a chip manual.
 def : ProcessorModel<"e200z4201n3", PPCE200Z4201Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureEFPU2, FeatureOnlyScalarEFP, FeaturePartwordAtomic,
@@ -862,6 +885,8 @@ def : ProcessorModel<"e200z4201n3", PPCE200Z4201Model,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// The model line is unchanged. This commit did not run a test.
+// [Req: SRS204]
 def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
                   [DirectiveE200, FeatureVLE]>;
 // The e200z710n3 model sets FeatureVLE, FeatureEFPU2, and
@@ -935,6 +960,8 @@ def : ProcessorModel<"e200z210n3", PPCE200Z210Model,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// The model line is unchanged. This commit did not run a test.
+// [Req: SRS232]
 def : ProcessorModel<"e200z710n3", PPCE200Z710Model,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP]>;
@@ -997,6 +1024,7 @@ def : ProcessorModel<"e200z710n3", PPCE200Z710Model,
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// Restrictions: The model line is unchanged.
 def : ProcessorModel<"e200z7260n3", PPCE200Z7260Model,
                   [DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC,
                    FeatureEFPU2, FeatureSPE2, FeatureGPR64File,
@@ -1036,6 +1064,9 @@ def : ProcessorModel<"e200z7260n3", PPCE200Z7260Model,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Processor-model traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// The e200z759n3 manual describes a dual-issue core with 64-bit GPRs, VLE, and an SPE APU.
+// [Req: SRS214]
+// [Reference: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf, p. 21, Section 1.1]
 def : ProcessorModel<"e200z759n3", NoSchedModel,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
@@ -1083,6 +1114,8 @@ def : ProcessorModel<"e200z759n3", NoSchedModel,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Processor-model traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// The opened pages describe a dual-issue core, 64-bit GPRs, VLE, and SPE version 2.1.
+// [Req: SRS213]
 def : ProcessorModel<"e200z760", PPCE200Z760Model,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2, FeatureSPE2,
@@ -1127,6 +1160,7 @@ def : ProcessorModel<"e200z760", PPCE200Z760Model,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Processor-model traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// The e200z6 is a single-issue 32-bit Book E core with 64-bit GPRs.
 def : ProcessorModel<"e200z6", PPCE200Z6Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP]>;
@@ -1164,6 +1198,7 @@ def : ProcessorModel<"e200z6", PPCE200Z6Model,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Processor-model traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This model is the e200z6 with VLE named by the 2006 addendum.
 def : ProcessorModel<"e200z6vle", PPCE200Z6Model,
                   [DirectiveE200, FeatureBookE, FeatureISEL, FeatureMSYNC,
                    FeatureMFTB, FeatureSPFP, FeatureEFPMulAdd]>;
