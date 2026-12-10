@@ -129,9 +129,11 @@ static bool isSPEVectorType(EVT VT) {
          VT == MVT::v1i64 || VT == MVT::v2f32;
 }
 
-// Implements: SRS056
-// Implements: SRS077
-// Implements: SRS079
+// Records the e200 behavior covered by PPCISelLowering.
+// [Req: SRS056]
+// [Req: SRS077]
+// [Req: SRS079]
+
 PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
                                      const PPCSubtarget &STI)
     : TargetLowering(TM, STI), Subtarget(STI) {
@@ -150,6 +152,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
   if (!useSoftFloat()) {
     if (hasSPE()) {
       addRegisterClass(MVT::f32, &PPC::GPRCRegClass);
+      // Adds the e200 behavior in PPCTargetLowering::PPCTargetLowering.
       // The single-precision embedded floating-point units (SPFP APU, EFPU2)
       // only support f32.
       if (!Subtarget.hasSPFP())
@@ -416,6 +419,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
       !(Subtarget.hasFRSQRTES() && Subtarget.hasFRES()))
     setOperationAction(ISD::FSQRT, MVT::f32, Expand);
 
+  // Adds the e200 behavior in PPCTargetLowering::PPCTargetLowering.
   // EFPU2 has single-precision square root, minimum and maximum (e200z4 RM
   // efssqrt, efsmin, efsmax). efsmin and efsmax return the non-NaN operand
   // and order -0.0 below +0.0, as minnum/maxnum and minimumnum/maximumnum
@@ -573,6 +577,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
     setOperationAction(ISD::BITCAST, MVT::f64, Expand);
   }
 
+  // Adds the e200 behavior in PPCTargetLowering::PPCTargetLowering.
   // With SPE an f32 and an i32 share the GPRs, so a bit cast between them is
   // a register copy.
   if (Subtarget.hasSPE()) {
@@ -1492,6 +1497,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
   // The default minimum of largest number in a BitTest cluster is 3.
   setMinimumBitTestCmps(Subtarget.getCLOpts().min_bit_test_cmps);
 
+  // Adds the e200 behavior in PPCTargetLowering::PPCTargetLowering.
   // VLE instructions and branch targets are halfword-aligned (VLE Programming
   // Environments Manual, Rev. 0, 2.2.1 and 2.3.2), so a VLE function needs only
   // 2-byte alignment. Functions optimized for size get that; the others keep
@@ -1534,6 +1540,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
   else
     setSchedulingPreference(Sched::Hybrid);
 
+  // Adds the e200 behavior in PPCTargetLowering::PPCTargetLowering.
   // The SPE operates on 64-bit vectors held in the 64-bit GPRs (SPE2PIM 2.2.1;
   // Power.org 32-bit ABI ATR-SPE). Its operations are reached through
   // intrinsics; the generic vector operations are expanded, as for the Mips
@@ -1730,10 +1737,12 @@ bool PPCTargetLowering::hasSPE() const {
 /// value: every vector type other than the 64-bit SPE vectors. That is how they
 /// were passed before the SPE vector types became legal, and making those
 /// types legal must not change how wider vectors are passed.
+// Reports whether is SPE Scalarized CC Vector holds for the e200 target.
 static bool isSPEScalarizedCCVector(const PPCSubtarget &ST, EVT VT) {
   return ST.hasSPE() && VT.isFixedLengthVector() && !isSPEVectorType(VT);
 }
 
+// Returns the register type for calling conv for the e200 code generator.
 MVT PPCTargetLowering::getRegisterTypeForCallingConv(LLVMContext &Context,
                                                      CallingConv::ID CC,
                                                      EVT VT) const {
@@ -1742,6 +1751,7 @@ MVT PPCTargetLowering::getRegisterTypeForCallingConv(LLVMContext &Context,
   return TargetLowering::getRegisterTypeForCallingConv(Context, CC, VT);
 }
 
+// Returns the num registers for calling conv for the e200 code generator.
 unsigned PPCTargetLowering::getNumRegistersForCallingConv(LLVMContext &Context,
                                                           CallingConv::ID CC,
                                                           EVT VT) const {
@@ -1751,10 +1761,12 @@ unsigned PPCTargetLowering::getNumRegistersForCallingConv(LLVMContext &Context,
   return TargetLowering::getNumRegistersForCallingConv(Context, CC, VT);
 }
 
+// Defines aggressively Prefer Build Vector Sources for the e200 target.
 bool PPCTargetLowering::aggressivelyPreferBuildVectorSources(EVT VecVT) const {
   return Subtarget.hasSPEVector() && isSPEVectorType(VecVT);
 }
 
+// Returns the vector type breakdown for calling conv for the e200 code generator.
 unsigned PPCTargetLowering::getVectorTypeBreakdownForCallingConv(
     LLVMContext &Context, CallingConv::ID CC, EVT VT, EVT &IntermediateVT,
     unsigned &NumIntermediates, MVT &RegisterVT) const {
@@ -2627,6 +2639,7 @@ static bool provablyDisjointOr(SelectionDAG &DAG, const SDValue &N) {
 bool PPCTargetLowering::SelectAddressEVXRegReg(SDValue N, SDValue &Base,
                                                SDValue &Index,
                                                SelectionDAG &DAG) const {
+  // Adds the e200 behavior in PPCTargetLowering::SelectAddressEVXRegReg.
   // evldd/evstdd take a 5-bit displacement scaled by 8 (SPEPEM: EA = (rA|0) +
   // EXTZ(UIMM*8)); a constant offset that fits stays in that form, and any
   // other added offset uses the indexed form.
@@ -2635,6 +2648,7 @@ bool PPCTargetLowering::SelectAddressEVXRegReg(SDValue N, SDValue &Base,
     return false;
   for (SDNode *U : N->users()) {
     if (MemSDNode *Memop = dyn_cast<MemSDNode>(U)) {
+      // Adds the e200 behavior in PPCTargetLowering::SelectAddressEVXRegReg.
       if (Memop->getMemoryVT() == MVT::f64 ||
           isSPEVectorType(Memop->getMemoryVT())) {
           Base = N.getOperand(0);
@@ -2759,7 +2773,10 @@ static void fixupFuncForFI(SelectionDAG &DAG, int FrameIdx, EVT VT) {
 /// displacements that are multiples of that value.
 /// Small data: the address of a small-data global, plus a 16-bit constant, is
 /// sym+C@sda21 from base 0 (D-form loads, stores and la only).
-// Implements: SRS071
+// [Req: SRS071]
+
+// Selects small data address for the e200 target.
+// [Req: SRS071]
 bool PPCTargetLowering::selectSmallDataAddress(SDValue N, SDValue &Disp,
                                                SDValue &Base,
                                                SelectionDAG &DAG) const {
@@ -2794,6 +2811,7 @@ bool PPCTargetLowering::SelectAddressRegImm(
   if (SelectAddressRegReg(N, Disp, Base, DAG, EncodingAlignment))
     return false;
 
+  // Adds the e200 behavior in PPCTargetLowering::SelectAddressRegImm.
   if (!EncodingAlignment && selectSmallDataAddress(N, Disp, Base, DAG))
     return true; // [sym@sda21 + 0]
 
@@ -3131,6 +3149,7 @@ bool PPCTargetLowering::getPreIndexedAddressParts(SDNode *N, SDValue &Base,
 /// absolute load addresses (5.3) and excludes the secure PLT (B.2). So in VLE
 /// code this diagnoses the access and returns false: the absolute address is
 /// used instead, and nothing else reports the Book E PIC sequence.
+// Defines use PIC Access for the e200 target.
 static bool usePICAccess(SelectionDAG &DAG, const SDLoc &DL,
                          const PPCSubtarget &Subtarget) {
   if (!DAG.getTarget().isPositionIndependent())
@@ -3223,6 +3242,7 @@ SDValue PPCTargetLowering::LowerConstantPool(SDValue Op,
   }
 
   unsigned MOHiFlag, MOLoFlag;
+  // Adds the e200 behavior in PPCTargetLowering::LowerConstantPool.
   bool IsPIC = usePICAccess(DAG, SDLoc(CP), Subtarget);
   getLabelAccessInfo(IsPIC, Subtarget, MOHiFlag, MOLoFlag);
 
@@ -3311,6 +3331,7 @@ SDValue PPCTargetLowering::LowerJumpTable(SDValue Op, SelectionDAG &DAG) const {
   }
 
   unsigned MOHiFlag, MOLoFlag;
+  // Adds the e200 behavior in PPCTargetLowering::LowerJumpTable.
   bool IsPIC = usePICAccess(DAG, SDLoc(JT), Subtarget);
   getLabelAccessInfo(IsPIC, Subtarget, MOHiFlag, MOLoFlag);
 
@@ -3350,6 +3371,7 @@ SDValue PPCTargetLowering::LowerBlockAddress(SDValue Op,
   }
 
   // 32-bit position-independent ELF stores the BlockAddress in the .got.
+  // Adds the e200 behavior in PPCTargetLowering::LowerBlockAddress.
   bool IsPIC = usePICAccess(DAG, SDLoc(BASDN), Subtarget);
   if (Subtarget.is32BitELFABI() && IsPIC)
     return getTOCEntry(
@@ -3365,6 +3387,7 @@ SDValue PPCTargetLowering::LowerBlockAddress(SDValue Op,
 
 SDValue PPCTargetLowering::LowerGlobalTLSAddress(SDValue Op,
                                               SelectionDAG &DAG) const {
+  // Adds the e200 behavior in PPCTargetLowering::LowerGlobalTLSAddress.
   // The VLE relocations have no TLS forms for the split immediate fields
   // (VLEPIM Rev. 1, Table 2-4), and the embedded ABI, which VLE belongs to,
   // does not support TLS (Power Architecture 32-bit ABI Supplement 1.0
@@ -3700,7 +3723,11 @@ SDValue PPCTargetLowering::LowerGlobalTLSAddressLinux(SDValue Op,
   llvm_unreachable("Unknown TLS model!");
 }
 
-// Implements: SRS071
+// Records the e200 behavior covered by PPCISelLowering.
+// [Req: SRS071]
+
+// Records the e200 behavior covered by PPCISelLowering.
+// [Req: SRS071]
 bool PPCTargetLowering::isSmallDataGlobal(const GlobalValue *GV) const {
   if (Subtarget.isPPC64() || !Subtarget.isSVR4ABI() ||
       getTargetMachine().isPositionIndependent())
@@ -3711,7 +3738,9 @@ bool PPCTargetLowering::isSmallDataGlobal(const GlobalValue *GV) const {
   return GO && TLOF->isGlobalInSmallSection(GO, getTargetMachine());
 }
 
-// Implements: SRS060
+// Records the e200 behavior covered by PPCISelLowering.
+// [Req: SRS060]
+
 SDValue PPCTargetLowering::LowerGlobalAddress(SDValue Op,
                                               SelectionDAG &DAG) const {
   EVT PtrVT = Op.getValueType();
@@ -3743,6 +3772,7 @@ SDValue PPCTargetLowering::LowerGlobalAddress(SDValue Op,
   }
 
   unsigned MOHiFlag, MOLoFlag;
+  // Adds the e200 behavior in PPCTargetLowering::LowerGlobalAddress.
   bool IsPIC = usePICAccess(DAG, DL, Subtarget);
   getLabelAccessInfo(IsPIC, Subtarget, MOHiFlag, MOLoFlag, GV);
 
@@ -3753,6 +3783,7 @@ SDValue PPCTargetLowering::LowerGlobalAddress(SDValue Op,
     return getTOCEntry(DAG, DL, GA);
   }
 
+  // Adds the e200 behavior in PPCTargetLowering::LowerGlobalAddress.
   // Small data (-msdata=eabi): one instruction, sym@sda21 from base 0, reaches
   // the global; the linker supplies r13, r2 or r0 (PowerPC EABI 4.8).
   if (isSmallDataGlobal(GV)) {
@@ -3773,6 +3804,7 @@ SDValue PPCTargetLowering::LowerGlobalAddress(SDValue Op,
 /// compare. The instructions order zeros and infinities as IEEE 754 does
 /// (+0 = -0) and treat a NaN as a number (e200z4 RM, efscmplt), so they are
 /// exact when no operand can be a NaN or the predicate does not care.
+// Reports whether is SPE Compare Exact holds for the e200 target.
 static bool isSPECompareExact(SDValue LHS, SDValue RHS, ISD::CondCode CC,
                               SDNodeFlags Flags, SelectionDAG &DAG) {
   if (Flags.hasNoNaNs() || ISD::getUnorderedFlavor(CC) == 2)
@@ -3787,7 +3819,10 @@ static bool isSPECompareExact(SDValue LHS, SDValue RHS, ISD::CondCode CC,
 /// test of the bits of each operand that may be a NaN. An ordered predicate
 /// is the compare AND "no operand is a NaN"; an unordered one is the compare
 /// OR "an operand is a NaN".
-// Implements: SRS080
+// [Req: SRS080]
+
+// Lowers spef 32 compare for the e200 target.
+// [Req: SRS080]
 static SDValue lowerSPEF32Compare(SDValue LHS, SDValue RHS, ISD::CondCode CC,
                                   EVT VT, const SDLoc &dl,
                                   SelectionDAG &DAG) {
@@ -3838,6 +3873,7 @@ SDValue PPCTargetLowering::LowerSETCC(SDValue Op, SelectionDAG &DAG) const {
   EVT LHSVT = LHS.getValueType();
   SDLoc dl(Op);
 
+  // (strict compares, and f64 compares that may see a NaN).
   if (Subtarget.hasSPE() && !IsStrict &&
       (LHSVT == MVT::f32 || LHSVT == MVT::f64)) {
     if (isSPECompareExact(LHS, RHS, CC, Flags, DAG))
@@ -3927,10 +3963,12 @@ SDValue PPCTargetLowering::LowerBR_CC(SDValue Op, SelectionDAG &DAG) const {
   EVT LHSVT = LHS.getValueType();
   SDLoc dl(Op);
 
+  // Adds the e200 behavior in PPCTargetLowering::LowerBR_CC.
   if ((LHSVT == MVT::f32 || LHSVT == MVT::f64) &&
       isSPECompareExact(LHS, RHS, CC, Flags, DAG))
     return Op;
 
+  // Adds the e200 behavior in PPCTargetLowering::LowerBR_CC.
   if (LHSVT == MVT::f32) {
     EVT CCVT =
         getSetCCResultType(DAG.getDataLayout(), *DAG.getContext(), LHSVT);
@@ -4535,6 +4573,7 @@ SDValue PPCTargetLowering::LowerFormalArguments_32SVR4(
         case MVT::f128:
           RC = &PPC::VRRCRegClass;
           break;
+        // SPE 64-bit vectors arrive in one 64-bit GPR (ATR-SPE).
         // SPE 64-bit vectors arrive in one 64-bit GPR (ATR-SPE).
         case MVT::v2i32:
         case MVT::v4i16:
@@ -5351,6 +5390,7 @@ bool PPCTargetLowering::IsEligibleForTailCallOptimization_64SVR4(
 // Without -tailcallopt, fastcc passes arguments, returns values and preserves
 // registers as the C convention does on 32-bit SVR4. coldcc returns values
 // and preserves registers differently, so it is paired only with itself.
+// Defines are Calling Conv Eligible For Sib Call 32 SVR 4 for the e200 target.
 static bool areCallingConvEligibleForSibCall_32SVR4(CallingConv::ID CallerCC,
                                                     CallingConv::ID CalleeCC) {
   auto IsCOrFast = [](CallingConv::ID CC) {
@@ -5367,7 +5407,11 @@ static bool areCallingConvEligibleForSibCall_32SVR4(CallingConv::ID CallerCC,
 /// restores LR and the nonvolatile registers, and the call becomes a branch
 /// (b, bctr, or e_b and se_bctr in VLE code) that leaves LR pointing to the
 /// caller's caller.
-// Implements: SRS065
+// Records the e200 behavior covered by PPCISelLowering.
+// [Req: SRS065]
+
+// Defines Is Eligible For Sib Call 32 SVR 4 for the e200 target.
+// [Req: SRS065]
 bool PPCTargetLowering::IsEligibleForSibCall_32SVR4(
     CallingConv::ID CalleeCC, CallingConv::ID CallerCC, const CallBase *CB,
     bool isVarArg, const SmallVectorImpl<ISD::OutputArg> &Outs,
@@ -5466,6 +5510,7 @@ static SDNode *isBLACompatibleAddress(SDValue Op, SelectionDAG &DAG) {
   ConstantSDNode *C = dyn_cast<ConstantSDNode>(Op);
   if (!C) return nullptr;
 
+  // (VLE Programming Environments Manual, Rev. 0, Table 2-2).
   // VLE branch targets are relative to the branch; there is no absolute form
   // (VLE Programming Environments Manual, Rev. 0, Table 2-2).
   if (DAG.getSubtarget<PPCSubtarget>().hasVLE())
@@ -5826,6 +5871,7 @@ static SDValue transformCallee(const SDValue &Callee, SelectionDAG &DAG,
   // The PLT is only used in 32-bit ELF PIC mode.  Attempting to use the PLT in
   // a static relocation model causes some versions of GNU LD (2.17.50, at
   // least) to force BSS-PLT, instead of secure-PLT, even if all objects are
+  // Adds the e200 behavior in transformCallee.
   // built with secure-PLT. VLE code has no PLT calls: usePICAccess diagnoses
   // them, so ask only for a direct call.
   auto UsePlt = [&]() {
@@ -5852,6 +5898,7 @@ static SDValue transformCallee(const SDValue &Callee, SelectionDAG &DAG,
       return getAIXFuncEntryPointSymbolSDNode(GV);
     }
     return DAG.getTargetGlobalAddress(GV, dl, Callee.getValueType(), 0,
+                                      // Adds the e200 behavior in transformCallee.
                                       UsePlt() ? PPCII::MO_PLT : 0);
   }
 
@@ -5880,6 +5927,7 @@ static SDValue transformCallee(const SDValue &Callee, SelectionDAG &DAG,
       SymName = getExternalFunctionEntryPointSymbol(SymName)->getName().data();
     }
     return DAG.getTargetExternalSymbol(SymName, Callee.getValueType(),
+                                       // Adds the e200 behavior in transformCallee.
                                        UsePlt() ? PPCII::MO_PLT : 0);
   }
 
@@ -6268,6 +6316,7 @@ PPCTargetLowering::LowerCall(TargetLowering::CallLoweringInfo &CLI,
 
     isTailCall =
         isEligibleForTCO(GV, CallConv, CallerCC, CB, isVarArg, Outs, Ins,
+                         // Adds the e200 behavior in PPCTargetLowering::LowerCall.
                          &(MF.getFunction()), IsCalleeExternalSymbol, &MF);
     if (isTailCall) {
       ++NumTailCalls;
@@ -6283,6 +6332,7 @@ PPCTargetLowering::LowerCall(TargetLowering::CallLoweringInfo &CLI,
       // 32-bit SVR4 sibling calls may likewise be indirect, to an external
       // symbol or to an absolute address.
       assert((Subtarget.isUsingPCRelativeCalls() ||
+              // Adds the e200 behavior in PPCTargetLowering::LowerCall.
               Subtarget.is32BitELFABI() ||
               isa<GlobalAddressSDNode>(Callee)) &&
              "Callee should be an llvm::Function object.");
@@ -12025,6 +12075,7 @@ SDValue PPCTargetLowering::LowerINTRINSIC_VOID(SDValue Op,
       // ordering?
       Val = DAG.getNode(ISD::TRUNCATE, DL, MVT::i64, Val);
     }
+    // Adds the e200 behavior in PPCTargetLowering::LowerINTRINSIC_VOID.
     unsigned Opcode = Subtarget.isPPC64()  ? PPC::CFENCE8
                       : Subtarget.hasVLE() ? PPC::CFENCE_VLE
                                            : PPC::CFENCE;
@@ -13289,6 +13340,7 @@ SDValue PPCTargetLowering::LowerSCMP(SDValue Op, SelectionDAG &DAG) const {
   SDValue Cmp = SDValue(DAG.getMachineNode(CmpOpc, DL, MVT::i32, LHS, RHS), 0);
 
   // Move comparison result to a fixed CR field to have known bit positions.
+  // Move comparison result to a fixed CR field to have known bit positions.
   // That is CR7, except in VLE code: a compare whose second operand is a
   // constant becomes e_cmpi, which names only CR0-CR3, or e_cmp16i, which
   // names only CR0 (VLE Programming Environments Manual, Rev. 0, 2.3.1.1 and
@@ -13298,6 +13350,7 @@ SDValue PPCTargetLowering::LowerSCMP(SDValue Op, SelectionDAG &DAG) const {
   SDValue CRReg = DAG.getRegister(UseCR0 ? PPC::CR0 : PPC::CR7, MVT::i32);
   SDValue InGlue; // Null incoming glue
   SDValue CopyToReg =
+      // Adds the e200 behavior in PPCTargetLowering::LowerSCMP.
       DAG.getCopyToReg(DAG.getEntryNode(), DL, CRReg, Cmp, InGlue);
   SDValue Glue = CopyToReg.getValue(1);
 
@@ -13305,6 +13358,7 @@ SDValue PPCTargetLowering::LowerSCMP(SDValue Op, SelectionDAG &DAG) const {
   unsigned MFOCRFOpc = Use64BitOps ? PPC::MFOCRF8 : PPC::MFOCRF;
   EVT MFVT = Use64BitOps ? MVT::i64 : MVT::i32;
   SDValue MFOCRF =
+      // Adds the e200 behavior in PPCTargetLowering::LowerSCMP.
       SDValue(DAG.getMachineNode(MFOCRFOpc, DL, MFVT, CRReg, Glue), 0);
 
   // Bits of CR field n in the result (after MFOCRF), 28-31 for CR7:
@@ -13316,6 +13370,7 @@ SDValue PPCTargetLowering::LowerSCMP(SDValue Op, SelectionDAG &DAG) const {
   // Extract LT and GT bits using RLWINM
   unsigned RLWinmOpc = Use64BitOps ? PPC::RLWINM8 : PPC::RLWINM;
 
+  // Adds the e200 behavior in PPCTargetLowering::LowerSCMP.
   // Extract LT bit (Bit 4n -> Rotate Left 4n + 1 to move to bit 31, then mask)
   SDValue LTOps[] = {MFOCRF,
                      DAG.getTargetConstant(4 * CRField + 1, DL, MVT::i32),
@@ -13323,6 +13378,7 @@ SDValue PPCTargetLowering::LowerSCMP(SDValue Op, SelectionDAG &DAG) const {
                      DAG.getTargetConstant(31, DL, MVT::i32)};
   SDValue LTBit = SDValue(DAG.getMachineNode(RLWinmOpc, DL, MFVT, LTOps), 0);
 
+  // Adds the e200 behavior in PPCTargetLowering::LowerSCMP.
   // Extract GT bit (Bit 4n + 1 -> Rotate Left 4n + 2 to move to bit 31, then
   // mask)
   SDValue GTOps[] = {MFOCRF,
@@ -13349,6 +13405,7 @@ SDValue PPCTargetLowering::LowerSCMP(SDValue Op, SelectionDAG &DAG) const {
 /// LowerOperation - Provide custom lowering hooks for some operations.
 ///
 SDValue PPCTargetLowering::LowerOperation(SDValue Op, SelectionDAG &DAG) const {
+  // Adds the e200 behavior in PPCTargetLowering::LowerOperation.
   // SPE: a word of a v2i32 or v2f32 at a constant index is selected directly;
   // a variable index is expanded through memory.
   if ((Op.getOpcode() == ISD::EXTRACT_VECTOR_ELT ||
@@ -20322,6 +20379,7 @@ bool PPCTargetLowering::useLoadStackGuardNode(const Module &M) const {
 TargetLowering::FPImmAction
 PPCTargetLowering::getFPImmAction(const APFloat &Imm, EVT VT,
                                   bool ForCodeSize) const {
+  // Adds the e200 behavior in PPCTargetLowering::getFPImmAction.
   // The embedded floating-point instructions keep an f32 in a GPR (SPE
   // Programming Environments Manual, Rev. 0, 5.1), so its bits are built
   // like any 32-bit integer constant, without a load.
@@ -20891,6 +20949,7 @@ SDValue PPCTargetLowering::combineFMALike(SDNode *N,
 
 bool PPCTargetLowering::mayBeEmittedAsTailCall(const CallInst *CI) const {
   // Only duplicate to increase tail-calls for the SysV ABIs.
+  // Only duplicate to increase tail-calls for the SysV ABIs.
   if (!Subtarget.is64BitELFABI() && !Subtarget.is32BitELFABI())
     return false;
 
@@ -20910,6 +20969,7 @@ bool PPCTargetLowering::mayBeEmittedAsTailCall(const CallInst *CI) const {
     return false;
 
   const Function *Caller = CI->getParent()->getParent();
+  // IsEligibleForSibCall_32SVR4); -tailcallopt keeps fastcc tail calls only.
   // 32-bit SVR4 makes sibling calls in non-PIC code only (see
   // IsEligibleForSibCall_32SVR4); -tailcallopt keeps fastcc tail calls only.
   if (Subtarget.is32BitELFABI())
