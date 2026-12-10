@@ -1,7 +1,8 @@
 // IRS049 macros for the e200z425n3. The name begins with e200z4; that prefix
 // is not this core.
-// Verifies: IRS049
-// Verifies: SRS180
+// Records the e200 behavior covered by ppc-e200z425n3.
+// [Req: IRS049]
+// [Req: SRS180]
 
 // RUN: %clang_cc1 -E -dM -ffreestanding -triple=powerpc-unknown-eabi \
 // RUN:   -target-cpu e200z425n3 < /dev/null | \
