@@ -66,6 +66,7 @@ e200z7260n3 e200z7260n3 yes hard
 
 # run LOG COMMAND...: run COMMAND with its output in LOG, and show the end of
 # LOG if it fails.
+# Defines run for the e200 target.
 run() {
   log=$1
   shift
@@ -116,7 +117,8 @@ echo "$VARIANTS" | while read -r name cpu vle float; do
   # does not have, so the soft-float variants get no EWL until IRS029 settles
   # the format. The C++ libraries are left out, as EWL has no sources for the
   # C++ ABI library they need.
-  # Implements: SRS229
+  # [Req: SRS229]
+
   if [ "$vle" = yes ] && [ "$float" = hard ]; then
     run "$dir-ewl.cmake.log" cmake -G Ninja -S "$EWL" -B "$dir-ewl" \
       -DEWL_LLVM_ROOT="$BUILD" \
@@ -128,7 +130,8 @@ echo "$VARIANTS" | while read -r name cpu vle float; do
     # The -lc of the driver: the C99 library with the math and runtime
     # libraries, as ewl_c9x.specs of the GCC toolchain links them. lld looks
     # for the names in a linker script in the directory of the script first.
-    # Implements: SRS231
+    # [Req: SRS231]
+
     echo 'GROUP ( libc99.a libm.a librt.a )' > "$RUNTIMES/$name/lib/libc.a"
   fi
 
