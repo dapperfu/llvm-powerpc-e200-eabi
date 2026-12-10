@@ -1,5 +1,7 @@
-/* Implements: SRS226 */
-/* Implements: IRS060 */
+/* Describes the e200 memory image produced by this linker script.
+ * [Req: SRS226]
+ * [Req: IRS060]
+ */
 /* The Core 0 comment attributes seven 256 KB blocks from
  * 0x01000000 to this core, and calls private SRAM the Table 4
  * window at 0x40000000 less a 4 KB shared slice. Table 2 prints
