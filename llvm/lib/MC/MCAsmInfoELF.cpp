@@ -48,7 +48,9 @@ static void printName(raw_ostream &OS, StringRef Name) {
   OS << '"';
 }
 
-// Implements: IRS017
+// Records the e200 behavior covered by MCAsmInfoELF.
+// [Req: IRS017]
+
 static void printSwitchToSection(const MCAsmInfo &MAI, const MCSection &Section,
                                  uint32_t Subsection, const Triple &T,
                                  raw_ostream &OS) {
@@ -125,6 +127,7 @@ static void printSwitchToSection(const MCAsmInfo &MAI, const MCSection &Section,
   } else if (Arch == Triple::hexagon) {
     if (Flags & ELF::SHF_HEX_GPREL)
       OS << 's';
+  // Adds the e200 behavior in printSwitchToSection.
   } else if (Arch == Triple::ppc) {
     if (Flags & ELF::SHF_PPC_VLE)
       OS << 'v';
