@@ -15,7 +15,9 @@
 
 namespace llvm {
 namespace PPC {
-// Implements: SRS045
+// Records the e200 behavior covered by PPCFixupKinds.
+// [Req: SRS045]
+
 enum Fixups {
   // 24-bit PC relative relocation for direct branches like 'b' and 'bl'.
   fixup_ppc_br24 = FirstTargetFixupKind,
