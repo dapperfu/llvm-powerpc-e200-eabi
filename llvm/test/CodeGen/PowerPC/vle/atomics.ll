@@ -33,4 +33,5 @@ define i8 @swap_i8(ptr %p, i8 %v) {
   %old = atomicrmw xchg ptr %p, i8 %v monotonic
   ret i8 %old
 }
-; Verifies: SRS067
+; Records the e200 behavior covered by atomics.
+; [Req: SRS067]
