@@ -195,4 +195,5 @@ Symbols:
     Section: .bss
     Value:   0x4000FFF0
     Size:    0x10
-# Verifies: SRS055
+# Records the e200 behavior covered by address-pairs.
+# [Req: SRS055]
