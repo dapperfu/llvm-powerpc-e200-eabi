@@ -25,6 +25,20 @@
 //   e200z446n3, e200z448n3, e200z4256n3, e200z4201n3, e200z7260n3, e200z6 or
 //   e200z6vle. SRS212 conflicts; see DRD-PPCTARGETPARSER-DEF-001.
 //   N/A - the Linux and AIX feature tables are upstream LLVM data.
+// [Req: SRS004]
+// [Req: SRS203]
+// [Req: SRS204]
+// [Req: IRS053]
+// [Req: IRS047]
+// [Req: IRS057]
+// [Req: IRS058]
+// [Req: SRS180]
+// [Req: SRS213]
+// [Req: SRS214]
+// [Req: SRS232]
+// [Req: SRS233]
+// [Req: SRS237]
+// [Req: SRS238]
 //
 // References:
 //   NXP/Freescale:
