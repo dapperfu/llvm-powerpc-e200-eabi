@@ -18,8 +18,10 @@
 
 using namespace llvm;
 
-// Implements: SRS037
-// Implements: IRS015
+// Records the e200 behavior covered by PPCMCAsmInfo.
+// [Req: SRS037]
+// [Req: IRS015]
+
 constexpr EnumStringDef<MCAsmInfo::AtSpecifierKind> ELFAtSpecifierDefs[] = {
     {{"DTPREL"}, PPC::S_DTPREL},
     {{"GOT"}, PPC::S_GOT},
@@ -202,6 +204,7 @@ PPCELFMCAsmInfo::PPCELFMCAsmInfo(bool is64Bit, const Triple &T,
 
   DollarIsPC = true;
 
+  // Adds the e200 behavior in PPCELFMCAsmInfo::PPCELFMCAsmInfo.
   // Set up DWARF directives. The DWARF minimum_instruction_length and the CIE
   // code alignment factor both come from MinInstAlignment, and MC divides
   // every line and CFA address advance by it. Embedded 32-bit targets can run
