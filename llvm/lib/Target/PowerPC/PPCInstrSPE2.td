@@ -19,6 +19,7 @@
 //
 //===----------------------------------------------------------------------===//
 
+// PPCInstrSPE.td. The accumulator uses and defs follow the SPE2PIM pages.
 class SPE2Form<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                InstrItinClass itin>
     : I<4, OOL, IOL, asmstr, itin> {
@@ -26,6 +27,7 @@ class SPE2Form<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{0...31} = fixed;
 }
 
+// Defines the S P E2 Form_ R T_ R A_ R B class used by the e200 PowerPC target.
 class SPE2Form_RT_RA_RB<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                         InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -37,6 +39,7 @@ class SPE2Form_RT_RA_RB<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{16...20} = RB;
 }
 
+// Defines the S P E2 Form_ R T_ R A class used by the e200 PowerPC target.
 class SPE2Form_RT_RA<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                      InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -46,6 +49,7 @@ class SPE2Form_RT_RA<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{11...15} = RA;
 }
 
+// Defines the S P E2 Form_ R T_ R A_ I17_20 class used by the e200 PowerPC target.
 class SPE2Form_RT_RA_I17_20<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                             InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -57,6 +61,7 @@ class SPE2Form_RT_RA_I17_20<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{17...20} = I17_20;
 }
 
+// Defines the S P E2 Form_cr D_ R A_ R B class used by the e200 PowerPC target.
 class SPE2Form_crD_RA_RB<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                          InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -68,6 +73,7 @@ class SPE2Form_crD_RA_RB<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{16...20} = RB;
 }
 
+// Defines the S P E2 Form_ R T_ R A_ I16_18_ I31_19_20 class used by the e200 PowerPC target.
 class SPE2Form_RT_RA_I16_18_I31_19_20<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                                       InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -82,6 +88,7 @@ class SPE2Form_RT_RA_I16_18_I31_19_20<bits<32> fixed, dag OOL, dag IOL, string a
   let Inst{19...20} = I31_19_20{1...0};
 }
 
+// Defines the S P E2 Form_ R T_ R A_ I17_18_ I19_20 class used by the e200 PowerPC target.
 class SPE2Form_RT_RA_I17_18_I19_20<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                                    InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -95,6 +102,7 @@ class SPE2Form_RT_RA_I17_18_I19_20<bits<32> fixed, dag OOL, dag IOL, string asms
   let Inst{19...20} = I19_20;
 }
 
+// Defines the S P E2 Form_ R T_ R A_ D class used by the e200 PowerPC target.
 class SPE2Form_RT_RA_D<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                        InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin>, MemriOp {
@@ -106,6 +114,7 @@ class SPE2Form_RT_RA_D<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{16...20} = D;
 }
 
+// Defines the S P E2 Form_ R T class used by the e200 PowerPC target.
 class SPE2Form_RT<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                   InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -113,6 +122,7 @@ class SPE2Form_RT<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{6...10} = RT;
 }
 
+// Defines the S P E2 Form_ R T_ R A_ I18_20 class used by the e200 PowerPC target.
 class SPE2Form_RT_RA_I18_20<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                             InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -124,6 +134,7 @@ class SPE2Form_RT_RA_I18_20<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{18...20} = I18_20;
 }
 
+// Defines the S P E2 Form_ R T_ R A_ I16_18 class used by the e200 PowerPC target.
 class SPE2Form_RT_RA_I16_18<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                             InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -135,6 +146,7 @@ class SPE2Form_RT_RA_I16_18<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{16...18} = I16_18;
 }
 
+// Defines the S P E2 Form_ R T_ R A_ I17_18 class used by the e200 PowerPC target.
 class SPE2Form_RT_RA_I17_18<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                             InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -146,6 +158,7 @@ class SPE2Form_RT_RA_I17_18<bits<32> fixed, dag OOL, dag IOL, string asmstr,
   let Inst{17...18} = I17_18;
 }
 
+// Defines the S P E2 Form_ R T_ R A_ R B_ I29_31 class used by the e200 PowerPC target.
 class SPE2Form_RT_RA_RB_I29_31<bits<32> fixed, dag OOL, dag IOL, string asmstr,
                                InstrItinClass itin>
     : SPE2Form<fixed, OOL, IOL, asmstr, itin> {
@@ -194,6 +207,8 @@ let DecoderNamespace = "SPE", Predicates = [HasSPE, HasSPE2] in {
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-18
+// Defines the SPE2 circinc instruction.
+// CIRCINC is the SPE2 mnemonic circinc.
 def CIRCINC : SPE2Form_RT_RA_RB<0x10000210,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "circinc $RT, $RA, $RB", IIC_VecGeneral>;
@@ -231,6 +246,8 @@ def CIRCINC : SPE2Form_RT_RA_RB<0x10000210,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-21
+// Defines the SPE2 evabsb instruction.
+// EVABSB is the SPE2 mnemonic evabsb.
 def EVABSB : SPE2Form_RT_RA<0x10001208,
     (outs sperc:$RT), (ins sperc:$RA),
     "evabsb $RT, $RA", IIC_VecGeneral>;
@@ -268,6 +285,8 @@ def EVABSB : SPE2Form_RT_RA<0x10001208,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-22
+// Defines the SPE2 evabsbs instruction.
+// EVABSBS is the SPE2 mnemonic evabsbs.
 def EVABSBS : SPE2Form_RT_RA<0x10005208,
     (outs sperc:$RT), (ins sperc:$RA),
     "evabsbs $RT, $RA", IIC_VecGeneral>;
@@ -305,6 +324,8 @@ def EVABSBS : SPE2Form_RT_RA<0x10005208,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-23
+// Defines the SPE2 evabsd instruction.
+// EVABSD is the SPE2 mnemonic evabsd.
 def EVABSD : SPE2Form_RT_RA<0x10003208,
     (outs sperc:$RT), (ins sperc:$RA),
     "evabsd $RT, $RA", IIC_VecGeneral>;
@@ -342,6 +363,8 @@ def EVABSD : SPE2Form_RT_RA<0x10003208,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-24
+// Defines the SPE2 evabsdifsb instruction.
+// EVABSDIFSB is the SPE2 mnemonic evabsdifsb.
 def EVABSDIFSB : SPE2Form_RT_RA_RB<0x10000633,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evabsdifsb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -379,6 +402,8 @@ def EVABSDIFSB : SPE2Form_RT_RA_RB<0x10000633,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-25
+// Defines the SPE2 evabsdifsh instruction.
+// EVABSDIFSH is the SPE2 mnemonic evabsdifsh.
 def EVABSDIFSH : SPE2Form_RT_RA_RB<0x10000635,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evabsdifsh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -416,6 +441,8 @@ def EVABSDIFSH : SPE2Form_RT_RA_RB<0x10000635,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-26
+// Defines the SPE2 evabsdifsw instruction.
+// EVABSDIFSW is the SPE2 mnemonic evabsdifsw.
 def EVABSDIFSW : SPE2Form_RT_RA_RB<0x10000631,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evabsdifsw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -453,6 +480,8 @@ def EVABSDIFSW : SPE2Form_RT_RA_RB<0x10000631,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-27
+// Defines the SPE2 evabsdifub instruction.
+// EVABSDIFUB is the SPE2 mnemonic evabsdifub.
 def EVABSDIFUB : SPE2Form_RT_RA_RB<0x10000632,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evabsdifub $RT, $RA, $RB", IIC_VecGeneral>;
@@ -490,6 +519,8 @@ def EVABSDIFUB : SPE2Form_RT_RA_RB<0x10000632,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-28
+// Defines the SPE2 evabsdifuh instruction.
+// EVABSDIFUH is the SPE2 mnemonic evabsdifuh.
 def EVABSDIFUH : SPE2Form_RT_RA_RB<0x10000634,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evabsdifuh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -527,6 +558,8 @@ def EVABSDIFUH : SPE2Form_RT_RA_RB<0x10000634,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-29
+// Defines the SPE2 evabsdifuw instruction.
+// EVABSDIFUW is the SPE2 mnemonic evabsdifuw.
 def EVABSDIFUW : SPE2Form_RT_RA_RB<0x10000630,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evabsdifuw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -564,6 +597,8 @@ def EVABSDIFUW : SPE2Form_RT_RA_RB<0x10000630,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-30
+// Defines the SPE2 evabsds instruction.
+// EVABSDS is the SPE2 mnemonic evabsds.
 def EVABSDS : SPE2Form_RT_RA<0x10007208,
     (outs sperc:$RT), (ins sperc:$RA),
     "evabsds $RT, $RA", IIC_VecGeneral>;
@@ -601,6 +636,8 @@ def EVABSDS : SPE2Form_RT_RA<0x10007208,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-31
+// Defines the SPE2 evabsh instruction.
+// EVABSH is the SPE2 mnemonic evabsh.
 def EVABSH : SPE2Form_RT_RA<0x10002208,
     (outs sperc:$RT), (ins sperc:$RA),
     "evabsh $RT, $RA", IIC_VecGeneral>;
@@ -638,6 +675,8 @@ def EVABSH : SPE2Form_RT_RA<0x10002208,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-32
+// Defines the SPE2 evabshs instruction.
+// EVABSHS is the SPE2 mnemonic evabshs.
 def EVABSHS : SPE2Form_RT_RA<0x10006208,
     (outs sperc:$RT), (ins sperc:$RA),
     "evabshs $RT, $RA", IIC_VecGeneral>;
@@ -675,6 +714,8 @@ def EVABSHS : SPE2Form_RT_RA<0x10006208,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-33
+// Defines the SPE2 evabss instruction.
+// EVABSS is the SPE2 mnemonic evabss.
 def EVABSS : SPE2Form_RT_RA<0x10004208,
     (outs sperc:$RT), (ins sperc:$RA),
     "evabss $RT, $RA", IIC_VecGeneral>;
@@ -712,6 +753,8 @@ def EVABSS : SPE2Form_RT_RA<0x10004208,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-34
+// Defines the SPE2 evadd2subf2h instruction.
+// EVADD2SUBF2H is the SPE2 mnemonic evadd2subf2h.
 def EVADD2SUBF2H : SPE2Form_RT_RA_RB<0x100004A8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evadd2subf2h $RT, $RA, $RB", IIC_VecGeneral>;
@@ -749,6 +792,8 @@ def EVADD2SUBF2H : SPE2Form_RT_RA_RB<0x100004A8,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-35
+// Defines the SPE2 evadd2subf2hss instruction.
+// EVADD2SUBF2HSS is the SPE2 mnemonic evadd2subf2hss.
 def EVADD2SUBF2HSS : SPE2Form_RT_RA_RB<0x100004A9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evadd2subf2hss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -786,6 +831,8 @@ def EVADD2SUBF2HSS : SPE2Form_RT_RA_RB<0x100004A9,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-37
+// Defines the SPE2 evaddb instruction.
+// EVADDB is the SPE2 mnemonic evaddb.
 def EVADDB : SPE2Form_RT_RA_RB<0x10000494,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -823,6 +870,8 @@ def EVADDB : SPE2Form_RT_RA_RB<0x10000494,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-38
+// Defines the SPE2 evaddbss instruction.
+// EVADDBSS is the SPE2 mnemonic evaddbss.
 def EVADDBSS : SPE2Form_RT_RA_RB<0x10000495,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddbss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -860,6 +909,8 @@ def EVADDBSS : SPE2Form_RT_RA_RB<0x10000495,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-39
+// Defines the SPE2 evaddbus instruction.
+// EVADDBUS is the SPE2 mnemonic evaddbus.
 def EVADDBUS : SPE2Form_RT_RA_RB<0x100004A1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddbus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -897,6 +948,8 @@ def EVADDBUS : SPE2Form_RT_RA_RB<0x100004A1,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-40
+// Defines the SPE2 evaddd instruction.
+// EVADDD is the SPE2 mnemonic evaddd.
 def EVADDD : SPE2Form_RT_RA_RB<0x10000490,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddd $RT, $RA, $RB", IIC_VecGeneral>;
@@ -934,6 +987,8 @@ def EVADDD : SPE2Form_RT_RA_RB<0x10000490,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-41
+// Defines the SPE2 evadddss instruction.
+// EVADDDSS is the SPE2 mnemonic evadddss.
 def EVADDDSS : SPE2Form_RT_RA_RB<0x10000491,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evadddss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -971,6 +1026,8 @@ def EVADDDSS : SPE2Form_RT_RA_RB<0x10000491,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-42
+// Defines the SPE2 evadddus instruction.
+// EVADDDUS is the SPE2 mnemonic evadddus.
 def EVADDDUS : SPE2Form_RT_RA_RB<0x100004A0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evadddus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1008,6 +1065,8 @@ def EVADDDUS : SPE2Form_RT_RA_RB<0x100004A0,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-43
+// Defines the SPE2 evaddh instruction.
+// EVADDH is the SPE2 mnemonic evaddh.
 def EVADDH : SPE2Form_RT_RA_RB<0x10000488,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1045,6 +1104,8 @@ def EVADDH : SPE2Form_RT_RA_RB<0x10000488,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-44
+// Defines the SPE2 evaddhhisw instruction.
+// EVADDHHISW is the SPE2 mnemonic evaddhhisw.
 def EVADDHHISW : SPE2Form_RT_RA_RB<0x100004D9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddhhisw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1082,6 +1143,8 @@ def EVADDHHISW : SPE2Form_RT_RA_RB<0x100004D9,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-45
+// Defines the SPE2 evaddhhiuw instruction.
+// EVADDHHIUW is the SPE2 mnemonic evaddhhiuw.
 def EVADDHHIUW : SPE2Form_RT_RA_RB<0x100004D8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddhhiuw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1119,6 +1182,8 @@ def EVADDHHIUW : SPE2Form_RT_RA_RB<0x100004D8,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-46
+// Defines the SPE2 evaddhlosw instruction.
+// EVADDHLOSW is the SPE2 mnemonic evaddhlosw.
 def EVADDHLOSW : SPE2Form_RT_RA_RB<0x100004DD,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddhlosw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1156,6 +1221,8 @@ def EVADDHLOSW : SPE2Form_RT_RA_RB<0x100004DD,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-47
+// Defines the SPE2 evaddhlouw instruction.
+// EVADDHLOUW is the SPE2 mnemonic evaddhlouw.
 def EVADDHLOUW : SPE2Form_RT_RA_RB<0x100004DC,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddhlouw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1193,6 +1260,8 @@ def EVADDHLOUW : SPE2Form_RT_RA_RB<0x100004DC,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-48
+// Defines the SPE2 evaddhss instruction.
+// EVADDHSS is the SPE2 mnemonic evaddhss.
 def EVADDHSS : SPE2Form_RT_RA_RB<0x10000489,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddhss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1230,6 +1299,8 @@ def EVADDHSS : SPE2Form_RT_RA_RB<0x10000489,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-49
+// Defines the SPE2 evaddhus instruction.
+// EVADDHUS is the SPE2 mnemonic evaddhus.
 def EVADDHUS : SPE2Form_RT_RA_RB<0x100004AC,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddhus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1267,6 +1338,8 @@ def EVADDHUS : SPE2Form_RT_RA_RB<0x100004AC,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-50
+// Defines the SPE2 evaddhx instruction.
+// EVADDHX is the SPE2 mnemonic evaddhx.
 def EVADDHX : SPE2Form_RT_RA_RB<0x1000048C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddhx $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1304,6 +1377,8 @@ def EVADDHX : SPE2Form_RT_RA_RB<0x1000048C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-51
+// Defines the SPE2 evaddhxss instruction.
+// EVADDHXSS is the SPE2 mnemonic evaddhxss.
 def EVADDHXSS : SPE2Form_RT_RA_RB<0x1000048D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddhxss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1341,6 +1416,8 @@ def EVADDHXSS : SPE2Form_RT_RA_RB<0x1000048D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-52
+// Defines the SPE2 evaddhxus instruction.
+// EVADDHXUS is the SPE2 mnemonic evaddhxus.
 def EVADDHXUS : SPE2Form_RT_RA_RB<0x100004AD,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddhxus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1378,6 +1455,8 @@ def EVADDHXUS : SPE2Form_RT_RA_RB<0x100004AD,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-53
+// Defines the SPE2 evaddib instruction.
+// EVADDIB is the SPE2 mnemonic evaddib.
 def EVADDIB : SPE2Form_RT_RA_RB<0x10000203,
     (outs sperc:$RT), (ins sperc:$RB, u5imm:$RA),
     "evaddib $RT, $RB, $RA", IIC_VecGeneral>;
@@ -1415,6 +1494,8 @@ def EVADDIB : SPE2Form_RT_RA_RB<0x10000203,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-54
+// Defines the SPE2 evaddih instruction.
+// EVADDIH is the SPE2 mnemonic evaddih.
 def EVADDIH : SPE2Form_RT_RA_RB<0x10000201,
     (outs sperc:$RT), (ins sperc:$RB, u5imm:$RA),
     "evaddih $RT, $RB, $RA", IIC_VecGeneral>;
@@ -1453,6 +1534,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evaddsmiaa instruction.
+// EVADDSMIAA is the SPE2 mnemonic evaddsmiaa.
 def EVADDSMIAA : SPE2Form_RT_RA<0x10000484,
     (outs sperc:$RT), (ins sperc:$RA),
     "evaddsmiaa $RT, $RA", IIC_VecGeneral>;
@@ -1491,6 +1574,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evaddssiaa instruction.
+// EVADDSSIAA is the SPE2 mnemonic evaddssiaa.
 def EVADDSSIAA : SPE2Form_RT_RA<0x10000481,
     (outs sperc:$RT), (ins sperc:$RA),
     "evaddssiaa $RT, $RA", IIC_VecGeneral>;
@@ -1528,6 +1613,8 @@ def EVADDSSIAA : SPE2Form_RT_RA<0x10000481,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-59
+// Defines the SPE2 evaddsubfh instruction.
+// EVADDSUBFH is the SPE2 mnemonic evaddsubfh.
 def EVADDSUBFH : SPE2Form_RT_RA_RB<0x10000498,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddsubfh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1565,6 +1652,8 @@ def EVADDSUBFH : SPE2Form_RT_RA_RB<0x10000498,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-60
+// Defines the SPE2 evaddsubfhss instruction.
+// EVADDSUBFHSS is the SPE2 mnemonic evaddsubfhss.
 def EVADDSUBFHSS : SPE2Form_RT_RA_RB<0x10000499,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddsubfhss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1602,6 +1691,8 @@ def EVADDSUBFHSS : SPE2Form_RT_RA_RB<0x10000499,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-61
+// Defines the SPE2 evaddsubfhx instruction.
+// EVADDSUBFHX is the SPE2 mnemonic evaddsubfhx.
 def EVADDSUBFHX : SPE2Form_RT_RA_RB<0x1000049C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddsubfhx $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1639,6 +1730,8 @@ def EVADDSUBFHX : SPE2Form_RT_RA_RB<0x1000049C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-62
+// Defines the SPE2 evaddsubfhxss instruction.
+// EVADDSUBFHXSS is the SPE2 mnemonic evaddsubfhxss.
 def EVADDSUBFHXSS : SPE2Form_RT_RA_RB<0x1000049D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddsubfhxss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1676,6 +1769,8 @@ def EVADDSUBFHXSS : SPE2Form_RT_RA_RB<0x1000049D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-63
+// Defines the SPE2 evaddsubfw instruction.
+// EVADDSUBFW is the SPE2 mnemonic evaddsubfw.
 def EVADDSUBFW : SPE2Form_RT_RA_RB<0x100004B8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddsubfw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1713,6 +1808,8 @@ def EVADDSUBFW : SPE2Form_RT_RA_RB<0x100004B8,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-64
+// Defines the SPE2 evaddsubfwss instruction.
+// EVADDSUBFWSS is the SPE2 mnemonic evaddsubfwss.
 def EVADDSUBFWSS : SPE2Form_RT_RA_RB<0x100004B9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddsubfwss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1750,6 +1847,8 @@ def EVADDSUBFWSS : SPE2Form_RT_RA_RB<0x100004B9,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-65
+// Defines the SPE2 evaddsubfwx instruction.
+// EVADDSUBFWX is the SPE2 mnemonic evaddsubfwx.
 def EVADDSUBFWX : SPE2Form_RT_RA_RB<0x100004BC,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddsubfwx $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1787,6 +1886,8 @@ def EVADDSUBFWX : SPE2Form_RT_RA_RB<0x100004BC,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-66
+// Defines the SPE2 evaddsubfwxss instruction.
+// EVADDSUBFWXSS is the SPE2 mnemonic evaddsubfwxss.
 def EVADDSUBFWXSS : SPE2Form_RT_RA_RB<0x100004BD,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddsubfwxss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1825,6 +1926,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evaddusiaa instruction.
+// EVADDUSIAA is the SPE2 mnemonic evaddusiaa.
 def EVADDUSIAA : SPE2Form_RT_RA<0x10000480,
     (outs sperc:$RT), (ins sperc:$RA),
     "evaddusiaa $RT, $RA", IIC_VecGeneral>;
@@ -1862,6 +1965,8 @@ def EVADDUSIAA : SPE2Form_RT_RA<0x10000480,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-71
+// Defines the SPE2 evaddwegsf instruction.
+// EVADDWEGSF is the SPE2 mnemonic evaddwegsf.
 def EVADDWEGSF : SPE2Form_RT_RA_RB<0x100004D1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddwegsf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1899,6 +2004,8 @@ def EVADDWEGSF : SPE2Form_RT_RA_RB<0x100004D1,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-72
+// Defines the SPE2 evaddwegsi instruction.
+// EVADDWEGSI is the SPE2 mnemonic evaddwegsi.
 def EVADDWEGSI : SPE2Form_RT_RA_RB<0x100004D0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddwegsi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1936,6 +2043,8 @@ def EVADDWEGSI : SPE2Form_RT_RA_RB<0x100004D0,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-73
+// Defines the SPE2 evaddwogsf instruction.
+// EVADDWOGSF is the SPE2 mnemonic evaddwogsf.
 def EVADDWOGSF : SPE2Form_RT_RA_RB<0x100004D5,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddwogsf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -1973,6 +2082,8 @@ def EVADDWOGSF : SPE2Form_RT_RA_RB<0x100004D5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-74
+// Defines the SPE2 evaddwogsi instruction.
+// EVADDWOGSI is the SPE2 mnemonic evaddwogsi.
 def EVADDWOGSI : SPE2Form_RT_RA_RB<0x100004D4,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddwogsi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2010,6 +2121,8 @@ def EVADDWOGSI : SPE2Form_RT_RA_RB<0x100004D4,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-75
+// Defines the SPE2 evaddwss instruction.
+// EVADDWSS is the SPE2 mnemonic evaddwss.
 def EVADDWSS : SPE2Form_RT_RA_RB<0x100004B1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddwss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2047,6 +2160,8 @@ def EVADDWSS : SPE2Form_RT_RA_RB<0x100004B1,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-76
+// Defines the SPE2 evaddwus instruction.
+// EVADDWUS is the SPE2 mnemonic evaddwus.
 def EVADDWUS : SPE2Form_RT_RA_RB<0x100004A4,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddwus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2084,6 +2199,8 @@ def EVADDWUS : SPE2Form_RT_RA_RB<0x100004A4,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-77
+// Defines the SPE2 evaddwx instruction.
+// EVADDWX is the SPE2 mnemonic evaddwx.
 def EVADDWX : SPE2Form_RT_RA_RB<0x100004B4,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddwx $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2121,6 +2238,8 @@ def EVADDWX : SPE2Form_RT_RA_RB<0x100004B4,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-78
+// Defines the SPE2 evaddwxss instruction.
+// EVADDWXSS is the SPE2 mnemonic evaddwxss.
 def EVADDWXSS : SPE2Form_RT_RA_RB<0x100004B5,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddwxss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2158,6 +2277,8 @@ def EVADDWXSS : SPE2Form_RT_RA_RB<0x100004B5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-79
+// Defines the SPE2 evaddwxus instruction.
+// EVADDWXUS is the SPE2 mnemonic evaddwxus.
 def EVADDWXUS : SPE2Form_RT_RA_RB<0x100004A5,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evaddwxus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2195,6 +2316,8 @@ def EVADDWXUS : SPE2Form_RT_RA_RB<0x100004A5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-87
+// Defines the SPE2 evavgbs instruction.
+// EVAVGBS is the SPE2 mnemonic evavgbs.
 def EVAVGBS : SPE2Form_RT_RA_RB<0x10000673,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgbs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2232,6 +2355,8 @@ def EVAVGBS : SPE2Form_RT_RA_RB<0x10000673,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-88
+// Defines the SPE2 evavgbsr instruction.
+// EVAVGBSR is the SPE2 mnemonic evavgbsr.
 def EVAVGBSR : SPE2Form_RT_RA_RB<0x1000067B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgbsr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2269,6 +2394,8 @@ def EVAVGBSR : SPE2Form_RT_RA_RB<0x1000067B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-89
+// Defines the SPE2 evavgbu instruction.
+// EVAVGBU is the SPE2 mnemonic evavgbu.
 def EVAVGBU : SPE2Form_RT_RA_RB<0x10000672,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgbu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2306,6 +2433,8 @@ def EVAVGBU : SPE2Form_RT_RA_RB<0x10000672,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-90
+// Defines the SPE2 evavgbur instruction.
+// EVAVGBUR is the SPE2 mnemonic evavgbur.
 def EVAVGBUR : SPE2Form_RT_RA_RB<0x1000067A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgbur $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2343,6 +2472,8 @@ def EVAVGBUR : SPE2Form_RT_RA_RB<0x1000067A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-91
+// Defines the SPE2 evavgds instruction.
+// EVAVGDS is the SPE2 mnemonic evavgds.
 def EVAVGDS : SPE2Form_RT_RA_RB<0x10000677,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgds $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2380,6 +2511,8 @@ def EVAVGDS : SPE2Form_RT_RA_RB<0x10000677,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-92
+// Defines the SPE2 evavgdsr instruction.
+// EVAVGDSR is the SPE2 mnemonic evavgdsr.
 def EVAVGDSR : SPE2Form_RT_RA_RB<0x1000067F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgdsr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2417,6 +2550,8 @@ def EVAVGDSR : SPE2Form_RT_RA_RB<0x1000067F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-93
+// Defines the SPE2 evavgdu instruction.
+// EVAVGDU is the SPE2 mnemonic evavgdu.
 def EVAVGDU : SPE2Form_RT_RA_RB<0x10000676,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgdu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2454,6 +2589,8 @@ def EVAVGDU : SPE2Form_RT_RA_RB<0x10000676,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-94
+// Defines the SPE2 evavgdur instruction.
+// EVAVGDUR is the SPE2 mnemonic evavgdur.
 def EVAVGDUR : SPE2Form_RT_RA_RB<0x1000067E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgdur $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2491,6 +2628,8 @@ def EVAVGDUR : SPE2Form_RT_RA_RB<0x1000067E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-95
+// Defines the SPE2 evavghs instruction.
+// EVAVGHS is the SPE2 mnemonic evavghs.
 def EVAVGHS : SPE2Form_RT_RA_RB<0x10000675,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavghs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2528,6 +2667,8 @@ def EVAVGHS : SPE2Form_RT_RA_RB<0x10000675,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-96
+// Defines the SPE2 evavghsr instruction.
+// EVAVGHSR is the SPE2 mnemonic evavghsr.
 def EVAVGHSR : SPE2Form_RT_RA_RB<0x1000067D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavghsr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2565,6 +2706,8 @@ def EVAVGHSR : SPE2Form_RT_RA_RB<0x1000067D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-97
+// Defines the SPE2 evavghu instruction.
+// EVAVGHU is the SPE2 mnemonic evavghu.
 def EVAVGHU : SPE2Form_RT_RA_RB<0x10000674,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavghu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2602,6 +2745,8 @@ def EVAVGHU : SPE2Form_RT_RA_RB<0x10000674,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-98
+// Defines the SPE2 evavghur instruction.
+// EVAVGHUR is the SPE2 mnemonic evavghur.
 def EVAVGHUR : SPE2Form_RT_RA_RB<0x1000067C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavghur $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2639,6 +2784,8 @@ def EVAVGHUR : SPE2Form_RT_RA_RB<0x1000067C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-99
+// Defines the SPE2 evavgws instruction.
+// EVAVGWS is the SPE2 mnemonic evavgws.
 def EVAVGWS : SPE2Form_RT_RA_RB<0x10000671,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgws $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2676,6 +2823,8 @@ def EVAVGWS : SPE2Form_RT_RA_RB<0x10000671,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-100
+// Defines the SPE2 evavgwsr instruction.
+// EVAVGWSR is the SPE2 mnemonic evavgwsr.
 def EVAVGWSR : SPE2Form_RT_RA_RB<0x10000679,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgwsr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2713,6 +2862,8 @@ def EVAVGWSR : SPE2Form_RT_RA_RB<0x10000679,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-101
+// Defines the SPE2 evavgwu instruction.
+// EVAVGWU is the SPE2 mnemonic evavgwu.
 def EVAVGWU : SPE2Form_RT_RA_RB<0x10000670,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgwu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2750,6 +2901,8 @@ def EVAVGWU : SPE2Form_RT_RA_RB<0x10000670,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-102
+// Defines the SPE2 evavgwur instruction.
+// EVAVGWUR is the SPE2 mnemonic evavgwur.
 def EVAVGWUR : SPE2Form_RT_RA_RB<0x10000678,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evavgwur $RT, $RA, $RB", IIC_VecGeneral>;
@@ -2787,6 +2940,8 @@ def EVAVGWUR : SPE2Form_RT_RA_RB<0x10000678,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-103
+// Defines the SPE2 evclrbe instruction.
+// EVCLRBE is the SPE2 mnemonic evclrbe.
 def EVCLRBE : SPE2Form_RT_RA_I17_20<0x1000024E,
     (outs sperc:$RT), (ins sperc:$RA, u4imm:$I17_20),
     "evclrbe $RT, $RA, $I17_20", IIC_VecGeneral>;
@@ -2824,6 +2979,8 @@ def EVCLRBE : SPE2Form_RT_RA_I17_20<0x1000024E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-104
+// Defines the SPE2 evclrbo instruction.
+// EVCLRBO is the SPE2 mnemonic evclrbo.
 def EVCLRBO : SPE2Form_RT_RA_I17_20<0x1000824E,
     (outs sperc:$RT), (ins sperc:$RA, u4imm:$I17_20),
     "evclrbo $RT, $RA, $I17_20", IIC_VecGeneral>;
@@ -2861,6 +3018,8 @@ def EVCLRBO : SPE2Form_RT_RA_I17_20<0x1000824E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-105
+// Defines the SPE2 evclrh instruction.
+// EVCLRH is the SPE2 mnemonic evclrh.
 def EVCLRH : SPE2Form_RT_RA_I17_20<0x1000824F,
     (outs sperc:$RT), (ins sperc:$RA, u4imm:$I17_20),
     "evclrh $RT, $RA, $I17_20", IIC_VecGeneral>;
@@ -2898,6 +3057,8 @@ def EVCLRH : SPE2Form_RT_RA_I17_20<0x1000824F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // e200z7 RM Table 6-6
+// Defines the SPE2 evcmpeqd instruction.
+// EVCMPEQD is the SPE2 mnemonic evcmpeqd.
 def EVCMPEQD : SPE2Form_crD_RA_RB<0x10200234,
     (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
     "evcmpeqd $crD, $RA, $RB", IIC_VecGeneral>;
@@ -2935,6 +3096,8 @@ def EVCMPEQD : SPE2Form_crD_RA_RB<0x10200234,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // e200z7 RM Table 6-6
+// Defines the SPE2 evcmpgtds instruction.
+// EVCMPGTDS is the SPE2 mnemonic evcmpgtds.
 def EVCMPGTDS : SPE2Form_crD_RA_RB<0x10200231,
     (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
     "evcmpgtds $crD, $RA, $RB", IIC_VecGeneral>;
@@ -2972,6 +3135,8 @@ def EVCMPGTDS : SPE2Form_crD_RA_RB<0x10200231,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // e200z7 RM Table 6-6
+// Defines the SPE2 evcmpgtdu instruction.
+// EVCMPGTDU is the SPE2 mnemonic evcmpgtdu.
 def EVCMPGTDU : SPE2Form_crD_RA_RB<0x10200230,
     (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
     "evcmpgtdu $crD, $RA, $RB", IIC_VecGeneral>;
@@ -3009,6 +3174,8 @@ def EVCMPGTDU : SPE2Form_crD_RA_RB<0x10200230,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // e200z7 RM Table 6-6
+// Defines the SPE2 evcmpltds instruction.
+// EVCMPLTDS is the SPE2 mnemonic evcmpltds.
 def EVCMPLTDS : SPE2Form_crD_RA_RB<0x10200233,
     (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
     "evcmpltds $crD, $RA, $RB", IIC_VecGeneral>;
@@ -3046,6 +3213,8 @@ def EVCMPLTDS : SPE2Form_crD_RA_RB<0x10200233,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // e200z7 RM Table 6-6
+// Defines the SPE2 evcmpltdu instruction.
+// EVCMPLTDU is the SPE2 mnemonic evcmpltdu.
 def EVCMPLTDU : SPE2Form_crD_RA_RB<0x10200232,
     (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
     "evcmpltdu $crD, $RA, $RB", IIC_VecGeneral>;
@@ -3083,6 +3252,8 @@ def EVCMPLTDU : SPE2Form_crD_RA_RB<0x10200232,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-111
+// Defines the SPE2 evcntlsh instruction.
+// EVCNTLSH is the SPE2 mnemonic evcntlsh.
 def EVCNTLSH : SPE2Form_RT_RA<0x1000220E,
     (outs sperc:$RT), (ins sperc:$RA),
     "evcntlsh $RT, $RA", IIC_VecGeneral>;
@@ -3120,6 +3291,8 @@ def EVCNTLSH : SPE2Form_RT_RA<0x1000220E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-113
+// Defines the SPE2 evcntlzh instruction.
+// EVCNTLZH is the SPE2 mnemonic evcntlzh.
 def EVCNTLZH : SPE2Form_RT_RA<0x1000220D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evcntlzh $RT, $RA", IIC_VecGeneral>;
@@ -3157,6 +3330,8 @@ def EVCNTLZH : SPE2Form_RT_RA<0x1000220D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-115
+// Defines the SPE2 evdiff2his instruction.
+// EVDIFF2HIS is the SPE2 mnemonic evdiff2his.
 def EVDIFF2HIS : SPE2Form_RT_RA<0x100034C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evdiff2his $RT, $RA", IIC_VecGeneral>;
@@ -3195,6 +3370,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdiff2hisa instruction.
+// EVDIFF2HISA is the SPE2 mnemonic evdiff2hisa.
 def EVDIFF2HISA : SPE2Form_RT_RA<0x1000B4C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evdiff2hisa $RT, $RA", IIC_VecGeneral>;
@@ -3233,6 +3410,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdiff2hisaaw instruction.
+// EVDIFF2HISAAW is the SPE2 mnemonic evdiff2hisaaw.
 def EVDIFF2HISAAW : SPE2Form_RT_RA<0x1000F4C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evdiff2hisaaw $RT, $RA", IIC_VecGeneral>;
@@ -3270,6 +3449,8 @@ def EVDIFF2HISAAW : SPE2Form_RT_RA<0x1000F4C5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-117
+// Defines the SPE2 evdivs instruction.
+// EVDIVS is the SPE2 mnemonic evdivs.
 def EVDIVS : SPE2Form_RT_RA_RB<0x100004CE,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdivs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3307,6 +3488,8 @@ def EVDIVS : SPE2Form_RT_RA_RB<0x100004CE,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-118
+// Defines the SPE2 evdivu instruction.
+// EVDIVU is the SPE2 mnemonic evdivu.
 def EVDIVU : SPE2Form_RT_RA_RB<0x100004CF,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdivu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3344,6 +3527,8 @@ def EVDIVU : SPE2Form_RT_RA_RB<0x100004CF,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-120
+// Defines the SPE2 evdivwsf instruction.
+// EVDIVWSF is the SPE2 mnemonic evdivwsf.
 def EVDIVWSF : SPE2Form_RT_RA_RB<0x100004CC,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdivwsf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3381,6 +3566,8 @@ def EVDIVWSF : SPE2Form_RT_RA_RB<0x100004CC,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-122
+// Defines the SPE2 evdivwuf instruction.
+// EVDIVWUF is the SPE2 mnemonic evdivwuf.
 def EVDIVWUF : SPE2Form_RT_RA_RB<0x100004CD,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdivwuf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3418,6 +3605,8 @@ def EVDIVWUF : SPE2Form_RT_RA_RB<0x100004CD,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-123
+// Defines the SPE2 evdlveb instruction.
+// EVDLVEB is the SPE2 mnemonic evdlveb.
 def EVDLVEB : SPE2Form_RT_RA_RB<0x10000658,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdlveb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3455,6 +3644,8 @@ def EVDLVEB : SPE2Form_RT_RA_RB<0x10000658,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-124
+// Defines the SPE2 evdlveh instruction.
+// EVDLVEH is the SPE2 mnemonic evdlveh.
 def EVDLVEH : SPE2Form_RT_RA_RB<0x10000659,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdlveh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3492,6 +3683,8 @@ def EVDLVEH : SPE2Form_RT_RA_RB<0x10000659,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-125
+// Defines the SPE2 evdlveob instruction.
+// EVDLVEOB is the SPE2 mnemonic evdlveob.
 def EVDLVEOB : SPE2Form_RT_RA_RB<0x1000065A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdlveob $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3529,6 +3722,8 @@ def EVDLVEOB : SPE2Form_RT_RA_RB<0x1000065A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-126
+// Defines the SPE2 evdlveoh instruction.
+// EVDLVEOH is the SPE2 mnemonic evdlveoh.
 def EVDLVEOH : SPE2Form_RT_RA_RB<0x1000065B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdlveoh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3566,6 +3761,8 @@ def EVDLVEOH : SPE2Form_RT_RA_RB<0x1000065B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-127
+// Defines the SPE2 evdlvob instruction.
+// EVDLVOB is the SPE2 mnemonic evdlvob.
 def EVDLVOB : SPE2Form_RT_RA_RB<0x1000065C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdlvob $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3603,6 +3800,8 @@ def EVDLVOB : SPE2Form_RT_RA_RB<0x1000065C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-128
+// Defines the SPE2 evdlvoeb instruction.
+// EVDLVOEB is the SPE2 mnemonic evdlvoeb.
 def EVDLVOEB : SPE2Form_RT_RA_RB<0x1000065E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdlvoeb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3640,6 +3839,8 @@ def EVDLVOEB : SPE2Form_RT_RA_RB<0x1000065E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-129
+// Defines the SPE2 evdlvoeh instruction.
+// EVDLVOEH is the SPE2 mnemonic evdlvoeh.
 def EVDLVOEH : SPE2Form_RT_RA_RB<0x1000065F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdlvoeh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3677,6 +3878,8 @@ def EVDLVOEH : SPE2Form_RT_RA_RB<0x1000065F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-130
+// Defines the SPE2 evdlvoh instruction.
+// EVDLVOH is the SPE2 mnemonic evdlvoh.
 def EVDLVOH : SPE2Form_RT_RA_RB<0x1000065D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdlvoh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3714,6 +3917,8 @@ def EVDLVOH : SPE2Form_RT_RA_RB<0x1000065D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-131
+// Defines the SPE2 evdotp4hgasmf instruction.
+// EVDOTP4HGASMF is the SPE2 mnemonic evdotp4hgasmf.
 def EVDOTP4HGASMF : SPE2Form_RT_RA_RB<0x10000183,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgasmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3752,6 +3957,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgasmfa instruction.
+// EVDOTP4HGASMFA is the SPE2 mnemonic evdotp4hgasmfa.
 def EVDOTP4HGASMFA : SPE2Form_RT_RA_RB<0x100001A3,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgasmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3790,6 +3997,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgasmfaa instruction.
+// EVDOTP4HGASMFAA is the SPE2 mnemonic evdotp4hgasmfaa.
 def EVDOTP4HGASMFAA : SPE2Form_RT_RA_RB<0x100001B3,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgasmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3828,6 +4037,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgasmfaa3 instruction.
+// EVDOTP4HGASMFAA3 is the SPE2 mnemonic evdotp4hgasmfaa3.
 def EVDOTP4HGASMFAA3 : SPE2Form_RT_RA_RB<0x10000193,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hgasmfaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -3865,6 +4076,8 @@ def EVDOTP4HGASMFAA3 : SPE2Form_RT_RA_RB<0x10000193,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-135
+// Defines the SPE2 evdotp4hgasmi instruction.
+// EVDOTP4HGASMI is the SPE2 mnemonic evdotp4hgasmi.
 def EVDOTP4HGASMI : SPE2Form_RT_RA_RB<0x10000181,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgasmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3903,6 +4116,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgasmia instruction.
+// EVDOTP4HGASMIA is the SPE2 mnemonic evdotp4hgasmia.
 def EVDOTP4HGASMIA : SPE2Form_RT_RA_RB<0x100001A1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgasmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3941,6 +4156,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgasmiaa instruction.
+// EVDOTP4HGASMIAA is the SPE2 mnemonic evdotp4hgasmiaa.
 def EVDOTP4HGASMIAA : SPE2Form_RT_RA_RB<0x100001B1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgasmiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -3979,6 +4196,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgasmiaa3 instruction.
+// EVDOTP4HGASMIAA3 is the SPE2 mnemonic evdotp4hgasmiaa3.
 def EVDOTP4HGASMIAA3 : SPE2Form_RT_RA_RB<0x10000191,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hgasmiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -4016,6 +4235,8 @@ def EVDOTP4HGASMIAA3 : SPE2Form_RT_RA_RB<0x10000191,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-138
+// Defines the SPE2 evdotp4hgasumi instruction.
+// EVDOTP4HGASUMI is the SPE2 mnemonic evdotp4hgasumi.
 def EVDOTP4HGASUMI : SPE2Form_RT_RA_RB<0x10000182,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgasumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4054,6 +4275,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgasumia instruction.
+// EVDOTP4HGASUMIA is the SPE2 mnemonic evdotp4hgasumia.
 def EVDOTP4HGASUMIA : SPE2Form_RT_RA_RB<0x100001A2,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgasumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4092,6 +4315,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgasumiaa instruction.
+// EVDOTP4HGASUMIAA is the SPE2 mnemonic evdotp4hgasumiaa.
 def EVDOTP4HGASUMIAA : SPE2Form_RT_RA_RB<0x100001B2,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgasumiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4130,6 +4355,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgasumiaa3 instruction.
+// EVDOTP4HGASUMIAA3 is the SPE2 mnemonic evdotp4hgasumiaa3.
 def EVDOTP4HGASUMIAA3 : SPE2Form_RT_RA_RB<0x10000192,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hgasumiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -4167,6 +4394,8 @@ def EVDOTP4HGASUMIAA3 : SPE2Form_RT_RA_RB<0x10000192,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-141
+// Defines the SPE2 evdotp4hgaumi instruction.
+// EVDOTP4HGAUMI is the SPE2 mnemonic evdotp4hgaumi.
 def EVDOTP4HGAUMI : SPE2Form_RT_RA_RB<0x10000180,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgaumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4205,6 +4434,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgaumia instruction.
+// EVDOTP4HGAUMIA is the SPE2 mnemonic evdotp4hgaumia.
 def EVDOTP4HGAUMIA : SPE2Form_RT_RA_RB<0x100001A0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgaumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4243,6 +4474,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgaumiaa instruction.
+// EVDOTP4HGAUMIAA is the SPE2 mnemonic evdotp4hgaumiaa.
 def EVDOTP4HGAUMIAA : SPE2Form_RT_RA_RB<0x100001B0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgaumiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4281,6 +4514,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgaumiaa3 instruction.
+// EVDOTP4HGAUMIAA3 is the SPE2 mnemonic evdotp4hgaumiaa3.
 def EVDOTP4HGAUMIAA3 : SPE2Form_RT_RA_RB<0x10000190,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hgaumiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -4318,6 +4553,8 @@ def EVDOTP4HGAUMIAA3 : SPE2Form_RT_RA_RB<0x10000190,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-145
+// Defines the SPE2 evdotp4hgssmf instruction.
+// EVDOTP4HGSSMF is the SPE2 mnemonic evdotp4hgssmf.
 def EVDOTP4HGSSMF : SPE2Form_RT_RA_RB<0x10000185,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgssmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4356,6 +4593,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgssmfa instruction.
+// EVDOTP4HGSSMFA is the SPE2 mnemonic evdotp4hgssmfa.
 def EVDOTP4HGSSMFA : SPE2Form_RT_RA_RB<0x100001A5,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgssmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4394,6 +4633,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgssmfaa instruction.
+// EVDOTP4HGSSMFAA is the SPE2 mnemonic evdotp4hgssmfaa.
 def EVDOTP4HGSSMFAA : SPE2Form_RT_RA_RB<0x100001B5,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgssmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4432,6 +4673,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgssmfaa3 instruction.
+// EVDOTP4HGSSMFAA3 is the SPE2 mnemonic evdotp4hgssmfaa3.
 def EVDOTP4HGSSMFAA3 : SPE2Form_RT_RA_RB<0x10000195,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hgssmfaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -4469,6 +4712,8 @@ def EVDOTP4HGSSMFAA3 : SPE2Form_RT_RA_RB<0x10000195,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-151
+// Defines the SPE2 evdotp4hgssmi instruction.
+// EVDOTP4HGSSMI is the SPE2 mnemonic evdotp4hgssmi.
 def EVDOTP4HGSSMI : SPE2Form_RT_RA_RB<0x10000184,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgssmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4507,6 +4752,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgssmia instruction.
+// EVDOTP4HGSSMIA is the SPE2 mnemonic evdotp4hgssmia.
 def EVDOTP4HGSSMIA : SPE2Form_RT_RA_RB<0x100001A4,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgssmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4545,6 +4792,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgssmiaa instruction.
+// EVDOTP4HGSSMIAA is the SPE2 mnemonic evdotp4hgssmiaa.
 def EVDOTP4HGSSMIAA : SPE2Form_RT_RA_RB<0x100001B4,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hgssmiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4583,6 +4832,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hgssmiaa3 instruction.
+// EVDOTP4HGSSMIAA3 is the SPE2 mnemonic evdotp4hgssmiaa3.
 def EVDOTP4HGSSMIAA3 : SPE2Form_RT_RA_RB<0x10000194,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hgssmiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -4620,6 +4871,8 @@ def EVDOTP4HGSSMIAA3 : SPE2Form_RT_RA_RB<0x10000194,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-157
+// Defines the SPE2 evdotp4hxgasmf instruction.
+// EVDOTP4HXGASMF is the SPE2 mnemonic evdotp4hxgasmf.
 def EVDOTP4HXGASMF : SPE2Form_RT_RA_RB<0x10000187,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgasmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4658,6 +4911,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgasmfa instruction.
+// EVDOTP4HXGASMFA is the SPE2 mnemonic evdotp4hxgasmfa.
 def EVDOTP4HXGASMFA : SPE2Form_RT_RA_RB<0x100001A7,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgasmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4696,6 +4951,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgasmfaa instruction.
+// EVDOTP4HXGASMFAA is the SPE2 mnemonic evdotp4hxgasmfaa.
 def EVDOTP4HXGASMFAA : SPE2Form_RT_RA_RB<0x100001B7,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgasmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4734,6 +4991,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgasmfaa3 instruction.
+// EVDOTP4HXGASMFAA3 is the SPE2 mnemonic evdotp4hxgasmfaa3.
 def EVDOTP4HXGASMFAA3 : SPE2Form_RT_RA_RB<0x10000197,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hxgasmfaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -4771,6 +5030,8 @@ def EVDOTP4HXGASMFAA3 : SPE2Form_RT_RA_RB<0x10000197,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-163
+// Defines the SPE2 evdotp4hxgasmi instruction.
+// EVDOTP4HXGASMI is the SPE2 mnemonic evdotp4hxgasmi.
 def EVDOTP4HXGASMI : SPE2Form_RT_RA_RB<0x10000186,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgasmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4809,6 +5070,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgasmia instruction.
+// EVDOTP4HXGASMIA is the SPE2 mnemonic evdotp4hxgasmia.
 def EVDOTP4HXGASMIA : SPE2Form_RT_RA_RB<0x100001A6,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgasmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4847,6 +5110,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgasmiaa instruction.
+// EVDOTP4HXGASMIAA is the SPE2 mnemonic evdotp4hxgasmiaa.
 def EVDOTP4HXGASMIAA : SPE2Form_RT_RA_RB<0x100001B6,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgasmiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4885,6 +5150,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgasmiaa3 instruction.
+// EVDOTP4HXGASMIAA3 is the SPE2 mnemonic evdotp4hxgasmiaa3.
 def EVDOTP4HXGASMIAA3 : SPE2Form_RT_RA_RB<0x10000196,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hxgasmiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -4922,6 +5189,8 @@ def EVDOTP4HXGASMIAA3 : SPE2Form_RT_RA_RB<0x10000196,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-169
+// Defines the SPE2 evdotp4hxgssmf instruction.
+// EVDOTP4HXGSSMF is the SPE2 mnemonic evdotp4hxgssmf.
 def EVDOTP4HXGSSMF : SPE2Form_RT_RA_RB<0x1000018F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgssmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4960,6 +5229,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgssmfa instruction.
+// EVDOTP4HXGSSMFA is the SPE2 mnemonic evdotp4hxgssmfa.
 def EVDOTP4HXGSSMFA : SPE2Form_RT_RA_RB<0x100001AF,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgssmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -4998,6 +5269,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgssmfaa instruction.
+// EVDOTP4HXGSSMFAA is the SPE2 mnemonic evdotp4hxgssmfaa.
 def EVDOTP4HXGSSMFAA : SPE2Form_RT_RA_RB<0x100001BF,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgssmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5036,6 +5309,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgssmfaa3 instruction.
+// EVDOTP4HXGSSMFAA3 is the SPE2 mnemonic evdotp4hxgssmfaa3.
 def EVDOTP4HXGSSMFAA3 : SPE2Form_RT_RA_RB<0x1000019F,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hxgssmfaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -5073,6 +5348,8 @@ def EVDOTP4HXGSSMFAA3 : SPE2Form_RT_RA_RB<0x1000019F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-175
+// Defines the SPE2 evdotp4hxgssmi instruction.
+// EVDOTP4HXGSSMI is the SPE2 mnemonic evdotp4hxgssmi.
 def EVDOTP4HXGSSMI : SPE2Form_RT_RA_RB<0x1000018E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgssmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5111,6 +5388,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgssmia instruction.
+// EVDOTP4HXGSSMIA is the SPE2 mnemonic evdotp4hxgssmia.
 def EVDOTP4HXGSSMIA : SPE2Form_RT_RA_RB<0x100001AE,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgssmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5149,6 +5428,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgssmiaa instruction.
+// EVDOTP4HXGSSMIAA is the SPE2 mnemonic evdotp4hxgssmiaa.
 def EVDOTP4HXGSSMIAA : SPE2Form_RT_RA_RB<0x100001BE,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotp4hxgssmiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5187,6 +5468,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotp4hxgssmiaa3 instruction.
+// EVDOTP4HXGSSMIAA3 is the SPE2 mnemonic evdotp4hxgssmiaa3.
 def EVDOTP4HXGSSMIAA3 : SPE2Form_RT_RA_RB<0x1000019E,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotp4hxgssmiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -5224,6 +5507,8 @@ def EVDOTP4HXGSSMIAA3 : SPE2Form_RT_RA_RB<0x1000019E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-180
+// Defines the SPE2 evdotpbasmi instruction.
+// EVDOTPBASMI is the SPE2 mnemonic evdotpbasmi.
 def EVDOTPBASMI : SPE2Form_RT_RA_RB<0x10000189,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpbasmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5262,6 +5547,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpbasmia instruction.
+// EVDOTPBASMIA is the SPE2 mnemonic evdotpbasmia.
 def EVDOTPBASMIA : SPE2Form_RT_RA_RB<0x100001A9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpbasmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5300,6 +5587,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpbasmiaaw instruction.
+// EVDOTPBASMIAAW is the SPE2 mnemonic evdotpbasmiaaw.
 def EVDOTPBASMIAAW : SPE2Form_RT_RA_RB<0x100001B9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpbasmiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5338,6 +5627,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpbasmiaaw3 instruction.
+// EVDOTPBASMIAAW3 is the SPE2 mnemonic evdotpbasmiaaw3.
 def EVDOTPBASMIAAW3 : SPE2Form_RT_RA_RB<0x10000199,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpbasmiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -5375,6 +5666,8 @@ def EVDOTPBASMIAAW3 : SPE2Form_RT_RA_RB<0x10000199,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-184
+// Defines the SPE2 evdotpbasumi instruction.
+// EVDOTPBASUMI is the SPE2 mnemonic evdotpbasumi.
 def EVDOTPBASUMI : SPE2Form_RT_RA_RB<0x1000018A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpbasumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5413,6 +5706,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpbasumia instruction.
+// EVDOTPBASUMIA is the SPE2 mnemonic evdotpbasumia.
 def EVDOTPBASUMIA : SPE2Form_RT_RA_RB<0x100001AA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpbasumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5451,6 +5746,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpbasumiaaw instruction.
+// EVDOTPBASUMIAAW is the SPE2 mnemonic evdotpbasumiaaw.
 def EVDOTPBASUMIAAW : SPE2Form_RT_RA_RB<0x100001BA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpbasumiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5489,6 +5786,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpbasumiaaw3 instruction.
+// EVDOTPBASUMIAAW3 is the SPE2 mnemonic evdotpbasumiaaw3.
 def EVDOTPBASUMIAAW3 : SPE2Form_RT_RA_RB<0x1000019A,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpbasumiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -5526,6 +5825,8 @@ def EVDOTPBASUMIAAW3 : SPE2Form_RT_RA_RB<0x1000019A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-188
+// Defines the SPE2 evdotpbaumi instruction.
+// EVDOTPBAUMI is the SPE2 mnemonic evdotpbaumi.
 def EVDOTPBAUMI : SPE2Form_RT_RA_RB<0x10000188,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpbaumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5564,6 +5865,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpbaumia instruction.
+// EVDOTPBAUMIA is the SPE2 mnemonic evdotpbaumia.
 def EVDOTPBAUMIA : SPE2Form_RT_RA_RB<0x100001A8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpbaumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5602,6 +5905,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpbaumiaaw instruction.
+// EVDOTPBAUMIAAW is the SPE2 mnemonic evdotpbaumiaaw.
 def EVDOTPBAUMIAAW : SPE2Form_RT_RA_RB<0x100001B8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpbaumiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5640,6 +5945,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpbaumiaaw3 instruction.
+// EVDOTPBAUMIAAW3 is the SPE2 mnemonic evdotpbaumiaaw3.
 def EVDOTPBAUMIAAW3 : SPE2Form_RT_RA_RB<0x10000198,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpbaumiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -5677,6 +5984,8 @@ def EVDOTPBAUMIAAW3 : SPE2Form_RT_RA_RB<0x10000198,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-192
+// Defines the SPE2 evdotphasmi instruction.
+// EVDOTPHASMI is the SPE2 mnemonic evdotphasmi.
 def EVDOTPHASMI : SPE2Form_RT_RA_RB<0x10000149,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphasmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5715,6 +6024,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphasmia instruction.
+// EVDOTPHASMIA is the SPE2 mnemonic evdotphasmia.
 def EVDOTPHASMIA : SPE2Form_RT_RA_RB<0x10000169,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphasmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5753,6 +6064,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphasmiaaw instruction.
+// EVDOTPHASMIAAW is the SPE2 mnemonic evdotphasmiaaw.
 def EVDOTPHASMIAAW : SPE2Form_RT_RA_RB<0x10000179,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphasmiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5791,6 +6104,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphasmiaaw3 instruction.
+// EVDOTPHASMIAAW3 is the SPE2 mnemonic evdotphasmiaaw3.
 def EVDOTPHASMIAAW3 : SPE2Form_RT_RA_RB<0x10000159,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphasmiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -5828,6 +6143,8 @@ def EVDOTPHASMIAAW3 : SPE2Form_RT_RA_RB<0x10000159,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-197
+// Defines the SPE2 evdotphassf instruction.
+// EVDOTPHASSF is the SPE2 mnemonic evdotphassf.
 def EVDOTPHASSF : SPE2Form_RT_RA_RB<0x10000143,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphassf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5866,6 +6183,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphassfa instruction.
+// EVDOTPHASSFA is the SPE2 mnemonic evdotphassfa.
 def EVDOTPHASSFA : SPE2Form_RT_RA_RB<0x10000163,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphassfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5904,6 +6223,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphassfaaw instruction.
+// EVDOTPHASSFAAW is the SPE2 mnemonic evdotphassfaaw.
 def EVDOTPHASSFAAW : SPE2Form_RT_RA_RB<0x10000173,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphassfaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -5942,6 +6263,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphassfaaw3 instruction.
+// EVDOTPHASSFAAW3 is the SPE2 mnemonic evdotphassfaaw3.
 def EVDOTPHASSFAAW3 : SPE2Form_RT_RA_RB<0x10000153,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphassfaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -5979,6 +6302,8 @@ def EVDOTPHASSFAAW3 : SPE2Form_RT_RA_RB<0x10000153,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-203
+// Defines the SPE2 evdotphassfr instruction.
+// EVDOTPHASSFR is the SPE2 mnemonic evdotphassfr.
 def EVDOTPHASSFR : SPE2Form_RT_RA_RB<0x1000014B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphassfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6017,6 +6342,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphassfra instruction.
+// EVDOTPHASSFRA is the SPE2 mnemonic evdotphassfra.
 def EVDOTPHASSFRA : SPE2Form_RT_RA_RB<0x1000016B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphassfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6055,6 +6382,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphassfraaw instruction.
+// EVDOTPHASSFRAAW is the SPE2 mnemonic evdotphassfraaw.
 def EVDOTPHASSFRAAW : SPE2Form_RT_RA_RB<0x1000017B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphassfraaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6093,6 +6422,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphassfraaw3 instruction.
+// EVDOTPHASSFRAAW3 is the SPE2 mnemonic evdotphassfraaw3.
 def EVDOTPHASSFRAAW3 : SPE2Form_RT_RA_RB<0x1000015B,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphassfraaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -6130,6 +6461,8 @@ def EVDOTPHASSFRAAW3 : SPE2Form_RT_RA_RB<0x1000015B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-208
+// Defines the SPE2 evdotphassi instruction.
+// EVDOTPHASSI is the SPE2 mnemonic evdotphassi.
 def EVDOTPHASSI : SPE2Form_RT_RA_RB<0x10000141,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphassi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6168,6 +6501,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphassia instruction.
+// EVDOTPHASSIA is the SPE2 mnemonic evdotphassia.
 def EVDOTPHASSIA : SPE2Form_RT_RA_RB<0x10000161,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphassia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6206,6 +6541,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphassiaaw instruction.
+// EVDOTPHASSIAAW is the SPE2 mnemonic evdotphassiaaw.
 def EVDOTPHASSIAAW : SPE2Form_RT_RA_RB<0x10000171,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphassiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6244,6 +6581,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphassiaaw3 instruction.
+// EVDOTPHASSIAAW3 is the SPE2 mnemonic evdotphassiaaw3.
 def EVDOTPHASSIAAW3 : SPE2Form_RT_RA_RB<0x10000151,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphassiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -6281,6 +6620,8 @@ def EVDOTPHASSIAAW3 : SPE2Form_RT_RA_RB<0x10000151,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-212
+// Defines the SPE2 evdotphasumi instruction.
+// EVDOTPHASUMI is the SPE2 mnemonic evdotphasumi.
 def EVDOTPHASUMI : SPE2Form_RT_RA_RB<0x1000014A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphasumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6319,6 +6660,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphasumia instruction.
+// EVDOTPHASUMIA is the SPE2 mnemonic evdotphasumia.
 def EVDOTPHASUMIA : SPE2Form_RT_RA_RB<0x1000016A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphasumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6357,6 +6700,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphasumiaaw instruction.
+// EVDOTPHASUMIAAW is the SPE2 mnemonic evdotphasumiaaw.
 def EVDOTPHASUMIAAW : SPE2Form_RT_RA_RB<0x1000017A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphasumiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6395,6 +6740,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphasumiaaw3 instruction.
+// EVDOTPHASUMIAAW3 is the SPE2 mnemonic evdotphasumiaaw3.
 def EVDOTPHASUMIAAW3 : SPE2Form_RT_RA_RB<0x1000015A,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphasumiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -6432,6 +6779,8 @@ def EVDOTPHASUMIAAW3 : SPE2Form_RT_RA_RB<0x1000015A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-216
+// Defines the SPE2 evdotphasusi instruction.
+// EVDOTPHASUSI is the SPE2 mnemonic evdotphasusi.
 def EVDOTPHASUSI : SPE2Form_RT_RA_RB<0x10000142,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphasusi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6470,6 +6819,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphasusia instruction.
+// EVDOTPHASUSIA is the SPE2 mnemonic evdotphasusia.
 def EVDOTPHASUSIA : SPE2Form_RT_RA_RB<0x10000162,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphasusia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6508,6 +6859,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphasusiaaw instruction.
+// EVDOTPHASUSIAAW is the SPE2 mnemonic evdotphasusiaaw.
 def EVDOTPHASUSIAAW : SPE2Form_RT_RA_RB<0x10000172,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphasusiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6546,6 +6899,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphasusiaaw3 instruction.
+// EVDOTPHASUSIAAW3 is the SPE2 mnemonic evdotphasusiaaw3.
 def EVDOTPHASUSIAAW3 : SPE2Form_RT_RA_RB<0x10000152,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphasusiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -6583,6 +6938,8 @@ def EVDOTPHASUSIAAW3 : SPE2Form_RT_RA_RB<0x10000152,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-220
+// Defines the SPE2 evdotphaumi instruction.
+// EVDOTPHAUMI is the SPE2 mnemonic evdotphaumi.
 def EVDOTPHAUMI : SPE2Form_RT_RA_RB<0x10000148,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphaumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6621,6 +6978,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphaumia instruction.
+// EVDOTPHAUMIA is the SPE2 mnemonic evdotphaumia.
 def EVDOTPHAUMIA : SPE2Form_RT_RA_RB<0x10000168,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphaumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6659,6 +7018,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphaumiaaw instruction.
+// EVDOTPHAUMIAAW is the SPE2 mnemonic evdotphaumiaaw.
 def EVDOTPHAUMIAAW : SPE2Form_RT_RA_RB<0x10000178,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphaumiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6697,6 +7058,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphaumiaaw3 instruction.
+// EVDOTPHAUMIAAW3 is the SPE2 mnemonic evdotphaumiaaw3.
 def EVDOTPHAUMIAAW3 : SPE2Form_RT_RA_RB<0x10000158,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphaumiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -6734,6 +7097,8 @@ def EVDOTPHAUMIAAW3 : SPE2Form_RT_RA_RB<0x10000158,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-224
+// Defines the SPE2 evdotphausi instruction.
+// EVDOTPHAUSI is the SPE2 mnemonic evdotphausi.
 def EVDOTPHAUSI : SPE2Form_RT_RA_RB<0x10000140,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphausi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6772,6 +7137,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphausia instruction.
+// EVDOTPHAUSIA is the SPE2 mnemonic evdotphausia.
 def EVDOTPHAUSIA : SPE2Form_RT_RA_RB<0x10000160,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphausia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6810,6 +7177,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphausiaaw instruction.
+// EVDOTPHAUSIAAW is the SPE2 mnemonic evdotphausiaaw.
 def EVDOTPHAUSIAAW : SPE2Form_RT_RA_RB<0x10000170,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphausiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6848,6 +7217,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphausiaaw3 instruction.
+// EVDOTPHAUSIAAW3 is the SPE2 mnemonic evdotphausiaaw3.
 def EVDOTPHAUSIAAW3 : SPE2Form_RT_RA_RB<0x10000150,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphausiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -6885,6 +7256,8 @@ def EVDOTPHAUSIAAW3 : SPE2Form_RT_RA_RB<0x10000150,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-229
+// Defines the SPE2 evdotphihcsmi instruction.
+// EVDOTPHIHCSMI is the SPE2 mnemonic evdotphihcsmi.
 def EVDOTPHIHCSMI : SPE2Form_RT_RA_RB<0x10000108,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcsmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6923,6 +7296,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcsmia instruction.
+// EVDOTPHIHCSMIA is the SPE2 mnemonic evdotphihcsmia.
 def EVDOTPHIHCSMIA : SPE2Form_RT_RA_RB<0x10000128,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcsmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6961,6 +7336,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcsmiaaw instruction.
+// EVDOTPHIHCSMIAAW is the SPE2 mnemonic evdotphihcsmiaaw.
 def EVDOTPHIHCSMIAAW : SPE2Form_RT_RA_RB<0x10000138,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcsmiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -6999,6 +7376,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcsmiaaw3 instruction.
+// EVDOTPHIHCSMIAAW3 is the SPE2 mnemonic evdotphihcsmiaaw3.
 def EVDOTPHIHCSMIAAW3 : SPE2Form_RT_RA_RB<0x10000118,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphihcsmiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -7036,6 +7415,8 @@ def EVDOTPHIHCSMIAAW3 : SPE2Form_RT_RA_RB<0x10000118,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-235
+// Defines the SPE2 evdotphihcssf instruction.
+// EVDOTPHIHCSSF is the SPE2 mnemonic evdotphihcssf.
 def EVDOTPHIHCSSF : SPE2Form_RT_RA_RB<0x10000102,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcssf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7074,6 +7455,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcssfa instruction.
+// EVDOTPHIHCSSFA is the SPE2 mnemonic evdotphihcssfa.
 def EVDOTPHIHCSSFA : SPE2Form_RT_RA_RB<0x10000122,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcssfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7112,6 +7495,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcssfaaw instruction.
+// EVDOTPHIHCSSFAAW is the SPE2 mnemonic evdotphihcssfaaw.
 def EVDOTPHIHCSSFAAW : SPE2Form_RT_RA_RB<0x10000132,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcssfaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7150,6 +7535,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcssfaaw3 instruction.
+// EVDOTPHIHCSSFAAW3 is the SPE2 mnemonic evdotphihcssfaaw3.
 def EVDOTPHIHCSSFAAW3 : SPE2Form_RT_RA_RB<0x10000112,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphihcssfaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -7187,6 +7574,8 @@ def EVDOTPHIHCSSFAAW3 : SPE2Form_RT_RA_RB<0x10000112,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-241
+// Defines the SPE2 evdotphihcssfr instruction.
+// EVDOTPHIHCSSFR is the SPE2 mnemonic evdotphihcssfr.
 def EVDOTPHIHCSSFR : SPE2Form_RT_RA_RB<0x1000010A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcssfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7225,6 +7614,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcssfra instruction.
+// EVDOTPHIHCSSFRA is the SPE2 mnemonic evdotphihcssfra.
 def EVDOTPHIHCSSFRA : SPE2Form_RT_RA_RB<0x1000012A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcssfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7263,6 +7654,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcssfraaw instruction.
+// EVDOTPHIHCSSFRAAW is the SPE2 mnemonic evdotphihcssfraaw.
 def EVDOTPHIHCSSFRAAW : SPE2Form_RT_RA_RB<0x1000013A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcssfraaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7301,6 +7694,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcssfraaw3 instruction.
+// EVDOTPHIHCSSFRAAW3 is the SPE2 mnemonic evdotphihcssfraaw3.
 def EVDOTPHIHCSSFRAAW3 : SPE2Form_RT_RA_RB<0x1000011A,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphihcssfraaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -7338,6 +7733,8 @@ def EVDOTPHIHCSSFRAAW3 : SPE2Form_RT_RA_RB<0x1000011A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-247
+// Defines the SPE2 evdotphihcssi instruction.
+// EVDOTPHIHCSSI is the SPE2 mnemonic evdotphihcssi.
 def EVDOTPHIHCSSI : SPE2Form_RT_RA_RB<0x10000100,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcssi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7376,6 +7773,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcssia instruction.
+// EVDOTPHIHCSSIA is the SPE2 mnemonic evdotphihcssia.
 def EVDOTPHIHCSSIA : SPE2Form_RT_RA_RB<0x10000120,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcssia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7414,6 +7813,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcssiaaw instruction.
+// EVDOTPHIHCSSIAAW is the SPE2 mnemonic evdotphihcssiaaw.
 def EVDOTPHIHCSSIAAW : SPE2Form_RT_RA_RB<0x10000130,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphihcssiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7452,6 +7853,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphihcssiaaw3 instruction.
+// EVDOTPHIHCSSIAAW3 is the SPE2 mnemonic evdotphihcssiaaw3.
 def EVDOTPHIHCSSIAAW3 : SPE2Form_RT_RA_RB<0x10000110,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphihcssiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -7489,6 +7892,8 @@ def EVDOTPHIHCSSIAAW3 : SPE2Form_RT_RA_RB<0x10000110,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-253
+// Defines the SPE2 evdotphssmi instruction.
+// EVDOTPHSSMI is the SPE2 mnemonic evdotphssmi.
 def EVDOTPHSSMI : SPE2Form_RT_RA_RB<0x1000014D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphssmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7527,6 +7932,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphssmia instruction.
+// EVDOTPHSSMIA is the SPE2 mnemonic evdotphssmia.
 def EVDOTPHSSMIA : SPE2Form_RT_RA_RB<0x1000016D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphssmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7565,6 +7972,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphssmiaaw instruction.
+// EVDOTPHSSMIAAW is the SPE2 mnemonic evdotphssmiaaw.
 def EVDOTPHSSMIAAW : SPE2Form_RT_RA_RB<0x1000017D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphssmiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7603,6 +8012,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphssmiaaw3 instruction.
+// EVDOTPHSSMIAAW3 is the SPE2 mnemonic evdotphssmiaaw3.
 def EVDOTPHSSMIAAW3 : SPE2Form_RT_RA_RB<0x1000015D,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphssmiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -7640,6 +8051,8 @@ def EVDOTPHSSMIAAW3 : SPE2Form_RT_RA_RB<0x1000015D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-259
+// Defines the SPE2 evdotphsssf instruction.
+// EVDOTPHSSSF is the SPE2 mnemonic evdotphsssf.
 def EVDOTPHSSSF : SPE2Form_RT_RA_RB<0x10000147,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphsssf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7678,6 +8091,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphsssfa instruction.
+// EVDOTPHSSSFA is the SPE2 mnemonic evdotphsssfa.
 def EVDOTPHSSSFA : SPE2Form_RT_RA_RB<0x10000167,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphsssfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7716,6 +8131,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphsssfaaw instruction.
+// EVDOTPHSSSFAAW is the SPE2 mnemonic evdotphsssfaaw.
 def EVDOTPHSSSFAAW : SPE2Form_RT_RA_RB<0x10000177,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphsssfaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7754,6 +8171,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphsssfaaw3 instruction.
+// EVDOTPHSSSFAAW3 is the SPE2 mnemonic evdotphsssfaaw3.
 def EVDOTPHSSSFAAW3 : SPE2Form_RT_RA_RB<0x10000157,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphsssfaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -7791,6 +8210,8 @@ def EVDOTPHSSSFAAW3 : SPE2Form_RT_RA_RB<0x10000157,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-265
+// Defines the SPE2 evdotphsssfr instruction.
+// EVDOTPHSSSFR is the SPE2 mnemonic evdotphsssfr.
 def EVDOTPHSSSFR : SPE2Form_RT_RA_RB<0x1000014F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphsssfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7829,6 +8250,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphsssfra instruction.
+// EVDOTPHSSSFRA is the SPE2 mnemonic evdotphsssfra.
 def EVDOTPHSSSFRA : SPE2Form_RT_RA_RB<0x1000016F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphsssfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7867,6 +8290,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphsssfraaw instruction.
+// EVDOTPHSSSFRAAW is the SPE2 mnemonic evdotphsssfraaw.
 def EVDOTPHSSSFRAAW : SPE2Form_RT_RA_RB<0x1000017F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphsssfraaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7905,6 +8330,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphsssfraaw3 instruction.
+// EVDOTPHSSSFRAAW3 is the SPE2 mnemonic evdotphsssfraaw3.
 def EVDOTPHSSSFRAAW3 : SPE2Form_RT_RA_RB<0x1000015F,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphsssfraaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -7943,6 +8370,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphsssiaaw instruction.
+// EVDOTPHSSSIAAW is the SPE2 mnemonic evdotphsssiaaw.
 def EVDOTPHSSSIAAW : SPE2Form_RT_RA_RB<0x10000175,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotphsssiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -7981,6 +8410,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotphsssiaaw3 instruction.
+// EVDOTPHSSSIAAW3 is the SPE2 mnemonic evdotphsssiaaw3.
 def EVDOTPHSSSIAAW3 : SPE2Form_RT_RA_RB<0x10000155,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotphsssiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -8018,6 +8449,8 @@ def EVDOTPHSSSIAAW3 : SPE2Form_RT_RA_RB<0x10000155,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-275
+// Defines the SPE2 evdotplohcsmi instruction.
+// EVDOTPLOHCSMI is the SPE2 mnemonic evdotplohcsmi.
 def EVDOTPLOHCSMI : SPE2Form_RT_RA_RB<0x10000109,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcsmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8056,6 +8489,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcsmia instruction.
+// EVDOTPLOHCSMIA is the SPE2 mnemonic evdotplohcsmia.
 def EVDOTPLOHCSMIA : SPE2Form_RT_RA_RB<0x10000129,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcsmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8094,6 +8529,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcsmiaaw instruction.
+// EVDOTPLOHCSMIAAW is the SPE2 mnemonic evdotplohcsmiaaw.
 def EVDOTPLOHCSMIAAW : SPE2Form_RT_RA_RB<0x10000139,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcsmiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8132,6 +8569,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcsmiaaw3 instruction.
+// EVDOTPLOHCSMIAAW3 is the SPE2 mnemonic evdotplohcsmiaaw3.
 def EVDOTPLOHCSMIAAW3 : SPE2Form_RT_RA_RB<0x10000119,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotplohcsmiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -8169,6 +8608,8 @@ def EVDOTPLOHCSMIAAW3 : SPE2Form_RT_RA_RB<0x10000119,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-281
+// Defines the SPE2 evdotplohcssf instruction.
+// EVDOTPLOHCSSF is the SPE2 mnemonic evdotplohcssf.
 def EVDOTPLOHCSSF : SPE2Form_RT_RA_RB<0x10000103,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcssf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8207,6 +8648,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcssfa instruction.
+// EVDOTPLOHCSSFA is the SPE2 mnemonic evdotplohcssfa.
 def EVDOTPLOHCSSFA : SPE2Form_RT_RA_RB<0x10000123,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcssfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8245,6 +8688,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcssfaaw instruction.
+// EVDOTPLOHCSSFAAW is the SPE2 mnemonic evdotplohcssfaaw.
 def EVDOTPLOHCSSFAAW : SPE2Form_RT_RA_RB<0x10000133,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcssfaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8283,6 +8728,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcssfaaw3 instruction.
+// EVDOTPLOHCSSFAAW3 is the SPE2 mnemonic evdotplohcssfaaw3.
 def EVDOTPLOHCSSFAAW3 : SPE2Form_RT_RA_RB<0x10000113,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotplohcssfaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -8320,6 +8767,8 @@ def EVDOTPLOHCSSFAAW3 : SPE2Form_RT_RA_RB<0x10000113,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-287
+// Defines the SPE2 evdotplohcssfr instruction.
+// EVDOTPLOHCSSFR is the SPE2 mnemonic evdotplohcssfr.
 def EVDOTPLOHCSSFR : SPE2Form_RT_RA_RB<0x1000010B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcssfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8358,6 +8807,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcssfra instruction.
+// EVDOTPLOHCSSFRA is the SPE2 mnemonic evdotplohcssfra.
 def EVDOTPLOHCSSFRA : SPE2Form_RT_RA_RB<0x1000012B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcssfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8396,6 +8847,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcssfraaw instruction.
+// EVDOTPLOHCSSFRAAW is the SPE2 mnemonic evdotplohcssfraaw.
 def EVDOTPLOHCSSFRAAW : SPE2Form_RT_RA_RB<0x1000013B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcssfraaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8434,6 +8887,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcssfraaw3 instruction.
+// EVDOTPLOHCSSFRAAW3 is the SPE2 mnemonic evdotplohcssfraaw3.
 def EVDOTPLOHCSSFRAAW3 : SPE2Form_RT_RA_RB<0x1000011B,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotplohcssfraaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -8471,6 +8926,8 @@ def EVDOTPLOHCSSFRAAW3 : SPE2Form_RT_RA_RB<0x1000011B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-293
+// Defines the SPE2 evdotplohcssi instruction.
+// EVDOTPLOHCSSI is the SPE2 mnemonic evdotplohcssi.
 def EVDOTPLOHCSSI : SPE2Form_RT_RA_RB<0x10000101,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcssi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8509,6 +8966,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcssia instruction.
+// EVDOTPLOHCSSIA is the SPE2 mnemonic evdotplohcssia.
 def EVDOTPLOHCSSIA : SPE2Form_RT_RA_RB<0x10000121,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcssia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8547,6 +9006,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcssiaaw instruction.
+// EVDOTPLOHCSSIAAW is the SPE2 mnemonic evdotplohcssiaaw.
 def EVDOTPLOHCSSIAAW : SPE2Form_RT_RA_RB<0x10000131,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotplohcssiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8585,6 +9046,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotplohcssiaaw3 instruction.
+// EVDOTPLOHCSSIAAW3 is the SPE2 mnemonic evdotplohcssiaaw3.
 def EVDOTPLOHCSSIAAW3 : SPE2Form_RT_RA_RB<0x10000111,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotplohcssiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -8622,6 +9085,8 @@ def EVDOTPLOHCSSIAAW3 : SPE2Form_RT_RA_RB<0x10000111,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-298
+// Defines the SPE2 evdotpwasmi instruction.
+// EVDOTPWASMI is the SPE2 mnemonic evdotpwasmi.
 def EVDOTPWASMI : SPE2Form_RT_RA_RB<0x100001C9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwasmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8660,6 +9125,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwasmia instruction.
+// EVDOTPWASMIA is the SPE2 mnemonic evdotpwasmia.
 def EVDOTPWASMIA : SPE2Form_RT_RA_RB<0x100001E9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwasmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8698,6 +9165,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwasmiaa instruction.
+// EVDOTPWASMIAA is the SPE2 mnemonic evdotpwasmiaa.
 def EVDOTPWASMIAA : SPE2Form_RT_RA_RB<0x100001F9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwasmiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8736,6 +9205,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwasmiaa3 instruction.
+// EVDOTPWASMIAA3 is the SPE2 mnemonic evdotpwasmiaa3.
 def EVDOTPWASMIAA3 : SPE2Form_RT_RA_RB<0x100001D9,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwasmiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -8773,6 +9244,8 @@ def EVDOTPWASMIAA3 : SPE2Form_RT_RA_RB<0x100001D9,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-301
+// Defines the SPE2 evdotpwassi instruction.
+// EVDOTPWASSI is the SPE2 mnemonic evdotpwassi.
 def EVDOTPWASSI : SPE2Form_RT_RA_RB<0x100001C1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwassi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8811,6 +9284,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwassia instruction.
+// EVDOTPWASSIA is the SPE2 mnemonic evdotpwassia.
 def EVDOTPWASSIA : SPE2Form_RT_RA_RB<0x100001E1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwassia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8849,6 +9324,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwassiaa instruction.
+// EVDOTPWASSIAA is the SPE2 mnemonic evdotpwassiaa.
 def EVDOTPWASSIAA : SPE2Form_RT_RA_RB<0x100001F1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwassiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8887,6 +9364,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwassiaa3 instruction.
+// EVDOTPWASSIAA3 is the SPE2 mnemonic evdotpwassiaa3.
 def EVDOTPWASSIAA3 : SPE2Form_RT_RA_RB<0x100001D1,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwassiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -8924,6 +9403,8 @@ def EVDOTPWASSIAA3 : SPE2Form_RT_RA_RB<0x100001D1,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-305
+// Defines the SPE2 evdotpwasumi instruction.
+// EVDOTPWASUMI is the SPE2 mnemonic evdotpwasumi.
 def EVDOTPWASUMI : SPE2Form_RT_RA_RB<0x100001CA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwasumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -8962,6 +9443,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwasumia instruction.
+// EVDOTPWASUMIA is the SPE2 mnemonic evdotpwasumia.
 def EVDOTPWASUMIA : SPE2Form_RT_RA_RB<0x100001EA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwasumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9000,6 +9483,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwasumiaa instruction.
+// EVDOTPWASUMIAA is the SPE2 mnemonic evdotpwasumiaa.
 def EVDOTPWASUMIAA : SPE2Form_RT_RA_RB<0x100001FA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwasumiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9038,6 +9523,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwasumiaa3 instruction.
+// EVDOTPWASUMIAA3 is the SPE2 mnemonic evdotpwasumiaa3.
 def EVDOTPWASUMIAA3 : SPE2Form_RT_RA_RB<0x100001DA,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwasumiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -9075,6 +9562,8 @@ def EVDOTPWASUMIAA3 : SPE2Form_RT_RA_RB<0x100001DA,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-308
+// Defines the SPE2 evdotpwasusi instruction.
+// EVDOTPWASUSI is the SPE2 mnemonic evdotpwasusi.
 def EVDOTPWASUSI : SPE2Form_RT_RA_RB<0x100001C2,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwasusi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9113,6 +9602,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwasusia instruction.
+// EVDOTPWASUSIA is the SPE2 mnemonic evdotpwasusia.
 def EVDOTPWASUSIA : SPE2Form_RT_RA_RB<0x100001E2,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwasusia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9151,6 +9642,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwasusiaa instruction.
+// EVDOTPWASUSIAA is the SPE2 mnemonic evdotpwasusiaa.
 def EVDOTPWASUSIAA : SPE2Form_RT_RA_RB<0x100001F2,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwasusiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9189,6 +9682,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwasusiaa3 instruction.
+// EVDOTPWASUSIAA3 is the SPE2 mnemonic evdotpwasusiaa3.
 def EVDOTPWASUSIAA3 : SPE2Form_RT_RA_RB<0x100001D2,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwasusiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -9226,6 +9721,8 @@ def EVDOTPWASUSIAA3 : SPE2Form_RT_RA_RB<0x100001D2,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-312
+// Defines the SPE2 evdotpwaumi instruction.
+// EVDOTPWAUMI is the SPE2 mnemonic evdotpwaumi.
 def EVDOTPWAUMI : SPE2Form_RT_RA_RB<0x100001C8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwaumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9264,6 +9761,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwaumia instruction.
+// EVDOTPWAUMIA is the SPE2 mnemonic evdotpwaumia.
 def EVDOTPWAUMIA : SPE2Form_RT_RA_RB<0x100001E8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwaumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9302,6 +9801,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwaumiaa instruction.
+// EVDOTPWAUMIAA is the SPE2 mnemonic evdotpwaumiaa.
 def EVDOTPWAUMIAA : SPE2Form_RT_RA_RB<0x100001F8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwaumiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9340,6 +9841,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwaumiaa3 instruction.
+// EVDOTPWAUMIAA3 is the SPE2 mnemonic evdotpwaumiaa3.
 def EVDOTPWAUMIAA3 : SPE2Form_RT_RA_RB<0x100001D8,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwaumiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -9377,6 +9880,8 @@ def EVDOTPWAUMIAA3 : SPE2Form_RT_RA_RB<0x100001D8,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-315
+// Defines the SPE2 evdotpwausi instruction.
+// EVDOTPWAUSI is the SPE2 mnemonic evdotpwausi.
 def EVDOTPWAUSI : SPE2Form_RT_RA_RB<0x100001C0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwausi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9415,6 +9920,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwausia instruction.
+// EVDOTPWAUSIA is the SPE2 mnemonic evdotpwausia.
 def EVDOTPWAUSIA : SPE2Form_RT_RA_RB<0x100001E0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwausia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9453,6 +9960,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwausiaa instruction.
+// EVDOTPWAUSIAA is the SPE2 mnemonic evdotpwausiaa.
 def EVDOTPWAUSIAA : SPE2Form_RT_RA_RB<0x100001F0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwausiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9491,6 +10000,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwausiaa3 instruction.
+// EVDOTPWAUSIAA3 is the SPE2 mnemonic evdotpwausiaa3.
 def EVDOTPWAUSIAA3 : SPE2Form_RT_RA_RB<0x100001D0,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwausiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -9528,6 +10039,8 @@ def EVDOTPWAUSIAA3 : SPE2Form_RT_RA_RB<0x100001D0,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-319
+// Defines the SPE2 evdotpwcsmi instruction.
+// EVDOTPWCSMI is the SPE2 mnemonic evdotpwcsmi.
 def EVDOTPWCSMI : SPE2Form_RT_RA_RB<0x10000081,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcsmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9566,6 +10079,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcsmia instruction.
+// EVDOTPWCSMIA is the SPE2 mnemonic evdotpwcsmia.
 def EVDOTPWCSMIA : SPE2Form_RT_RA_RB<0x100000A1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcsmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9604,6 +10119,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcsmiaaw instruction.
+// EVDOTPWCSMIAAW is the SPE2 mnemonic evdotpwcsmiaaw.
 def EVDOTPWCSMIAAW : SPE2Form_RT_RA_RB<0x100000B1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcsmiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9642,6 +10159,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcsmiaaw3 instruction.
+// EVDOTPWCSMIAAW3 is the SPE2 mnemonic evdotpwcsmiaaw3.
 def EVDOTPWCSMIAAW3 : SPE2Form_RT_RA_RB<0x10000091,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwcsmiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -9679,6 +10198,8 @@ def EVDOTPWCSMIAAW3 : SPE2Form_RT_RA_RB<0x10000091,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-325
+// Defines the SPE2 evdotpwcssf instruction.
+// EVDOTPWCSSF is the SPE2 mnemonic evdotpwcssf.
 def EVDOTPWCSSF : SPE2Form_RT_RA_RB<0x10000083,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcssf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9717,6 +10238,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcssfa instruction.
+// EVDOTPWCSSFA is the SPE2 mnemonic evdotpwcssfa.
 def EVDOTPWCSSFA : SPE2Form_RT_RA_RB<0x100000A3,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcssfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9755,6 +10278,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcssfaaw instruction.
+// EVDOTPWCSSFAAW is the SPE2 mnemonic evdotpwcssfaaw.
 def EVDOTPWCSSFAAW : SPE2Form_RT_RA_RB<0x100000B3,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcssfaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9793,6 +10318,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcssfaaw3 instruction.
+// EVDOTPWCSSFAAW3 is the SPE2 mnemonic evdotpwcssfaaw3.
 def EVDOTPWCSSFAAW3 : SPE2Form_RT_RA_RB<0x10000093,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwcssfaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -9830,6 +10357,8 @@ def EVDOTPWCSSFAAW3 : SPE2Form_RT_RA_RB<0x10000093,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-331
+// Defines the SPE2 evdotpwcssfr instruction.
+// EVDOTPWCSSFR is the SPE2 mnemonic evdotpwcssfr.
 def EVDOTPWCSSFR : SPE2Form_RT_RA_RB<0x10000082,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcssfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9868,6 +10397,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcssfra instruction.
+// EVDOTPWCSSFRA is the SPE2 mnemonic evdotpwcssfra.
 def EVDOTPWCSSFRA : SPE2Form_RT_RA_RB<0x100000A2,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcssfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9906,6 +10437,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcssfraaw instruction.
+// EVDOTPWCSSFRAAW is the SPE2 mnemonic evdotpwcssfraaw.
 def EVDOTPWCSSFRAAW : SPE2Form_RT_RA_RB<0x100000B2,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcssfraaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -9944,6 +10477,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcssfraaw3 instruction.
+// EVDOTPWCSSFRAAW3 is the SPE2 mnemonic evdotpwcssfraaw3.
 def EVDOTPWCSSFRAAW3 : SPE2Form_RT_RA_RB<0x10000092,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwcssfraaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -9981,6 +10516,8 @@ def EVDOTPWCSSFRAAW3 : SPE2Form_RT_RA_RB<0x10000092,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-337
+// Defines the SPE2 evdotpwcssi instruction.
+// EVDOTPWCSSI is the SPE2 mnemonic evdotpwcssi.
 def EVDOTPWCSSI : SPE2Form_RT_RA_RB<0x10000080,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcssi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10019,6 +10556,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcssia instruction.
+// EVDOTPWCSSIA is the SPE2 mnemonic evdotpwcssia.
 def EVDOTPWCSSIA : SPE2Form_RT_RA_RB<0x100000A0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcssia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10057,6 +10596,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcssiaaw instruction.
+// EVDOTPWCSSIAAW is the SPE2 mnemonic evdotpwcssiaaw.
 def EVDOTPWCSSIAAW : SPE2Form_RT_RA_RB<0x100000B0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwcssiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10095,6 +10636,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwcssiaaw3 instruction.
+// EVDOTPWCSSIAAW3 is the SPE2 mnemonic evdotpwcssiaaw3.
 def EVDOTPWCSSIAAW3 : SPE2Form_RT_RA_RB<0x10000090,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwcssiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -10132,6 +10675,8 @@ def EVDOTPWCSSIAAW3 : SPE2Form_RT_RA_RB<0x10000090,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-343
+// Defines the SPE2 evdotpwgasmf instruction.
+// EVDOTPWGASMF is the SPE2 mnemonic evdotpwgasmf.
 def EVDOTPWGASMF : SPE2Form_RT_RA_RB<0x10000088,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgasmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10170,6 +10715,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgasmfa instruction.
+// EVDOTPWGASMFA is the SPE2 mnemonic evdotpwgasmfa.
 def EVDOTPWGASMFA : SPE2Form_RT_RA_RB<0x100000A8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgasmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10208,6 +10755,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgasmfaa instruction.
+// EVDOTPWGASMFAA is the SPE2 mnemonic evdotpwgasmfaa.
 def EVDOTPWGASMFAA : SPE2Form_RT_RA_RB<0x100000B8,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgasmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10246,6 +10795,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgasmfaa3 instruction.
+// EVDOTPWGASMFAA3 is the SPE2 mnemonic evdotpwgasmfaa3.
 def EVDOTPWGASMFAA3 : SPE2Form_RT_RA_RB<0x10000098,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwgasmfaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -10283,6 +10834,8 @@ def EVDOTPWGASMFAA3 : SPE2Form_RT_RA_RB<0x10000098,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-349
+// Defines the SPE2 evdotpwgasmfr instruction.
+// EVDOTPWGASMFR is the SPE2 mnemonic evdotpwgasmfr.
 def EVDOTPWGASMFR : SPE2Form_RT_RA_RB<0x1000008A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgasmfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10321,6 +10874,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgasmfra instruction.
+// EVDOTPWGASMFRA is the SPE2 mnemonic evdotpwgasmfra.
 def EVDOTPWGASMFRA : SPE2Form_RT_RA_RB<0x100000AA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgasmfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10359,6 +10914,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgasmfraa instruction.
+// EVDOTPWGASMFRAA is the SPE2 mnemonic evdotpwgasmfraa.
 def EVDOTPWGASMFRAA : SPE2Form_RT_RA_RB<0x100000BA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgasmfraa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10397,6 +10954,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgasmfraa3 instruction.
+// EVDOTPWGASMFRAA3 is the SPE2 mnemonic evdotpwgasmfraa3.
 def EVDOTPWGASMFRAA3 : SPE2Form_RT_RA_RB<0x1000009A,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwgasmfraa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -10434,6 +10993,8 @@ def EVDOTPWGASMFRAA3 : SPE2Form_RT_RA_RB<0x1000009A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-355
+// Defines the SPE2 evdotpwgssmf instruction.
+// EVDOTPWGSSMF is the SPE2 mnemonic evdotpwgssmf.
 def EVDOTPWGSSMF : SPE2Form_RT_RA_RB<0x1000008C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgssmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10472,6 +11033,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgssmfa instruction.
+// EVDOTPWGSSMFA is the SPE2 mnemonic evdotpwgssmfa.
 def EVDOTPWGSSMFA : SPE2Form_RT_RA_RB<0x100000AC,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgssmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10510,6 +11073,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgssmfaa instruction.
+// EVDOTPWGSSMFAA is the SPE2 mnemonic evdotpwgssmfaa.
 def EVDOTPWGSSMFAA : SPE2Form_RT_RA_RB<0x100000BC,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgssmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10548,6 +11113,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgssmfaa3 instruction.
+// EVDOTPWGSSMFAA3 is the SPE2 mnemonic evdotpwgssmfaa3.
 def EVDOTPWGSSMFAA3 : SPE2Form_RT_RA_RB<0x1000009C,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwgssmfaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -10585,6 +11152,8 @@ def EVDOTPWGSSMFAA3 : SPE2Form_RT_RA_RB<0x1000009C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-361
+// Defines the SPE2 evdotpwgssmfr instruction.
+// EVDOTPWGSSMFR is the SPE2 mnemonic evdotpwgssmfr.
 def EVDOTPWGSSMFR : SPE2Form_RT_RA_RB<0x1000008E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgssmfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10623,6 +11192,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgssmfra instruction.
+// EVDOTPWGSSMFRA is the SPE2 mnemonic evdotpwgssmfra.
 def EVDOTPWGSSMFRA : SPE2Form_RT_RA_RB<0x100000AE,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgssmfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10661,6 +11232,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgssmfraa instruction.
+// EVDOTPWGSSMFRAA is the SPE2 mnemonic evdotpwgssmfraa.
 def EVDOTPWGSSMFRAA : SPE2Form_RT_RA_RB<0x100000BE,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwgssmfraa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10699,6 +11272,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwgssmfraa3 instruction.
+// EVDOTPWGSSMFRAA3 is the SPE2 mnemonic evdotpwgssmfraa3.
 def EVDOTPWGSSMFRAA3 : SPE2Form_RT_RA_RB<0x1000009E,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwgssmfraa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -10736,6 +11311,8 @@ def EVDOTPWGSSMFRAA3 : SPE2Form_RT_RA_RB<0x1000009E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-366
+// Defines the SPE2 evdotpwssmi instruction.
+// EVDOTPWSSMI is the SPE2 mnemonic evdotpwssmi.
 def EVDOTPWSSMI : SPE2Form_RT_RA_RB<0x100001CD,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwssmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10774,6 +11351,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwssmia instruction.
+// EVDOTPWSSMIA is the SPE2 mnemonic evdotpwssmia.
 def EVDOTPWSSMIA : SPE2Form_RT_RA_RB<0x100001ED,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwssmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10812,6 +11391,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwssmiaa instruction.
+// EVDOTPWSSMIAA is the SPE2 mnemonic evdotpwssmiaa.
 def EVDOTPWSSMIAA : SPE2Form_RT_RA_RB<0x100001FD,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwssmiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10850,6 +11431,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwssmiaa3 instruction.
+// EVDOTPWSSMIAA3 is the SPE2 mnemonic evdotpwssmiaa3.
 def EVDOTPWSSMIAA3 : SPE2Form_RT_RA_RB<0x100001DD,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwssmiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -10888,6 +11471,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwsssiaa instruction.
+// EVDOTPWSSSIAA is the SPE2 mnemonic evdotpwsssiaa.
 def EVDOTPWSSSIAA : SPE2Form_RT_RA_RB<0x100001F5,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwsssiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -10926,6 +11511,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwsssiaa3 instruction.
+// EVDOTPWSSSIAA3 is the SPE2 mnemonic evdotpwsssiaa3.
 def EVDOTPWSSSIAA3 : SPE2Form_RT_RA_RB<0x100001D5,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwsssiaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -10963,6 +11550,8 @@ def EVDOTPWSSSIAA3 : SPE2Form_RT_RA_RB<0x100001D5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-374
+// Defines the SPE2 evdotpwxgasmf instruction.
+// EVDOTPWXGASMF is the SPE2 mnemonic evdotpwxgasmf.
 def EVDOTPWXGASMF : SPE2Form_RT_RA_RB<0x10000089,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgasmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11001,6 +11590,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgasmfa instruction.
+// EVDOTPWXGASMFA is the SPE2 mnemonic evdotpwxgasmfa.
 def EVDOTPWXGASMFA : SPE2Form_RT_RA_RB<0x100000A9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgasmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11039,6 +11630,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgasmfaa instruction.
+// EVDOTPWXGASMFAA is the SPE2 mnemonic evdotpwxgasmfaa.
 def EVDOTPWXGASMFAA : SPE2Form_RT_RA_RB<0x100000B9,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgasmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11077,6 +11670,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgasmfaa3 instruction.
+// EVDOTPWXGASMFAA3 is the SPE2 mnemonic evdotpwxgasmfaa3.
 def EVDOTPWXGASMFAA3 : SPE2Form_RT_RA_RB<0x10000099,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwxgasmfaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -11114,6 +11709,8 @@ def EVDOTPWXGASMFAA3 : SPE2Form_RT_RA_RB<0x10000099,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-380
+// Defines the SPE2 evdotpwxgasmfr instruction.
+// EVDOTPWXGASMFR is the SPE2 mnemonic evdotpwxgasmfr.
 def EVDOTPWXGASMFR : SPE2Form_RT_RA_RB<0x1000008B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgasmfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11152,6 +11749,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgasmfra instruction.
+// EVDOTPWXGASMFRA is the SPE2 mnemonic evdotpwxgasmfra.
 def EVDOTPWXGASMFRA : SPE2Form_RT_RA_RB<0x100000AB,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgasmfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11190,6 +11789,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgasmfraa instruction.
+// EVDOTPWXGASMFRAA is the SPE2 mnemonic evdotpwxgasmfraa.
 def EVDOTPWXGASMFRAA : SPE2Form_RT_RA_RB<0x100000BB,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgasmfraa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11228,6 +11829,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgasmfraa3 instruction.
+// EVDOTPWXGASMFRAA3 is the SPE2 mnemonic evdotpwxgasmfraa3.
 def EVDOTPWXGASMFRAA3 : SPE2Form_RT_RA_RB<0x1000009B,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwxgasmfraa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -11265,6 +11868,8 @@ def EVDOTPWXGASMFRAA3 : SPE2Form_RT_RA_RB<0x1000009B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-386
+// Defines the SPE2 evdotpwxgssmf instruction.
+// EVDOTPWXGSSMF is the SPE2 mnemonic evdotpwxgssmf.
 def EVDOTPWXGSSMF : SPE2Form_RT_RA_RB<0x1000008D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgssmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11303,6 +11908,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgssmfa instruction.
+// EVDOTPWXGSSMFA is the SPE2 mnemonic evdotpwxgssmfa.
 def EVDOTPWXGSSMFA : SPE2Form_RT_RA_RB<0x100000AD,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgssmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11341,6 +11948,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgssmfaa instruction.
+// EVDOTPWXGSSMFAA is the SPE2 mnemonic evdotpwxgssmfaa.
 def EVDOTPWXGSSMFAA : SPE2Form_RT_RA_RB<0x100000BD,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgssmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11379,6 +11988,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgssmfaa3 instruction.
+// EVDOTPWXGSSMFAA3 is the SPE2 mnemonic evdotpwxgssmfaa3.
 def EVDOTPWXGSSMFAA3 : SPE2Form_RT_RA_RB<0x1000009D,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwxgssmfaa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -11416,6 +12027,8 @@ def EVDOTPWXGSSMFAA3 : SPE2Form_RT_RA_RB<0x1000009D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-392
+// Defines the SPE2 evdotpwxgssmfr instruction.
+// EVDOTPWXGSSMFR is the SPE2 mnemonic evdotpwxgssmfr.
 def EVDOTPWXGSSMFR : SPE2Form_RT_RA_RB<0x1000008F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgssmfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11454,6 +12067,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgssmfra instruction.
+// EVDOTPWXGSSMFRA is the SPE2 mnemonic evdotpwxgssmfra.
 def EVDOTPWXGSSMFRA : SPE2Form_RT_RA_RB<0x100000AF,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgssmfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11492,6 +12107,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgssmfraa instruction.
+// EVDOTPWXGSSMFRAA is the SPE2 mnemonic evdotpwxgssmfraa.
 def EVDOTPWXGSSMFRAA : SPE2Form_RT_RA_RB<0x100000BF,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evdotpwxgssmfraa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11530,6 +12147,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evdotpwxgssmfraa3 instruction.
+// EVDOTPWXGSSMFRAA3 is the SPE2 mnemonic evdotpwxgssmfraa3.
 def EVDOTPWXGSSMFRAA3 : SPE2Form_RT_RA_RB<0x1000009F,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evdotpwxgssmfraa3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -11567,6 +12186,8 @@ def EVDOTPWXGSSMFRAA3 : SPE2Form_RT_RA_RB<0x1000009F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-399
+// Defines the SPE2 evextsbh instruction.
+// EVEXTSBH is the SPE2 mnemonic evextsbh.
 def EVEXTSBH : SPE2Form_RT_RA<0x1000220A,
     (outs sperc:$RT), (ins sperc:$RA),
     "evextsbh $RT, $RA", IIC_VecGeneral>;
@@ -11604,6 +12225,8 @@ def EVEXTSBH : SPE2Form_RT_RA<0x1000220A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-401
+// Defines the SPE2 evextsw instruction.
+// EVEXTSW is the SPE2 mnemonic evextsw.
 def EVEXTSW : SPE2Form_RT_RA<0x1000320B,
     (outs sperc:$RT), (ins sperc:$RA),
     "evextsw $RT, $RA", IIC_VecGeneral>;
@@ -11641,6 +12264,8 @@ def EVEXTSW : SPE2Form_RT_RA<0x1000320B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-402
+// Defines the SPE2 evextzb instruction.
+// EVEXTZB is the SPE2 mnemonic evextzb.
 def EVEXTZB : SPE2Form_RT_RA<0x10000A0A,
     (outs sperc:$RT), (ins sperc:$RA),
     "evextzb $RT, $RA", IIC_VecGeneral>;
@@ -11678,6 +12303,8 @@ def EVEXTZB : SPE2Form_RT_RA<0x10000A0A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-405
+// Defines the SPE2 evilveh instruction.
+// EVILVEH is the SPE2 mnemonic evilveh.
 def EVILVEH : SPE2Form_RT_RA_RB<0x10000650,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evilveh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11715,6 +12342,8 @@ def EVILVEH : SPE2Form_RT_RA_RB<0x10000650,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-406
+// Defines the SPE2 evilveoh instruction.
+// EVILVEOH is the SPE2 mnemonic evilveoh.
 def EVILVEOH : SPE2Form_RT_RA_RB<0x10000651,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evilveoh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11752,6 +12381,8 @@ def EVILVEOH : SPE2Form_RT_RA_RB<0x10000651,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-407
+// Defines the SPE2 evilvhih instruction.
+// EVILVHIH is the SPE2 mnemonic evilvhih.
 def EVILVHIH : SPE2Form_RT_RA_RB<0x10000652,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evilvhih $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11789,6 +12420,8 @@ def EVILVHIH : SPE2Form_RT_RA_RB<0x10000652,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-408
+// Defines the SPE2 evilvhiloh instruction.
+// EVILVHILOH is the SPE2 mnemonic evilvhiloh.
 def EVILVHILOH : SPE2Form_RT_RA_RB<0x10000653,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evilvhiloh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11826,6 +12459,8 @@ def EVILVHILOH : SPE2Form_RT_RA_RB<0x10000653,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-409
+// Defines the SPE2 evilvloh instruction.
+// EVILVLOH is the SPE2 mnemonic evilvloh.
 def EVILVLOH : SPE2Form_RT_RA_RB<0x10000654,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evilvloh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11863,6 +12498,8 @@ def EVILVLOH : SPE2Form_RT_RA_RB<0x10000654,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-410
+// Defines the SPE2 evilvlohih instruction.
+// EVILVLOHIH is the SPE2 mnemonic evilvlohih.
 def EVILVLOHIH : SPE2Form_RT_RA_RB<0x10000655,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evilvlohih $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11900,6 +12537,8 @@ def EVILVLOHIH : SPE2Form_RT_RA_RB<0x10000655,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-411
+// Defines the SPE2 evilvoeh instruction.
+// EVILVOEH is the SPE2 mnemonic evilvoeh.
 def EVILVOEH : SPE2Form_RT_RA_RB<0x10000656,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evilvoeh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11937,6 +12576,8 @@ def EVILVOEH : SPE2Form_RT_RA_RB<0x10000656,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-412
+// Defines the SPE2 evilvoh instruction.
+// EVILVOH is the SPE2 mnemonic evilvoh.
 def EVILVOH : SPE2Form_RT_RA_RB<0x10000657,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evilvoh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -11974,6 +12615,8 @@ def EVILVOH : SPE2Form_RT_RA_RB<0x10000657,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-403
+// Defines the SPE2 evinsb instruction.
+// EVINSB is the SPE2 mnemonic evinsb.
 def EVINSB : SPE2Form_RT_RA_I16_18_I31_19_20<0x10000248,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, u3imm:$I31_19_20, u3imm:$I16_18),
     "evinsb $RT, $RA, $I31_19_20, $I16_18", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -12011,6 +12654,8 @@ def EVINSB : SPE2Form_RT_RA_I16_18_I31_19_20<0x10000248,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-404
+// Defines the SPE2 evinsh instruction.
+// EVINSH is the SPE2 mnemonic evinsh.
 def EVINSH : SPE2Form_RT_RA_I17_18_I19_20<0x1000024D,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, u2imm:$I19_20, u2imm:$I17_18),
     "evinsh $RT, $RA, $I19_20, $I17_18", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -12049,6 +12694,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlbbsplatb instruction.
+// EVLBBSPLATB is the SPE2 mnemonic evlbbsplatb.
 def EVLBBSPLATB : SPE2Form_RT_RA_D<0x1000031F,
     (outs sperc:$RT), (ins (spe1dis $D, $RA):$dst),
     "evlbbsplatb $RT, $dst", IIC_LdStLoad>;
@@ -12087,6 +12734,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlbbsplatbmx instruction.
+// EVLBBSPLATBMX is the SPE2 mnemonic evlbbsplatbmx.
 def EVLBBSPLATBMX : SPE2Form_RT_RA_RB<0x1000035E,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlbbsplatbmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12125,6 +12774,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlbbsplatbu instruction.
+// EVLBBSPLATBU is the SPE2 mnemonic evlbbsplatbu.
 def EVLBBSPLATBU : SPE2Form_RT_RA_D<0x1000035F,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe1disnz $D, $RA):$dst),
     "evlbbsplatbu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12163,6 +12814,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlbbsplatbx instruction.
+// EVLBBSPLATBX is the SPE2 mnemonic evlbbsplatbx.
 def EVLBBSPLATBX : SPE2Form_RT_RA_RB<0x1000031E,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evlbbsplatbx $RT, $addr", IIC_LdStLoad>;
@@ -12201,6 +12854,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evldb instruction.
+// EVLDB is the SPE2 mnemonic evldb.
 def EVLDB : SPE2Form_RT_RA_D<0x10000307,
     (outs sperc:$RT), (ins (spe8dis $D, $RA):$dst),
     "evldb $RT, $dst", IIC_LdStLoad>;
@@ -12239,6 +12894,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evldbmx instruction.
+// EVLDBMX is the SPE2 mnemonic evldbmx.
 def EVLDBMX : SPE2Form_RT_RA_RB<0x10000346,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evldbmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12277,6 +12934,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evldbu instruction.
+// EVLDBU is the SPE2 mnemonic evldbu.
 def EVLDBU : SPE2Form_RT_RA_D<0x10000347,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe8disnz $D, $RA):$dst),
     "evldbu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12315,6 +12974,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evldbx instruction.
+// EVLDBX is the SPE2 mnemonic evldbx.
 def EVLDBX : SPE2Form_RT_RA_RB<0x10000306,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evldbx $RT, $addr", IIC_LdStLoad>;
@@ -12353,6 +13014,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlddmx instruction.
+// EVLDDMX is the SPE2 mnemonic evlddmx.
 def EVLDDMX : SPE2Form_RT_RA_RB<0x10000340,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlddmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12391,6 +13054,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlddu instruction.
+// EVLDDU is the SPE2 mnemonic evlddu.
 def EVLDDU : SPE2Form_RT_RA_D<0x10000341,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe8disnz $D, $RA):$dst),
     "evlddu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12429,6 +13094,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evldhmx instruction.
+// EVLDHMX is the SPE2 mnemonic evldhmx.
 def EVLDHMX : SPE2Form_RT_RA_RB<0x10000344,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evldhmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12467,6 +13134,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evldhu instruction.
+// EVLDHU is the SPE2 mnemonic evldhu.
 def EVLDHU : SPE2Form_RT_RA_D<0x10000345,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe8disnz $D, $RA):$dst),
     "evldhu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12505,6 +13174,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evldwmx instruction.
+// EVLDWMX is the SPE2 mnemonic evldwmx.
 def EVLDWMX : SPE2Form_RT_RA_RB<0x10000342,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evldwmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12543,6 +13214,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evldwu instruction.
+// EVLDWU is the SPE2 mnemonic evldwu.
 def EVLDWU : SPE2Form_RT_RA_D<0x10000343,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe8disnz $D, $RA):$dst),
     "evldwu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12581,6 +13254,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhesplatmx instruction.
+// EVLHHESPLATMX is the SPE2 mnemonic evlhhesplatmx.
 def EVLHHESPLATMX : SPE2Form_RT_RA_RB<0x10000348,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlhhesplatmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12619,6 +13294,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhesplatu instruction.
+// EVLHHESPLATU is the SPE2 mnemonic evlhhesplatu.
 def EVLHHESPLATU : SPE2Form_RT_RA_D<0x10000349,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe2disnz $D, $RA):$dst),
     "evlhhesplatu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12657,6 +13334,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhossplatmx instruction.
+// EVLHHOSSPLATMX is the SPE2 mnemonic evlhhossplatmx.
 def EVLHHOSSPLATMX : SPE2Form_RT_RA_RB<0x1000034E,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlhhossplatmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12695,6 +13374,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhossplatu instruction.
+// EVLHHOSSPLATU is the SPE2 mnemonic evlhhossplatu.
 def EVLHHOSSPLATU : SPE2Form_RT_RA_D<0x1000034F,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe2disnz $D, $RA):$dst),
     "evlhhossplatu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12733,6 +13414,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhousplatmx instruction.
+// EVLHHOUSPLATMX is the SPE2 mnemonic evlhhousplatmx.
 def EVLHHOUSPLATMX : SPE2Form_RT_RA_RB<0x1000034C,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlhhousplatmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12771,6 +13454,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhousplatu instruction.
+// EVLHHOUSPLATU is the SPE2 mnemonic evlhhousplatu.
 def EVLHHOUSPLATU : SPE2Form_RT_RA_D<0x1000034D,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe2disnz $D, $RA):$dst),
     "evlhhousplatu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12809,6 +13494,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhsplath instruction.
+// EVLHHSPLATH is the SPE2 mnemonic evlhhsplath.
 def EVLHHSPLATH : SPE2Form_RT_RA_D<0x1000030B,
     (outs sperc:$RT), (ins (spe2dis $D, $RA):$dst),
     "evlhhsplath $RT, $dst", IIC_LdStLoad>;
@@ -12847,6 +13534,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhsplathmx instruction.
+// EVLHHSPLATHMX is the SPE2 mnemonic evlhhsplathmx.
 def EVLHHSPLATHMX : SPE2Form_RT_RA_RB<0x1000034A,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlhhsplathmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12885,6 +13574,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhsplathu instruction.
+// EVLHHSPLATHU is the SPE2 mnemonic evlhhsplathu.
 def EVLHHSPLATHU : SPE2Form_RT_RA_D<0x1000034B,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe2disnz $D, $RA):$dst),
     "evlhhsplathu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -12923,6 +13614,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlhhsplathx instruction.
+// EVLHHSPLATHX is the SPE2 mnemonic evlhhsplathx.
 def EVLHHSPLATHX : SPE2Form_RT_RA_RB<0x1000030A,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evlhhsplathx $RT, $addr", IIC_LdStLoad>;
@@ -12960,6 +13653,8 @@ def EVLHHSPLATHX : SPE2Form_RT_RA_RB<0x1000030A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-436
+// Defines the SPE2 evlvsl instruction.
+// EVLVSL is the SPE2 mnemonic evlvsl.
 def EVLVSL : SPE2Form_RT_RA_RB<0x10000274,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evlvsl $RT, $addr", IIC_VecGeneral>;
@@ -12997,6 +13692,8 @@ def EVLVSL : SPE2Form_RT_RA_RB<0x10000274,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-437
+// Defines the SPE2 evlvsr instruction.
+// EVLVSR is the SPE2 mnemonic evlvsr.
 def EVLVSR : SPE2Form_RT_RA_RB<0x10000275,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evlvsr $RT, $addr", IIC_VecGeneral>;
@@ -13035,6 +13732,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbe instruction.
+// EVLWBE is the SPE2 mnemonic evlwbe.
 def EVLWBE : SPE2Form_RT_RA_D<0x1000032B,
     (outs sperc:$RT), (ins (spe4dis $D, $RA):$dst),
     "evlwbe $RT, $dst", IIC_LdStLoad>;
@@ -13073,6 +13772,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbemx instruction.
+// EVLWBEMX is the SPE2 mnemonic evlwbemx.
 def EVLWBEMX : SPE2Form_RT_RA_RB<0x1000036A,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwbemx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13111,6 +13812,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbeu instruction.
+// EVLWBEU is the SPE2 mnemonic evlwbeu.
 def EVLWBEU : SPE2Form_RT_RA_D<0x1000036B,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwbeu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13149,6 +13852,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbex instruction.
+// EVLWBEX is the SPE2 mnemonic evlwbex.
 def EVLWBEX : SPE2Form_RT_RA_RB<0x1000032A,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evlwbex $RT, $addr", IIC_LdStLoad>;
@@ -13187,6 +13892,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbos instruction.
+// EVLWBOS is the SPE2 mnemonic evlwbos.
 def EVLWBOS : SPE2Form_RT_RA_D<0x1000032F,
     (outs sperc:$RT), (ins (spe4dis $D, $RA):$dst),
     "evlwbos $RT, $dst", IIC_LdStLoad>;
@@ -13225,6 +13932,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbosmx instruction.
+// EVLWBOSMX is the SPE2 mnemonic evlwbosmx.
 def EVLWBOSMX : SPE2Form_RT_RA_RB<0x1000036E,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwbosmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13263,6 +13972,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbosu instruction.
+// EVLWBOSU is the SPE2 mnemonic evlwbosu.
 def EVLWBOSU : SPE2Form_RT_RA_D<0x1000036F,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwbosu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13301,6 +14012,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbosx instruction.
+// EVLWBOSX is the SPE2 mnemonic evlwbosx.
 def EVLWBOSX : SPE2Form_RT_RA_RB<0x1000032E,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evlwbosx $RT, $addr", IIC_LdStLoad>;
@@ -13339,6 +14052,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbou instruction.
+// EVLWBOU is the SPE2 mnemonic evlwbou.
 def EVLWBOU : SPE2Form_RT_RA_D<0x1000032D,
     (outs sperc:$RT), (ins (spe4dis $D, $RA):$dst),
     "evlwbou $RT, $dst", IIC_LdStLoad>;
@@ -13377,6 +14092,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwboumx instruction.
+// EVLWBOUMX is the SPE2 mnemonic evlwboumx.
 def EVLWBOUMX : SPE2Form_RT_RA_RB<0x1000036C,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwboumx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13415,6 +14132,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbouu instruction.
+// EVLWBOUU is the SPE2 mnemonic evlwbouu.
 def EVLWBOUU : SPE2Form_RT_RA_D<0x1000036D,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwbouu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13453,6 +14172,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwboux instruction.
+// EVLWBOUX is the SPE2 mnemonic evlwboux.
 def EVLWBOUX : SPE2Form_RT_RA_RB<0x1000032C,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evlwboux $RT, $addr", IIC_LdStLoad>;
@@ -13491,6 +14212,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbsplatw instruction.
+// EVLWBSPLATW is the SPE2 mnemonic evlwbsplatw.
 def EVLWBSPLATW : SPE2Form_RT_RA_D<0x10000313,
     (outs sperc:$RT), (ins (spe4dis $D, $RA):$dst),
     "evlwbsplatw $RT, $dst", IIC_LdStLoad>;
@@ -13529,6 +14252,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbsplatwmx instruction.
+// EVLWBSPLATWMX is the SPE2 mnemonic evlwbsplatwmx.
 def EVLWBSPLATWMX : SPE2Form_RT_RA_RB<0x10000352,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwbsplatwmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13567,6 +14292,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbsplatwu instruction.
+// EVLWBSPLATWU is the SPE2 mnemonic evlwbsplatwu.
 def EVLWBSPLATWU : SPE2Form_RT_RA_D<0x10000353,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwbsplatwu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13605,6 +14332,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwbsplatwx instruction.
+// EVLWBSPLATWX is the SPE2 mnemonic evlwbsplatwx.
 def EVLWBSPLATWX : SPE2Form_RT_RA_RB<0x10000312,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evlwbsplatwx $RT, $addr", IIC_LdStLoad>;
@@ -13643,6 +14372,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhemx instruction.
+// EVLWHEMX is the SPE2 mnemonic evlwhemx.
 def EVLWHEMX : SPE2Form_RT_RA_RB<0x10000350,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwhemx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13681,6 +14412,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwheu instruction.
+// EVLWHEU is the SPE2 mnemonic evlwheu.
 def EVLWHEU : SPE2Form_RT_RA_D<0x10000351,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwheu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13719,6 +14452,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhosmx instruction.
+// EVLWHOSMX is the SPE2 mnemonic evlwhosmx.
 def EVLWHOSMX : SPE2Form_RT_RA_RB<0x10000356,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwhosmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13757,6 +14492,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhosu instruction.
+// EVLWHOSU is the SPE2 mnemonic evlwhosu.
 def EVLWHOSU : SPE2Form_RT_RA_D<0x10000357,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwhosu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13795,6 +14532,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhoumx instruction.
+// EVLWHOUMX is the SPE2 mnemonic evlwhoumx.
 def EVLWHOUMX : SPE2Form_RT_RA_RB<0x10000354,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwhoumx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13833,6 +14572,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhouu instruction.
+// EVLWHOUU is the SPE2 mnemonic evlwhouu.
 def EVLWHOUU : SPE2Form_RT_RA_D<0x10000355,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwhouu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13871,6 +14612,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhsplatmx instruction.
+// EVLWHSPLATMX is the SPE2 mnemonic evlwhsplatmx.
 def EVLWHSPLATMX : SPE2Form_RT_RA_RB<0x1000035C,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwhsplatmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13909,6 +14652,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhsplatu instruction.
+// EVLWHSPLATU is the SPE2 mnemonic evlwhsplatu.
 def EVLWHSPLATU : SPE2Form_RT_RA_D<0x1000035D,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwhsplatu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -13947,6 +14692,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhsplatw instruction.
+// EVLWHSPLATW is the SPE2 mnemonic evlwhsplatw.
 def EVLWHSPLATW : SPE2Form_RT_RA_D<0x1000031B,
     (outs sperc:$RT), (ins (spe4dis $D, $RA):$dst),
     "evlwhsplatw $RT, $dst", IIC_LdStLoad>;
@@ -13985,6 +14732,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhsplatwmx instruction.
+// EVLWHSPLATWMX is the SPE2 mnemonic evlwhsplatwmx.
 def EVLWHSPLATWMX : SPE2Form_RT_RA_RB<0x1000035A,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwhsplatwmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -14023,6 +14772,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhsplatwu instruction.
+// EVLWHSPLATWU is the SPE2 mnemonic evlwhsplatwu.
 def EVLWHSPLATWU : SPE2Form_RT_RA_D<0x1000035B,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwhsplatwu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -14061,6 +14812,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwhsplatwx instruction.
+// EVLWHSPLATWX is the SPE2 mnemonic evlwhsplatwx.
 def EVLWHSPLATWX : SPE2Form_RT_RA_RB<0x1000031A,
     (outs sperc:$RT), (ins (memrr $RA, $RB):$addr),
     "evlwhsplatwx $RT, $addr", IIC_LdStLoad>;
@@ -14099,6 +14852,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwwsplatmx instruction.
+// EVLWWSPLATMX is the SPE2 mnemonic evlwwsplatmx.
 def EVLWWSPLATMX : SPE2Form_RT_RA_RB<0x10000358,
     (outs sperc:$RT, sperc_nor0:$ea_res), (ins sperc_nor0:$RA, gprc:$RB),
     "evlwwsplatmx $RT, $RA, $RB", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -14137,6 +14892,8 @@ let mayLoad = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evlwwsplatu instruction.
+// EVLWWSPLATU is the SPE2 mnemonic evlwwsplatu.
 def EVLWWSPLATU : SPE2Form_RT_RA_D<0x10000359,
     (outs sperc:$RT, ptr_rc_nor0:$ea_res), (ins (spe4disnz $D, $RA):$dst),
     "evlwwsplatu $RT, $dst", IIC_LdStLoadUpd>, RegConstraint<"$RA = $ea_res">;
@@ -14175,6 +14932,8 @@ let Uses = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmar instruction.
+// EVMAR is the SPE2 mnemonic evmar.
 def EVMAR : SPE2Form_RT<0x10000CC4,
     (outs sperc:$RT), (ins ),
     "evmar $RT", IIC_VecGeneral>;
@@ -14212,6 +14971,8 @@ def EVMAR : SPE2Form_RT<0x10000CC4,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-460
+// Defines the SPE2 evmaxbpsh instruction.
+// EVMAXBPSH is the SPE2 mnemonic evmaxbpsh.
 def EVMAXBPSH : SPE2Form_RT_RA<0x10002A1D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evmaxbpsh $RT, $RA", IIC_VecGeneral>;
@@ -14249,6 +15010,8 @@ def EVMAXBPSH : SPE2Form_RT_RA<0x10002A1D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-461
+// Defines the SPE2 evmaxbpuh instruction.
+// EVMAXBPUH is the SPE2 mnemonic evmaxbpuh.
 def EVMAXBPUH : SPE2Form_RT_RA<0x1000221D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evmaxbpuh $RT, $RA", IIC_VecGeneral>;
@@ -14286,6 +15049,8 @@ def EVMAXBPUH : SPE2Form_RT_RA<0x1000221D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-462
+// Defines the SPE2 evmaxbs instruction.
+// EVMAXBS is the SPE2 mnemonic evmaxbs.
 def EVMAXBS : SPE2Form_RT_RA_RB<0x10000661,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmaxbs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14323,6 +15088,8 @@ def EVMAXBS : SPE2Form_RT_RA_RB<0x10000661,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-463
+// Defines the SPE2 evmaxbu instruction.
+// EVMAXBU is the SPE2 mnemonic evmaxbu.
 def EVMAXBU : SPE2Form_RT_RA_RB<0x10000660,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmaxbu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14360,6 +15127,8 @@ def EVMAXBU : SPE2Form_RT_RA_RB<0x10000660,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-464
+// Defines the SPE2 evmaxds instruction.
+// EVMAXDS is the SPE2 mnemonic evmaxds.
 def EVMAXDS : SPE2Form_RT_RA_RB<0x10000667,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmaxds $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14397,6 +15166,8 @@ def EVMAXDS : SPE2Form_RT_RA_RB<0x10000667,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-465
+// Defines the SPE2 evmaxdu instruction.
+// EVMAXDU is the SPE2 mnemonic evmaxdu.
 def EVMAXDU : SPE2Form_RT_RA_RB<0x10000666,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmaxdu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14434,6 +15205,8 @@ def EVMAXDU : SPE2Form_RT_RA_RB<0x10000666,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-466
+// Defines the SPE2 evmaxhpsw instruction.
+// EVMAXHPSW is the SPE2 mnemonic evmaxhpsw.
 def EVMAXHPSW : SPE2Form_RT_RA<0x10000A1D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evmaxhpsw $RT, $RA", IIC_VecGeneral>;
@@ -14471,6 +15244,8 @@ def EVMAXHPSW : SPE2Form_RT_RA<0x10000A1D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-467
+// Defines the SPE2 evmaxhpuw instruction.
+// EVMAXHPUW is the SPE2 mnemonic evmaxhpuw.
 def EVMAXHPUW : SPE2Form_RT_RA<0x1000021D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evmaxhpuw $RT, $RA", IIC_VecGeneral>;
@@ -14508,6 +15283,8 @@ def EVMAXHPUW : SPE2Form_RT_RA<0x1000021D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-468
+// Defines the SPE2 evmaxhs instruction.
+// EVMAXHS is the SPE2 mnemonic evmaxhs.
 def EVMAXHS : SPE2Form_RT_RA_RB<0x10000663,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmaxhs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14545,6 +15322,8 @@ def EVMAXHS : SPE2Form_RT_RA_RB<0x10000663,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-469
+// Defines the SPE2 evmaxhu instruction.
+// EVMAXHU is the SPE2 mnemonic evmaxhu.
 def EVMAXHU : SPE2Form_RT_RA_RB<0x10000662,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmaxhu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14582,6 +15361,8 @@ def EVMAXHU : SPE2Form_RT_RA_RB<0x10000662,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-470
+// Defines the SPE2 evmaxmagws instruction.
+// EVMAXMAGWS is the SPE2 mnemonic evmaxmagws.
 def EVMAXMAGWS : SPE2Form_RT_RA_RB<0x1000021F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmaxmagws $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14619,6 +15400,8 @@ def EVMAXMAGWS : SPE2Form_RT_RA_RB<0x1000021F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-471
+// Defines the SPE2 evmaxwpsd instruction.
+// EVMAXWPSD is the SPE2 mnemonic evmaxwpsd.
 def EVMAXWPSD : SPE2Form_RT_RA<0x10003A1D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evmaxwpsd $RT, $RA", IIC_VecGeneral>;
@@ -14656,6 +15439,8 @@ def EVMAXWPSD : SPE2Form_RT_RA<0x10003A1D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-472
+// Defines the SPE2 evmaxwpud instruction.
+// EVMAXWPUD is the SPE2 mnemonic evmaxwpud.
 def EVMAXWPUD : SPE2Form_RT_RA<0x1000321D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evmaxwpud $RT, $RA", IIC_VecGeneral>;
@@ -14693,6 +15478,8 @@ def EVMAXWPUD : SPE2Form_RT_RA<0x1000321D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-473
+// Defines the SPE2 evmaxws instruction.
+// EVMAXWS is the SPE2 mnemonic evmaxws.
 def EVMAXWS : SPE2Form_RT_RA_RB<0x10000665,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmaxws $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14730,6 +15517,8 @@ def EVMAXWS : SPE2Form_RT_RA_RB<0x10000665,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-474
+// Defines the SPE2 evmaxwu instruction.
+// EVMAXWU is the SPE2 mnemonic evmaxwu.
 def EVMAXWU : SPE2Form_RT_RA_RB<0x10000664,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmaxwu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14767,6 +15556,8 @@ def EVMAXWU : SPE2Form_RT_RA_RB<0x10000664,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-475
+// Defines the SPE2 evmbesmi instruction.
+// EVMBESMI is the SPE2 mnemonic evmbesmi.
 def EVMBESMI : SPE2Form_RT_RA_RB<0x10000419,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14805,6 +15596,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbesmia instruction.
+// EVMBESMIA is the SPE2 mnemonic evmbesmia.
 def EVMBESMIA : SPE2Form_RT_RA_RB<0x10000439,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14843,6 +15636,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbesmiaah instruction.
+// EVMBESMIAAH is the SPE2 mnemonic evmbesmiaah.
 def EVMBESMIAAH : SPE2Form_RT_RA_RB<0x10000519,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesmiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14881,6 +15676,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbesmianh instruction.
+// EVMBESMIANH is the SPE2 mnemonic evmbesmianh.
 def EVMBESMIANH : SPE2Form_RT_RA_RB<0x10000599,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesmianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14919,6 +15716,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbessiaah instruction.
+// EVMBESSIAAH is the SPE2 mnemonic evmbessiaah.
 def EVMBESSIAAH : SPE2Form_RT_RA_RB<0x10000511,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbessiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14957,6 +15756,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbessianh instruction.
+// EVMBESSIANH is the SPE2 mnemonic evmbessianh.
 def EVMBESSIANH : SPE2Form_RT_RA_RB<0x10000591,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbessianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -14994,6 +15795,8 @@ def EVMBESSIANH : SPE2Form_RT_RA_RB<0x10000591,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-482
+// Defines the SPE2 evmbesumi instruction.
+// EVMBESUMI is the SPE2 mnemonic evmbesumi.
 def EVMBESUMI : SPE2Form_RT_RA_RB<0x1000041A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15032,6 +15835,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbesumia instruction.
+// EVMBESUMIA is the SPE2 mnemonic evmbesumia.
 def EVMBESUMIA : SPE2Form_RT_RA_RB<0x1000043A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15070,6 +15875,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbesumiaah instruction.
+// EVMBESUMIAAH is the SPE2 mnemonic evmbesumiaah.
 def EVMBESUMIAAH : SPE2Form_RT_RA_RB<0x1000051A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesumiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15108,6 +15915,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbesumianh instruction.
+// EVMBESUMIANH is the SPE2 mnemonic evmbesumianh.
 def EVMBESUMIANH : SPE2Form_RT_RA_RB<0x1000059A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesumianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15146,6 +15955,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbesusiaah instruction.
+// EVMBESUSIAAH is the SPE2 mnemonic evmbesusiaah.
 def EVMBESUSIAAH : SPE2Form_RT_RA_RB<0x10000512,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesusiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15184,6 +15995,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbesusianh instruction.
+// EVMBESUSIANH is the SPE2 mnemonic evmbesusianh.
 def EVMBESUSIANH : SPE2Form_RT_RA_RB<0x10000592,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbesusianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15221,6 +16034,8 @@ def EVMBESUSIANH : SPE2Form_RT_RA_RB<0x10000592,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-489
+// Defines the SPE2 evmbeumi instruction.
+// EVMBEUMI is the SPE2 mnemonic evmbeumi.
 def EVMBEUMI : SPE2Form_RT_RA_RB<0x10000418,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbeumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15259,6 +16074,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbeumia instruction.
+// EVMBEUMIA is the SPE2 mnemonic evmbeumia.
 def EVMBEUMIA : SPE2Form_RT_RA_RB<0x10000438,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbeumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15297,6 +16114,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbeumiaah instruction.
+// EVMBEUMIAAH is the SPE2 mnemonic evmbeumiaah.
 def EVMBEUMIAAH : SPE2Form_RT_RA_RB<0x10000518,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbeumiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15335,6 +16154,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbeumianh instruction.
+// EVMBEUMIANH is the SPE2 mnemonic evmbeumianh.
 def EVMBEUMIANH : SPE2Form_RT_RA_RB<0x10000598,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbeumianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15373,6 +16194,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbeusiaah instruction.
+// EVMBEUSIAAH is the SPE2 mnemonic evmbeusiaah.
 def EVMBEUSIAAH : SPE2Form_RT_RA_RB<0x10000510,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbeusiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15411,6 +16234,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbeusianh instruction.
+// EVMBEUSIANH is the SPE2 mnemonic evmbeusianh.
 def EVMBEUSIANH : SPE2Form_RT_RA_RB<0x10000590,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbeusianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15448,6 +16273,8 @@ def EVMBEUSIANH : SPE2Form_RT_RA_RB<0x10000590,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-496
+// Defines the SPE2 evmbosmi instruction.
+// EVMBOSMI is the SPE2 mnemonic evmbosmi.
 def EVMBOSMI : SPE2Form_RT_RA_RB<0x1000041D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosmi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15486,6 +16313,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbosmia instruction.
+// EVMBOSMIA is the SPE2 mnemonic evmbosmia.
 def EVMBOSMIA : SPE2Form_RT_RA_RB<0x1000043D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosmia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15524,6 +16353,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbosmiaah instruction.
+// EVMBOSMIAAH is the SPE2 mnemonic evmbosmiaah.
 def EVMBOSMIAAH : SPE2Form_RT_RA_RB<0x1000051D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosmiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15562,6 +16393,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbosmianh instruction.
+// EVMBOSMIANH is the SPE2 mnemonic evmbosmianh.
 def EVMBOSMIANH : SPE2Form_RT_RA_RB<0x1000059D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosmianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15600,6 +16433,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbossiaah instruction.
+// EVMBOSSIAAH is the SPE2 mnemonic evmbossiaah.
 def EVMBOSSIAAH : SPE2Form_RT_RA_RB<0x10000515,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbossiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15638,6 +16473,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbossianh instruction.
+// EVMBOSSIANH is the SPE2 mnemonic evmbossianh.
 def EVMBOSSIANH : SPE2Form_RT_RA_RB<0x10000595,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbossianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15675,6 +16512,8 @@ def EVMBOSSIANH : SPE2Form_RT_RA_RB<0x10000595,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-503
+// Defines the SPE2 evmbosumi instruction.
+// EVMBOSUMI is the SPE2 mnemonic evmbosumi.
 def EVMBOSUMI : SPE2Form_RT_RA_RB<0x1000041E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15713,6 +16552,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbosumia instruction.
+// EVMBOSUMIA is the SPE2 mnemonic evmbosumia.
 def EVMBOSUMIA : SPE2Form_RT_RA_RB<0x1000043E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15751,6 +16592,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbosumiaah instruction.
+// EVMBOSUMIAAH is the SPE2 mnemonic evmbosumiaah.
 def EVMBOSUMIAAH : SPE2Form_RT_RA_RB<0x1000051E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosumiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15789,6 +16632,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbosumianh instruction.
+// EVMBOSUMIANH is the SPE2 mnemonic evmbosumianh.
 def EVMBOSUMIANH : SPE2Form_RT_RA_RB<0x1000059E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosumianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15827,6 +16672,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbosusiaah instruction.
+// EVMBOSUSIAAH is the SPE2 mnemonic evmbosusiaah.
 def EVMBOSUSIAAH : SPE2Form_RT_RA_RB<0x10000516,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosusiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15865,6 +16712,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbosusianh instruction.
+// EVMBOSUSIANH is the SPE2 mnemonic evmbosusianh.
 def EVMBOSUSIANH : SPE2Form_RT_RA_RB<0x10000596,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbosusianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15902,6 +16751,8 @@ def EVMBOSUSIANH : SPE2Form_RT_RA_RB<0x10000596,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-510
+// Defines the SPE2 evmboumi instruction.
+// EVMBOUMI is the SPE2 mnemonic evmboumi.
 def EVMBOUMI : SPE2Form_RT_RA_RB<0x1000041C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmboumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15940,6 +16791,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmboumia instruction.
+// EVMBOUMIA is the SPE2 mnemonic evmboumia.
 def EVMBOUMIA : SPE2Form_RT_RA_RB<0x1000043C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmboumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -15978,6 +16831,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmboumiaah instruction.
+// EVMBOUMIAAH is the SPE2 mnemonic evmboumiaah.
 def EVMBOUMIAAH : SPE2Form_RT_RA_RB<0x1000051C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmboumiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16016,6 +16871,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmboumianh instruction.
+// EVMBOUMIANH is the SPE2 mnemonic evmboumianh.
 def EVMBOUMIANH : SPE2Form_RT_RA_RB<0x1000059C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmboumianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16054,6 +16911,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbousiaah instruction.
+// EVMBOUSIAAH is the SPE2 mnemonic evmbousiaah.
 def EVMBOUSIAAH : SPE2Form_RT_RA_RB<0x10000514,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbousiaah $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16092,6 +16951,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmbousianh instruction.
+// EVMBOUSIANH is the SPE2 mnemonic evmbousianh.
 def EVMBOUSIANH : SPE2Form_RT_RA_RB<0x10000594,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmbousianh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16129,6 +16990,8 @@ def EVMBOUSIANH : SPE2Form_RT_RA_RB<0x10000594,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-541
+// Defines the SPE2 evmhesumi instruction.
+// EVMHESUMI is the SPE2 mnemonic evmhesumi.
 def EVMHESUMI : SPE2Form_RT_RA_RB<0x1000040A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhesumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16167,6 +17030,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhesumia instruction.
+// EVMHESUMIA is the SPE2 mnemonic evmhesumia.
 def EVMHESUMIA : SPE2Form_RT_RA_RB<0x1000042A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhesumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16205,6 +17070,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhesumiaaw instruction.
+// EVMHESUMIAAW is the SPE2 mnemonic evmhesumiaaw.
 def EVMHESUMIAAW : SPE2Form_RT_RA_RB<0x1000050A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhesumiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16243,6 +17110,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhesumianw instruction.
+// EVMHESUMIANW is the SPE2 mnemonic evmhesumianw.
 def EVMHESUMIANW : SPE2Form_RT_RA_RB<0x1000058A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhesumianw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16281,6 +17150,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhesusiaaw instruction.
+// EVMHESUSIAAW is the SPE2 mnemonic evmhesusiaaw.
 def EVMHESUSIAAW : SPE2Form_RT_RA_RB<0x10000502,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhesusiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16319,6 +17190,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhesusianw instruction.
+// EVMHESUSIANW is the SPE2 mnemonic evmhesusianw.
 def EVMHESUSIANW : SPE2Form_RT_RA_RB<0x10000582,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhesusianw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16356,6 +17229,8 @@ def EVMHESUSIANW : SPE2Form_RT_RA_RB<0x10000582,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-569
+// Defines the SPE2 evmhosumi instruction.
+// EVMHOSUMI is the SPE2 mnemonic evmhosumi.
 def EVMHOSUMI : SPE2Form_RT_RA_RB<0x1000040E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhosumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16394,6 +17269,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhosumia instruction.
+// EVMHOSUMIA is the SPE2 mnemonic evmhosumia.
 def EVMHOSUMIA : SPE2Form_RT_RA_RB<0x1000042E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhosumia $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16432,6 +17309,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhosumiaaw instruction.
+// EVMHOSUMIAAW is the SPE2 mnemonic evmhosumiaaw.
 def EVMHOSUMIAAW : SPE2Form_RT_RA_RB<0x1000050E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhosumiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16470,6 +17349,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhosumianw instruction.
+// EVMHOSUMIANW is the SPE2 mnemonic evmhosumianw.
 def EVMHOSUMIANW : SPE2Form_RT_RA_RB<0x1000058E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhosumianw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16508,6 +17389,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhosusiaaw instruction.
+// EVMHOSUSIAAW is the SPE2 mnemonic evmhosusiaaw.
 def EVMHOSUSIAAW : SPE2Form_RT_RA_RB<0x10000506,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhosusiaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16546,6 +17429,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmhosusianw instruction.
+// EVMHOSUSIANW is the SPE2 mnemonic evmhosusianw.
 def EVMHOSUSIANW : SPE2Form_RT_RA_RB<0x10000586,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhosusianw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16583,6 +17468,8 @@ def EVMHOSUSIANW : SPE2Form_RT_RA_RB<0x10000586,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-579
+// Defines the SPE2 evmhssf instruction.
+// EVMHSSF is the SPE2 mnemonic evmhssf.
 def EVMHSSF : SPE2Form_RT_RA_RB<0x10000404,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhssf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16620,6 +17507,8 @@ def EVMHSSF : SPE2Form_RT_RA_RB<0x10000404,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-580
+// Defines the SPE2 evmhssfr instruction.
+// EVMHSSFR is the SPE2 mnemonic evmhssfr.
 def EVMHSSFR : SPE2Form_RT_RA_RB<0x10000406,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhssfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16657,6 +17546,8 @@ def EVMHSSFR : SPE2Form_RT_RA_RB<0x10000406,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-581
+// Defines the SPE2 evmhssi instruction.
+// EVMHSSI is the SPE2 mnemonic evmhssi.
 def EVMHSSI : SPE2Form_RT_RA_RB<0x10000401,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhssi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16694,6 +17585,8 @@ def EVMHSSI : SPE2Form_RT_RA_RB<0x10000401,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-582
+// Defines the SPE2 evmhsusi instruction.
+// EVMHSUSI is the SPE2 mnemonic evmhsusi.
 def EVMHSUSI : SPE2Form_RT_RA_RB<0x10000402,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhsusi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16731,6 +17624,8 @@ def EVMHSUSI : SPE2Form_RT_RA_RB<0x10000402,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-583
+// Defines the SPE2 evmhumi instruction.
+// EVMHUMI is the SPE2 mnemonic evmhumi.
 def EVMHUMI : SPE2Form_RT_RA_RB<0x10000405,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhumi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16768,6 +17663,8 @@ def EVMHUMI : SPE2Form_RT_RA_RB<0x10000405,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-584
+// Defines the SPE2 evmhusi instruction.
+// EVMHUSI is the SPE2 mnemonic evmhusi.
 def EVMHUSI : SPE2Form_RT_RA_RB<0x10000400,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmhusi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16805,6 +17702,8 @@ def EVMHUSI : SPE2Form_RT_RA_RB<0x10000400,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-585
+// Defines the SPE2 evminbpsh instruction.
+// EVMINBPSH is the SPE2 mnemonic evminbpsh.
 def EVMINBPSH : SPE2Form_RT_RA<0x10006A1D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evminbpsh $RT, $RA", IIC_VecGeneral>;
@@ -16842,6 +17741,8 @@ def EVMINBPSH : SPE2Form_RT_RA<0x10006A1D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-586
+// Defines the SPE2 evminbpuh instruction.
+// EVMINBPUH is the SPE2 mnemonic evminbpuh.
 def EVMINBPUH : SPE2Form_RT_RA<0x1000621D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evminbpuh $RT, $RA", IIC_VecGeneral>;
@@ -16879,6 +17780,8 @@ def EVMINBPUH : SPE2Form_RT_RA<0x1000621D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-587
+// Defines the SPE2 evminbs instruction.
+// EVMINBS is the SPE2 mnemonic evminbs.
 def EVMINBS : SPE2Form_RT_RA_RB<0x10000669,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evminbs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16916,6 +17819,8 @@ def EVMINBS : SPE2Form_RT_RA_RB<0x10000669,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-588
+// Defines the SPE2 evminbu instruction.
+// EVMINBU is the SPE2 mnemonic evminbu.
 def EVMINBU : SPE2Form_RT_RA_RB<0x10000668,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evminbu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16953,6 +17858,8 @@ def EVMINBU : SPE2Form_RT_RA_RB<0x10000668,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-589
+// Defines the SPE2 evminds instruction.
+// EVMINDS is the SPE2 mnemonic evminds.
 def EVMINDS : SPE2Form_RT_RA_RB<0x1000066F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evminds $RT, $RA, $RB", IIC_VecGeneral>;
@@ -16990,6 +17897,8 @@ def EVMINDS : SPE2Form_RT_RA_RB<0x1000066F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-590
+// Defines the SPE2 evmindu instruction.
+// EVMINDU is the SPE2 mnemonic evmindu.
 def EVMINDU : SPE2Form_RT_RA_RB<0x1000066E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmindu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17027,6 +17936,8 @@ def EVMINDU : SPE2Form_RT_RA_RB<0x1000066E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-591
+// Defines the SPE2 evminhpsw instruction.
+// EVMINHPSW is the SPE2 mnemonic evminhpsw.
 def EVMINHPSW : SPE2Form_RT_RA<0x10004A1D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evminhpsw $RT, $RA", IIC_VecGeneral>;
@@ -17064,6 +17975,8 @@ def EVMINHPSW : SPE2Form_RT_RA<0x10004A1D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-592
+// Defines the SPE2 evminhpuw instruction.
+// EVMINHPUW is the SPE2 mnemonic evminhpuw.
 def EVMINHPUW : SPE2Form_RT_RA<0x1000421D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evminhpuw $RT, $RA", IIC_VecGeneral>;
@@ -17101,6 +18014,8 @@ def EVMINHPUW : SPE2Form_RT_RA<0x1000421D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-593
+// Defines the SPE2 evminhs instruction.
+// EVMINHS is the SPE2 mnemonic evminhs.
 def EVMINHS : SPE2Form_RT_RA_RB<0x1000066B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evminhs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17138,6 +18053,8 @@ def EVMINHS : SPE2Form_RT_RA_RB<0x1000066B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-594
+// Defines the SPE2 evminhu instruction.
+// EVMINHU is the SPE2 mnemonic evminhu.
 def EVMINHU : SPE2Form_RT_RA_RB<0x1000066A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evminhu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17175,6 +18092,8 @@ def EVMINHU : SPE2Form_RT_RA_RB<0x1000066A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-595
+// Defines the SPE2 evminwpsd instruction.
+// EVMINWPSD is the SPE2 mnemonic evminwpsd.
 def EVMINWPSD : SPE2Form_RT_RA<0x10007A1D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evminwpsd $RT, $RA", IIC_VecGeneral>;
@@ -17212,6 +18131,8 @@ def EVMINWPSD : SPE2Form_RT_RA<0x10007A1D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-596
+// Defines the SPE2 evminwpud instruction.
+// EVMINWPUD is the SPE2 mnemonic evminwpud.
 def EVMINWPUD : SPE2Form_RT_RA<0x1000721D,
     (outs sperc:$RT), (ins sperc:$RA),
     "evminwpud $RT, $RA", IIC_VecGeneral>;
@@ -17249,6 +18170,8 @@ def EVMINWPUD : SPE2Form_RT_RA<0x1000721D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-597
+// Defines the SPE2 evminws instruction.
+// EVMINWS is the SPE2 mnemonic evminws.
 def EVMINWS : SPE2Form_RT_RA_RB<0x1000066D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evminws $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17286,6 +18209,8 @@ def EVMINWS : SPE2Form_RT_RA_RB<0x1000066D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-598
+// Defines the SPE2 evminwu instruction.
+// EVMINWU is the SPE2 mnemonic evminwu.
 def EVMINWU : SPE2Form_RT_RA_RB<0x1000066C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evminwu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17323,6 +18248,8 @@ def EVMINWU : SPE2Form_RT_RA_RB<0x1000066C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-600
+// Defines the SPE2 evmwehgsmf instruction.
+// EVMWEHGSMF is the SPE2 mnemonic evmwehgsmf.
 def EVMWEHGSMF : SPE2Form_RT_RA_RB<0x10000457,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwehgsmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17361,6 +18288,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwehgsmfa instruction.
+// EVMWEHGSMFA is the SPE2 mnemonic evmwehgsmfa.
 def EVMWEHGSMFA : SPE2Form_RT_RA_RB<0x10000477,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwehgsmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17399,6 +18328,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwehgsmfaa instruction.
+// EVMWEHGSMFAA is the SPE2 mnemonic evmwehgsmfaa.
 def EVMWEHGSMFAA : SPE2Form_RT_RA_RB<0x10000557,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwehgsmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17437,6 +18368,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwehgsmfan instruction.
+// EVMWEHGSMFAN is the SPE2 mnemonic evmwehgsmfan.
 def EVMWEHGSMFAN : SPE2Form_RT_RA_RB<0x100005D7,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwehgsmfan $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17474,6 +18407,8 @@ def EVMWEHGSMFAN : SPE2Form_RT_RA_RB<0x100005D7,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-606
+// Defines the SPE2 evmwehgsmfr instruction.
+// EVMWEHGSMFR is the SPE2 mnemonic evmwehgsmfr.
 def EVMWEHGSMFR : SPE2Form_RT_RA_RB<0x10000456,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwehgsmfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17512,6 +18447,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwehgsmfra instruction.
+// EVMWEHGSMFRA is the SPE2 mnemonic evmwehgsmfra.
 def EVMWEHGSMFRA : SPE2Form_RT_RA_RB<0x10000476,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwehgsmfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17550,6 +18487,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwehgsmfraa instruction.
+// EVMWEHGSMFRAA is the SPE2 mnemonic evmwehgsmfraa.
 def EVMWEHGSMFRAA : SPE2Form_RT_RA_RB<0x10000556,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwehgsmfraa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17588,6 +18527,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwehgsmfran instruction.
+// EVMWEHGSMFRAN is the SPE2 mnemonic evmwehgsmfran.
 def EVMWEHGSMFRAN : SPE2Form_RT_RA_RB<0x100005D6,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwehgsmfran $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17626,6 +18567,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwhssfaaw instruction.
+// EVMWHSSFAAW is the SPE2 mnemonic evmwhssfaaw.
 def EVMWHSSFAAW : SPE2Form_RT_RA_RB<0x10000547,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwhssfaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17664,6 +18607,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwhssfaaw3 instruction.
+// EVMWHSSFAAW3 is the SPE2 mnemonic evmwhssfaaw3.
 def EVMWHSSFAAW3 : SPE2Form_RT_RA_RB<0x10000545,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwhssfaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -17702,6 +18647,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwhssfanw instruction.
+// EVMWHSSFANW is the SPE2 mnemonic evmwhssfanw.
 def EVMWHSSFANW : SPE2Form_RT_RA_RB<0x100005C7,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwhssfanw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17740,6 +18687,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwhssfanw3 instruction.
+// EVMWHSSFANW3 is the SPE2 mnemonic evmwhssfanw3.
 def EVMWHSSFANW3 : SPE2Form_RT_RA_RB<0x100005C5,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwhssfanw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -17777,6 +18726,8 @@ def EVMWHSSFANW3 : SPE2Form_RT_RA_RB<0x100005C5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-622
+// Defines the SPE2 evmwhssfr instruction.
+// EVMWHSSFR is the SPE2 mnemonic evmwhssfr.
 def EVMWHSSFR : SPE2Form_RT_RA_RB<0x10000446,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwhssfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17815,6 +18766,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwhssfra instruction.
+// EVMWHSSFRA is the SPE2 mnemonic evmwhssfra.
 def EVMWHSSFRA : SPE2Form_RT_RA_RB<0x10000466,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwhssfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17853,6 +18806,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwhssfraaw instruction.
+// EVMWHSSFRAAW is the SPE2 mnemonic evmwhssfraaw.
 def EVMWHSSFRAAW : SPE2Form_RT_RA_RB<0x10000546,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwhssfraaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17891,6 +18846,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwhssfraaw3 instruction.
+// EVMWHSSFRAAW3 is the SPE2 mnemonic evmwhssfraaw3.
 def EVMWHSSFRAAW3 : SPE2Form_RT_RA_RB<0x10000544,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwhssfraaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -17929,6 +18886,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwhssfranw instruction.
+// EVMWHSSFRANW is the SPE2 mnemonic evmwhssfranw.
 def EVMWHSSFRANW : SPE2Form_RT_RA_RB<0x100005C6,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwhssfranw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -17967,6 +18926,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwhssfranw3 instruction.
+// EVMWHSSFRANW3 is the SPE2 mnemonic evmwhssfranw3.
 def EVMWHSSFRANW3 : SPE2Form_RT_RA_RB<0x100005C4,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwhssfranw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -18005,6 +18966,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwlsmiaaw3 instruction.
+// EVMWLSMIAAW3 is the SPE2 mnemonic evmwlsmiaaw3.
 def EVMWLSMIAAW3 : SPE2Form_RT_RA_RB<0x1000054B,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwlsmiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -18043,6 +19006,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwlsmianw3 instruction.
+// EVMWLSMIANW3 is the SPE2 mnemonic evmwlsmianw3.
 def EVMWLSMIANW3 : SPE2Form_RT_RA_RB<0x100005CB,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwlsmianw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -18081,6 +19046,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwlssiaaw3 instruction.
+// EVMWLSSIAAW3 is the SPE2 mnemonic evmwlssiaaw3.
 def EVMWLSSIAAW3 : SPE2Form_RT_RA_RB<0x10000543,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwlssiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -18119,6 +19086,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwlssianw3 instruction.
+// EVMWLSSIANW3 is the SPE2 mnemonic evmwlssianw3.
 def EVMWLSSIANW3 : SPE2Form_RT_RA_RB<0x100005C3,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwlssianw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -18157,6 +19126,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwlumiaaw3 instruction.
+// EVMWLUMIAAW3 is the SPE2 mnemonic evmwlumiaaw3.
 def EVMWLUMIAAW3 : SPE2Form_RT_RA_RB<0x1000054A,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwlumiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -18195,6 +19166,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwlumianw3 instruction.
+// EVMWLUMIANW3 is the SPE2 mnemonic evmwlumianw3.
 def EVMWLUMIANW3 : SPE2Form_RT_RA_RB<0x100005CA,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwlumianw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -18233,6 +19206,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwlusiaaw3 instruction.
+// EVMWLUSIAAW3 is the SPE2 mnemonic evmwlusiaaw3.
 def EVMWLUSIAAW3 : SPE2Form_RT_RA_RB<0x10000542,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwlusiaaw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -18271,6 +19246,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwlusianw3 instruction.
+// EVMWLUSIANW3 is the SPE2 mnemonic evmwlusianw3.
 def EVMWLUSIANW3 : SPE2Form_RT_RA_RB<0x100005C2,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evmwlusianw3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -18308,6 +19285,8 @@ def EVMWLUSIANW3 : SPE2Form_RT_RA_RB<0x100005C2,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-650
+// Defines the SPE2 evmwohgsmf instruction.
+// EVMWOHGSMF is the SPE2 mnemonic evmwohgsmf.
 def EVMWOHGSMF : SPE2Form_RT_RA_RB<0x1000045F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwohgsmf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18346,6 +19325,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwohgsmfa instruction.
+// EVMWOHGSMFA is the SPE2 mnemonic evmwohgsmfa.
 def EVMWOHGSMFA : SPE2Form_RT_RA_RB<0x1000047F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwohgsmfa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18384,6 +19365,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwohgsmfaa instruction.
+// EVMWOHGSMFAA is the SPE2 mnemonic evmwohgsmfaa.
 def EVMWOHGSMFAA : SPE2Form_RT_RA_RB<0x1000055F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwohgsmfaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18422,6 +19405,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwohgsmfan instruction.
+// EVMWOHGSMFAN is the SPE2 mnemonic evmwohgsmfan.
 def EVMWOHGSMFAN : SPE2Form_RT_RA_RB<0x100005DF,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwohgsmfan $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18459,6 +19444,8 @@ def EVMWOHGSMFAN : SPE2Form_RT_RA_RB<0x100005DF,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-656
+// Defines the SPE2 evmwohgsmfr instruction.
+// EVMWOHGSMFR is the SPE2 mnemonic evmwohgsmfr.
 def EVMWOHGSMFR : SPE2Form_RT_RA_RB<0x1000045E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwohgsmfr $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18497,6 +19484,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwohgsmfra instruction.
+// EVMWOHGSMFRA is the SPE2 mnemonic evmwohgsmfra.
 def EVMWOHGSMFRA : SPE2Form_RT_RA_RB<0x1000047E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwohgsmfra $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18535,6 +19524,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwohgsmfraa instruction.
+// EVMWOHGSMFRAA is the SPE2 mnemonic evmwohgsmfraa.
 def EVMWOHGSMFRAA : SPE2Form_RT_RA_RB<0x1000055E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwohgsmfraa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18573,6 +19564,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwohgsmfran instruction.
+// EVMWOHGSMFRAN is the SPE2 mnemonic evmwohgsmfran.
 def EVMWOHGSMFRAN : SPE2Form_RT_RA_RB<0x100005DE,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwohgsmfran $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18611,6 +19604,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwssiaa instruction.
+// EVMWSSIAA is the SPE2 mnemonic evmwssiaa.
 def EVMWSSIAA : SPE2Form_RT_RA_RB<0x10000551,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwssiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18649,6 +19644,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwssian instruction.
+// EVMWSSIAN is the SPE2 mnemonic evmwssian.
 def EVMWSSIAN : SPE2Form_RT_RA_RB<0x100005D1,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwssian $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18687,6 +19684,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwssiw instruction.
+// EVMWSSIW is the SPE2 mnemonic evmwssiw.
 def EVMWSSIW : SPE2Form_RT_RA_RB<0x10000441,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwssiw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18725,6 +19724,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwusiaa instruction.
+// EVMWUSIAA is the SPE2 mnemonic evmwusiaa.
 def EVMWUSIAA : SPE2Form_RT_RA_RB<0x10000550,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwusiaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18763,6 +19764,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwusian instruction.
+// EVMWUSIAN is the SPE2 mnemonic evmwusian.
 def EVMWUSIAN : SPE2Form_RT_RA_RB<0x100005D0,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwusian $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18801,6 +19804,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evmwusiw instruction.
+// EVMWUSIW is the SPE2 mnemonic evmwusiw.
 def EVMWUSIW : SPE2Form_RT_RA_RB<0x10000440,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evmwusiw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -18838,6 +19843,8 @@ def EVMWUSIW : SPE2Form_RT_RA_RB<0x10000440,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-681
+// Defines the SPE2 evnegb instruction.
+// EVNEGB is the SPE2 mnemonic evnegb.
 def EVNEGB : SPE2Form_RT_RA<0x10001209,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegb $RT, $RA", IIC_VecGeneral>;
@@ -18875,6 +19882,8 @@ def EVNEGB : SPE2Form_RT_RA<0x10001209,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-682
+// Defines the SPE2 evnegbo instruction.
+// EVNEGBO is the SPE2 mnemonic evnegbo.
 def EVNEGBO : SPE2Form_RT_RA<0x10001A09,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegbo $RT, $RA", IIC_VecGeneral>;
@@ -18912,6 +19921,8 @@ def EVNEGBO : SPE2Form_RT_RA<0x10001A09,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-684
+// Defines the SPE2 evnegbos instruction.
+// EVNEGBOS is the SPE2 mnemonic evnegbos.
 def EVNEGBOS : SPE2Form_RT_RA<0x10005A09,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegbos $RT, $RA", IIC_VecGeneral>;
@@ -18949,6 +19960,8 @@ def EVNEGBOS : SPE2Form_RT_RA<0x10005A09,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-685
+// Defines the SPE2 evnegbs instruction.
+// EVNEGBS is the SPE2 mnemonic evnegbs.
 def EVNEGBS : SPE2Form_RT_RA<0x10005209,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegbs $RT, $RA", IIC_VecGeneral>;
@@ -18986,6 +19999,8 @@ def EVNEGBS : SPE2Form_RT_RA<0x10005209,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-686
+// Defines the SPE2 evnegd instruction.
+// EVNEGD is the SPE2 mnemonic evnegd.
 def EVNEGD : SPE2Form_RT_RA<0x10003209,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegd $RT, $RA", IIC_VecGeneral>;
@@ -19023,6 +20038,8 @@ def EVNEGD : SPE2Form_RT_RA<0x10003209,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-687
+// Defines the SPE2 evnegds instruction.
+// EVNEGDS is the SPE2 mnemonic evnegds.
 def EVNEGDS : SPE2Form_RT_RA<0x10007209,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegds $RT, $RA", IIC_VecGeneral>;
@@ -19060,6 +20077,8 @@ def EVNEGDS : SPE2Form_RT_RA<0x10007209,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-688
+// Defines the SPE2 evnegh instruction.
+// EVNEGH is the SPE2 mnemonic evnegh.
 def EVNEGH : SPE2Form_RT_RA<0x10002209,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegh $RT, $RA", IIC_VecGeneral>;
@@ -19097,6 +20116,8 @@ def EVNEGH : SPE2Form_RT_RA<0x10002209,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-689
+// Defines the SPE2 evnegho instruction.
+// EVNEGHO is the SPE2 mnemonic evnegho.
 def EVNEGHO : SPE2Form_RT_RA<0x10002A09,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegho $RT, $RA", IIC_VecGeneral>;
@@ -19134,6 +20155,8 @@ def EVNEGHO : SPE2Form_RT_RA<0x10002A09,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-690
+// Defines the SPE2 evneghos instruction.
+// EVNEGHOS is the SPE2 mnemonic evneghos.
 def EVNEGHOS : SPE2Form_RT_RA<0x10006A09,
     (outs sperc:$RT), (ins sperc:$RA),
     "evneghos $RT, $RA", IIC_VecGeneral>;
@@ -19171,6 +20194,8 @@ def EVNEGHOS : SPE2Form_RT_RA<0x10006A09,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-691
+// Defines the SPE2 evneghs instruction.
+// EVNEGHS is the SPE2 mnemonic evneghs.
 def EVNEGHS : SPE2Form_RT_RA<0x10006209,
     (outs sperc:$RT), (ins sperc:$RA),
     "evneghs $RT, $RA", IIC_VecGeneral>;
@@ -19208,6 +20233,8 @@ def EVNEGHS : SPE2Form_RT_RA<0x10006209,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-692
+// Defines the SPE2 evnegs instruction.
+// EVNEGS is the SPE2 mnemonic evnegs.
 def EVNEGS : SPE2Form_RT_RA<0x10004209,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegs $RT, $RA", IIC_VecGeneral>;
@@ -19245,6 +20272,8 @@ def EVNEGS : SPE2Form_RT_RA<0x10004209,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-693
+// Defines the SPE2 evnegwo instruction.
+// EVNEGWO is the SPE2 mnemonic evnegwo.
 def EVNEGWO : SPE2Form_RT_RA<0x10000A09,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegwo $RT, $RA", IIC_VecGeneral>;
@@ -19282,6 +20311,8 @@ def EVNEGWO : SPE2Form_RT_RA<0x10000A09,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-694
+// Defines the SPE2 evnegwos instruction.
+// EVNEGWOS is the SPE2 mnemonic evnegwos.
 def EVNEGWOS : SPE2Form_RT_RA<0x10004A09,
     (outs sperc:$RT), (ins sperc:$RA),
     "evnegwos $RT, $RA", IIC_VecGeneral>;
@@ -19319,6 +20350,8 @@ def EVNEGWOS : SPE2Form_RT_RA<0x10004A09,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-698
+// Defines the SPE2 evperm instruction.
+// EVPERM is the SPE2 mnemonic evperm.
 def EVPERM : SPE2Form_RT_RA_RB<0x10000254,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evperm $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19356,6 +20389,8 @@ def EVPERM : SPE2Form_RT_RA_RB<0x10000254,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-699
+// Defines the SPE2 evperm2 instruction.
+// EVPERM2 is the SPE2 mnemonic evperm2.
 def EVPERM2 : SPE2Form_RT_RA_RB<0x10000255,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evperm2 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -19393,6 +20428,8 @@ def EVPERM2 : SPE2Form_RT_RA_RB<0x10000255,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-700
+// Defines the SPE2 evperm3 instruction.
+// EVPERM3 is the SPE2 mnemonic evperm3.
 def EVPERM3 : SPE2Form_RT_RA_RB<0x10000256,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evperm3 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -19430,6 +20467,8 @@ def EVPERM3 : SPE2Form_RT_RA_RB<0x10000256,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-702
+// Defines the SPE2 evpksdshefrs instruction.
+// EVPKSDSHEFRS is the SPE2 mnemonic evpksdshefrs.
 def EVPKSDSHEFRS : SPE2Form_RT_RA_RB<0x1000064B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpksdshefrs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19467,6 +20506,8 @@ def EVPKSDSHEFRS : SPE2Form_RT_RA_RB<0x1000064B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-703
+// Defines the SPE2 evpksdswfrs instruction.
+// EVPKSDSWFRS is the SPE2 mnemonic evpksdswfrs.
 def EVPKSDSWFRS : SPE2Form_RT_RA_RB<0x1000064A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpksdswfrs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19504,6 +20545,8 @@ def EVPKSDSWFRS : SPE2Form_RT_RA_RB<0x1000064A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-704
+// Defines the SPE2 evpksdsws instruction.
+// EVPKSDSWS is the SPE2 mnemonic evpksdsws.
 def EVPKSDSWS : SPE2Form_RT_RA_RB<0x1000064D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpksdsws $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19541,6 +20584,8 @@ def EVPKSDSWS : SPE2Form_RT_RA_RB<0x1000064D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-705
+// Defines the SPE2 evpkshsbs instruction.
+// EVPKSHSBS is the SPE2 mnemonic evpkshsbs.
 def EVPKSHSBS : SPE2Form_RT_RA_RB<0x10000641,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkshsbs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19578,6 +20623,8 @@ def EVPKSHSBS : SPE2Form_RT_RA_RB<0x10000641,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-706
+// Defines the SPE2 evpkshubs instruction.
+// EVPKSHUBS is the SPE2 mnemonic evpkshubs.
 def EVPKSHUBS : SPE2Form_RT_RA_RB<0x10000640,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkshubs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19615,6 +20662,8 @@ def EVPKSHUBS : SPE2Form_RT_RA_RB<0x10000640,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // e200z7 RM Table 6-9
+// Defines the SPE2 evpkswgshefrs instruction.
+// EVPKSWGSHEFRS is the SPE2 mnemonic evpkswgshefrs.
 def EVPKSWGSHEFRS : SPE2Form_RT_RA_RB<0x10000647,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkswgshefrs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19652,6 +20701,8 @@ def EVPKSWGSHEFRS : SPE2Form_RT_RA_RB<0x10000647,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-707
+// Defines the SPE2 evpkswgswfrs instruction.
+// EVPKSWGSWFRS is the SPE2 mnemonic evpkswgswfrs.
 def EVPKSWGSWFRS : SPE2Form_RT_RA_RB<0x1000064E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkswgswfrs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19689,6 +20740,8 @@ def EVPKSWGSWFRS : SPE2Form_RT_RA_RB<0x1000064E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-711
+// Defines the SPE2 evpkswshfrs instruction.
+// EVPKSWSHFRS is the SPE2 mnemonic evpkswshfrs.
 def EVPKSWSHFRS : SPE2Form_RT_RA_RB<0x10000648,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkswshfrs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19726,6 +20779,8 @@ def EVPKSWSHFRS : SPE2Form_RT_RA_RB<0x10000648,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-713
+// Defines the SPE2 evpkswshilvfrs instruction.
+// EVPKSWSHILVFRS is the SPE2 mnemonic evpkswshilvfrs.
 def EVPKSWSHILVFRS : SPE2Form_RT_RA_RB<0x10000649,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkswshilvfrs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19763,6 +20818,8 @@ def EVPKSWSHILVFRS : SPE2Form_RT_RA_RB<0x10000649,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-714
+// Defines the SPE2 evpkswshilvs instruction.
+// EVPKSWSHILVS is the SPE2 mnemonic evpkswshilvs.
 def EVPKSWSHILVS : SPE2Form_RT_RA_RB<0x10000646,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkswshilvs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19800,6 +20857,8 @@ def EVPKSWSHILVS : SPE2Form_RT_RA_RB<0x10000646,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-715
+// Defines the SPE2 evpkswshs instruction.
+// EVPKSWSHS is the SPE2 mnemonic evpkswshs.
 def EVPKSWSHS : SPE2Form_RT_RA_RB<0x10000643,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkswshs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19837,6 +20896,8 @@ def EVPKSWSHS : SPE2Form_RT_RA_RB<0x10000643,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-716
+// Defines the SPE2 evpkswuhs instruction.
+// EVPKSWUHS is the SPE2 mnemonic evpkswuhs.
 def EVPKSWUHS : SPE2Form_RT_RA_RB<0x10000642,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkswuhs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19874,6 +20935,8 @@ def EVPKSWUHS : SPE2Form_RT_RA_RB<0x10000642,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-717
+// Defines the SPE2 evpkuduws instruction.
+// EVPKUDUWS is the SPE2 mnemonic evpkuduws.
 def EVPKUDUWS : SPE2Form_RT_RA_RB<0x1000064C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkuduws $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19911,6 +20974,8 @@ def EVPKUDUWS : SPE2Form_RT_RA_RB<0x1000064C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-718
+// Defines the SPE2 evpkuhubs instruction.
+// EVPKUHUBS is the SPE2 mnemonic evpkuhubs.
 def EVPKUHUBS : SPE2Form_RT_RA_RB<0x10000644,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkuhubs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19948,6 +21013,8 @@ def EVPKUHUBS : SPE2Form_RT_RA_RB<0x10000644,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-719
+// Defines the SPE2 evpkuwuhs instruction.
+// EVPKUWUHS is the SPE2 mnemonic evpkuwuhs.
 def EVPKUWUHS : SPE2Form_RT_RA_RB<0x10000645,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evpkuwuhs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -19985,6 +21052,8 @@ def EVPKUWUHS : SPE2Form_RT_RA_RB<0x10000645,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-720
+// Defines the SPE2 evpopcntb instruction.
+// EVPOPCNTB is the SPE2 mnemonic evpopcntb.
 def EVPOPCNTB : SPE2Form_RT_RA<0x1000D20E,
     (outs sperc:$RT), (ins sperc:$RA),
     "evpopcntb $RT, $RA", IIC_VecGeneral>;
@@ -20022,6 +21091,8 @@ def EVPOPCNTB : SPE2Form_RT_RA<0x1000D20E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-721
+// Defines the SPE2 evrlb instruction.
+// EVRLB is the SPE2 mnemonic evrlb.
 def EVRLB : SPE2Form_RT_RA_RB<0x10000265,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evrlb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -20059,6 +21130,8 @@ def EVRLB : SPE2Form_RT_RA_RB<0x10000265,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-722
+// Defines the SPE2 evrlbi instruction.
+// EVRLBI is the SPE2 mnemonic evrlbi.
 def EVRLBI : SPE2Form_RT_RA_I18_20<0x10000267,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I18_20),
     "evrlbi $RT, $RA, $I18_20", IIC_VecGeneral>;
@@ -20096,6 +21169,8 @@ def EVRLBI : SPE2Form_RT_RA_I18_20<0x10000267,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-723
+// Defines the SPE2 evrlh instruction.
+// EVRLH is the SPE2 mnemonic evrlh.
 def EVRLH : SPE2Form_RT_RA_RB<0x1000026D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evrlh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -20133,6 +21208,8 @@ def EVRLH : SPE2Form_RT_RA_RB<0x1000026D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-724
+// Defines the SPE2 evrlhi instruction.
+// EVRLHI is the SPE2 mnemonic evrlhi.
 def EVRLHI : SPE2Form_RT_RA_I17_20<0x1000026F,
     (outs sperc:$RT), (ins sperc:$RA, u4imm:$I17_20),
     "evrlhi $RT, $RA, $I17_20", IIC_VecGeneral>;
@@ -20170,6 +21247,8 @@ def EVRLHI : SPE2Form_RT_RA_I17_20<0x1000026F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-727
+// Defines the SPE2 evrnddnw instruction.
+// EVRNDDNW is the SPE2 mnemonic evrnddnw.
 def EVRNDDNW : SPE2Form_RT_RA<0x1000B20C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrnddnw $RT, $RA", IIC_VecGeneral>;
@@ -20207,6 +21286,8 @@ def EVRNDDNW : SPE2Form_RT_RA<0x1000B20C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-728
+// Defines the SPE2 evrnddnwss instruction.
+// EVRNDDNWSS is the SPE2 mnemonic evrnddnwss.
 def EVRNDDNWSS : SPE2Form_RT_RA<0x1000FA0C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrnddnwss $RT, $RA", IIC_VecGeneral>;
@@ -20244,6 +21325,8 @@ def EVRNDDNWSS : SPE2Form_RT_RA<0x1000FA0C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-729
+// Defines the SPE2 evrnddnwus instruction.
+// EVRNDDNWUS is the SPE2 mnemonic evrnddnwus.
 def EVRNDDNWUS : SPE2Form_RT_RA<0x1000F20C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrnddnwus $RT, $RA", IIC_VecGeneral>;
@@ -20281,6 +21364,8 @@ def EVRNDDNWUS : SPE2Form_RT_RA<0x1000F20C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-730
+// Defines the SPE2 evrnddw instruction.
+// EVRNDDW is the SPE2 mnemonic evrnddw.
 def EVRNDDW : SPE2Form_RT_RA<0x1000320C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrnddw $RT, $RA", IIC_VecGeneral>;
@@ -20318,6 +21403,8 @@ def EVRNDDW : SPE2Form_RT_RA<0x1000320C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-731
+// Defines the SPE2 evrnddwss instruction.
+// EVRNDDWSS is the SPE2 mnemonic evrnddwss.
 def EVRNDDWSS : SPE2Form_RT_RA<0x10007A0C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrnddwss $RT, $RA", IIC_VecGeneral>;
@@ -20355,6 +21442,8 @@ def EVRNDDWSS : SPE2Form_RT_RA<0x10007A0C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-732
+// Defines the SPE2 evrnddwus instruction.
+// EVRNDDWUS is the SPE2 mnemonic evrnddwus.
 def EVRNDDWUS : SPE2Form_RT_RA<0x1000720C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrnddwus $RT, $RA", IIC_VecGeneral>;
@@ -20392,6 +21481,8 @@ def EVRNDDWUS : SPE2Form_RT_RA<0x1000720C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-733
+// Defines the SPE2 evrndhb instruction.
+// EVRNDHB is the SPE2 mnemonic evrndhb.
 def EVRNDHB : SPE2Form_RT_RA<0x1000220C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndhb $RT, $RA", IIC_VecGeneral>;
@@ -20429,6 +21520,8 @@ def EVRNDHB : SPE2Form_RT_RA<0x1000220C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-735
+// Defines the SPE2 evrndhbss instruction.
+// EVRNDHBSS is the SPE2 mnemonic evrndhbss.
 def EVRNDHBSS : SPE2Form_RT_RA<0x10006A0C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndhbss $RT, $RA", IIC_VecGeneral>;
@@ -20466,6 +21559,8 @@ def EVRNDHBSS : SPE2Form_RT_RA<0x10006A0C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-737
+// Defines the SPE2 evrndhbus instruction.
+// EVRNDHBUS is the SPE2 mnemonic evrndhbus.
 def EVRNDHBUS : SPE2Form_RT_RA<0x1000620C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndhbus $RT, $RA", IIC_VecGeneral>;
@@ -20503,6 +21598,8 @@ def EVRNDHBUS : SPE2Form_RT_RA<0x1000620C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-738
+// Defines the SPE2 evrndhnb instruction.
+// EVRNDHNB is the SPE2 mnemonic evrndhnb.
 def EVRNDHNB : SPE2Form_RT_RA<0x1000A20C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndhnb $RT, $RA", IIC_VecGeneral>;
@@ -20540,6 +21637,8 @@ def EVRNDHNB : SPE2Form_RT_RA<0x1000A20C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-740
+// Defines the SPE2 evrndhnbss instruction.
+// EVRNDHNBSS is the SPE2 mnemonic evrndhnbss.
 def EVRNDHNBSS : SPE2Form_RT_RA<0x1000EA0C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndhnbss $RT, $RA", IIC_VecGeneral>;
@@ -20577,6 +21676,8 @@ def EVRNDHNBSS : SPE2Form_RT_RA<0x1000EA0C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-742
+// Defines the SPE2 evrndhnbus instruction.
+// EVRNDHNBUS is the SPE2 mnemonic evrndhnbus.
 def EVRNDHNBUS : SPE2Form_RT_RA<0x1000E20C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndhnbus $RT, $RA", IIC_VecGeneral>;
@@ -20614,6 +21715,8 @@ def EVRNDHNBUS : SPE2Form_RT_RA<0x1000E20C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-744
+// Defines the SPE2 evrndwhss instruction.
+// EVRNDWHSS is the SPE2 mnemonic evrndwhss.
 def EVRNDWHSS : SPE2Form_RT_RA<0x10004A0C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndwhss $RT, $RA", IIC_VecGeneral>;
@@ -20651,6 +21754,8 @@ def EVRNDWHSS : SPE2Form_RT_RA<0x10004A0C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-745
+// Defines the SPE2 evrndwhus instruction.
+// EVRNDWHUS is the SPE2 mnemonic evrndwhus.
 def EVRNDWHUS : SPE2Form_RT_RA<0x1000420C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndwhus $RT, $RA", IIC_VecGeneral>;
@@ -20688,6 +21793,8 @@ def EVRNDWHUS : SPE2Form_RT_RA<0x1000420C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-746
+// Defines the SPE2 evrndwnh instruction.
+// EVRNDWNH is the SPE2 mnemonic evrndwnh.
 def EVRNDWNH : SPE2Form_RT_RA<0x1000820C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndwnh $RT, $RA", IIC_VecGeneral>;
@@ -20725,6 +21832,8 @@ def EVRNDWNH : SPE2Form_RT_RA<0x1000820C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-747
+// Defines the SPE2 evrndwnhss instruction.
+// EVRNDWNHSS is the SPE2 mnemonic evrndwnhss.
 def EVRNDWNHSS : SPE2Form_RT_RA<0x1000CA0C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndwnhss $RT, $RA", IIC_VecGeneral>;
@@ -20762,6 +21871,8 @@ def EVRNDWNHSS : SPE2Form_RT_RA<0x1000CA0C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-748
+// Defines the SPE2 evrndwnhus instruction.
+// EVRNDWNHUS is the SPE2 mnemonic evrndwnhus.
 def EVRNDWNHUS : SPE2Form_RT_RA<0x1000C20C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evrndwnhus $RT, $RA", IIC_VecGeneral>;
@@ -20799,6 +21910,8 @@ def EVRNDWNHUS : SPE2Form_RT_RA<0x1000C20C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-750
+// Defines the SPE2 evsad2sh instruction.
+// EVSAD2SH is the SPE2 mnemonic evsad2sh.
 def EVSAD2SH : SPE2Form_RT_RA_RB<0x10000625,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad2sh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -20837,6 +21950,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsad2sha instruction.
+// EVSAD2SHA is the SPE2 mnemonic evsad2sha.
 def EVSAD2SHA : SPE2Form_RT_RA_RB<0x1000062D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad2sha $RT, $RA, $RB", IIC_VecGeneral>;
@@ -20875,6 +21990,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsad2shaaw instruction.
+// EVSAD2SHAAW is the SPE2 mnemonic evsad2shaaw.
 def EVSAD2SHAAW : SPE2Form_RT_RA_RB<0x1000063D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad2shaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -20912,6 +22029,8 @@ def EVSAD2SHAAW : SPE2Form_RT_RA_RB<0x1000063D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-752
+// Defines the SPE2 evsad2uh instruction.
+// EVSAD2UH is the SPE2 mnemonic evsad2uh.
 def EVSAD2UH : SPE2Form_RT_RA_RB<0x10000624,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad2uh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -20950,6 +22069,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsad2uha instruction.
+// EVSAD2UHA is the SPE2 mnemonic evsad2uha.
 def EVSAD2UHA : SPE2Form_RT_RA_RB<0x1000062C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad2uha $RT, $RA, $RB", IIC_VecGeneral>;
@@ -20988,6 +22109,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsad2uhaaw instruction.
+// EVSAD2UHAAW is the SPE2 mnemonic evsad2uhaaw.
 def EVSAD2UHAAW : SPE2Form_RT_RA_RB<0x1000063C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad2uhaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21025,6 +22148,8 @@ def EVSAD2UHAAW : SPE2Form_RT_RA_RB<0x1000063C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-755
+// Defines the SPE2 evsad4sb instruction.
+// EVSAD4SB is the SPE2 mnemonic evsad4sb.
 def EVSAD4SB : SPE2Form_RT_RA_RB<0x10000623,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad4sb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21063,6 +22188,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsad4sba instruction.
+// EVSAD4SBA is the SPE2 mnemonic evsad4sba.
 def EVSAD4SBA : SPE2Form_RT_RA_RB<0x1000062B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad4sba $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21101,6 +22228,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsad4sbaaw instruction.
+// EVSAD4SBAAW is the SPE2 mnemonic evsad4sbaaw.
 def EVSAD4SBAAW : SPE2Form_RT_RA_RB<0x1000063B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad4sbaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21138,6 +22267,8 @@ def EVSAD4SBAAW : SPE2Form_RT_RA_RB<0x1000063B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-757
+// Defines the SPE2 evsad4ub instruction.
+// EVSAD4UB is the SPE2 mnemonic evsad4ub.
 def EVSAD4UB : SPE2Form_RT_RA_RB<0x10000622,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad4ub $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21176,6 +22307,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsad4uba instruction.
+// EVSAD4UBA is the SPE2 mnemonic evsad4uba.
 def EVSAD4UBA : SPE2Form_RT_RA_RB<0x1000062A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad4uba $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21214,6 +22347,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsad4ubaaw instruction.
+// EVSAD4UBAAW is the SPE2 mnemonic evsad4ubaaw.
 def EVSAD4UBAAW : SPE2Form_RT_RA_RB<0x1000063A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsad4ubaaw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21251,6 +22386,8 @@ def EVSAD4UBAAW : SPE2Form_RT_RA_RB<0x1000063A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-759
+// Defines the SPE2 evsadsw instruction.
+// EVSADSW is the SPE2 mnemonic evsadsw.
 def EVSADSW : SPE2Form_RT_RA_RB<0x10000621,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsadsw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21289,6 +22426,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsadswa instruction.
+// EVSADSWA is the SPE2 mnemonic evsadswa.
 def EVSADSWA : SPE2Form_RT_RA_RB<0x10000629,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsadswa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21327,6 +22466,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsadswaa instruction.
+// EVSADSWAA is the SPE2 mnemonic evsadswaa.
 def EVSADSWAA : SPE2Form_RT_RA_RB<0x10000639,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsadswaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21364,6 +22505,8 @@ def EVSADSWAA : SPE2Form_RT_RA_RB<0x10000639,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-761
+// Defines the SPE2 evsaduw instruction.
+// EVSADUW is the SPE2 mnemonic evsaduw.
 def EVSADUW : SPE2Form_RT_RA_RB<0x10000620,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsaduw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21402,6 +22545,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsaduwa instruction.
+// EVSADUWA is the SPE2 mnemonic evsaduwa.
 def EVSADUWA : SPE2Form_RT_RA_RB<0x10000628,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsaduwa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21440,6 +22585,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsaduwaa instruction.
+// EVSADUWAA is the SPE2 mnemonic evsaduwaa.
 def EVSADUWAA : SPE2Form_RT_RA_RB<0x10000638,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsaduwaa $RT, $RA, $RB", IIC_VecGeneral>;
@@ -21477,6 +22624,8 @@ def EVSADUWAA : SPE2Form_RT_RA_RB<0x10000638,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-763
+// Defines the SPE2 evsatsbub instruction.
+// EVSATSBUB is the SPE2 mnemonic evsatsbub.
 def EVSATSBUB : SPE2Form_RT_RA<0x1000F21C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatsbub $RT, $RA", IIC_VecGeneral>;
@@ -21514,6 +22663,8 @@ def EVSATSBUB : SPE2Form_RT_RA<0x1000F21C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-764
+// Defines the SPE2 evsatsdsw instruction.
+// EVSATSDSW is the SPE2 mnemonic evsatsdsw.
 def EVSATSDSW : SPE2Form_RT_RA<0x10008A1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatsdsw $RT, $RA", IIC_VecGeneral>;
@@ -21551,6 +22702,8 @@ def EVSATSDSW : SPE2Form_RT_RA<0x10008A1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-765
+// Defines the SPE2 evsatsduw instruction.
+// EVSATSDUW is the SPE2 mnemonic evsatsduw.
 def EVSATSDUW : SPE2Form_RT_RA<0x1000821C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatsduw $RT, $RA", IIC_VecGeneral>;
@@ -21588,6 +22741,8 @@ def EVSATSDUW : SPE2Form_RT_RA<0x1000821C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-766
+// Defines the SPE2 evsatshsb instruction.
+// EVSATSHSB is the SPE2 mnemonic evsatshsb.
 def EVSATSHSB : SPE2Form_RT_RA<0x10009A1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatshsb $RT, $RA", IIC_VecGeneral>;
@@ -21625,6 +22780,8 @@ def EVSATSHSB : SPE2Form_RT_RA<0x10009A1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-767
+// Defines the SPE2 evsatshub instruction.
+// EVSATSHUB is the SPE2 mnemonic evsatshub.
 def EVSATSHUB : SPE2Form_RT_RA<0x1000921C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatshub $RT, $RA", IIC_VecGeneral>;
@@ -21662,6 +22819,8 @@ def EVSATSHUB : SPE2Form_RT_RA<0x1000921C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-768
+// Defines the SPE2 evsatshuh instruction.
+// EVSATSHUH is the SPE2 mnemonic evsatshuh.
 def EVSATSHUH : SPE2Form_RT_RA<0x1000D21C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatshuh $RT, $RA", IIC_VecGeneral>;
@@ -21699,6 +22858,8 @@ def EVSATSHUH : SPE2Form_RT_RA<0x1000D21C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-769
+// Defines the SPE2 evsatswgsdf instruction.
+// EVSATSWGSDF is the SPE2 mnemonic evsatswgsdf.
 def EVSATSWGSDF : SPE2Form_RT_RA<0x1000EA1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatswgsdf $RT, $RA", IIC_VecGeneral>;
@@ -21736,6 +22897,8 @@ def EVSATSWGSDF : SPE2Form_RT_RA<0x1000EA1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-770
+// Defines the SPE2 evsatswsh instruction.
+// EVSATSWSH is the SPE2 mnemonic evsatswsh.
 def EVSATSWSH : SPE2Form_RT_RA<0x1000AA1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatswsh $RT, $RA", IIC_VecGeneral>;
@@ -21773,6 +22936,8 @@ def EVSATSWSH : SPE2Form_RT_RA<0x1000AA1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-771
+// Defines the SPE2 evsatswuh instruction.
+// EVSATSWUH is the SPE2 mnemonic evsatswuh.
 def EVSATSWUH : SPE2Form_RT_RA<0x1000B21C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatswuh $RT, $RA", IIC_VecGeneral>;
@@ -21810,6 +22975,8 @@ def EVSATSWUH : SPE2Form_RT_RA<0x1000B21C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-772
+// Defines the SPE2 evsatswuw instruction.
+// EVSATSWUW is the SPE2 mnemonic evsatswuw.
 def EVSATSWUW : SPE2Form_RT_RA<0x1000E21C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatswuw $RT, $RA", IIC_VecGeneral>;
@@ -21847,6 +23014,8 @@ def EVSATSWUW : SPE2Form_RT_RA<0x1000E21C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-774
+// Defines the SPE2 evsatubsb instruction.
+// EVSATUBSB is the SPE2 mnemonic evsatubsb.
 def EVSATUBSB : SPE2Form_RT_RA<0x1000FA1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatubsb $RT, $RA", IIC_VecGeneral>;
@@ -21884,6 +23053,8 @@ def EVSATUBSB : SPE2Form_RT_RA<0x1000FA1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-773
+// Defines the SPE2 evsatuduw instruction.
+// EVSATUDUW is the SPE2 mnemonic evsatuduw.
 def EVSATUDUW : SPE2Form_RT_RA<0x1000C21C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatuduw $RT, $RA", IIC_VecGeneral>;
@@ -21921,6 +23092,8 @@ def EVSATUDUW : SPE2Form_RT_RA<0x1000C21C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-775
+// Defines the SPE2 evsatuhsh instruction.
+// EVSATUHSH is the SPE2 mnemonic evsatuhsh.
 def EVSATUHSH : SPE2Form_RT_RA<0x1000DA1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatuhsh $RT, $RA", IIC_VecGeneral>;
@@ -21958,6 +23131,8 @@ def EVSATUHSH : SPE2Form_RT_RA<0x1000DA1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-776
+// Defines the SPE2 evsatuhub instruction.
+// EVSATUHUB is the SPE2 mnemonic evsatuhub.
 def EVSATUHUB : SPE2Form_RT_RA<0x1000BA1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatuhub $RT, $RA", IIC_VecGeneral>;
@@ -21995,6 +23170,8 @@ def EVSATUHUB : SPE2Form_RT_RA<0x1000BA1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-777
+// Defines the SPE2 evsatuwsw instruction.
+// EVSATUWSW is the SPE2 mnemonic evsatuwsw.
 def EVSATUWSW : SPE2Form_RT_RA<0x1000CA1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatuwsw $RT, $RA", IIC_VecGeneral>;
@@ -22032,6 +23209,8 @@ def EVSATUWSW : SPE2Form_RT_RA<0x1000CA1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-778
+// Defines the SPE2 evsatuwuh instruction.
+// EVSATUWUH is the SPE2 mnemonic evsatuwuh.
 def EVSATUWUH : SPE2Form_RT_RA<0x1000A21C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsatuwuh $RT, $RA", IIC_VecGeneral>;
@@ -22069,6 +23248,8 @@ def EVSATUWUH : SPE2Form_RT_RA<0x1000A21C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-784
+// Defines the SPE2 evselbit instruction.
+// EVSELBIT is the SPE2 mnemonic evselbit.
 def EVSELBIT : SPE2Form_RT_RA_RB<0x10000252,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evselbit $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -22106,6 +23287,8 @@ def EVSELBIT : SPE2Form_RT_RA_RB<0x10000252,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-785
+// Defines the SPE2 evselbitm0 instruction.
+// EVSELBITM0 is the SPE2 mnemonic evselbitm0.
 def EVSELBITM0 : SPE2Form_RT_RA_RB<0x10000250,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evselbitm0 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -22143,6 +23326,8 @@ def EVSELBITM0 : SPE2Form_RT_RA_RB<0x10000250,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-786
+// Defines the SPE2 evselbitm1 instruction.
+// EVSELBITM1 is the SPE2 mnemonic evselbitm1.
 def EVSELBITM1 : SPE2Form_RT_RA_RB<0x10000251,
     (outs sperc:$RT), (ins sperc:$RTi, sperc:$RA, sperc:$RB),
     "evselbitm1 $RT, $RA, $RB", IIC_VecGeneral>, RegConstraint<"$RTi = $RT">;
@@ -22180,6 +23365,8 @@ def EVSELBITM1 : SPE2Form_RT_RA_RB<0x10000251,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-787
+// Defines the SPE2 evseteqb instruction.
+// EVSETEQB is the SPE2 mnemonic evseteqb.
 def EVSETEQB : SPE2Form_RT_RA_RB<0x10000600,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evseteqb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22218,6 +23405,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evseteqb. instruction.
+// EVSETEQB_rec is the SPE2 mnemonic evseteqb..
 def EVSETEQB_rec : SPE2Form_RT_RA_RB<0x10000601,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evseteqb. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22255,6 +23444,8 @@ def EVSETEQB_rec : SPE2Form_RT_RA_RB<0x10000601,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-788
+// Defines the SPE2 evseteqh instruction.
+// EVSETEQH is the SPE2 mnemonic evseteqh.
 def EVSETEQH : SPE2Form_RT_RA_RB<0x10000602,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evseteqh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22293,6 +23484,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evseteqh. instruction.
+// EVSETEQH_rec is the SPE2 mnemonic evseteqh..
 def EVSETEQH_rec : SPE2Form_RT_RA_RB<0x10000603,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evseteqh. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22330,6 +23523,8 @@ def EVSETEQH_rec : SPE2Form_RT_RA_RB<0x10000603,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-789
+// Defines the SPE2 evseteqw instruction.
+// EVSETEQW is the SPE2 mnemonic evseteqw.
 def EVSETEQW : SPE2Form_RT_RA_RB<0x10000604,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evseteqw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22368,6 +23563,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evseteqw. instruction.
+// EVSETEQW_rec is the SPE2 mnemonic evseteqw..
 def EVSETEQW_rec : SPE2Form_RT_RA_RB<0x10000605,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evseteqw. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22405,6 +23602,8 @@ def EVSETEQW_rec : SPE2Form_RT_RA_RB<0x10000605,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-790
+// Defines the SPE2 evsetgtbs instruction.
+// EVSETGTBS is the SPE2 mnemonic evsetgtbs.
 def EVSETGTBS : SPE2Form_RT_RA_RB<0x10000612,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgtbs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22443,6 +23642,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetgtbs. instruction.
+// EVSETGTBS_rec is the SPE2 mnemonic evsetgtbs..
 def EVSETGTBS_rec : SPE2Form_RT_RA_RB<0x10000613,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgtbs. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22480,6 +23681,8 @@ def EVSETGTBS_rec : SPE2Form_RT_RA_RB<0x10000613,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-791
+// Defines the SPE2 evsetgtbu instruction.
+// EVSETGTBU is the SPE2 mnemonic evsetgtbu.
 def EVSETGTBU : SPE2Form_RT_RA_RB<0x10000610,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgtbu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22518,6 +23721,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetgtbu. instruction.
+// EVSETGTBU_rec is the SPE2 mnemonic evsetgtbu..
 def EVSETGTBU_rec : SPE2Form_RT_RA_RB<0x10000611,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgtbu. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22555,6 +23760,8 @@ def EVSETGTBU_rec : SPE2Form_RT_RA_RB<0x10000611,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-792
+// Defines the SPE2 evsetgths instruction.
+// EVSETGTHS is the SPE2 mnemonic evsetgths.
 def EVSETGTHS : SPE2Form_RT_RA_RB<0x1000060A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgths $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22593,6 +23800,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetgths. instruction.
+// EVSETGTHS_rec is the SPE2 mnemonic evsetgths..
 def EVSETGTHS_rec : SPE2Form_RT_RA_RB<0x1000060B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgths. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22630,6 +23839,8 @@ def EVSETGTHS_rec : SPE2Form_RT_RA_RB<0x1000060B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-793
+// Defines the SPE2 evsetgthu instruction.
+// EVSETGTHU is the SPE2 mnemonic evsetgthu.
 def EVSETGTHU : SPE2Form_RT_RA_RB<0x10000608,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgthu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22668,6 +23879,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetgthu. instruction.
+// EVSETGTHU_rec is the SPE2 mnemonic evsetgthu..
 def EVSETGTHU_rec : SPE2Form_RT_RA_RB<0x10000609,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgthu. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22705,6 +23918,8 @@ def EVSETGTHU_rec : SPE2Form_RT_RA_RB<0x10000609,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-794
+// Defines the SPE2 evsetgtws instruction.
+// EVSETGTWS is the SPE2 mnemonic evsetgtws.
 def EVSETGTWS : SPE2Form_RT_RA_RB<0x1000060E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgtws $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22743,6 +23958,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetgtws. instruction.
+// EVSETGTWS_rec is the SPE2 mnemonic evsetgtws..
 def EVSETGTWS_rec : SPE2Form_RT_RA_RB<0x1000060F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgtws. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22780,6 +23997,8 @@ def EVSETGTWS_rec : SPE2Form_RT_RA_RB<0x1000060F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-795
+// Defines the SPE2 evsetgtwu instruction.
+// EVSETGTWU is the SPE2 mnemonic evsetgtwu.
 def EVSETGTWU : SPE2Form_RT_RA_RB<0x1000060C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgtwu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22818,6 +24037,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetgtwu. instruction.
+// EVSETGTWU_rec is the SPE2 mnemonic evsetgtwu..
 def EVSETGTWU_rec : SPE2Form_RT_RA_RB<0x1000060D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetgtwu. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22855,6 +24076,8 @@ def EVSETGTWU_rec : SPE2Form_RT_RA_RB<0x1000060D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-796
+// Defines the SPE2 evsetltbs instruction.
+// EVSETLTBS is the SPE2 mnemonic evsetltbs.
 def EVSETLTBS : SPE2Form_RT_RA_RB<0x10000616,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetltbs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22893,6 +24116,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetltbs. instruction.
+// EVSETLTBS_rec is the SPE2 mnemonic evsetltbs..
 def EVSETLTBS_rec : SPE2Form_RT_RA_RB<0x10000617,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetltbs. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22930,6 +24155,8 @@ def EVSETLTBS_rec : SPE2Form_RT_RA_RB<0x10000617,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-797
+// Defines the SPE2 evsetltbu instruction.
+// EVSETLTBU is the SPE2 mnemonic evsetltbu.
 def EVSETLTBU : SPE2Form_RT_RA_RB<0x10000614,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetltbu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -22968,6 +24195,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetltbu. instruction.
+// EVSETLTBU_rec is the SPE2 mnemonic evsetltbu..
 def EVSETLTBU_rec : SPE2Form_RT_RA_RB<0x10000615,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetltbu. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23005,6 +24234,8 @@ def EVSETLTBU_rec : SPE2Form_RT_RA_RB<0x10000615,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-798
+// Defines the SPE2 evsetlths instruction.
+// EVSETLTHS is the SPE2 mnemonic evsetlths.
 def EVSETLTHS : SPE2Form_RT_RA_RB<0x1000061A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetlths $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23043,6 +24274,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetlths. instruction.
+// EVSETLTHS_rec is the SPE2 mnemonic evsetlths..
 def EVSETLTHS_rec : SPE2Form_RT_RA_RB<0x1000061B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetlths. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23080,6 +24313,8 @@ def EVSETLTHS_rec : SPE2Form_RT_RA_RB<0x1000061B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-799
+// Defines the SPE2 evsetlthu instruction.
+// EVSETLTHU is the SPE2 mnemonic evsetlthu.
 def EVSETLTHU : SPE2Form_RT_RA_RB<0x10000618,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetlthu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23118,6 +24353,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetlthu. instruction.
+// EVSETLTHU_rec is the SPE2 mnemonic evsetlthu..
 def EVSETLTHU_rec : SPE2Form_RT_RA_RB<0x10000619,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetlthu. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23155,6 +24392,8 @@ def EVSETLTHU_rec : SPE2Form_RT_RA_RB<0x10000619,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-800
+// Defines the SPE2 evsetltws instruction.
+// EVSETLTWS is the SPE2 mnemonic evsetltws.
 def EVSETLTWS : SPE2Form_RT_RA_RB<0x1000061E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetltws $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23193,6 +24432,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetltws. instruction.
+// EVSETLTWS_rec is the SPE2 mnemonic evsetltws..
 def EVSETLTWS_rec : SPE2Form_RT_RA_RB<0x1000061F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetltws. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23230,6 +24471,8 @@ def EVSETLTWS_rec : SPE2Form_RT_RA_RB<0x1000061F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-801
+// Defines the SPE2 evsetltwu instruction.
+// EVSETLTWU is the SPE2 mnemonic evsetltwu.
 def EVSETLTWU : SPE2Form_RT_RA_RB<0x1000061C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetltwu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23268,6 +24511,8 @@ let Defs = [CR0] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsetltwu. instruction.
+// EVSETLTWU_rec is the SPE2 mnemonic evsetltwu..
 def EVSETLTWU_rec : SPE2Form_RT_RA_RB<0x1000061D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsetltwu. $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23305,6 +24550,8 @@ def EVSETLTWU_rec : SPE2Form_RT_RA_RB<0x1000061D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-802
+// Defines the SPE2 evsl instruction.
+// EVSL is the SPE2 mnemonic evsl.
 def EVSL : SPE2Form_RT_RA_RB<0x10000225,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsl $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23342,6 +24589,8 @@ def EVSL : SPE2Form_RT_RA_RB<0x10000225,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-804
+// Defines the SPE2 evslb instruction.
+// EVSLB is the SPE2 mnemonic evslb.
 def EVSLB : SPE2Form_RT_RA_RB<0x10000264,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evslb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23379,6 +24628,8 @@ def EVSLB : SPE2Form_RT_RA_RB<0x10000264,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-805
+// Defines the SPE2 evslbi instruction.
+// EVSLBI is the SPE2 mnemonic evslbi.
 def EVSLBI : SPE2Form_RT_RA_I18_20<0x10000266,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I18_20),
     "evslbi $RT, $RA, $I18_20", IIC_VecGeneral>;
@@ -23416,6 +24667,8 @@ def EVSLBI : SPE2Form_RT_RA_I18_20<0x10000266,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-806
+// Defines the SPE2 evslh instruction.
+// EVSLH is the SPE2 mnemonic evslh.
 def EVSLH : SPE2Form_RT_RA_RB<0x1000026C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evslh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23453,6 +24706,8 @@ def EVSLH : SPE2Form_RT_RA_RB<0x1000026C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-807
+// Defines the SPE2 evslhi instruction.
+// EVSLHI is the SPE2 mnemonic evslhi.
 def EVSLHI : SPE2Form_RT_RA_I17_20<0x1000026E,
     (outs sperc:$RT), (ins sperc:$RA, u4imm:$I17_20),
     "evslhi $RT, $RA, $I17_20", IIC_VecGeneral>;
@@ -23490,6 +24745,8 @@ def EVSLHI : SPE2Form_RT_RA_I17_20<0x1000026E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-803
+// Defines the SPE2 evsli instruction.
+// EVSLI is the SPE2 mnemonic evsli.
 def EVSLI : SPE2Form_RT_RA_RB<0x10000227,
     (outs sperc:$RT), (ins sperc:$RA, u5imm:$RB),
     "evsli $RT, $RA, $RB", IIC_VecGeneral>;
@@ -23527,6 +24784,8 @@ def EVSLI : SPE2Form_RT_RA_RB<0x10000227,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-808
+// Defines the SPE2 evsloi instruction.
+// EVSLOI is the SPE2 mnemonic evsloi.
 def EVSLOI : SPE2Form_RT_RA_I18_20<0x10008277,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I18_20),
     "evsloi $RT, $RA, $I18_20", IIC_VecGeneral>;
@@ -23564,6 +24823,8 @@ def EVSLOI : SPE2Form_RT_RA_I18_20<0x10008277,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-811
+// Defines the SPE2 evsplatb instruction.
+// EVSPLATB is the SPE2 mnemonic evsplatb.
 def EVSPLATB : SPE2Form_RT_RA_I16_18<0x1000124C,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I16_18),
     "evsplatb $RT, $RA, $I16_18", IIC_VecGeneral>;
@@ -23602,6 +24863,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatfia instruction.
+// EVSPLATFIA is the SPE2 mnemonic evsplatfia.
 def EVSPLATFIA : SPE2Form_RT_RA<0x1000822B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfia $RT, $RA", IIC_VecGeneral>;
@@ -23639,6 +24902,8 @@ def EVSPLATFIA : SPE2Form_RT_RA<0x1000822B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-813
+// Defines the SPE2 evsplatfib instruction.
+// EVSPLATFIB is the SPE2 mnemonic evsplatfib.
 def EVSPLATFIB : SPE2Form_RT_RA<0x1000122B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfib $RT, $RA", IIC_VecGeneral>;
@@ -23677,6 +24942,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatfiba instruction.
+// EVSPLATFIBA is the SPE2 mnemonic evsplatfiba.
 def EVSPLATFIBA : SPE2Form_RT_RA<0x1000922B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfiba $RT, $RA", IIC_VecGeneral>;
@@ -23714,6 +24981,8 @@ def EVSPLATFIBA : SPE2Form_RT_RA<0x1000922B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-814
+// Defines the SPE2 evsplatfibo instruction.
+// EVSPLATFIBO is the SPE2 mnemonic evsplatfibo.
 def EVSPLATFIBO : SPE2Form_RT_RA<0x10001A2B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfibo $RT, $RA", IIC_VecGeneral>;
@@ -23752,6 +25021,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatfiboa instruction.
+// EVSPLATFIBOA is the SPE2 mnemonic evsplatfiboa.
 def EVSPLATFIBOA : SPE2Form_RT_RA<0x10009A2B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfiboa $RT, $RA", IIC_VecGeneral>;
@@ -23789,6 +25060,8 @@ def EVSPLATFIBOA : SPE2Form_RT_RA<0x10009A2B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-815
+// Defines the SPE2 evsplatfid instruction.
+// EVSPLATFID is the SPE2 mnemonic evsplatfid.
 def EVSPLATFID : SPE2Form_RT_RA<0x1000322B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfid $RT, $RA", IIC_VecGeneral>;
@@ -23827,6 +25100,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatfida instruction.
+// EVSPLATFIDA is the SPE2 mnemonic evsplatfida.
 def EVSPLATFIDA : SPE2Form_RT_RA<0x1000B22B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfida $RT, $RA", IIC_VecGeneral>;
@@ -23864,6 +25139,8 @@ def EVSPLATFIDA : SPE2Form_RT_RA<0x1000B22B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-816
+// Defines the SPE2 evsplatfih instruction.
+// EVSPLATFIH is the SPE2 mnemonic evsplatfih.
 def EVSPLATFIH : SPE2Form_RT_RA<0x1000222B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfih $RT, $RA", IIC_VecGeneral>;
@@ -23902,6 +25179,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatfiha instruction.
+// EVSPLATFIHA is the SPE2 mnemonic evsplatfiha.
 def EVSPLATFIHA : SPE2Form_RT_RA<0x1000A22B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfiha $RT, $RA", IIC_VecGeneral>;
@@ -23939,6 +25218,8 @@ def EVSPLATFIHA : SPE2Form_RT_RA<0x1000A22B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-817
+// Defines the SPE2 evsplatfiho instruction.
+// EVSPLATFIHO is the SPE2 mnemonic evsplatfiho.
 def EVSPLATFIHO : SPE2Form_RT_RA<0x10002A2B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfiho $RT, $RA", IIC_VecGeneral>;
@@ -23977,6 +25258,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatfihoa instruction.
+// EVSPLATFIHOA is the SPE2 mnemonic evsplatfihoa.
 def EVSPLATFIHOA : SPE2Form_RT_RA<0x1000AA2B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfihoa $RT, $RA", IIC_VecGeneral>;
@@ -24014,6 +25297,8 @@ def EVSPLATFIHOA : SPE2Form_RT_RA<0x1000AA2B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-818
+// Defines the SPE2 evsplatfio instruction.
+// EVSPLATFIO is the SPE2 mnemonic evsplatfio.
 def EVSPLATFIO : SPE2Form_RT_RA<0x10000A2B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfio $RT, $RA", IIC_VecGeneral>;
@@ -24052,6 +25337,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatfioa instruction.
+// EVSPLATFIOA is the SPE2 mnemonic evsplatfioa.
 def EVSPLATFIOA : SPE2Form_RT_RA<0x10008A2B,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatfioa $RT, $RA", IIC_VecGeneral>;
@@ -24089,6 +25376,8 @@ def EVSPLATFIOA : SPE2Form_RT_RA<0x10008A2B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-819
+// Defines the SPE2 evsplath instruction.
+// EVSPLATH is the SPE2 mnemonic evsplath.
 def EVSPLATH : SPE2Form_RT_RA_I17_18<0x1000024C,
     (outs sperc:$RT), (ins sperc:$RA, u2imm:$I17_18),
     "evsplath $RT, $RA, $I17_18", IIC_VecGeneral>;
@@ -24127,6 +25416,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatia instruction.
+// EVSPLATIA is the SPE2 mnemonic evsplatia.
 def EVSPLATIA : SPE2Form_RT_RA<0x10008229,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatia $RT, $RA", IIC_VecGeneral>;
@@ -24164,6 +25455,8 @@ def EVSPLATIA : SPE2Form_RT_RA<0x10008229,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-821
+// Defines the SPE2 evsplatib instruction.
+// EVSPLATIB is the SPE2 mnemonic evsplatib.
 def EVSPLATIB : SPE2Form_RT_RA<0x10001229,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatib $RT, $RA", IIC_VecGeneral>;
@@ -24202,6 +25495,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatiba instruction.
+// EVSPLATIBA is the SPE2 mnemonic evsplatiba.
 def EVSPLATIBA : SPE2Form_RT_RA<0x10009229,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatiba $RT, $RA", IIC_VecGeneral>;
@@ -24239,6 +25534,8 @@ def EVSPLATIBA : SPE2Form_RT_RA<0x10009229,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-822
+// Defines the SPE2 evsplatibe instruction.
+// EVSPLATIBE is the SPE2 mnemonic evsplatibe.
 def EVSPLATIBE : SPE2Form_RT_RA<0x10001A29,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatibe $RT, $RA", IIC_VecGeneral>;
@@ -24277,6 +25574,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatibea instruction.
+// EVSPLATIBEA is the SPE2 mnemonic evsplatibea.
 def EVSPLATIBEA : SPE2Form_RT_RA<0x10009A29,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatibea $RT, $RA", IIC_VecGeneral>;
@@ -24314,6 +25613,8 @@ def EVSPLATIBEA : SPE2Form_RT_RA<0x10009A29,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-823
+// Defines the SPE2 evsplatid instruction.
+// EVSPLATID is the SPE2 mnemonic evsplatid.
 def EVSPLATID : SPE2Form_RT_RA<0x10003229,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatid $RT, $RA", IIC_VecGeneral>;
@@ -24352,6 +25653,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatida instruction.
+// EVSPLATIDA is the SPE2 mnemonic evsplatida.
 def EVSPLATIDA : SPE2Form_RT_RA<0x1000B229,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatida $RT, $RA", IIC_VecGeneral>;
@@ -24389,6 +25692,8 @@ def EVSPLATIDA : SPE2Form_RT_RA<0x1000B229,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-824
+// Defines the SPE2 evsplatie instruction.
+// EVSPLATIE is the SPE2 mnemonic evsplatie.
 def EVSPLATIE : SPE2Form_RT_RA<0x10000A29,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatie $RT, $RA", IIC_VecGeneral>;
@@ -24427,6 +25732,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatiea instruction.
+// EVSPLATIEA is the SPE2 mnemonic evsplatiea.
 def EVSPLATIEA : SPE2Form_RT_RA<0x10008A29,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatiea $RT, $RA", IIC_VecGeneral>;
@@ -24464,6 +25771,8 @@ def EVSPLATIEA : SPE2Form_RT_RA<0x10008A29,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-825
+// Defines the SPE2 evsplatih instruction.
+// EVSPLATIH is the SPE2 mnemonic evsplatih.
 def EVSPLATIH : SPE2Form_RT_RA<0x10002229,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatih $RT, $RA", IIC_VecGeneral>;
@@ -24502,6 +25811,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatiha instruction.
+// EVSPLATIHA is the SPE2 mnemonic evsplatiha.
 def EVSPLATIHA : SPE2Form_RT_RA<0x1000A229,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatiha $RT, $RA", IIC_VecGeneral>;
@@ -24539,6 +25850,8 @@ def EVSPLATIHA : SPE2Form_RT_RA<0x1000A229,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-826
+// Defines the SPE2 evsplatihe instruction.
+// EVSPLATIHE is the SPE2 mnemonic evsplatihe.
 def EVSPLATIHE : SPE2Form_RT_RA<0x10002A29,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatihe $RT, $RA", IIC_VecGeneral>;
@@ -24577,6 +25890,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsplatihea instruction.
+// EVSPLATIHEA is the SPE2 mnemonic evsplatihea.
 def EVSPLATIHEA : SPE2Form_RT_RA<0x1000AA29,
     (outs sperc:$RT), (ins s5imm:$RA),
     "evsplatihea $RT, $RA", IIC_VecGeneral>;
@@ -24614,6 +25929,8 @@ def EVSPLATIHEA : SPE2Form_RT_RA<0x1000AA29,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-827
+// Defines the SPE2 evsrbis instruction.
+// EVSRBIS is the SPE2 mnemonic evsrbis.
 def EVSRBIS : SPE2Form_RT_RA_I18_20<0x10000263,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I18_20),
     "evsrbis $RT, $RA, $I18_20", IIC_VecGeneral>;
@@ -24651,6 +25968,8 @@ def EVSRBIS : SPE2Form_RT_RA_I18_20<0x10000263,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-828
+// Defines the SPE2 evsrbiu instruction.
+// EVSRBIU is the SPE2 mnemonic evsrbiu.
 def EVSRBIU : SPE2Form_RT_RA_I18_20<0x10000262,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I18_20),
     "evsrbiu $RT, $RA, $I18_20", IIC_VecGeneral>;
@@ -24688,6 +26007,8 @@ def EVSRBIU : SPE2Form_RT_RA_I18_20<0x10000262,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-829
+// Defines the SPE2 evsrbs instruction.
+// EVSRBS is the SPE2 mnemonic evsrbs.
 def EVSRBS : SPE2Form_RT_RA_RB<0x10000261,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsrbs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -24725,6 +26046,8 @@ def EVSRBS : SPE2Form_RT_RA_RB<0x10000261,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-830
+// Defines the SPE2 evsrbu instruction.
+// EVSRBU is the SPE2 mnemonic evsrbu.
 def EVSRBU : SPE2Form_RT_RA_RB<0x10000260,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsrbu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -24762,6 +26085,8 @@ def EVSRBU : SPE2Form_RT_RA_RB<0x10000260,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-831
+// Defines the SPE2 evsrhis instruction.
+// EVSRHIS is the SPE2 mnemonic evsrhis.
 def EVSRHIS : SPE2Form_RT_RA_I17_20<0x1000026B,
     (outs sperc:$RT), (ins sperc:$RA, u4imm:$I17_20),
     "evsrhis $RT, $RA, $I17_20", IIC_VecGeneral>;
@@ -24799,6 +26124,8 @@ def EVSRHIS : SPE2Form_RT_RA_I17_20<0x1000026B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-832
+// Defines the SPE2 evsrhiu instruction.
+// EVSRHIU is the SPE2 mnemonic evsrhiu.
 def EVSRHIU : SPE2Form_RT_RA_I17_20<0x1000026A,
     (outs sperc:$RT), (ins sperc:$RA, u4imm:$I17_20),
     "evsrhiu $RT, $RA, $I17_20", IIC_VecGeneral>;
@@ -24836,6 +26163,8 @@ def EVSRHIU : SPE2Form_RT_RA_I17_20<0x1000026A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-833
+// Defines the SPE2 evsrhs instruction.
+// EVSRHS is the SPE2 mnemonic evsrhs.
 def EVSRHS : SPE2Form_RT_RA_RB<0x10000269,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsrhs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -24873,6 +26202,8 @@ def EVSRHS : SPE2Form_RT_RA_RB<0x10000269,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-834
+// Defines the SPE2 evsrhu instruction.
+// EVSRHU is the SPE2 mnemonic evsrhu.
 def EVSRHU : SPE2Form_RT_RA_RB<0x10000268,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsrhu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -24910,6 +26241,8 @@ def EVSRHU : SPE2Form_RT_RA_RB<0x10000268,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-835
+// Defines the SPE2 evsris instruction.
+// EVSRIS is the SPE2 mnemonic evsris.
 def EVSRIS : SPE2Form_RT_RA_RB<0x10000273,
     (outs sperc:$RT), (ins sperc:$RA, u5imm:$RB),
     "evsris $RT, $RA, $RB", IIC_VecGeneral>;
@@ -24947,6 +26280,8 @@ def EVSRIS : SPE2Form_RT_RA_RB<0x10000273,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-836
+// Defines the SPE2 evsriu instruction.
+// EVSRIU is the SPE2 mnemonic evsriu.
 def EVSRIU : SPE2Form_RT_RA_RB<0x10000272,
     (outs sperc:$RT), (ins sperc:$RA, u5imm:$RB),
     "evsriu $RT, $RA, $RB", IIC_VecGeneral>;
@@ -24984,6 +26319,8 @@ def EVSRIU : SPE2Form_RT_RA_RB<0x10000272,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-837
+// Defines the SPE2 evsrois instruction.
+// EVSROIS is the SPE2 mnemonic evsrois.
 def EVSROIS : SPE2Form_RT_RA_I18_20<0x10004277,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I18_20),
     "evsrois $RT, $RA, $I18_20", IIC_VecGeneral>;
@@ -25021,6 +26358,8 @@ def EVSROIS : SPE2Form_RT_RA_I18_20<0x10004277,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-838
+// Defines the SPE2 evsroiu instruction.
+// EVSROIU is the SPE2 mnemonic evsroiu.
 def EVSROIU : SPE2Form_RT_RA_I18_20<0x10000277,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I18_20),
     "evsroiu $RT, $RA, $I18_20", IIC_VecGeneral>;
@@ -25058,6 +26397,8 @@ def EVSROIU : SPE2Form_RT_RA_I18_20<0x10000277,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-839
+// Defines the SPE2 evsrs instruction.
+// EVSRS is the SPE2 mnemonic evsrs.
 def EVSRS : SPE2Form_RT_RA_RB<0x10000271,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsrs $RT, $RA, $RB", IIC_VecGeneral>;
@@ -25095,6 +26436,8 @@ def EVSRS : SPE2Form_RT_RA_RB<0x10000271,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-840
+// Defines the SPE2 evsru instruction.
+// EVSRU is the SPE2 mnemonic evsru.
 def EVSRU : SPE2Form_RT_RA_RB<0x10000270,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsru $RT, $RA, $RB", IIC_VecGeneral>;
@@ -25133,6 +26476,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstdb instruction.
+// EVSTDB is the SPE2 mnemonic evstdb.
 def EVSTDB : SPE2Form_RT_RA_D<0x10000327,
     (outs ), (ins sperc:$RT, (spe8dis $D, $RA):$dst),
     "evstdb $RT, $dst", IIC_LdStStore>;
@@ -25171,6 +26516,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstdbmx instruction.
+// EVSTDBMX is the SPE2 mnemonic evstdbmx.
 def EVSTDBMX : SPE2Form_RT_RA_RB<0x10000366,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstdbmx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25209,6 +26556,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstdbu instruction.
+// EVSTDBU is the SPE2 mnemonic evstdbu.
 def EVSTDBU : SPE2Form_RT_RA_D<0x10000367,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe8disnz $D, $RA):$dst),
     "evstdbu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25247,6 +26596,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstdbx instruction.
+// EVSTDBX is the SPE2 mnemonic evstdbx.
 def EVSTDBX : SPE2Form_RT_RA_RB<0x10000326,
     (outs ), (ins sperc:$RT, (memrr $RA, $RB):$addr),
     "evstdbx $RT, $addr", IIC_LdStStore>;
@@ -25285,6 +26636,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstddmx instruction.
+// EVSTDDMX is the SPE2 mnemonic evstddmx.
 def EVSTDDMX : SPE2Form_RT_RA_RB<0x10000360,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstddmx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25323,6 +26676,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstddu instruction.
+// EVSTDDU is the SPE2 mnemonic evstddu.
 def EVSTDDU : SPE2Form_RT_RA_D<0x10000361,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe8disnz $D, $RA):$dst),
     "evstddu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25361,6 +26716,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstdhmx instruction.
+// EVSTDHMX is the SPE2 mnemonic evstdhmx.
 def EVSTDHMX : SPE2Form_RT_RA_RB<0x10000364,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstdhmx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25399,6 +26756,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstdhu instruction.
+// EVSTDHU is the SPE2 mnemonic evstdhu.
 def EVSTDHU : SPE2Form_RT_RA_D<0x10000365,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe8disnz $D, $RA):$dst),
     "evstdhu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25437,6 +26796,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstdwmx instruction.
+// EVSTDWMX is the SPE2 mnemonic evstdwmx.
 def EVSTDWMX : SPE2Form_RT_RA_RB<0x10000362,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstdwmx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25475,6 +26836,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstdwu instruction.
+// EVSTDWU is the SPE2 mnemonic evstdwu.
 def EVSTDWU : SPE2Form_RT_RA_D<0x10000363,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe8disnz $D, $RA):$dst),
     "evstdwu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25513,6 +26876,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsthb instruction.
+// EVSTHB is the SPE2 mnemonic evsthb.
 def EVSTHB : SPE2Form_RT_RA_D<0x1000033F,
     (outs ), (ins sperc:$RT, (spe2dis $D, $RA):$dst),
     "evsthb $RT, $dst", IIC_LdStStore>;
@@ -25551,6 +26916,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsthbmx instruction.
+// EVSTHBMX is the SPE2 mnemonic evsthbmx.
 def EVSTHBMX : SPE2Form_RT_RA_RB<0x1000037E,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evsthbmx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25589,6 +26956,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsthbu instruction.
+// EVSTHBU is the SPE2 mnemonic evsthbu.
 def EVSTHBU : SPE2Form_RT_RA_D<0x1000037F,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe2disnz $D, $RA):$dst),
     "evsthbu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25627,6 +26996,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsthbx instruction.
+// EVSTHBX is the SPE2 mnemonic evsthbx.
 def EVSTHBX : SPE2Form_RT_RA_RB<0x1000033E,
     (outs ), (ins sperc:$RT, (memrr $RA, $RB):$addr),
     "evsthbx $RT, $addr", IIC_LdStStore>;
@@ -25665,6 +27036,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwb instruction.
+// EVSTWB is the SPE2 mnemonic evstwb.
 def EVSTWB : SPE2Form_RT_RA_D<0x1000033B,
     (outs ), (ins sperc:$RT, (spe4dis $D, $RA):$dst),
     "evstwb $RT, $dst", IIC_LdStStore>;
@@ -25703,6 +27076,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbe instruction.
+// EVSTWBE is the SPE2 mnemonic evstwbe.
 def EVSTWBE : SPE2Form_RT_RA_D<0x10000333,
     (outs ), (ins sperc:$RT, (spe4dis $D, $RA):$dst),
     "evstwbe $RT, $dst", IIC_LdStStore>;
@@ -25741,6 +27116,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbemx instruction.
+// EVSTWBEMX is the SPE2 mnemonic evstwbemx.
 def EVSTWBEMX : SPE2Form_RT_RA_RB<0x10000372,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstwbemx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25779,6 +27156,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbeu instruction.
+// EVSTWBEU is the SPE2 mnemonic evstwbeu.
 def EVSTWBEU : SPE2Form_RT_RA_D<0x10000373,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe4disnz $D, $RA):$dst),
     "evstwbeu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25817,6 +27196,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbex instruction.
+// EVSTWBEX is the SPE2 mnemonic evstwbex.
 def EVSTWBEX : SPE2Form_RT_RA_RB<0x10000332,
     (outs ), (ins sperc:$RT, (memrr $RA, $RB):$addr),
     "evstwbex $RT, $addr", IIC_LdStStore>;
@@ -25855,6 +27236,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbmx instruction.
+// EVSTWBMX is the SPE2 mnemonic evstwbmx.
 def EVSTWBMX : SPE2Form_RT_RA_RB<0x1000037A,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstwbmx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25893,6 +27276,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbo instruction.
+// EVSTWBO is the SPE2 mnemonic evstwbo.
 def EVSTWBO : SPE2Form_RT_RA_D<0x10000337,
     (outs ), (ins sperc:$RT, (spe4dis $D, $RA):$dst),
     "evstwbo $RT, $dst", IIC_LdStStore>;
@@ -25931,6 +27316,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbomx instruction.
+// EVSTWBOMX is the SPE2 mnemonic evstwbomx.
 def EVSTWBOMX : SPE2Form_RT_RA_RB<0x10000376,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstwbomx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -25969,6 +27356,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbou instruction.
+// EVSTWBOU is the SPE2 mnemonic evstwbou.
 def EVSTWBOU : SPE2Form_RT_RA_D<0x10000377,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe4disnz $D, $RA):$dst),
     "evstwbou $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26007,6 +27396,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbox instruction.
+// EVSTWBOX is the SPE2 mnemonic evstwbox.
 def EVSTWBOX : SPE2Form_RT_RA_RB<0x10000336,
     (outs ), (ins sperc:$RT, (memrr $RA, $RB):$addr),
     "evstwbox $RT, $addr", IIC_LdStStore>;
@@ -26045,6 +27436,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbu instruction.
+// EVSTWBU is the SPE2 mnemonic evstwbu.
 def EVSTWBU : SPE2Form_RT_RA_D<0x1000037B,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe4disnz $D, $RA):$dst),
     "evstwbu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26083,6 +27476,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwbx instruction.
+// EVSTWBX is the SPE2 mnemonic evstwbx.
 def EVSTWBX : SPE2Form_RT_RA_RB<0x1000033A,
     (outs ), (ins sperc:$RT, (memrr $RA, $RB):$addr),
     "evstwbx $RT, $addr", IIC_LdStStore>;
@@ -26121,6 +27516,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwhemx instruction.
+// EVSTWHEMX is the SPE2 mnemonic evstwhemx.
 def EVSTWHEMX : SPE2Form_RT_RA_RB<0x10000370,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstwhemx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26159,6 +27556,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwheu instruction.
+// EVSTWHEU is the SPE2 mnemonic evstwheu.
 def EVSTWHEU : SPE2Form_RT_RA_D<0x10000371,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe4disnz $D, $RA):$dst),
     "evstwheu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26197,6 +27596,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwhomx instruction.
+// EVSTWHOMX is the SPE2 mnemonic evstwhomx.
 def EVSTWHOMX : SPE2Form_RT_RA_RB<0x10000374,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstwhomx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26235,6 +27636,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwhou instruction.
+// EVSTWHOU is the SPE2 mnemonic evstwhou.
 def EVSTWHOU : SPE2Form_RT_RA_D<0x10000375,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe4disnz $D, $RA):$dst),
     "evstwhou $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26273,6 +27676,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwwemx instruction.
+// EVSTWWEMX is the SPE2 mnemonic evstwwemx.
 def EVSTWWEMX : SPE2Form_RT_RA_RB<0x10000378,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstwwemx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26311,6 +27716,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwweu instruction.
+// EVSTWWEU is the SPE2 mnemonic evstwweu.
 def EVSTWWEU : SPE2Form_RT_RA_D<0x10000379,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe4disnz $D, $RA):$dst),
     "evstwweu $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26349,6 +27756,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwwomx instruction.
+// EVSTWWOMX is the SPE2 mnemonic evstwwomx.
 def EVSTWWOMX : SPE2Form_RT_RA_RB<0x1000037C,
     (outs sperc_nor0:$ea_res), (ins sperc:$RT, sperc_nor0:$RA, gprc:$RB),
     "evstwwomx $RT, $RA, $RB", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26387,6 +27796,8 @@ let mayStore = 1 in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evstwwou instruction.
+// EVSTWWOU is the SPE2 mnemonic evstwwou.
 def EVSTWWOU : SPE2Form_RT_RA_D<0x1000037D,
     (outs ptr_rc_nor0:$ea_res), (ins sperc:$RT, (spe4disnz $D, $RA):$dst),
     "evstwwou $RT, $dst", IIC_LdStSTU>, RegConstraint<"$RA = $ea_res">;
@@ -26424,6 +27835,8 @@ def EVSTWWOU : SPE2Form_RT_RA_D<0x1000037D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-869
+// Defines the SPE2 evsubf2add2h instruction.
+// EVSUBF2ADD2H is the SPE2 mnemonic evsubf2add2h.
 def EVSUBF2ADD2H : SPE2Form_RT_RA_RB<0x100004AA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubf2add2h $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26461,6 +27874,8 @@ def EVSUBF2ADD2H : SPE2Form_RT_RA_RB<0x100004AA,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-870
+// Defines the SPE2 evsubf2add2hss instruction.
+// EVSUBF2ADD2HSS is the SPE2 mnemonic evsubf2add2hss.
 def EVSUBF2ADD2HSS : SPE2Form_RT_RA_RB<0x100004AB,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubf2add2hss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26498,6 +27913,8 @@ def EVSUBF2ADD2HSS : SPE2Form_RT_RA_RB<0x100004AB,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-871
+// Defines the SPE2 evsubfaddh instruction.
+// EVSUBFADDH is the SPE2 mnemonic evsubfaddh.
 def EVSUBFADDH : SPE2Form_RT_RA_RB<0x1000049A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfaddh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26535,6 +27952,8 @@ def EVSUBFADDH : SPE2Form_RT_RA_RB<0x1000049A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-872
+// Defines the SPE2 evsubfaddhss instruction.
+// EVSUBFADDHSS is the SPE2 mnemonic evsubfaddhss.
 def EVSUBFADDHSS : SPE2Form_RT_RA_RB<0x1000049B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfaddhss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26572,6 +27991,8 @@ def EVSUBFADDHSS : SPE2Form_RT_RA_RB<0x1000049B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-873
+// Defines the SPE2 evsubfaddhx instruction.
+// EVSUBFADDHX is the SPE2 mnemonic evsubfaddhx.
 def EVSUBFADDHX : SPE2Form_RT_RA_RB<0x1000049E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfaddhx $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26609,6 +28030,8 @@ def EVSUBFADDHX : SPE2Form_RT_RA_RB<0x1000049E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-874
+// Defines the SPE2 evsubfaddhxss instruction.
+// EVSUBFADDHXSS is the SPE2 mnemonic evsubfaddhxss.
 def EVSUBFADDHXSS : SPE2Form_RT_RA_RB<0x1000049F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfaddhxss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26646,6 +28069,8 @@ def EVSUBFADDHXSS : SPE2Form_RT_RA_RB<0x1000049F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-875
+// Defines the SPE2 evsubfaddw instruction.
+// EVSUBFADDW is the SPE2 mnemonic evsubfaddw.
 def EVSUBFADDW : SPE2Form_RT_RA_RB<0x100004BA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfaddw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26683,6 +28108,8 @@ def EVSUBFADDW : SPE2Form_RT_RA_RB<0x100004BA,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-876
+// Defines the SPE2 evsubfaddwss instruction.
+// EVSUBFADDWSS is the SPE2 mnemonic evsubfaddwss.
 def EVSUBFADDWSS : SPE2Form_RT_RA_RB<0x100004BB,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfaddwss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26720,6 +28147,8 @@ def EVSUBFADDWSS : SPE2Form_RT_RA_RB<0x100004BB,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-877
+// Defines the SPE2 evsubfaddwx instruction.
+// EVSUBFADDWX is the SPE2 mnemonic evsubfaddwx.
 def EVSUBFADDWX : SPE2Form_RT_RA_RB<0x100004BE,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfaddwx $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26757,6 +28186,8 @@ def EVSUBFADDWX : SPE2Form_RT_RA_RB<0x100004BE,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // e200z7 RM Table 6-3
+// Defines the SPE2 evsubfaddwxss instruction.
+// EVSUBFADDWXSS is the SPE2 mnemonic evsubfaddwxss.
 def EVSUBFADDWXSS : SPE2Form_RT_RA_RB<0x100004BF,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfaddwxss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26794,6 +28225,8 @@ def EVSUBFADDWXSS : SPE2Form_RT_RA_RB<0x100004BF,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-879
+// Defines the SPE2 evsubfb instruction.
+// EVSUBFB is the SPE2 mnemonic evsubfb.
 def EVSUBFB : SPE2Form_RT_RA_RB<0x10000496,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26831,6 +28264,8 @@ def EVSUBFB : SPE2Form_RT_RA_RB<0x10000496,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-880
+// Defines the SPE2 evsubfbss instruction.
+// EVSUBFBSS is the SPE2 mnemonic evsubfbss.
 def EVSUBFBSS : SPE2Form_RT_RA_RB<0x10000497,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfbss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26868,6 +28303,8 @@ def EVSUBFBSS : SPE2Form_RT_RA_RB<0x10000497,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-881
+// Defines the SPE2 evsubfbus instruction.
+// EVSUBFBUS is the SPE2 mnemonic evsubfbus.
 def EVSUBFBUS : SPE2Form_RT_RA_RB<0x100004A3,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfbus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26905,6 +28342,8 @@ def EVSUBFBUS : SPE2Form_RT_RA_RB<0x100004A3,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-882
+// Defines the SPE2 evsubfd instruction.
+// EVSUBFD is the SPE2 mnemonic evsubfd.
 def EVSUBFD : SPE2Form_RT_RA_RB<0x10000492,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfd $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26942,6 +28381,8 @@ def EVSUBFD : SPE2Form_RT_RA_RB<0x10000492,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-883
+// Defines the SPE2 evsubfdss instruction.
+// EVSUBFDSS is the SPE2 mnemonic evsubfdss.
 def EVSUBFDSS : SPE2Form_RT_RA_RB<0x10000493,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfdss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -26979,6 +28420,8 @@ def EVSUBFDSS : SPE2Form_RT_RA_RB<0x10000493,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-884
+// Defines the SPE2 evsubfdus instruction.
+// EVSUBFDUS is the SPE2 mnemonic evsubfdus.
 def EVSUBFDUS : SPE2Form_RT_RA_RB<0x100004A2,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfdus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27016,6 +28459,8 @@ def EVSUBFDUS : SPE2Form_RT_RA_RB<0x100004A2,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-885
+// Defines the SPE2 evsubfh instruction.
+// EVSUBFH is the SPE2 mnemonic evsubfh.
 def EVSUBFH : SPE2Form_RT_RA_RB<0x1000048A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27053,6 +28498,8 @@ def EVSUBFH : SPE2Form_RT_RA_RB<0x1000048A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-886
+// Defines the SPE2 evsubfhhisw instruction.
+// EVSUBFHHISW is the SPE2 mnemonic evsubfhhisw.
 def EVSUBFHHISW : SPE2Form_RT_RA_RB<0x100004DB,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfhhisw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27090,6 +28537,8 @@ def EVSUBFHHISW : SPE2Form_RT_RA_RB<0x100004DB,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-887
+// Defines the SPE2 evsubfhhiuw instruction.
+// EVSUBFHHIUW is the SPE2 mnemonic evsubfhhiuw.
 def EVSUBFHHIUW : SPE2Form_RT_RA_RB<0x100004DA,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfhhiuw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27127,6 +28576,8 @@ def EVSUBFHHIUW : SPE2Form_RT_RA_RB<0x100004DA,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-888
+// Defines the SPE2 evsubfhlosw instruction.
+// EVSUBFHLOSW is the SPE2 mnemonic evsubfhlosw.
 def EVSUBFHLOSW : SPE2Form_RT_RA_RB<0x100004DF,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfhlosw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27164,6 +28615,8 @@ def EVSUBFHLOSW : SPE2Form_RT_RA_RB<0x100004DF,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-889
+// Defines the SPE2 evsubfhlouw instruction.
+// EVSUBFHLOUW is the SPE2 mnemonic evsubfhlouw.
 def EVSUBFHLOUW : SPE2Form_RT_RA_RB<0x100004DE,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfhlouw $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27201,6 +28654,8 @@ def EVSUBFHLOUW : SPE2Form_RT_RA_RB<0x100004DE,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-890
+// Defines the SPE2 evsubfhss instruction.
+// EVSUBFHSS is the SPE2 mnemonic evsubfhss.
 def EVSUBFHSS : SPE2Form_RT_RA_RB<0x1000048B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfhss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27238,6 +28693,8 @@ def EVSUBFHSS : SPE2Form_RT_RA_RB<0x1000048B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-891
+// Defines the SPE2 evsubfhus instruction.
+// EVSUBFHUS is the SPE2 mnemonic evsubfhus.
 def EVSUBFHUS : SPE2Form_RT_RA_RB<0x100004AE,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfhus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27275,6 +28732,8 @@ def EVSUBFHUS : SPE2Form_RT_RA_RB<0x100004AE,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-892
+// Defines the SPE2 evsubfhx instruction.
+// EVSUBFHX is the SPE2 mnemonic evsubfhx.
 def EVSUBFHX : SPE2Form_RT_RA_RB<0x1000048E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfhx $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27312,6 +28771,8 @@ def EVSUBFHX : SPE2Form_RT_RA_RB<0x1000048E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-893
+// Defines the SPE2 evsubfhxss instruction.
+// EVSUBFHXSS is the SPE2 mnemonic evsubfhxss.
 def EVSUBFHXSS : SPE2Form_RT_RA_RB<0x1000048F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfhxss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27349,6 +28810,8 @@ def EVSUBFHXSS : SPE2Form_RT_RA_RB<0x1000048F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-894
+// Defines the SPE2 evsubfhxus instruction.
+// EVSUBFHXUS is the SPE2 mnemonic evsubfhxus.
 def EVSUBFHXUS : SPE2Form_RT_RA_RB<0x100004AF,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfhxus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27387,6 +28850,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsubfsmiaa instruction.
+// EVSUBFSMIAA is the SPE2 mnemonic evsubfsmiaa.
 def EVSUBFSMIAA : SPE2Form_RT_RA<0x10000486,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsubfsmiaa $RT, $RA", IIC_VecGeneral>;
@@ -27425,6 +28890,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsubfssiaa instruction.
+// EVSUBFSSIAA is the SPE2 mnemonic evsubfssiaa.
 def EVSUBFSSIAA : SPE2Form_RT_RA<0x10000483,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsubfssiaa $RT, $RA", IIC_VecGeneral>;
@@ -27463,6 +28930,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsubfusiaa instruction.
+// EVSUBFUSIAA is the SPE2 mnemonic evsubfusiaa.
 def EVSUBFUSIAA : SPE2Form_RT_RA<0x10000482,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsubfusiaa $RT, $RA", IIC_VecGeneral>;
@@ -27500,6 +28969,8 @@ def EVSUBFUSIAA : SPE2Form_RT_RA<0x10000482,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-903
+// Defines the SPE2 evsubfwegsf instruction.
+// EVSUBFWEGSF is the SPE2 mnemonic evsubfwegsf.
 def EVSUBFWEGSF : SPE2Form_RT_RA_RB<0x100004D3,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfwegsf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27537,6 +29008,8 @@ def EVSUBFWEGSF : SPE2Form_RT_RA_RB<0x100004D3,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-904
+// Defines the SPE2 evsubfwegsi instruction.
+// EVSUBFWEGSI is the SPE2 mnemonic evsubfwegsi.
 def EVSUBFWEGSI : SPE2Form_RT_RA_RB<0x100004D2,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfwegsi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27574,6 +29047,8 @@ def EVSUBFWEGSI : SPE2Form_RT_RA_RB<0x100004D2,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-905
+// Defines the SPE2 evsubfwogsf instruction.
+// EVSUBFWOGSF is the SPE2 mnemonic evsubfwogsf.
 def EVSUBFWOGSF : SPE2Form_RT_RA_RB<0x100004D7,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfwogsf $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27611,6 +29086,8 @@ def EVSUBFWOGSF : SPE2Form_RT_RA_RB<0x100004D7,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-906
+// Defines the SPE2 evsubfwogsi instruction.
+// EVSUBFWOGSI is the SPE2 mnemonic evsubfwogsi.
 def EVSUBFWOGSI : SPE2Form_RT_RA_RB<0x100004D6,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfwogsi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27648,6 +29125,8 @@ def EVSUBFWOGSI : SPE2Form_RT_RA_RB<0x100004D6,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-907
+// Defines the SPE2 evsubfwss instruction.
+// EVSUBFWSS is the SPE2 mnemonic evsubfwss.
 def EVSUBFWSS : SPE2Form_RT_RA_RB<0x100004B3,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfwss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27685,6 +29164,8 @@ def EVSUBFWSS : SPE2Form_RT_RA_RB<0x100004B3,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-908
+// Defines the SPE2 evsubfwus instruction.
+// EVSUBFWUS is the SPE2 mnemonic evsubfwus.
 def EVSUBFWUS : SPE2Form_RT_RA_RB<0x100004A6,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfwus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27722,6 +29203,8 @@ def EVSUBFWUS : SPE2Form_RT_RA_RB<0x100004A6,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-909
+// Defines the SPE2 evsubfwx instruction.
+// EVSUBFWX is the SPE2 mnemonic evsubfwx.
 def EVSUBFWX : SPE2Form_RT_RA_RB<0x100004B6,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfwx $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27759,6 +29242,8 @@ def EVSUBFWX : SPE2Form_RT_RA_RB<0x100004B6,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-910
+// Defines the SPE2 evsubfwxss instruction.
+// EVSUBFWXSS is the SPE2 mnemonic evsubfwxss.
 def EVSUBFWXSS : SPE2Form_RT_RA_RB<0x100004B7,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfwxss $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27796,6 +29281,8 @@ def EVSUBFWXSS : SPE2Form_RT_RA_RB<0x100004B7,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-911
+// Defines the SPE2 evsubfwxus instruction.
+// EVSUBFWXUS is the SPE2 mnemonic evsubfwxus.
 def EVSUBFWXUS : SPE2Form_RT_RA_RB<0x100004A7,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evsubfwxus $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27833,6 +29320,8 @@ def EVSUBFWXUS : SPE2Form_RT_RA_RB<0x100004A7,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-912
+// Defines the SPE2 evsubifb instruction.
+// EVSUBIFB is the SPE2 mnemonic evsubifb.
 def EVSUBIFB : SPE2Form_RT_RA_RB<0x10000207,
     (outs sperc:$RT), (ins u5imm:$RA, sperc:$RB),
     "evsubifb $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27870,6 +29359,8 @@ def EVSUBIFB : SPE2Form_RT_RA_RB<0x10000207,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-913
+// Defines the SPE2 evsubifh instruction.
+// EVSUBIFH is the SPE2 mnemonic evsubifh.
 def EVSUBIFH : SPE2Form_RT_RA_RB<0x10000205,
     (outs sperc:$RT), (ins u5imm:$RA, sperc:$RB),
     "evsubifh $RT, $RA, $RB", IIC_VecGeneral>;
@@ -27907,6 +29398,8 @@ def EVSUBIFH : SPE2Form_RT_RA_RB<0x10000205,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-915
+// Defines the SPE2 evsum2his instruction.
+// EVSUM2HIS is the SPE2 mnemonic evsum2his.
 def EVSUM2HIS : SPE2Form_RT_RA<0x10003CC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum2his $RT, $RA", IIC_VecGeneral>;
@@ -27945,6 +29438,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum2hisa instruction.
+// EVSUM2HISA is the SPE2 mnemonic evsum2hisa.
 def EVSUM2HISA : SPE2Form_RT_RA<0x1000BCC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum2hisa $RT, $RA", IIC_VecGeneral>;
@@ -27983,6 +29478,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum2hisaaw instruction.
+// EVSUM2HISAAW is the SPE2 mnemonic evsum2hisaaw.
 def EVSUM2HISAAW : SPE2Form_RT_RA<0x1000FCC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum2hisaaw $RT, $RA", IIC_VecGeneral>;
@@ -28020,6 +29517,8 @@ def EVSUM2HISAAW : SPE2Form_RT_RA<0x1000FCC5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-917
+// Defines the SPE2 evsum2hs instruction.
+// EVSUM2HS is the SPE2 mnemonic evsum2hs.
 def EVSUM2HS : SPE2Form_RT_RA<0x10002CC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum2hs $RT, $RA", IIC_VecGeneral>;
@@ -28058,6 +29557,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum2hsa instruction.
+// EVSUM2HSA is the SPE2 mnemonic evsum2hsa.
 def EVSUM2HSA : SPE2Form_RT_RA<0x1000ACC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum2hsa $RT, $RA", IIC_VecGeneral>;
@@ -28096,6 +29597,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum2hsaaw instruction.
+// EVSUM2HSAAW is the SPE2 mnemonic evsum2hsaaw.
 def EVSUM2HSAAW : SPE2Form_RT_RA<0x1000ECC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum2hsaaw $RT, $RA", IIC_VecGeneral>;
@@ -28133,6 +29636,8 @@ def EVSUM2HSAAW : SPE2Form_RT_RA<0x1000ECC5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-919
+// Defines the SPE2 evsum2hu instruction.
+// EVSUM2HU is the SPE2 mnemonic evsum2hu.
 def EVSUM2HU : SPE2Form_RT_RA<0x100024C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum2hu $RT, $RA", IIC_VecGeneral>;
@@ -28171,6 +29676,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum2hua instruction.
+// EVSUM2HUA is the SPE2 mnemonic evsum2hua.
 def EVSUM2HUA : SPE2Form_RT_RA<0x1000A4C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum2hua $RT, $RA", IIC_VecGeneral>;
@@ -28209,6 +29716,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum2huaaw instruction.
+// EVSUM2HUAAW is the SPE2 mnemonic evsum2huaaw.
 def EVSUM2HUAAW : SPE2Form_RT_RA<0x1000E4C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum2huaaw $RT, $RA", IIC_VecGeneral>;
@@ -28246,6 +29755,8 @@ def EVSUM2HUAAW : SPE2Form_RT_RA<0x1000E4C5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-921
+// Defines the SPE2 evsum4bs instruction.
+// EVSUM4BS is the SPE2 mnemonic evsum4bs.
 def EVSUM4BS : SPE2Form_RT_RA<0x10001CC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum4bs $RT, $RA", IIC_VecGeneral>;
@@ -28284,6 +29795,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum4bsa instruction.
+// EVSUM4BSA is the SPE2 mnemonic evsum4bsa.
 def EVSUM4BSA : SPE2Form_RT_RA<0x10009CC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum4bsa $RT, $RA", IIC_VecGeneral>;
@@ -28322,6 +29835,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum4bsaaw instruction.
+// EVSUM4BSAAW is the SPE2 mnemonic evsum4bsaaw.
 def EVSUM4BSAAW : SPE2Form_RT_RA<0x1000DCC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum4bsaaw $RT, $RA", IIC_VecGeneral>;
@@ -28359,6 +29874,8 @@ def EVSUM4BSAAW : SPE2Form_RT_RA<0x1000DCC5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-923
+// Defines the SPE2 evsum4bu instruction.
+// EVSUM4BU is the SPE2 mnemonic evsum4bu.
 def EVSUM4BU : SPE2Form_RT_RA<0x100014C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum4bu $RT, $RA", IIC_VecGeneral>;
@@ -28397,6 +29914,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum4bua instruction.
+// EVSUM4BUA is the SPE2 mnemonic evsum4bua.
 def EVSUM4BUA : SPE2Form_RT_RA<0x100094C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum4bua $RT, $RA", IIC_VecGeneral>;
@@ -28435,6 +29954,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsum4buaaw instruction.
+// EVSUM4BUAAW is the SPE2 mnemonic evsum4buaaw.
 def EVSUM4BUAAW : SPE2Form_RT_RA<0x1000D4C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsum4buaaw $RT, $RA", IIC_VecGeneral>;
@@ -28472,6 +29993,8 @@ def EVSUM4BUAAW : SPE2Form_RT_RA<0x1000D4C5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-925
+// Defines the SPE2 evsumws instruction.
+// EVSUMWS is the SPE2 mnemonic evsumws.
 def EVSUMWS : SPE2Form_RT_RA<0x10000CC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsumws $RT, $RA", IIC_VecGeneral>;
@@ -28510,6 +30033,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsumwsa instruction.
+// EVSUMWSA is the SPE2 mnemonic evsumwsa.
 def EVSUMWSA : SPE2Form_RT_RA<0x10008CC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsumwsa $RT, $RA", IIC_VecGeneral>;
@@ -28548,6 +30073,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsumwsaa instruction.
+// EVSUMWSAA is the SPE2 mnemonic evsumwsaa.
 def EVSUMWSAA : SPE2Form_RT_RA<0x1000CCC5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsumwsaa $RT, $RA", IIC_VecGeneral>;
@@ -28585,6 +30112,8 @@ def EVSUMWSAA : SPE2Form_RT_RA<0x1000CCC5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-927
+// Defines the SPE2 evsumwu instruction.
+// EVSUMWU is the SPE2 mnemonic evsumwu.
 def EVSUMWU : SPE2Form_RT_RA<0x100004C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsumwu $RT, $RA", IIC_VecGeneral>;
@@ -28623,6 +30152,8 @@ let Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsumwua instruction.
+// EVSUMWUA is the SPE2 mnemonic evsumwua.
 def EVSUMWUA : SPE2Form_RT_RA<0x100084C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsumwua $RT, $RA", IIC_VecGeneral>;
@@ -28661,6 +30192,8 @@ let Uses = [SPEACC], Defs = [SPEACC] in
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the SPE2 evsumwuaa instruction.
+// EVSUMWUAA is the SPE2 mnemonic evsumwuaa.
 def EVSUMWUAA : SPE2Form_RT_RA<0x1000C4C5,
     (outs sperc:$RT), (ins sperc:$RA),
     "evsumwuaa $RT, $RA", IIC_VecGeneral>;
@@ -28698,6 +30231,8 @@ def EVSUMWUAA : SPE2Form_RT_RA<0x1000C4C5,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-929
+// Defines the SPE2 evswapbhilo instruction.
+// EVSWAPBHILO is the SPE2 mnemonic evswapbhilo.
 def EVSWAPBHILO : SPE2Form_RT_RA_RB<0x10000238,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evswapbhilo $RT, $RA, $RB", IIC_VecGeneral>;
@@ -28735,6 +30270,8 @@ def EVSWAPBHILO : SPE2Form_RT_RA_RB<0x10000238,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-930
+// Defines the SPE2 evswapblohi instruction.
+// EVSWAPBLOHI is the SPE2 mnemonic evswapblohi.
 def EVSWAPBLOHI : SPE2Form_RT_RA_RB<0x10000239,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evswapblohi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -28772,6 +30309,8 @@ def EVSWAPBLOHI : SPE2Form_RT_RA_RB<0x10000239,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-931
+// Defines the SPE2 evswaphe instruction.
+// EVSWAPHE is the SPE2 mnemonic evswaphe.
 def EVSWAPHE : SPE2Form_RT_RA_RB<0x1000023C,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evswaphe $RT, $RA, $RB", IIC_VecGeneral>;
@@ -28809,6 +30348,8 @@ def EVSWAPHE : SPE2Form_RT_RA_RB<0x1000023C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-932
+// Defines the SPE2 evswaphhi instruction.
+// EVSWAPHHI is the SPE2 mnemonic evswaphhi.
 def EVSWAPHHI : SPE2Form_RT_RA_RB<0x1000023D,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evswaphhi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -28846,6 +30387,8 @@ def EVSWAPHHI : SPE2Form_RT_RA_RB<0x1000023D,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-933
+// Defines the SPE2 evswaphhilo instruction.
+// EVSWAPHHILO is the SPE2 mnemonic evswaphhilo.
 def EVSWAPHHILO : SPE2Form_RT_RA_RB<0x1000023A,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evswaphhilo $RT, $RA, $RB", IIC_VecGeneral>;
@@ -28883,6 +30426,8 @@ def EVSWAPHHILO : SPE2Form_RT_RA_RB<0x1000023A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-934
+// Defines the SPE2 evswaphlo instruction.
+// EVSWAPHLO is the SPE2 mnemonic evswaphlo.
 def EVSWAPHLO : SPE2Form_RT_RA_RB<0x1000023E,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evswaphlo $RT, $RA, $RB", IIC_VecGeneral>;
@@ -28920,6 +30465,8 @@ def EVSWAPHLO : SPE2Form_RT_RA_RB<0x1000023E,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-935
+// Defines the SPE2 evswaphlohi instruction.
+// EVSWAPHLOHI is the SPE2 mnemonic evswaphlohi.
 def EVSWAPHLOHI : SPE2Form_RT_RA_RB<0x1000023B,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evswaphlohi $RT, $RA, $RB", IIC_VecGeneral>;
@@ -28957,6 +30504,8 @@ def EVSWAPHLOHI : SPE2Form_RT_RA_RB<0x1000023B,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-936
+// Defines the SPE2 evswapho instruction.
+// EVSWAPHO is the SPE2 mnemonic evswapho.
 def EVSWAPHO : SPE2Form_RT_RA_RB<0x1000023F,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
     "evswapho $RT, $RA, $RB", IIC_VecGeneral>;
@@ -28994,6 +30543,8 @@ def EVSWAPHO : SPE2Form_RT_RA_RB<0x1000023F,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-937
+// Defines the SPE2 evunpkhibsi instruction.
+// EVUNPKHIBSI is the SPE2 mnemonic evunpkhibsi.
 def EVUNPKHIBSI : SPE2Form_RT_RA<0x10000A1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpkhibsi $RT, $RA", IIC_VecGeneral>;
@@ -29031,6 +30582,8 @@ def EVUNPKHIBSI : SPE2Form_RT_RA<0x10000A1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-938
+// Defines the SPE2 evunpkhibui instruction.
+// EVUNPKHIBUI is the SPE2 mnemonic evunpkhibui.
 def EVUNPKHIBUI : SPE2Form_RT_RA<0x1000021C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpkhibui $RT, $RA", IIC_VecGeneral>;
@@ -29068,6 +30621,8 @@ def EVUNPKHIBUI : SPE2Form_RT_RA<0x1000021C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-939
+// Defines the SPE2 evunpkhihf instruction.
+// EVUNPKHIHF is the SPE2 mnemonic evunpkhihf.
 def EVUNPKHIHF : SPE2Form_RT_RA<0x10004A1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpkhihf $RT, $RA", IIC_VecGeneral>;
@@ -29105,6 +30660,8 @@ def EVUNPKHIHF : SPE2Form_RT_RA<0x10004A1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-940
+// Defines the SPE2 evunpkhihsi instruction.
+// EVUNPKHIHSI is the SPE2 mnemonic evunpkhihsi.
 def EVUNPKHIHSI : SPE2Form_RT_RA<0x10001A1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpkhihsi $RT, $RA", IIC_VecGeneral>;
@@ -29142,6 +30699,8 @@ def EVUNPKHIHSI : SPE2Form_RT_RA<0x10001A1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-941
+// Defines the SPE2 evunpkhihui instruction.
+// EVUNPKHIHUI is the SPE2 mnemonic evunpkhihui.
 def EVUNPKHIHUI : SPE2Form_RT_RA<0x1000121C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpkhihui $RT, $RA", IIC_VecGeneral>;
@@ -29179,6 +30738,8 @@ def EVUNPKHIHUI : SPE2Form_RT_RA<0x1000121C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-942
+// Defines the SPE2 evunpkhiwgsf instruction.
+// EVUNPKHIWGSF is the SPE2 mnemonic evunpkhiwgsf.
 def EVUNPKHIWGSF : SPE2Form_RT_RA<0x10006A1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpkhiwgsf $RT, $RA", IIC_VecGeneral>;
@@ -29216,6 +30777,8 @@ def EVUNPKHIWGSF : SPE2Form_RT_RA<0x10006A1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-943
+// Defines the SPE2 evunpklobsi instruction.
+// EVUNPKLOBSI is the SPE2 mnemonic evunpklobsi.
 def EVUNPKLOBSI : SPE2Form_RT_RA<0x10002A1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpklobsi $RT, $RA", IIC_VecGeneral>;
@@ -29253,6 +30816,8 @@ def EVUNPKLOBSI : SPE2Form_RT_RA<0x10002A1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-944
+// Defines the SPE2 evunpklobui instruction.
+// EVUNPKLOBUI is the SPE2 mnemonic evunpklobui.
 def EVUNPKLOBUI : SPE2Form_RT_RA<0x1000221C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpklobui $RT, $RA", IIC_VecGeneral>;
@@ -29290,6 +30855,8 @@ def EVUNPKLOBUI : SPE2Form_RT_RA<0x1000221C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-945
+// Defines the SPE2 evunpklohf instruction.
+// EVUNPKLOHF is the SPE2 mnemonic evunpklohf.
 def EVUNPKLOHF : SPE2Form_RT_RA<0x1000421C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpklohf $RT, $RA", IIC_VecGeneral>;
@@ -29327,6 +30894,8 @@ def EVUNPKLOHF : SPE2Form_RT_RA<0x1000421C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-946
+// Defines the SPE2 evunpklohsi instruction.
+// EVUNPKLOHSI is the SPE2 mnemonic evunpklohsi.
 def EVUNPKLOHSI : SPE2Form_RT_RA<0x10003A1C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpklohsi $RT, $RA", IIC_VecGeneral>;
@@ -29364,6 +30933,8 @@ def EVUNPKLOHSI : SPE2Form_RT_RA<0x10003A1C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-947
+// Defines the SPE2 evunpklohui instruction.
+// EVUNPKLOHUI is the SPE2 mnemonic evunpklohui.
 def EVUNPKLOHUI : SPE2Form_RT_RA<0x1000321C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpklohui $RT, $RA", IIC_VecGeneral>;
@@ -29401,6 +30972,8 @@ def EVUNPKLOHUI : SPE2Form_RT_RA<0x1000321C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-948
+// Defines the SPE2 evunpklowgsf instruction.
+// EVUNPKLOWGSF is the SPE2 mnemonic evunpklowgsf.
 def EVUNPKLOWGSF : SPE2Form_RT_RA<0x1000621C,
     (outs sperc:$RT), (ins sperc:$RA),
     "evunpklowgsf $RT, $RA", IIC_VecGeneral>;
@@ -29438,6 +31011,8 @@ def EVUNPKLOWGSF : SPE2Form_RT_RA<0x1000621C,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-955
+// Defines the SPE2 evxtrb instruction.
+// EVXTRB is the SPE2 mnemonic evxtrb.
 def EVXTRB : SPE2Form_RT_RA_I16_18_I31_19_20<0x1000024A,
     (outs sperc:$RT), (ins sperc:$RA, u3imm:$I31_19_20, u3imm:$I16_18),
     "evxtrb $RT, $RA, $I31_19_20, $I16_18", IIC_VecGeneral>;
@@ -29475,6 +31050,8 @@ def EVXTRB : SPE2Form_RT_RA_I16_18_I31_19_20<0x1000024A,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-956
+// Defines the SPE2 evxtrd instruction.
+// EVXTRD is the SPE2 mnemonic evxtrd.
 def EVXTRD : SPE2Form_RT_RA_RB_I29_31<0x10000258,
     (outs sperc:$RT), (ins sperc:$RA, sperc:$RB, u3imm_nz:$I29_31),
     "evxtrd $RT, $RA, $RB, $I29_31", IIC_VecGeneral>;
@@ -29512,6 +31089,8 @@ def EVXTRD : SPE2Form_RT_RA_RB_I29_31<0x10000258,
 //   Evidence: Encoding gap.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // SPE2PIM p. 3-957
+// Defines the SPE2 evxtrh instruction.
+// EVXTRH is the SPE2 mnemonic evxtrh.
 def EVXTRH : SPE2Form_RT_RA_I17_18_I19_20<0x1000024F,
     (outs sperc:$RT), (ins sperc:$RA, u2imm:$I19_20, u2imm:$I17_18),
     "evxtrh $RT, $RA, $I19_20, $I17_18", IIC_VecGeneral>;
@@ -29521,6 +31100,8 @@ def EVXTRH : SPE2Form_RT_RA_I17_18_I19_20<0x1000024F,
 // That page also prints the maps-to token evrnd. Parse-only (priority 0),
 // so the printer keeps evrndw.
 let Predicates = [HasSPE2] in {
+// Defines the SPE2 evrndwh instruction.
 def : InstAlias<"evrndwh $RT, $RA", (EVRNDW sperc:$RT, sperc:$RA), 0>;
+// Defines the SPE2 evrnd instruction.
 def : InstAlias<"evrnd $RT, $RA", (EVRNDW sperc:$RT, sperc:$RA), 0>;
 }
