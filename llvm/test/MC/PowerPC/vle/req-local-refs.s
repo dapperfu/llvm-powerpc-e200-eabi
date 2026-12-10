@@ -27,4 +27,5 @@ other:
 # RELOC-NEXT:   0xA R_PPC_VLE_REL24 .text.other 0x0
 # RELOC-NEXT: }
 
-# Verifies: SRS038
+# Records the e200 behavior covered by req-local-refs.
+# [Req: SRS038]
