@@ -48,4 +48,5 @@ define i32 @probe_realigned() "probe-stack"="inline-asm" {
   %v = load volatile i32, ptr %a
   ret i32 %v
 }
-; Verifies: SRS090
+; Records the e200 behavior covered by stack-probe.
+; [Req: SRS090]
