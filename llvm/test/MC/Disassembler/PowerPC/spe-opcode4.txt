@@ -21,4 +21,5 @@
 # Z4: [[@LINE+2]]:1: warning: invalid instruction encoding
 # VEC: vinsdlx 3, 0, 5
 0x10 0x60 0x2a 0xcf
-# Verifies: SRS052
+# Records the e200 behavior covered by spe-opcode4.
+# [Req: SRS052]
