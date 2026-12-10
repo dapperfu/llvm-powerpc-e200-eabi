@@ -80,6 +80,8 @@
 // Engineering Note: Section 4.8 covers the e200z446n3; the e200z4251n3 is
 // assumed to match.
 // FIXME: Authoritative core reference required.
+// Defines the integer execution unit 0 in this e200 schedule.
+// [Req: SRS011]
 def E200Z4_EU0 : FuncUnit; // Integer execution unit 0
 // Integer unit 1: also the only multiply and divide unit.
 // Reference Part Number: e200z4RM
@@ -89,6 +91,8 @@ def E200Z4_EU0 : FuncUnit; // Integer execution unit 0
 // e200z446n3.
 // No authorized reference says the multiplier is single.
 // FIXME: Authoritative core reference required.
+// Defines the integer execution unit 1, with multiply and divide in this e200 schedule.
+// [Req: SRS011]
 def E200Z4_EU1 : FuncUnit; // Integer execution unit 1, with multiply and divide
 // The core has a single load/store unit.
 // Reference Part Number: e200z4RM
@@ -97,6 +101,8 @@ def E200Z4_EU1 : FuncUnit; // Integer execution unit 1, with multiply and divide
 // Engineering Note: Section 4.1 covers the e200z446n3; the e200z4251n3 is
 // assumed to match.
 // FIXME: Authoritative core reference required.
+// Defines the E200Z4_LSU scheduling model.
+// [Req: SRS011]
 def E200Z4_LSU : FuncUnit; // Load/store unit
 // The branch unit executes branches and exception returns.
 // Reference Part Number: e200z4RM
@@ -105,6 +111,8 @@ def E200Z4_LSU : FuncUnit; // Load/store unit
 // Engineering Note: Section 4.8 covers the e200z446n3; the e200z4251n3 is
 // assumed to match.
 // FIXME: Authoritative core reference required.
+// Defines the branch unit in this e200 schedule.
+// [Req: SRS011]
 def E200Z4_BU  : FuncUnit; // Branch unit
 // One scalar floating-point unit: two FP ops never issue together.
 // Reference Part Number: e200z4RM
@@ -114,10 +122,14 @@ def E200Z4_BU  : FuncUnit; // Branch unit
 // One unit
 // for the e200z4251n3 is not in an authorized core reference.
 // FIXME: Authoritative core reference required.
+// Defines the E200Z4_FPU scheduling model.
+// [Req: SRS011]
 def E200Z4_FPU : FuncUnit; // EFPU2
 
 // Operand cycles are [latency of each result, 1 for each source]: the manual
 // gives one latency per instruction and the core forwards every result.
+// Defines the engineering Note: Table 4-3 covers the e200z446n3; the e200z4251n3 is in this e200 schedule.
+// [Req: SRS011]
 def PPCE200Z4Itineraries : ProcessorItineraries<
   [E200Z4_EU0, E200Z4_EU1, E200Z4_LSU, E200Z4_BU, E200Z4_FPU], [], [
   // Simple integer ops: 1-cycle latency, 1 per cycle, on either integer unit.
@@ -613,7 +625,10 @@ def PPCE200Z4Itineraries : ProcessorItineraries<
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
-// Implements: SRS011
+// [Req: SRS011]
+
+// Defines the dual issue (15.3) in this e200 schedule.
+// [Req: SRS011]
 def PPCE200Z4Model : SchedMachineModel {
   // Two instructions can issue per cycle.
   // Reference Part Number: AN4802
