@@ -53,7 +53,9 @@ STATISTIC(NumFused, "Number of bit tests fused into se_btsti");
 STATISTIC(NumMultiple, "Number of e_stmw and e_lmw for saved registers");
 STATISTIC(NumFallThrough, "Number of branches to the next block removed");
 
-// Implements: SRS100
+// Records the e200 behavior covered by PPCVLESizeReduction.
+// [Req: SRS100]
+
 static cl::opt<bool>
     EnableVLESizeReduction("ppc-vle-16bit-forms", cl::Hidden, cl::init(true),
                            cl::desc("Use 16-bit VLE instructions where the "
@@ -65,19 +67,23 @@ class PPCVLESizeReduction : public MachineFunctionPass {
 public:
   static char ID;
 
+  // Defines PPCVLE Size Reduction for the e200 target.
   PPCVLESizeReduction() : MachineFunctionPass(ID) {}
 
   bool runOnMachineFunction(MachineFunction &MF) override;
 
+  // Returns the pass name for the e200 code generator.
   StringRef getPassName() const override {
     return "PowerPC VLE Size Reduction";
   }
 
+  // Returns the analysis usage for the e200 code generator.
   void getAnalysisUsage(AnalysisUsage &AU) const override {
     AU.setPreservesCFG();
     MachineFunctionPass::getAnalysisUsage(AU);
   }
 
+  // Returns the required properties for the e200 code generator.
   MachineFunctionProperties getRequiredProperties() const override {
     return MachineFunctionProperties().setNoVRegs();
   }
@@ -216,10 +222,12 @@ INITIALIZE_PASS(PPCVLESizeReduction, DEBUG_TYPE, "PowerPC VLE Size Reduction",
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Configuration management of an LLVM implementation detail.
 ///   Review: Independent review not performed.
+// Defines create PPCVLE Size Reduction Pass for the e200 target.
 FunctionPass *llvm::createPPCVLESizeReductionPass() {
   return new PPCVLESizeReduction();
 }
 
+// Reports whether is PPCVLE Size Reduction Enabled holds for the e200 target.
 bool llvm::isPPCVLESizeReductionEnabled() { return EnableVLESizeReduction; }
 
 /// Return true if the RX, RY and RZ fields can name \p Reg (GPR0-GPR7 and
@@ -284,6 +292,7 @@ static bool isRX(Register Reg) { return PPC::VLEGPRCRegClass.contains(Reg); }
 ///   Evidence: Trace of the 16-bit selection rule to the VLE instruction pages
 ///   of both manufacturers.
 ///   Review: Independent review not performed.
+// Reports whether is ARX holds for the e200 target.
 static bool isARX(Register Reg) {
   return PPC::VLEAltGPRCRegClass.contains(Reg);
 }
@@ -342,6 +351,7 @@ static bool isARX(Register Reg) {
 ///   Evidence: Trace of the 16-bit selection rule to the VLE instruction pages
 ///   of both manufacturers.
 ///   Review: Independent review not performed.
+// Reports whether is RX holds for the e200 target.
 static bool isRX(const MachineOperand &MO) {
   return MO.isReg() && isRX(MO.getReg());
 }
@@ -402,6 +412,7 @@ static bool isRX(const MachineOperand &MO) {
 ///   Evidence: Trace of the 16-bit selection rule to the VLE instruction pages
 ///   of both manufacturers.
 ///   Review: Independent review not performed.
+// Defines bit Number for the e200 target.
 static unsigned bitNumber(uint32_t SingleBit) {
   return 31 - Log2_32(SingleBit);
 }
@@ -464,18 +475,21 @@ static unsigned bitNumber(uint32_t SingleBit) {
 ///   Evidence: Trace of the 16-bit selection rule to the VLE instruction pages
 ///   of both manufacturers.
 ///   Review: Independent review not performed.
+// Defines rotate Mask for the e200 target.
 static uint32_t rotateMask(unsigned MB, unsigned ME) {
   uint32_t FromMB = 0xFFFFFFFFu >> MB;
   uint32_t ToME = 0xFFFFFFFFu << (31 - ME);
   return MB <= ME ? (FromMB & ToME) : (FromMB | ToME);
 }
 
+// Defines def Of for the e200 target.
 static MachineOperand defOf(Register Reg, const MachineOperand &Old) {
   MachineOperand MO = MachineOperand::CreateReg(Reg, /*isDef=*/true);
   MO.setIsDead(Old.isDead());
   return MO;
 }
 
+// Defines use Of for the e200 target.
 static MachineOperand useOf(Register Reg, bool Kill) {
   return MachineOperand::CreateReg(Reg, /*isDef=*/false, /*isImp=*/false, Kill);
 }
@@ -483,6 +497,7 @@ static MachineOperand useOf(Register Reg, bool Kill) {
 // Build NewOpc in place of MI with the explicit operands Ops. MI's flags and
 // memory operands carry over, and so do the implicit operands that MI's
 // description does not list (those added by earlier passes).
+// Defines replace for the e200 target.
 MachineInstr *PPCVLESizeReduction::replace(MachineInstr &MI, unsigned NewOpc,
                                            ArrayRef<MachineOperand> Ops,
                                            MachineInstr *InsertBefore) {
@@ -511,6 +526,7 @@ MachineInstr *PPCVLESizeReduction::replace(MachineInstr &MI, unsigned NewOpc,
 // bytes, halfwords or words from GPR(RX) (VLEPEM 2.4.1 and Table 3-2). The
 // D form reads 0 for RA = 0, but the SD4 form reads GPR0 (VLEPEM ch. 3,
 // se_lwz), so the literal zero (PPC::ZERO) stays 32-bit; it is not in RX.
+// Defines reduce Load Store for the e200 target.
 MachineInstr *PPCVLESizeReduction::reduceLoadStore(MachineInstr &MI,
                                                    unsigned NewOpc,
                                                    unsigned Shift) {
@@ -531,6 +547,7 @@ MachineInstr *PPCVLESizeReduction::reduceLoadStore(MachineInstr &MI,
 
 // Copies: se_mr between two RX registers, se_mtar into GPR8-GPR23 and se_mfar
 // out of them (VLEPEM ch. 3).
+// Defines reduce Move for the e200 target.
 MachineInstr *PPCVLESizeReduction::reduceMove(MachineInstr &MI,
                                               const MachineOperand &Dst,
                                               Register S, bool KillSrc) {
@@ -549,6 +566,7 @@ MachineInstr *PPCVLESizeReduction::reduceMove(MachineInstr &MI,
 
 // Constants: se_li for 0-127 (UI7), se_bgeni for one set bit and se_bmaski
 // for low-order ones, including all ones (VLEPEM ch. 3).
+// Defines reduce Load Imm for the e200 target.
 MachineInstr *PPCVLESizeReduction::reduceLoadImm(MachineInstr &MI,
                                                  uint32_t Value) {
   const MachineOperand &Dst = MI.getOperand(0);
@@ -572,6 +590,7 @@ MachineInstr *PPCVLESizeReduction::reduceLoadImm(MachineInstr &MI,
 
 // e_add16i and e_addi with the same source and result: se_addi for 1-32 and
 // se_subi for -1 to -32 (OIM5). Adding 0 is a copy.
+// Defines reduce Add Imm for the e200 target.
 MachineInstr *PPCVLESizeReduction::reduceAddImm(MachineInstr &MI) {
   const MachineOperand &Dst = MI.getOperand(0);
   const MachineOperand &Src = MI.getOperand(1);
@@ -632,6 +651,7 @@ MachineInstr *PPCVLESizeReduction::reduceRotate(MachineInstr &MI) {
 //    sets EQ if the bit is clear, GT if it is set, LT to 0 and copies SO.
 //    The AND gives the same CR0 unless the bit is the sign bit, which makes
 //    the result negative (LT instead of GT).
+// Defines reduce And Imm for the e200 target.
 MachineInstr *PPCVLESizeReduction::reduceAndImm(MachineInstr &MI,
                                                 uint32_t Value,
                                                 const LiveRegUnits &LiveAfter) {
@@ -666,6 +686,7 @@ MachineInstr *PPCVLESizeReduction::reduceAndImm(MachineInstr &MI,
 
 // Return true if, from MI on, CR0 is read only through its EQ bit until it is
 // set again (or the block ends with CR0 dead).
+// Defines only EQ Read for the e200 target.
 static bool onlyEQRead(MachineBasicBlock::iterator I,
                        MachineBasicBlock::iterator E, bool CR0LiveOut,
                        const TargetRegisterInfo *TRI) {
@@ -702,6 +723,7 @@ static bool onlyEQRead(MachineBasicBlock::iterator I,
 // se_cmpli for 1-32 (OIM5, unsigned compare). An unsigned compare with 0
 // whose EQ bit alone is read is se_cmpi with 0: both set EQ the same way and
 // copy SO.
+// Defines reduce Compare Imm for the e200 target.
 MachineInstr *PPCVLESizeReduction::reduceCompareImm(MachineInstr &MI,
                                                     int64_t Value, bool Signed,
                                                     bool CR0LiveOut) {
@@ -728,6 +750,7 @@ MachineInstr *PPCVLESizeReduction::reduceCompareImm(MachineInstr &MI,
 // CR0 as se_btsti does unless the bit is the sign bit of the result and the
 // compare is signed (VLEPEM ch. 3, e_rlwinm, e_cmpi, se_btsti).
 // PPCVLEConversion emits the pair for rlwinm.; Book E code compares explicitly.
+// Defines fuse Bit Test for the e200 target.
 MachineInstr *PPCVLESizeReduction::fuseBitTest(MachineInstr &MI,
                                                const LiveRegUnits &LiveAfter) {
   unsigned Opc = MI.getOpcode();
@@ -795,6 +818,7 @@ MachineInstr *PPCVLESizeReduction::reduceTiedRR(MachineInstr &MI,
 /// Replace \p MI by a 16-bit form if one fits. \p LiveAfter holds the
 /// registers live after MI. Return the first replacement instruction, or
 /// nullptr if MI is unchanged.
+// Defines reduce for the e200 target.
 MachineInstr *PPCVLESizeReduction::reduce(MachineInstr &MI,
                                           const LiveRegUnits &LiveAfter,
                                           bool CR0LiveOut) {
@@ -1001,7 +1025,11 @@ static unsigned reducedSize(Register Reg, int64_t Offset) {
 // registers, which stay. e_stmw goes where the first save was and e_lmw where
 // the last restore was, so no register is read before it is saved or after
 // it is restored.
-// Implements: SRS101
+// Records the e200 behavior covered by PPCVLESizeReduction.
+// [Req: SRS101]
+
+// Defines merge Multiple for the e200 target.
+// [Req: SRS101]
 bool PPCVLESizeReduction::mergeMultiple(MachineBasicBlock &MBB) {
   bool Changed = false;
   for (MachineBasicBlock::iterator I = MBB.begin(), E = MBB.end(); I != E;) {
@@ -1099,6 +1127,7 @@ bool PPCVLESizeReduction::mergeMultiple(MachineBasicBlock &MBB) {
 
 // Remove an unconditional branch to the block that follows. Instruction
 // selection keeps these at -O0, where no later pass cleans them up.
+// Defines remove Fall Through Branch for the e200 target.
 bool PPCVLESizeReduction::removeFallThroughBranch(MachineBasicBlock &MBB) {
   MachineBasicBlock::iterator I = MBB.getLastNonDebugInstr();
   if (I == MBB.end() || I->getOpcode() != PPC::E_B ||
@@ -1110,8 +1139,13 @@ bool PPCVLESizeReduction::removeFallThroughBranch(MachineBasicBlock &MBB) {
   return true;
 }
 
-// Implements: SRS097
-// Implements: SRS099
+// Records the e200 behavior covered by PPCVLESizeReduction.
+// [Req: SRS097]
+// [Req: SRS099]
+
+// Records the e200 behavior covered by PPCVLESizeReduction.
+// [Req: SRS097]
+// [Req: SRS099]
 bool PPCVLESizeReduction::reduceBlock(MachineBasicBlock &MBB) {
   // Without live-in lists (MIR without tracksRegLiveness), take every
   // register as live out of the block.
@@ -1165,6 +1199,7 @@ bool PPCVLESizeReduction::reduceBlock(MachineBasicBlock &MBB) {
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Pass classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Runs run On Machine Function for the e200 code generator.
 bool PPCVLESizeReduction::runOnMachineFunction(MachineFunction &MF) {
   const PPCSubtarget &Subtarget = MF.getSubtarget<PPCSubtarget>();
   if (!Subtarget.hasVLE() || !EnableVLESizeReduction)
