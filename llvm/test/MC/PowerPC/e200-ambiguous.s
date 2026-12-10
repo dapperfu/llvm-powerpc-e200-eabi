@@ -1,7 +1,7 @@
 # Family names are rejected by llvm-mc, llc and llvm-objdump with the same note.
 # e200z4RM Rev. 0 supports e200z446n3.
-# Verifies: SRS238
-# Verifies: STD113
+# [Req: SRS238]
+# [Req: STD113]
 
 # RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4 %s 2>&1 | \
 # RUN:   FileCheck %s --check-prefix=Z4
