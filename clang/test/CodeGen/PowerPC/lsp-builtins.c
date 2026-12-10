@@ -6,9 +6,14 @@
 // RUN:   -emit-llvm -o - %s 2>&1 | FileCheck %s --check-prefix=NOLSP
 
 // LSP Clang builtins.
-// Verifies: STD117
-// Verifies: SRS240
+// Records the e200 behavior covered by lsp-builtins.
+// [Req: STD117]
+// [Req: SRS240]
 
+
+// Records the e200 behavior covered by lsp-builtins.
+// [Req: STD117]
+// [Req: SRS240]
 int test_zaddwgui(int a, int b) {
   // CHECK: call i32 @llvm.ppc.lsp.zaddwgui
   // Z4251: call i32 @llvm.ppc.lsp.zaddwgui
@@ -16,11 +21,13 @@ int test_zaddwgui(int a, int b) {
   return __builtin_lsp_zaddwgui(a, b);
 }
 
+// Defines test zvaddw for the e200 target.
 int test_zvaddw(int a, int b) {
   // CHECK: call i32 @llvm.ppc.lsp.zvaddw
   return __builtin_lsp_zvaddw(a, b);
 }
 
+// Defines test zldd for the e200 target.
 int test_zldd(int a) {
   // CHECK: call i32 @llvm.ppc.lsp.zldd
   return __builtin_lsp_zldd(2, a);
