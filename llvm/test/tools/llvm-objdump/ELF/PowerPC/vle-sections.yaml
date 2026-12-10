@@ -36,5 +36,6 @@ Symbols:
   - Name:    .text_vle
     Type:    STT_SECTION
     Section: .text_vle
-# Verifies: SRS144
-# Verifies: SRS051
+# Records the e200 behavior covered by vle-sections.
+# [Req: SRS144]
+# [Req: SRS051]
