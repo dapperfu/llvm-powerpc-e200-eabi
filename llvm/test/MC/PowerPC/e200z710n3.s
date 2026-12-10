@@ -39,8 +39,9 @@
 #   Evidence: Device-to-core configuration traceability.
 #   Review: AI-assisted reference check only. Independent human
 #   review is outstanding.
-# Verifies: SRS233
-# Verifies: STD112
+# Records the e200 behavior covered by e200z710n3.
+# [Req: SRS233]
+# [Req: STD112]
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z710n3 -show-encoding %s \
 # RUN:   | FileCheck %s
