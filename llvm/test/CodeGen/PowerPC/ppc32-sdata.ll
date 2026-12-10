@@ -111,4 +111,5 @@ define i16 @indexed(i32 %i) {
 
 !llvm.module.flags = !{!0}
 !0 = !{i32 8, !"SmallDataLimit", i32 8}
-; Verifies: SRS071
+; Records the e200 behavior covered by ppc32-sdata.
+; [Req: SRS071]
