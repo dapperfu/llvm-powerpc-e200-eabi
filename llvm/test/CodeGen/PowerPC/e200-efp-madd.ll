@@ -330,4 +330,5 @@ define float @fmuladd_const(float %a, float %b) {
   %r = call float @llvm.fmuladd.f32(float %a, float %b, float 1.0)
   ret float %r
 }
-; Verifies: SRS084
+; Records the e200 behavior covered by e200-efp-madd.
+; [Req: SRS084]
