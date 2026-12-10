@@ -90,7 +90,9 @@ public:
   unsigned getVSRpEvenEncoding(const MCInst &MI, unsigned OpNo,
                                SmallVectorImpl<MCFixup> &Fixups,
                                const MCSubtargetInfo &STI) const;
-  // Implements: SRS027
+  // Records the e200 behavior covered by PPCMCCodeEmitter.
+  // [Req: SRS027]
+
   unsigned getVLEGPREncoding(const MCInst &MI, unsigned OpNo,
                              SmallVectorImpl<MCFixup> &Fixups,
                              const MCSubtargetInfo &STI) const;
@@ -127,7 +129,9 @@ public:
                                  SmallVectorImpl<MCFixup> &Fixups,
                                  const MCSubtargetInfo &STI) const;
 
-  // Implements: SRS032
+  // Records the e200 behavior covered by PPCMCCodeEmitter.
+  // [Req: SRS032]
+
   void encodeInstruction(const MCInst &MI, SmallVectorImpl<char> &CB,
                          SmallVectorImpl<MCFixup> &Fixups,
                          const MCSubtargetInfo &STI) const override;
