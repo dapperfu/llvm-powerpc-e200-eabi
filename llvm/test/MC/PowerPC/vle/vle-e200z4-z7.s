@@ -63,4 +63,5 @@ e_dnh 31, 1023
 # CHECK: se_dnh # encoding: [0x00,0x0f]
 # DIS: se_dnh
 se_dnh
-# Verifies: SRS023
+# Records the e200 behavior covered by vle-e200z4-z7.
+# [Req: SRS023]
