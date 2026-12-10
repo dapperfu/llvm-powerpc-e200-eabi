@@ -19,4 +19,5 @@ define i32 @conv(float %a) nounwind {
   ret i32 %r
 }
 
-; Verifies: SRS083
+; Records the e200 behavior covered by req-soft-float.
+; [Req: SRS083]
