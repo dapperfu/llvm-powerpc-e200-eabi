@@ -71,4 +71,5 @@
             evfssum %r3, %r4, %r5
 # CHECK: evfssumdiff  3, 4, 5  # encoding: [0x10,0x64,0x2a,0xa6]
             evfssumdiff %r3, %r4, %r5
-# Verifies: SRS022
+# Records the e200 behavior covered by spe-e200.
+# [Req: SRS022]
