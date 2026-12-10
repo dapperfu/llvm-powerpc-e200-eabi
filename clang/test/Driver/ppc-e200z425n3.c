@@ -7,10 +7,10 @@
 // 8.1 describes that core as 32-bit PowerISA 2.06 VLE with EFPU2 and
 // an LSP APU, does not say the fixed-length set is unsupported, does
 // not mention SPE, and AN4658 is not in e200_references/chips/.
-// Verifies: IRS047
-// Verifies: IRS048
-// Verifies: SRS180
-// Verifies: SRS182
+// [Req: IRS047]
+// [Req: IRS048]
+// [Req: SRS180]
+// [Req: SRS182]
 //
 // Requirements:
 //   IRS047, IRS048, SRS180, SRS182.
