@@ -1,3 +1,5 @@
+/* Describes the e200 memory image produced by this linker script.
+ */
 /* Linker script for the e200_image_check.py example; GNU ld and ld.lld both
    read it. Flash and RAM are placeholders: use the device's memory map. */
 ENTRY(_start)
