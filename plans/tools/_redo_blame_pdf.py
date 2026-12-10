@@ -54,6 +54,7 @@ SEE = (
 )
 
 
+# Defines git bytes for the e200 target.
 def git_bytes(args, env=None, input_bytes=None):
     proc = subprocess.run(
         ["git", *args],
@@ -71,19 +72,23 @@ def git_bytes(args, env=None, input_bytes=None):
     return proc.stdout
 
 
+# Defines git text for the e200 target.
 def git_text(args, env=None):
     return git_bytes(args, env=env).decode("utf-8")
 
 
+# Defines show file for the e200 target.
 def show_file(rev, path):
     return git_bytes(["show", "%s:%s" % (rev, path)])
 
 
+# Reports whether is comment line holds for the e200 target.
 def is_comment_line(line):
     s = line.lstrip(" \t")
     return s.startswith("//") or s.startswith("/*") or s.startswith("*")
 
 
+# Defines prefix line for the e200 target.
 def prefix_line(line):
     guard = 0
     while guard < 6:
@@ -113,6 +118,7 @@ def prefix_line(line):
     return line
 
 
+# Defines pdfs in for the e200 target.
 def pdfs_in(line):
     found = []
     start = 0
@@ -130,6 +136,7 @@ def pdfs_in(line):
     return found
 
 
+# Defines parts in for the e200 target.
 def parts_in(line):
     found = []
     for part in PARTS_SORTED:
@@ -150,6 +157,7 @@ def parts_in(line):
     return found
 
 
+# Defines join pdf wraps for the e200 target.
 def join_pdf_wraps(msg):
     ending = "\n" if msg.endswith("\n") else ""
     current = msg
@@ -181,6 +189,7 @@ def join_pdf_wraps(msg):
     return current
 
 
+# Reports whether is field holds for the e200 target.
 def is_field(line):
     s = line.strip()
     if ":" not in s:
@@ -194,6 +203,7 @@ def is_field(line):
     return True
 
 
+# Defines unwrap fields for the e200 target.
 def unwrap_fields(msg):
     lines = msg.splitlines()
     out = []
@@ -213,11 +223,13 @@ def unwrap_fields(msg):
     return "\n".join(out) + ending
 
 
+# Defines message blocks for the e200 target.
 def message_blocks(msg):
     text = unwrap_fields(join_pdf_wraps(msg))
     blocks = []
     cur = {}
 
+    # Defines flush for the e200 target.
     def flush():
         if cur.get("part") or cur.get("path"):
             if "path" not in cur and cur.get("part") in PARTS:
@@ -248,6 +260,7 @@ def message_blocks(msg):
     return blocks
 
 
+# Defines section numbers for the e200 target.
 def section_numbers(text):
     found = []
     token = ""
@@ -272,6 +285,7 @@ def section_numbers(text):
     return found
 
 
+# Defines pages for part for the e200 target.
 def pages_for_part(blocks, part, comment_text):
     numbers = section_numbers(comment_text)
     matched = []
@@ -322,6 +336,7 @@ def pages_for_part(blocks, part, comment_text):
     return []
 
 
+# Defines decomment line for the e200 target.
 def decomment_line(line):
     s = line.strip()
     if s.startswith("//"):
@@ -329,6 +344,7 @@ def decomment_line(line):
     return s
 
 
+# Defines grab for the e200 target.
 def grab(body, header):
     try:
         i = body.index(header)
@@ -342,6 +358,7 @@ def grab(body, header):
     return body[i + 1 : j]
 
 
+# Defines indent block for the e200 target.
 def indent_block(rows):
     out = []
     for row in rows:
@@ -352,6 +369,7 @@ def indent_block(rows):
     return "\n".join(out).strip("\n")
 
 
+# Defines pairs from lines for the e200 target.
 def pairs_from_lines(lines, blocks):
     pairs = []
     current = None
@@ -379,6 +397,7 @@ def pairs_from_lines(lines, blocks):
     return pairs
 
 
+# Defines strip file suffix for the e200 target.
 def strip_file_suffix(line):
     newline = "\n" if line.endswith("\n") else ""
     s = line[:-1] if newline else line
@@ -397,6 +416,7 @@ def strip_file_suffix(line):
     return s + newline
 
 
+# Defines page numbers for the e200 target.
 def page_numbers(line):
     found = []
     token = "PDF p. "
@@ -415,6 +435,7 @@ def page_numbers(line):
     return found
 
 
+# Defines format cites for the e200 target.
 def format_cites(pairs):
     order = []
     pages = {}
@@ -433,6 +454,7 @@ def format_cites(pairs):
     return bits
 
 
+# Defines reference group for the e200 target.
 def reference_group(lines):
     text = "".join(lines)
     if ".pdf" in text or "Reference Part Number:" in text:
@@ -445,6 +467,7 @@ def reference_group(lines):
     return False
 
 
+# Defines expand comments for the e200 target.
 def expand_comments(lines, refs_by_part):
     if not reference_group(lines):
         return lines, []
@@ -482,11 +505,13 @@ def expand_comments(lines, refs_by_part):
     return out, summary_bits
 
 
+# Defines expand group for the e200 target.
 def expand_group(lines, refs_by_part):
     out = []
     cites = []
     buf = []
 
+    # Defines flush for the e200 target.
     def flush():
         if not buf:
             return
@@ -517,6 +542,7 @@ def expand_group(lines, refs_by_part):
     return out, cites
 
 
+# Defines canon for the e200 target.
 def canon(line):
     s = line.replace("\n", "")
     marker = " File: "
@@ -528,6 +554,7 @@ def canon(line):
     return s.replace("e200_references/", "")
 
 
+# Reports whether is stamp line holds for the e200 target.
 def is_stamp_line(line):
     s = line.lstrip(" \t")
     if not s.startswith("// File:"):
@@ -535,6 +562,7 @@ def is_stamp_line(line):
     return canon(line).strip() == "//"
 
 
+# Defines align for the e200 target.
 def align(orig_lines, our_lines, commit, path):
     mapping = {}
     oi = 0
@@ -555,6 +583,7 @@ def align(orig_lines, our_lines, commit, path):
     return mapping
 
 
+# Defines split keep for the e200 target.
 def split_keep(text):
     if text == b"":
         return []
@@ -565,10 +594,12 @@ def split_keep(text):
     return [item + "\n" for item in parts[:-1]] + [parts[-1]]
 
 
+# Defines join lines for the e200 target.
 def join_lines(lines):
     return "".join(lines).encode("utf-8")
 
 
+# Defines opcodes for the e200 target.
 def opcodes(a, b):
     import difflib
 
@@ -576,6 +607,7 @@ def opcodes(a, b):
     return sm.get_opcodes()
 
 
+# Defines replay for the e200 target.
 def replay(our_bytes, orig_parent, orig_child, refs_by_part, commit, path):
     if orig_parent == orig_child:
         return our_bytes, [], []
@@ -626,6 +658,7 @@ def replay(our_bytes, orig_parent, orig_child, refs_by_part, commit, path):
     return join_lines(out), cites, raw_comments
 
 
+# Defines rewrite message for the e200 target.
 def rewrite_message(msg, cites, raw_comments):
     original = msg
     summary_bits = []
@@ -674,6 +707,7 @@ def rewrite_message(msg, cites, raw_comments):
     return msg
 
 
+# Defines file mode for the e200 target.
 def file_mode(rev, path):
     text = git_text(["ls-tree", rev, "--", path]).strip()
     if text == "":
@@ -681,6 +715,7 @@ def file_mode(rev, path):
     return text.split(" ", 1)[0]
 
 
+# Defines main for the e200 target.
 def main():
     start = sys.argv[1] if len(sys.argv) > 1 else START
     start_parent = git_text(["rev-parse", start + "^"]).strip()
@@ -700,6 +735,7 @@ def main():
     new_parent = start_parent
     changed_messages = 0
 
+    # Defines replay one for the e200 target.
     def replay_one(commit, new_parent):
         nonlocal changed_messages
         parents = git_text(["rev-list", "--parents", "-n", "1", commit]).split()
@@ -790,6 +826,7 @@ def main():
             continue
         if drc.tokens(data.decode("utf-8")) != drc.tokens(old.decode("utf-8")):
             raise SystemExit("final token mismatch " + path)
+    # Defines tokens match for the e200 target.
     def tokens_match(tip):
         for path, data in our_files.items():
             try:
@@ -847,6 +884,7 @@ def main():
     return 0
 
 
+# Defines blame shas for the e200 target.
 def blame_shas(path):
     raw = git_text(["blame", "-p", "--", path])
     shas = []
@@ -860,6 +898,7 @@ def blame_shas(path):
     return shas
 
 
+# Defines stamp file for the e200 target.
 def stamp_file(path):
     full = os.path.join(ROOT, path)
     with open(full, "r", encoding="utf-8") as handle:
@@ -912,6 +951,7 @@ def stamp_file(path):
     return True
 
 
+# Defines stamp clean files for the e200 target.
 def stamp_clean_files():
     dirty = set()
     for line in git_text(["status", "--porcelain"]).splitlines():
