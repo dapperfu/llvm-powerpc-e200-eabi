@@ -1,3 +1,5 @@
+/* Describes the e200 memory image produced by this linker script.
+ */
 /* The opening comment says the SPC58NH92 lockstep application
  * core is an e200z4256n3. RM0452 describes the SPC58xHx and
  * says one e200z4256n3 is paired with a safety checker in
