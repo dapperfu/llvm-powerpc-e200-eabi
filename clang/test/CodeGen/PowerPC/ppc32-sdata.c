@@ -15,6 +15,7 @@
 // EABI small data areas, as GCC does; -G alone changes nothing.
 
 int x;
+// Returns the  for the e200 code generator.
 int get(void) { return x; }
 
 // NONE-NOT: SmallDataLimit
@@ -22,5 +23,6 @@ int get(void) { return x; }
 // EABI4: !{i32 8, !"SmallDataLimit", i32 4}
 // VLE: e_lwz 3, x@sda21(0)
 // VLE: .section .sbss,"aw",@nobits
-// Verifies: SRS071
-// Verifies: IRS005
+// Records the e200 behavior covered by ppc32-sdata.
+// [Req: SRS071]
+// [Req: IRS005]
