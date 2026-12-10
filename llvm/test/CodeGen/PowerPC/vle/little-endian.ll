@@ -12,4 +12,5 @@
 define void @f() {
   ret void
 }
-; Verifies: IRS046
+; Records the e200 behavior covered by little-endian.
+; [Req: IRS046]
