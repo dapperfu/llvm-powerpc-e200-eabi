@@ -58,17 +58,21 @@ class PPCVLEPrepare : public MachineFunctionPass {
 public:
   static char ID;
 
+  // Defines PPCVLE Prepare for the e200 target.
   PPCVLEPrepare() : MachineFunctionPass(ID) {}
 
   bool runOnMachineFunction(MachineFunction &MF) override;
 
+  // Returns the pass name for the e200 code generator.
   StringRef getPassName() const override { return "PowerPC VLE Preparation"; }
 
+  // Returns the analysis usage for the e200 code generator.
   void getAnalysisUsage(AnalysisUsage &AU) const override {
     AU.setPreservesCFG();
     MachineFunctionPass::getAnalysisUsage(AU);
   }
 
+  // Returns the required properties for the e200 code generator.
   MachineFunctionProperties getRequiredProperties() const override {
     return MachineFunctionProperties().setIsSSA();
   }
@@ -138,6 +142,7 @@ char PPCVLEPrepare::ID = 0;
 INITIALIZE_PASS(PPCVLEPrepare, DEBUG_TYPE, "PowerPC VLE Preparation", false,
                 false)
 
+// Defines create PPCVLE Prepare Pass for the e200 target.
 FunctionPass *llvm::createPPCVLEPreparePass() { return new PPCVLEPrepare(); }
 
 /// Returns true if a 32-bit value fits the VLE SCI8 immediate. SCI8 is one
@@ -184,6 +189,7 @@ FunctionPass *llvm::createPPCVLEPreparePass() { return new PPCVLEPrepare(); }
 ///   Evidence: Architectural specification traceability; instruction
 ///   encoding range selection.
 ///   Review: Independent review not performed.
+// Reports whether is SCI 8 holds for the e200 target.
 static bool isSCI8(uint32_t Value) {
   return PPC::encodeVLESCI8(Value).has_value();
 }
@@ -235,6 +241,7 @@ static bool isSCI8(uint32_t Value) {
 ///   Evidence: Architectural specification traceability; instruction
 ///   encoding range selection.
 ///   Review: Independent review not performed.
+// Defines needs Wide Imm for the e200 target.
 static bool needsWideImm(const MachineInstr &MI, unsigned OpNo, unsigned Shift,
                          bool Signed) {
   const MachineOperand &MO = MI.getOperand(OpNo);
@@ -289,6 +296,7 @@ static bool needsWideImm(const MachineInstr &MI, unsigned OpNo, unsigned Shift,
 ///   Evidence: Architectural specification traceability; register
 ///   allocation input (virtual register creation).
 ///   Review: Independent review not performed.
+// Defines load Imm for the e200 target.
 Register PPCVLEPrepare::loadImm(MachineInstr &MI, int64_t Imm) {
   Register Reg = MRI->createVirtualRegister(&PPC::GPRCRegClass);
   BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), TII->get(PPC::LI), Reg)
@@ -348,6 +356,7 @@ Register PPCVLEPrepare::loadImm(MachineInstr &MI, int64_t Imm) {
 ///   Evidence: Architectural specification traceability; instruction
 ///   selection of compare forms.
 ///   Review: Independent review not performed.
+// Defines rewrite Compare for the e200 target.
 bool PPCVLEPrepare::rewriteCompare(MachineInstr &MI, unsigned CR0Opc,
                                    bool Signed) {
   if (!needsWideImm(MI, 2, 0, Signed))
@@ -417,6 +426,7 @@ bool PPCVLEPrepare::rewriteCompare(MachineInstr &MI, unsigned CR0Opc,
 ///   Evidence: Architectural specification traceability; negative feature
 ///   handling (16-bit immediate forms VLE lacks).
 ///   Review: Independent review not performed.
+// Defines rewrite With Register for the e200 target.
 bool PPCVLEPrepare::rewriteWithRegister(MachineInstr &MI, unsigned RegOpc) {
   unsigned ImmOpNo = 2;
   if (!needsWideImm(MI, ImmOpNo, 0, /*Signed=*/true))
@@ -484,6 +494,7 @@ bool PPCVLEPrepare::rewriteWithRegister(MachineInstr &MI, unsigned RegOpc) {
 ///   Evidence: Architectural specification traceability; register
 ///   allocation constraints (tied operands).
 ///   Review: Independent review not performed.
+// Defines rewrite Tied for the e200 target.
 bool PPCVLEPrepare::rewriteTied(MachineInstr &MI, unsigned TiedOpc,
                                 unsigned Shift, bool Signed) {
   const MachineOperand &ImmOp = MI.getOperand(2);
@@ -514,7 +525,10 @@ bool PPCVLEPrepare::rewriteTied(MachineInstr &MI, unsigned TiedOpc,
 // ori and addi of a lis: e_li holds a 20-bit signed immediate (VLEPEM ch. 3,
 // e_li, LI20), so one instruction builds the constants from -524288 to 524287
 // that otherwise take lis and ori.
-// Implements: SRS059
+// [Req: SRS059]
+
+// Defines rewrite Load Imm 20 for the e200 target.
+// [Req: SRS059]
 bool PPCVLEPrepare::rewriteLoadImm20(MachineInstr &MI) {
   if (!EnableVLELoadImm20)
     return false;
@@ -550,6 +564,7 @@ bool PPCVLEPrepare::rewriteLoadImm20(MachineInstr &MI) {
   return true;
 }
 
+// Defines rewrite for the e200 target.
 bool PPCVLEPrepare::rewrite(MachineInstr &MI) {
   switch (MI.getOpcode()) {
   default:
@@ -621,6 +636,7 @@ bool PPCVLEPrepare::rewrite(MachineInstr &MI) {
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Pass classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Runs run On Machine Function for the e200 code generator.
 bool PPCVLEPrepare::runOnMachineFunction(MachineFunction &MF) {
   const PPCSubtarget &Subtarget = MF.getSubtarget<PPCSubtarget>();
   // Not skippable: PPCVLEConversion relies on it.
