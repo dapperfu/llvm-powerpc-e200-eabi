@@ -219,4 +219,5 @@ define void @disabled(i32 %x) nounwind "disable-tail-calls"="true" {
   tail call void @g(i32 %x)
   ret void
 }
-; Verifies: SRS065
+; Records the e200 behavior covered by ppc32-sibcall.
+; [Req: SRS065]
