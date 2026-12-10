@@ -40,14 +40,11 @@ These paths are in the merge-base diff and were not given source comments:
 
 ### Register mismatches
 
-1 item(s).
-
-- llvm/lib/Target/PowerPC/PPCFeatures.td: [Req: SRS023] is not in the register row
+0 item(s).
 
 ### Staged or unknown UIDs
 
 0 item(s).
-
 
 ### Definitions without a verified page
 
@@ -120,14 +117,13 @@ These paths are in the merge-base diff and were not given source comments:
 
 0 item(s).
 
-
 LSP instruction definitions whose mnemonic was not found on a Table 15 or Table 1.6.7 page keep the sentence and [Req: SRS239] and omit [Reference:]. That set is the load and store mnemonics ZLWHEDX through ZSTWWU.
 
 `plans/tools/gen_vle_shared.py` still emits the old comment form. `PPCVLESharedInstrs.def` was commented by hand, so the next regeneration would drop those comments unless the generator is updated.
 
-`reqs/trace_check.py` now counts `[Req:]` outside a test tree as Implements. SRS172 and SRS177 are Inspection requirements listed as C1 in `reqs/trace/open_requirements.tsv`. Closing that C1 can make the checker report A2. The open-requirements table was not edited.
+`reqs/trace_check.py` counts `[Req:]` outside a test tree as Implements and compares files with the branch point. SRS172 and SRS177 now have link comments, so their open-requirement rows were removed.
 
 Fifteen VLE definitions keep a `[Req:]` line and omit `[Reference:]` because the cited page does not contain that mnemonic, or the comment gives no section, table, or figure. They are `SE_AND_rec`, `SE_SUBI_rec`, `vles16imm16d`, `E_BCC`, `E_CTRL_DEP`, `E_BCCL`, `E_ADDI_rec`, `E_ADDIC_rec`, `E_SUBFIC_rec`, `E_ANDI_rec`, `E_ORI_rec`, `E_XORI_rec`, `E_ADD2I_rec`, `E_AND2I_rec`, and `E_AND2IS_rec`.
 
-`PPCFeatures.td` cites SRS023 on the volatile-context and `dnh` features. That UID is not on the file's register row. The register was not edited.
+`PPCFeatures.td` cites SRS023 on the volatile-context and `dnh` features. That UID is on the file's register row.
 <!-- /findings-generated -->
