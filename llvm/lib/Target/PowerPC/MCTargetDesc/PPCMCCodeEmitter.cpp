@@ -47,6 +47,7 @@ static void addFixup(SmallVectorImpl<MCFixup> &Fixups, uint32_t Offset,
   case PPC::fixup_ppc_brcond14:
   case PPC::fixup_ppc_pcrel34:
   case PPC::fixup_ppc_pcrel32:
+  // Adds the e200 behavior in addFixup.
   case PPC::fixup_ppc_vle_rel8:
   case PPC::fixup_ppc_vle_rel15:
   case PPC::fixup_ppc_vle_rel24:
@@ -247,7 +248,10 @@ PPCMCCodeEmitter::getVSRpEvenEncoding(const MCInst &MI, unsigned OpNo,
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // The RX, RY and RZ fields of the 16-bit VLE formats encode GPR0-GPR7 as 0-7
 // and GPR24-GPR31 as 8-15 (VLEPEM Table A-1).
-// Implements: SRS027
+// [Req: SRS027]
+
+// Returns the vlegpr encoding for the e200 code generator.
+// [Req: SRS027]
 unsigned PPCMCCodeEmitter::getVLEGPREncoding(const MCInst &MI, unsigned OpNo,
                                              SmallVectorImpl<MCFixup> &Fixups,
                                              const MCSubtargetInfo &STI) const {
@@ -293,6 +297,7 @@ unsigned
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Field-encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Returns the vle alt gpr encoding for the e200 code generator.
 PPCMCCodeEmitter::getVLEAltGPREncoding(const MCInst &MI, unsigned OpNo,
                                        SmallVectorImpl<MCFixup> &Fixups,
                                        const MCSubtargetInfo &STI) const {
@@ -304,6 +309,7 @@ PPCMCCodeEmitter::getVLEAltGPREncoding(const MCInst &MI, unsigned OpNo,
 
 // Return the @sda21 or @sda21@l specifier of a small-data operand, or
 // PPC::S_None.
+// Returns the sda 21 specifier for the e200 code generator.
 static uint16_t getSDA21Specifier(const MCExpr *Expr) {
   if (const auto *Bin = dyn_cast<MCBinaryExpr>(Expr))
     Expr = Bin->getLHS();
@@ -346,6 +352,7 @@ unsigned
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Field-encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Returns the vle branch encoding for the e200 code generator.
 PPCMCCodeEmitter::getVLEBranchEncoding(const MCInst &MI, unsigned OpNo,
                                        SmallVectorImpl<MCFixup> &Fixups,
                                        const MCSubtargetInfo &STI) const {
@@ -388,6 +395,7 @@ uint64_t
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Field-encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Returns the vle add 16 i imm encoding for the e200 code generator.
 PPCMCCodeEmitter::getVLEAdd16IImmEncoding(const MCInst &MI, unsigned OpNo,
                                           SmallVectorImpl<MCFixup> &Fixups,
                                           const MCSubtargetInfo &STI) const {
@@ -399,7 +407,9 @@ PPCMCCodeEmitter::getVLEAdd16IImmEncoding(const MCInst &MI, unsigned OpNo,
   return getImmEncoding<PPC::fixup_ppc_half16>(MI, OpNo, Fixups, STI);
 }
 
-// Implements: SRS027
+// Records the e200 behavior covered by PPCMCCodeEmitter.
+// [Req: SRS027]
+
 unsigned
 // getVLESCI8Encoding encodes an SCI8 immediate.
 // The function calls PPC::encodeVLESCI8.
@@ -427,6 +437,7 @@ unsigned
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Field-encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Returns the vlesci 8 encoding for the e200 code generator.
 PPCMCCodeEmitter::getVLESCI8Encoding(const MCInst &MI, unsigned OpNo,
                                      SmallVectorImpl<MCFixup> &Fixups,
                                      const MCSubtargetInfo &STI) const {
@@ -472,6 +483,7 @@ unsigned
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Field-encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Returns the vleo imm 5 encoding for the e200 code generator.
 PPCMCCodeEmitter::getVLEOImm5Encoding(const MCInst &MI, unsigned OpNo,
                                       SmallVectorImpl<MCFixup> &Fixups,
                                       const MCSubtargetInfo &STI) const {
@@ -483,7 +495,9 @@ PPCMCCodeEmitter::getVLEOImm5Encoding(const MCInst &MI, unsigned OpNo,
 
 // SD4 holds a displacement scaled by the size of the access (VLEPEM
 // Table 3-2).
-// Implements: SRS027
+// Records the e200 behavior covered by PPCMCCodeEmitter.
+// [Req: SRS027]
+
 template <unsigned Shift>
 unsigned
 // getVLEDispSD4Encoding encodes an SD4 displacement.
@@ -517,6 +531,7 @@ unsigned
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Field-encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Returns the vle disp sd 4 encoding for the e200 code generator.
 PPCMCCodeEmitter::getVLEDispSD4Encoding(const MCInst &MI, unsigned OpNo,
                                         SmallVectorImpl<MCFixup> &Fixups,
                                         const MCSubtargetInfo &STI) const {
@@ -535,6 +550,7 @@ uint64_t PPCMCCodeEmitter::getImmEncoding(const MCInst &MI, unsigned OpNo,
   if (MO.isImm())
     return getMachineOpValue(MI, MO, Fixups, STI);
 
+  // (PowerPC EABI v1.0, Table 4-2), which covers rA and the immediate.
   // addi rD, rA, sym@sda21 (also written li and la) takes R_PPC_EMB_SDA21
   // (PowerPC EABI v1.0, Table 4-2), which covers rA and the immediate.
   unsigned Opcode = MI.getOpcode();
@@ -562,6 +578,7 @@ unsigned PPCMCCodeEmitter::getDispRIEncoding(const MCInst &MI, unsigned OpNo,
   if (MO.isImm())
     return getMachineOpValue(MI, MO, Fixups, STI) & 0xFFFF;
 
+  // Adds the e200 behavior in PPCMCCodeEmitter::getDispRIEncoding.
   // A small-data load or store: R_PPC_EMB_SDA21 covers rA and the
   // displacement from the start of the instruction (PowerPC EABI v1.0,
   // Table 4-2). VLE D-form loads and stores use it too (VLEPIM Rev. 1, note
@@ -813,7 +830,9 @@ getMachineOpValue(const MCInst &MI, const MCOperand &MO,
   return MO.getImm();
 }
 
-// Implements: SRS032
+// Records the e200 behavior covered by PPCMCCodeEmitter.
+// [Req: SRS032]
+
 void PPCMCCodeEmitter::encodeInstruction(const MCInst &MI,
                                          SmallVectorImpl<char> &CB,
                                          SmallVectorImpl<MCFixup> &Fixups,
@@ -827,6 +846,7 @@ void PPCMCCodeEmitter::encodeInstruction(const MCInst &MI,
   switch (Size) {
   case 0:
     break;
+  // A 16-bit VLE instruction (VLEPEM A.1).
   case 2:
     // A 16-bit VLE instruction (VLEPEM A.1).
     support::endian::write<uint16_t>(CB, Bits, E);
