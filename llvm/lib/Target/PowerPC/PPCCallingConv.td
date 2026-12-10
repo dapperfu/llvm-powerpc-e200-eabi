@@ -64,6 +64,7 @@ def RetCC_PPC_Cold : CallingConv<[
 
 // Return-value convention for PowerPC
 let Entry = 1 in
+// Defines the Ret CC PPC definition used by the e200 PowerPC target.
 def RetCC_PPC : CallingConv<[
   CCIfCC<"CallingConv::AnyReg", CCDelegateTo<RetCC_PPC64_AnyReg>>,
 
@@ -196,6 +197,7 @@ def RetCC_PPC64_ELF_FIS : CallingConv<[
 // PowerPC System V Release 4 32-bit ABI
 //===----------------------------------------------------------------------===//
 
+// Defines the CC_PPC32_SVR4_Custom_AlignArgRegs instruction.
 def CC_PPC32_SVR4_Common : CallingConv<[
   CCIfType<[i1], CCPromoteToType<i32>>,
 
