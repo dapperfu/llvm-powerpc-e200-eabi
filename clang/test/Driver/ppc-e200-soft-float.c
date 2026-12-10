@@ -6,4 +6,5 @@
 // CHECK: "-target-feature" "-hard-float"
 // CHECK: "-mfloat-abi" "soft"
 
-// Verifies: SRS083
+// Records the e200 behavior covered by ppc-e200-soft-float.
+// [Req: SRS083]
