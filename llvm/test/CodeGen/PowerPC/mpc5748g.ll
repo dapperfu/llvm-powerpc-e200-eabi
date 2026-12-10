@@ -2,10 +2,10 @@
 ; embedded floating point. e200z210n3 generates VLE integer code and
 ; library calls for floating point. Double precision is a library call
 ; on both. An empty module still names the processor and emits nothing.
-; Verifies: SRS220
-; Verifies: SRS221
-; Verifies: STD098
-; Verifies: STD099
+; [Req: SRS220]
+; [Req: SRS221]
+; [Req: STD098]
+; [Req: STD099]
 
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj -o %t420.o %S/mpc5748g-empty.ll
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj -o %t210.o %S/mpc5748g-empty.ll
