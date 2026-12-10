@@ -200,5 +200,6 @@ define i32 @divide(i32 %a, i32 %b) {
   %q = sdiv i32 %a, %b
   ret i32 %q
 }
-; Verifies: SRS057
-; Verifies: SRS061
+; Records the e200 behavior covered by codegen.
+; [Req: SRS057]
+; [Req: SRS061]
