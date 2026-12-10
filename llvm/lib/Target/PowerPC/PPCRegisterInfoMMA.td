@@ -35,6 +35,7 @@ class UACC<bits<3> num, string n, list<Register> subregs> : PPCReg<n> {
 // accessed, so there's no real encoding for it. The multiply-accumulate
 // instructions read and write it and evmra writes it (SPEPEM Table 3-1); it is
 // not allocatable.
+// Defines the SPEACC definition used by the e200 PowerPC target.
 def SPEACC : PPCReg<"**SPE ACCUMULATOR**">, DwarfRegNum<[99, 111]>;
 
 let SubRegIndices = [sub_pair0, sub_pair1] in {
