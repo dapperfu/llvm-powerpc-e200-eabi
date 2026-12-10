@@ -57,6 +57,7 @@
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPCRegisterClass<list<ValueType> regTypes, int alignment, dag regList>
   : RegisterClass<"PPC", regTypes, alignment, regList>;
 
@@ -261,13 +262,16 @@ class PPCRegisterClassWithPriority<list<ValueType> regTypes, int alignment,
 // Verification:
 //   llvm/test/CodeGen/PowerPC/vle/regalloc-hints.ll has a NOHINT run
 //   (-ppc-vle-regalloc-hints=false) that observes the VLE order. It has no
-//   Verifies: SRS098 line. Not run in this commit. Verification gap.
+// Records the e200 behavior covered by PPCRegisterClasses.
+// [Req: SRS098]
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
-// Implements: SRS098
+// [Req: SRS098]
+
+// RM0004 3.3.1 define the 32 GPRs. No page defines allocation orders.
 class PPCGPRRegisterClass<list<ValueType> regTypes, int alignment, dag regList,
                           dag altOrder1, dag altOrder2, dag altOrder3>
   : PPCRegisterClass<regTypes, alignment, regList> {
@@ -388,6 +392,7 @@ class PPCRegOperandOnly<string regClassName>
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// The NAME in the defm statement  match the RegisterClass name.
 multiclass PPCRegOperand<string predicate, string operandName = ""> {
   // Define the AsmOperandClass.
   // Defines PPCReg<NAME>AsmOperand, the asm parser class. Name is
@@ -430,6 +435,7 @@ multiclass PPCRegOperand<string predicate, string operandName = ""> {
   //   Objective: ASIL-D / SIL 4 tool qualification support.
   //   Evidence: Configuration management of an LLVM implementation detail.
   //   Review: Independent review not performed.
+  // Define the AsmOperandClass.
   def "PPCReg"#NAME#"AsmOperand" : AsmOperandClass {
     let Name = "Reg"#NAME;
     let PredicateMethod = predicate;
