@@ -21,4 +21,5 @@ define ptr @addr_function() nounwind {
   ret ptr @f
 }
 
-; Verifies: SRS060
+; Records the e200 behavior covered by req-global-address.
+; [Req: SRS060]
