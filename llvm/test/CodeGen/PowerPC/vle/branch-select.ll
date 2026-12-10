@@ -71,4 +71,5 @@ exit:
 ; DIS-LABEL: <relax_bdnz>:
 ; DIS:       13898: e_bdz 0x138a0 <relax_bdnz+0x9c4c>
 ; DIS-NEXT:  1389c: e_b 0x9c58 <relax_bdnz+0x4>
-; Verifies: SRS064
+; Records the e200 behavior covered by branch-select.
+; [Req: SRS064]
