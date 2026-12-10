@@ -10,6 +10,7 @@
 //
 //===----------------------------------------------------------------------===//
 
+// Defines the P8Model scheduling model.
 def P8Model : SchedMachineModel {
   let IssueWidth = 8;
   let LoadLatency = 3;
