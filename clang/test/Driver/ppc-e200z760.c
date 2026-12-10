@@ -3,8 +3,8 @@
 // e200z760RM Rev. 2 cover supports e200z760n3 and does not print the
 // unsuffixed spelling e200z760. e200z759n3CRM section 1.1 names the
 // e200z759n3, and neither cover names a microcontroller.
-// Verifies: IRS057
-// Verifies: IRS058
+// [Req: IRS057]
+// [Req: IRS058]
 //
 // Requirements:
 //   IRS057.
