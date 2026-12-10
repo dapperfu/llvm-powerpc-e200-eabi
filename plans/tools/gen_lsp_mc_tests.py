@@ -14,18 +14,22 @@ OUT_ENC = ROOT / "llvm/test/MC/PowerPC/lsp-encoding.s"
 OUT_INV = ROOT / "llvm/test/MC/PowerPC/lsp-invalid.s"
 
 
+# Reports whether is store holds for the e200 target.
 def is_store(mnem: str) -> bool:
     return mnem.startswith("zst")
 
 
+# Reports whether is load holds for the e200 target.
 def is_load(mnem: str) -> bool:
     return mnem.startswith("zl")
 
 
+# Reports whether is compare holds for the e200 target.
 def is_compare(mnem: str) -> bool:
     return "cmp" in mnem
 
 
+# Defines word for for the e200 target.
 def word_for(row: dict) -> int:
     xo = int(row["xo"]) & 0x7FF
     ops = row["operands"].split(",") if row["operands"] else []
@@ -49,6 +53,7 @@ def word_for(row: dict) -> int:
     return (4 << 26) | (3 << 21) | (4 << 16) | (0 << 11) | xo
 
 
+# Defines asm and check for the e200 target.
 def asm_and_check(row: dict) -> tuple[str, str, str]:
     mnem = row["mnemonic"]
     ops = row["operands"].split(",") if row["operands"] else []
@@ -87,6 +92,7 @@ def asm_and_check(row: dict) -> tuple[str, str, str]:
     return check, asm, dis
 
 
+# Defines main for the e200 target.
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tsv", type=Path, default=DEFAULT_TSV)
