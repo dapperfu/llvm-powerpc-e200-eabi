@@ -74,5 +74,6 @@ e_li 5, 46605
 # CHECK: e_add16i 3, 0, 1 # encoding: [0x1c,0x60,0x00,0x01]
 # DIS: e_add16i 3, 0, 1
 e_add16i 3, 0, 1
-# Verifies: SRS020
-# Verifies: SRS032
+# Records the e200 behavior covered by vle-32-i16-li20.
+# [Req: SRS020]
+# [Req: SRS032]
