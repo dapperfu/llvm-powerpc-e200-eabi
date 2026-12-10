@@ -85,4 +85,5 @@ DEFINE_ENTRY(_savegpr_31)
 #endif
 
 NO_EXEC_STACK_DIRECTIVE
-// Implements: SRS133
+// Records the e200 behavior covered by savegpr.
+// [Req: SRS133]
