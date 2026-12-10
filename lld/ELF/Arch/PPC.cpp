@@ -83,6 +83,7 @@ static uint16_t ha(uint32_t v) { return (v + 0x8000) >> 16; }
 
 // split16a: the 5 msbs in bits 11-15 (the rA field) and the other 11 bits in
 // bits 21-31, as in e_lis and e_or2i.
+// Defines write Split 16 a for the e200 target.
 static void writeSplit16a(Ctx &ctx, uint8_t *loc, uint16_t v) {
   uint32_t insn = read32(ctx, loc) & ~0x001F07FFu;
   write32(ctx, loc, insn | (uint32_t(v >> 11) << 16) | (v & 0x7FF));
@@ -90,6 +91,7 @@ static void writeSplit16a(Ctx &ctx, uint8_t *loc, uint16_t v) {
 
 // split16d: the 5 msbs in bits 6-10 (the rD field) and the other 11 bits in
 // bits 21-31, as in e_add2is and e_cmp16i.
+// Defines write Split 16 d for the e200 target.
 static void writeSplit16d(Ctx &ctx, uint8_t *loc, uint16_t v) {
   uint32_t insn = read32(ctx, loc) & ~0x03E007FFu;
   write32(ctx, loc, insn | (uint32_t(v >> 11) << 21) | (v & 0x7FF));
@@ -98,6 +100,7 @@ static void writeSplit16d(Ctx &ctx, uint8_t *loc, uint16_t v) {
 // split20: the 4 msbs in bits 17-20, the next 5 bits in bits 11-15 and the
 // other 11 bits in bits 21-31. Bits 0-5 are the e_li opcode 011100 and bit 16
 // is 0; only rD (bits 6-10) is kept.
+// Defines write Split 20 for the e200 target.
 static void writeSplit20(Ctx &ctx, uint8_t *loc, uint32_t v) {
   uint32_t insn = read32(ctx, loc) & 0x03E00000u;
   write32(ctx, loc,
@@ -111,6 +114,7 @@ static void writeSplit20(Ctx &ctx, uint8_t *loc, uint32_t v) {
 // .PPC.EMB.sdata2 and .PPC.EMB.sbss2 in the Power Architecture 32-bit ABI
 // Supplement 1.0 Embedded, 4.8), and r0, read as 0, reaches .PPC.EMB.sdata0
 // and .PPC.EMB.sbss0 (PowerPC EABI, "Special Sections").
+// Returns the small data register for the e200 code generator.
 static unsigned getSmallDataRegister(StringRef name) {
   return StringSwitch<unsigned>(name)
       .Cases({".sdata", ".sbss"}, 13)
@@ -121,7 +125,10 @@ static unsigned getSmallDataRegister(StringRef name) {
 
 // Return the first output section of the small data area that register reg
 // (13 or 2) addresses. Its base lies 32 KB into it.
-// Implements: SRS119
+// [Req: SRS119]
+
+// (13 or 2) addresses. Its base lies 32 KB into it.
+// [Req: SRS119]
 OutputSection *elf::getPPC32SmallDataSection(Ctx &ctx, unsigned reg) {
   for (OutputSection *osec : ctx.outputSections)
     if (getSmallDataRegister(osec->name) == reg)
@@ -378,6 +385,7 @@ void PPC::scanSectionImpl(InputSectionBase &sec, Relocs<RelTy> rels,
       rs.processR_PC(type, offset, addend, sym);
       continue;
 
+    // Negative and section-relative EMB forms (same ABI table).
     // VLE relocations (VLEPIM Rev. 1, Table 2-4, and R_PPC_VLE_ADDR20 from the
     // Power Architecture 32-bit ABI Supplement 1.0 Embedded, 4.13.5). There is
     // no VLE PLT or thunk, so branches resolve directly.
@@ -592,6 +600,7 @@ static void writeMid5(Ctx &ctx, uint8_t *loc, uint32_t field) {
 
 // mid10: PowerPC bits 11-20. Y is the high 5 bits; the scaled offset is the
 // low 5 bits (same document, 4.13.2 and R_PPC_EMB_SPE_*_SDA).
+// Defines write Mid 10 for the e200 target.
 static void writeMid10(Ctx &ctx, uint8_t *loc, unsigned reg, uint32_t field) {
   write32(ctx, loc,
           (read32(ctx, loc) & ~0x001FF800u) | ((reg & 0x1Fu) << 16) |
@@ -624,6 +633,7 @@ static unsigned speScaleShift(RelType type) {
   }
 }
 
+// Returns the fixed sda base for the e200 code generator.
 static uint64_t getFixedSdaBase(Ctx &ctx, unsigned reg) {
   if (reg == 0)
     return 0;
@@ -636,14 +646,17 @@ static uint64_t getFixedSdaBase(Ctx &ctx, unsigned reg) {
   return 0;
 }
 
+// Returns the sym output section for the e200 code generator.
 static const OutputSection *getSymOutputSection(const Symbol &sym) {
   if (auto *d = dyn_cast<Defined>(&sym); d && d->section)
     return d->section->getOutputSection();
   return nullptr;
 }
 
-// Implements: SRS116
-// Implements: SRS117
+// Records the e200 behavior covered by PPC.
+// [Req: SRS116]
+// [Req: SRS117]
+
 void PPC::relocate(uint8_t *loc, const Relocation &rel, uint64_t val) const {
   RelType newType;
   std::tie(newType, val) = fromDTPREL(rel.type, val);
@@ -731,6 +744,7 @@ void PPC::relocate(uint8_t *loc, const Relocation &rel, uint64_t val) const {
     write32(ctx, loc, (read32(ctx, loc) & ~mask) | (val & mask));
     break;
   }
+  // +-16 MB range says (VLE Programming Environments Manual, Table 2-2).
   // VLE branches: (S + A - P) >> 1 in a bdh8, bdh15 or bdh24 field. The
   // displacement is a halfword multiple and fits the field (VLEPIM Rev. 1,
   // 2.2.3). VLEPIM asks the upper 7 bits of a 24-bit displacement to be
@@ -1049,8 +1063,10 @@ namespace {
 class PPC32APUInfoSection final : public SyntheticSection {
 public:
   PPC32APUInfoSection(Ctx &ctx)
+      // Defines Synthetic Section for the e200 target.
       : SyntheticSection(ctx, ".PPC.EMB.apuinfo", SHT_NOTE, 0, 4) {}
 
+  // Returns the size for the e200 code generator.
   size_t getSize() const override { return 20 + 4 * apus.size(); }
   void writeTo(uint8_t *buf) override;
 
@@ -1062,7 +1078,11 @@ public:
 static constexpr char apuInfoName[] = "APUinfo";
 static constexpr uint32_t apuInfoType = 2;
 
-// Implements: SRS129
+// Records the e200 behavior covered by PPC.
+// [Req: SRS129]
+
+// Records the e200 behavior covered by PPC.
+// [Req: SRS129]
 void PPC32APUInfoSection::writeTo(uint8_t *buf) {
   write32(ctx, buf, sizeof(apuInfoName));
   write32(ctx, buf + 4, 4 * apus.size());
@@ -1079,6 +1099,7 @@ void PPC32APUInfoSection::writeTo(uint8_t *buf) {
 // keeping each identifier once with its highest revision, because a later
 // revision is assumed to be compatible with an earlier one (VLEPIM Rev. 1,
 // 2.2.1).
+// Defines merge PPC 32 APU Info Sections for the e200 target.
 void elf::mergePPC32APUInfoSections(Ctx &ctx) {
   auto isAPUInfo = [](const InputSectionBase *s) {
     return s->type == SHT_NOTE && s->name == ".PPC.EMB.apuinfo";
