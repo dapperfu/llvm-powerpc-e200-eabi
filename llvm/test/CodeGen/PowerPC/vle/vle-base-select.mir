@@ -410,4 +410,5 @@ body: |
   bb.2:
     BLR implicit $lr, implicit $rm
 ...
-# Verifies: SRS097
+# Records the e200 behavior covered by vle-base-select.
+# [Req: SRS097]
