@@ -35,4 +35,5 @@ define double @f64_add(double %a, double %b) nounwind {
   ret double %r
 }
 
-; Verifies: SRS056
+; Records the e200 behavior covered by req-legal-types.
+; [Req: SRS056]
