@@ -30,6 +30,7 @@ def Directive970 : Directive<"PPC::DIR_970">;
 def Directive32  : Directive<"PPC::DIR_32">;
 def Directive64  : Directive<"PPC::DIR_64">;
 def DirectiveA2  : Directive<"PPC::DIR_A2">;
+// Defines the Directive E 200 definition used by the e200 PowerPC target.
 def DirectiveE200   : Directive<"PPC::DIR_E200">;
 def DirectiveE500   : Directive<"PPC::DIR_E500">;
 def DirectiveE500mc : Directive<"PPC::DIR_E500mc">;
@@ -76,6 +77,7 @@ def FeatureCRBits    : SubtargetFeature<"crbits", "UseCRBits", "true",
 def FeatureFPU       : SubtargetFeature<"fpu","HasFPU","true",
                                         "Enable classic FPU instructions",
                                         [FeatureHardFloat]>;
+// Defines the altivec instruction.
 def FeatureAltivec   : SubtargetFeature<"altivec","HasAltivec", "true",
                                         "Enable Altivec instructions",
                                         [FeatureFPU]>;
@@ -114,6 +116,8 @@ def FeatureAltivec   : SubtargetFeature<"altivec","HasAltivec", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on the signal-processing instructions.
+// [Reference: e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf, p. 23, Section 1.1]
 def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
                                         "Enable SPE instructions",
                                         [FeatureHardFloat]>;
@@ -163,6 +167,9 @@ def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This header commit did not run it.
+// [Req: SRS239]
+// [Reference: e200_references/instructions/LSPAPURM.pdf, p. 3, Table 3]
 def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
                                   "Enable Lightweight Signal Processing (LSP) "
                                   "APU instructions">;
@@ -217,6 +224,7 @@ def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Core: e200z3 and e200z6 tables were opened. Other cores are not settled here.
 def FeatureSPFP : SubtargetFeature<"spfp", "HasSPFP", "true",
                     "Enable only single-precision SPE embedded floating point "
                     "(no efd* instructions)",
@@ -261,6 +269,7 @@ def FeatureSPFP : SubtargetFeature<"spfp", "HasSPFP", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on the embedded floating-point multiply-add forms.
 def FeatureEFPMulAdd : SubtargetFeature<"efp-madd", "HasEFPMulAdd", "true",
                          "Enable the embedded floating-point multiply-add "
                          "instructions",
@@ -299,6 +308,8 @@ def FeatureEFPMulAdd : SubtargetFeature<"efp-madd", "HasEFPMulAdd", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on the embedded floating-point instructions tabulated as EFPU.
+// [Req: SRS005]
 def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
                                         "Enable Embedded Floating-Point APU 2 instructions",
                                         [FeatureSPFP, FeatureEFPMulAdd]>;
@@ -343,6 +354,7 @@ def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on SPE version 2.1 instructions.
 def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
                                    "Enable SPE2 instructions",
                                    [FeatureSPE]>;
@@ -392,6 +404,7 @@ def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Core: the opened pages name the e200z4 family, the e200z446n3, and the e200z3.
 def FeatureGPR64File : SubtargetFeature<"gpr64", "HasGPR64File", "true",
                          "Thirty-two 64-bit general-purpose registers">;
 // This flag marks scalar-only embedded floating point and implies FeatureSPFP.
@@ -429,6 +442,7 @@ def FeatureGPR64File : SubtargetFeature<"gpr64", "HasGPR64File", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag marks scalar-only embedded floating point and implies FeatureSPFP.
 def FeatureOnlyScalarEFP : SubtargetFeature<"efp-scalar-only",
                              "HasOnlyScalarEFP", "true",
                              "Has only the scalar single-precision embedded "
@@ -466,6 +480,7 @@ def FeatureLFIWAX    : SubtargetFeature<"lfiwax","HasLFIWAX", "true",
 def FeatureFPRND     : SubtargetFeature<"fprnd", "HasFPRND", "true",
                                         "Enable the fri[mnpz] instructions",
                                         [FeatureFPU]>;
+// Defines the fpcvt instruction.
 def FeatureFPCVT     : SubtargetFeature<"fpcvt", "HasFPCVT", "true",
   "Enable fc[ft]* (unsigned and single-precision) and lfiwzx instructions",
                                         [FeatureFPU]>;
@@ -512,6 +527,7 @@ def FeatureLDBRX     : SubtargetFeature<"ldbrx","HasLDBRX", "true",
                                         "Enable the ldbrx instruction">;
 def FeatureCMPB      : SubtargetFeature<"cmpb", "HasCMPB", "true",
                                         "Enable the cmpb instruction">;
+// Defines the icbt instruction.
 def FeatureICBT      : SubtargetFeature<"icbt","HasICBT", "true",
                                         "Enable icbt instruction">;
 // This flag turns on Book E instructions and also turns on icbt.
@@ -549,6 +565,7 @@ def FeatureICBT      : SubtargetFeature<"icbt","HasICBT", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on Book E instructions and also turns on icbt.
 def FeatureBookE     : SubtargetFeature<"booke", "IsBookE", "true",
                                         "Enable Book E instructions",
                                         [FeatureICBT]>;
@@ -595,6 +612,7 @@ def FeatureBookE     : SubtargetFeature<"booke", "IsBookE", "true",
 def FeatureMSYNC     : SubtargetFeature<"msync", "HasOnlyMSYNC", "true",
                               "Has only the msync instruction instead of sync",
                               [FeatureBookE]>;
+// Defines the e500 instruction.
 def FeatureE500      : SubtargetFeature<"e500", "IsE500", "true",
                                         "Enable E500/E500mc instructions">;
 // This flag turns on the 16-bit and 32-bit variable-length encodings and implies Book E.
@@ -636,6 +654,8 @@ def FeatureE500      : SubtargetFeature<"e500", "IsE500", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on the 16-bit and 32-bit variable-length encodings and implies Book E.
+// [Req: SRS005]
 def FeatureVLE       : SubtargetFeature<"vle", "HasVLE", "true",
                          "Enable Variable-Length Encoding (VLE) instructions",
                          [FeatureBookE]>;
@@ -674,6 +694,8 @@ def FeatureVLE       : SubtargetFeature<"vle", "HasVLE", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on the volatile context save and restore instructions.
+// [Req: SRS023]
 def FeatureVolatileContext : SubtargetFeature<"volatile-context",
                                "HasVolatileContext", "true",
                                "Enable the VLE volatile context save and "
@@ -712,6 +734,9 @@ def FeatureVolatileContext : SubtargetFeature<"volatile-context",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on the debug notify halt instructions.
+// [Req: SRS023]
+// [Reference: e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf, p. 100, section 3.11.1]
 def FeatureDNH       : SubtargetFeature<"dnh", "HasDNH", "true",
                          "Enable the Debug Notify Halt instructions">;
 // This flag turns on the 32-bit VLE system call e_sc and implies FeatureVLE.
@@ -754,6 +779,8 @@ def FeatureDNH       : SubtargetFeature<"dnh", "HasDNH", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on the 32-bit VLE system call e_sc and implies FeatureVLE.
+// [Req: SRS005]
 def FeatureVLESC     : SubtargetFeature<"vle-esc", "HasVLESC", "true",
                          "Enable the 32-bit VLE system call e_sc",
                          [FeatureVLE]>;
@@ -790,6 +817,9 @@ def FeatureVLESC     : SubtargetFeature<"vle-esc", "HasVLESC", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on mpure, mpuwe, and mpusync.
+// [Req: SRS005]
+// [Reference: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf, p. 6, Table 5]
 def FeatureMPU       : SubtargetFeature<"mpu", "HasMPU", "true",
                          "Enable the e200 core MPU instructions mpure, mpuwe "
                          "and mpusync",
@@ -827,6 +857,8 @@ def FeatureMPU       : SubtargetFeature<"mpu", "HasMPU", "true",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on decorated loads and stores and implies Book E.
+// [Req: SRS005]
 def FeatureDecoratedStorage : SubtargetFeature<"decorated-storage",
                          "HasDecoratedStorage", "true",
                          "Enable the decorated storage instructions",
@@ -865,6 +897,8 @@ def FeatureDecoratedStorage : SubtargetFeature<"decorated-storage",
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Feature traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// This flag turns on the cache-bypass decorated loads and stores.
+// [Req: SRS005]
 def FeatureDecoratedCacheBypass : SubtargetFeature<"decorated-cache-bypass",
                          "HasDecoratedCacheBypass", "true",
                          "Enable the cache-bypass decorated loads and stores",
@@ -890,6 +924,7 @@ def FeatureP8Crypto : SubtargetFeature<"crypto", "HasP8Crypto", "true",
 def FeatureP8Vector  : SubtargetFeature<"power8-vector", "HasP8Vector", "true",
                                         "Enable POWER8 vector instructions",
                                         [FeatureVSX, FeatureP8Altivec]>;
+// Defines the HasDirectMove instruction.
 def FeatureDirectMove :
   SubtargetFeature<"direct-move", "HasDirectMove", "true",
                    "Enable Power8 direct move instructions",
@@ -946,6 +981,7 @@ def FeatureInvariantFunctionDescriptors :
                    [], InlineInverse>;
 def FeatureLongCall : SubtargetFeature<"longcall", "UseLongCalls", "true",
                                        "Always use indirect calls">;
+// Defines the htm instruction.
 def FeatureHTM : SubtargetFeature<"htm", "HasHTM", "true",
                                   "Enable Hardware Transactional Memory instructions">;
 // This flag tells the compiler to implement mftb with mfspr.
@@ -1193,12 +1229,19 @@ def HasSYNC   : Predicate<"!Subtarget->hasOnlyMSYNC()">;
 def IsPPC4xx  : Predicate<"Subtarget->isPPC4xx()">;
 def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
+// Defines the spe instruction.
 def HasSPE  : Predicate<"Subtarget->hasSPE()">,
               AssemblerPredicate<(all_of FeatureSPE), "spe">;
-// Implements: SRS239
+// Records the e200 behavior covered by PPCFeatures.
+// [Req: SRS239]
+
+// Records the e200 behavior covered by PPCFeatures.
 def HasLSP  : Predicate<"Subtarget->hasLSP()">,
               AssemblerPredicate<(all_of FeatureLSP), "lsp">;
-// Implements: SRS240
+// Records the e200 behavior covered by PPCFeatures.
+// [Req: SRS240]
+
+// Records the e200 behavior covered by PPCFeatures.
 def HasSPEOrLSP : Predicate<"Subtarget->hasSPE() || Subtarget->hasLSP()">,
                   AssemblerPredicate<(any_of FeatureSPE, FeatureLSP)>;
 // SPE.Embedded Float Scalar Double (efd*), which single-precision units lack.
@@ -1206,40 +1249,58 @@ def HasSPEFloatDouble : Predicate<"!Subtarget->hasSPFP()">,
                         AssemblerPredicate<(all_of (none_of FeatureSPFP))>;
 // brinc and the SPE vector instructions, including the vector floating-point
 // ones, which cores with only scalar embedded floating point lack.
+// Defines the Has SPE Vector definition used by the e200 PowerPC target.
 def HasSPEVector : Predicate<"!Subtarget->hasOnlyScalarEFP()">,
                    AssemblerPredicate<(all_of (none_of FeatureOnlyScalarEFP))>;
+// Defines the Has EFP Mul Add definition used by the e200 PowerPC target.
 def HasEFPMulAdd : Predicate<"Subtarget->hasEFPMulAdd()">,
                    AssemblerPredicate<(all_of FeatureEFPMulAdd), "efp-madd">;
+// Defines the efpu2 instruction.
 def HasEFPU2 : Predicate<"Subtarget->hasEFPU2()">,
                AssemblerPredicate<(all_of FeatureEFPU2), "efpu2">;
+// Defines the spe2 instruction.
 def HasSPE2 : Predicate<"Subtarget->hasSPE2()">,
               AssemblerPredicate<(all_of FeatureSPE2), "spe2">;
 // CR bits are allocatable (i1 in CRBITRC); PPCTargetMachine turns them on
 // from -O2.
+// Defines the Use CR Bits definition used by the e200 PowerPC target.
 def UseCRBits : Predicate<"Subtarget->useCRBits()">;
+// Defines the No CR Bits definition used by the e200 PowerPC target.
 def NoCRBits : Predicate<"!Subtarget->useCRBits()">;
-// Implements: SRS002
+// Records the e200 behavior covered by PPCFeatures.
+// [Req: SRS002]
+
+// Records the e200 behavior covered by PPCFeatures.
 def HasVLE  : Predicate<"Subtarget->hasVLE()">,
               AssemblerPredicate<(all_of FeatureVLE), "vle">;
+// Defines the Not VLE definition used by the e200 PowerPC target.
 def NotVLE  : Predicate<"!Subtarget->hasVLE()">;
+// Defines the Has Volatile Context definition used by the e200 PowerPC target.
 def HasVolatileContext : Predicate<"Subtarget->hasVolatileContext()">,
     AssemblerPredicate<(all_of FeatureVolatileContext), "volatile-context">;
+// Defines the dnh instruction.
 def HasDNH  : Predicate<"Subtarget->hasDNH()">,
               AssemblerPredicate<(all_of FeatureDNH), "dnh">;
+// Defines the Has VLESC definition used by the e200 PowerPC target.
 def HasVLESC : Predicate<"Subtarget->hasVLESC()">,
                AssemblerPredicate<(all_of FeatureVLESC), "vle-esc">;
+// Defines the mpu instruction.
 def HasMPU  : Predicate<"Subtarget->hasMPU()">,
               AssemblerPredicate<(all_of FeatureMPU), "mpu">;
+// Defines the Has Decorated Storage definition used by the e200 PowerPC target.
 def HasDecoratedStorage : Predicate<"Subtarget->hasDecoratedStorage()">,
     AssemblerPredicate<(all_of FeatureDecoratedStorage), "decorated-storage">;
+// Defines the Has Decorated Cache Bypass definition used by the e200 PowerPC target.
 def HasDecoratedCacheBypass : Predicate<"Subtarget->hasDecoratedCacheBypass()">,
     AssemblerPredicate<(all_of FeatureDecoratedCacheBypass),
                        "decorated-cache-bypass">;
 // Book E and Power ISA 3.0 define different wait instructions: extended opcode
 // 62 with WC and WH in the EREF (Wait category) and the e200 reference manuals,
 // and extended opcode 30 with L in Power ISA 3.0.
+// Defines the booke instruction.
 def HasBookEWait : Predicate<"Subtarget->isBookE()">,
                    AssemblerPredicate<(all_of FeatureBookE), "booke">;
+// Defines the Not Book E Wait definition used by the e200 PowerPC target.
 def NotBookEWait : Predicate<"!Subtarget->isBookE()">,
                    AssemblerPredicate<(all_of (none_of FeatureBookE))>;
 def HasICBT : Predicate<"Subtarget->hasICBT()">;
