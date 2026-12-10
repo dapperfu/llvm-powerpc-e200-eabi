@@ -59,5 +59,6 @@
 // ELF: #define __INT_FAST8_TYPE__ signed char
 // ELF: #define __SIZE_TYPE__ long unsigned int
 // ELF: #define __WCHAR_TYPE__ int
-// Verifies: SRS103
-// Verifies: IRS028
+// Records the e200 behavior covered by ppc-eabi-types.
+// [Req: SRS103]
+// [Req: IRS028]
