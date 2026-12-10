@@ -46,6 +46,7 @@ PARENTS = {
 NEEDS_PARENT = ("SRS", "IRS", "SDD", "IDD", "STD")
 
 
+# Parses  for the e200 target.
 def parse(path):
     """Return (title, [requirement dict]) for one .sdoc file."""
     with open(path, encoding="utf-8") as handle:
@@ -68,10 +69,12 @@ def parse(path):
     return (title.group(1) if title else ""), reqs
 
 
+# Defines series for the e200 target.
 def series(uid):
     return re.sub(r"\d+$", "", uid)
 
 
+# Defines main for the e200 target.
 def main(argv):
     tree = "--tree" in argv
     args = [arg for arg in argv[1:] if arg != "--tree"]
