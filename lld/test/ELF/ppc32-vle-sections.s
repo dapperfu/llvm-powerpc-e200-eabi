@@ -71,6 +71,7 @@ SECTIONS {
   .text : { *(.text) } :text
   .booke : { *(.booke) } :text
 }
-# Verifies: SRS120
-# Verifies: IRS021
-# Verifies: SRS121
+# Records the e200 behavior covered by ppc32-vle-sections.
+# [Req: SRS120]
+# [Req: IRS021]
+# [Req: SRS121]
