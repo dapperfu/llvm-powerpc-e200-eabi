@@ -49,4 +49,5 @@ e_crand 32, 0, 0
 e_li 3, x
 # CHECK: [[#@LINE+1]]:9: error: invalid operand for instruction
 e_li 3, 524288
-# Verifies: SRS033
+# Records the e200 behavior covered by vle-32-d-sci8-m-x-invalid.
+# [Req: SRS033]
