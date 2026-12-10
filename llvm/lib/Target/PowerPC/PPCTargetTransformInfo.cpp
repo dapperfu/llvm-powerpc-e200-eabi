@@ -402,7 +402,11 @@ bool PPCTTIImpl::useColdCCForColdCall(Function &F) const {
 // call (LowerSETCC), and efssqrt returns -0.0 rather than a NaN for a negative
 // operand (e200z4 RM efssqrt), so keep the call. llvm.sqrt still selects
 // efssqrt.
-// Implements: SRS081
+// Records the e200 behavior covered by PPCTargetTransformInfo.
+// [Req: SRS081]
+
+// Defines have Fast Sqrt for the e200 target.
+// [Req: SRS081]
 bool PPCTTIImpl::haveFastSqrt(Type *Ty) const {
   if (ST->hasSPE())
     return false;
@@ -483,7 +487,9 @@ PPCTTIImpl::getRegisterBitWidth(TargetTransformInfo::RegisterKind K) const {
   llvm_unreachable("Unsupported register kind");
 }
 
-// Implements: SRS011
+// Records the e200 behavior covered by PPCTargetTransformInfo.
+// [Req: SRS011]
+
 unsigned PPCTTIImpl::getCacheLineSize() const {
   // Starting with P7 we have a cache line size of 128.
   unsigned Directive = ST->getCPUDirective();
@@ -493,6 +499,7 @@ unsigned PPCTTIImpl::getCacheLineSize() const {
       Directive == PPC::DIR_PWR11 || Directive == PPC::DIR_PWR_FUTURE)
     return 128;
 
+  // 15.7.5, L1CFG0[DCBSIZE] and L1CFG1[ICBSIZE]; e200z4 RM, L1CFG0).
   // The e200 caches have 32-byte lines (MPC5744P RM, Rev. 6, 15.7.4 and
   // 15.7.5, L1CFG0[DCBSIZE] and L1CFG1[ICBSIZE]; e200z4 RM, L1CFG0).
   // L1CFG0[DCBSIZE] prints a 32-byte data-cache block, and
@@ -547,7 +554,9 @@ unsigned PPCTTIImpl::getPrefetchDistance() const {
   return 300;
 }
 
-// Implements: SRS011
+// Records the e200 behavior covered by PPCTargetTransformInfo.
+// [Req: SRS011]
+
 unsigned PPCTTIImpl::getMaxInterleaveFactor(ElementCount VF,
                                             bool HasUnorderedReductions) const {
   unsigned Directive = ST->getCPUDirective();
@@ -565,6 +574,7 @@ unsigned PPCTTIImpl::getMaxInterleaveFactor(ElementCount VF,
   if (Directive == PPC::DIR_E500mc || Directive == PPC::DIR_E5500)
     return 1;
 
+  // Restrictions: The return value stays 1.
   // The e200 cores have one load/store unit and one multiplier (MPC5744P RM,
   // Rev. 6, Table 15-2), so a second copy of a loop body has no unit to run
   // on.
