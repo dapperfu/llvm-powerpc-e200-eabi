@@ -19,4 +19,5 @@ define double @fadd(double %a, double %b, i32 %x, i32 %y, ptr %p) {
   store volatile i32 %i, ptr %p
   ret double %s
 }
-; Verifies: SRS154
+; Records the e200 behavior covered by not-in-vle.
+; [Req: SRS154]
