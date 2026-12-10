@@ -39,6 +39,7 @@ define float @pressure(float %a, float %b, double %c) nounwind {
   ret float %y
 }
 
-; Verifies: SRS012
-; Verifies: SRS013
-; Verifies: SRS015
+; Records the e200 behavior covered by req-register-classes.
+; [Req: SRS012]
+; [Req: SRS013]
+; [Req: SRS015]
