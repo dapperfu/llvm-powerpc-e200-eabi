@@ -102,6 +102,7 @@ template <unsigned Width>
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Field-encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Decodes vle branch target for the e200 target.
 static DecodeStatus decodeVLEBranchTarget(MCInst &Inst, unsigned Imm,
                                           uint64_t /*Address*/,
                                           const MCDisassembler * /*Decoder*/) {
@@ -251,6 +252,7 @@ static DecodeStatus DecodeGPRCRegisterClass(MCInst &Inst, uint64_t RegNo,
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // The RX, RY and RZ fields of the 16-bit VLE formats encode GPR0-GPR7 as 0-7
 // and GPR24-GPR31 as 8-15 (VLEPEM Table A-1).
+// Defines Decode VLEGPRC Register Class for the e200 target.
 static DecodeStatus DecodeVLEGPRCRegisterClass(MCInst &Inst, uint64_t RegNo,
                                                uint64_t Address,
                                                const MCDisassembler *Decoder) {
@@ -491,6 +493,7 @@ static DecodeStatus decodeDispSPE2Operand(MCInst &Inst, uint64_t Imm,
 // The SPE2 update forms: the displacement field holds the offset scaled
 // down by 1 << Shift, and 0 is illegal (SPE2PIM 3.2.2).
 template <unsigned Shift>
+// Decodes disp spenz operand for the e200 target.
 static DecodeStatus decodeDispSPENZOperand(MCInst &Inst, uint64_t Imm,
                                            int64_t Address,
                                            const MCDisassembler *Decoder) {
@@ -503,6 +506,7 @@ static DecodeStatus decodeDispSPENZOperand(MCInst &Inst, uint64_t Imm,
 
 // An unsigned immediate that must not be 0 (SPE2 evxtrd, SPE2PIM p. 3-957).
 template <unsigned N>
+// An unsigned immediate that must not be 0 (SPE2 evxtrd, SPE2PIM p. 3-957).
 static DecodeStatus decodeUImmNZOperand(MCInst &Inst, uint64_t Imm,
                                         int64_t Address,
                                         const MCDisassembler *Decoder) {
@@ -538,6 +542,7 @@ static DecodeStatus decodeUImmNZOperand(MCInst &Inst, uint64_t Imm,
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Field-encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Decodes vlesci 8 operand for the e200 target.
 static DecodeStatus decodeVLESCI8Operand(MCInst &Inst, uint64_t Imm,
                                          int64_t Address,
                                          const MCDisassembler *Decoder) {
@@ -580,6 +585,7 @@ static DecodeStatus decodeVLESCI8Operand(MCInst &Inst, uint64_t Imm,
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // OIM5 holds an immediate in the range 1-32 encoded as 0-31 (VLEPEM
 // Table 3-2).
+// Decodes vleo imm 5 operand for the e200 target.
 static DecodeStatus decodeVLEOImm5Operand(MCInst &Inst, uint64_t Imm,
                                           int64_t Address,
                                           const MCDisassembler *Decoder) {
@@ -622,6 +628,7 @@ template <unsigned Shift>
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Field-encoding traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Decodes vle disp sd 4 operand for the e200 target.
 static DecodeStatus decodeVLEDispSD4Operand(MCInst &Inst, uint64_t Imm,
                                             int64_t Address,
                                             const MCDisassembler *Decoder) {
@@ -644,10 +651,12 @@ static DecodeStatus decodeCRBitMOperand(MCInst &Inst, uint64_t Imm,
 
 #include "PPCGenDisassemblerTables.inc"
 
-// Implements: SRS049
-// Implements: SRS050
-// Implements: SRS051
-// Implements: SRS052
+// Records the e200 behavior covered by PPCDisassembler.
+// [Req: SRS049]
+// [Req: SRS050]
+// [Req: SRS051]
+// [Req: SRS052]
+
 DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
                                              ArrayRef<uint8_t> Bytes,
                                              uint64_t Address,
@@ -675,6 +684,7 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
     }
   }
 
+  // Adds the e200 behavior in PPCDisassembler::getInstruction.
   // VLE instructions are 2 or 4 bytes long, big-endian, and halfword aligned
   // (VLEPEM 1.1, A.1).
   if (STI.hasFeature(PPC::FeatureVLE)) {
@@ -701,6 +711,7 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
   // Read the instruction in the proper endianness.
   uint64_t Inst = ReadFunc(Bytes.data());
 
+  // LSP/SPE primary opcode 4 may be outside that shared set (Implements: SRS239).
   if (STI.hasFeature(PPC::FeatureVLE)) {
     DecodeStatus Result =
         decodeInstruction(DecoderTableVLE32, MI, Inst, Address, this, STI);
@@ -715,7 +726,11 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
       return MCDisassembler::Fail;
   }
 
-  // Implements: SRS239
+  // Records the e200 behavior covered by PPCDisassembler.
+  // [Req: SRS239]
+
+  // Adds the e200 behavior in PPCDisassembler::getInstruction.
+  // [Req: SRS239]
   if (STI.hasFeature(PPC::FeatureLSP)) {
     DecodeStatus result =
         decodeInstruction(DecoderTableLSP32, MI, Inst, Address, this, STI);
@@ -728,6 +743,7 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
         decodeInstruction(DecoderTableSPE32, MI, Inst, Address, this, STI);
     if (result != MCDisassembler::Fail)
       return result;
+    // Adds the e200 behavior in PPCDisassembler::getInstruction.
     // The rest of primary opcode 4 is Vector (AltiVec) and Legacy Integer
     // Multiply-Accumulate, which share the opcode with SPE and so are not on
     // a core that has it (Power ISA 2.07B, Figure 1 "Category Listing", note
