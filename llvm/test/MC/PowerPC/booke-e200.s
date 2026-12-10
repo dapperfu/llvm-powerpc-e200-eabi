@@ -52,4 +52,5 @@ subo 3, 4, 5
 subo. 3, 4, 5
 subco 3, 4, 5
 subco. 3, 4, 5
-# Verifies: SRS024
+# Records the e200 behavior covered by booke-e200.
+# [Req: SRS024]
