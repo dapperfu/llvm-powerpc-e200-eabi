@@ -97,4 +97,5 @@ evfscfh %r3, %r5
 # ERR: :[[@LINE+2]]:{{[0-9]+}}: error: instruction use requires an option to be enabled
 # Z4ERR: :[[@LINE+1]]:{{[0-9]+}}: error: instruction use requires an option to be enabled
 efdadd %r3, %r4, %r5
-# Verifies: SRS022
+# Records the e200 behavior covered by e200z4251n3-efp.
+# [Req: SRS022]
