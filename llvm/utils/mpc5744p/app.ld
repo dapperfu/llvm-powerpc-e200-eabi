@@ -1,3 +1,5 @@
+/* Describes the e200 memory image produced by this linker script.
+ */
 /* The opening comment says the MPC5744P lockstep
  * application core is an e200z4251n3. Section 14.1 says
  * Main Core_0 uses that core and Checker Core_0s runs in
