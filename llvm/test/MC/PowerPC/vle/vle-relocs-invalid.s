@@ -14,4 +14,5 @@ e_add2i. 3, y@sda21
 ## Table 2-5), which has no @sda21@l form.
 # CHECK: [[#@LINE+1]]:10: error: unsupported relocation type
 e_lwz 3, y@sda21@l(0)
-# Verifies: SRS045
+# Records the e200 behavior covered by vle-relocs-invalid.
+# [Req: SRS045]
