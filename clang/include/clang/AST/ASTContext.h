@@ -1009,7 +1009,8 @@ public:
                                       unsigned Signed) const;
 
   /// The type of int_fastN_t (Signed) or uint_fastN_t for DestWidth.
-  // Implements: SRS103
+  // [Req: SRS103]
+
   QualType getFastIntTypeForBitwidth(unsigned DestWidth, unsigned Signed) const;
 
   /// getRealTypeForBitwidth -
