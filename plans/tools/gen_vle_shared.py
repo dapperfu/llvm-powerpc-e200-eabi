@@ -15,9 +15,11 @@ mnemonics that no other row names are added at the end.
 """
 import sys
 
+# Defines bits for the e200 target.
 def bits(a, b):
     return sum(1 << (31 - i) for i in range(a, b + 1))
 
+# Defines mask for the e200 target.
 def mask(form, op, mnem):
     m = bits(0, 5)
     # Bit 31 is Rc where the mnemonic has "[.]"; otherwise it is fixed.
@@ -68,6 +70,7 @@ for line in open(sys.argv[1]):
 EXTRA = [('X', 0x7C000068, 'lbarx'), ('X', 0x7C0000E8, 'lharx'),
          ('X', 0x7C00056D, 'stbcx.'), ('X', 0x7C0005AD, 'sthcx.')]
 
+# Emits  for the e200 target.
 def emit(rows):
     for form, opc, m, mnem in rows:
         assert opc & ~m == 0, (form, hex(opc), mnem)
