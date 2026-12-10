@@ -66,4 +66,5 @@ define i8 @cmpxchg8(ptr %p, i8 %old, i8 %new) {
   %r = extractvalue { i8, i1 } %pair, 0
   ret i8 %r
 }
-; Verifies: SRS004
+; Records the e200 behavior covered by e200-cpus.
+; [Req: SRS004]
