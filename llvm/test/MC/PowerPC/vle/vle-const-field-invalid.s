@@ -31,4 +31,5 @@ mtspr later, 3
 ## A symbol defined earlier is.
 .set SPRG0, 272
 mtspr SPRG0, 3
-# Verifies: SRS033
+# Records the e200 behavior covered by vle-const-field-invalid.
+# [Req: SRS033]
