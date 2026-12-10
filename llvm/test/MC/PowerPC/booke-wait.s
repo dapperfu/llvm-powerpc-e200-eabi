@@ -24,4 +24,5 @@ wait 1, 1
 .endif
 
 # ISA30: wait # encoding: [0x7c,0x00,0x00,0x3c]
-# Verifies: SRS024
+# Records the e200 behavior covered by booke-wait.
+# [Req: SRS024]
