@@ -83,5 +83,6 @@
 
 # CHECK: se_stw 31, 4(0)
 0xd1 0xf0
-# Verifies: SRS049
-# Verifies: SRS050
+# Records the e200 behavior covered by vle-16-imm-sd4.
+# [Req: SRS049]
+# [Req: SRS050]
