@@ -141,8 +141,9 @@ static Defined *addOptionalRegular(Ctx &ctx, StringRef name, SectionBase *sec,
 
 // The linker is expected to define some symbols depending on
 // the linking result. This function defines such symbols.
-// Implements: SRS119
-// Implements: IRS026
+// [Req: SRS119]
+// [Req: IRS026]
+
 void elf::addReservedSymbols(Ctx &ctx) {
   if (ctx.arg.emachine == EM_MIPS) {
     auto addAbsolute = [&](StringRef name) {
@@ -171,6 +172,7 @@ void elf::addReservedSymbols(Ctx &ctx) {
     if (ctx.symtab->find("__gnu_local_gp"))
       ctx.sym.mipsLocalGp = addAbsolute("__gnu_local_gp");
   } else if (ctx.arg.emachine == EM_PPC) {
+    // Adds the e200 behavior in elf::addReservedSymbols.
     // The small data area bases, defined in finalizeSections from the small
     // data sections, or 0 without them. glibc *crt1.o refers to _SDA_BASE_.
     ctx.sym.ppc32SdaBase =
@@ -313,10 +315,11 @@ template <class ELFT> void Writer<ELFT>::run() {
   finalizeSections();
   checkExecuteOnly();
   checkExecuteOnlyReport();
+  // Adds the e200 behavior in run.
   checkPPCVLE();
   // This writer does not reject a link of an e200z4204n3 object with an
   // e200z210n3 object. Each link is a standard PowerPC ELF link.
-  // Implements: SRS223
+  // [Req: SRS223]
 
   // If --compressed-debug-sections is specified, compress .debug_* sections.
   // Do it right now because it changes the size of output sections.
@@ -785,6 +788,7 @@ unsigned elf::getSectionRank(Ctx &ctx, OutputSection &osec) {
       rank |= 1;
   }
 
+  // Adds the e200 behavior in elf::getSectionRank.
   if (ctx.arg.emachine == EM_PPC) {
     // .sdata and .sbss are addressed from one base, _SDA_BASE_, so keep them
     // next to each other, as GNU ld does.
@@ -919,6 +923,7 @@ template <class ELFT> void Writer<ELFT>::setReservedSymbolSections() {
       ctx.sym.end2->section = last->lastSec;
   }
 
+  // Adds the e200 behavior in setReservedSymbolSections.
   // The 32-bit PowerPC small data area bases lie 32 KB into their areas, so
   // 64 KB of small data is in reach of a signed 16-bit offset (PowerPC EABI,
   // "Special Sections"; Power Architecture 32-bit ABI Supplement 1.0
@@ -2141,13 +2146,18 @@ template <class ELFT> void Writer<ELFT>::finalizeSections() {
     }
     if (ctx.arg.emachine == EM_RISCV)
       addPhdrForSection(SHT_RISCV_ATTRIBUTES, PT_RISCV_ATTRIBUTES, PF_R);
+    // Adds the e200 behavior in finalizeSections.
     // A segment that holds VLE code is marked PF_PPC_VLE (VLE Programming
     // Interface Manual, Rev. 1, 2.2.2), also where PHDRS gives FLAGS or -N
     // makes one segment.
     if (ctx.arg.emachine == EM_PPC)
       for (OutputSection *osec : ctx.outputSections)
         if (osec->ptLoad && (osec->flags & SHF_PPC_VLE))
-          // Implements: SRS120
+          // Records the e200 behavior covered by Writer.
+          // [Req: SRS120]
+
+          // Adds the e200 behavior in finalizeSections.
+          // [Req: SRS120]
           osec->ptLoad->p_flags |= PF_PPC_VLE;
     ctx.out.programHeaders->size = sizeof(Elf_Phdr) * ctx.phdrs.size();
 
@@ -2321,7 +2331,10 @@ template <class ELFT> void Writer<ELFT>::checkExecuteOnlyReport() {
 // PF_PPC_VLE must not hold Book E code (VLE Programming Interface Manual,
 // Rev. 1, 2.2.2). Empty sections, such as the .text of a file without code,
 // hold no instructions of either kind.
-// Implements: SRS121
+// [Req: SRS121]
+
+// Defines check PPCVLE for the e200 target.
+// [Req: SRS121]
 template <class ELFT> void Writer<ELFT>::checkPPCVLE() {
   if (ctx.arg.emachine != EM_PPC)
     return;
@@ -3053,6 +3066,7 @@ static void fillTrap(std::array<uint8_t, 4> trapInstr, uint8_t *i,
 // boundary. Even though it is not required by any standard, it is in general
 // a good thing to do for security reasons.
 template <class ELFT> void Writer<ELFT>::writeTrapInstr() {
+  // Adds the e200 behavior in writeTrapInstr.
   // PF_PPC_VLE segments get se_illegal (0x0000), as OutputSection::getFiller
   // gives VLE sections: the gaps can start at a halfword.
   auto trapInstr = [&](const PhdrEntry &p) -> std::array<uint8_t, 4> {
@@ -3068,6 +3082,7 @@ template <class ELFT> void Writer<ELFT>::writeTrapInstr() {
     if (!p || !(p->p_flags & PF_X))
       continue;
     if (prev && prev->ptLoad == p)
+      // Adds the e200 behavior in writeTrapInstr.
       fillTrap(trapInstr(*p),
                ctx.bufferStart + alignDown(prev->offset + prev->size, 4),
                ctx.bufferStart + sec->offset);
@@ -3078,6 +3093,7 @@ template <class ELFT> void Writer<ELFT>::writeTrapInstr() {
   for (std::unique_ptr<PhdrEntry> &p : ctx.phdrs)
     if (p->p_type == PT_LOAD && (p->p_flags & PF_X))
       fillTrap(
+          // Adds the e200 behavior in writeTrapInstr.
           trapInstr(*p),
           ctx.bufferStart + alignDown(p->firstSec->offset + p->p_filesz, 4),
           ctx.bufferStart + alignToPowerOf2(p->firstSec->offset + p->p_filesz,
