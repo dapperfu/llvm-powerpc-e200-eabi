@@ -43,4 +43,5 @@ ProgramHeaders:
     FirstSec: .text_vle
     LastSec:  .text_vle
     VAddr:    0x1000
-# Verifies: SRS143
+# Records the e200 behavior covered by ppc-vle-flags.
+# [Req: SRS143]
