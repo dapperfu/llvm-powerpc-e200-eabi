@@ -523,7 +523,10 @@ PPCFrameLowering::findScratchRegister(MachineBasicBlock *MBB,
 /// indexed form with the size in a register. stwu and stdu take a 16-bit
 /// displacement; VLE's e_stwu takes an 8-bit one (VLE Programming
 /// Environments Manual, Rev. 0, D8 form).
-// Implements: SRS093
+// [Req: SRS093]
+
+// Reports whether is Large Frame Update holds for the e200 target.
+// [Req: SRS093]
 static bool isLargeFrameUpdate(const PPCSubtarget &Subtarget,
                                int64_t NegFrameSize) {
   if (Subtarget.hasVLE())
@@ -545,6 +548,7 @@ PPCFrameLowering::twoUniqueScratchRegsRequired(MachineBasicBlock *MBB) const {
   bool HasBP = RegInfo->hasBasePointer(MF);
   unsigned FrameSize = determineFrameLayout(MF);
   int NegFrameSize = -FrameSize;
+  // Adds the e200 behavior in PPCFrameLowering::twoUniqueScratchRegsRequired.
   bool IsLargeFrame = isLargeFrameUpdate(Subtarget, NegFrameSize);
   MachineFrameInfo &MFI = MF.getFrameInfo();
   Align MaxAlign = MFI.getMaxAlign();
@@ -733,6 +737,7 @@ void PPCFrameLowering::emitPrologue(MachineFunction &MF,
 
   // Frames of 32KB & larger require special handling because they cannot be
   // indexed into with a simple STDU/STWU/STD/STW immediate offset operand.
+  // In VLE code, so do frames of 128 bytes and larger.
   // In VLE code, so do frames of 128 bytes and larger.
   bool isLargeFrame = isLargeFrameUpdate(Subtarget, NegFrameSize);
 
@@ -1243,7 +1248,9 @@ void PPCFrameLowering::emitPrologue(MachineFunction &MF,
   }
 }
 
-// Implements: SRS090
+// Records the e200 behavior covered by PPCFrameLowering.
+// [Req: SRS090]
+
 void PPCFrameLowering::inlineStackProbe(MachineFunction &MF,
                                         MachineBasicBlock &PrologMBB) const {
   bool isPPC64 = Subtarget.isPPC64();
@@ -1297,6 +1304,7 @@ void PPCFrameLowering::inlineStackProbe(MachineFunction &MF,
         .addCFIIndex(CFIIndex);
   };
   // Subroutine to determine if we can use the Imm as part of d-form.
+  // Adds the e200 behavior in PPCFrameLowering::inlineStackProbe.
   auto CanUseDForm = [&](int64_t Imm) {
     return !isLargeFrameUpdate(Subtarget, Imm) && Imm % 4 == 0;
   };
@@ -1377,6 +1385,7 @@ void PPCFrameLowering::inlineStackProbe(MachineFunction &MF,
     // FIXME: We only support NegProbeSize materializable by DForm currently.
     // When HasBP && HasRedzone, we can use xform if we have an additional idle
     // register.
+    // Adds the e200 behavior in PPCFrameLowering::inlineStackProbe.
     // In VLE code the D form is e_stwu with an 8-bit displacement, so probe
     // at most every 128 bytes there.
     NegProbeSize =
