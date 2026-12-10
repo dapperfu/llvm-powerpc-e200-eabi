@@ -47,17 +47,21 @@ class PPCVLEConversion : public MachineFunctionPass {
 public:
   static char ID;
 
+  // Defines PPCVLE Conversion for the e200 target.
   PPCVLEConversion() : MachineFunctionPass(ID) {}
 
   bool runOnMachineFunction(MachineFunction &MF) override;
 
+  // Returns the pass name for the e200 code generator.
   StringRef getPassName() const override { return "PowerPC VLE Conversion"; }
 
+  // Returns the analysis usage for the e200 code generator.
   void getAnalysisUsage(AnalysisUsage &AU) const override {
     AU.setPreservesCFG();
     MachineFunctionPass::getAnalysisUsage(AU);
   }
 
+  // Returns the required properties for the e200 code generator.
   MachineFunctionProperties getRequiredProperties() const override {
     return MachineFunctionProperties().setNoVRegs();
   }
@@ -72,10 +76,12 @@ private:
   bool convertCompareImm(MachineInstr &MI, unsigned SCI8Opc, unsigned CR0Opc,
                          bool Signed);
 
+  // Defines build Before for the e200 target.
   MachineInstrBuilder buildBefore(MachineInstr &MI, unsigned Opc) {
     return BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), TII->get(Opc))
         .setMIFlags(MI.getFlags());
   }
+  // Defines build Copy for the e200 target.
   void buildCopy(MachineInstr &MI, Register Dst, Register Src) {
     buildBefore(MI, PPC::OR)
         .addReg(Dst, RegState::Define)
@@ -173,6 +179,7 @@ INITIALIZE_PASS(PPCVLEConversion, DEBUG_TYPE, "PowerPC VLE Conversion", false,
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Configuration management of an LLVM implementation detail.
 ///   Review: Independent review not performed.
+// Defines create PPCVLE Conversion Pass for the e200 target.
 FunctionPass *llvm::createPPCVLEConversionPass() {
   return new PPCVLEConversion();
 }
@@ -256,6 +263,7 @@ FunctionPass *llvm::createPPCVLEConversionPass() {
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Architectural specification traceability; instruction selection.
 ///   Review: Independent review not performed.
+// Returns the vle opcode same operands for the e200 code generator.
 static unsigned getVLEOpcodeSameOperands(unsigned Opc) {
   switch (Opc) {
   default:
@@ -384,6 +392,7 @@ static unsigned getVLEOpcodeSameOperands(unsigned Opc) {
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Architectural specification traceability; register operand range.
 ///   Review: Independent review not performed.
+// Reports whether is VLECR Field holds for the e200 target.
 static bool isVLECRField(Register Reg) {
   return PPC::VLECRRCRegClass.contains(Reg);
 }
@@ -441,6 +450,7 @@ static bool isVLECRField(Register Reg) {
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Architectural specification traceability; register operand range.
 ///   Review: Independent review not performed.
+// Reports whether is VLECR Bit holds for the e200 target.
 static bool isVLECRBit(Register Reg) {
   return PPC::VLECRBITRCRegClass.contains(Reg);
 }
@@ -492,6 +502,7 @@ static bool isVLECRBit(Register Reg) {
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Architectural specification traceability; immediate encoding range.
 ///   Review: Independent review not performed.
+// Reports whether is SCI 8 holds for the e200 target.
 static bool isSCI8(uint32_t Value) {
   return PPC::encodeVLESCI8(Value).has_value();
 }
@@ -550,6 +561,7 @@ static bool isSCI8(uint32_t Value) {
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Architectural specification traceability; instruction selection.
 ///   Review: Independent review not performed.
+// Defines convert Update Form for the e200 target.
 bool PPCVLEConversion::convertUpdateForm(MachineInstr &MI, unsigned NewOpc) {
   // Loads: RT, EA, D, RA. Stores: EA, RS, D, RA.
   const MachineOperand &Disp = MI.getOperand(2);
@@ -612,6 +624,7 @@ bool PPCVLEConversion::convertUpdateForm(MachineInstr &MI, unsigned NewOpc) {
 //     register. xor has none.
 //  3. For or and xor (\p CanSplit), two SCI8 forms, one per immediate byte.
 //  4. The two-operand form after a copy.
+// Defines convert Logical Imm for the e200 target.
 bool PPCVLEConversion::convertLogicalImm(MachineInstr &MI, unsigned SCI8Opc,
                                          unsigned TiedOpc, unsigned Shift,
                                          bool CanSplit) {
@@ -664,6 +677,7 @@ bool PPCVLEConversion::convertLogicalImm(MachineInstr &MI, unsigned SCI8Opc,
 // cmpwi and cmplwi become e_cmpi and e_cmpli, whose SCI8 immediate reaches
 // CR0-CR3, or e_cmp16i and e_cmpl16i, whose 16-bit immediate reaches only CR0
 // (VLEPEM ch. 3).
+// Defines convert Compare Imm for the e200 target.
 bool PPCVLEConversion::convertCompareImm(MachineInstr &MI, unsigned SCI8Opc,
                                          unsigned CR0Opc, bool Signed) {
   Register CR = MI.getOperand(0).getReg();
@@ -691,8 +705,13 @@ bool PPCVLEConversion::convertCompareImm(MachineInstr &MI, unsigned SCI8Opc,
   return true;
 }
 
-// Implements: SRS057
-// Implements: SRS073
+// Records the e200 behavior covered by PPCVLEConversion.
+// [Req: SRS057]
+// [Req: SRS073]
+
+// Records the e200 behavior covered by PPCVLEConversion.
+// [Req: SRS057]
+// [Req: SRS073]
 bool PPCVLEConversion::convert(MachineInstr &MI) {
   unsigned Opc = MI.getOpcode();
   if (unsigned NewOpc = getVLEOpcodeSameOperands(Opc)) {
@@ -1100,6 +1119,7 @@ bool PPCVLEConversion::convert(MachineInstr &MI) {
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Pass classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Runs run On Machine Function for the e200 code generator.
 bool PPCVLEConversion::runOnMachineFunction(MachineFunction &MF) {
   const PPCSubtarget &Subtarget = MF.getSubtarget<PPCSubtarget>();
   // Not skippable: Book E instructions are not valid in VLE code.
