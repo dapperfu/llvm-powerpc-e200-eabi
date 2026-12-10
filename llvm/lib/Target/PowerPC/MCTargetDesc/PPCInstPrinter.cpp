@@ -40,11 +40,16 @@ void PPCInstPrinter::printRegName(raw_ostream &OS, MCRegister Reg) {
   OS << RegName;
 }
 
-// Implements: SRS054
-// Implements: IRS013
+// Records the e200 behavior covered by PPCInstPrinter.
+// [Req: SRS054]
+// [Req: IRS013]
+
 void PPCInstPrinter::printInst(const MCInst *MI, uint64_t Address,
                                StringRef Annot, const MCSubtargetInfo &STI,
                                raw_ostream &O) {
+  // Adds the e200 behavior in PPCInstPrinter::printInst.
+  // [Req: SRS054]
+  // [Req: IRS013]
   if (printVLECondBranch(MI, Address, STI, O)) {
     printAnnotation(O, Annot);
     return;
@@ -444,7 +449,10 @@ void PPCInstPrinter::printBranchOperand(const MCInst *MI, uint64_t Address,
 }
 
 // VLE branch displacements are in halfwords (VLEPEM Table 3-2).
-// Implements: SRS055
+// [Req: SRS055]
+
+// VLE branch displacements are in halfwords (VLEPEM Table 3-2).
+// [Req: SRS055]
 void PPCInstPrinter::printVLEBranchOperand(const MCInst *MI, uint64_t Address,
                                            unsigned OpNo,
                                            const MCSubtargetInfo &STI,
@@ -465,7 +473,10 @@ void PPCInstPrinter::printVLEBranchOperand(const MCInst *MI, uint64_t Address,
 // Print e_bc[l] and se_bc with the simplified mnemonics of VLEPIM Rev. 1,
 // Appendix A.5 and Table A-23, as GNU objdump does. Returns false for the
 // encodings that have no simplified form.
-// Implements: SRS054
+// [Req: SRS054]
+
+// Defines print VLE Cond Branch for the e200 target.
+// [Req: SRS054]
 bool PPCInstPrinter::printVLECondBranch(const MCInst *MI, uint64_t Address,
                                         const MCSubtargetInfo &STI,
                                         raw_ostream &O) {
