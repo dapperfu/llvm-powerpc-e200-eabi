@@ -10,4 +10,5 @@
 // CHECK-SAME: "-L{{.*}}clang-runtimes{{/|\\\\}}powerpc-unknown-eabi{{/|\\\\}}lib"
 // CHECK-NOT: {{(gcc|powerpc-eabivle-)}}
 
-// Verifies: SRS106
+// Records the e200 behavior covered by ppc-e200-baremetal.
+// [Req: SRS106]
