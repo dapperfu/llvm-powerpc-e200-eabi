@@ -49,4 +49,5 @@ Variants:
   Flags: [--target=powerpc-unknown-unknown-eabi, -mcpu=e200z446n3, -mvle, -mhard-float]
 - Dir: e200z4251n3
   Flags: [--target=powerpc-unknown-unknown-eabi, -mcpu=e200z4251n3, -mvle, -mhard-float]
-# Verifies: SRS108
+# Records the e200 behavior covered by baremetal-multilib-ppc-e200.
+# [Req: SRS108]
