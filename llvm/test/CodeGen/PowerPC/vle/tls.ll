@@ -14,4 +14,5 @@ define i32 @get() {
   %v = load i32, ptr @t
   ret i32 %v
 }
-; Verifies: SRS072
+; Records the e200 behavior covered by tls.
+; [Req: SRS072]
