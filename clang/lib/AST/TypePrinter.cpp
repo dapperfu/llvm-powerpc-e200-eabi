@@ -666,6 +666,7 @@ void TypePrinter::printDependentSizedExtVectorAfter(
 
 /// The name of a PowerPC SPE vector type. SPE2PIM 2.2.1, Table 2-1 defines
 /// these types by name only; they have no other spelling.
+// Returns the ppcspe vector type name for the e200 code generator.
 static StringRef getPPCSPEVectorTypeName(const VectorType *T) {
   if (T->getVectorKind() == VectorKind::PPCSPEOpaque)
     return "__ev64_opaque__";
@@ -696,6 +697,7 @@ static StringRef getPPCSPEVectorTypeName(const VectorType *T) {
 
 void TypePrinter::printVectorBefore(const VectorType *T, raw_ostream &OS) {
   switch (T->getVectorKind()) {
+  // Adds the e200 behavior in TypePrinter::printVectorBefore.
   case VectorKind::PPCSPEVector:
   case VectorKind::PPCSPEOpaque:
     OS << getPPCSPEVectorTypeName(T);
@@ -781,6 +783,7 @@ void TypePrinter::printVectorAfter(const VectorType *T, raw_ostream &OS) {
 void TypePrinter::printDependentVectorBefore(
     const DependentVectorType *T, raw_ostream &OS) {
   switch (T->getVectorKind()) {
+  // Adds the e200 behavior in TypePrinter::printDependentVectorBefore.
   case VectorKind::PPCSPEVector:
   case VectorKind::PPCSPEOpaque:
     llvm_unreachable("the SPE vector types are never dependent");
