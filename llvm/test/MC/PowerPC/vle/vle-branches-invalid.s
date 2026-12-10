@@ -35,4 +35,5 @@ a:
   .space 0x10000
 b:
 .endif
-# Verifies: SRS040
+# Records the e200 behavior covered by vle-branches-invalid.
+# [Req: SRS040]
