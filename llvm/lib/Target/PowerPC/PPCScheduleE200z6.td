@@ -71,34 +71,40 @@
 // Reference Part Number: e200z6RM
 // Reference Location: Section 7.1, page 7-2; Section 7.2.3.1, page 7-10
 // Reference Revision: Rev. 0, 6/2004
+// Defines the E200Z6_EU scheduling model.
 def E200Z6_EU  : FuncUnit;
 // The load/store unit runs loads, stores, SPE vector loads and stores,
 // and the cache and TLB instructions.
 // Reference Part Number: e200z6RM
 // Reference Location: Section 7.1, page 7-2; Section 7.2.3.4, page 7-11
 // Reference Revision: Rev. 0, 6/2004
+// Defines the E200Z6_LSU scheduling model.
 def E200Z6_LSU : FuncUnit;
 // The branch unit resolves branch predictions and updates LR and CTR.
 // Reference Part Number: e200z6RM
 // Reference Location: Section 7.1, page 7-2; Section 7.2.3.5, page 7-11
 // Reference Revision: Rev. 0, 6/2004
+// Defines the E200Z6_BU scheduling model.
 def E200Z6_BU  : FuncUnit;
 // One unit stands for the embedded scalar and vector floating-point units.
 // Reference Part Number: e200z6RM
 // Reference Location: Section 7.1, Figure 7-1, pages 7-1 and 7-2
 // Engineering Note: The manual shows two units; this model merges them
 // into one. Issue is one instruction per cycle either way.
+// Defines the E200Z6_FPU scheduling model.
 def E200Z6_FPU : FuncUnit;
 // The SPE unit runs the 64-bit SIMD integer instructions; SPE loads and
 // stores go to the load/store unit.
 // Reference Part Number: e200z6RM
 // Reference Location: Section 7.1, page 7-2; Section 7.2.3.2, page 7-11
 // Reference Revision: Rev. 0, 6/2004
+// Defines the E200Z6_SPE scheduling model.
 def E200Z6_SPE : FuncUnit;
 
 // Table 7-1 (Book E), tables 7-2 through 7-6 (SPE and embedded floating
 // point), and table 7-7 (per mnemonic). Operand cycles are the result
 // latency, then one cycle per source.
+// Defines the reference Location: Section 7.7, Table 7-1, page 7-23; Table 7-7, page 7-33 in this e200 schedule.
 def PPCE200Z6Itineraries : ProcessorItineraries<
   [E200Z6_EU, E200Z6_LSU, E200Z6_BU, E200Z6_FPU, E200Z6_SPE], [], [
   // Table 7-1: integer arithmetic, logical, shift, rotate, compare, and CR
@@ -544,6 +550,7 @@ def PPCE200Z6Itineraries : ProcessorItineraries<
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the reference Location: Section 7.1, page 7-2; Section 7.2.3, page 7-10 in this e200 schedule.
 def PPCE200Z6Model : SchedMachineModel {
   // The core dispatches one instruction per cycle, with no parallel issue.
   // Reference Part Number: e200z6RM
