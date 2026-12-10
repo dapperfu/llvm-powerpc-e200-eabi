@@ -1,8 +1,9 @@
 # Objects do not record a processor name, and a link of the two
 # configurations is a standard PowerPC ELF link when the objects do not
 # define the same global.
-# Verifies: SRS223
-# Verifies: STD101
+# Records the e200 behavior covered by ppc-mpc5748g.
+# [Req: SRS223]
+# [Req: STD101]
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj %s -o %t420.o
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj %s -o %t210.o
