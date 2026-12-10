@@ -41,4 +41,5 @@ f:
         e_bl    f
         se_b    .Lloop
         .cfi_endproc
-# Verifies: SRS149
+# Records the e200 behavior covered by vle-debug-line-16bit.
+# [Req: SRS149]
