@@ -623,7 +623,8 @@ public:
   // If conversion by predication (only supported by some branch instructions).
   // All of the profitability checks always return true; it is always
   // profitable to use the predicated branches.
-  // Implements: SRS073
+  // [Req: SRS073]
+
   bool isPredicable(const MachineInstr &MI) const override;
 
   bool isProfitableToIfCvt(MachineBasicBlock &MBB,
