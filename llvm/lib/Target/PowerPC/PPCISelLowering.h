@@ -736,7 +736,8 @@ namespace llvm {
     SDValue LowerGlobalTLSAddressLinux(SDValue Op, SelectionDAG &DAG) const;
     SDValue LowerGlobalAddress(SDValue Op, SelectionDAG &DAG) const;
     /// Whether \p GV lives in an EABI small data area (-msdata=eabi).
-    // Implements: SRS071
+    // [Req: SRS071]
+
     bool isSmallDataGlobal(const GlobalValue *GV) const;
     bool selectSmallDataAddress(SDValue N, SDValue &Disp, SDValue &Base,
                                 SelectionDAG &DAG) const;
