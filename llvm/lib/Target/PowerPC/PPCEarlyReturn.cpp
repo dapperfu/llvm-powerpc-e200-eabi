@@ -168,7 +168,10 @@ public:
 
       // VLE has no conditional branch to the LR: se_blr is unconditional
       // (VLE Programming Environments Manual, Rev. 0, 2.3.2 and Table B-3).
-      // Implements: SRS073
+      // [Req: SRS073]
+
+      // Adds the e200 behavior in runOnMachineFunction.
+      // [Req: SRS073]
       if (MF.getSubtarget<PPCSubtarget>().hasVLE())
         return false;
 
