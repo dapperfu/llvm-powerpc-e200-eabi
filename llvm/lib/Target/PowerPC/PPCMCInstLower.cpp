@@ -51,7 +51,9 @@ static MCSymbol *GetSymbolFromOperand(const MachineOperand &MO,
   return Sym;
 }
 
-// Implements: SRS071
+// Records the e200 behavior covered by PPCMCInstLower.
+// [Req: SRS071]
+
 static MCOperand GetSymbolRef(unsigned MIOpcode, const MachineOperand &MO,
                               const MCSymbol *Symbol, AsmPrinter &Printer) {
   MCContext &Ctx = Printer.OutContext;
@@ -100,6 +102,7 @@ static MCOperand GetSymbolRef(unsigned MIOpcode, const MachineOperand &MO,
     RefKind = PPC::S_GOT_TLSLD_PCREL;
   else if (MO.getTargetFlags() == PPCII::MO_GOT_TPREL_PCREL_FLAG)
     RefKind = PPC::S_GOT_TPREL_PCREL;
+  // Adds the e200 behavior in GetSymbolRef.
   else if (MO.getTargetFlags() == PPCII::MO_SDA21)
     RefKind = PPC::S_SDA21;
   else if (MO.getTargetFlags() == PPCII::MO_TPREL_FLAG ||
