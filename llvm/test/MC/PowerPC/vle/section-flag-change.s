@@ -25,4 +25,5 @@ se_blr
 # ERR: error: changed section flags for .text.a, expected: 0x10000006
 .section .text.a,"awx",@progbits
 .endif
-# Verifies: IRS017
+# Records the e200 behavior covered by section-flag-change.
+# [Req: IRS017]
