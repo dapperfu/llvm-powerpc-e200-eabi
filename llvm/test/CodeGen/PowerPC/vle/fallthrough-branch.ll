@@ -43,4 +43,5 @@ m:
   %r = phi i32 [ %x, %t ], [ %y, %e ]
   ret i32 %r
 }
-; Verifies: SRS063
+; Records the e200 behavior covered by fallthrough-branch.
+; [Req: SRS063]
