@@ -30,4 +30,5 @@ body: |
     $r3 = OR $r4, $r4
     BLR implicit $lr, implicit $rm, implicit $r3
 ...
-# Verifies: SRS073
+# Records the e200 behavior covered by no-predication.
+# [Req: SRS073]
