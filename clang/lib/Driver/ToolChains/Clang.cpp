@@ -2009,8 +2009,10 @@ void Clang::AddMIPSTargetArgs(const ArgList &Args,
   }
 }
 
-// Implements: IRS005
-// Implements: SRS107
+// Records the e200 behavior covered by Clang.
+// [Req: IRS005]
+// [Req: SRS107]
+
 void Clang::AddPPCTargetArgs(const ArgList &Args,
                              ArgStringList &CmdArgs) const {
   const Driver &D = getToolChain().getDriver();
@@ -2080,6 +2082,7 @@ void Clang::AddPPCTargetArgs(const ArgList &Args,
   if (!Args.hasFlag(options::OPT_mred_zone, options::OPT_mno_red_zone, true))
     CmdArgs.push_back("-disable-red-zone");
 
+  // Adds the e200 behavior in Clang::AddPPCTargetArgs.
   // Small data (32-bit EABI, as GCC's -msdata=eabi): objects of at most -G
   // bytes (8 by default) go in .sdata, .sbss and .sdata2 and are addressed
   // from r13 and r2. -G alone changes nothing, as in GCC.
@@ -3062,7 +3065,8 @@ static void RenderFloatingPointOptions(const ToolChain &TC, const Driver &D,
       !UseFrontendFPContractDefault || IsHLSL;
   if (!UseFrontendFPContractDefault)
     FPContract = "on";
-  // Implements: SRS084
+  // Records the e200 behavior covered by Clang.
+  // [Req: SRS084]
   // For the e200z4251n3 no transformation may change a floating-point result
   // unless an option asks for it, so contraction is off by default. The
   // options below that select contraction still override this.
@@ -5130,7 +5134,8 @@ renderDebugOptions(const ToolChain &TC, const Driver &D, const llvm::Triple &T,
     CmdArgs.push_back("-generate-arange-section");
   }
 
-  // Implements: SRS150
+  // Records the e200 behavior covered by Clang.
+  // [Req: SRS150]
   // For the e200z4251n3 the call frame information is always emitted in
   // .debug_frame, so that -g adds no CFI instruction that would split a
   // scheduling region and change the generated code.
