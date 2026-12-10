@@ -25,4 +25,5 @@ define i32 @f(i32 %a) {
 define i32 @g(i32 %a) section ".text.startup" {
   ret i32 %a
 }
-; Verifies: IRS017
+; Records the e200 behavior covered by section-flags.
+; [Req: IRS017]
