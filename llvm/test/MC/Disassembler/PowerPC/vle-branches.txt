@@ -30,5 +30,6 @@
 0x7a 0x21 0x00 0x08
 # CHECK: e_bc 3, 15, .+8
 0x7a 0x3f 0x00 0x08
-# Verifies: SRS049
-# Verifies: SRS055
+# Records the e200 behavior covered by vle-branches.
+# [Req: SRS049]
+# [Req: SRS055]
