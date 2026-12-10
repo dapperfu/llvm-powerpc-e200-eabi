@@ -28,4 +28,5 @@ __attribute__((constructor)) void ctor(void) { zero = init + ro; }
 // SMALL-DAG: .section .rodata,"a",@progbits
 // CHECK-DAG: .section .init_array,"aw",@init_array
 
-// Verifies: IRS025
+// Records the e200 behavior covered by ppc-e200-sections.
+// [Req: IRS025]
