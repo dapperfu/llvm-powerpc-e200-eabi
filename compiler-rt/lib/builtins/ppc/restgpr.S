@@ -227,4 +227,5 @@ DEFINE_ENTRY(_restgpr_31_t)
 #endif
 
 NO_EXEC_STACK_DIRECTIVE
-// Implements: SRS133
+// Records the e200 behavior covered by restgpr.
+// [Req: SRS133]
