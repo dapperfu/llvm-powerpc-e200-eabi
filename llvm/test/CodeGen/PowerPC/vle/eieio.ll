@@ -18,4 +18,5 @@ define void @eieio() {
 }
 
 declare void @llvm.ppc.eieio()
-; Verifies: SRS067
+; Records the e200 behavior covered by eieio.
+; [Req: SRS067]
