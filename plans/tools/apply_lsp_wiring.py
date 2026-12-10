@@ -12,11 +12,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+# Defines must for the e200 target.
 def must(cond: bool, msg: str) -> None:
     if not cond:
         raise SystemExit(msg)
 
 
+# Defines patch features for the e200 target.
 def patch_features() -> None:
     p = ROOT / "llvm/lib/Target/PowerPC/PPCFeatures.td"
     t = p.read_text()
@@ -48,6 +50,7 @@ def patch_features() -> None:
     print("OK", p.relative_to(ROOT))
 
 
+# Defines patch processors for the e200 target.
 def patch_processors() -> None:
     p = ROOT / "llvm/lib/Target/PowerPC/PPCProcessors.td"
     t = p.read_text()
@@ -72,7 +75,9 @@ def patch_processors() -> None:
         new = """def : ProcessorModel<"e200z425n3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
-// Implements: SRS237
+// Records the e200 behavior covered by apply lsp wiring.
+// [Req: SRS237]
+
 def : ProcessorModel<"e200z425Bn3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;"""
@@ -83,6 +88,7 @@ def : ProcessorModel<"e200z425Bn3", NoSchedModel,
     print("OK", p.relative_to(ROOT))
 
 
+# Defines patch target parser for the e200 target.
 def patch_target_parser() -> None:
     p = ROOT / "llvm/include/llvm/TargetParser/PPCTargetParser.def"
     t = p.read_text()
@@ -130,6 +136,7 @@ def patch_target_parser() -> None:
     print("OK", p.relative_to(ROOT))
 
 
+# Defines patch disassembler for the e200 target.
 def patch_disassembler() -> None:
     p = ROOT / "llvm/lib/Target/PowerPC/Disassembler/PPCDisassembler.cpp"
     t = p.read_text()
@@ -177,7 +184,9 @@ def patch_disassembler() -> None:
       return MCDisassembler::Fail;
   }
 
-  // Implements: SRS239
+  // Records the e200 behavior covered by apply lsp wiring.
+  // [Req: SRS239]
+
   if (STI.hasFeature(PPC::FeatureLSP)) {
     DecodeStatus result =
         decodeInstruction(DecoderTableLSP32, MI, Inst, Address, this, STI);
@@ -204,6 +213,7 @@ def patch_disassembler() -> None:
     print("OK", p.relative_to(ROOT))
 
 
+# Defines patch instr info for the e200 target.
 def patch_instr_info() -> None:
     p = ROOT / "llvm/lib/Target/PowerPC/PPCInstrInfo.td"
     t = p.read_text()
@@ -245,6 +255,7 @@ def patch_instr_info() -> None:
     print("OK", p64.relative_to(ROOT))
 
 
+# Defines patch schedules for the e200 target.
 def patch_schedules() -> None:
     for name in (
         "PPCScheduleP7.td",
@@ -260,6 +271,7 @@ def patch_schedules() -> None:
         print("OK", p.relative_to(ROOT))
 
 
+# Defines patch clang for the e200 target.
 def patch_clang() -> None:
     p = ROOT / "clang/lib/Basic/Targets/PPC.h"
     t = p.read_text()
@@ -324,6 +336,7 @@ def patch_clang() -> None:
     print("OK", p.relative_to(ROOT))
 
 
+# Defines main for the e200 target.
 def main() -> int:
     patch_features()
     patch_processors()
