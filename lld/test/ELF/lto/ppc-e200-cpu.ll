@@ -16,4 +16,5 @@ define i32 @f(i32 %a, i32 %b) {
   ret i32 %r
 }
 
-; Verifies: SRS008
+; Records the e200 behavior covered by ppc-e200-cpu.
+; [Req: SRS008]
