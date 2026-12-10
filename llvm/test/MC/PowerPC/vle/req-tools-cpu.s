@@ -14,4 +14,5 @@
 	se_add 3, 4
 	e_add16i 3, 3, 1
 
-# Verifies: SRS008
+# Records the e200 behavior covered by req-tools-cpu.
+# [Req: SRS008]
