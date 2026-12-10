@@ -859,6 +859,7 @@ TargetInfo *TargetInfo::CreateTargetInfo(DiagnosticsEngine &Diags,
 
   // Set the target CPU if specified.
   if (!Opts->CPU.empty() && !Target->setCPU(Opts->CPU)) {
+    // Adds the e200 behavior in TargetInfo::CreateTargetInfo.
     if (const llvm::PPC::E200AmbiguousCPU *Ambiguous =
             llvm::PPC::ambiguousE200CPU(Opts->CPU)) {
       Diags.Report(diag::err_target_ambiguous_cpu) << Opts->CPU;
