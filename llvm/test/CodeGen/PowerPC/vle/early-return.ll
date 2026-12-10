@@ -35,4 +35,5 @@ work:
 ret:
   ret void
 }
-; Verifies: SRS073
+; Records the e200 behavior covered by early-return.
+; [Req: SRS073]
