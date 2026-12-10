@@ -467,8 +467,12 @@ void PPCPassConfig::addMachineSSAOptimization() {
   }
 }
 
-// Implements: SRS097
+// Records the e200 behavior covered by PPCTargetMachine.
+// [Req: SRS097]
+
 void PPCPassConfig::addPreRegAlloc() {
+  // PPCVLESizeReduction selects after register allocation.
+  // [Req: SRS097]
   // Choose base registers so that VLE loads and stores fit the 16-bit forms
   // PPCVLESizeReduction selects after register allocation.
   if (getOptLevel() != CodeGenOptLevel::None)
@@ -503,12 +507,16 @@ void PPCPassConfig::addPreEmitPass() {
     addPass(createPPCEarlyReturnPass());
 }
 
-// Implements: SRS097
+// Records the e200 behavior covered by PPCTargetMachine.
+// [Req: SRS097]
+
 void PPCPassConfig::addPreEmitPass2() {
   // Schedule the expansion of AMOs at the last possible moment, avoiding the
   // possibility for other passes to break the requirements for forward
   // progress in the LL/SC block.
   addPass(createPPCExpandAtomicPseudoLegacyPass());
+  // Adds the e200 behavior in PPCPassConfig::addPreEmitPass2.
+  // [Req: SRS097]
   // Rewrite Book E instructions as VLE ones once nothing else creates Book E
   // instructions; branch selection needs the final instructions and sizes.
   addPass(createPPCVLEConversionPass());
