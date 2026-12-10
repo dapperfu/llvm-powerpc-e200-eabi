@@ -1,4 +1,6 @@
-/* Implements: SRS226 */
+/* Describes the e200 memory image produced by this linker script.
+ * [Req: SRS226]
+ */
 /* Core 2 is not a number in section 58.1. Table 2 prints eight
  * 256 KB rows from 0x01380000 through block 21, and the printed
  * start of block 19 is 0x14C0000. Table 4 prints 256 KB at
