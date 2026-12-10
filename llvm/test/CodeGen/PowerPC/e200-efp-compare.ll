@@ -172,4 +172,5 @@ t:
 f:
   ret void
 }
-; Verifies: SRS080
+; Records the e200 behavior covered by e200-efp-compare.
+; [Req: SRS080]
