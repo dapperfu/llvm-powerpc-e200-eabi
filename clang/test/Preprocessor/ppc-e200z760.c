@@ -2,9 +2,9 @@
 // and e200z759n3 both begin with e200z7; that prefix is not these cores.
 // e200z760RM, Rev. 2, cover (PDF page 1). e200z759n3CRM, Rev. 2, chapter 1
 // (printed page 23, PDF page 21).
-// Verifies: SRS213
-// Verifies: SRS214
-// Verifies: SRS217
+// [Req: SRS213]
+// [Req: SRS214]
+// [Req: SRS217]
 
 // RUN: %clang_cc1 -E -dM -ffreestanding -triple=powerpc-unknown-eabi \
 // RUN:   -target-cpu e200z760 < /dev/null | \
