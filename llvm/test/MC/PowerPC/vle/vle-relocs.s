@@ -86,5 +86,6 @@ a:
 b:
   e_or2i 3, b-a
   e_add2i. 4, b-a
-# Verifies: SRS045
-# Verifies: IRS022
+# Records the e200 behavior covered by vle-relocs.
+# [Req: SRS045]
+# [Req: IRS022]
