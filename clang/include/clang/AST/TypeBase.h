@@ -2704,6 +2704,7 @@ public:
   // its bool vectors.
   bool isPackedVectorBoolType(const ASTContext &ctx) const;
   bool isSubscriptableVectorType() const;
+  // Whether this is __ev64_opaque__ (SPE2PIM 2.2.1).
   /// Whether this is one of the __ev64_*__ types of the PowerPC SPE2
   /// programming interface, including __ev64_opaque__ (SPE2PIM 2.2.1).
   bool isPPCSPEVectorType() const;
