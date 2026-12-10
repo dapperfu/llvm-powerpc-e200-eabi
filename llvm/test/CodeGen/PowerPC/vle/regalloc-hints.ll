@@ -110,4 +110,5 @@ entry:
   store volatile i32 %e, ptr %a4, align 4
   ret void
 }
-; Verifies: SRS098
+; Records the e200 behavior covered by regalloc-hints.
+; [Req: SRS098]
