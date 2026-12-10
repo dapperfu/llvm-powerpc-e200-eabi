@@ -73,31 +73,37 @@
 // Reference Location: Section 2.1, Table 3, page 4
 // Reference Revision: Rev 0, 10/2013
 // FIXME: Authoritative core reference required.
+// Defines the E200Z7260_EU0 scheduling model.
 def E200Z7260_EU0 : FuncUnit;
 // Second of two integer units. Two units are how the model dual issues.
 // Reference Part Number: AN4802
 // Reference Location: Section 2.1, Table 3, page 4
 // Reference Revision: Rev 0, 10/2013
 // FIXME: Authoritative core reference required.
+// Defines the E200Z7260_EU1 scheduling model.
 def E200Z7260_EU1 : FuncUnit;
 // Load/store unit.
 // Reference Part Number: AN4802
 // Reference Location: Section 2.1, Table 3, page 4
 // Reference Revision: Rev 0, 10/2013
 // FIXME: Authoritative core reference required.
+// Defines the E200Z7260_LSU scheduling model.
 def E200Z7260_LSU : FuncUnit;
 // Branch unit.
 // Reference Part Number: AN4802
 // Reference Location: Section 2.1, Table 3, page 4
 // Reference Revision: Rev 0, 10/2013
 // FIXME: Authoritative core reference required.
+// Defines the E200Z7260_BU scheduling model.
 def E200Z7260_BU  : FuncUnit;
 // SPE2 vector unit. AN4802 lists SPE2 for this core.
 // Reference Part Number: AN4802
 // Reference Location: Section 2.1, Table 3, page 4
 // Reference Revision: Rev 0, 10/2013
+// Defines the E200Z7260_SPE scheduling model.
 def E200Z7260_SPE : FuncUnit;
 
+// Defines the requirements: in this e200 schedule.
 def PPCE200Z7260Itineraries : ProcessorItineraries<
   [E200Z7260_EU0, E200Z7260_EU1, E200Z7260_LSU, E200Z7260_BU, E200Z7260_SPE],
   [], [
@@ -369,6 +375,7 @@ def PPCE200Z7260Itineraries : ProcessorItineraries<
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the table 13-1 and section 15.1 in this e200 schedule.
 def PPCE200Z7260Model : SchedMachineModel {
   // Dual issue.
   // Reference Part Number: AN4802
