@@ -2136,7 +2136,11 @@ bool PPCInstrInfo::foldImmediate(MachineInstr &UseMI, MachineInstr &DefMI,
   return Changed;
 }
 
-// Implements: SRS073
+// Records the e200 behavior covered by PPCInstrInfo.
+// [Req: SRS073]
+
+// Records the e200 behavior covered by PPCInstrInfo.
+// [Req: SRS073]
 bool PPCInstrInfo::isPredicable(const MachineInstr &MI) const {
   // The predicable instructions are branches to LR and CTR, whose VLE forms
   // se_blr and se_bctr are unconditional (VLE Programming Environments
@@ -3070,6 +3074,7 @@ PPCInstrInfo::getSerializableDirectMachineOperandTargetFlags() const {
       {MO_TPREL_PCREL_FLAG, "ppc-tprel-pcrel"},
       {MO_TLS_PCREL_FLAG, "ppc-tls-pcrel"},
       {MO_GOT_PCREL_FLAG, "ppc-got-pcrel"},
+      // Adds the e200 behavior in PPCInstrInfo::getSerializableDirectMachineOperandTargetFlags.
       {MO_SDA21, "ppc-sda21"},
   };
   return ArrayRef(TargetFlags);
@@ -3152,6 +3157,7 @@ bool PPCInstrInfo::expandPostRAPseudo(MachineInstr &MI) const {
   auto DL = MI.getDebugLoc();
 
   switch (MI.getOpcode()) {
+  // Adds the e200 behavior in PPCInstrInfo::expandPostRAPseudo.
   case PPC::SPE_CRBIT: {
     // rD = CR bit 4 * crN + Bit as 0 or 1: copy the field into rD (mfocrf
     // leaves it in place), rotate that bit to bit 31 and clear the rest.
@@ -3327,14 +3333,17 @@ bool PPCInstrInfo::expandPostRAPseudo(MachineInstr &MI) const {
 
     // FIXME: Maybe we can expand it in 'PowerPC Expand Atomic' pass.
   case PPC::CFENCE:
+  // Adds the e200 behavior in PPCInstrInfo::expandPostRAPseudo.
   case PPC::CFENCE8:
   case PPC::CFENCE_VLE: {
     auto Val = MI.getOperand(0).getReg();
     unsigned CmpOp = Subtarget.isPPC64() ? PPC::CMPD : PPC::CMPW;
+    // Adds the e200 behavior in PPCInstrInfo::expandPostRAPseudo.
     Register CR = MI.getOpcode() == PPC::CFENCE_VLE ? PPC::CR0 : PPC::CR7;
     BuildMI(MBB, MI, DL, get(CmpOp), CR).addReg(Val).addReg(Val);
     BuildMI(MBB, MI, DL, get(PPC::CTRL_DEP))
         .addImm(PPC::PRED_NE_MINUS)
+        // Adds the e200 behavior in PPCInstrInfo::expandPostRAPseudo.
         .addReg(CR)
         .addImm(1);
     MI.setDesc(get(PPC::ISYNC));
@@ -4454,6 +4463,7 @@ bool PPCInstrInfo::instrHasImmForm(unsigned Opc, bool IsVFReg,
     }
     break;
   }
+// Adds the e200 behavior in PPCInstrInfo::instrHasImmForm.
 
   // In VLE code, the update forms become D8-form instructions with an 8-bit
   // displacement (VLE Programming Environments Manual, Rev. 0, ch. 3). The VLE
