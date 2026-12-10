@@ -110,6 +110,7 @@
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the PPCE200Z4204Model scheduling model.
 def PPCE200Z4204Model : SchedMachineModel {
   // IssueWidth is 2. Section 58.1 says the z4204n3 core is
   // dual-issue. AN4802 prints the MPC5748G row as
