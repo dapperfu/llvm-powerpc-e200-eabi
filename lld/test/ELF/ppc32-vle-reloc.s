@@ -76,5 +76,6 @@ func:
 .space 0x10
 dat:
   .long 0
-# Verifies: SRS116
-# Verifies: SRS117
+# Records the e200 behavior covered by ppc32-vle-reloc.
+# [Req: SRS116]
+# [Req: SRS117]
