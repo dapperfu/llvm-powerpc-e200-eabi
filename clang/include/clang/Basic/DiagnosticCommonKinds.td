@@ -332,7 +332,9 @@ def warn_dup_category_def : Warning<
 def err_target_unknown_triple : Error<
   "unknown target triple '%0'">;
 def err_target_unknown_cpu : Error<"unknown target CPU '%0'">;
+// Defines the err target ambiguous cpu definition used by the e200 PowerPC target.
 def err_target_ambiguous_cpu : Error<"CPU '%0' is ambiguous">;
+// Defines the note target ambiguous cpu definition used by the e200 PowerPC target.
 def note_target_ambiguous_cpu : Note<"%0">;
 def note_valid_options : Note<"valid target CPU values are: %0">;
 def err_target_unsupported_cpu_for_micromips : Error<
