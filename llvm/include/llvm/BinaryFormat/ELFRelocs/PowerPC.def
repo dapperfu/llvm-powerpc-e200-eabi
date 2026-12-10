@@ -151,7 +151,8 @@ ELF_RELOC(R_PPC_TLSGD,                  95)
 ELF_RELOC(R_PPC_TLSLD,                  96)
 // PowerPC Embedded ABI (EABI) relocations: PowerPC Embedded Application Binary
 // Interface, Version 1.0, Table 4-2.
-// Implements: IRS022
+// [Req: IRS022]
+
 ELF_RELOC(R_PPC_EMB_NADDR32,            101)
 ELF_RELOC(R_PPC_EMB_NADDR16,            102)
 ELF_RELOC(R_PPC_EMB_NADDR16_LO,         103)
@@ -187,7 +188,8 @@ ELF_RELOC(R_PPC_EMB_SPE_WORD_SDA,       214)
 ELF_RELOC(R_PPC_EMB_SPE_HALF_SDA,       215)
 // Variable-Length Encoding (VLE) relocations, defined by the VLE Programming
 // Interface Manual (VLEPIM), Rev. 1, Table 2-4.
-// Implements: IRS022
+// [Req: IRS022]
+
 ELF_RELOC(R_PPC_VLE_REL8,               216)
 ELF_RELOC(R_PPC_VLE_REL15,              217)
 ELF_RELOC(R_PPC_VLE_REL24,              218)
