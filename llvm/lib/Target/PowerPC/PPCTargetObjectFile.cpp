@@ -32,6 +32,7 @@ void PPC64LinuxTargetObjectFile::initialize(MCContext &Ctx,
                                             const TargetMachine &TM,
                                             const Module &M) {
   TargetLoweringObjectFileELF::initialize(Ctx, TM, M);
+  // Adds the e200 behavior in PPC64LinuxTargetObjectFile::initialize.
   // clang -msdata=eabi -G N records N as the SmallDataLimit module flag.
   SmallDataLimit = 0;
   if (auto *Limit = mdconst::extract_or_null<ConstantInt>(
@@ -49,7 +50,10 @@ void PPC64LinuxTargetObjectFile::initialize(MCContext &Ctx,
 // _SDA2_BASE_. As with GCC's -msdata=eabi, every unit of a program must use
 // the same limit: a declaration of a small object is assumed to be defined
 // in one of these sections.
-// Implements: SRS071
+// [Req: SRS071]
+
+// Reports whether is Global In Small Section holds for the e200 target.
+// [Req: SRS071]
 bool PPC64LinuxTargetObjectFile::isGlobalInSmallSection(
     const GlobalObject *GO, const TargetMachine &TM) const {
   const auto *GV = dyn_cast<GlobalVariable>(GO);
@@ -70,7 +74,9 @@ bool PPC64LinuxTargetObjectFile::isGlobalInSmallSection(
   return Size > 0 && Size <= SmallDataLimit;
 }
 
-// Implements: IRS025
+// Records the e200 behavior covered by PPCTargetObjectFile.
+// [Req: IRS025]
+
 MCSection *PPC64LinuxTargetObjectFile::SelectSectionForGlobal(
     const GlobalObject *GO, SectionKind Kind, const TargetMachine &TM) const {
   // Here override ReadOnlySection to DataRelROSection for PPC64 SVR4 ABI
@@ -95,6 +101,7 @@ MCSection *PPC64LinuxTargetObjectFile::SelectSectionForGlobal(
       Kind = SectionKind::getReadOnlyWithRel();
   }
 
+  // Interface Manual, Rev. 1, 2.2.2: SHF_PPC_VLE marks the whole section).
   if (isGlobalInSmallSection(GO, TM) && !GO->hasSection()) {
     StringRef Base = Kind.isBSS()        ? ".sbss"
                      : Kind.isReadOnly() ? ".sdata2"
