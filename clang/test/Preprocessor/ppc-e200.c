@@ -197,5 +197,6 @@
 // RUN:   FileCheck %s --check-prefix=LE-CPU
 // LE-VLE: error: option '-mvle' cannot be specified on this target
 // LE-CPU: error: option '-mcpu=e200z4251n3' cannot be specified on this target
-// Verifies: IRS011
-// Verifies: SRS104
+// Records the e200 behavior covered by ppc-e200.
+// [Req: IRS011]
+// [Req: SRS104]
