@@ -6,7 +6,8 @@
 //
 //===----------------------------------------------------------------------===//
 //
-// Implements: SRS023
+// Records the e200 behavior covered by PPCInstrE200.
+// [Req: SRS023]
 // Instructions of particular e200 core variants that are not part of Book E,
 // VLE or an APU with a file of its own: the core MPU and decorated storage.
 //
@@ -56,6 +57,8 @@ let Predicates = [IsBookE, HasMPU], hasSideEffects = 1, RST = 16 in {
 // Reference Location: Section 2.2, Table 5, page 6 (e200z4251n3 MPU) File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
+// Defines the e200 mpure instruction.
+// [Req: SRS023]
 def MPURE   : XForm_0<31, 946, (outs), (ins), "mpure", IIC_LdStLoad, []>;
 // MPUWE is the instruction mpuwe.
 // AN4802 PDF p. 6 describes the MPU and entry counts. It does not give the mpuwe encoding.
@@ -94,6 +97,8 @@ def MPURE   : XForm_0<31, 946, (outs), (ins), "mpure", IIC_LdStLoad, []>;
 // Reference Location: Section 2.2, Table 5, page 6 (e200z4251n3 MPU) File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
+// Defines the e200 mpuwe instruction.
+// [Req: SRS023]
 def MPUWE   : XForm_0<31, 978, (outs), (ins), "mpuwe", IIC_LdStLoad, []>;
 // MPUSYNC is the instruction mpusync.
 // AN4802 PDF p. 6 describes the MPU and entry counts. It does not give the mpusync encoding.
@@ -132,6 +137,8 @@ def MPUWE   : XForm_0<31, 978, (outs), (ins), "mpuwe", IIC_LdStLoad, []>;
 // Reference Location: Section 2.2, Table 5, page 6 (e200z4251n3 MPU) File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // Reference Revision: Rev 0, 10/2013 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
 // FIXME: Authoritative core reference required. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 6
+// Defines the e200 mpusync instruction.
+// [Req: SRS023]
 def MPUSYNC : XForm_0<31, 566, (outs), (ins), "mpusync", IIC_SprTLBSYNC, []>;
 }
 
@@ -174,6 +181,8 @@ let Predicates = [IsBookE] in {
 // mftmr copies a thread management register into rT. The 10-bit TMR number
 // is split into swapped 5-bit halves like an SPR number (31/366).
 // FIXME: Authoritative core reference required.
+// Defines the e200 mftmr instruction.
+// [Req: SRS023]
 def MFTMR : XFXForm_1<31, 366, (outs gprc:$RST), (ins i32imm:$SPR),
                       "mftmr $RST, $SPR", IIC_SprMFSPR>;
 // MTTMR is the instruction mttmr.
@@ -210,6 +219,8 @@ def MFTMR : XFXForm_1<31, 366, (outs gprc:$RST), (ins i32imm:$SPR),
 // mttmr copies rS into a thread management register. The 10-bit TMR number
 // is split into swapped 5-bit halves like an SPR number (31/494).
 // FIXME: Authoritative core reference required.
+// Defines the e200 mttmr instruction.
+// [Req: SRS023]
 def MTTMR : XFXForm_1<31, 494, (outs), (ins i32imm:$SPR, gprc:$RST),
                       "mttmr $SPR, $RST", IIC_SprMTSPR>;
 }
@@ -258,6 +269,8 @@ let Predicates = [IsBookE, HasDecoratedStorage] in {
 // lbdx loads a byte from address (rB) into rT, zero-extended, and sends the
 // decoration in rA with the access (31/515).
 // FIXME: Authoritative core reference required.
+// Defines the e200 lbdx instruction.
+// [Req: SRS023]
 def LBDX : XForm_1<31, 515, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                    "lbdx $RST, $RA, $RB", IIC_LdStLoad, []>;
 // LHDX is the instruction lhdx.
@@ -294,6 +307,8 @@ def LBDX : XForm_1<31, 515, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
 // lhdx loads a halfword from address (rB) into rT, zero-extended, and sends
 // the decoration in rA with the access (31/547).
 // FIXME: Authoritative core reference required.
+// Defines the e200 lhdx instruction.
+// [Req: SRS023]
 def LHDX : XForm_1<31, 547, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                    "lhdx $RST, $RA, $RB", IIC_LdStLoad, []>;
 // LWDX is the instruction lwdx.
@@ -330,6 +345,8 @@ def LHDX : XForm_1<31, 547, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
 // lwdx loads a word from address (rB) into rT and sends the decoration in rA
 // with the access (31/579).
 // FIXME: Authoritative core reference required.
+// Defines the e200 lwdx instruction.
+// [Req: SRS023]
 def LWDX : XForm_1<31, 579, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                    "lwdx $RST, $RA, $RB", IIC_LdStLoad, []>;
 }
@@ -368,6 +385,8 @@ let Predicates = [IsBookE, HasDecoratedCacheBypass] in {
 // lbdcbx is lbdx with instruction bit 30 clear (31/514). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.
+// Defines the e200 lbdcbx instruction.
+// [Req: SRS023]
 def LBDCBX : XForm_1<31, 514, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                      "lbdcbx $RST, $RA, $RB", IIC_LdStLoad, []>;
 // LHDCBX is the instruction lhdcbx.
@@ -404,6 +423,8 @@ def LBDCBX : XForm_1<31, 514, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
 // lhdcbx is lhdx with instruction bit 30 clear (31/546). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.
+// Defines the e200 lhdcbx instruction.
+// [Req: SRS023]
 def LHDCBX : XForm_1<31, 546, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                      "lhdcbx $RST, $RA, $RB", IIC_LdStLoad, []>;
 // LWDCBX is the instruction lwdcbx.
@@ -440,6 +461,8 @@ def LHDCBX : XForm_1<31, 546, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
 // lwdcbx is lwdx with instruction bit 30 clear (31/578). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.
+// Defines the e200 lwdcbx instruction.
+// [Req: SRS023]
 def LWDCBX : XForm_1<31, 578, (outs gprc:$RST), (ins gprc:$RA, gprc:$RB),
                      "lwdcbx $RST, $RA, $RB", IIC_LdStLoad, []>;
 }
@@ -481,6 +504,8 @@ let Predicates = [IsBookE, HasDecoratedStorage] in {
 // stbdx stores the low byte of rS to address (rB) and sends the decoration
 // in rA with the access (31/643).
 // FIXME: Authoritative core reference required.
+// Defines the e200 stbdx instruction.
+// [Req: SRS023]
 def STBDX : XForm_8<31, 643, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "stbdx $RST, $RA, $RB", IIC_LdStStore, []>;
 // STHDX is the instruction sthdx.
@@ -517,6 +542,8 @@ def STBDX : XForm_8<31, 643, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // sthdx stores the low halfword of rS to address (rB) and sends the
 // decoration in rA with the access (31/675).
 // FIXME: Authoritative core reference required.
+// Defines the e200 sthdx instruction.
+// [Req: SRS023]
 def STHDX : XForm_8<31, 675, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "sthdx $RST, $RA, $RB", IIC_LdStStore, []>;
 // STWDX is the instruction stwdx.
@@ -553,6 +580,8 @@ def STHDX : XForm_8<31, 675, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // stwdx stores rS to address (rB) and sends the decoration in rA with the
 // access (31/707).
 // FIXME: Authoritative core reference required.
+// Defines the e200 stwdx instruction.
+// [Req: SRS023]
 def STWDX : XForm_8<31, 707, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                     "stwdx $RST, $RA, $RB", IIC_LdStStore, []>;
 // DSN is the instruction dsn.
@@ -591,6 +620,8 @@ def STWDX : XForm_8<31, 707, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // FIXME: Authoritative core reference required.
 // FIXME: EREF 2.0 gives extended opcode 473; Power ISA 2.07B and NXP GNU as
 // give 483, which is used here.
+// Defines the e200 dsn instruction.
+// [Req: SRS023]
 def DSN : XForm_1a<31, 483, (outs), (ins gprc:$RA, gprc:$RB),
                    "dsn $RA, $RB", IIC_LdStStore, []>;
 }
@@ -629,6 +660,8 @@ let Predicates = [IsBookE, HasDecoratedCacheBypass] in {
 // stbdcbx is stbdx with instruction bit 30 clear (31/642). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.
+// Defines the e200 stbdcbx instruction.
+// [Req: SRS023]
 def STBDCBX : XForm_8<31, 642, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                       "stbdcbx $RST, $RA, $RB", IIC_LdStStore, []>;
 // STHDCBX is the instruction sthdcbx.
@@ -665,6 +698,8 @@ def STBDCBX : XForm_8<31, 642, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // sthdcbx is sthdx with instruction bit 30 clear (31/674). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.
+// Defines the e200 sthdcbx instruction.
+// [Req: SRS023]
 def STHDCBX : XForm_8<31, 674, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                       "sthdcbx $RST, $RA, $RB", IIC_LdStStore, []>;
 // STWDCBX is the instruction stwdcbx.
@@ -701,6 +736,8 @@ def STHDCBX : XForm_8<31, 674, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
 // stwdcbx is stwdx with instruction bit 30 clear (31/706). It treats the
 // access as cache inhibited, whatever the storage attributes are.
 // FIXME: Authoritative core reference required.
+// Defines the e200 stwdcbx instruction.
+// [Req: SRS023]
 def STWDCBX : XForm_8<31, 706, (outs), (ins gprc:$RST, gprc:$RA, gprc:$RB),
                       "stwdcbx $RST, $RA, $RB", IIC_LdStStore, []>;
 }
