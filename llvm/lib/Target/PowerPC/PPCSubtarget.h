@@ -210,7 +210,10 @@ public:
 
   /// Return true if the SPE APU's 64-bit vector instructions and registers are
   /// available: SPE without FeatureOnlyScalarEFP, whose cores have 32-bit GPRs.
-  // Implements: SRS015
+  // [Req: SRS015]
+
+  // Reports whether has SPE Vector holds for the e200 target.
+  // [Req: SRS015]
   bool hasSPEVector() const { return HasSPE && !HasOnlyScalarEFP; }
 
 // Getters for SubtargetFeatures defined in tablegen.
@@ -347,7 +350,11 @@ public:
       return 1;
     if (isAIXABI())
       return 2;
-    // Implements: SRS098
+    // Records the e200 behavior covered by PPCSubtarget.
+    // [Req: SRS098]
+
+    // Adds the e200 behavior in getGPRAllocationOrderIdx.
+    // [Req: SRS098]
     if (hasVLE())
       return 3;
     return 0;
