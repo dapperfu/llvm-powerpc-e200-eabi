@@ -48,5 +48,6 @@ se_stw 3, 0(8)
 
 # CHECK: [[#@LINE+1]]:8: error: invalid operand for instruction
 se_stb 8, 0(3)
-# Verifies: SRS033
-# Verifies: SRS034
+# Records the e200 behavior covered by vle-16-imm-sd4-invalid.
+# [Req: SRS033]
+# [Req: SRS034]
