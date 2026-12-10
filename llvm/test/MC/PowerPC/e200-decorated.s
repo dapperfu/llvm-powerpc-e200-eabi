@@ -115,4 +115,5 @@ lwdcbx 5, 3, 4
 stbdcbx 5, 3, 4
 sthdcbx 5, 3, 4
 stwdcbx 5, 3, 4
-# Verifies: SRS023
+# Records the e200 behavior covered by e200-decorated.
+# [Req: SRS023]
