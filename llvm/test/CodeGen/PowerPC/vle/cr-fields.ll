@@ -76,4 +76,5 @@ t:
 e:
   ret i32 %y
 }
-; Verifies: SRS063
+; Records the e200 behavior covered by cr-fields.
+; [Req: SRS063]
