@@ -2176,6 +2176,7 @@ void TextNodeDumper::VisitVectorType(const VectorType *T) {
                : " fixed-length rvv data vector lmul ")
        << getRVVFixedLengthString(T->getVectorKind());
     break;
+  // Adds the e200 behavior in TextNodeDumper::VisitVectorType.
   case VectorKind::PPCSPEVector:
     OS << " ppc spe";
     break;
