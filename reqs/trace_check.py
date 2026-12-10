@@ -4,7 +4,11 @@
 Every file that differs from the LLVM baseline must have a row in
 reqs/trace/file_register.tsv that names the requirements justifying it, and
 every requirement must be reachable from a file through an "Implements: <UID>"
-or "Verifies: <UID>" comment.
+or "Verifies: <UID>" comment, or through a "[Req: <UID>]" comment. A
+"[Req:]" comment counts as Implements outside test trees and as Verifies
+under llvm/test, clang/test, lld/test, lldb/test, compiler-rt/test,
+mlir/test, bolt/test, and flang/test. The older tokens keep the role they
+name.
 
 File rules (always errors):
 
@@ -19,9 +23,8 @@ File rules (always errors):
 
 Coverage rules (errors with --strict, otherwise reported as open):
 
-  C1  a current SRS or IRS requirement has no "Implements:" comment;
-  C2  a current SRS or IRS requirement qualified by Test has no "Verifies:"
-      comment.
+  C1  a current SRS or IRS requirement has no Implements link;
+  C2  a current SRS or IRS requirement qualified by Test has no Verifies link.
 
 Accounting rules (always errors):
 
@@ -60,15 +63,37 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_reqs  # noqa: E402  (reuses the .sdoc parser)
 
-# Verifies: SRS177
-# Verifies: SRS172
+# Checks that every requirement link comment resolves to a known UID.
+# [Req: SRS177]
+# [Req: SRS172]
 
 BASELINE = "369509affcce99a137dd0f966b3e2d5cf0e6db12"
 DISPOSITIONS = ("baseline", "test", "code", "blocked-source", "document", "too-much")
 CLASSES = ("required", "build-dependency", "tooling", "document")
-LINK = re.compile(r"\b(Implements|Verifies): ((?:SSS|SRS|IRS|STD)\d+)\b")
+OLD_LINK = re.compile(r"\b(Implements|Verifies): ((?:SSS|SRS|IRS|STD)\d+)\b")
+REQ_LINK = re.compile(r"\[Req:\s*((?:SSS|SRS|IRS|STD)\d+)\]")
+TEST_PREFIXES = (
+    "llvm/test/",
+    "clang/test/",
+    "lld/test/",
+    "lldb/test/",
+    "compiler-rt/test/",
+    "mlir/test/",
+    "bolt/test/",
+    "flang/test/",
+)
 
 
+# Defines req role for the e200 target.
+def req_role(rel):
+    """Return the trace role of a [Req:] comment in a repository-relative path."""
+    rel = rel.replace("\\", "/")
+    if rel.startswith(TEST_PREFIXES):
+        return "Verifies"
+    return "Implements"
+
+
+# Defines git for the e200 target.
 def git(root, *args):
     """Return the output lines of a git command run in root."""
     out = subprocess.run(
@@ -77,6 +102,7 @@ def git(root, *args):
     return [line for line in out.split("\n") if line]
 
 
+# Defines load requirements for the e200 target.
 def load_requirements(reqs_dir):
     """Return ({uid: requirement}, set of UIDs replaced by a successor)."""
     by_uid = {}
@@ -99,6 +125,7 @@ def load_requirements(reqs_dir):
     return by_uid, replaced
 
 
+# Defines load register for the e200 target.
 def load_register(path, errors):
     """Return [(path, class, [uids], justification, deviation)]."""
     rows = []
@@ -116,15 +143,22 @@ def load_register(path, errors):
     return rows
 
 
-def links_in(path):
+# Defines links in for the e200 target.
+def links_in(path, rel):
     """Return the set of (role, uid) link comments in a file."""
     try:
         with open(path, encoding="utf-8") as handle:
-            return set(LINK.findall(handle.read()))
+            text = handle.read()
     except (UnicodeDecodeError, OSError):
         return set()
+    found = set(OLD_LINK.findall(text))
+    role = req_role(rel)
+    for uid in REQ_LINK.findall(text):
+        found.add((role, uid))
+    return found
 
 
+# Defines main for the e200 target.
 def main(argv):
     flags = set(arg for arg in argv[1:] if arg.startswith("--"))
     args = [arg for arg in argv[1:] if not arg.startswith("--")]
@@ -176,7 +210,7 @@ def main(argv):
         _, cls, uids, _, _ = row
         # A requirement document quotes link comments as examples; it is the
         # target of the links, never a carrier of them.
-        found = set() if path.endswith(".sdoc") else links_in(os.path.join(root, path))
+        found = set() if path.endswith(".sdoc") else links_in(os.path.join(root, path), path)
         linked = set(uid for _, uid in found)
         if cls == "required":
             for uid in uids:
