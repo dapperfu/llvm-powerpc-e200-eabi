@@ -21,7 +21,10 @@ def tlsreg : Operand<i64> {
   let EncoderMethod = "getTLSRegEncoding";
   let ParserMatchClass = PPCTLSRegOperand;
 }
-// Implements: SRS033
+// Records the e200 behavior covered by PPCInstr64Bit.
+// [Req: SRS033]
+
+// Records the e200 behavior covered by PPCInstr64Bit.
 def tlsgd : Operand<i64> {
   let ParserMatchClass = PPCTLSCallSymOperand;
 }
@@ -1280,8 +1283,10 @@ def : InstAlias<"mttbu $Rx", (MTSPR8 285, g8rc:$Rx)>;
 
 def : InstAlias<"mfpvr $RT", (MFSPR8 g8rc:$RT, 287)>;
 
+// Defines an e200 instruction pattern for this target.
 def : InstAlias<"mfspefscr $Rx", (MFSPR8 g8rc:$Rx, 512)>,
                 Requires<[HasSPEOrLSP]>;
+// Defines an e200 instruction pattern for this target.
 def : InstAlias<"mtspefscr $Rx", (MTSPR8 512, g8rc:$Rx)>,
                 Requires<[HasSPEOrLSP]>;
 
