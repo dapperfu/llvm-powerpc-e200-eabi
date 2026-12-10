@@ -155,11 +155,13 @@ defm u3imm : UnsignedImmediate<i32,
 defm u4imm : UnsignedImmediate<i32,
   [{ return isUInt<4>(Imm); }], NOOP_SDNodeXForm,
   "U4Imm", 4>;
+// Defines the u 5 imm definition used by the e200 PowerPC target.
 defm u5imm : UnsignedImmediate<i32,
   [{ return isUInt<5>(Imm); }], NOOP_SDNodeXForm,
   "U5Imm", 5>;
 // The offset of SPE2 evxtrd, 1-7 (SPE2PIM p. 3-957).
 def U3ImmNZ : ImmediateAsmOperand<"isU3ImmNZ">;
+// Defines the U3ImmNZ instruction.
 def u3imm_nz : UImmediateOp<i32, "U3ImmNZ", 3> {
   let DecoderMethod = "decodeUImmNZOperand<3>";
 }
@@ -394,6 +396,7 @@ def PPCDispSPE1Operand : AsmOperandClass {
  let Name = "DispSPE1"; let PredicateMethod = "isUImm<5>";
  let RenderMethod = "addImmOperands";
 }
+// Defines the disp SPE 1 definition used by the e200 PowerPC target.
 def dispSPE1 : Operand<iPTR> {
   let ParserMatchClass = PPCDispSPE1Operand;
   let DecoderMethod = "decodeUImmOperand<5>";
@@ -430,15 +433,20 @@ class PPCDispSPENZOperand<int scale, string pred> : AsmOperandClass {
   let Name = "DispSPE"#scale#"NZ"; let PredicateMethod = pred;
   let RenderMethod = "addImmOperands";
 }
+// Defines the Disp SPENZ class used by the e200 PowerPC target.
 class DispSPENZ<int scale, int shift, string pred, string encoder>
     : Operand<iPTR> {
   let ParserMatchClass = PPCDispSPENZOperand<scale, pred>;
   let DecoderMethod = "decodeDispSPENZOperand<"#shift#">";
   let EncoderMethod = encoder;
 }
+// Defines the isU5ImmNZ instruction.
 def dispSPE1NZ : DispSPENZ<1, 0, "isU5ImmNZ", "">;
+// Defines the isU6ImmX2NZ instruction.
 def dispSPE2NZ : DispSPENZ<2, 1, "isU6ImmX2NZ", "getDispSPE2Encoding">;
+// Defines the isU7ImmX4NZ instruction.
 def dispSPE4NZ : DispSPENZ<4, 2, "isU7ImmX4NZ", "getDispSPE4Encoding">;
+// Defines the isU8ImmX8NZ instruction.
 def dispSPE8NZ : DispSPENZ<8, 3, "isU8ImmX8NZ", "getDispSPE8Encoding">;
 
 //===----------------------------------------------------------------------===//
@@ -456,11 +464,15 @@ def tlsreg32 : Operand<i32> {
 // The x@tlsgd or x@tlsld symbol of "bl __tls_get_addr(x@tlsgd)", which
 // getTLSCallEncoding emits as a fixup. It needs its own class because the
 // generic immediate class takes only constants.
+// Defines the TLSCallSym instruction.
 def PPCTLSCallSymOperand : AsmOperandClass {
   let Name = "TLSCallSym"; let PredicateMethod = "isTLSCallSym";
   let RenderMethod = "addImmOperands";
 }
-// Implements: SRS033
+// Records the e200 behavior covered by PPCOperands.
+// [Req: SRS033]
+
+// Records the e200 behavior covered by PPCOperands.
 def tlsgd32 : Operand<i32> {
   let ParserMatchClass = PPCTLSCallSymOperand;
 }
