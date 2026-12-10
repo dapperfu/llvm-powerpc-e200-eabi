@@ -202,6 +202,7 @@ e_crorc 14, 15, 16
 # CHECK: e_cror 17, 18, 19 # encoding: [0x7e,0x32,0x9b,0x82]
 # DIS: e_cror 17, 18, 19
 e_cror 17, 18, 19
-# Verifies: SRS020
-# Verifies: SRS032
-# Verifies: SRS027
+# Records the e200 behavior covered by vle-32-d-sci8-m-x.
+# [Req: SRS020]
+# [Req: SRS032]
+# [Req: SRS027]
