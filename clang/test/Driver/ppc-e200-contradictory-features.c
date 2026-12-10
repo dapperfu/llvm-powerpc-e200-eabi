@@ -5,8 +5,8 @@
 // PowerISA 2.06 fixed-length set is not directly supported. The cited
 // pages list EFPU2 and an LSP APU, do not name AltiVec, VSX, or SPE,
 // and do not name a silicon revision.
-// Verifies: SRS007
-// Verifies: SRS107
+// [Req: SRS007]
+// [Req: SRS107]
 //
 // Requirements:
 //   SRS007, SRS107.
@@ -78,5 +78,6 @@
 // REQUIRES: powerpc-registered-target
 int x;
 
-// Verifies: SRS007
-// Verifies: SRS107
+// Records the e200 behavior covered by ppc-e200-contradictory-features.
+// [Req: SRS007]
+// [Req: SRS107]
