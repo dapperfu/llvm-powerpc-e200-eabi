@@ -10,6 +10,7 @@
 //
 //===----------------------------------------------------------------------===//
 
+// Defines the 4 (non-branch) instructions are dispatched per cycle in this e200 schedule.
 def P7Model : SchedMachineModel {
   let IssueWidth = 6;  // 4 (non-branch) instructions are dispatched per cycle.
                        // Note that the dispatch bundle size is 6 (including
