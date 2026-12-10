@@ -70,7 +70,9 @@ class ModulePass;
   FunctionPass *createPPCExpandAtomicPseudoLegacyPass();
   FunctionPass *createPPCVLEBaseSelectPass();
   FunctionPass *createPPCVLEConversionPass();
-  // Implements: SRS097
+  // Records the e200 behavior covered by PPC.
+  // [Req: SRS097]
+
   FunctionPass *createPPCVLESizeReductionPass();
   /// Whether PPCVLESizeReduction runs (-ppc-vle-16bit-forms).
   bool isPPCVLESizeReductionEnabled();
