@@ -43,8 +43,9 @@
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
-// Verifies: SRS232
-// Verifies: SRS233
+// Records the e200 behavior covered by ppc-e200z710n3.
+// [Req: SRS232]
+// [Req: SRS233]
 
 // RUN: %clang_cc1 -E -dM -ffreestanding -triple=powerpc-unknown-eabi \
 // RUN:   -target-cpu e200z710n3 < /dev/null | \
