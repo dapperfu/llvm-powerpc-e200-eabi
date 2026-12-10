@@ -1193,7 +1193,10 @@ ToolChain::CXXStdlibType BareMetal::GetDefaultCXXStdlibType() const {
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Configuration management of a Clang driver detail.
 ///   Review: Independent review not performed.
-// Implements: SRS106
+// [Req: SRS106]
+
+// Returns the default linker for the e200 code generator.
+// [Req: SRS106]
 const char *BareMetal::getDefaultLinker() const {
   if (isPPCBareMetal(getTriple()))
     return "ld.lld";
