@@ -30,5 +30,6 @@ define double @dadd(double %a, double %b) {
   %r = fadd double %a, %b
   ret double %r
 }
-; Verifies: SRS077
-; Verifies: SRS079
+; Records the e200 behavior covered by e200-spe-float.
+; [Req: SRS077]
+; [Req: SRS079]
