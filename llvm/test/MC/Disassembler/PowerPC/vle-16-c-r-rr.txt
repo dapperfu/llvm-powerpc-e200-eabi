@@ -125,5 +125,6 @@
 
 # CHECK: se_and. 3, 4
 0x47 0x43
-# Verifies: SRS049
-# Verifies: SRS050
+# Records the e200 behavior covered by vle-16-c-r-rr.
+# [Req: SRS049]
+# [Req: SRS050]
