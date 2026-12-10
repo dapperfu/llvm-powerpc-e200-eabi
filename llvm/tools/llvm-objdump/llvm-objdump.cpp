@@ -599,8 +599,13 @@ static bool isArmElf(const ObjectFile &Obj) {
   return Elf && Elf->getEMachine() == ELF::EM_ARM;
 }
 
-// Implements: SRS144
-// Implements: SRS051
+// Records the e200 behavior covered by llvm-objdump.
+// [Req: SRS144]
+// [Req: SRS051]
+
+// Records the e200 behavior covered by llvm-objdump.
+// [Req: SRS144]
+// [Req: SRS051]
 static bool isPPC32Elf(const ObjectFile &Obj) {
   const auto *Elf = dyn_cast<ELFObjectFileBase>(&Obj);
   return Elf && Elf->getEMachine() == ELF::EM_PPC;
@@ -2872,6 +2877,7 @@ static void disassembleObject(ObjectFile *Obj, bool InlineRelocs,
         Features.AddFeature("+thumb-mode");
       SecondaryTarget.emplace(PrimaryTarget, Features);
     }
+  // Adds the e200 behavior in disassembleObject.
   } else if (isPPC32Elf(*Obj)) {
     // PowerPC sections marked SHF_PPC_VLE hold Variable-Length Encoding (VLE)
     // instructions and the others Book E instructions (VLE Programming
