@@ -4,6 +4,7 @@
 #                   powerpc-vle-llvm-<version>.deb
 #                   (<llvm>~git<YYYYMMDD>.<commit>[.dirty])
 #   make deb-clean  remove the package and its staging tree (keeps the build)
+#   make clean      remove the build tree and the packages
 #   make windows-toolchain        build the Windows installer in a Windows
 #                                 container; see "Windows installer" below
 #   make windows-toolchain-clean  remove the installer and the zip
@@ -96,7 +97,7 @@ DEB_VERSION ?= $(LLVM_VERSION)$(if $(GIT_STAMP),~git$(GIT_STAMP)$(GIT_DIRTY))
 # Expanded only by the deb recipe: there is no dpkg on a Windows host.
 DEB_ARCH = $(shell dpkg --print-architecture)
 
-.PHONY: deb deb-clean
+.PHONY: deb deb-clean clean
 deb:
 	@[ -n "$(CMAKE)" ] || { echo "make deb: need CMake >= $(CMAKE_MIN); set CMAKE=/path/to/cmake" >&2; exit 1; }
 	@[ -f $(ROOT)/third-party/e200_ewl2/CMakeLists.txt ] || { echo "make deb: third-party/e200_ewl2 is not checked out; run git submodule update --init third-party/e200_ewl2" >&2; exit 1; }
@@ -184,6 +185,14 @@ deb:
 deb-clean:
 	rm -rf $(STAGE) $(DEB_OUT)
 	rm -f $(ROOT)/$(DEB_NAME).deb $(ROOT)/$(DEB_NAME)-*.deb
+
+# The build tree holds the Ninja build, the staged package and the e200
+# runtimes. Refuse a DEB_BUILD that is the source tree or the root.
+clean: deb-clean windows-toolchain-clean
+	@case "$(BUILD)" in \
+	  ""|"/"|"$(ROOT)") echo "make clean: refusing to remove '$(BUILD)'" >&2; exit 1;; \
+	esac
+	rm -rf "$(BUILD)"
 
 # Windows installer
 #
