@@ -72,5 +72,6 @@ define void @large_frame() {
   call void @use(ptr %a)
   ret void
 }
-; Verifies: SRS089
-; Verifies: SRS093
+; Records the e200 behavior covered by frame.
+; [Req: SRS089]
+; [Req: SRS093]
