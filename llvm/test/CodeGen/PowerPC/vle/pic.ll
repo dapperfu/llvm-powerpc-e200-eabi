@@ -123,4 +123,5 @@ define void @call_indirect(ptr %fp) {
 define dso_local void @local() {
   ret void
 }
-; Verifies: SRS072
+; Records the e200 behavior covered by pic.
+; [Req: SRS072]
