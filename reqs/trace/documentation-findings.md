@@ -13,7 +13,7 @@ These values are the comparison baseline for the audit. They were not recomputed
 - Upstream ref surveyed: `upstream/main` at `b1d50a9df6df42c3923cdcd711fb394a2b3f3389`
 - Merge base: `53764bb41498a56c9c4f7fd49c1f22bb2a5544dc`
 - Diff against that merge base: 641 files (516 added, 125 modified)
-- `reqs/trace_check.py` pinned baseline, left unchanged: `369509affcce99a137dd0f966b3e2d5cf0e6db12`
+- `reqs/trace_check.py` baseline: `53764bb41498a56c9c4f7fd49c1f22bb2a5544dc`, the merge base above. The previous pin `369509affcce99a137dd0f966b3e2d5cf0e6db12` counted upstream files already contained in this history.
 
 ## Preserved working tree
 
