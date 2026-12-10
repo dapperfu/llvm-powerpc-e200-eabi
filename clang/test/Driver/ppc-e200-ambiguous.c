@@ -116,7 +116,7 @@
 // MPC5777MRM section 7.2 Table 7-1 names two e200z710n3 main cores,
 // an e200z709 checker, and an e200z425Bn3 peripheral core, and
 // neither page names a silicon mask.
-// [Req: SRS234]
+// [Req: SRS238]
 //
 // Requirements:
 //   SRS234.
@@ -182,7 +182,7 @@
 // main cores use e200z710n3 and Peripheral Core_2 uses e200z425Bn3.
 // The same table names Checker Core_0s as e200z709, and the page
 // does not name a silicon mask.
-// [Req: SRS234]
+// [Req: SRS238]
 // [Req: SRS238]
 //
 // Requirements:
@@ -241,7 +241,7 @@
 // revision 1.0 Core 0/1 as e200z720n3. MPC5777MRM Appendix A records
 // that the core name e200z720n3 was changed to e200z710n3, and these
 // pages do not name a silicon mask.
-// [Req: SRS234]
+// [Req: SRS238]
 //
 // Requirements:
 //   SRS234.
@@ -379,7 +379,7 @@
 // core. Table 2 names e200z719 as the lock-step core on the
 // MPC5777M revision 1 row, which footnote 3 says is not intended
 // for production, and these pages do not name a silicon mask.
-// [Req: SRS234]
+// [Req: SRS238]
 //
 // Requirements:
 //   SRS234.
