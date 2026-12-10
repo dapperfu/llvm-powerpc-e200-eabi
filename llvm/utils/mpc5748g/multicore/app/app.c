@@ -52,6 +52,7 @@ volatile int core_log[4] = {1, 2, 3, 4};
 volatile float core_sink;
 int core_gap;
 
+// Defines keep add for the e200 target.
 static void keep_add(void)
 {
     core_sink = core_add(1.0f, 2.0f);
