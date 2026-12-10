@@ -105,4 +105,5 @@ define void @to_vararg(i32 %x) nounwind {
   tail call void (i32, ...) @va(i32 %x)
   ret void
 }
-; Verifies: SRS065
+; Records the e200 behavior covered by sibcall.
+; [Req: SRS065]
