@@ -67,4 +67,5 @@ exit:
   %r = phi i32 [ 0, %entry ], [ %s.next, %loop ]
   ret i32 %r
 }
-; Verifies: SRS011
+; Records the e200 behavior covered by e200-interleave.
+; [Req: SRS011]
