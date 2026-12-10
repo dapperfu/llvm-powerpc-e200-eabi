@@ -55,6 +55,7 @@
 
 volatile int app_sink;
 
+// Defines main for the e200 target.
 int main(void)
 {
     app_sink = 1;
