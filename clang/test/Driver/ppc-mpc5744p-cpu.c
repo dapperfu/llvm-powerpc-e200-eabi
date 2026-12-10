@@ -6,7 +6,8 @@
 // fixed-length PowerISA 2.06 set is not directly supported. The
 // cited page does not print __PPCE200Z4__ and does not name a
 // silicon revision.
-// Verifies: IRS002
+// Records the e200 behavior covered by ppc-mpc5744p-cpu.
+// [Req: IRS002]
 //
 // Requirements:
 //   IRS002.
@@ -62,4 +63,5 @@
 // MACRO: #define __PPCE200Z4__ 1
 // MACRO: #define __VLE__ 1
 
-// Verifies: IRS002
+// Records the e200 behavior covered by ppc-mpc5744p-cpu.
+// [Req: IRS002]
