@@ -26,6 +26,7 @@
 // Reference Part Number: e200z760RM
 // Reference Location: Section 4.1, page 4-3
 // Reference Revision: Rev. 2, 06/2012
+// Defines the E200Z760_EU0 scheduling model.
 def E200Z760_EU0 : FuncUnit;
 // Second integer execution unit. The model runs multiply and divide only
 // here.
@@ -33,30 +34,36 @@ def E200Z760_EU0 : FuncUnit;
 // Reference Location: Section 4.1, page 4-3
 // Engineering Note: The manual has one blocking divide unit but does not
 // say which unit multiplies; tying multiply to EU1 is a model choice.
+// Defines the multiply and divide in this e200 schedule.
 def E200Z760_EU1 : FuncUnit; // multiply and divide
 // The single load/store unit.
 // Reference Part Number: e200z760RM
 // Reference Location: Section 4.1, page 4-3
 // Reference Revision: Rev. 2, 06/2012
+// Defines the E200Z760_LSU scheduling model.
 def E200Z760_LSU : FuncUnit;
 // Branch unit, with a 32-entry branch target buffer and a 3-entry return
 // stack.
 // Reference Part Number: e200z760RM
 // Reference Location: Section 4.1.3, page 4-3
 // Reference Revision: Rev. 2, 06/2012
+// Defines the E200Z760_BU scheduling model.
 def E200Z760_BU  : FuncUnit;
 // One unit for scalar and vector EFPU floating point.
 // Reference Part Number: e200z760RM
 // Reference Location: Section 4.1, Table 4-1, page 4-3
 // Engineering Note: Table 4-1 does not let scalar and vector float issue in
 // the same cycle, so the model shares one unit.
+// Defines the E200Z760_FPU scheduling model.
 def E200Z760_FPU : FuncUnit;
 // Vector integer (SPE) unit.
 // Reference Part Number: e200z760RM
 // Reference Location: Section 4.2, page 4-4
 // Reference Revision: Rev. 2, 06/2012
+// Defines the E200Z760_SPE scheduling model.
 def E200Z760_SPE : FuncUnit;
 
+// Defines the PPCE200Z760Itineraries scheduling model.
 def PPCE200Z760Itineraries : ProcessorItineraries<
   [E200Z760_EU0, E200Z760_EU1, E200Z760_LSU, E200Z760_BU, E200Z760_FPU,
    E200Z760_SPE], [], [
@@ -511,6 +518,7 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the table 4-1 in this e200 schedule.
 def PPCE200Z760Model : SchedMachineModel {
   // Dual issue: two instructions per cycle.
   // Reference Part Number: e200z760RM
