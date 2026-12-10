@@ -19,4 +19,5 @@ e_b -8
 # VLE: se_b .+4 # encoding: [0xe8,0x02]
 se_b +4
 .endif
-# Verifies: SRS031
+# Records the e200 behavior covered by branch-hint-suffix.
+# [Req: SRS031]
