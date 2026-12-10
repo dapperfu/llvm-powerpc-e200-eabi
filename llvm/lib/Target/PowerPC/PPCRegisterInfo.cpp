@@ -430,7 +430,9 @@ void PPCRegisterInfo::adjustStackMapLiveOutMask(uint32_t *Mask) const {
     Mask[PseudoReg / 32] &= ~(1u << (PseudoReg % 32));
 }
 
-// Implements: SRS017
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS017]
+
 BitVector PPCRegisterInfo::getReservedRegs(const MachineFunction &MF) const {
   BitVector Reserved(getNumRegs());
   const PPCSubtarget &Subtarget = MF.getSubtarget<PPCSubtarget>();
@@ -458,6 +460,7 @@ BitVector PPCRegisterInfo::getReservedRegs(const MachineFunction &MF) const {
   markSuperRegs(Reserved, PPC::LR8);
   markSuperRegs(Reserved, PPC::RM);
 
+  // Adds the e200 behavior in PPCRegisterInfo::getReservedRegs.
   // The SPE accumulator is state that the multiply-accumulate instructions
   // read and write; like RM it is reserved so that its implicit uses and defs
   // order those instructions and are not treated as dead.
@@ -651,6 +654,7 @@ enum class VLEShortForm { None, RX, Tied, TiedCommutable };
 /// The 16-bit form \p MI could take once register allocation has given it RX
 /// registers, judged before PPCVLEConversion (Book E opcodes and the VLE
 /// opcodes PPCVLEPrepare builds) by the rules of PPCVLESizeReduction.
+// Returns the vle short form for the e200 code generator.
 static VLEShortForm getVLEShortForm(const MachineInstr &MI) {
   auto Imm = [&](unsigned OpNo) -> std::optional<int64_t> {
     if (OpNo >= MI.getNumOperands() || !MI.getOperand(OpNo).isImm())
@@ -771,7 +775,10 @@ static VLEShortForm getVLEShortForm(const MachineInstr &MI) {
 /// their 16-bit forms: first the register of the operand a two-operand form
 /// would tie it to, then r0 and r3-r7, then the callee-saved r24-r31 the
 /// function already uses (so they cost no new save), ahead of r8-r12.
-// Implements: SRS098
+// [Req: SRS098]
+
+// Adds vle hints for the e200 code generator.
+// [Req: SRS098]
 static void addVLEHints(Register VirtReg, ArrayRef<MCPhysReg> Order,
                         SmallSetVector<MCPhysReg, 16> &Hints,
                         const MachineFunction &MF, const VirtRegMap &VRM,
@@ -848,6 +855,7 @@ bool PPCRegisterInfo::getRegAllocationHints(
   bool BaseImplRetVal = TargetRegisterInfo::getRegAllocationHints(
       VirtReg, Order, Hints, MF, VRM, Matrix);
 
+  // Adds the e200 behavior in PPCRegisterInfo::getRegAllocationHints.
   if (MF.getSubtarget<PPCSubtarget>().hasVLE()) {
     if (VRM && EnableVLEAllocHints)
       addVLEHints(VirtReg, Order, Hints, MF, *VRM, Matrix);
@@ -927,6 +935,7 @@ unsigned PPCRegisterInfo::getRegPressureLimit(const TargetRegisterClass *RC,
   case PPC::G8RC_NOX0RegClassID:
   case PPC::GPRC_NOR0RegClassID:
   case PPC::SPERCRegClassID:
+  // Adds the e200 behavior in PPCRegisterInfo::getRegPressureLimit.
   case PPC::SPERC_NOR0RegClassID:
   case PPC::G8RCRegClassID:
   case PPC::GPRCRegClassID: {
