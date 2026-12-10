@@ -19,6 +19,7 @@ READELF=$PREFIX/lib/llvm/bin/llvm-readelf
 WORK=$(cd "$(mktemp -d "${TMPDIR:-/tmp}/check_e200_ewl.XXXXXX")" && pwd -P)
 trap 'rm -rf "$WORK"' EXIT
 failures=0
+# Defines fail for the e200 target.
 fail() {
   echo "FAIL: $*" >&2
   failures=$((failures + 1))
@@ -36,6 +37,7 @@ EOF
 
 # The variants of the tree, one "<dir> <flags>" line each, from its
 # multilib.yaml.
+# Defines variants for the e200 target.
 variants() {
   sed -n -e 's/^- Dir: //p' -e 's/^  Flags: \[\(.*\)\]$/\1/p' \
     "$PREFIX/lib/llvm/lib/clang-runtimes/multilib.yaml" | paste -d ' ' - - |
@@ -43,19 +45,23 @@ variants() {
 }
 
 # member ARCHIVE SYMBOL: the member of ARCHIVE that defines SYMBOL.
+# Defines member for the e200 target.
 member() {
   "$NM" -A --defined-only "$1" 2>/dev/null |
     sed -n "s/.*:\([^:]*\): [0-9a-f]* [TW] $2\$/\1/p" | head -n 1
 }
 
 # line PATTERN: the number of the first line of stdin that is PATTERN.
+# Defines line for the e200 target.
 line() {
   grep -n -F -x -e "$1" | head -n 1 | cut -d: -f1
 }
 
 # The archives of the variant are all there, and every code section in them
 # is VLE code, which llvm-readelf marks with V. Empty sections hold no code.
-# Verifies: SRS229
+# [Req: SRS229]
+
+# Defines check archives for the e200 target.
 check_archives() {
   local lib=$PREFIX/lib/llvm/lib/clang-runtimes/$1/lib a bad
   for a in libc.a libc99.a libm.a librt.a libhosted.a libuart_e200.a; do
@@ -74,7 +80,10 @@ check_archives() {
 # clang's own, defines __PPC_EABI__ and includes lib_c99.prefix;
 # --no-default-config leaves all three out. A strict C89 compile of hello.c
 # succeeds.
-# Verifies: SRS230
+# Records the e200 behavior covered by check e200 ewl.
+# [Req: SRS230]
+
+# Defines check compile for the e200 target.
 check_compile() {
   local tree=$1 name=$2 driver cmd ewl res at_ewl at_res
   shift 2
@@ -108,7 +117,9 @@ check_compile() {
 # -lc is the C99, math and runtime libraries of the variant, and links printf
 # and sqrt from the variant's own directory (semihosting supplies the
 # console); -nostdlib links neither archive.
-# Verifies: SRS231
+# [Req: SRS231]
+
+# Defines check link for the e200 target.
 check_link() {
   local tree=$1 name=$2 lib trace
   shift 2
@@ -133,7 +144,8 @@ check_link() {
 
 # The same checks run in a copy of the tree at another path, made of hard
 # links where the file system allows it.
-# Verifies: SRS178
+# [Req: SRS178]
+
 MOVED=$WORK/moved
 cp -al "$PREFIX" "$MOVED" 2>/dev/null ||
   { rm -rf "$MOVED"; cp -a "$PREFIX" "$MOVED"; }
