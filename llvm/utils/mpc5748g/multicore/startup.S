@@ -1,4 +1,6 @@
-/* Implements: SRS227 */
+/* Records the e200 behavior covered by startup.
+ * [Req: SRS227]
+ */
 /* Section 58.1 describes two e200z4204n3 cores and one
  * e200z210n3 core, and it does not number Core 0. The opened
  * RAM table does not print a shared window for one core to
