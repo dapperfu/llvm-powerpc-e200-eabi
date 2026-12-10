@@ -43,23 +43,23 @@
 #   Review: AI-assisted reference check only. Independent human
 #   review is outstanding.
 # The generic e200z4 model keeps the meaning the baseline of this tree gives it.
-# Verifies: SRS203
-# Verifies: SRS204
-# Verifies: SRS207
-# Verifies: SRS209
-# Verifies: SRS211
-# Verifies: SRS220
-# Verifies: SRS221
-# Verifies: IRS054
-# Verifies: STD081
-# Verifies: STD082
-# Verifies: STD083
-# Verifies: STD085
-# Verifies: STD089
-# Verifies: STD098
-# Verifies: STD099
-# Verifies: SRS223
-# Verifies: STD101
+# [Req: SRS203]
+# [Req: SRS204]
+# [Req: SRS207]
+# [Req: SRS209]
+# [Req: SRS211]
+# [Req: SRS220]
+# [Req: SRS221]
+# [Req: IRS054]
+# [Req: STD081]
+# [Req: STD082]
+# [Req: STD083]
+# [Req: STD085]
+# [Req: STD089]
+# [Req: STD098]
+# [Req: STD099]
+# [Req: SRS223]
+# [Req: STD101]
 
 # RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=help < /dev/null 2>&1 \
 # RUN:   | FileCheck %s --check-prefix=HELP
