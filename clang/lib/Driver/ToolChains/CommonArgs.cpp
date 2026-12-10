@@ -2470,7 +2470,8 @@ unsigned tools::getDwarfVersion(const ToolChain &TC,
         TC.getDriver().Diag(diag::err_drv_unsupported_opt_for_target)
             << GDwarfN->getSpelling() << TC.getTriple().str();
     }
-  // Implements: IRS036
+  // Records the e200 behavior covered by CommonArgs.
+  // [Req: IRS036]
   // The e200z4251n3 toolchain interface defaults to DWARF 4; -gdwarf-5 and
   // -fdebug-default-version still select another version.
   if (DwarfVersion == 0 && TC.getTriple().isPPC32() &&
