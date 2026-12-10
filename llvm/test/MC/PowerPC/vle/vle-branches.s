@@ -152,4 +152,5 @@ fwd:
 # REL: 0x84 R_PPC_VLE_REL15 ext 0x0
 # REL: 0x88 R_PPC_VLE_REL8 ext 0x0
 # REL: 0x8A R_PPC_VLE_REL8 ext 0x0
-# Verifies: SRS039
+# Records the e200 behavior covered by vle-branches.
+# [Req: SRS039]
