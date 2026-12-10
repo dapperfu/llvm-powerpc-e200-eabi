@@ -1,6 +1,6 @@
 ; Selecting the e200z425n3 generates VLE. The device spelling is the
 ; driver's alias and is checked with the driver.
-; Verifies: SRS180
+; [Req: SRS180]
 
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z425n3 %s -o %t425.s
 ; RUN: FileCheck %s < %t425.s
