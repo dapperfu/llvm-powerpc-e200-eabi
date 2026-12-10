@@ -28,8 +28,10 @@
 #include <cstdint>
 using namespace llvm;
 
-// Implements: SRS038
-// Implements: SRS040
+// Records the e200 behavior covered by PPCAsmBackend.
+// [Req: SRS038]
+// [Req: SRS040]
+
 static uint64_t adjustFixupValue(MCContext &Ctx, const MCFixup &Fixup,
                                  unsigned Kind, uint64_t Value,
                                  const MCValue &Target, StringRef SecName,
@@ -63,6 +65,7 @@ static uint64_t adjustFixupValue(MCContext &Ctx, const MCFixup &Fixup,
     }
   };
 
+  // VLE branch displacements are in halfwords (VLEPIM Rev. 1, Table 2-4).
   // VLE branch displacements are in halfwords (VLEPIM Rev. 1, Table 2-4).
   auto checkVLEBrFixup = [&](unsigned Bits) {
     int64_t SVal = int64_t(Value);
@@ -107,6 +110,7 @@ static uint64_t adjustFixupValue(MCContext &Ctx, const MCFixup &Fixup,
   case PPC::fixup_ppc_pcrel34:
   case PPC::fixup_ppc_imm34:
     return Value & 0x3ffffffff;
+  // Adds the e200 behavior in adjustFixupValue.
   // VLE split fields (VLEPIM Rev. 1, Figure 2-2). Instruction bits 6:10 are
   // value bits 21:25, bits 11:15 are value bits 16:20, and bits 21:31 are
   // value bits 0:10.
@@ -136,6 +140,7 @@ static unsigned getFixupKindNumBytes(unsigned Kind) {
   case FK_Data_1:
     return 1;
   case FK_Data_2:
+  // Adds the e200 behavior in getFixupKindNumBytes.
   case PPC::fixup_ppc_vle_rel8:
   case PPC::fixup_ppc_half16:
   case PPC::fixup_ppc_half16ds:
@@ -147,6 +152,7 @@ static unsigned getFixupKindNumBytes(unsigned Kind) {
   case PPC::fixup_ppc_br24:
   case PPC::fixup_ppc_br24abs:
   case PPC::fixup_ppc_br24_notoc:
+  // Adds the e200 behavior in getFixupKindNumBytes.
   case PPC::fixup_ppc_vle_split16a:
   case PPC::fixup_ppc_vle_split16d:
   case PPC::fixup_ppc_vle_sda21:
@@ -215,9 +221,13 @@ public:
     }
   }
 
-  // Implements: SRS036
+  // Records the e200 behavior covered by PPCAsmBackend.
+  // [Req: SRS036]
+
   bool writeNopData(raw_ostream &OS, uint64_t Count,
                     const MCSubtargetInfo *STI) const override {
+    // Adds the e200 behavior in writeNopData.
+    // [Req: SRS036]
     // VLE code is halfword aligned and is padded with se_nop (se_or 0, 0;
     // VLEPIM Rev. 1, Table A-23), as GNU as -mvle does. An odd byte, which can
     // only follow data, is zero.
@@ -254,6 +264,7 @@ MCFixupKindInfo PPCAsmBackend::getFixupKindInfo(MCFixupKind Kind) const {
       {"fixup_ppc_imm32", 0, 32, 0},
       {"fixup_ppc_pcrel34", 0, 34, 0},
       {"fixup_ppc_imm34", 0, 34, 0},
+      // Adds the e200 behavior in PPCAsmBackend::getFixupKindInfo.
       {"fixup_ppc_nofixup", 0, 0, 0},
       {"fixup_ppc_half16dq", 0, 14, 0},
       {"fixup_ppc_vle_split16a", 0, 32, 0},
@@ -276,6 +287,7 @@ MCFixupKindInfo PPCAsmBackend::getFixupKindInfo(MCFixupKind Kind) const {
       {"fixup_ppc_imm32", 0, 32, 0},
       {"fixup_ppc_pcrel34", 0, 34, 0},
       {"fixup_ppc_imm34", 0, 34, 0},
+      // Adds the e200 behavior in PPCAsmBackend::getFixupKindInfo.
       {"fixup_ppc_nofixup", 0, 0, 0},
       {"fixup_ppc_half16dq", 2, 14, 0},
       {"fixup_ppc_vle_split16a", 0, 32, 0},
