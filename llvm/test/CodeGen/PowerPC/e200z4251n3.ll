@@ -116,7 +116,8 @@ define i8 @cmpxchg8(ptr %p, i8 %old, i8 %new) {
 }
 
 declare float @llvm.fmuladd.f32(float, float, float)
-; Verifies: SRS004
-; Verifies: SRS006
-; Verifies: SRS005
-; Verifies: SRS001
+; Records the e200 behavior covered by e200z4251n3.
+; [Req: SRS004]
+; [Req: SRS006]
+; [Req: SRS005]
+; [Req: SRS001]
