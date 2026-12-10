@@ -123,13 +123,10 @@ SRS168	C1	document	host demonstration
 SRS169	C1	document	analysis
 SRS170	C1,C2	document	Closed by a recorded run of the baseline regression suite against c1944abf9538 (only the known attr-availability-erroneous-diags.c failure, which fails on the baseline too).
 SRS171	C1,C2	too-much	output identity for every other processor
-SRS172	C1	document	inspection; trace_check
 SRS173	C1	document	inspection; build log
 SRS174	C1	document	inspection
 SRS175	C1	document	inspection; register sources
 SRS176	C1	document	inspection
-SRS177	C1	document	inspection; trace_check
-SRS178	C1	code	relocatable install tree (Makefile fixed prefix)
 SRS179	C1	code	SHA-256 manifest in package
 SRS181	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS183	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
@@ -159,8 +156,6 @@ SRS226	C2	test	linker scripts place the data-sheet windows; no test file carries
 SRS227	C2	test	startup initialises data and starts the other cores; no test file carries a Verifies comment
 SRS228	C2	test	Makefile rebuilds one core and merges the flash file; no test file carries a Verifies comment
 SRS237	C2	test	e200z425Bn3 model is linked; no test file carries a Verifies comment
-SRS239	C2	test	LSP decode is linked; lsp-encoding.s still uses a pending verify comment
-SRS240	C2	test	LSP intrinsics and SPEFSCR aliases are linked; builtin tests still use a pending verify comment
 SRS241	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
 SRS242	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
 SRS243	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
@@ -243,3 +238,14 @@ IRS097	C1,C2	code	Requirements baseline only. No Implements comment was added ou
 IRS098	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
 IRS099	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
 IRS100	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS001	C1	code	VLE-only MPC5744P mode has no Implements comment on the processor definition.
+SRS006	C1	code	Processor-implied features have no Implements comment on the processor definition.
+SRS008	C1	code	Target registration in every tool has no Implements comment.
+SRS026	C1	code	Unimplemented instructions have no Implements comment on the feature definition.
+SRS211	C1	code	MPC5748G leaving other processors unchanged has no Implements comment.
+SRS215	C1	code	The e200z760 instruction set has no Implements comment on the feature definition.
+SRS216	C1	code	The e200z759n3 instruction set has no Implements comment on the feature definition.
+SRS229	C2	test	C library variants are linked from the runtime build. No test file carries a Verifies comment.
+SRS230	C2	test	Default C library headers are linked from the runtime build. No test file carries a Verifies comment.
+SRS231	C2	test	The C library link is recorded on the runtime build. No test file carries a Verifies comment.
+SRS235	C1,C2	code	MPC5777 additions leaving other processors unchanged have no Implements or Verifies comment.
