@@ -21,6 +21,7 @@
 # OBJ-NEXT:   SHF_EXECINSTR (0x4)
 # OBJ-NEXT:   SHF_PPC_VLE (0x10000000)
 # OBJ-NEXT: ]
-# Verifies: IRS017
-# Verifies: SRS042
-# Verifies: IRS021
+# Records the e200 behavior covered by section-flag.
+# [Req: IRS017]
+# [Req: SRS042]
+# [Req: IRS021]
