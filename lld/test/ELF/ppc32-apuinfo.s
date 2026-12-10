@@ -45,5 +45,6 @@ _start:
 .long 8, 4, 1
 .asciz "APUinfo"
 .long 0x00010001
-# Verifies: SRS129
-# Verifies: IRS024
+# Records the e200 behavior covered by ppc32-apuinfo.
+# [Req: SRS129]
+# [Req: IRS024]
