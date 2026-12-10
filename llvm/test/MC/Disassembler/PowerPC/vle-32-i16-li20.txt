@@ -62,5 +62,6 @@
 
 # CHECK: e_add16i 3, 0, 1
 0x1c 0x60 0x00 0x01
-# Verifies: SRS049
-# Verifies: SRS050
+# Records the e200 behavior covered by vle-32-i16-li20.
+# [Req: SRS049]
+# [Req: SRS050]
