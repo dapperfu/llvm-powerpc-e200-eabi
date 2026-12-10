@@ -62,4 +62,5 @@
 e_sc
 e_sc 0
 e_sc 1
-# Verifies: SRS023
+# Records the e200 behavior covered by vle-esc.
+# [Req: SRS023]
