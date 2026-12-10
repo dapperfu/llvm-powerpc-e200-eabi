@@ -83,10 +83,14 @@ public:
                           const MCSubtargetInfo &STI, raw_ostream &O);
   void printImmZeroOperand(const MCInst *MI, unsigned OpNo,
                            const MCSubtargetInfo &STI, raw_ostream &O);
-  // Implements: SRS055
+  // Records the e200 behavior covered by PPCInstPrinter.
+  // [Req: SRS055]
+
   void printVLEBranchOperand(const MCInst *MI, uint64_t Address, unsigned OpNo,
                              const MCSubtargetInfo &STI, raw_ostream &O);
-  // Implements: SRS054
+  // Records the e200 behavior covered by PPCInstPrinter.
+  // [Req: SRS054]
+
   bool printVLECondBranch(const MCInst *MI, uint64_t Address,
                           const MCSubtargetInfo &STI, raw_ostream &O);
   void printBranchOperand(const MCInst *MI, uint64_t Address, unsigned OpNo,
