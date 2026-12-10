@@ -40,6 +40,7 @@
 .endif
   .section .rodata,"a",@progbits
   .long 1
-# Verifies: SRS042
-# Verifies: SRS043
-# Verifies: IRS024
+# Records the e200 behavior covered by vle-sections.
+# [Req: SRS042]
+# [Req: SRS043]
+# [Req: IRS024]
