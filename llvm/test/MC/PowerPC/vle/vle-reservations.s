@@ -21,4 +21,5 @@ stbcx. 3, 4, 5
 # CHECK: sthcx. 3, 4, 5 # encoding: [0x7c,0x64,0x2d,0xad]
 # DIS: sthcx. 3, 4, 5
 sthcx. 3, 4, 5
-# Verifies: SRS021
+# Records the e200 behavior covered by vle-reservations.
+# [Req: SRS021]
