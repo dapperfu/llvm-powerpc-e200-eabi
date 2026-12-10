@@ -23,6 +23,7 @@ def P10ST_Read : SchedRead;
 def P10SX_Read : SchedRead;
 def P10vMU_Read : SchedRead;
 
+// Defines the P10Model scheduling model.
 def P10Model : SchedMachineModel {
   let IssueWidth = 8;
   let MicroOpBufferSize = 44;
