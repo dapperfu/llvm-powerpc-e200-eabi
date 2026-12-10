@@ -3610,7 +3610,10 @@ template <class ELFT> void LinkerDriver::link(opt::InputArgList &args) {
     mergeRISCVAttributesSections(ctx);
 
   // Merge .PPC.EMB.apuinfo sections.
-  // Implements: SRS129
+  // [Req: SRS129]
+
+  // Adds the e200 behavior in LinkerDriver::link.
+  // [Req: SRS129]
   if (ctx.arg.emachine == EM_PPC)
     mergePPC32APUInfoSections(ctx);
 
