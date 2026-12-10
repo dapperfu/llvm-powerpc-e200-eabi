@@ -364,8 +364,10 @@ public:
   // mtspr) is encoded by PPCMCCodeEmitter::getMachineOpValue, which has no
   // fixup, so a symbol there ("mtspr CTR, 1") is an invalid operand rather
   // than an encoder abort.
+  // Reports whether is Imm holds for the e200 target.
   bool isImm() const override { return Kind == Immediate; }
   // The symbol of a TLS call, encoded as a fixup by getTLSCallEncoding.
+  // Reports whether is TLS Call Sym holds for the e200 target.
   bool isTLSCallSym() const { return Kind == Expression; }
 
   template <uint64_t N> bool isUImm() const {
@@ -374,17 +376,24 @@ public:
   template <uint64_t N> bool isSImm() const {
     return Kind == Immediate && isInt<N>(getImm());
   }
+  // Reports whether is U 5 Imm X 2 holds for the e200 target.
   bool isU5ImmX2() const { return isUImm<5>() && (getImm() & 1) == 0; }
   bool isU6ImmX2() const { return isUImm<6>() && (getImm() & 1) == 0; }
+  // Reports whether is U 6 Imm X 4 holds for the e200 target.
   bool isU6ImmX4() const { return isUImm<6>() && (getImm() & 3) == 0; }
   bool isU7ImmX4() const { return isUImm<7>() && (getImm() & 3) == 0; }
   bool isU8ImmX8() const { return isUImm<8>() && (getImm() & 7) == 0; }
   // SPE2 update-form displacements and the evxtrd offset, which must not
   // be 0 (SPE2PIM 3.2.2, p. 3-957).
+  // Reports whether is U 3 Imm NZ holds for the e200 target.
   bool isU3ImmNZ() const { return isUImm<3>() && getImm() != 0; }
+  // Reports whether is U 5 Imm NZ holds for the e200 target.
   bool isU5ImmNZ() const { return isUImm<5>() && getImm() != 0; }
+  // Reports whether is U 6 Imm X 2 NZ holds for the e200 target.
   bool isU6ImmX2NZ() const { return isU6ImmX2() && getImm() != 0; }
+  // Reports whether is U 7 Imm X 4 NZ holds for the e200 target.
   bool isU7ImmX4NZ() const { return isU7ImmX4() && getImm() != 0; }
+  // Reports whether is U 8 Imm X 8 NZ holds for the e200 target.
   bool isU8ImmX8NZ() const { return isU8ImmX8() && getImm() != 0; }
 
   bool isU16Imm() const { return isExtImm<16>(/*Signed*/ false, 1); }
@@ -436,6 +445,7 @@ public:
                                   (getImm() & 3) == 0); }
   bool isImmZero() const { return Kind == Immediate && getImm() == 0; }
   bool isRegNumber() const { return Kind == Immediate && isUInt<5>(getImm()); }
+  // Reports whether is Reg Number NZ holds for the e200 target.
   bool isRegNumberNZ() const { return isRegNumber() && getImm() != 0; }
   bool isACCRegNumber() const {
     return Kind == Immediate && isUInt<3>(getImm());
@@ -471,17 +481,25 @@ public:
 
   // GPRs that the 16-bit VLE formats can name (VLEPEM Table A-1): RX, RY and
   // RZ name GPR0-GPR7 and GPR24-GPR31, ARX and ARY name GPR8-GPR23.
-  // Implements: SRS034
+  // [Req: SRS034]
+
+  // RZ name GPR0-GPR7 and GPR24-GPR31, ARX and ARY name GPR8-GPR23.
+  // [Req: SRS034]
   bool isVLEGPRNumber() const {
     return isRegNumber() && (getImm() < 8 || getImm() >= 24);
   }
+  // Reports whether is VLE Alt GPR Number holds for the e200 target.
+  // [Req: SRS034]
   bool isVLEAltGPRNumber() const {
     return isRegNumber() && getImm() >= 8 && getImm() < 24;
   }
   // BI32 names a bit of CR0-CR3 and BI16 a bit of CR0 (VLEPEM 2.3.2).
+  // Reports whether is VLECR Bit Number holds for the e200 target.
   bool isVLECRBitNumber() const { return isCRBitNumber() && getCRBit() < 16; }
+  // Reports whether is VLECR 0 Bit Number holds for the e200 target.
   bool isVLECR0BitNumber() const { return isCRBitNumber() && getCRBit() < 4; }
   // BD8, BD15 and BD24 hold signed halfword displacements (VLEPEM Table 3-2).
+  // Reports whether is VLE Branch Target holds for the e200 target.
   template <unsigned Width> bool isVLEBranchTarget() const {
     if (Kind == Expression)
       return true;
@@ -489,14 +507,17 @@ public:
            isInt<Width + 1>(getImm());
   }
   // BF32 and BI32 name CR0-CR3 (VLEPEM 2.3.1.1, Table A-1).
+  // Reports whether is VLECC Reg Number holds for the e200 target.
   bool isVLECCRegNumber() const { return isCCRegNumber() && getCCReg() < 4; }
   // An SCI8 operand is a 32-bit value that F, SCL and UI8 can represent
   // (VLEPEM Table 3-2).
+  // Reports whether is VLESCI 8 holds for the e200 target.
   bool isVLESCI8() const {
     return Kind == Immediate && (isInt<32>(getImm()) || isUInt<32>(getImm())) &&
            PPC::encodeVLESCI8(getImm()).has_value();
   }
   // OIM5 is an immediate in the range 1-32 (VLEPEM Table 3-2).
+  // Reports whether is VLEO Imm 5 holds for the e200 target.
   bool isVLEOImm5() const {
     return Kind == Immediate && getImm() >= 1 && getImm() <= 32;
   }
@@ -518,10 +539,12 @@ public:
     Inst.addOperand(MCOperand::createReg(RRegs[getRegNum()]));
   }
 
+  // Adds reg vlegprc operands for the e200 code generator.
   void addRegVLEGPRCOperands(MCInst &Inst, unsigned N) const {
     addRegGPRCOperands(Inst, N);
   }
 
+  // Adds reg vle alt gprc operands for the e200 code generator.
   void addRegVLEAltGPRCOperands(MCInst &Inst, unsigned N) const {
     addRegGPRCOperands(Inst, N);
   }
@@ -610,6 +633,7 @@ public:
     Inst.addOperand(MCOperand::createReg(SPERegs[getRegNum()]));
   }
 
+  // Adds reg sperc nor 0 operands for the e200 code generator.
   void addRegSPERC_NOR0Operands(MCInst &Inst, unsigned N) const {
     addRegSPERCOperands(Inst, N);
   }
@@ -669,6 +693,7 @@ public:
     Inst.addOperand(MCOperand::createReg(CRRegs[getCCReg()]));
   }
 
+  // Adds reg vlecrrc operands for the e200 code generator.
   void addRegVLECRRCOperands(MCInst &Inst, unsigned N) const {
     addRegCRRCOperands(Inst, N);
   }
@@ -729,6 +754,7 @@ public:
     addNegOperand(Inst, Op, Ctx);
   }
 
+  // Create an MCOperand using the static helper function.
   void addVLEBranchTargetOperands(MCInst &Inst, unsigned N) const {
     assert(N == 1 && "Invalid number of operands!");
     if (Kind == Immediate)
@@ -1056,6 +1082,7 @@ void PPCAsmParser::processInstruction(MCInst &Inst,
     Inst = TmpInst;
     break;
   }
+  // VLE simplified mnemonics (VLEPIM Rev. 1, Appendix A and Table A-23).
   // VLE simplified mnemonics (VLEPIM Rev. 1, Appendix A and Table A-23).
   case PPC::E_ROTRWI:
   case PPC::E_CLRRWI:
@@ -1472,11 +1499,13 @@ static std::string PPCMnemonicSpellCheck(StringRef S, const FeatureBitset &FBS,
 // is expected by the instruction. Returns true if the memory operand syntax is
 // valid; otherwise, returns false.
 static bool validateMemOp(const OperandVector &Operands, bool isMemriOp) {
+  // Adds the e200 behavior in validateMemOp.
   // The base register is the fourth parsed operand ("lwz 3, 0(4)"), or the
   // third when D(RA) is the only operand (VLE "e_lmvgprw 0(1)").
   size_t BaseIdx = Operands.size() == 3 ? 2 : 3;
   for (size_t idx = 0; idx < Operands.size(); ++idx) {
     const PPCOperand &Op = static_cast<const PPCOperand &>(*Operands[idx]);
+    // Adds the e200 behavior in validateMemOp.
     if (Op.isMemOpBase() != (idx == BaseIdx && isMemriOp))
       return false;
   }
@@ -1486,7 +1515,10 @@ static bool validateMemOp(const OperandVector &Operands, bool isMemriOp) {
 // In VLE code, an instruction must be a VLE instruction or a Book E
 // instruction whose encoding VLE keeps (VLEPEM 2.2.1 and Table B-3). As with
 // GNU as -mvle, the others are rejected.
-// Implements: SRS035
+// [Req: SRS035]
+
+// GNU as -mvle, the others are rejected.
+// [Req: SRS035]
 bool PPCAsmParser::isAvailableInVLE(const MCInst &Inst) {
   if (!CodeEmitter)
     CodeEmitter.reset(createPPCMCCodeEmitter(MII, getContext()));
@@ -1495,6 +1527,7 @@ bool PPCAsmParser::isAvailableInVLE(const MCInst &Inst) {
 
 // Operand constraints of the VLE simplified mnemonics that the operand classes
 // cannot express (VLEPIM Rev. 1, Table A-23, A.2.1 and A.6).
+// Reports whether is Valid VLE Pseudo holds for the e200 target.
 static bool isValidVLEPseudo(const MCInst &Inst) {
   auto Imm = [&](unsigned I) { return Inst.getOperand(I).getImm(); };
   auto IsConst = [&](unsigned I) { return Inst.getOperand(I).isImm(); };
@@ -1529,7 +1562,11 @@ static bool isValidVLEPseudo(const MCInst &Inst) {
   }
 }
 
-// Implements: SRS035
+// Records the e200 behavior covered by PPCAsmParser.
+// [Req: SRS035]
+
+// Records the e200 behavior covered by PPCAsmParser.
+// [Req: SRS035]
 unsigned PPCAsmParser::checkTargetMatchPredicate(MCInst &Inst) {
   if (!isValidVLEPseudo(Inst))
     return Match_InvalidOperand;
@@ -1538,8 +1575,10 @@ unsigned PPCAsmParser::checkTargetMatchPredicate(MCInst &Inst) {
   return Match_Success;
 }
 
-// Implements: SRS031
-// Implements: SRS033
+// Records the e200 behavior covered by PPCAsmParser.
+// [Req: SRS031]
+// [Req: SRS033]
+
 bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
                                            OperandVector &Operands,
                                            MCStreamer &Out, uint64_t &ErrorInfo,
@@ -1549,8 +1588,13 @@ bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
   // reject them by name. The e200z4204n3 keeps scalar efs* and rejects SPE
   // vector forms through FeatureOnlyScalarEFP. VLE mnemonics assemble for
   // both processors.
-  // Implements: SRS220
-  // Implements: SRS221
+  // Records the e200 behavior covered by PPCAsmParser.
+  // [Req: SRS220]
+  // [Req: SRS221]
+
+  // Adds the e200 behavior in PPCAsmParser::matchAndEmitInstruction.
+  // [Req: SRS220]
+  // [Req: SRS221]
   if (getSTI().getCPU() == "e200z210n3" && !Operands.empty()) {
     PPCOperand &First = static_cast<PPCOperand &>(*Operands[0]);
     if (First.isToken()) {
@@ -1570,6 +1614,7 @@ bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
       return Error(IDLoc, "invalid operand for instruction");
     // Post-process instructions (typically extended mnemonics)
     processInstruction(Inst, Operands);
+    // Adds the e200 behavior in PPCAsmParser::matchAndEmitInstruction.
     if (getSTI().hasFeature(PPC::FeatureVLE) && !isAvailableInVLE(Inst))
       return Error(IDLoc, "instruction is not available in VLE code");
     Inst.setLoc(IDLoc);
@@ -1577,6 +1622,7 @@ bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
     return false;
   case Match_MissingFeature:
     return Error(IDLoc, "instruction use requires an option to be enabled");
+  // Adds the e200 behavior in PPCAsmParser::matchAndEmitInstruction.
   case Match_NotAvailableInVLE:
     return Error(IDLoc, "instruction is not available in VLE code");
   case Match_MnemonicFail: {
@@ -1875,6 +1921,7 @@ bool PPCAsmParser::parseInstruction(ParseInstructionInfo &Info, StringRef Name,
                                     SMLoc NameLoc, OperandVector &Operands) {
   // The first operand is the token for the instruction name.
   // If the next character is a '+' or '-', we need to add it to the
+  // Adds the e200 behavior in PPCAsmParser::parseInstruction.
   // instruction name, to match what TableGen is doing. Only a sign written
   // right after the mnemonic is a branch hint ("beq+"); after a space it
   // starts an operand, as in "e_stmvgprw -8(1)".
@@ -1883,11 +1930,13 @@ bool PPCAsmParser::parseInstruction(ParseInstructionInfo &Info, StringRef Name,
            NameLoc.getPointer() + Name.size();
   };
   std::string NewOpcode;
+  // Adds the e200 behavior in PPCAsmParser::parseInstruction.
   if (IsHintSuffix() && parseOptionalToken(AsmToken::Plus)) {
     NewOpcode = std::string(Name);
     NewOpcode += '+';
     Name = NewOpcode;
   }
+  // Adds the e200 behavior in PPCAsmParser::parseInstruction.
   if (IsHintSuffix() && parseOptionalToken(AsmToken::Minus)) {
     NewOpcode = std::string(Name);
     NewOpcode += '-';
