@@ -211,4 +211,5 @@ entry:
   store i32 2, ptr %b, align 4
   ret void
 }
-; Verifies: SRS097
+; Records the e200 behavior covered by base-select.
+; [Req: SRS097]
