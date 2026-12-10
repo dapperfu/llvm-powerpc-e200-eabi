@@ -135,6 +135,7 @@ const char *PPC::stripRegisterPrefix(const char *RegName) {
 // SCI8: UI8 is shifted left by 8 * SCL bits and every other bit of the 32-bit
 // value is F (VLEPEM Table 3-2). As GNU as does, take the smallest SCL that
 // works.
+// Defines encode VLESCI 8 for the e200 target.
 std::optional<unsigned> PPC::encodeVLESCI8(uint32_t Value) {
   for (unsigned SCL = 0; SCL < 4; ++SCL) {
     unsigned Shift = 8 * SCL;
@@ -149,7 +150,11 @@ std::optional<unsigned> PPC::encodeVLESCI8(uint32_t Value) {
   return std::nullopt;
 }
 
-// Implements: SRS021
+// Records the e200 behavior covered by PPCMCTargetDesc.
+// [Req: SRS021]
+
+// Records the e200 behavior covered by PPCMCTargetDesc.
+// [Req: SRS021]
 bool PPC::isVLESharedInstr(uint32_t Insn) {
   struct SharedInstr {
     uint32_t Opcode;
@@ -164,7 +169,11 @@ bool PPC::isVLESharedInstr(uint32_t Insn) {
   });
 }
 
-// Implements: SRS035
+// Records the e200 behavior covered by PPCMCTargetDesc.
+// [Req: SRS035]
+
+// Records the e200 behavior covered by PPCMCTargetDesc.
+// [Req: SRS035]
 bool PPC::isAvailableInVLE(const MCInst &Inst, const MCInstrInfo &MCII,
                            MCCodeEmitter &Emitter,
                            const MCSubtargetInfo &STI) {
@@ -189,6 +198,7 @@ bool PPC::isAvailableInVLE(const MCInst &Inst, const MCInstrInfo &MCII,
   return isVLESharedInstr(Insn);
 }
 
+// Decodes vlesci 8 for the e200 target.
 uint32_t PPC::decodeVLESCI8(unsigned Field) {
   bool F = (Field >> 10) & 1;
   unsigned Shift = 8 * ((Field >> 8) & 3);
@@ -289,9 +299,14 @@ static MCRegisterInfo *createPPCMCRegisterInfo(const Triple &TT) {
 //   review is outstanding.
 // The generic e200z4 model stays the e200z4 reference-manual core
 // and is not in this list.
-// Implements: SRS207
-// Implements: SRS209
-// Implements: IRS054
+// [Req: SRS207]
+// [Req: SRS209]
+// [Req: IRS054]
+
+// Reports whether is Rejected E 200 Name holds for the e200 target.
+// [Req: SRS207]
+// [Req: SRS209]
+// [Req: IRS054]
 static bool isRejectedE200Name(StringRef CPU) {
   return CPU == "e200z2" || CPU == "e200z420" || CPU == "e200z210" ||
          CPU == "e200Z4" || CPU == "e200Z2" || CPU == "mpc5748g" ||
@@ -304,9 +319,15 @@ static bool isRejectedE200Name(StringRef CPU) {
 
 static MCSubtargetInfo *createPPCMCSubtargetInfo(const Triple &TT,
                                                  StringRef CPU, StringRef FS) {
-  // Implements: SRS217
-  // Implements: IRS058
-  // Implements: IRS059
+  // Records the e200 behavior covered by PPCMCTargetDesc.
+  // [Req: SRS217]
+  // [Req: IRS058]
+  // [Req: IRS059]
+
+  // Encoding is Y. Original publisher: Freescale Semiconductor.
+  // [Req: SRS217]
+  // [Req: IRS058]
+  // [Req: IRS059]
   if (const PPC::E200AmbiguousCPU *Ambiguous = PPC::ambiguousE200CPU(CPU)) {
     errs() << "error: CPU '" << CPU << "' is ambiguous\n"
            << "note: " << Ambiguous->What << "\n"
@@ -432,8 +453,12 @@ static MCSubtargetInfo *createPPCMCSubtargetInfo(const Triple &TT,
 
   // The cover spelling is the one e200z760 model.
   // A family prefix such as e200z7 does not select one core.
-  // Implements: SRS213
-  // Implements: IRS057
+  // [Req: SRS213]
+  // [Req: IRS057]
+
+  // Adds the e200 behavior in createPPCMCSubtargetInfo.
+  // [Req: SRS213]
+  // [Req: IRS057]
   CPU = PPC::exactE200z760Spelling(PPC::normalizeCPUName(CPU));
 
   // Set some default feature to MC layer.
@@ -638,7 +663,11 @@ public:
     //   Evidence: Device-to-core configuration traceability.
     //   Review: AI-assisted reference check only. Independent human
     //   review is outstanding.
-    // Implements: SRS223
+    // Records the e200 behavior covered by PPCMCTargetDesc.
+    // [Req: SRS223]
+
+    // Adds the e200 behavior in finish.
+    // [Req: SRS223]
     static_cast<PPCELFStreamer &>(Streamer).emitAPUInfo();
   }
 
@@ -774,10 +803,12 @@ class PPCMCInstrAnalysis : public MCInstrAnalysis {
   uint32_t GPRState[32] = {};
   std::bitset<32> GPRValid;
 
+  // Reports whether is GPR holds for the e200 target.
   static bool isGPR(MCRegister Reg) {
     return Reg.id() >= PPC::R0 && Reg.id() <= PPC::R31;
   }
 
+  // Defines set GPR State for the e200 target.
   void setGPRState(MCRegister Reg, std::optional<uint32_t> Value) {
     if (!isGPR(Reg))
       return;
@@ -787,12 +818,14 @@ class PPCMCInstrAnalysis : public MCInstrAnalysis {
       GPRState[Index] = *Value;
   }
 
+  // Returns the gpr state for the e200 code generator.
   std::optional<uint32_t> getGPRState(MCRegister Reg) const {
     if (!isGPR(Reg) || !GPRValid[Reg.id() - PPC::R0])
       return std::nullopt;
     return GPRState[Reg.id() - PPC::R0];
   }
 
+  // Reports whether is PPC 32 holds for the e200 target.
   static bool isPPC32(const MCSubtargetInfo *STI) {
     return STI && STI->getTargetTriple().isPPC32();
   }
@@ -808,6 +841,7 @@ class PPCMCInstrAnalysis : public MCInstrAnalysis {
   // The value that an address-building instruction writes, if it is a high
   // half or its source register is tracked. The operand orders are those of
   // the MCInst, with tied sources (e_add2is, e_or2i, se_addi) present.
+  // Defines evaluate Address Step for the e200 target.
   std::optional<AddressStep> evaluateAddressStep(const MCInst &Inst) const {
     auto Op = [&](unsigned I) -> const MCOperand & {
       return Inst.getOperand(I);
@@ -886,8 +920,10 @@ public:
   explicit PPCMCInstrAnalysis(const MCInstrInfo *Info)
       : MCInstrAnalysis(Info) {}
 
+  // Defines reset State for the e200 target.
   void resetState() override { GPRValid.reset(); }
 
+  // Defines update State for the e200 target.
   void updateState(const MCInst &Inst, const MCSubtargetInfo *STI,
                    uint64_t Addr) override {
     if (!isPPC32(STI))
@@ -969,6 +1005,7 @@ public:
         Info->get(Inst.getOpcode()).operands()[NumOps - 1].OperandType !=
             MCOI::OPERAND_PCREL)
       return false;
+    // Adds the e200 behavior in evaluateBranch.
     // VLE branch displacements count halfwords (VLEPEM Table 3-2); the others
     // count words.
     uint64_t Scale =
