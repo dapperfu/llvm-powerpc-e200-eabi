@@ -299,12 +299,15 @@ def PPCxsminc : SDNode<"PPCISD::XSMINC", SDT_PPCFPMinMax, []>;
 // Constant.  Selected naively, these turn into 'lis G+C' and 'li G+C',
 // though these are usually folded into other nodes.
 def PPChi       : SDNode<"PPCISD::Hi", SDTIntBinOp, []>;
+// Defines the PP Clo definition used by the e200 PowerPC target.
 def PPClo       : SDNode<"PPCISD::Lo", SDTIntBinOp, []>;
 
 // The address of a global in the EABI small data areas: sym@sda21 from base
 // 0, which the linker replaces with r13 (.sdata, .sbss), r2 (.sdata2) or r0.
 // Unlike PPClo it is not an offset from another register.
-// Implements: SRS071
+// [Req: SRS071]
+
+// 0, which the linker replaces with r13 (.sdata, .sbss), r2 (.sdata2) or r0.
 def PPCsda21    : SDNode<"PPCISD::SDA21", SDTIntUnaryOp, []>;
 
 // GPRC = TOC_ENTRY GA, TOC
@@ -1868,6 +1871,7 @@ let isCall = 1, PPC970_Unit = 7, Defs = [LR, RM], isCodeGenOnly = 1 in {
 // of VLE code, where it is not an instruction).
 let isCall = 1, isTerminator = 1, isReturn = 1, isBarrier = 1, Uses = [RM],
     Size = 0 in
+// Defines the TCRETUR Ndi definition used by the e200 PowerPC target.
 def TCRETURNdi :PPCEmitTimePseudo< (outs),
                         (ins calltarget:$dst, i32imm:$offset),
                  "#TC_RETURNd $dst $offset",
@@ -1876,6 +1880,7 @@ def TCRETURNdi :PPCEmitTimePseudo< (outs),
 
 let isCall = 1, isTerminator = 1, isReturn = 1, isBarrier = 1, Uses = [RM],
     Size = 0 in
+// Defines the TCRETUR Nai definition used by the e200 PowerPC target.
 def TCRETURNai :PPCEmitTimePseudo<(outs), (ins abscalltarget:$func, i32imm:$offset),
                  "#TC_RETURNa $func $offset",
                  [(PPCtc_return (i32 imm:$func), imm:$offset)]>;
@@ -2044,6 +2049,7 @@ def ICBLQ  : XForm_icbt<31, 198, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr)
                        "icblq. $CT, $addr", IIC_LdStLoad>, Requires<[HasICBT]>;
 def ICBT  : XForm_icbt<31, 22, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr),
                        "icbt $CT, $addr", IIC_LdStLoad>, Requires<[HasICBT]>;
+// Defines the ICBTLS definition used by the e200 PowerPC target.
 def ICBTLS : XForm_icbt<31, 486, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr),
                        "icbtls $CT, $addr", IIC_LdStLoad>, Requires<[HasICBT]>;
 
@@ -2052,15 +2058,20 @@ def ICBTLS : XForm_icbt<31, 486, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr)
 // e200z6 and e200z7 RMs list them (e200z4 RM Table 3-2, e200z6 RM Table 4-3,
 // e200z7 RM Table 9-9), and they keep their encoding in VLE code (VLEPEM
 // Table B-3).
+// Defines the DCBLC definition used by the e200 PowerPC target.
 def DCBLC    : XForm_icbt<31, 390, (outs),
                           (ins u4imm:$CT, (memrr $RA, $RB):$addr),
                           "dcblc $CT, $addr", IIC_LdStStore>,
                Requires<[IsBookE]>;
-// Implements: SRS024
+// Records the e200 behavior covered by PPCInstrInfo.
+// [Req: SRS024]
+
+// Records the e200 behavior covered by PPCInstrInfo.
 def DCBTLS   : XForm_icbt<31, 166, (outs),
                           (ins u4imm:$CT, (memrr $RA, $RB):$addr),
                           "dcbtls $CT, $addr", IIC_LdStLoad>,
                Requires<[IsBookE]>;
+// Defines the DCBTSTLS definition used by the e200 PowerPC target.
 def DCBTSTLS : XForm_icbt<31, 134, (outs),
                           (ins u4imm:$CT, (memrr $RA, $RB):$addr),
                           "dcbtstls $CT, $addr", IIC_LdStLoad>,
@@ -3088,6 +3099,7 @@ def MFCR : XFXForm_3<31, 19, (outs gprc:$RT), (ins),
                      PPC970_MicroCode, PPC970_Unit_CRU;
 } // hasExtraSrcRegAllocReq = 1
 
+// Defines the MCRXRX definition used by the e200 PowerPC target.
 def MCRXRX : X_BF3<31, 576, (outs crrc:$BF), (ins),
                    "mcrxrx $BF", IIC_BrMCRX>, Requires<[IsISA3_0]>;
 
@@ -3096,6 +3108,7 @@ def MCRXRX : X_BF3<31, 576, (outs crrc:$BF), (ins),
 // Every e200 core implements it (e200z4 RM Table 3-5 and the other e200 RMs'
 // instruction indexes).
 let Uses = [XER, CARRY], Defs = [XER, CARRY] in
+// Defines the MCRXR definition used by the e200 PowerPC target.
 def MCRXR : X_BF3<31, 512, (outs crrc:$BF), (ins),
                   "mcrxr $BF", IIC_BrMCRX>, Requires<[IsBookE]>;
 } // hasSideEffects = 0
@@ -3269,16 +3282,21 @@ defm SUBFZE : XOForm_3rc<31, 200, 0, (outs gprc:$RT), (ins gprc:$RA),
 def : InstAlias<"sub $rA, $rB, $rC", (SUBF gprc:$rA, gprc:$rC, gprc:$rB)>;
 def : InstAlias<"sub. $rA, $rB, $rC", (SUBF_rec gprc:$rA, gprc:$rC, gprc:$rB)>;
 def : InstAlias<"subc $rA, $rB, $rC", (SUBFC gprc:$rA, gprc:$rC, gprc:$rB)>;
+// Defines an e200 instruction pattern for this target.
 def : InstAlias<"subc. $rA, $rB, $rC", (SUBFC_rec gprc:$rA, gprc:$rC, gprc:$rB)>;
 // The overflow forms of sub and subc (VLEPIM Table A-2, sub[o][.] and
 // subc[o][.]). They are only accepted: subfo and subfco keep their own names
 // when printed.
+// Defines an e200 instruction pattern for this target.
 def : InstAlias<"subo $rA, $rB, $rC",
                 (SUBFO gprc:$rA, gprc:$rC, gprc:$rB), 0>;
+// Defines an e200 instruction pattern for this target.
 def : InstAlias<"subo. $rA, $rB, $rC",
                 (SUBFO_rec gprc:$rA, gprc:$rC, gprc:$rB), 0>;
+// Defines an e200 instruction pattern for this target.
 def : InstAlias<"subco $rA, $rB, $rC",
                 (SUBFCO gprc:$rA, gprc:$rC, gprc:$rB), 0>;
+// Defines an e200 instruction pattern for this target.
 def : InstAlias<"subco. $rA, $rB, $rC",
                 (SUBFCO_rec gprc:$rA, gprc:$rC, gprc:$rB), 0>;
 
@@ -3518,8 +3536,10 @@ def : Pat<(int_ppc_mffsl), (MFFSL)>;
 
 // Hi and Lo for Darwin Global Addresses.
 def : Pat<(PPChi tglobaladdr:$in, 0), (LIS tglobaladdr:$in)>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(PPClo tglobaladdr:$in, 0), (LI tglobaladdr:$in)>;
 // la rD, sym@sda21(0) (PowerPC EABI 4.8; R_PPC_EMB_SDA21).
+// Defines an e200 instruction pattern for this target.
 def : Pat<(i32 (PPCsda21 tglobaladdr:$in)), (LA (i32 ZERO), tglobaladdr:$in)>;
 def : Pat<(PPChi tconstpool:$in, 0), (LIS tconstpool:$in)>;
 def : Pat<(PPClo tconstpool:$in, 0), (LI tconstpool:$in)>;
@@ -3765,6 +3785,7 @@ def : Pat<(int_ppc_fnmadds f32:$A, f32:$B, f32:$C), (FNMADDS $A, $B, $C)>;
 def : Pat<(int_ppc_fre f64:$A), (FRE $A)>;
 def : Pat<(int_ppc_fres f32:$A), (FRES $A)>;
 def : Pat<(int_ppc_fnabs f64:$A), (FNABSD $A)>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(int_ppc_fnabss f32:$A), (FNABSS $A)>;
 
 include "PPCInstrAltivec.td"
@@ -3803,6 +3824,7 @@ class PPCAsmPseudo<string asm, dag iops>
 // Mask immediates for MMA instructions (2, 4 and 8 bits).
 def Msk2Imm : ImmLeaf<i32, [{ return isUInt<2>(Imm); }]>;
 def Msk4Imm : ImmLeaf<i32, [{ return isUInt<4>(Imm); }]>;
+// Defines the Msk 8 Imm definition used by the e200 PowerPC target.
 def Msk8Imm : ImmLeaf<i32, [{ return isUInt<8>(Imm); }]>;
 
 // Prefixed instructions may require access to the above defs at a later
@@ -4575,19 +4597,24 @@ def ISYNC : XLForm_2_ext<19, 150, 0, 0, 0, (outs), (ins),
 def ICBI : XForm_1a<31, 982, (outs), (ins (memrr $RA, $RB):$addr),
                     "icbi $addr", IIC_LdStICBI, []>;
 
+// Defines the WAIT definition used by the e200 PowerPC target.
 def WAIT : XForm_24_sync<31, 30, (outs), (ins u2imm:$L),
                          "wait $L", IIC_LdStLoad, []>,
            Requires<[NotBookEWait]>;
 
 // dnh of the Enhanced Debug category (Power ISA 2.07B, dnh; e200z4 RM 3.11.1).
-// Implements: SRS023
+// [Req: SRS023]
+
 let hasSideEffects = 1 in
+// Defines the DNH definition used by the e200 PowerPC target.
 def DNH : XFXForm_DUI<19, 198, (outs), (ins u5imm:$DUI, u10imm:$DUIS),
                       "dnh $DUI, $DUIS", IIC_BrB>, Requires<[HasDNH]>;
 
 // wait of the EREF Wait category: extended opcode 62 (EREF, wait; e200z4 RM
 // 3.13, where WC and WH are reserved).
-// Implements: SRS024
+// [Req: SRS024]
+
+// 3.13, where WC and WH are reserved).
 def WAITBookE : XForm_wait_WCWH<31, 62, (outs), (ins u2imm:$WC, u1imm:$WH),
                                 "wait $WC, $WH", IIC_LdStLoad>,
                 Requires<[HasBookEWait]>;
@@ -4875,6 +4902,7 @@ def : InstAlias<"sync", (SYNC 0)>, Requires<[HasSYNC]>;
 def : InstAlias<"hwsync", (SYNC 0), 0>, Requires<[HasSYNC]>;
 def : InstAlias<"msync", (SYNC 0), 0>, Requires<[HasSYNC]>;
 def : InstAlias<"lwsync", (SYNC 1)>, Requires<[HasSYNC]>;
+// Defines the PowerPC ptesync instruction.
 def : InstAlias<"ptesync", (SYNC 2)>, Requires<[HasSYNC]>;
 
 let Predicates = [NotBookEWait] in {
@@ -4882,6 +4910,7 @@ def : InstAlias<"wait", (WAIT 0)>;
 def : InstAlias<"waitrsv", (WAIT 1)>;
 def : InstAlias<"waitimpl", (WAIT 2)>;
 }
+// Defines the PowerPC wait instruction.
 def : InstAlias<"wait", (WAITBookE 0, 0)>, Requires<[HasBookEWait]>;
 
 def : InstAlias<"mbar", (MBAR 0)>, Requires<[IsBookE]>;
@@ -5020,70 +5049,123 @@ foreach SPRG = 0-3 in {
 // alone: mtesr/mfesr, mtdear/mfdear and mttcr/mftcr are the PPC4xx SPRs 980,
 // 981 and 986 below rather than ESR (62), DEAR (61) and TCR (340), and
 // mtsprg4-7 and mfsprg4-7 are above.
-// Implements: SRS014
+// [Req: SRS014]
+
+// EREF 2.0 Table 3-2 gives the same numbers for the registers it defines.
 multiclass E200SPRAlias<string name, int spr> {
+  // Defines the PowerPC mt instruction.
   def : InstAlias<"mt"#name#" $Rx", (MTSPR spr, gprc:$Rx), 0>;
+  // Defines the PowerPC mf instruction.
   def : InstAlias<"mf"#name#" $Rx", (MFSPR gprc:$Rx, spr), 0>;
 }
+// Defines the PowerPC mf instruction.
 class E200SPRReadAlias<string name, int spr>
   : InstAlias<"mf"#name#" $Rx", (MFSPR gprc:$Rx, spr), 0>;
 
+// Defines the PowerPC pid0 instruction.
 defm : E200SPRAlias<"pid0", 48>;
+// Defines the PowerPC decar instruction.
 defm : E200SPRAlias<"decar", 54>;
+// Defines the PowerPC csrr0 instruction.
 defm : E200SPRAlias<"csrr0", 58>;
+// Defines the PowerPC csrr1 instruction.
 defm : E200SPRAlias<"csrr1", 59>;
+// Defines the PowerPC ivpr instruction.
 defm : E200SPRAlias<"ivpr", 63>;
+// Defines the PowerPC usprg0 instruction.
 defm : E200SPRAlias<"usprg0", 256>;
+// Defines the PowerPC pir instruction.
 defm : E200SPRAlias<"pir", 286>;   // Read-only on the e200z1.
+// Defines the PowerPC dbsr instruction.
 defm : E200SPRAlias<"dbsr", 304>;  // mtspr clears the bits set in rS.
 foreach N = 0-2 in
+  // Defines the PowerPC dbcr instruction.
   defm : E200SPRAlias<"dbcr"#N, !add(N, 308)>;
 foreach N = 1-4 in
+  // Defines the PowerPC iac instruction.
   defm : E200SPRAlias<"iac"#N, !add(N, 311)>;
 foreach N = 1-2 in {
+  // Defines the PowerPC dac instruction.
   defm : E200SPRAlias<"dac"#N, !add(N, 315)>;
+  // Defines the PowerPC dvc instruction.
   defm : E200SPRAlias<"dvc"#N, !add(N, 317)>;
 }
+// Defines the PowerPC tsr instruction.
 defm : E200SPRAlias<"tsr", 336>;   // mtspr clears the bits set in rS.
 foreach N = 0-15 in
+  // Defines the PowerPC ivor instruction.
   defm : E200SPRAlias<"ivor"#N, !add(N, 400)>;
 foreach N = 32-35 in
+  // Defines the PowerPC ivor instruction.
   defm : E200SPRAlias<"ivor"#N, !add(N, 496)>;
+// Defines the PowerPC l1cfg0 instruction.
 def : E200SPRReadAlias<"l1cfg0", 515>;
+// Defines the PowerPC l1cfg1 instruction.
 def : E200SPRReadAlias<"l1cfg1", 516>;
+// Defines the PowerPC dbcr3 instruction.
 defm : E200SPRAlias<"dbcr3", 561>;
+// Defines the PowerPC dbcnt instruction.
 defm : E200SPRAlias<"dbcnt", 562>;
+// Defines the PowerPC dbcr4 instruction.
 defm : E200SPRAlias<"dbcr4", 563>;
+// Defines the PowerPC dbcr5 instruction.
 defm : E200SPRAlias<"dbcr5", 564>;
 foreach N = 5-8 in
+  // Defines the PowerPC iac instruction.
   defm : E200SPRAlias<"iac"#N, !add(N, 560)>;
+// Defines the PowerPC dberc0 instruction.
 def : E200SPRReadAlias<"dberc0", 569>;
+// Defines the PowerPC mcsrr0 instruction.
 defm : E200SPRAlias<"mcsrr0", 570>;
+// Defines the PowerPC mcsrr1 instruction.
 defm : E200SPRAlias<"mcsrr1", 571>;
+// Defines the PowerPC mcsr instruction.
 defm : E200SPRAlias<"mcsr", 572>;  // mtspr clears the bits set in rS.
+// Defines the PowerPC mcar instruction.
 defm : E200SPRAlias<"mcar", 573>;
+// Defines the PowerPC dsrr0 instruction.
 defm : E200SPRAlias<"dsrr0", 574>;
+// Defines the PowerPC dsrr1 instruction.
 defm : E200SPRAlias<"dsrr1", 575>;
+// Defines the PowerPC ddam instruction.
 defm : E200SPRAlias<"ddam", 576>;
+// Defines the PowerPC dbcr6 instruction.
 defm : E200SPRAlias<"dbcr6", 603>;
+// Defines the PowerPC sprg8 instruction.
 defm : E200SPRAlias<"sprg8", 604>;
+// Defines the PowerPC sprg9 instruction.
 defm : E200SPRAlias<"sprg9", 605>;
 foreach N = [0, 1, 2, 3, 4, 6] in
+  // Defines the PowerPC mas instruction.
   defm : E200SPRAlias<"mas"#N, !add(N, 624)>;
+// Defines the PowerPC tlb0cfg instruction.
 def : E200SPRReadAlias<"tlb0cfg", 688>;
+// Defines the PowerPC tlb1cfg instruction.
 def : E200SPRReadAlias<"tlb1cfg", 689>;
+// Defines the PowerPC l1finv1 instruction.
 defm : E200SPRAlias<"l1finv1", 959>;
+// Defines the PowerPC devent instruction.
 defm : E200SPRAlias<"devent", 975>;
+// Defines the PowerPC hid0 instruction.
 defm : E200SPRAlias<"hid0", 1008>;
+// Defines the PowerPC hid1 instruction.
 defm : E200SPRAlias<"hid1", 1009>;
+// Defines the PowerPC l1csr0 instruction.
 defm : E200SPRAlias<"l1csr0", 1010>;
+// Defines the PowerPC l1csr1 instruction.
 defm : E200SPRAlias<"l1csr1", 1011>;
 // MMUCSR0 (e200z4 RM 2.4.17 and Figure 1-2), which Table 2-15 lists as MMUCSR.
+// Defines the PowerPC mmucsr0 instruction.
 defm : E200SPRAlias<"mmucsr0", 1012>;
+// Defines the PowerPC mmucsr instruction.
 defm : E200SPRAlias<"mmucsr", 1012>;
+// Defines the PowerPC bucsr instruction.
 defm : E200SPRAlias<"bucsr", 1013>;
+// Defines the PowerPC mmucfg instruction.
 def : E200SPRReadAlias<"mmucfg", 1015>;
+// Defines the PowerPC l1finv0 instruction.
 defm : E200SPRAlias<"l1finv0", 1016>;
+// Defines the PowerPC svr instruction.
 def : E200SPRReadAlias<"svr", 1023>;
 
 // Registers of the MPC57xx e200z4 cores that the tables above lack (MPC5744P
@@ -5172,19 +5254,31 @@ def : E200SPRReadAlias<"svr", 1023>;
 //   Evidence: Device-to-core configuration traceability.
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
+// Defines the PowerPC tir instruction.
 def : E200SPRReadAlias<"tir", 446>;
+// Defines the PowerPC npidr instruction.
 defm : E200SPRAlias<"npidr", 517>;
 foreach N = 3-4 in
+  // Defines the PowerPC dac instruction.
   defm : E200SPRAlias<"dac"#N, !add(N, 589)>;
+// Defines the PowerPC dbcr7 instruction.
 defm : E200SPRAlias<"dbcr7", 596>;
+// Defines the PowerPC dbcr8 instruction.
 defm : E200SPRAlias<"dbcr8", 597>;
+// Defines the PowerPC ddear instruction.
 defm : E200SPRAlias<"ddear", 600>;
 foreach N = 1-2 in
+  // Defines the PowerPC dvc instruction.
   defm : E200SPRAlias<"dvc"#N#"u", !add(N, 600)>;
+// Defines the PowerPC edbrac0 instruction.
 defm : E200SPRAlias<"edbrac0", 638>;
+// Defines the PowerPC mpu0cfg instruction.
 def : E200SPRReadAlias<"mpu0cfg", 692>;
+// Defines the PowerPC dmemcfg0 instruction.
 def : E200SPRReadAlias<"dmemcfg0", 694>;
+// Defines the PowerPC sir instruction.
 def : E200SPRReadAlias<"sir", 992>;
+// Defines the PowerPC mpu0csr0 instruction.
 defm : E200SPRAlias<"mpu0csr0", 1014>;
 
 def : InstAlias<"mfasr $RT", (MFSPR gprc:$RT, 280)>;
@@ -5195,9 +5289,13 @@ def : InstAlias<"mttbu $Rx", (MTSPR 285, gprc:$Rx)>;
 
 def : InstAlias<"mfpvr $RT", (MFSPR gprc:$RT, 287)>;
 
-// Implements: SRS240
+// Records the e200 behavior covered by PPCInstrInfo.
+// [Req: SRS240]
+
+// Records the e200 behavior covered by PPCInstrInfo.
 def : InstAlias<"mfspefscr $Rx", (MFSPR gprc:$Rx, 512)>,
                 Requires<[HasSPEOrLSP]>;
+// Defines an e200 instruction pattern for this target.
 def : InstAlias<"mtspefscr $Rx", (MTSPR 512, gprc:$Rx)>,
                 Requires<[HasSPEOrLSP]>;
 
