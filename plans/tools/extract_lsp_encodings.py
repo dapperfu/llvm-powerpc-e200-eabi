@@ -33,6 +33,7 @@ IMM5_XO_RE = re.compile(
 XO_RE = re.compile(r"(?<![01])(?P<xo4>[01]{4})\s+(?P<xo7>[01]{7})(?![01])")
 
 
+# Defines pdf to text for the e200 target.
 def pdf_to_text(pdf: Path, txt: Path) -> None:
     txt.parent.mkdir(parents=True, exist_ok=True)
     subprocess.check_call(
@@ -42,6 +43,7 @@ def pdf_to_text(pdf: Path, txt: Path) -> None:
     )
 
 
+# Defines find body section for the e200 target.
 def find_body_section(lines: list[str], start_pat: str, end_pat: str,
                       min_index: int = 10000) -> list[str]:
     start = None
@@ -61,6 +63,7 @@ def find_body_section(lines: list[str], start_pat: str, end_pat: str,
     return lines[start:end]
 
 
+# Parses rest for the e200 target.
 def parse_rest(rest: str) -> dict:
     imm5 = None
     cr_lo = None  # bits 9-10 for compare forms (00/01)
@@ -138,6 +141,7 @@ def parse_rest(rest: str) -> dict:
     }
 
 
+# Parses tables for the e200 target.
 def parse_tables(lines: list[str]) -> list[dict]:
     sections = [
         (
@@ -208,6 +212,7 @@ def parse_tables(lines: list[str]) -> list[dict]:
     return rows
 
 
+# Defines annotate side effects for the e200 target.
 def annotate_side_effects(rows: list[dict]) -> None:
     for r in rows:
         m = r["mnemonic"]
@@ -220,6 +225,7 @@ def annotate_side_effects(rows: list[dict]) -> None:
             r["acc"] = "0"
 
 
+# Defines main for the e200 target.
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pdf", type=Path, default=DEFAULT_PDF)
