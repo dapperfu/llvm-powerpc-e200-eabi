@@ -44,7 +44,8 @@ public:
   void emitLabel(MCSymbol *Symbol, SMLoc Loc = SMLoc()) override;
 
   // Emit the .PPC.EMB.apuinfo section if any VLE code was emitted.
-  // Implements: SRS043
+  // [Req: SRS043]
+
   void emitAPUInfo();
 
 private:
