@@ -126,6 +126,7 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
       HasFutureVector = true;
     } else if (Feature == "+pcrelative-memops") {
       HasPCRelativeMemops = true;
+    // Adds the e200 behavior in PPCTargetInfo::handleTargetFeatures.
     } else if (Feature == "+lsp") {
       HasLSP = true;
     } else if (Feature == "+vle") {
@@ -136,6 +137,7 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
                Feature == "+spe2") {
       HasStrictFP = false;
       HasSPE = true;
+      // SPE2PIM 2.2.5 names only __SPE__.
       // SPE2PIM 3.7.1. Like SPE, SPE2 has no predefined macro of its own:
       // SPE2PIM 2.2.5 names only __SPE__.
       if (Feature == "+spe2")
@@ -206,7 +208,8 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
   //   Evidence: Device-to-core configuration traceability.
   //   Review: AI-assisted reference check only. Independent human
   //   review is outstanding.
-  // Implements: SRS220
+  // Records the e200 behavior covered by PPC.
+  // [Req: SRS220]
   // The e200z210n3 assignment forces the soft-float ABI. AN4802
   // Table 3 prints MPC5748G revision 1.0 Core 2 as e200z210n3 with
   // Floating Point No. That page does not name a silicon mask, and
@@ -253,8 +256,13 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
   //   Evidence: Device-to-core configuration traceability.
   //   Review: AI-assisted reference check only. Independent human
   //   review is outstanding.
-  // Implements: SRS221
-  // Implements: IRS056
+  // Records the e200 behavior covered by PPC.
+  // [Req: SRS221]
+  // [Req: IRS056]
+
+  // Adds the e200 behavior in PPCTargetInfo::handleTargetFeatures.
+  // [Req: SRS221]
+  // [Req: IRS056]
   if (CPU == "e200z210n3")
     FloatABI = SoftFloat;
 
@@ -566,8 +574,9 @@ static void defineXLCompatMacros(MacroBuilder &Builder) {
 ///   Evidence: Traceability of e200 front-end target configuration to
 ///   manufacturer pages.
 ///   Review: Independent review not performed.
-// Implements: SRS104
-// Implements: IRS011
+// [Req: SRS104]
+// [Req: IRS011]
+
 void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
                                      MacroBuilder &Builder) const {
 
@@ -678,6 +687,7 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
     Builder.defineMacro("_ARCH_PWR11");
   if (ArchDefs & ArchDefineA2)
     Builder.defineMacro("_ARCH_A2");
+  // Adds the e200 behavior in PPCTargetInfo::getTargetDefines.
   // e200 cores implement msync but not lwsync, like e500 (e200z4 RM 3.6).
   if (ArchDefs & (ArchDefineE500 | ArchDefineE200))
     Builder.defineMacro("__NO_LWSYNC__");
@@ -781,10 +791,11 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   //   Evidence: Device-to-core configuration traceability.
   //   Review: AI-assisted reference check only. Independent human
   //   review is outstanding.
-  // Implements: SRS213
-  // Implements: SRS214
-  // Implements: SRS217
-  // Implements: IRS049
+  // Records the e200 behavior covered by PPC.
+  // [Req: SRS213]
+  // [Req: SRS214]
+  // [Req: SRS217]
+  // [Req: IRS049]
   // The e200z710n3 name begins with e200z7, and the six-character
   // family macro is not emitted for that name. MPC5777MRM chapter
   // 15.1 prints the core as e200z710n3, a 32-bit Power ISA 2.06 VLE
@@ -829,7 +840,11 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   //   Evidence: Device-to-core configuration traceability.
   //   Review: AI-assisted reference check only. Independent human
   //   review is outstanding.
-  // Implements: SRS232
+  // Records the e200 behavior covered by PPC.
+  // [Req: SRS232]
+
+  // Adds the e200 behavior in PPCTargetInfo::getTargetDefines.
+  // [Req: SRS232]
   if ((ArchDefs & ArchDefineE200) && CPU != "e200z4204n3" &&
       CPU != "e200z4201n3" && CPU != "e200z210n3" && CPU != "e200z710n3" &&
       CPU != "e200z7260n3" && CPU != "e200z760" && CPU != "e200z759n3" &&
@@ -843,6 +858,7 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
     Builder.defineMacro("__VEC__", "10206");
     Builder.defineMacro("__ALTIVEC__");
   }
+  // A core with only the scalar embedded floating point has no SPE APU.
   // A core with only the scalar embedded floating point has no SPE APU.
   if (HasSPE && !HasOnlyScalarEFP)
     Builder.defineMacro("__SPE__");
@@ -908,8 +924,13 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   //   Evidence: Device-to-core configuration traceability.
   //   Review: AI-assisted reference check only. Independent human
   //   review is outstanding.
-  // Implements: IRS055
-  // Implements: IRS056
+  // Records the e200 behavior covered by PPC.
+  // [Req: IRS055]
+  // [Req: IRS056]
+
+  // Note.md is a project record, not a manufacturer manual.
+  // [Req: IRS055]
+  // [Req: IRS056]
   if (HasVLE) {
     Builder.defineMacro("__VLE__");
     Builder.defineMacro("__PPCVLE__");
@@ -975,8 +996,13 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   //   Evidence: Device-to-core configuration traceability.
   //   Review: AI-assisted reference check only. Independent human
   //   review is outstanding.
-  // Implements: IRS055
-  // Implements: IRS056
+  // Records the e200 behavior covered by PPC.
+  // [Req: IRS055]
+  // [Req: IRS056]
+
+  // Adds the e200 behavior in PPCTargetInfo::getTargetDefines.
+  // [Req: IRS055]
+  // [Req: IRS056]
   if (CPU == "e200z4204n3" || CPU == "e200z210n3" || CPU == "e200z710n3") {
     Builder.undefineMacro("__BIG_ENDIAN__");
     Builder.undefineMacro("__LITTLE_ENDIAN__");
@@ -1267,11 +1293,17 @@ static bool ppcUserFeaturesCheck(DiagnosticsEngine &Diags,
 ///   Evidence: Traceability of e200 front-end target configuration to
 ///   manufacturer pages.
 ///   Review: Independent review not performed.
-// Implements: SRS007
-// Implements: SRS107
-// Implements: SRS182
-// Implements: IRS048
+// [Req: SRS007]
+// [Req: SRS107]
+// [Req: SRS182]
+// [Req: IRS048]
+
 static bool
+// Defines e 200 z 4251 n 3 Features Check for the e200 target.
+// [Req: SRS007]
+// [Req: SRS107]
+// [Req: SRS182]
+// [Req: IRS048]
 e200z4251n3FeaturesCheck(DiagnosticsEngine &Diags, const llvm::Triple &Triple,
                          StringRef CPU, const llvm::StringMap<bool> &Defaults,
                          const std::vector<std::string> &FeaturesVec) {
@@ -1468,8 +1500,10 @@ bool PPCTargetInfo::initFeatureMap(
   std::optional<llvm::StringMap<bool>> FeaturesOpt =
       llvm::PPC::getPPCDefaultTargetFeatures(TheTriple,
                                              llvm::PPC::normalizeCPUName(CPU));
+  // Adds the e200 behavior in PPCTargetInfo::initFeatureMap.
   if (FeaturesOpt) {
     Features = FeaturesOpt.value();
+    // A core with no floating-point unit at all, such as e200z1, is soft-float.
     // A core with no floating-point unit at all, such as e200z1, is soft-float.
     if (!Features.lookup("hard-float"))
       Features["hard-float"] = false;
@@ -1478,6 +1512,7 @@ bool PPCTargetInfo::initFeatureMap(
   if (!ppcUserFeaturesCheck(Diags, FeaturesVec))
     return false;
 
+  // Environments Manual, Rev. 0, 2.5.5).
   if (FeaturesOpt &&
       !e200z4251n3FeaturesCheck(Diags, TheTriple, CPU, Features, FeaturesVec))
     return false;
@@ -1609,8 +1644,10 @@ bool PPCTargetInfo::hasFeature(StringRef Feature) const {
       .Case("power9-vector", HasP9Vector)
       .Case("power10-vector", HasP10Vector)
       .Case("pcrelative-memops", HasPCRelativeMemops)
+      // Adds the e200 behavior in PPCTargetInfo::hasFeature.
       .Case("hard-float", FloatABI == HardFloat)
       .Case("spe", HasSPE)
+      // Adds the e200 behavior in PPCTargetInfo::hasFeature.
       .Case("spe2", HasSPE2)
       .Case("lsp", HasLSP)
       .Case("vle", HasVLE)
@@ -1679,6 +1716,7 @@ void PPCTargetInfo::setFeatureEnabled(llvm::StringMap<bool> &Features,
                                       StringRef Name, bool Enabled) const {
   if (Enabled) {
     // SPE2 (SPE2PIM 3.7.1) includes the SPE 1.1 instructions.
+    // SPE2 (SPE2PIM 3.7.1) includes the SPE 1.1 instructions.
     if (Name == "efpu2" || Name == "spe2")
       Features["spe"] = true;
     // If we're enabling any of the vsx based features then enable vsx and
@@ -1707,6 +1745,7 @@ void PPCTargetInfo::setFeatureEnabled(llvm::StringMap<bool> &Features,
       Features[Name] = true;
   } else {
     if (Name == "spe")
+      // Adds the e200 behavior in PPCTargetInfo::setFeatureEnabled.
       Features["efpu2"] = Features["spe2"] = false;
     // If we're disabling altivec, hard-float, or vsx go ahead and disable all
     // of the vsx features.
