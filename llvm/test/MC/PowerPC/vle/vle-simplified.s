@@ -91,5 +91,6 @@ e_cmpwi 0, 3, 40000
 # ERR: [[#@LINE+1]]:13: error: invalid operand for instruction
 e_cmplwi 3, -1
 .endif
-# Verifies: SRS025
-# Verifies: SRS054
+# Records the e200 behavior covered by vle-simplified.
+# [Req: SRS025]
+# [Req: SRS054]
