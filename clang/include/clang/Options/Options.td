@@ -6269,12 +6269,18 @@ def mno_prefixed: Flag<["-"], "mno-prefixed">, Group<m_ppc_Features_Group>;
 def mspe : Flag<["-"], "mspe">, Group<m_ppc_Features_Group>;
 def mno_spe : Flag<["-"], "mno-spe">, Group<m_ppc_Features_Group>;
 def mefpu2 : Flag<["-"], "mefpu2">, Group<m_ppc_Features_Group>;
+// Defines the mspe2 instruction.
 def mspe2 : Flag<["-"], "mspe2">, Group<m_ppc_Features_Group>,
   HelpText<"Enable the PowerPC SPE2 instructions (SPE2PIM 3.7.1)">;
+// Defines the mno spe 2 definition used by the e200 PowerPC target.
 def mno_spe2 : Flag<["-"], "mno-spe2">, Group<m_ppc_Features_Group>;
-// Implements: IRS003
+// Records the e200 behavior covered by Options.
+// [Req: IRS003]
+
+// Records the e200 behavior covered by Options.
 def mvle : Flag<["-"], "mvle">, Group<m_ppc_Features_Group>,
   HelpText<"Generate PowerPC Variable-Length Encoding (VLE) code">;
+// Defines the mno vle definition used by the e200 PowerPC target.
 def mno_vle : Flag<["-"], "mno-vle">, Group<m_ppc_Features_Group>;
 } // let Flags = [TargetSpecific]
 def msave_reg_params : Flag<["-"], "msave-reg-params">, Group<m_Group>,
@@ -6290,7 +6296,10 @@ let Flags = [TargetSpecific] in {
 def mvsx : Flag<["-"], "mvsx">, Group<m_ppc_Features_Group>;
 def mno_vsx : Flag<["-"], "mno-vsx">, Group<m_ppc_Features_Group>;
 def msecure_plt : Flag<["-"], "msecure-plt">, Group<m_ppc_Features_Group>;
-// Implements: IRS005
+// Records the e200 behavior covered by Options.
+// [Req: IRS005]
+
+// Records the e200 behavior covered by Options.
 def msdata_EQ : Joined<["-"], "msdata=">, Group<m_Group>,
   Flags<[TargetSpecific]>, Values<"none,eabi">,
   HelpText<"Put global and static data of at most -G bytes (default 8) into "
