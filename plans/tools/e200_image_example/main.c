@@ -3,6 +3,7 @@ volatile unsigned counter;
 unsigned table[4] = {1, 2, 3, 4};
 static const char msg[] = "hello";
 
+// Defines sum for the e200 target.
 unsigned sum(const unsigned *p, int n) {
   unsigned s = 0;
   int i;
@@ -11,6 +12,7 @@ unsigned sum(const unsigned *p, int n) {
   return s;
 }
 
+// Defines main for the e200 target.
 int main(void) {
   for (;;) {
     counter += sum(table, 4);
