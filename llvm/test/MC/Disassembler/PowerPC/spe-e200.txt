@@ -32,5 +32,6 @@
 0x10 0x64 0x2a 0xaa
 # CHECK: evfsmulo 3, 4, 5
 0x10 0x64 0x2a 0xaf
-# Verifies: SRS049
-# Verifies: SRS022
+# Records the e200 behavior covered by spe-e200.
+# [Req: SRS049]
+# [Req: SRS022]
