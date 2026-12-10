@@ -22,20 +22,24 @@
 // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
 // Reference Location: Section 4.2.1, pages 4-4 and 4-5 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
 // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66 and 67
+// Defines the integer unit in this e200 schedule.
 def E200Z0_IU : FuncUnit; // Integer unit
 // The load/store unit moves data between the GPRs and memory. Loads and File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
 // stores are pipelined at up to one per cycle. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
 // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
 // Reference Location: Section 4.2.2, page 4-5 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
 // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 67
+// Defines the E200Z0_LSU scheduling model.
 def E200Z0_LSU : FuncUnit; // Load/store unit
 // The branch unit resolves branches. On the e200z0h it also has a File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
 // single-entry branch target buffer. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
 // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
 // Reference Location: Section 4.1.3, page 4-4 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
 // Reference Revision: Rev. 0, 4/2008 File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
+// Defines the branch unit in this e200 schedule.
 def E200Z0_BU : FuncUnit; // Branch unit
 
+// Defines the PPCE200Z0Itineraries scheduling model.
 def PPCE200Z0Itineraries : ProcessorItineraries<
   [E200Z0_IU, E200Z0_LSU, E200Z0_BU], [], [
   // Simple integer operations take 1 cycle with a throughput of 1. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 81
@@ -371,6 +375,7 @@ def PPCE200Z0Itineraries : ProcessorItineraries<
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
 // Shared by e200z0 and e200z0h: chapter 4 prints the same cycle numbers.
+// Defines the PPCE200Z0Model scheduling model.
 def PPCE200Z0Model : SchedMachineModel {
   // The core decodes and issues at most one instruction per cycle. File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
   // Reference Part Number: e200z0CORERM File: e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf PDF p. 66
