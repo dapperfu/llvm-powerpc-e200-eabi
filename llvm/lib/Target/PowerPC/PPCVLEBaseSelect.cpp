@@ -117,19 +117,25 @@ struct BasePlan {
   int Cost = 0;
 };
 
-// Implements: SRS097
+// Records the e200 behavior covered by PPCVLEBaseSelect.
+// [Req: SRS097]
+
 class PPCVLEBaseSelect : public MachineFunctionPass {
 public:
   static char ID;
 
+  // Defines PPCVLE Base Select for the e200 target.
+  // [Req: SRS097]
   PPCVLEBaseSelect() : MachineFunctionPass(ID) {}
 
   bool runOnMachineFunction(MachineFunction &MF) override;
 
+  // Returns the pass name for the e200 code generator.
   StringRef getPassName() const override {
     return "PowerPC VLE Base Selection";
   }
 
+  // Returns the analysis usage for the e200 code generator.
   void getAnalysisUsage(AnalysisUsage &AU) const override {
     AU.setPreservesCFG();
     AU.addRequired<MachineDominatorTreeWrapperPass>();
@@ -139,6 +145,7 @@ public:
     MachineFunctionPass::getAnalysisUsage(AU);
   }
 
+  // Returns the required properties for the e200 code generator.
   MachineFunctionProperties getRequiredProperties() const override {
     return MachineFunctionProperties().setIsSSA();
   }
@@ -467,6 +474,7 @@ INITIALIZE_PASS_END(PPCVLEBaseSelect, DEBUG_TYPE, "PowerPC VLE Base Selection",
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Configuration management of an LLVM implementation detail.
 ///   Review: Independent review not performed.
+// Defines create PPCVLE Base Select Pass for the e200 target.
 FunctionPass *llvm::createPPCVLEBaseSelectPass() {
   return new PPCVLEBaseSelect();
 }
@@ -496,6 +504,7 @@ static std::optional<unsigned> accessScale(unsigned Opc) {
 
 /// Return true if the 16-bit form of an access of \p Scale bytes encodes the
 /// displacement \p Disp (SD4: 0-15 units of the access size).
+// Defines fits SD 4 for the e200 target.
 static bool fitsSD4(int64_t Disp, unsigned Scale) {
   return Scale && Disp >= 0 && Disp <= 15 * int64_t(Scale) && Disp % Scale == 0;
 }
@@ -503,10 +512,12 @@ static bool fitsSD4(int64_t Disp, unsigned Scale) {
 /// The signed distance from \p B to \p A, modulo 2^32.
 static int64_t distance(uint32_t A, uint32_t B) { return int32_t(A - B); }
 
+// The signed distance from \p B to \p A, modulo 2^32.
 static int64_t displacement(const Access &A) {
   return A.MI->getOperand(1).getImm();
 }
 
+// Defines fits Now for the e200 target.
 static bool fitsNow(const Access &A) {
   return fitsSD4(displacement(A), A.Scale);
 }
@@ -520,10 +531,12 @@ static bool isGPR(const MachineRegisterInfo &MRI, Register Reg) {
 
 /// Return true if the register allocator can rematerialize \p MI instead of
 /// keeping its value live (PPCInstrInfo::isReMaterializableImpl).
+// Reports whether is Rematerializable holds for the e200 target.
 static bool isRematerializable(const MachineInstr &MI) {
   return MI.getOpcode() == PPC::LI || MI.getOpcode() == PPC::LIS;
 }
 
+// Defines value Of for the e200 target.
 BaseValue PPCVLEBaseSelect::valueOf(Register Reg) const {
   auto It = Values.find(Reg);
   if (It != Values.end())
@@ -532,6 +545,7 @@ BaseValue PPCVLEBaseSelect::valueOf(Register Reg) const {
 }
 
 std::optional<BaseValue>
+// Defines evaluate for the e200 target.
 PPCVLEBaseSelect::evaluate(const MachineInstr &MI) const {
   if (MI.getNumOperands() < 2 || !MI.getOperand(0).isReg() ||
       !MI.getOperand(0).isDef() || !MI.getOperand(0).getReg().isVirtual() ||
@@ -588,17 +602,20 @@ PPCVLEBaseSelect::evaluate(const MachineInstr &MI) const {
   }
 }
 
+// Adds base for the e200 code generator.
 void PPCVLEBaseSelect::addBase(Register Reg, BaseValue V, MachineInstr *Def) {
   Values[Reg] = V;
   Bases[V.Root].push_back({Reg, V.Off, Def});
 }
 
+// Defines renumber for the e200 target.
 void PPCVLEBaseSelect::renumber(MachineBasicBlock &MBB) {
   unsigned N = 0;
   for (const MachineInstr &MI : MBB)
     Order[&MI] = N++;
 }
 
+// Defines analyze for the e200 target.
 void PPCVLEBaseSelect::analyze(MachineFunction &MF) {
   // Visit definitions before their uses (SSA), except through PHIs, which
   // start new roots.
@@ -631,6 +648,7 @@ void PPCVLEBaseSelect::analyze(MachineFunction &MF) {
       AccessOf[A.MI] = &A;
 }
 
+// Defines dominates for the e200 target.
 bool PPCVLEBaseSelect::dominates(const MachineInstr *Def,
                                  const MachineInstr *MI) const {
   if (Def->getParent() != MI->getParent())
@@ -638,6 +656,7 @@ bool PPCVLEBaseSelect::dominates(const MachineInstr *Def,
   return Order.lookup(Def) < Order.lookup(MI);
 }
 
+// Defines dominates for the e200 target.
 bool PPCVLEBaseSelect::dominates(const MachineInstr *Def,
                                  const MachineBasicBlock *MBB,
                                  MachineBasicBlock::iterator I) const {
@@ -690,6 +709,7 @@ bool PPCVLEBaseSelect::mayCrossCall(const MachineBasicBlock *MBB,
   return false;
 }
 
+// Defines loop Has Call for the e200 target.
 bool PPCVLEBaseSelect::loopHasCall(const MachineLoop *L) const {
   return any_of(L->blocks(), [&](const MachineBasicBlock *B) {
     return CallBlocks.count(B);
@@ -703,6 +723,7 @@ bool PPCVLEBaseSelect::canBeBase(Register Reg, const MachineInstr &MI) const {
                    RC, MRI->getRegClass(Reg));
 }
 
+// Defines rewrite for the e200 target.
 void PPCVLEBaseSelect::rewrite(Access &A, Register NewBase, int64_t Disp) {
   MachineInstr &MI = *A.MI;
   MachineOperand &BaseOp = MI.getOperand(2);
@@ -719,7 +740,10 @@ void PPCVLEBaseSelect::rewrite(Access &A, Register NewBase, int64_t Disp) {
 /// Move the instructions that build the constant base \p B and follow
 /// \p Before in its block to just before \p Before, so that \p B dominates
 /// it. Return false, changing nothing, if that is not possible.
-// Implements: SRS059
+// [Req: SRS059]
+
+// Defines hoist Constant Base for the e200 target.
+// [Req: SRS059]
 bool PPCVLEBaseSelect::hoistConstantBase(const Base &B, MachineInstr *Before) {
   MachineBasicBlock *MBB = Before->getParent();
   if (B.Def->getParent() != MBB)
@@ -756,6 +780,7 @@ bool PPCVLEBaseSelect::hoistConstantBase(const Base &B, MachineInstr *Before) {
 
 /// Step 1: move accesses to existing bases that bring them into SD4 range,
 /// hoisting a constant base defined later in the same block if needed.
+// Defines reuse Bases for the e200 target.
 bool PPCVLEBaseSelect::reuseBases(Register Root,
                                   MutableArrayRef<Access> Group) {
   auto It = Bases.find(Root);
@@ -849,6 +874,7 @@ BasePlan PPCVLEBaseSelect::planBase(Register Root, uint32_t Value,
 
 /// Build the base that \p Plan describes before \p I in \p MBB.
 std::pair<Register, MachineInstr *>
+// Build the base that \p Plan describes before \p I in \p MBB.
 PPCVLEBaseSelect::buildBase(const BasePlan &Plan, uint32_t Value,
                             MachineBasicBlock &MBB,
                             MachineBasicBlock::iterator I, const DebugLoc &DL) {
@@ -897,6 +923,7 @@ PPCVLEBaseSelect::buildBase(const BasePlan &Plan, uint32_t Value,
 
 /// Step 2: build new bases where the accesses they bring into SD4 range save
 /// more than the base costs.
+// Adds bases for the e200 code generator.
 bool PPCVLEBaseSelect::addBases(Register Root, MutableArrayRef<Access> Group) {
   SmallVector<Access *, 16> Open;
   for (Access &A : Group)
@@ -995,6 +1022,7 @@ bool PPCVLEBaseSelect::addBases(Register Root, MutableArrayRef<Access> Group) {
 /// Step 3: move every access of a constant base to other constant bases that
 /// dominate them, keeping those in SD4 range that were, so that the first
 /// base can be erased.
+// Defines merge Constant Bases for the e200 target.
 bool PPCVLEBaseSelect::mergeConstantBases() {
   auto It = Bases.find(Register());
   if (It == Bases.end() || It->second.size() > MaxGroupSize)
@@ -1117,6 +1145,7 @@ void PPCVLEBaseSelect::eraseDeadBases() {
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Pass classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Runs run On Machine Function for the e200 code generator.
 bool PPCVLEBaseSelect::runOnMachineFunction(MachineFunction &MF) {
   if (!EnableVLEBaseSelect || skipFunction(MF.getFunction()))
     return false;
