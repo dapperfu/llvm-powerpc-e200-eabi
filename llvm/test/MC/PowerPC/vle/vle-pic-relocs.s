@@ -39,4 +39,5 @@ e_add2is 3, g@got@ha
 # ERR: [[#@LINE+1]]:11: error: unsupported relocation type
 e_or2i 3, g@got@l
 .endif
-# Verifies: SRS037
+# Records the e200 behavior covered by vle-pic-relocs.
+# [Req: SRS037]
