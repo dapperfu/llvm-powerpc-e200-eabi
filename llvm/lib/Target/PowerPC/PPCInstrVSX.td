@@ -3040,18 +3040,22 @@ def : Pat<(v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 3))),
                                (f64 (fpextend (extractelt v4f32:$B, 3))))),
           (v2f64 (XVCVSPDP (XXSLDWI (XXPERMDI $A, $B, 3),
                                     (XXPERMDI $A, $B, 3), 1)))>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(v2i64 (fp_to_sint
                    (v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 0))),
                                  (f64 (fpextend (extractelt v4f32:$A, 2))))))),
           (v2i64 (XVCVSPSXDS $A))>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(v2i64 (fp_to_uint
                    (v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 0))),
                                  (f64 (fpextend (extractelt v4f32:$A, 2))))))),
           (v2i64 (XVCVSPUXDS $A))>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(v2i64 (fp_to_sint
                    (v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 1))),
                                  (f64 (fpextend (extractelt v4f32:$A, 3))))))),
           (v2i64 (XVCVSPSXDS (XXSLDWI $A, $A, 1)))>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(v2i64 (fp_to_uint
                    (v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 1))),
                                  (f64 (fpextend (extractelt v4f32:$A, 3))))))),
@@ -3165,18 +3169,22 @@ def : Pat<(v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 0))),
 def : Pat<(v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 3))),
                                (f64 (fpextend (extractelt v4f32:$B, 3))))),
           (v2f64 (XVCVSPDP (XXPERMDI $B, $A, 0)))>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(v2i64 (fp_to_sint
                    (v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 1))),
                                  (f64 (fpextend (extractelt v4f32:$A, 3))))))),
           (v2i64 (XVCVSPSXDS $A))>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(v2i64 (fp_to_uint
                    (v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 1))),
                                  (f64 (fpextend (extractelt v4f32:$A, 3))))))),
           (v2i64 (XVCVSPUXDS $A))>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(v2i64 (fp_to_sint
                    (v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 0))),
                                  (f64 (fpextend (extractelt v4f32:$A, 2))))))),
           (v2i64 (XVCVSPSXDS (XXSLDWI $A, $A, 1)))>;
+// Defines an e200 instruction pattern for this target.
 def : Pat<(v2i64 (fp_to_uint
                    (v2f64 (build_vector (f64 (fpextend (extractelt v4f32:$A, 0))),
                                  (f64 (fpextend (extractelt v4f32:$A, 2))))))),
