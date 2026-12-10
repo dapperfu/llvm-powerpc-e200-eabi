@@ -85,6 +85,7 @@
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the engineering Note: Section 1.1 covers the e200z446n3; the e200z448n3 is in this e200 schedule.
 def PPCE200Z448Model : SchedMachineModel {
   // Two instructions can issue per cycle.
   // Reference Part Number: e200z4RM
