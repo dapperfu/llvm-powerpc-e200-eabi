@@ -4,8 +4,8 @@
 // printing device revision 2.0. The e200z759n3 and e200z760 covers name
 // those cores, and the e200z7260n3 entry in the e200z7 note was not
 // re-established because the S32R274 PDF does not open.
-// Verifies: SRS207
-// Verifies: SRS217
+// [Req: SRS207]
+// [Req: SRS217]
 //
 // Requirements:
 //   SRS207, SRS217.
@@ -116,7 +116,7 @@
 // MPC5777MRM section 7.2 Table 7-1 names two e200z710n3 main cores,
 // an e200z709 checker, and an e200z425Bn3 peripheral core, and
 // neither page names a silicon mask.
-// Verifies: SRS234
+// [Req: SRS234]
 //
 // Requirements:
 //   SRS234.
@@ -182,8 +182,8 @@
 // main cores use e200z710n3 and Peripheral Core_2 uses e200z425Bn3.
 // The same table names Checker Core_0s as e200z709, and the page
 // does not name a silicon mask.
-// Verifies: SRS234
-// Verifies: SRS238
+// [Req: SRS234]
+// [Req: SRS238]
 //
 // Requirements:
 //   SRS234.
@@ -241,7 +241,7 @@
 // revision 1.0 Core 0/1 as e200z720n3. MPC5777MRM Appendix A records
 // that the core name e200z720n3 was changed to e200z710n3, and these
 // pages do not name a silicon mask.
-// Verifies: SRS234
+// [Req: SRS234]
 //
 // Requirements:
 //   SRS234.
@@ -311,7 +311,7 @@
 // generally used to control I/O modules. AN4802 Table 2 lists that
 // core on the MPC5777M revision 2 row, these pages do not name a
 // silicon mask, and LSPAPURM was not opened for this comment.
-// Verifies: SRS238
+// [Req: SRS238]
 //
 // Requirements:
 //   SRS238.
@@ -379,7 +379,7 @@
 // core. Table 2 names e200z719 as the lock-step core on the
 // MPC5777M revision 1 row, which footnote 3 says is not intended
 // for production, and these pages do not name a silicon mask.
-// Verifies: SRS234
+// [Req: SRS234]
 //
 // Requirements:
 //   SRS234.
@@ -448,8 +448,8 @@
 // says this device uses two e200z4204n3 cores and one e200z210n3
 // core. AN4802 Table 2 lists those cores in the Core 0, Core 1, and
 // Core 2 columns, and neither page names a silicon mask.
-// Verifies: SRS207
-// Verifies: IRS054
+// [Req: SRS207]
+// [Req: IRS054]
 //
 // Requirements:
 //   SRS207, IRS054.
