@@ -137,7 +137,9 @@ class LLVM_LIBRARY_VISIBILITY PPCTargetInfo : public TargetInfo {
   bool HasSPE2 = false;
   // Only the scalar embedded floating point of SPE (FeatureOnlyScalarEFP).
   bool HasOnlyScalarEFP = false;
-  // Implements: SRS104
+  // Records the e200 behavior covered by PPC.
+  // [Req: SRS104]
+
   bool HasVLE = false;
   bool HasFrsqrte = false;
   bool HasFrsqrtes = false;
@@ -177,8 +179,12 @@ public:
   bool setCPU(StringRef Name) override {
     // The cover spelling is the one e200z760 model. This is not the
     // high-level CPU rewriter, and it does not accept a family prefix.
-    // Implements: SRS213
-    // Implements: IRS057
+    // [Req: SRS213]
+    // [Req: IRS057]
+
+    // Adds the e200 behavior in setCPU.
+    // [Req: SRS213]
+    // [Req: IRS057]
     Name = llvm::PPC::exactE200z760Spelling(Name);
     bool CPUKnown = isValidCPUName(Name);
     if (CPUKnown) {
@@ -248,7 +254,11 @@ public:
                         ArchDefinePwr6 | ArchDefinePwr5x | ArchDefinePwr5 |
                         ArchDefinePwr4 | ArchDefinePpcgr | ArchDefinePpcsq)
               .Cases({"8548", "e500"}, ArchDefineE500)
-              // Implements: SRS232
+              // Records the e200 behavior covered by PPC.
+              // [Req: SRS232]
+
+              // Adds the e200 behavior in setCPU.
+              // [Req: SRS232]
               .Cases({"e200z0", "e200z0h", "e200z1", "e200z3", "e200z446n3",
                       "e200z448n3", "e200z4d", "e200z4251n3", "e200z425Bn3",
                       "e200z425n3", "e200z4256n3", "e200z4204n3", "e200z4201n3",
@@ -479,7 +489,8 @@ public:
 class LLVM_LIBRARY_VISIBILITY PPC32TargetInfo : public PPCTargetInfo {
   // The embedded ABI (powerpc*-*-eabi): Power Architecture 32-bit ABI
   // Supplement 1.0 Embedded, 6.1.3, "Types Defined In Standard Header".
-  // Implements: SRS103
+  // [Req: SRS103]
+
   bool IsEABI = false;
 
 public:
@@ -495,6 +506,7 @@ public:
       PtrDiffType = SignedInt;
       IntPtrType = SignedInt;
       break;
+    // Adds the e200 behavior in PPC32TargetInfo.
     case llvm::Triple::UnknownOS:
       if (Triple.getEnvironment() != llvm::Triple::EABI &&
           Triple.getEnvironment() != llvm::Triple::EABIHF)
@@ -544,12 +556,14 @@ public:
 
   // EABI (ABI 6.1.3): int32_t and int_least32_t are long, uint32_t and
   // uint_least32_t unsigned long.
+  // Returns the int type by width for the e200 code generator.
   IntType getIntTypeByWidth(unsigned BitWidth, bool IsSigned) const override {
     if (IsEABI && BitWidth == 32)
       return IsSigned ? SignedLong : UnsignedLong;
     return PPCTargetInfo::getIntTypeByWidth(BitWidth, IsSigned);
   }
 
+  // Returns the least int type by width for the e200 code generator.
   IntType getLeastIntTypeByWidth(unsigned BitWidth,
                                  bool IsSigned) const override {
     if (IsEABI && BitWidth == 32)
@@ -559,6 +573,7 @@ public:
 
   // EABI (ABI 6.1.3): int_fast8_t, int_fast16_t and int_fast32_t are int,
   // the unsigned ones unsigned int.
+  // Returns the fast int type by width for the e200 code generator.
   IntType getFastIntTypeByWidth(unsigned BitWidth,
                                 bool IsSigned) const override {
     if (IsEABI && BitWidth <= 32)
