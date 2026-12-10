@@ -8,11 +8,12 @@
 // Floating Point No and prints e200z4204n3 with Floating Point
 // Scalar, and neither document names a silicon mask or those
 // rejected spellings.
-// Verifies: IRS052
-// Verifies: IRS053
-// Verifies: IRS054
-// Verifies: SRS221
-// Verifies: SRS207
+// Records the e200 behavior covered by ppc-mpc5748g.
+// [Req: IRS052]
+// [Req: IRS053]
+// [Req: IRS054]
+// [Req: SRS221]
+// [Req: SRS207]
 //
 // Requirements:
 //   IRS052, IRS053, IRS054, SRS221, SRS207.
