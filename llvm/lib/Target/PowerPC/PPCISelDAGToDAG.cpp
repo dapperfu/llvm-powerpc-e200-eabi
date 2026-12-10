@@ -248,6 +248,7 @@ namespace {
     /// 5-bit UIMM displacement is scaled by the access size (SPEPEM: EA =
     /// (rA|0) + EXTZ(UIMM*Scale)). A frame-index base is left to the indexed
     /// form: only evldd/evstdd have frame-index offset fix-ups.
+    // Defines Select SPE Addr for the e200 target.
     bool SelectSPEAddr(SDValue N, SDValue &Disp, SDValue &Base,
                        unsigned Scale) {
       SDValue Ptr = N;
@@ -265,15 +266,19 @@ namespace {
       Base = Ptr;
       return true;
     }
+    // Defines Select SPE Addr 1 for the e200 target.
     bool SelectSPEAddr1(SDValue N, SDValue &Disp, SDValue &Base) {
       return SelectSPEAddr(N, Disp, Base, 1);
     }
+    // Defines Select SPE Addr 2 for the e200 target.
     bool SelectSPEAddr2(SDValue N, SDValue &Disp, SDValue &Base) {
       return SelectSPEAddr(N, Disp, Base, 2);
     }
+    // Defines Select SPE Addr 4 for the e200 target.
     bool SelectSPEAddr4(SDValue N, SDValue &Disp, SDValue &Base) {
       return SelectSPEAddr(N, Disp, Base, 4);
     }
+    // Defines Select SPE Addr 8 for the e200 target.
     bool SelectSPEAddr8(SDValue N, SDValue &Disp, SDValue &Base) {
       return SelectSPEAddr(N, Disp, Base, 8);
     }
