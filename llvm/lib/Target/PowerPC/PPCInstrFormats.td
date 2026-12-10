@@ -90,6 +90,7 @@
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of the base instruction encoding record.
 //   Review: Independent review not performed.
+// RM0004, DocID13694 Rev 2, May 2015 (STMicroelectronics).
 class I<bits<6> opcode, dag OOL, dag IOL, string asmstr, InstrItinClass itin>
         : Instruction {
   field bits<32> Inst;
@@ -201,6 +202,7 @@ class I<bits<6> opcode, dag OOL, dag IOL, string asmstr, InstrItinClass itin>
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_DGroup_First   { bits<1> PPC970_First = 1;  }
 // PPC970_DGroup_Single sets PPC970_Single = 1 in a record that also derives
 // from I. I copies it into TSFlags. The field is the PowerPC 970 dispatch-group
@@ -250,6 +252,7 @@ class PPC970_DGroup_First   { bits<1> PPC970_First = 1;  }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_DGroup_Single  { bits<1> PPC970_Single = 1; }
 // PPC970_DGroup_Cracked sets PPC970_Cracked = 1 in a record that also derives
 // from I. I copies it into TSFlags. The field is the PowerPC 970 dispatch-group
@@ -299,6 +302,7 @@ class PPC970_DGroup_Single  { bits<1> PPC970_Single = 1; }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_DGroup_Cracked { bits<1> PPC970_Cracked = 1; }
 // PPC970_MicroCode is an empty marker class for PowerPC 970 microcoded
 // instructions. It sets no field and changes no encoding.
@@ -348,6 +352,7 @@ class PPC970_DGroup_Cracked { bits<1> PPC970_Cracked = 1; }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_MicroCode;
 
 // PPC970_Unit_Pseudo sets PPC970_Unit = 0 (pseudo) in a record that also
@@ -398,6 +403,7 @@ class PPC970_MicroCode;
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_Unit_Pseudo   { bits<3> PPC970_Unit = 0;   }
 // PPC970_Unit_FXU sets PPC970_Unit = 1 (fixed-point unit) in a record that also
 // derives from I. I copies it into TSFlags. The field is the PowerPC 970
@@ -447,6 +453,7 @@ class PPC970_Unit_Pseudo   { bits<3> PPC970_Unit = 0;   }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_Unit_FXU      { bits<3> PPC970_Unit = 1;   }
 // PPC970_Unit_LSU sets PPC970_Unit = 2 (load/store unit) in a record that also
 // derives from I. I copies it into TSFlags. The field is the PowerPC 970
@@ -496,6 +503,7 @@ class PPC970_Unit_FXU      { bits<3> PPC970_Unit = 1;   }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_Unit_LSU      { bits<3> PPC970_Unit = 2;   }
 // PPC970_Unit_FPU sets PPC970_Unit = 3 (floating-point unit) in a record that
 // also derives from I. I copies it into TSFlags. The field is the PowerPC 970
@@ -545,6 +553,7 @@ class PPC970_Unit_LSU      { bits<3> PPC970_Unit = 2;   }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_Unit_FPU      { bits<3> PPC970_Unit = 3;   }
 // PPC970_Unit_CRU sets PPC970_Unit = 4 (condition register unit) in a record
 // that also derives from I. I copies it into TSFlags. The field is the PowerPC
@@ -594,6 +603,7 @@ class PPC970_Unit_FPU      { bits<3> PPC970_Unit = 3;   }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_Unit_CRU      { bits<3> PPC970_Unit = 4;   }
 // PPC970_Unit_VALU sets PPC970_Unit = 5 (vector ALU) in a record that also
 // derives from I. I copies it into TSFlags. The field is the PowerPC 970
@@ -643,6 +653,7 @@ class PPC970_Unit_CRU      { bits<3> PPC970_Unit = 4;   }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_Unit_VALU     { bits<3> PPC970_Unit = 5;   }
 // PPC970_Unit_VPERM sets PPC970_Unit = 6 (vector permute unit) in a record that
 // also derives from I. I copies it into TSFlags. The field is the PowerPC 970
@@ -692,6 +703,7 @@ class PPC970_Unit_VALU     { bits<3> PPC970_Unit = 5;   }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_Unit_VPERM    { bits<3> PPC970_Unit = 6;   }
 // PPC970_Unit_BRU sets PPC970_Unit = 7 (branch unit) in a record that also
 // derives from I. I copies it into TSFlags. The field is the PowerPC 970
@@ -741,6 +753,7 @@ class PPC970_Unit_VPERM    { bits<3> PPC970_Unit = 6;   }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - Internal LLVM implementation detail.
 class PPC970_Unit_BRU      { bits<3> PPC970_Unit = 7;   }
 
 // XFormMemOp sets TSFlags bit 6. It marks a load or store that uses base+index
@@ -792,6 +805,7 @@ class PPC970_Unit_BRU      { bits<3> PPC970_Unit = 7;   }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// Does not independently define processor behavior.
 class XFormMemOp { bits<1> XFormMemOp = 1; }
 // SExt32To64 sets TSFlags bit 8. It records that the instruction result is
 // sign-extended from 32 to 64 bits, for 64-bit code generation.
@@ -842,6 +856,7 @@ class XFormMemOp { bits<1> XFormMemOp = 1; }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// Does not independently define processor behavior.
 class SExt32To64 { bits<1> SExt32To64 = 1; }
 // ZExt32To64 sets TSFlags bit 9. It records that the instruction result is
 // zero-extended from 32 to 64 bits, for 64-bit code generation.
@@ -892,6 +907,7 @@ class SExt32To64 { bits<1> SExt32To64 = 1; }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// Does not independently define processor behavior.
 class ZExt32To64 { bits<1> ZExt32To64 = 1; }
 // MemriOp sets TSFlags bit 10. It marks an instruction with a
 // register+immediate (D-form or DS-form) memory operand, so LLVM can query
@@ -943,6 +959,7 @@ class ZExt32To64 { bits<1> ZExt32To64 = 1; }
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// Does not independently define processor behavior.
 class MemriOp      { bits<1> MemriOp = 1;      }
 
 // I2 is an 8-byte record that emits two adjacent 4-byte instructions as one:
@@ -1675,7 +1692,10 @@ class XForm_24<bits<6> opcode, bits<10> xo, dag OOL, dag IOL, string asmstr,
 
 // XFX-form dnh: DUI in bits 6:10 and the 10-bit DUIS in bits 11:20 (Power ISA
 // 2.07B, dnh).
-// Implements: SRS023
+// Records the e200 behavior covered by PPCInstrFormats.
+// [Req: SRS023]
+
+// Records the e200 behavior covered by PPCInstrFormats.
 class XFXForm_DUI<bits<6> opcode, bits<10> xo, dag OOL, dag IOL, string asmstr,
                   InstrItinClass itin>
   : I<opcode, OOL, IOL, asmstr, itin> {
@@ -1689,7 +1709,10 @@ class XFXForm_DUI<bits<6> opcode, bits<10> xo, dag OOL, dag IOL, string asmstr,
 }
 
 // X-form wait of the EREF (Wait category): WC in bits 9:10 and WH in bit 11.
-// Implements: SRS024
+// [Req: SRS024]
+
+// X-form wait of the EREF (Wait category): WC in bits 9:10 and WH in bit 11.
+// [Req: SRS024]
 class XForm_wait_WCWH<bits<6> opcode, bits<10> xo, dag OOL, dag IOL,
                       string asmstr, InstrItinClass itin>
   : I<opcode, OOL, IOL, asmstr, itin> {
