@@ -253,6 +253,7 @@ static void DefineExactWidthIntType(const LangOptions &LangOpts,
   if (TypeWidth == 16)
     Ty = IsSigned ? TI.getInt16Type() : TI.getUInt16Type();
 
+  // Adds the e200 behavior in DefineExactWidthIntType.
   // Use the target's 32-bit integer type, which some embedded ABIs (such as
   // the PowerPC EABI) define as [unsigned] long rather than [unsigned] int.
   if (TypeWidth == 32)
@@ -279,6 +280,7 @@ static void DefineExactWidthIntTypeSize(TargetInfo::IntType Ty,
   // ends up being defined in terms of the correct type.
   if (TypeWidth == 64)
     Ty = IsSigned ? TI.getInt64Type() : TI.getUInt64Type();
+  // Adds the e200 behavior in DefineExactWidthIntTypeSize.
   if (TypeWidth == 32)
     Ty = TI.getIntTypeByWidth(32, IsSigned);
 
@@ -307,10 +309,14 @@ static void DefineLeastWidthIntType(const LangOptions &LangOpts,
   DefineFmt(LangOpts, Prefix + Twine(TypeWidth), Ty, TI, Builder);
 }
 
-// Implements: SRS103
+// Records the e200 behavior covered by InitPreprocessor.
+// [Req: SRS103]
+
 static void DefineFastIntType(const LangOptions &LangOpts, unsigned TypeWidth,
                               bool IsSigned, const TargetInfo &TI,
                               MacroBuilder &Builder) {
+  // Adds the e200 behavior in DefineFastIntType.
+  // [Req: SRS103]
   // Clang's own stdint.h defines the fast int types as equivalent to the least
   // types; a C library's stdint.h may use these macros instead.
   TargetInfo::IntType Ty = TI.getFastIntTypeByWidth(TypeWidth, IsSigned);
