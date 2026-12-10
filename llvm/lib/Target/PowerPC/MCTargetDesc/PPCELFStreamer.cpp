@@ -45,8 +45,12 @@ PPCELFStreamer::PPCELFStreamer(MCContext &Context,
 // section with no flags holding a note named "APUinfo" of type 2, whose words
 // each give an APU as identifier << 16 | revision. VLE is APU 0x0104, and the
 // revision is 1 (VLEPIM Table 2-1 and Example 2-1).
-// Implements: SRS043
-// Implements: IRS024
+// [Req: SRS043]
+// [Req: IRS024]
+
+// Emits apu info for the e200 target.
+// [Req: SRS043]
+// [Req: IRS024]
 void PPCELFStreamer::emitAPUInfo() {
   if (!HasVLECode)
     return;
@@ -102,11 +106,15 @@ void PPCELFStreamer::emitPrefixedInstruction(const MCInst &Inst,
   }
 }
 
-// Implements: SRS042
+// Records the e200 behavior covered by PPCELFStreamer.
+// [Req: SRS042]
+
 void PPCELFStreamer::emitInstruction(const MCInst &Inst,
                                      const MCSubtargetInfo &STI) {
   auto &Emitter = static_cast<PPCMCCodeEmitter &>(getAssembler().getEmitter());
 
+  // Adds the e200 behavior in PPCELFStreamer::emitInstruction.
+  // [Req: SRS042]
   // Sections that hold VLE instructions are marked SHF_PPC_VLE (VLEPIM Rev. 1,
   // 2.2.2). As GNU as -mvle does, mark every section that receives an
   // instruction in VLE mode.
