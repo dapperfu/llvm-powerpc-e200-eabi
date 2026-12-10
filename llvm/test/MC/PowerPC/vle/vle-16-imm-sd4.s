@@ -95,6 +95,7 @@ se_lwz 7, 60(24)
 # CHECK: se_stw 31, 4(0) # encoding: [0xd1,0xf0]
 # DIS: se_stw 31, 4(0)
 se_stw 31, 4(0)
-# Verifies: SRS019
-# Verifies: SRS032
-# Verifies: SRS027
+# Records the e200 behavior covered by vle-16-imm-sd4.
+# [Req: SRS019]
+# [Req: SRS032]
+# [Req: SRS027]
