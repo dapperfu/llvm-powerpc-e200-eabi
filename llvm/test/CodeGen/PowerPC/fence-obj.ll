@@ -16,4 +16,5 @@ define void @fence() {
 }
 
 declare void @llvm.ppc.fence()
-; Verifies: SRS067
+; Records the e200 behavior covered by fence-obj.
+; [Req: SRS067]
