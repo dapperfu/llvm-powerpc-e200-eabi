@@ -236,4 +236,5 @@ define i32 @ucmp_i64(i64 %a, i64 %b) {
   %r = call i32 @llvm.ucmp.i32.i64(i64 %a, i64 %b)
   ret i32 %r
 }
-; Verifies: SRS062
+; Records the e200 behavior covered by scmp-ucmp.
+; [Req: SRS062]
