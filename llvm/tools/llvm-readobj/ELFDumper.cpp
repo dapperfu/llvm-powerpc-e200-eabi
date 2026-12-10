@@ -1290,7 +1290,9 @@ constexpr auto ElfMipsSectionFlags =
 // only the flag value.
 constexpr EnumStringDef<unsigned, 2> ElfPPCSectionFlagsDefs[] = {
     ENUM_ENT(SHF_PPC_VLE, "V")};
-// Implements: SRS143
+// Records the e200 behavior covered by ELFDumper.
+// [Req: SRS143]
+
 constexpr auto ElfPPCSectionFlags = BUILD_ENUM_STRINGS(ElfPPCSectionFlagsDefs);
 
 constexpr EnumStringDef<unsigned, 2> ElfX86_64SectionFlagsDefs[] = {
@@ -8063,7 +8065,9 @@ void LLVMELFDumper<ELFT>::printProgramHeaders(
     printSectionMapping();
 }
 
-// Implements: SRS143
+// Records the e200 behavior covered by ELFDumper.
+// [Req: SRS143]
+
 template <class ELFT> void LLVMELFDumper<ELFT>::printProgramHeaders() {
   ListScope L(W, "ProgramHeaders");
 
@@ -8085,6 +8089,7 @@ template <class ELFT> void LLVMELFDumper<ELFT>::printProgramHeaders() {
     W.printHex("PhysicalAddress", Phdr.p_paddr);
     W.printNumber("FileSize", Phdr.p_filesz);
     W.printNumber("MemSize", Phdr.p_memsz);
+    // Adds the e200 behavior in printProgramHeaders.
     W.printFlags("Flags", Phdr.p_flags,
                  this->Obj.getHeader().e_machine == EM_PPC
                      ? EnumStrings(ElfPPCSegmentFlags)
