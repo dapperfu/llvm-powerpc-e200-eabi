@@ -273,9 +273,13 @@ uint64_t getLoongArchPageDelta(uint64_t dest, uint64_t pc, RelType type);
 void riscvFinalizeRelax(int passes);
 void mergeRISCVAttributesSections(Ctx &);
 void mergeHexagonAttributesSections(Ctx &);
-// Implements: SRS129
+// Records the e200 behavior covered by Target.
+// [Req: SRS129]
+
 void mergePPC32APUInfoSections(Ctx &);
-// Implements: SRS119
+// Records the e200 behavior covered by Target.
+// [Req: SRS119]
+
 OutputSection *getPPC32SmallDataSection(Ctx &, unsigned reg);
 void addArmInputSectionMappingSymbols(Ctx &);
 void addArmSyntheticSectionMappingSymbol(Defined *);
