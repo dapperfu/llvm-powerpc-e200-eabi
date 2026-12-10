@@ -125,7 +125,9 @@ uintptr_t GetCurrentProcess(void);
 ///   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 30; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 543, 567; e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 224; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 158, 159
 ///   Evidence: Configuration management of a runtime library function. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 30; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 543, 567; e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 224; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 158, 159
 ///   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 30; e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf PDF p. 543, 567; e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 224; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 158, 159
-// Implements: SRS134
+// Records the e200 behavior covered by clear cache.
+// [Req: SRS134]
+
 void __clear_cache(void *start, void *end) {
 #if defined(_WIN32) &&                                                         \
     (defined(__arm__) || defined(__aarch64__) || defined(__arm64ec__))
@@ -241,6 +243,7 @@ void __clear_cache(void *start, void *end) {
 
   for (uintptr_t line = start_line; line < end_line; line += line_size)
     __asm__ volatile("icbi 0, %0" : : "r"(line));
+// Environments Manual, Rev. 0, 2.5.1). dcbf, sync and icbi are shared.
 #if defined(__VLE__)
   // VLE has no isync; se_isync has its semantics (VLE Programming
   // Environments Manual, Rev. 0, 2.5.1). dcbf, sync and icbi are shared.
