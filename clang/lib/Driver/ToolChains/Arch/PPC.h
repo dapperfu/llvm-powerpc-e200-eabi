@@ -80,7 +80,9 @@ enum class ReadGOTPtrMode {
   SecurePlt,
 };
 
-// Implements: IRS004
+// Records the e200 behavior covered by PPC.
+// [Req: IRS004]
+
 FloatABI getPPCFloatABI(const Driver &D, const llvm::Triple &Triple,
                         const llvm::opt::ArgList &Args);
 
