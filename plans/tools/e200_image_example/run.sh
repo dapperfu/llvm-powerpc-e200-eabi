@@ -22,6 +22,7 @@ CFLAGS=(-mcpu=e200z446n3 -mvle -O2 -ffreestanding)
 REGIONS=(--flash flash=0x00FC0000:256K --ram ram=0x40000000:64K)
 status=0
 
+# Defines build for the e200 target.
 build() { # NAME CC [CC_ARGS...]: $OUT/NAME/NAME.{elf,map}
   local dir=$OUT/$1; shift
   local name=${dir##*/}
