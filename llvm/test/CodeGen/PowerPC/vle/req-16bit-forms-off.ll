@@ -17,4 +17,5 @@ define i32 @add(i32 %a, i32 %b) nounwind {
   ret i32 %r
 }
 
-; Verifies: SRS100
+; Records the e200 behavior covered by req-16bit-forms-off.
+; [Req: SRS100]
