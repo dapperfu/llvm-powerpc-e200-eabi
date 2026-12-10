@@ -3333,13 +3333,27 @@ bool PPCInstrInfo::expandPostRAPseudo(MachineInstr &MI) const {
 
     // FIXME: Maybe we can expand it in 'PowerPC Expand Atomic' pass.
   case PPC::CFENCE:
+  case PPC::CFENCE8: {
+    auto CRReg = MI.getOperand(0).getReg();
+    auto Val = MI.getOperand(1).getReg();
+    unsigned CmpOp = Subtarget.isPPC64() ? PPC::CMPD : PPC::CMPW;
+    BuildMI(MBB, MI, DL, get(CmpOp), CRReg).addReg(Val).addReg(Val);
+    BuildMI(MBB, MI, DL, get(PPC::CTRL_DEP))
+        .addImm(PPC::PRED_NE_MINUS)
+        .addReg(CRReg)
+        .addImm(1);
+    MI.setDesc(get(PPC::ISYNC));
+    MI.removeOperand(1);
+    MI.removeOperand(0);
+    return true;
+  }
   // Adds the e200 behavior in PPCInstrInfo::expandPostRAPseudo.
-  case PPC::CFENCE8:
   case PPC::CFENCE_VLE: {
     auto Val = MI.getOperand(0).getReg();
     unsigned CmpOp = Subtarget.isPPC64() ? PPC::CMPD : PPC::CMPW;
     // Adds the e200 behavior in PPCInstrInfo::expandPostRAPseudo.
-    Register CR = MI.getOpcode() == PPC::CFENCE_VLE ? PPC::CR0 : PPC::CR7;
+    // VLE conditionals test only CR0-CR3, so the fence compare uses CR0.
+    Register CR = PPC::CR0;
     BuildMI(MBB, MI, DL, get(CmpOp), CR).addReg(Val).addReg(Val);
     BuildMI(MBB, MI, DL, get(PPC::CTRL_DEP))
         .addImm(PPC::PRED_NE_MINUS)

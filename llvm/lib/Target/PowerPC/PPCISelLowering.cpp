@@ -12076,15 +12076,23 @@ SDValue PPCTargetLowering::LowerINTRINSIC_VOID(SDValue Op,
       Val = DAG.getNode(ISD::TRUNCATE, DL, MVT::i64, Val);
     }
     // Adds the e200 behavior in PPCTargetLowering::LowerINTRINSIC_VOID.
-    unsigned Opcode = Subtarget.isPPC64()  ? PPC::CFENCE8
-                      : Subtarget.hasVLE() ? PPC::CFENCE_VLE
-                                           : PPC::CFENCE;
+    // CFENCE_VLE has no CR result: VLE conditionals test only CR0-CR3, and
+    // the pseudo defines CR0. CFENCE and CFENCE8 take an allocatable CR field.
+    if (!Subtarget.isPPC64() && Subtarget.hasVLE()) {
+      return SDValue(
+          DAG.getMachineNode(
+              PPC::CFENCE_VLE, DL, MVT::Other,
+              DAG.getNode(ISD::ANY_EXTEND, DL, Subtarget.getScalarIntVT(), Val),
+              Op.getOperand(0)),
+          0);
+    }
+    unsigned Opcode = Subtarget.isPPC64() ? PPC::CFENCE8 : PPC::CFENCE;
     return SDValue(
         DAG.getMachineNode(
-            Opcode, DL, MVT::Other,
+            Opcode, DL, MVT::i32, MVT::Other,
             DAG.getNode(ISD::ANY_EXTEND, DL, Subtarget.getScalarIntVT(), Val),
             Op.getOperand(0)),
-        0);
+        1);
   }
   case Intrinsic::ppc_disassemble_dmr: {
     assert(ArgStart == 1 &&
