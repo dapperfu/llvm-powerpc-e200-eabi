@@ -589,4 +589,5 @@ body: |
   bb.3:
     SE_BLR implicit $lr, implicit $rm
 ...
-# Verifies: SRS064
+# Records the e200 behavior covered by vle-branch-select.
+# [Req: SRS064]
