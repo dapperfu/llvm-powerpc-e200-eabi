@@ -10861,6 +10861,7 @@ bool ASTContext::areCompatibleVectorTypes(QualType FirstVec,
       Second->getVectorKind() != VectorKind::SveFixedLengthData &&
       Second->getVectorKind() != VectorKind::SveFixedLengthPredicate &&
       !isRVVFixedLengthVectorKind(First->getVectorKind()) &&
+      // Adds the e200 behavior in ASTContext::areCompatibleVectorTypes.
       !isRVVFixedLengthVectorKind(Second->getVectorKind()) &&
       // __ev64_opaque__ stands for any SPE type (SPE2PIM 2.2.1), so it is not
       // the GCC vector of its element type. Sema converts it to and from the
@@ -13781,7 +13782,11 @@ QualType ASTContext::getLeastIntTypeForBitwidth(unsigned DestWidth,
       getTargetInfo().getLeastIntTypeByWidth(DestWidth, Signed));
 }
 
-// Implements: SRS103
+// Records the e200 behavior covered by ASTContext.
+// [Req: SRS103]
+
+// Records the e200 behavior covered by ASTContext.
+// [Req: SRS103]
 QualType ASTContext::getFastIntTypeForBitwidth(unsigned DestWidth,
                                                unsigned Signed) const {
   return getFromTargetType(
