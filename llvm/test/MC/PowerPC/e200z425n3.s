@@ -2,7 +2,8 @@
 # no separate -mattr=+vle. SPE is not a feature of this core (AN4658, as
 # recorded in SSS001). The e200z4 family model and the e200z4251n3 are
 # different processors.
-# Verifies: SRS180
+# Records the e200 behavior covered by e200z425n3.
+# [Req: SRS180]
 
 # RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z425n3 -show-encoding %s \
 # RUN:   | FileCheck %s
