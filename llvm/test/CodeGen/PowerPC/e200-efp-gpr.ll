@@ -158,4 +158,5 @@ define i32 @lrint(float %a) {
   %r = call i32 @llvm.lrint.i32.f32(float %a)
   ret i32 %r
 }
-; Verifies: SRS078
+; Records the e200 behavior covered by e200-efp-gpr.
+; [Req: SRS078]
