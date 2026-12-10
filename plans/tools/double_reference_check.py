@@ -87,6 +87,7 @@ TD_RE = re.compile(
 )
 
 
+# Defines load uids for the e200 target.
 def load_uids() -> set[str]:
     found: set[str] = set()
     reqs = os.path.join(ROOT, "reqs")
@@ -101,6 +102,7 @@ def load_uids() -> set[str]:
     return found
 
 
+# Defines load manifest paths for the e200 target.
 def load_manifest_paths() -> set[str]:
     path = os.path.join(ROOT, "plans", "double-reference", "reference-manifest.tsv")
     found: set[str] = set()
@@ -112,6 +114,7 @@ def load_manifest_paths() -> set[str]:
     return found
 
 
+# Defines scope files for the e200 target.
 def scope_files() -> list[str]:
     diff = set(
         subprocess.check_output(
@@ -144,6 +147,7 @@ def scope_files() -> list[str]:
     return scope
 
 
+# Defines single scope files for the e200 target.
 def single_scope_files() -> tuple[list[str], list[str]]:
     """Return (existing paths, missing paths) from the Single Reference scope."""
     found: list[str] = []
@@ -161,6 +165,7 @@ def single_scope_files() -> tuple[list[str], list[str]]:
     return found, missing
 
 
+# Defines preceding has assessment for the e200 target.
 def preceding_has_assessment(lines: list[str], index: int) -> bool:
     i = index - 1
     while i >= 0 and lines[i].strip() == "":
@@ -173,6 +178,7 @@ def preceding_has_assessment(lines: list[str], index: int) -> bool:
     return any("Reference Assessment:" in line for line in buf)
 
 
+# Defines undocumented count for the e200 target.
 def undocumented_count(files: list[str]) -> int:
     missing = 0
     for rel in files:
@@ -201,6 +207,7 @@ def undocumented_count(files: list[str]) -> int:
     return missing
 
 
+# Defines cxx missing for the e200 target.
 def _cxx_missing(lines: list[str]) -> int:
     missing = 0
     depth = 0
@@ -239,6 +246,7 @@ def _cxx_missing(lines: list[str]) -> int:
     return missing
 
 
+# Defines comment blocks for the e200 target.
 def comment_blocks(text: str) -> list[tuple[int, str]]:
     blocks: list[tuple[int, str]] = []
     lines = text.splitlines()
@@ -259,6 +267,7 @@ def comment_blocks(text: str) -> list[tuple[int, str]]:
     return blocks
 
 
+# Defines section for the e200 target.
 def _section(body: str, label: str) -> str:
     stripped = []
     for line in body.splitlines():
@@ -275,6 +284,7 @@ def _section(body: str, label: str) -> str:
     return rest[:end]
 
 
+# Defines value after for the e200 target.
 def _value_after(section: str) -> str:
     for line in section.splitlines():
         text = line.strip()
@@ -286,6 +296,7 @@ def _value_after(section: str) -> str:
 _PAGE_COUNTS: dict[str, int | None] = {}
 
 
+# Defines pdf page count for the e200 target.
 def pdf_page_count(rel: str) -> int | None:
     if rel in _PAGE_COUNTS:
         return _PAGE_COUNTS[rel]
@@ -301,6 +312,7 @@ def pdf_page_count(rel: str) -> int | None:
     return count
 
 
+# Defines validate block for the e200 target.
 def validate_block(body: str, uids: set[str], manifest: set[str]) -> list[str]:
     errors: list[str] = []
     for label in LABELS:
@@ -355,6 +367,7 @@ def validate_block(body: str, uids: set[str], manifest: set[str]) -> list[str]:
     return errors
 
 
+# Defines strip comments for the e200 target.
 def strip_comments(text: str) -> str:
     out: list[str] = []
     i = 0
@@ -389,6 +402,7 @@ def strip_comments(text: str) -> str:
     return "".join(out)
 
 
+# Defines tokens for the e200 target.
 def tokens(text: str) -> list[str]:
     stripped = strip_comments(text)
     found: list[str] = []
@@ -419,6 +433,7 @@ def tokens(text: str) -> list[str]:
     return found
 
 
+# Defines comment only for the e200 target.
 def comment_only(rel: str) -> tuple[bool, str]:
     old = subprocess.check_output(["git", "show", "HEAD:" + rel], cwd=ROOT)
     new_path = os.path.join(ROOT, rel)
@@ -443,6 +458,7 @@ def comment_only(rel: str) -> tuple[bool, str]:
     return True, "comment tokens unchanged; added and removed lines are // comments"
 
 
+# Defines main for the e200 target.
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--comment-only", metavar="FILE", help="compare FILE with HEAD")
