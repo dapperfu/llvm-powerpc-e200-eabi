@@ -24,6 +24,7 @@ se_mfar 3, 7
 
 ## The VLE instructions need the vle feature.
 # NOVLE: error: instruction use requires an option to be enabled
-# Verifies: SRS033
-# Verifies: SRS034
-# Verifies: SRS016
+# Records the e200 behavior covered by vle-16-c-r-rr-invalid.
+# [Req: SRS033]
+# [Req: SRS034]
+# [Req: SRS016]
