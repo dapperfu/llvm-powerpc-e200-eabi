@@ -832,11 +832,15 @@ ArgType ArgType::makeVectorType(ASTContext &C, unsigned NumElts) const {
   return ArgType(Vec, Name);
 }
 
-// Implements: SRS103
+// Records the e200 behavior covered by FormatString.
+// [Req: SRS103]
+
 ArgType ArgType::makeIntNType(ASTContext &Ctx, const LengthModifier &LengthMod,
                               bool Signed) {
   bool IsFast = LengthMod.getKind() == LengthModifier::AsFastIntN;
   QualType Ty =
+      // Adds the e200 behavior in ArgType::makeIntNType.
+      // [Req: SRS103]
       IsFast ? Ctx.getFastIntTypeForBitwidth(LengthMod.getBitWidth(), Signed)
              : Ctx.getIntTypeForBitwidth(LengthMod.getBitWidth(), Signed);
   if (Ty.isNull())
@@ -1286,6 +1290,7 @@ bool FormatSpecifier::hasValidLengthModifier(const TargetInfo &Target,
     TargetInfo::IntType TargetType =
         LM.getKind() == LengthModifier::AsIntN
             ? Target.getIntTypeByWidth(LM.getBitWidth(), /*IsSigned=*/true)
+            // Adds the e200 behavior in FormatSpecifier::hasValidLengthModifier.
             : Target.getFastIntTypeByWidth(LM.getBitWidth(),
                                            /*IsSigned=*/true);
     if (TargetType == TargetInfo::NoInt)
