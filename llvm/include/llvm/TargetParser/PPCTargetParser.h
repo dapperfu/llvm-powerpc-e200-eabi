@@ -41,8 +41,9 @@ LLVM_ABI StringRef normalizeCPUName(StringRef CPUName);
 
 // e200z760 and e200z760n3 are one core. The match is the whole string.
 // Family names and prefixes are returned unchanged.
-// Implements: SRS213
-// Implements: IRS057
+// [Req: SRS213]
+// [Req: IRS057]
+
 LLVM_ABI StringRef exactE200z760Spelling(StringRef CPU);
 
 // A family, silicon, or stubbed exact name that must not select a CPU.
