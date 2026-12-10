@@ -58,6 +58,7 @@ include "PPCFeatures.td"
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
 def G3Itineraries : ProcessorItineraries<[], [], []>;
 // G4Itineraries is the empty itinerary that the G4 processors in
 // PPCProcessors.td name.
@@ -104,6 +105,7 @@ def G3Itineraries : ProcessorItineraries<[], [], []>;
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
 def G4Itineraries : ProcessorItineraries<[], [], []>;
 // G4PlusItineraries is the empty itinerary that the G4+ processors in
 // PPCProcessors.td name.
@@ -150,6 +152,7 @@ def G4Itineraries : ProcessorItineraries<[], [], []>;
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
 def G4PlusItineraries : ProcessorItineraries<[], [], []>;
 // G5Model is the empty scheduling model that the G5 and 64-bit processors in
 // PPCProcessors.td name.
@@ -196,6 +199,7 @@ def G4PlusItineraries : ProcessorItineraries<[], [], []>;
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
 def G5Model : SchedMachineModel;
 // P10Model is the empty scheduling model that the POWER10 processors in
 // PPCProcessors.td name.
@@ -242,6 +246,7 @@ def G5Model : SchedMachineModel;
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
 def P10Model : SchedMachineModel;
 // P7Model is the empty scheduling model that the POWER7 processor in
 // PPCProcessors.td names.
@@ -288,6 +293,7 @@ def P10Model : SchedMachineModel;
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
 def P7Model : SchedMachineModel;
 // P8Model is the empty scheduling model that the POWER8 processors in
 // PPCProcessors.td name.
@@ -334,6 +340,7 @@ def P7Model : SchedMachineModel;
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
 def P8Model : SchedMachineModel;
 // P9Model is the empty scheduling model that the POWER9 processor in
 // PPCProcessors.td names.
@@ -380,6 +387,7 @@ def P8Model : SchedMachineModel;
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
 def P9Model : SchedMachineModel;
 // PPC440Model is the empty scheduling model that the 440 processors in
 // PPCProcessors.td name.
@@ -426,6 +434,7 @@ def P9Model : SchedMachineModel;
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
+// N/A - upstream LLVM placeholder for a non-e200 PowerPC processor.
 def PPC440Model : SchedMachineModel;
 // PPCA2Model is the empty scheduling model that the A2 processor in
 // PPCProcessors.td names.
@@ -473,18 +482,33 @@ def PPC440Model : SchedMachineModel;
 //   Evidence: Configuration management of an LLVM implementation detail.
 //   Review: Independent review not performed.
 def PPCA2Model : SchedMachineModel;
-// Implements: SRS011
+// Records the e200 behavior covered by PPCTargetParserDef.
+// [Req: SRS011]
+
+// Records the e200 behavior covered by PPCTargetParserDef.
 def PPCE200Z0Model : SchedMachineModel;
+// Defines the PPCE 200 Z 4 Model definition used by the e200 PowerPC target.
 def PPCE200Z4Model : SchedMachineModel;
+// Defines the PPCE 200 Z 210 Model definition used by the e200 PowerPC target.
 def PPCE200Z210Model : SchedMachineModel;
+// Defines the PPCE 200 Z 4201 Model definition used by the e200 PowerPC target.
 def PPCE200Z4201Model : SchedMachineModel;
+// Defines the PPCE 200 Z 4204 Model definition used by the e200 PowerPC target.
 def PPCE200Z4204Model : SchedMachineModel;
+// Defines the PPCE 200 Z 4256 Model definition used by the e200 PowerPC target.
 def PPCE200Z4256Model : SchedMachineModel;
+// Defines the PPCE 200 Z 448 Model definition used by the e200 PowerPC target.
 def PPCE200Z448Model : SchedMachineModel;
+// Defines the PPCE 200 Z 6 Model definition used by the e200 PowerPC target.
 def PPCE200Z6Model : SchedMachineModel;
-// Implements: SRS233
+// Records the e200 behavior covered by PPCTargetParserDef.
+// [Req: SRS233]
+
+// Records the e200 behavior covered by PPCTargetParserDef.
 def PPCE200Z710Model : SchedMachineModel;
+// Defines the PPCE 200 Z 7260 Model definition used by the e200 PowerPC target.
 def PPCE200Z7260Model : SchedMachineModel;
+// Defines the PPCE 200 Z 760 Model definition used by the e200 PowerPC target.
 def PPCE200Z760Model : SchedMachineModel;
 def PPCE500Model : SchedMachineModel;
 def PPCE500mcModel : SchedMachineModel;
