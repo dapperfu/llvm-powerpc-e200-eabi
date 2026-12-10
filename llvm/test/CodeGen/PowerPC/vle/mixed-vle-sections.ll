@@ -69,4 +69,5 @@ define i32 @plain(i32 %a) {
 
 attributes #0 = { "target-cpu"="e200z446n3" "target-features"="-vle" }
 attributes #1 = { "target-cpu"="e200z446n3" "target-features"="+vle" }
-; Verifies: IRS017
+; Records the e200 behavior covered by mixed-vle-sections.
+; [Req: IRS017]
