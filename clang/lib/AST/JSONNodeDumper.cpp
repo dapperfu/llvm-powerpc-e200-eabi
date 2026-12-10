@@ -759,6 +759,7 @@ void JSONNodeDumper::VisitVectorType(const VectorType *VT) {
                        : "fixed-length rvv data vector lmul ") +
                       getRVVFixedLengthString(VT->getVectorKind()).str());
     break;
+  // Adds the e200 behavior in JSONNodeDumper::VisitVectorType.
   case VectorKind::PPCSPEVector:
     JOS.attribute("vectorKind", "ppc spe");
     break;
