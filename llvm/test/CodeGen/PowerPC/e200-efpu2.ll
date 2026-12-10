@@ -210,4 +210,5 @@ define float @minimumnum(float %a, float %b) {
   %r = call float @llvm.minimumnum.f32(float %a, float %b)
   ret float %r
 }
-; Verifies: SRS077
+; Records the e200 behavior covered by e200-efpu2.
+; [Req: SRS077]
