@@ -142,6 +142,7 @@ KNOWN = {
 VLEPEM_SKIP_CATS = {'VEC', '64', 'LIM', 'E.CD', 'E.CI', 'E.PC', 'E.PD', 'MA', 'SP.FD', 'SP.FS'}
 
 
+# Defines text for the e200 target.
 def text(args, key):
     path = os.path.join(args.txt, PDF[key] + '.txt')
     if not os.path.exists(path):
@@ -151,6 +152,7 @@ def text(args, key):
     return open(path, encoding='utf-8', errors='replace').read()
 
 
+# Defines records for the e200 target.
 def records(args):
     """Instruction record name -> mnemonic of its AsmString."""
     out = subprocess.run([os.path.join(args.bin, 'llvm-tblgen'), '--dump-json',
@@ -166,6 +168,7 @@ def records(args):
     return res
 
 
+# Decodes  for the e200 target.
 def decode(args, word, nbytes, cpu, attrs=''):
     """(record, text) llvm-mc decodes word as, or (None, None)."""
     a = [os.path.join(args.bin, 'llvm-mc'), '--disassemble', '--show-inst',
@@ -181,6 +184,7 @@ def decode(args, word, nbytes, cpu, attrs=''):
     return None, None
 
 
+# Defines assemble for the e200 target.
 def assemble(args, line, cpu, attrs=''):
     a = [os.path.join(args.bin, 'llvm-mc'), '-triple=powerpc-unknown-eabi', '-mcpu=' + cpu,
          '--show-encoding']
@@ -191,15 +195,19 @@ def assemble(args, line, cpu, attrs=''):
     return m.group(1) if m else 'error: ' + p.stderr.strip().split('\n')[0]
 
 
+# Defines pmap for the e200 target.
 def pmap(fn, items):
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 4) as ex:
         return list(ex.map(fn, items))
 
 
+# Defines Report for the e200 target.
 class Report:
+    # Defines init for the e200 target.
     def __init__(self):
         self.bad = 0
 
+    # Defines check for the e200 target.
     def check(self, name, rows, known):
         """rows: (mnemonic, ok, detail)."""
         ok = sum(1 for r in rows if r[1])
@@ -221,6 +229,7 @@ FILLS = [(3, 4, 5), (0, 0, 0), (3, 0, 0), (0, 4, 5), (3, 4, 0), (12, 2, 0), (8, 
 EXTFILL = '00010111010'
 
 
+# Defines booke rows for the e200 target.
 def booke_rows(t, start, end):
     lines = t.split('\n')
     i = next(k for k, l in enumerate(lines) if k > 2000 and re.search(start, l.strip()))
@@ -239,6 +248,7 @@ def booke_rows(t, start, end):
         yield mn, m.group(2), ext
 
 
+# Defines booke word for the e200 target.
 def booke_word(prim, ext, fill):
     a, b, c = fill
     w = int(prim, 2) << 26 | a << 21 | b << 16 | c << 11
@@ -248,12 +258,14 @@ def booke_word(prim, ext, fill):
     return w
 
 
+# Defines check booke one for the e200 target.
 def check_booke_one(args, rec, rep, core):
     """One Book E mnemonic index. core is a key of BOOKE."""
     doc, s, e, cpu, attrs = BOOKE[core]
     rows = list(booke_rows(text(args, doc), s, e))
     fp = re.compile(r'^(f[a-z]|lf|stf|mcrfs|mffs|mtfs)')
 
+    # Defines one for the e200 target.
     def one(r):
         mn, prim, ext = r
         first = None
@@ -281,6 +293,7 @@ def check_booke_one(args, rec, rep, core):
     rep.check('booke %s (%s%s)' % (core, cpu, ' ' + attrs if attrs else ''), res, known)
 
 
+# Defines check booke for the e200 target.
 def check_booke(args, rec, rep):
     for core in BOOKE:
         check_booke_one(args, rec, rep, core)
@@ -293,6 +306,7 @@ RC = {'SCI8': 0x800, 'RR': 0x100, 'OIM5': 0x200}
 LK = {'BD8': 0x100, 'C': 0x1, 'BD24': 0x1, 'BD15': 0x1}
 
 
+# Defines expand for the e200 target.
 def expand(mn):
     base = re.sub(r'\[.*', '', mn)
     res = [(base, False, False, False)]
@@ -306,6 +320,7 @@ def expand(mn):
     return res
 
 
+# Defines check vlepem for the e200 target.
 def check_vlepem(args, rec, rep):
     t = text(args, 'VLEPEM').split('\n')
     i = next(k for k, l in enumerate(t) if k > 4000 and 'Table B-2. VLE Instruction Set Sorted by Mnemonic' in l)
@@ -325,6 +340,7 @@ def check_vlepem(args, rec, rep):
             w = base | (0x400 if ov else 0) | (RC.get(form, 1) if rc else 0) | (LK.get(form, 1) if lk else 0)
             items.append((name, w, n))
 
+    # Defines one for the e200 target.
     def one(it):
         name, w, n = it
         op, txt = decode(args, w, n, 'e200z446n3', '+vle')
@@ -338,6 +354,7 @@ FIELD = {'rd': '00011', 'rs': '00011', 'ra': '00100', 'rb': '00101', 'uimm': '00
          'uimm3': '00110'}
 
 
+# Defines spe word for the e200 target.
 def spe_word(toks):
     bits = ''
     for t in toks:
@@ -359,9 +376,11 @@ def spe_word(toks):
     return (4 << 26) | int(bits, 2) if len(bits) == 26 else None
 
 
+# Defines check table for the e200 target.
 def check_table(args, rec, rep, name, rows, cpu, attrs, known):
     """rows: (mnemonic, word) or (mnemonic, word, implemented); a row the
     manual marks as not implemented must not decode."""
+    # Defines one for the e200 target.
     def one(r):
         mn, w, impl = (r + (True,))[:3]
         if w is None:
@@ -374,6 +393,7 @@ def check_table(args, rec, rep, name, rows, cpu, attrs, known):
     rep.check(name, pmap(one, rows), known)
 
 
+# Defines spepem rows for the e200 target.
 def spepem_rows(args):
     t = text(args, 'SPEPEM').split('\n')
     i = next(k for k, l in enumerate(t) if k > 10000 and 'Table B-1. Instructions (Binary) by Mnemonic' in l)
@@ -388,11 +408,13 @@ def spepem_rows(args):
     return rows
 
 
+# Defines check spepem for the e200 target.
 def check_spepem(args, rec, rep):
     check_table(args, rec, rep, 'spepem Table B-1', spepem_rows(args), 'e500', '',
                 KNOWN['spepem'])
 
 
+# Defines core table rows for the e200 target.
 def core_table_rows(t, start, end):
     lines = t.split('\n')
     i = next(k for k, l in enumerate(lines) if start in l and '....' not in l)
@@ -405,6 +427,7 @@ def core_table_rows(t, start, end):
                 'optional, not' not in l
 
 
+# Defines check efpu spe for the e200 target.
 def check_efpu_spe(args, rec, rep):
     tables = [
         ('Z4RM', 'Table 6-15. Opcode Space Division', 'Chapter 7', 'e200z446n3', '', 'e200z4 RM ch. 6 EFPU2'),
@@ -424,6 +447,7 @@ def check_efpu_spe(args, rec, rep):
 
 
 # --- z3-full -----------------------------------------------------------------
+# Defines accepted for the e200 target.
 def accepted(args, mnems, cpu, attrs):
     """Mnemonics llvm-mc knows: assembling the bare mnemonic gives no
     'invalid instruction' error."""
@@ -436,6 +460,7 @@ def accepted(args, mnems, cpu, attrs):
     return [(mn, mn not in unknown, 'unknown mnemonic') for mn in mnems]
 
 
+# Defines check z 3 full for the e200 target.
 def check_z3_full(args, rec, rep):
     t = text(args, 'Z3RM').split('\n')
     i = next(k for k, l in enumerate(t) if k > 7000 and l.startswith('Table 112. Full instruction listing'))
@@ -562,9 +587,11 @@ mr. 3, 4|or. 3, 4, 4
 # Table A-23 says tw 12 but Table A-19 gives lge = 5 (checked against 5).
 
 
+# Defines check simplified for the e200 target.
 def check_simplified(args, rec, rep):
     pairs = [l.split('|') for l in SIMPLIFIED.strip().split('\n')]
 
+    # Defines one for the e200 target.
     def one(p):
         a = assemble(args, 'L:\n' + p[0], 'e200z446n3', '+vle')
         b = assemble(args, 'L:\n' + p[1], 'e200z446n3', '+vle')
@@ -573,6 +600,7 @@ def check_simplified(args, rec, rep):
 
 
 # --- gnu16 -------------------------------------------------------------------
+# Defines norm for the e200 target.
 def norm(t):
     t = t.split('#')[0].split('<')[0].strip()
     if not t or t.startswith(('.long', '.short', '(bad)')) or t.startswith('<unknown>'):
@@ -584,6 +612,7 @@ def norm(t):
     return mn + ' ' + ops
 
 
+# Defines objdump for the e200 target.
 def objdump(path):
     d = {}
     for line in open(path):
@@ -593,6 +622,7 @@ def objdump(path):
     return d
 
 
+# Defines check gnu 16 for the e200 target.
 def check_gnu16(args, rec, rep):
     if not args.gnu:
         print('gnu16: skipped (no --gnu)')
@@ -623,6 +653,7 @@ def check_gnu16(args, rec, rep):
 
 
 # --- mpc5744p ------------------------------------------------------------------
+# Defines check mpc 5744 p for the e200 target.
 def check_mpc5744p(args, rec, rep):
     if not os.path.exists(os.path.join(args.ref, PDF['MPC5744PRM'] + '.pdf')):
         print('mpc5744p                 skipped: reference/%s.pdf is missing' % PDF['MPC5744PRM'])
@@ -675,6 +706,7 @@ def check_mpc5744p(args, rec, rep):
     for name, rows in (('SPEPEM Table B-1', spepem_rows(args)),
                        ('e200z4 RM ch. 6 EFPU2', list(core_table_rows(
                            z4[k - 10:], 'Table 6-15. Opcode Space Division', 'Chapter 7')))):
+        # Defines one for the e200 target.
         def one(r):
             mn, w = r[:2]
             if w is None:
@@ -697,10 +729,12 @@ Z6_ROW = re.compile(r'([a-z][a-z0-9]*)\s+(' + Z6_TAIL + r')\s*$')
 Z6_ROW2 = re.compile(r'([a-z][a-z0-9]*)\s+([a-z][a-z0-9]*)\s+(' + Z6_TAIL + r')\s*$')
 
 
+# Defines z 6 mnemonic for the e200 target.
 def z6_mnemonic(name):
     return name == 'brinc' or name.startswith('ev') or name.startswith('efs')
 
 
+# Defines z 6 asm for the e200 target.
 def z6_asm(mn, syntax):
     """Assembly line for one table row. Registers are small constants."""
     s = syntax.replace('d(rA)', '0(4)')
@@ -710,6 +744,7 @@ def z6_asm(mn, syntax):
     return '%s %s' % (mn, s)
 
 
+# Defines z 6 roundtrip for the e200 target.
 def z6_roundtrip(args, line):
     """(record mnemonic or None, detail) of assembling line for e200z6."""
     enc = assemble(args, line, 'e200z6')
@@ -721,6 +756,7 @@ def z6_roundtrip(args, line):
     return op, '%s -> %s (%s)' % (line, op, txt)
 
 
+# Defines z 6 table rows for the e200 target.
 def z6_table_rows(body):
     """(mnemonic, syntax) from a Table 3-5 or 3-6 body."""
     rows = []
@@ -736,6 +772,7 @@ def z6_table_rows(body):
     return rows
 
 
+# Defines z 6 bodies for the e200 target.
 def z6_bodies(src):
     """Table 3-5 and Table 3-6 text, past the table of contents."""
     lines = src.split('\n')
@@ -750,6 +787,7 @@ def z6_bodies(src):
     return '\n'.join(lines[i5:i6]), '\n'.join(lines[i6:i7])
 
 
+# Defines check z 6 for the e200 target.
 def check_z6(args, rec, rep):
     """e200z6 RM section 3.9 and Tables 3-5 and 3-6."""
     check_booke_one(args, rec, rep, 'z6')
@@ -760,6 +798,7 @@ def check_z6(args, rec, rep):
     if ('evstwwe', 'rS,d(rA)') not in rows:
         rows.append(('evstwwe', 'rS,d(rA)'))
 
+    # Defines corrected for the e200 target.
     def corrected(printed, line, expect):
         """Printed table name is wrong. The corrected line must decode."""
         op, detail = z6_roundtrip(args, line)
@@ -767,6 +806,7 @@ def check_z6(args, rec, rep):
             return (printed, False, '%s decodes' % expect)
         return (expect, False, 'printed %s; corrected form failed: %s' % (printed, detail))
 
+    # Defines one for the e200 target.
     def one(item):
         mn, syntax = item
         if mn == 'evstwwex' and 'd(rA)' in syntax:
@@ -785,6 +825,7 @@ CHECKS = {'booke': check_booke, 'vlepem': check_vlepem, 'spepem': check_spepem,
           'mpc5744p': check_mpc5744p, 'gnu16': check_gnu16, 'z6': check_z6}
 
 
+# Defines main for the e200 target.
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--ref', default=os.path.join(ROOT, 'reference'))
