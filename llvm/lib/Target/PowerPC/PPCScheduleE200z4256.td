@@ -101,6 +101,7 @@
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines the PPCE200Z4256Model scheduling model.
 def PPCE200Z4256Model : SchedMachineModel {
   // Two instructions can issue per cycle.
   // FIXME: Authoritative core reference required.
