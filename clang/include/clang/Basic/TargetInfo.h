@@ -527,7 +527,10 @@ public:
 
   /// Return the type of int_fastN_t/uint_fastN_t for the specified width. By
   /// default it is the least-width type.
-  // Implements: SRS103
+  // [Req: SRS103]
+
+  // Returns the fast int type by width for the e200 code generator.
+  // [Req: SRS103]
   virtual IntType getFastIntTypeByWidth(unsigned BitWidth,
                                         bool IsSigned) const {
     return getLeastIntTypeByWidth(BitWidth, IsSigned);
