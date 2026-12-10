@@ -15,4 +15,5 @@
 // RUN:   | FileCheck %s --check-prefix=V5
 // V5: "-dwarf-version=5"
 
-// Verifies: IRS036
+// Records the e200 behavior covered by ppc-e200-dwarf-version.
+// [Req: IRS036]
