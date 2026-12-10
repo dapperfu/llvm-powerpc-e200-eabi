@@ -90,5 +90,6 @@
 
 # CHECK: stwdcbx 5, 3, 4
 0x7c 0xa3 0x25 0x84
-# Verifies: SRS049
-# Verifies: SRS023
+# Records the e200 behavior covered by e200-decorated.
+# [Req: SRS049]
+# [Req: SRS023]
