@@ -1,8 +1,8 @@
 ; The two spellings of the e200z760 produce the same code. The e200z759n3
 ; is a different processor (e200z760RM, Rev. 2, cover, PDF page 1).
-; Verifies: SRS213
-; Verifies: SRS218
-; Verifies: STD091
+; [Req: SRS213]
+; [Req: SRS218]
+; [Req: STD091]
 
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z760 %s -o %t760.s
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z760n3 %s -o %t760n3.s
