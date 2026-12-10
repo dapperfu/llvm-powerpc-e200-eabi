@@ -34,7 +34,9 @@ public:
 };
 
 namespace PPC {
-// Implements: SRS037
+// Records the e200 behavior covered by PPCMCAsmInfo.
+// [Req: SRS037]
+
 enum Specifier {
   S_None,
 
