@@ -35,4 +35,5 @@ efscfd %r3, %r5
 # The single-precision instructions are on every core with SPE.
 efsadd %r3, %r4, %r5
 evfscfui %r3, %r5
-# Verifies: SRS026
+# Records the e200 behavior covered by spe-e200-invalid.
+# [Req: SRS026]
