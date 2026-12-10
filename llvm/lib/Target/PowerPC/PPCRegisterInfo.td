@@ -77,6 +77,7 @@ defvar PPC32 = DefaultMode;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A File: none. No architecture PDF defines this object.
 def PPC64 : HwMode<[IsPPC64]>;
 
 include "PPCOperands.td"
@@ -117,7 +118,10 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
   def sub_lt : SubRegIndex<1>;
   // sub_gt is the second one-bit lane of a condition-register field. The manuals call that bit GT. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -153,7 +157,10 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
   def sub_gt : SubRegIndex<1, 1>;
   // sub_eq is the third one-bit lane of a condition-register field. The manuals call that bit EQ. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -189,7 +196,10 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
   def sub_eq : SubRegIndex<1, 2>;
   // sub_un is the fourth one-bit lane of a condition-register field. The manuals call that bit summary overflow (SO). The compiler name is UN. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -225,7 +235,10 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
   def sub_un : SubRegIndex<1, 3>;
   // sub_32 is the compiler lane for the low 32 bits of a wider register. A 32-bit Book E implementation uses 32-bit GPRs. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
@@ -259,6 +272,7 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
+  // Defines the sub 32 definition used by the e200 PowerPC target.
   def sub_32 : SubRegIndex<32>;
   // sub_32_hi_phony is a compiler lane for the high 32 bits. The SPE manuals describe a real high half. This lane is marked phony so the compiler can cover a 64-bit register. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 57
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 57
@@ -292,6 +306,7 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 57
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 57
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 57
+  // Defines the sub 32 hi phony definition used by the e200 PowerPC target.
   def sub_32_hi_phony : SubRegIndex<32,32>;
   // sub_64 is a 64-bit lane inside a wider compiler register. It is used to split a 128-bit vector register. File: none. No architecture PDF defines this object.
   // File: none. No architecture PDF defines this object.
@@ -322,6 +337,7 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+  // N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
   def sub_64 : SubRegIndex<64>;
   // sub_64_hi_phony is the high 64-bit lane of a 128-bit compiler register. The name says the lane is phony. File: none. No architecture PDF defines this object.
   // File: none. No architecture PDF defines this object.
@@ -352,6 +368,7 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+  // N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
   def sub_64_hi_phony : SubRegIndex<64,64>;
   // sub_vsx0 is the first 128-bit lane of a VSX pair in the compiler. File: none. No architecture PDF defines this object.
   // File: none. No architecture PDF defines this object.
@@ -382,6 +399,7 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+  // N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
   def sub_vsx0 : SubRegIndex<128>;
   // sub_vsx1 is the second 128-bit lane of a VSX pair in the compiler. File: none. No architecture PDF defines this object.
   // File: none. No architecture PDF defines this object.
@@ -412,6 +430,7 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+  // N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
   def sub_vsx1 : SubRegIndex<128, 128>;
   // sub_gp8_x0 is the first 64-bit lane of a paired general-purpose register in the compiler. File: none. No architecture PDF defines this object.
   // File: none. No architecture PDF defines this object.
@@ -442,6 +461,7 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+  // N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
   def sub_gp8_x0 : SubRegIndex<64>;
   // sub_gp8_x1 is the second 64-bit lane of a paired general-purpose register in the compiler. File: none. No architecture PDF defines this object.
   // File: none. No architecture PDF defines this object.
@@ -472,6 +492,7 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+  // N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
   def sub_gp8_x1 : SubRegIndex<64, 64>;
   // sub_fp0 is the first floating-point register in a compiler pair. File: none. No architecture PDF defines this object.
   // File: none. No architecture PDF defines this object.
@@ -502,6 +523,7 @@ let Namespace = "PPC" in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+  // N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
   def sub_fp0 : SubRegIndex<64>;
   // sub_fp1 is the second floating-point register in a compiler pair. File: none. No architecture PDF defines this object.
   // File: none. No architecture PDF defines this object.
@@ -606,7 +628,9 @@ class PPCReg<string n> : Register<n> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
-// Implements: SRS012 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS012]
+
 class GPR<bits<5> num, string n> : PPCReg<n> {
   let HWEncoding{4-0} = num;
 }
@@ -987,7 +1011,9 @@ class VSXReg<bits<6> num, string n> : PPCReg<n> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
 class CR<bits<3> num, string n, list<Register> subregs> : PPCReg<n> {
   let HWEncoding{2-0} = num;
   let SubRegs = subregs;
@@ -1028,7 +1054,9 @@ class CR<bits<3> num, string n, list<Register> subregs> : PPCReg<n> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
 class CRBIT<bits<5> num> : PPCReg<!cast<string>(num)> {
   let HWEncoding{4-0} = num;
 }
@@ -1143,7 +1171,9 @@ foreach Index = 0-31 in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
-  // Implements: SRS012 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS012]
+
   def R#Index : GPR<Index, "r"#Index>, DwarfRegNum<[-2, Index]>;
 }
 
@@ -1339,6 +1369,7 @@ let isArtificial = 1 in {
     //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
     //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
     //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+    // FH0 through FH31 are artificial high halves of vector registers that overlap the floating-point registers. The comment above them says no PowerPC instruction uses these names. File: none. No architecture PDF defines this object.
     def FH#Index : FPR<-1, "">;
     // VFH0 through VFH31 are artificial high halves of the Altivec registers. The comment above them says no PowerPC instruction uses these names. File: none. No architecture PDF defines this object.
     // File: none. No architecture PDF defines this object.
@@ -1403,6 +1434,7 @@ let CopyCost = -1 in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+  // VFHRC is the register class that holds the artificial VFH registers. The class is not allocatable. File: none. No architecture PDF defines this object.
   def VFHRC : PPCNonAllocatableRegisterClass<[f64], 64, (sequence "VFH%u", 0, 31)>;
   // FHRC is the register class that holds the artificial FH registers. The class is not allocatable. File: none. No architecture PDF defines this object.
   // File: none. No architecture PDF defines this object.
@@ -1541,6 +1573,7 @@ let CoveredBySubRegs = 1 in {
     //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
     //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
     //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
+    // Defines the VF instruction.
     def V#Index : VR<!cast<VF>("VF"#Index), !cast<VF>("VFH"#Index), "v"#Index>,
                   DwarfRegNum<[!add(Index, 77), !add(Index, 77)]>;
   }
@@ -1647,6 +1680,7 @@ let SubRegIndices = [sub_vsx0, sub_vsx1] in {
     //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
     //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
     //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+    // VSR pairs 0 - 15 (corresponding to VSRs 0 - 30 paired with 1 - 31).
     def VSRp#!srl(Index, 1) : VSRPair<!srl(Index, 1), "vsp"#Index,
                                       [!cast<VSRL>("VSL"#Index), !cast<VSRL>("VSL"#!add(Index, 1))]>,
                               DwarfRegNum<[-1, -1]>;
@@ -1758,6 +1792,7 @@ let isConstant = true in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
+  // Defines the ZERO definition used by the e200 PowerPC target.
   def ZERO  : GPR<0, "0">,    DwarfRegAlias<R0>;
   // ZERO8 is the 64-bit compiler name for the same rA-equals-zero value. It is an alias of the 64-bit r0. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
@@ -1825,6 +1860,7 @@ let isConstant = true in {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// Representations of the frame pointer used by ISD::FRAMEADDR.
 def FP   : GPR<0 /* arbitrary */, "**FRAME POINTER**">;
 // FP8 is the 64-bit compiler name for the frame pointer. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -1856,6 +1892,7 @@ def FP   : GPR<0 /* arbitrary */, "**FRAME POINTER**">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// FP8 is the 64-bit compiler name for the frame pointer. File: none. No architecture PDF defines this object.
 def FP8  : GP8<FP, "**FRAME POINTER**">;
 
 // Representations of the base pointer used by setjmp.
@@ -1889,6 +1926,7 @@ def FP8  : GP8<FP, "**FRAME POINTER**">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// Representations of the base pointer used by setjmp.
 def BP   : GPR<0 /* arbitrary */, "**BASE POINTER**">;
 // BP8 is the 64-bit compiler name for the base pointer. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -1920,6 +1958,7 @@ def BP   : GPR<0 /* arbitrary */, "**BASE POINTER**">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// BP8 is the 64-bit compiler name for the base pointer. File: none. No architecture PDF defines this object.
 def BP8  : GP8<BP, "**BASE POINTER**">;
 
 // Condition register bits
@@ -1959,7 +1998,9 @@ foreach Index = 0-7 in {
     //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
     //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
     //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-    // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+    // Records the e200 behavior covered by PPCRegisterInfo.
+    // [Req: SRS013]
+
     def CR#Index#["LT", "GT", "EQ", "UN"][CmpIdx] :
           CRBIT<!add(!mul(Index, 4), CmpIdx)>;
   }
@@ -2001,7 +2042,11 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
   def CR0 : CR<0, "cr0", [CR0LT, CR0GT, CR0EQ, CR0UN]>, DwarfRegNum<[68, 68]>;
   // CR1 is condition-register field 1. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2037,7 +2082,11 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
   def CR1 : CR<1, "cr1", [CR1LT, CR1GT, CR1EQ, CR1UN]>, DwarfRegNum<[69, 69]>;
   // CR2 is condition-register field 2. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2073,7 +2122,11 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
   def CR2 : CR<2, "cr2", [CR2LT, CR2GT, CR2EQ, CR2UN]>, DwarfRegNum<[70, 70]>;
   // CR3 is condition-register field 3. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2109,7 +2162,11 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
   def CR3 : CR<3, "cr3", [CR3LT, CR3GT, CR3EQ, CR3UN]>, DwarfRegNum<[71, 71]>;
   // CR4 is condition-register field 4. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2145,7 +2202,11 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
   def CR4 : CR<4, "cr4", [CR4LT, CR4GT, CR4EQ, CR4UN]>, DwarfRegNum<[72, 72]>;
   // CR5 is condition-register field 5. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2181,7 +2242,11 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
   def CR5 : CR<5, "cr5", [CR5LT, CR5GT, CR5EQ, CR5UN]>, DwarfRegNum<[73, 73]>;
   // CR6 is condition-register field 6. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2217,7 +2282,11 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
   def CR6 : CR<6, "cr6", [CR6LT, CR6GT, CR6EQ, CR6UN]>, DwarfRegNum<[74, 74]>;
   // CR7 is condition-register field 7. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2253,7 +2322,9 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
   //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-  // Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+  // Records the e200 behavior covered by PPCRegisterInfo.
+  // [Req: SRS013]
+
   def CR7 : CR<7, "cr7", [CR7LT, CR7GT, CR7EQ, CR7UN]>, DwarfRegNum<[75, 75]>;
 }
 
@@ -2295,7 +2366,12 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 89; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 89; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 89; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 89; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
+// [Reference: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf, p. 62, section 3.5.2]
 def LR  : SPR<8, "lr">, DwarfRegNum<[-2, 65]>;
 // LR8 is the 64-bit compiler name of the link register. It is the same SPR 8 as LR. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
@@ -2331,7 +2407,9 @@ def LR  : SPR<8, "lr">, DwarfRegNum<[-2, 65]>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
 def LR8 : SPR<8, "lr">, DwarfRegNum<[65, -2]> {
   let Aliases = [LR];
 }
@@ -2373,7 +2451,12 @@ def LR8 : SPR<8, "lr">, DwarfRegNum<[65, -2]> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 90; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 90; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 90; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 90; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
+// [Reference: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf, p. 62, section 3.5.3]
 def CTR  : SPR<9, "ctr">, DwarfRegNum<[-2, 66]>;
 // CTR8 is the 64-bit compiler name of the count register. It is the same SPR 9 as CTR. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
@@ -2409,7 +2492,9 @@ def CTR  : SPR<9, "ctr">, DwarfRegNum<[-2, 66]>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
 def CTR8 : SPR<9, "ctr">, DwarfRegNum<[66, -2]> {
   let Aliases = [CTR];
 }
@@ -2448,6 +2533,7 @@ def CTR8 : SPR<9, "ctr">, DwarfRegNum<[66, -2]> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
+// Core availability: this block does not name an exact e200 core.
 def VRSAVE: SPR<256, "vrsave">, DwarfRegNum<[109]>;
 
 // SPE extra registers
@@ -2485,6 +2571,8 @@ def VRSAVE: SPR<256, "vrsave">, DwarfRegNum<[109]>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 65; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 57
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 65; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 57
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 65; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 57
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def SPEFSCR: SPR<512, "spefscr">, DwarfRegNum<[612, 112]>;
 
 // XER is the integer exception register. Both manuals number it SPR 1. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 58
@@ -2522,7 +2610,12 @@ def SPEFSCR: SPR<512, "spefscr">, DwarfRegNum<[612, 112]>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 58
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 58
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 58
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 58
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
+// [Reference: e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf, p. 62, Table 9.]
 def XER: SPR<1, "xer">, DwarfRegNum<[76]>;
 
 // Carry bit.  In the architecture this is really bit 0 of the XER register
@@ -2561,7 +2654,9 @@ def XER: SPR<1, "xer">, DwarfRegNum<[76]>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
 def CARRY: SPR<1, "xer">, DwarfRegNum<[76]> {
   let Aliases = [XER];
 }
@@ -2604,6 +2699,7 @@ def CARRY: SPR<1, "xer">, DwarfRegNum<[76]> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// RM is a compiler name for the floating-point rounding mode. The comment above it says the mode is two bits of the floating-point status register and that calls and returns use it. This pass did not read those bit numbers. File: none. No architecture PDF defines this object.
 def RM: PPCReg<"**ROUNDING MODE**">;
 
 // GPRC32 is a non-allocatable class of the artificial high-half GPR names. No instruction allocates them on their own. File: none. No architecture PDF defines this object.
@@ -2636,6 +2732,7 @@ def RM: PPCReg<"**ROUNDING MODE**">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// GPRC32 is a non-allocatable class of the artificial high-half GPR names. No instruction allocates them on their own. File: none. No architecture PDF defines this object.
 def GPRC32 : PPCNonAllocatableRegisterClass<[i32,f32], 32,
                (add (sequence "H%u", 2, 12),
                     (sequence "H%u", 30, 13),
@@ -2644,8 +2741,9 @@ def GPRC32 : PPCNonAllocatableRegisterClass<[i32,f32], 32,
 /// Register classes
 // Allocate volatiles first
 // then nonvolatiles in reverse order since stmw/lmw save from rN to r31
-// Implements: SRS012
-// Implements: SRS098
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS012]
+// [Req: SRS098]
 // GPRC is the allocatable class of 32-bit general-purpose registers, including the frame and base pointers. Its VLE order lists r3 through r7 and r0, then r8 through r12, before r31 downward. r8 through r12 are outside the 16-bit set, so they are not placed after r24 through r31. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56, 701
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56, 701
 // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56, 701
@@ -2687,7 +2785,10 @@ def GPRC32 : PPCNonAllocatableRegisterClass<[i32,f32], 32,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56, 701
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56, 701
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56, 701
-// Implements: SRS012 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56, 701
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS012]
+
+// Core availability: this block does not name an exact e200 core.
 def GPRC : PPCGPRRegisterClass<[i32,f32], 32,
              (add (sequence "R%u", 2, 12),
                   (sequence "R%u", 30, 13),
@@ -2742,6 +2843,7 @@ def GPRC : PPCGPRRegisterClass<[i32,f32], 32,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
+// Core availability: this block does not name an exact e200 core.
 def G8RC : PPCGPRRegisterClass<[i64], 64,
              (add (sequence "X%u", 2, 12),
                   (sequence "X%u", 30, 14),
@@ -2790,6 +2892,7 @@ def G8RC : PPCGPRRegisterClass<[i64], 64,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
+// Core availability: this block does not name an exact e200 core.
 def GPRC_NOR0 : PPCGPRRegisterClass<[i32,f32], 32,
                   (add (sub GPRC, R0), ZERO),
                   // On non-Darwin PPC64 systems, R2 can be allocated, but must be restored, so
@@ -2834,6 +2937,7 @@ def GPRC_NOR0 : PPCGPRRegisterClass<[i32,f32], 32,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 235; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 141
+// Core availability: this block does not name an exact e200 core.
 def G8RC_NOX0 : PPCGPRRegisterClass<[i64], 64,
                   (add (sub G8RC, X0), ZERO8),
                   // On non-Darwin PPC64 systems, R2 can be allocated, but must be restored, so
@@ -2878,6 +2982,7 @@ def G8RC_NOX0 : PPCGPRRegisterClass<[i64], 64,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56
+// Core availability: this block does not name an exact e200 core.
 def SPERC : PPCRegisterClass<[f64, v2i32, v4i16, v8i8, v1i64, v2f32], 64,
               (add (sequence "S%u", 2, 12),
                    (sequence "S%u", 30, 13),
@@ -2916,6 +3021,7 @@ def SPERC : PPCRegisterClass<[f64, v2i32, v4i16, v8i8, v1i64, v2f32], 64,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// SPERC_NOR0 is SPERC without S0. The comment above it says SPE2 modify-form loads and stores reject rA 0 and cites SPE2PIM section 3.2.3. This pass did not read that section. File: none. No architecture PDF defines this object.
 def SPERC_NOR0 : PPCRegisterClass<[f64, v2i32, v4i16, v8i8, v1i64, v2f32], 64,
                    (sub SPERC, S0)>;
 
@@ -2959,6 +3065,7 @@ def SPERC_NOR0 : PPCRegisterClass<[f64, v2i32, v4i16, v8i8, v1i64, v2f32], 64,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
 //   Review: Independent review not performed. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
+// Core availability: this block does not name an exact e200 core.
 def F8RC : PPCRegisterClass<[f64], 64, (add (sequence "F%u", 0, 13),
                                             (sequence "F%u", 31, 14))>;
 // F4RC is the single-precision view of the same floating-point registers as F8RC. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
@@ -2994,6 +3101,7 @@ def F8RC : PPCRegisterClass<[f64], 64, (add (sequence "F%u", 0, 13),
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
 //   Review: Independent review not performed. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
+// Core availability: this block does not name an exact e200 core.
 def F4RC : PPCRegisterClass<[f32], 32, (add F8RC)>;
 
 // Floating point pair registers.
@@ -3033,6 +3141,7 @@ def F4RC : PPCRegisterClass<[f32], 32, (add F8RC)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// Floating point pair registers.
 def FpRC : PPCRegisterClassWithSize<[ppcf128], 128,
              (add Fpair0, Fpair2, Fpair4, Fpair6, Fpair8, Fpair10, Fpair12,
                   Fpair14, Fpair16, Fpair18, Fpair20, Fpair22, Fpair24,
@@ -3070,6 +3179,7 @@ def FpRC : PPCRegisterClassWithSize<[ppcf128], 128,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
+// Core availability: this block does not name an exact e200 core.
 def VRRC : PPCRegisterClassWithSize<[v16i8,v8i16,v4i32,v2i64,v1i128,v4f32,v2f64, f128],
              128,
              (add V2, V3, V4, V5, V0, V1, V6, V7, V8, V9, V10, V11,
@@ -3108,6 +3218,8 @@ def VRRC : PPCRegisterClassWithSize<[v16i8,v8i16,v4i32,v2i64,v1i128,v4f32,v2f64,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// VSLRC is the class of VSX registers that overlap the floating-point registers. File: none. No architecture PDF defines this object.
+// [Req: SRS013]
 def VSLRC : PPCRegisterClassWithSize<[v4i32,v4f32,v2f64,v2i64], 128,
               (add (sequence "VSL%u", 0, 13),
                    (sequence "VSL%u", 31, 14)), 128>;
@@ -3142,6 +3254,7 @@ def VSLRC : PPCRegisterClassWithSize<[v4i32,v4f32,v2f64,v2i64], 128,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// VSRC is the class of all VSX registers, built from VSLRC and VRRC. File: none. No architecture PDF defines this object.
 def VSRC  : PPCRegisterClassWithSize<[v4i32,v4f32,v2f64,v2i64], 128,
               (add VSLRC, VRRC), 128>;
 
@@ -3176,6 +3289,7 @@ def VSRC  : PPCRegisterClassWithSize<[v4i32,v4f32,v2f64,v2i64], 128,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// Register classes for the 64-bit "scalar" VSX subregisters.
 def VFRC :  PPCRegisterClass<[f64], 64,
               (add VF2, VF3, VF4, VF5, VF0, VF1, VF6, VF7,
                    VF8, VF9, VF10, VF11, VF12, VF13, VF14,
@@ -3213,6 +3327,7 @@ def VFRC :  PPCRegisterClass<[f64], 64,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// VSFRC joins the floating-point registers and the vector lanes into one compiler class. File: none. No architecture PDF defines this object.
 def VSFRC : PPCRegisterClass<[f64], 64, (add F8RC, VFRC)>;
 
 // Allow spilling GPR's into caller-saved VSR's.
@@ -3246,6 +3361,7 @@ def VSFRC : PPCRegisterClass<[f64], 64, (add F8RC, VFRC)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// Allow spilling GPR's into caller-saved VSR's.
 def SPILLTOVSRRC : PPCRegisterClass<[i64, f64], 64,
                      (add G8RC, (sub VSFRC, (sequence "VF%u", 31, 20),
                                             (sequence "F%u", 31, 14)))>;
@@ -3281,6 +3397,7 @@ def SPILLTOVSRRC : PPCRegisterClass<[i64, f64], 64,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// VSSRC is the single-precision view of the VSX scalar class. File: none. No architecture PDF defines this object.
 def VSSRC : PPCRegisterClass<[f32], 32, (add VSFRC)>;
 
 // CRBITRC is the class of condition-register bits. A second order, used for VLE, keeps bits from CR0 through CR3. VLEPEM says a 32-bit branch names a bit in CR0 through CR3. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -3321,7 +3438,11 @@ def VSSRC : PPCRegisterClass<[f32], 32, (add VSFRC)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def CRBITRC : PPCRegisterClassWithSize<[i1], 32,
   (add CR2LT, CR2GT, CR2EQ, CR2UN,
        CR3LT, CR3GT, CR3EQ, CR3UN,
@@ -3349,7 +3470,7 @@ def CRBITRC : PPCRegisterClassWithSize<[i1], 32,
 // GPRs that the 16-bit VLE formats can name. The RX, RY and RZ fields name
 // GPR0-GPR7 and GPR24-GPR31, and the ARX and ARY ("alternate") fields name
 // GPR8-GPR23 (VLE Programming Environments Manual, Rev. 0, Table A-1).
-// Implements: SRS016
+// [Req: SRS016]
 // VLEGPRC is r0 through r7 and r24 through r31. Those are the GPRs named by the 16-bit VLE fields RX, RY, and RZ. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 // File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 // Requirements: File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
@@ -3383,7 +3504,11 @@ def CRBITRC : PPCRegisterClassWithSize<[i1], 32,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
-// Implements: SRS016 File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS016]
+
+// GPR8-GPR23 (VLE Programming Environments Manual, Rev. 0, Table A-1).
+// [Req: SRS016]
 def VLEGPRC : PPCRegisterClass<[i32], 32,
                                (add (sequence "R%u", 0, 7),
                                     (sequence "R%u", 24, 31))>;
@@ -3420,7 +3545,11 @@ def VLEGPRC : PPCRegisterClass<[i32], 32,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
-// Implements: SRS016 File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS016]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS016]
 def VLEAltGPRC : PPCRegisterClass<[i32], 32, (sequence "R%u", 8, 23)>;
 
 // CR fields that the 32-bit VLE compare and branch instructions can name: BF32
@@ -3459,6 +3588,8 @@ def VLEAltGPRC : PPCRegisterClass<[i32], 32, (sequence "R%u", 8, 23)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25, 110
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25, 110
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25, 110
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def VLECRRC : PPCRegisterClass<[i32], 32, (add CR0, CR1, CR2, CR3)>;
 
 // CR bits that VLE branch conditionals can test: BI32 names a bit of CR0-CR3
@@ -3496,6 +3627,8 @@ def VLECRRC : PPCRegisterClass<[i32], 32, (add CR0, CR1, CR2, CR3)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def VLECRBITRC : PPCRegisterClassWithSize<[i1], 32,
                                           (add CR0LT, CR0GT, CR0EQ, CR0UN,
                                                CR1LT, CR1GT, CR1EQ, CR1UN,
@@ -3534,11 +3667,14 @@ def VLECRBITRC : PPCRegisterClassWithSize<[i1], 32,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def VLECR0BITRC : PPCRegisterClassWithSize<[i1], 32,
                                            (add CR0LT, CR0GT, CR0EQ, CR0UN),
                                            32>;
 
-// Implements: SRS013
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
 // CRRC is the class of the eight condition-register fields. A second order, used for VLE, keeps CR0 through CR3. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -3577,7 +3713,11 @@ def VLECR0BITRC : PPCRegisterClassWithSize<[i1], 32,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
 def CRRC : PPCRegisterClass<[i32], 32,
   (add CR0, CR1, CR5, CR6,
        CR7, CR2, CR3, CR4)> {
@@ -3629,7 +3769,11 @@ def CRRC : PPCRegisterClass<[i32], 32,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 90; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 90; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 90; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 90; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def CTRRC : PPCNonAllocatableRegisterClass<[i32], 32, (add CTR)>;
 // CTRRC8 is the 64-bit class that holds CTR8. It is not allocatable, for the same loop-count reason as CTRRC. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
@@ -3664,7 +3808,11 @@ def CTRRC : PPCNonAllocatableRegisterClass<[i32], 32, (add CTR)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def CTRRC8 : PPCNonAllocatableRegisterClass<[i64], 64, (add CTR8)>;
 
 // LRRC is the class that holds LR. It is not allocatable. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 89; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
@@ -3700,7 +3848,11 @@ def CTRRC8 : PPCNonAllocatableRegisterClass<[i64], 64, (add CTR8)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 89; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 89; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 89; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 89; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def LRRC : PPCNonAllocatableRegisterClass<[i32], 32, (add LR)>;
 // LR8RC is the 64-bit class that holds LR8. It is not allocatable. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
@@ -3735,7 +3887,11 @@ def LRRC : PPCNonAllocatableRegisterClass<[i32], 32, (add LR)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def LR8RC : PPCNonAllocatableRegisterClass<[i64], 64, (add LR8)>;
 
 // VRSAVERC is the class that holds VRSAVE, SPR 256. The EREF also calls that SPR USPRG0. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
@@ -3771,6 +3927,7 @@ def LR8RC : PPCNonAllocatableRegisterClass<[i64], 64, (add LR8)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
+// Core availability: this block does not name an exact e200 core.
 def VRSAVERC : PPCRegisterClass<[i32], 32, (add VRSAVE)>;
 // CARRYRC is the class that holds CARRY and XER. Copying it is disabled. CARRY remains an alias of the whole XER, and the bit-number comment is discrepancy DRD-001. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
@@ -3805,7 +3962,9 @@ def VRSAVERC : PPCRegisterClass<[i32], 32, (add VRSAVE)>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
-// Implements: SRS013 File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 58
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS013]
+
 def CARRYRC : PPCNonAllocatableRegisterClass<[i32], 32, (add CARRY, XER)> {
   let CopyCost = -1;
 }
@@ -3896,6 +4055,7 @@ def G8pRC : PPCRegisterClassWithSize<[untyped], 128,
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a 32-bit general-purpose register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm GPRC : PPCRegOperand<"isRegNumber">;
 // This assembler operand accepts a 64-bit general-purpose register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -3926,6 +4086,7 @@ defm GPRC : PPCRegOperand<"isRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a 64-bit general-purpose register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm G8RC : PPCRegOperand<"isRegNumber">;
 // This assembler operand accepts a 32-bit general-purpose register other than the rA-equals-zero form by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -3956,6 +4117,7 @@ defm G8RC : PPCRegOperand<"isRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a 32-bit general-purpose register other than the rA-equals-zero form by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm GPRC_NOR0 : PPCRegOperand<"isRegNumber">;
 // This assembler operand accepts a 64-bit general-purpose register other than the rA-equals-zero form by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -3986,6 +4148,7 @@ defm GPRC_NOR0 : PPCRegOperand<"isRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a 64-bit general-purpose register other than the rA-equals-zero form by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm G8RC_NOX0 : PPCRegOperand<"isRegNumber">;
 // This assembler operand accepts a 64-bit SPE register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4016,6 +4179,7 @@ defm G8RC_NOX0 : PPCRegOperand<"isRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a 64-bit SPE register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm SPERC : PPCRegOperand<"isRegNumber">;
 // This assembler operand accepts a 64-bit SPE register other than S0 by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4046,6 +4210,7 @@ defm SPERC : PPCRegOperand<"isRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a 64-bit SPE register other than S0 by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm SPERC_NOR0 : PPCRegOperand<"isRegNumberNZ">;
 // This assembler operand accepts a 64-bit floating-point register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4076,6 +4241,7 @@ defm SPERC_NOR0 : PPCRegOperand<"isRegNumberNZ">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a 64-bit floating-point register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm F8RC : PPCRegOperand<"isRegNumber">;
 // This assembler operand accepts a 32-bit floating-point register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4106,6 +4272,7 @@ defm F8RC : PPCRegOperand<"isRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a 32-bit floating-point register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm F4RC : PPCRegOperand<"isRegNumber">;
 // This assembler operand accepts a floating-point pair by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4136,6 +4303,7 @@ defm F4RC : PPCRegOperand<"isRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a floating-point pair by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm FpRC : PPCRegOperand<"isEvenRegNumber", "fpairrc">;
 // This assembler operand accepts a vector register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4166,6 +4334,7 @@ defm FpRC : PPCRegOperand<"isEvenRegNumber", "fpairrc">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a vector register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm VRRC : PPCRegOperand<"isRegNumber">;
 // This assembler operand accepts a VSX register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4196,6 +4365,7 @@ defm VRRC : PPCRegOperand<"isRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a VSX register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm VSRC : PPCRegOperand<"isVSRegNumber">;
 // This assembler operand accepts a 64-bit vector lane by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4226,6 +4396,7 @@ defm VSRC : PPCRegOperand<"isVSRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a 64-bit vector lane by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm VFRC : PPCRegOperand<"isRegNumber">;
 // This assembler operand accepts a VSX scalar register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4256,6 +4427,7 @@ defm VFRC : PPCRegOperand<"isRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a VSX scalar register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm VSFRC : PPCRegOperand<"isVSRegNumber">;
 // This assembler operand accepts a spill register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4286,6 +4458,7 @@ defm VSFRC : PPCRegOperand<"isVSRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a spill register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm SPILLTOVSRRC : PPCRegOperand<"isVSRegNumber">;
 // This assembler operand accepts a single-precision VSX register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4316,6 +4489,7 @@ defm SPILLTOVSRRC : PPCRegOperand<"isVSRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a single-precision VSX register by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 defm VSSRC : PPCRegOperand<"isVSRegNumber">;
 // This assembler operand accepts a condition-register bit by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4346,6 +4520,8 @@ defm VSSRC : PPCRegOperand<"isVSRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a condition-register bit by number. PowerPC assembly writes the number, so the parser needs a custom matcher. File: none. No architecture PDF defines this object.
+// [Req: SRS013]
 defm CRBITRC : PPCRegOperand<"isCRBitNumber">;
 
 // The 16-bit VLE register fields are 4 bits wide, so these operands need their
@@ -4383,7 +4559,11 @@ defm CRBITRC : PPCRegOperand<"isCRBitNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
-// Implements: SRS016 File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS016]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def PPCRegVLEGPRCAsmOperand : AsmOperandClass {
   let Name = "RegVLEGPRC"; let PredicateMethod = "isVLEGPRNumber";
 }
@@ -4420,7 +4600,10 @@ def PPCRegVLEGPRCAsmOperand : AsmOperandClass {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
-// Implements: SRS016 File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 110; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS016]
+
+// Core availability: this block does not name an exact e200 core.
 def vlegprc : RegisterOperand<VLEGPRC> {
   let ParserMatchClass = PPCRegVLEGPRCAsmOperand;
   let EncoderMethod = "getVLEGPREncoding";
@@ -4457,6 +4640,8 @@ def vlegprc : RegisterOperand<VLEGPRC> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 25
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def PPCRegVLECRRCAsmOperand : AsmOperandClass {
   let Name = "RegVLECRRC"; let PredicateMethod = "isVLECCRegNumber";
 }
@@ -4490,6 +4675,7 @@ def PPCRegVLECRRCAsmOperand : AsmOperandClass {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
 def vlecrrc : RegisterOperand<VLECRRC> {
   let ParserMatchClass = PPCRegVLECRRCAsmOperand;
 }
@@ -4525,6 +4711,8 @@ def vlecrrc : RegisterOperand<VLECRRC> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def PPCRegVLECRBITRCAsmOperand : AsmOperandClass {
   let Name = "RegVLECRBITRC"; let PredicateMethod = "isVLECRBitNumber";
   let RenderMethod = "addRegCRBITRCOperands";
@@ -4559,6 +4747,7 @@ def PPCRegVLECRBITRCAsmOperand : AsmOperandClass {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
 def vlecrbitrc : RegisterOperand<VLECRBITRC> {
   let ParserMatchClass = PPCRegVLECRBITRCAsmOperand;
 }
@@ -4594,6 +4783,8 @@ def vlecrbitrc : RegisterOperand<VLECRBITRC> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 27
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def PPCRegVLECR0BITRCAsmOperand : AsmOperandClass {
   let Name = "RegVLECR0BITRC"; let PredicateMethod = "isVLECR0BitNumber";
   let RenderMethod = "addRegCRBITRCOperands";
@@ -4628,6 +4819,7 @@ def PPCRegVLECR0BITRCAsmOperand : AsmOperandClass {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
 def vlecr0bitrc : RegisterOperand<VLECR0BITRC> {
   let ParserMatchClass = PPCRegVLECR0BITRCAsmOperand;
 }
@@ -4664,7 +4856,11 @@ def vlecr0bitrc : RegisterOperand<VLECR0BITRC> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
-// Implements: SRS016 File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS016]
+
+// Core availability: this block does not name an exact e200 core.
+// [Req: SRS013]
 def PPCRegVLEAltGPRCAsmOperand : AsmOperandClass {
   let Name = "RegVLEAltGPRC"; let PredicateMethod = "isVLEAltGPRNumber";
 }
@@ -4701,7 +4897,10 @@ def PPCRegVLEAltGPRCAsmOperand : AsmOperandClass {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
 //   Review: Independent review not performed. File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
-// Implements: SRS016 File: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf PDF p. 109; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 701
+// Records the e200 behavior covered by PPCRegisterInfo.
+// [Req: SRS016]
+
+// Core availability: this block does not name an exact e200 core.
 def vlealtgprc : RegisterOperand<VLEAltGPRC> {
   let ParserMatchClass = PPCRegVLEAltGPRCAsmOperand;
   let EncoderMethod = "getVLEAltGPREncoding";
@@ -4735,6 +4934,8 @@ def vlealtgprc : RegisterOperand<VLEAltGPRC> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts a condition-register field by number. File: none. No architecture PDF defines this object.
+// [Req: SRS013]
 defm CRRC : PPCRegOperand<"isCCRegNumber">;
 // This assembler operand accepts an even register number for a 64-bit GPR pair. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -4765,6 +4966,7 @@ defm CRRC : PPCRegOperand<"isCCRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// This assembler operand accepts an even register number for a 64-bit GPR pair. File: none. No architecture PDF defines this object.
 defm G8pRC : PPCRegOperand<"isEvenRegNumber">;
 
 // Special case: spe4rc uses GPRC register class and its AsmOperandClass
@@ -4798,6 +5000,7 @@ defm G8pRC : PPCRegOperand<"isEvenRegNumber">;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
 def spe4rc : PPCRegOperandOnly<"GPRC">;
 
 // Address operands
@@ -4866,6 +5069,7 @@ def PPCRegGxRCNoR0Operand : AsmOperandClass {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
 def ppc_ptr_rc : RegClassByHwMode<
   [PPC32, PPC64],
   [GPRC, G8RC]>;
@@ -4900,6 +5104,7 @@ def ppc_ptr_rc : RegClassByHwMode<
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
 def ptr_rc_nor0_by_hwmode : RegClassByHwMode<
   [PPC32, PPC64],
   [GPRC_NOR0, G8RC_NOX0]>;
@@ -5003,6 +5208,7 @@ def PPCRegGxRCOperand : AsmOperandClass {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - Internal LLVM implementation detail. File: none. No architecture PDF defines this object.
 def ptr_rc_idx_by_hwmode : RegClassByHwMode<[PPC32, PPC64],
                                             [GPRC, G8RC]>;
 
@@ -5439,6 +5645,7 @@ def spe2dis : Operand<iPTR> {   // SPE displacement where the imm is 2-aligned.
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - The displacement shape was not read from a manual in this pass. File: none. No architecture PDF defines this object.
 def spe1dis : Operand<iPTR> {   // SPE2 byte access: unscaled 5-bit displacement.
   let PrintMethod = "printMemRegImm";
   let MIOperandInfo = (ops dispSPE1:$imm, ptr_rc_nor0:$reg);
@@ -5474,6 +5681,7 @@ def spe1dis : Operand<iPTR> {   // SPE2 byte access: unscaled 5-bit displacement
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// The SPE2 update forms, whose displacement must not be 0.
 class SPEDisNZ<Operand disp> : Operand<iPTR> {
   let PrintMethod = "printMemRegImm";
   let MIOperandInfo = (ops disp:$imm, ptr_rc_nor0:$reg);
@@ -5510,6 +5718,7 @@ class SPEDisNZ<Operand disp> : Operand<iPTR> {
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - The nonzero rule was not read from a manual in this pass. File: none. No architecture PDF defines this object.
 def spe1disnz : SPEDisNZ<dispSPE1NZ>;
 // spe2disnz is an SPE update-form displacement. The comment on SPEDisNZ says the displacement must not be zero. This pass did not read that rule from a manual. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -5542,6 +5751,7 @@ def spe1disnz : SPEDisNZ<dispSPE1NZ>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - The nonzero rule was not read from a manual in this pass. File: none. No architecture PDF defines this object.
 def spe2disnz : SPEDisNZ<dispSPE2NZ>;
 // spe4disnz is an SPE update-form displacement. The comment on SPEDisNZ says the displacement must not be zero. This pass did not read that rule from a manual. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -5574,6 +5784,7 @@ def spe2disnz : SPEDisNZ<dispSPE2NZ>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - The nonzero rule was not read from a manual in this pass. File: none. No architecture PDF defines this object.
 def spe4disnz : SPEDisNZ<dispSPE4NZ>;
 // spe8disnz is an SPE update-form displacement. The comment on SPEDisNZ says the displacement must not be zero. This pass did not read that rule from a manual. File: none. No architecture PDF defines this object.
 // File: none. No architecture PDF defines this object.
@@ -5606,6 +5817,7 @@ def spe4disnz : SPEDisNZ<dispSPE4NZ>;
 //   Objective: ASIL-D / SIL 4 tool qualification support. File: none. No architecture PDF defines this object.
 //   Evidence: Configuration management of this register description. File: none. No architecture PDF defines this object.
 //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
+// N/A - The nonzero rule was not read from a manual in this pass. File: none. No architecture PDF defines this object.
 def spe8disnz : SPEDisNZ<dispSPE8NZ>;
 
 // A single-register address. This is used with the SjLj
