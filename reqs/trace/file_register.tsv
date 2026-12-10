@@ -3515,3 +3515,16 @@ llvm/test/MC/PowerPC/s32r-cpu.s	build-dependency	SSS040	S32R274 or S32R372 suppo
 llvm/utils/s32r274/README.md	document	SSS040	Notes which S32R274 and S32R372 cores are separate compile targets.	SSS040: no SRS or IRS requirement exists for this S32R274 or S32R372 file yet
 plans/s32r274-s32r372-architecture.md	document	SSS040	Architecture notes for S32R274 and S32R372. No software requirement exists yet.	SSS040: no SRS or IRS requirement exists for this S32R274 or S32R372 file yet
 plans/double-reference.md	document	SSS040	Plan to close the traceability debt named by SSS040.	
+reqs/trace/baseline-census.md	tooling	SSS040	Census of processors, aliases, rejections, and feature mismatches for the e200 baseline update.	
+reqs/sss/SSS002.sdoc	tooling	SSS080	System requirements for the shared e200 baseline.	
+reqs/srs/SRS002.sdoc	tooling	SSS080	Shared architectural software requirements for the e200 baseline.	
+reqs/std/STD002.sdoc	tooling	SSS080	Proposed test cases for the e200 baseline requirements.	
+reqs/stp/STP002.sdoc	tooling	SSS080	Test plan stating that the new e200 cases are proposed and unexecuted.	
+reqs/trace/instruction-inventory.tsv	tooling	SRS262	Mnemonic inventory referenced by the shared instruction-family requirements.	
+reqs/srs/SRS003.sdoc	tooling	SSS081	Per-processor capability requirements for the e200 baseline.	
+reqs/irs/IRS002.sdoc	tooling	SSS082	Command-line requirements for e200 configurations, aliases, and rejected names.	
+reqs/trace/processor-capability-matrix.tsv	tooling	SSS081	Normative index of the processor capability rows in SRS003.	
+reqs/trace/config-matrix.tsv	tooling	SSS082	Mandatory compiler configurations and additional combinations already required.	
+reqs/trace/baseline-links.tsv	tooling	SSS080	Child-to-parent index for the e200 baseline requirements.	
+reqs/trace/baseline-update-report.md	tooling	SSS080	Quantitative report for the e200 requirements baseline update.	
+reqs/trace/independent-review.md	tooling	SSS080	Independent review of the e200 requirements baseline and the SRS272 correction.	
