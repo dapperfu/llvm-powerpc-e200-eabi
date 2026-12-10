@@ -62,14 +62,18 @@ uint32_t decodeVLESCI8(unsigned Field);
 /// Return true if the 32-bit Book E instruction word \p Insn has the same
 /// encoding in VLE code, that is, it is one of the non-VLE rows of VLEPEM
 /// Table B-3.
-// Implements: SRS021
+// Records the e200 behavior covered by PPCMCTargetDesc.
+// [Req: SRS021]
+
 bool isVLESharedInstr(uint32_t Insn);
 
 /// Return true if \p Inst may appear in VLE code: it is a VLE instruction, or
 /// a 32-bit Book E instruction that VLE keeps with the same encoding (VLEPEM
 /// 2.2.1 and Table B-3). \p Emitter encodes the Book E instructions for the
 /// check.
-// Implements: SRS035
+// Records the e200 behavior covered by PPCMCTargetDesc.
+// [Req: SRS035]
+
 bool isAvailableInVLE(const MCInst &Inst, const MCInstrInfo &MCII,
                       MCCodeEmitter &Emitter, const MCSubtargetInfo &STI);
 
