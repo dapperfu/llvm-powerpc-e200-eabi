@@ -168,12 +168,15 @@ STARTUP_NAME = re.compile(
 # Reporting
 # ---------------------------------------------------------------------------
 
+# Defines Report for the e200 target.
 class Report:
+    # Defines init for the e200 target.
     def __init__(self, quiet=False):
         self.counts = Counter()
         self.quiet = quiet
         self.title = None
 
+    # Emits  for the e200 target.
     def emit(self, level, check, msg):
         self.counts[level] += 1
         if level == 'ok' and self.quiet:
@@ -183,27 +186,34 @@ class Report:
             self.title = None
         print(f'{level}: [{check}] {msg}')
 
+    # Defines error for the e200 target.
     def error(self, check, msg):
         self.emit('error', check, msg)
 
+    # Defines warning for the e200 target.
     def warning(self, check, msg):
         self.emit('warning', check, msg)
 
+    # Defines note for the e200 target.
     def note(self, check, msg):
         self.emit('note', check, msg)
 
+    # Defines ok for the e200 target.
     def ok(self, check, msg):
         self.emit('ok', check, msg)
 
+    # Defines section for the e200 target.
     def section(self, title):
         # Printed with the first finding under it.
         self.title = title
 
+    # Printed with the first finding under it.
     def heading(self, title):
         # Printed now, for a table.
         self.title = None
         print(f'\n== {title}')
 
+    # Printed now, for a table.
     def summary(self, werror):
         c = self.counts
         print(f'\n{c["error"]} error(s), {c["warning"]} warning(s), '
@@ -211,10 +221,12 @@ class Report:
         return 1 if c['error'] or (werror and c['warning']) else 0
 
 
+# Defines hx for the e200 target.
 def hx(v):
     return f'0x{v:08x}'
 
 
+# Defines ranges text for the e200 target.
 def ranges_text(ranges, limit=4):
     parts = [f'{hx(a)}-{hx(b)}' for a, b in ranges[:limit]]
     if len(ranges) > limit:
@@ -226,7 +238,9 @@ def ranges_text(ranges, limit=4):
 # LLVM tools
 # ---------------------------------------------------------------------------
 
+# Defines Tools for the e200 target.
 class Tools:
+    # Defines init for the e200 target.
     def __init__(self, bindir, mcpu=None, mattr=None):
         self.mcpu, self.mattr = mcpu, mattr
         root = os.path.dirname(os.path.dirname(os.path.dirname(
@@ -238,6 +252,7 @@ class Tools:
         self.bindir = given or (default if os.path.isfile(
             os.path.join(default, 'llvm-objdump')) else None)
 
+    # Defines path for the e200 target.
     def path(self, name):
         if self.bindir:
             return os.path.join(self.bindir, name)
@@ -246,6 +261,7 @@ class Tools:
             sys.exit(f'error: {name} not found; pass --llvm-bin')
         return found
 
+    # Defines run for the e200 target.
     def run(self, name, *args):
         cmd = [self.path(name), *args]
         res = subprocess.run(cmd, capture_output=True, text=True)
@@ -258,7 +274,9 @@ class Tools:
 # ELF image (llvm-readobj --elf-output-style=JSON)
 # ---------------------------------------------------------------------------
 
+# Defines Section for the e200 target.
 class Section:
+    # Defines init for the e200 target.
     def __init__(self, s):
         self.index = s['Index']
         self.name = s['Name']['Name']
@@ -277,6 +295,7 @@ class Section:
     nobits = property(lambda self: self.type == 'SHT_NOBITS')
     end = property(lambda self: self.addr + self.size)
 
+    # Defines flag text for the e200 target.
     def flag_text(self):
         return ''.join(c for c, f in (('W', SHF_WRITE), ('A', SHF_ALLOC),
                                       ('X', SHF_EXECINSTR),
@@ -284,7 +303,9 @@ class Section:
                        if self.flags & f)
 
 
+# Defines Segment for the e200 target.
 class Segment:
+    # Defines init for the e200 target.
     def __init__(self, p, index):
         self.index = index
         self.type = p['Type']['Name']
@@ -297,7 +318,9 @@ class Segment:
 
 
 
+# Defines Symbol for the e200 target.
 class Symbol:
+    # Defines init for the e200 target.
     def __init__(self, s=None, name=None, value=None):
         if s is None:
             # A symbol that only the linker map has.
@@ -312,7 +335,9 @@ class Symbol:
         self.section = s['Section']['Name']
 
 
+# Defines Image for the e200 target.
 class Image:
+    # Defines init for the e200 target.
     def __init__(self, path, tools, label=None):
         self.path = path
         self.label = label or os.path.basename(path)
@@ -358,6 +383,7 @@ class Image:
         self._code = None
         self.regions = []
 
+    # Adds map for the e200 code generator.
     def add_map(self, mp):
         """Adds the map's memory regions and the symbols that only the map
         has. GNU ld, for one, lists _SDA_BASE_ in the map but may leave it out
@@ -370,9 +396,11 @@ class Image:
                 self.sym[name] = sym
                 self._names_at[value].append(name)
 
+    # Defines alloc sections for the e200 target.
     def alloc_sections(self):
         return [s for s in self.sections if s.alloc]
 
+    # Defines segment of for the e200 target.
     def segment_of(self, sec):
         for p in self.loads:
             if p.vaddr <= sec.addr and sec.end <= p.vaddr + p.memsz and (
@@ -380,16 +408,19 @@ class Image:
                 return p
         return None
 
+    # Defines sections in for the e200 target.
     def sections_in(self, seg):
         return [s for s in self.alloc_sections() if s.size and
                 seg.vaddr <= s.addr and s.end <= seg.vaddr + seg.memsz]
 
+    # Defines section at for the e200 target.
     def section_at(self, addr):
         for s in self.alloc_sections():
             if s.addr <= addr < s.end:
                 return s
         return None
 
+    # Defines read for the e200 target.
     def read(self, addr, n):
         s = self.section_at(addr)
         if not s or s.nobits or addr + n > s.end:
@@ -397,14 +428,17 @@ class Image:
         off = s.offset + addr - s.addr
         return self.data[off:off + n]
 
+    # Defines word for the e200 target.
     def word(self, addr):
         b = self.read(addr, 4)
         return int.from_bytes(b, 'big' if self.big_endian else 'little') \
             if b else None
 
+    # Defines names at for the e200 target.
     def names_at(self, addr):
         return set(self._names_at.get(addr, ()))
 
+    # Defines containing symbol for the e200 target.
     def containing_symbol(self, addr):
         """The function or object symbol whose extent holds addr."""
         best = None
@@ -415,6 +449,7 @@ class Image:
                     best = sym
         return best
 
+    # Defines symbolize for the e200 target.
     def symbolize(self, addr):
         names = sorted(self.names_at(addr))
         if names:
@@ -424,6 +459,7 @@ class Image:
             return f'{sym.name}+{addr - sym.value:#x}'
         return hx(addr)
 
+    # Defines roles for the e200 target.
     def roles(self, addr):
         """What an address stands for in this image, for comparing images
         whose layouts differ: start(.data), end(.bss), lma(.data),
@@ -459,17 +495,20 @@ class Image:
                 r.add(f'{sym.name}+{addr - sym.value:#x}')
         return r
 
+    # Reports whether is code label holds for the e200 target.
     def is_code_label(self, sym):
         """An assembler label in code, such as an interrupt handler written
         without .type and .size."""
         s = self.by_name.get(sym.section)
         return bool(s and s.exec)
 
+    # Defines disassembly for the e200 target.
     def disassembly(self):
         if self._disasm is None:
             self._disasm = disassemble(self)
         return self._disasm
 
+    # Defines functions for the e200 target.
     def functions(self):
         """disassembly() without the padding after each sized function (the
         se_illegal that ld.lld fills VLE alignment gaps with, say)."""
@@ -483,6 +522,7 @@ class Image:
                                   if end is None or i.addr < end]
         return self._funcs
 
+    # Defines code for the e200 target.
     def code(self):
         """Every instruction in address order, across labels."""
         if self._code is None:
@@ -495,10 +535,12 @@ class Image:
 # Disassembly (llvm-objdump)
 # ---------------------------------------------------------------------------
 
+# Defines Insn for the e200 target.
 class Insn:
     __slots__ = ('addr', 'size', 'raw', 'mnemonic', 'operands', 'target',
                  'ref', 'func', 'section')
 
+    # Defines text for the e200 target.
     def text(self):
         return f'{self.mnemonic} {self.operands}'.strip()
 
@@ -510,6 +552,7 @@ TARGET_RE = re.compile(r'0x([0-9a-f]+) <[^>]*>')
 REF_RE = re.compile(r'#\s*0x([0-9a-f]+)')
 
 
+# Defines disassemble for the e200 target.
 def disassemble(image):
     """Returns {function: [Insn]} for every executable section."""
     tools = image.tools
@@ -552,10 +595,12 @@ def disassemble(image):
     return funcs
 
 
+# Defines split operands for the e200 target.
 def split_operands(ops):
     return [o.strip() for o in ops.split(',')] if ops else []
 
 
+# Defines structural key for the e200 target.
 def structural_key(insn):
     """The instruction with branch targets, high halves and resolved
     address operands replaced by placeholders."""
@@ -574,6 +619,7 @@ def structural_key(insn):
     return f'{insn.mnemonic} {ops}'.strip()
 
 
+# Defines same place for the e200 target.
 def same_place(a_img, a, b_img, b):
     """Whether address a in a_img and b in b_img stand for the same thing."""
     if a_img.names_at(a) & b_img.names_at(b):
@@ -588,7 +634,9 @@ def same_place(a_img, a, b_img, b):
 # Linker maps (GNU ld -Map, ld.lld -Map)
 # ---------------------------------------------------------------------------
 
+# Defines Map File for the e200 target.
 class MapFile:
+    # Defines init for the e200 target.
     def __init__(self, path):
         self.path = path
         self.kind = None
@@ -606,6 +654,7 @@ class MapFile:
             self.kind = 'gnu'
             self._parse_gnu(lines)
 
+    # Defines parse lld for the e200 target.
     def _parse_lld(self, lines):
         row = re.compile(r'^\s*([0-9a-f]+)\s+([0-9a-f]+)\s+([0-9a-f]+)\s+'
                          r'(\d+) (.*)$')
@@ -633,6 +682,7 @@ class MapFile:
             elif depth >= 16 and '=' not in text:
                 self.symbols[text] = vma
 
+    # Defines parse gnu for the e200 target.
     def _parse_gnu(self, lines):
         region = re.compile(r'^(\S+)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s*(\S*)$')
         out_re = re.compile(r'^(\S+)?\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)'
@@ -693,6 +743,7 @@ class MapFile:
                                     int(m.group(2), 16), int(m.group(3), 16)))
 
 
+# Defines object key for the e200 target.
 def object_key(path):
     """A file name that GCC and clang builds of one project share."""
     base = os.path.basename(path.split('(')[0])
@@ -709,15 +760,19 @@ def object_key(path):
 # Memory images (ELF load image, Intel HEX, S-record)
 # ---------------------------------------------------------------------------
 
+# Defines Mem Image for the e200 target.
 class MemImage:
+    # Defines init for the e200 target.
     def __init__(self):
         self.chunks = []  # (addr, bytes)
         self.start = None
 
+    # Adds  for the e200 code generator.
     def add(self, addr, data):
         if data:
             self.chunks.append((addr, bytes(data)))
 
+    # Defines runs for the e200 target.
     def runs(self):
         """Merged (addr, bytearray) runs, and the overlapping ranges."""
         runs, overlaps = [], []
@@ -734,13 +789,16 @@ class MemImage:
                 runs.append((addr, bytearray(data)))
         return runs, overlaps
 
+    # Defines ranges for the e200 target.
     def ranges(self):
         return [(a, a + len(b)) for a, b in self.runs()[0]]
 
+    # Defines size for the e200 target.
     def size(self):
         return sum(len(b) for _, b in self.runs()[0])
 
 
+# Defines hex bytes for the e200 target.
 def hex_bytes(text, n):
     try:
         return bytes.fromhex(text)
@@ -748,6 +806,7 @@ def hex_bytes(text, n):
         raise ValueError(f'line {n}: not hexadecimal: {text[:40]}') from None
 
 
+# Defines read hex for the e200 target.
 def read_hex(path):
     img = MemImage()
     with open(path) as f:
@@ -801,6 +860,7 @@ def read_hex(path):
     raise ValueError('neither Intel HEX nor S-record')
 
 
+# Defines elf load image for the e200 target.
 def elf_load_image(image):
     """The bytes a programmer writes: SHF_ALLOC, non-NOBITS sections at their
     load addresses."""
@@ -811,10 +871,12 @@ def elf_load_image(image):
     return img
 
 
+# Defines compare mem for the e200 target.
 def compare_mem(expected, actual):
     """Byte ranges missing from actual, extra in actual, and different."""
     exp, act = expected.runs()[0], actual.runs()[0]
 
+    # Defines piece for the e200 target.
     def piece(runs, starts, lo, hi):
         i = bisect.bisect_right(starts, lo) - 1
         if i >= 0 and lo < runs[i][0] + len(runs[i][1]):
@@ -822,6 +884,7 @@ def compare_mem(expected, actual):
             return buf[lo - base:hi - base]
         return None
 
+    # Adds  for the e200 code generator.
     def add(out, lo, hi):
         if out and out[-1][1] == lo:
             out[-1] = (out[-1][0], hi)
@@ -848,6 +911,7 @@ def compare_mem(expected, actual):
 # Memory regions
 # ---------------------------------------------------------------------------
 
+# Parses region for the e200 target.
 def parse_region(text, kind):
     m = re.match(r'^(?:(\w+)=)?(0x[0-9a-fA-F]+|\d+):(0x[0-9a-fA-F]+|\d+)'
                  r'([KkMm]?)$', text)
@@ -859,6 +923,7 @@ def parse_region(text, kind):
     return (m.group(1) or kind, int(m.group(2), 0), size, kind)
 
 
+# Defines in regions for the e200 target.
 def in_regions(regions, start, end):
     """Whether start..end lies in the union of the regions. Adjacent regions
     count as one: an RCHW region followed by a reset vector region holds the
@@ -870,6 +935,7 @@ def in_regions(regions, start, end):
     return pos >= end
 
 
+# Defines classify regions for the e200 target.
 def classify_regions(regions):
     """Flash and RAM regions from --flash/--ram or GNU map attributes."""
     flash, ram = [], []
@@ -892,6 +958,7 @@ def classify_regions(regions):
 # smoke
 # ---------------------------------------------------------------------------
 
+# Defines find boot header for the e200 target.
 def find_boot_header(image, spec):
     if spec:
         if spec.startswith('0x') or spec.isdigit():
@@ -919,6 +986,7 @@ STOP = {'e_b', 'se_b', 'b', 'ba', 'e_bl', 'se_bl', 'bl', 'bla', 'se_blr',
 UNCONDITIONAL = {'e_b', 'se_b', 'b', 'ba'}
 
 
+# Defines startup path for the e200 target.
 def startup_path(image):
     """The instructions the entry runs before its first call: from the entry
     in address order, across the labels of the startup code (sram_loop,
@@ -948,6 +1016,7 @@ def startup_path(image):
     return path, None
 
 
+# Defines startup registers for the e200 target.
 def startup_registers(image):
     """{register: (value, label)} for the registers the startup path sets
     to an address, from the addresses llvm-objdump prints after the low
@@ -964,6 +1033,7 @@ def startup_registers(image):
     return regs, stop
 
 
+# Defines entry function for the e200 target.
 def entry_function(image):
     for func, insns in image.disassembly().items():
         if insns and insns[0].addr <= image.entry <= insns[-1].addr:
@@ -971,6 +1041,7 @@ def entry_function(image):
     return None
 
 
+# Defines check header for the e200 target.
 def check_header(image, r):
     c = 'elf-header'
     if image.elfclass != 1 or not image.big_endian or image.machine != 'EM_PPC':
@@ -986,6 +1057,7 @@ def check_header(image, r):
                   'p. 10 asks of EABI objects; flashing does not use it')
 
 
+# Defines check entry for the e200 target.
 def check_entry(image, r):
     c = 'entry'
     s = image.section_at(image.entry)
@@ -1003,6 +1075,7 @@ def check_entry(image, r):
             f'{s.name} ({"VLE" if s.vle else "Book E"})')
 
 
+# Defines check segments for the e200 target.
 def check_segments(image, r):
     c = 'segments'
     if not image.loads:
@@ -1048,6 +1121,7 @@ def check_segments(image, r):
             'no VLE code and no PF_PPC_VLE segment')
 
 
+# Defines check regions for the e200 target.
 def check_regions(image, flash, ram, r):
     c = 'memory'
     if not flash and not ram:
@@ -1087,6 +1161,7 @@ def check_regions(image, flash, ram, r):
                       f'{length} bytes used')
 
 
+# Defines check copy down for the e200 target.
 def check_copy_down(image, r):
     c = 'copy-down'
     for s in image.alloc_sections():
@@ -1102,6 +1177,7 @@ def check_copy_down(image, r):
             r.ok(c, msg)
 
 
+# Defines check boot for the e200 target.
 def check_boot(image, args, r):
     c = 'boot-header'
     addr, name = find_boot_header(image, args.boot_header)
@@ -1144,6 +1220,7 @@ def check_boot(image, args, r):
         r.ok(c, f'{where} in {s.name}')
 
 
+# Defines check startup registers for the e200 target.
 def check_startup_registers(image, ram, r):
     c = 'startup-regs'
     func = entry_function(image)
@@ -1212,6 +1289,7 @@ def check_startup_registers(image, ram, r):
             r.ok(c, f'{msg} ({base}); no {"/".join(secs)} output section')
 
 
+# Defines register setters for the e200 target.
 def register_setters(image, reg):
     """(function, value) for each low half that completes an address in reg,
     such as e_add16i r13, r13, _SDA_BASE_@l."""
@@ -1225,6 +1303,7 @@ def register_setters(image, reg):
     return out
 
 
+# Defines base register uses for the e200 target.
 def base_register_uses(image, reg):
     """Instructions that address data relative to reg: d(reg) operands and
     e_add16i/addi rD, reg, d (the R_PPC_VLE_SDA21 and R_PPC_EMB_SDA21
@@ -1241,6 +1320,7 @@ def base_register_uses(image, reg):
     return out
 
 
+# Defines mcpu hint for the e200 target.
 def mcpu_hint(tools):
     if tools.mcpu:
         return f' for --mcpu={tools.mcpu}'
@@ -1249,6 +1329,7 @@ def mcpu_hint(tools):
             '--mcpu=e200z4251n3')
 
 
+# Defines check decode for the e200 target.
 def check_decode(image, r):
     c = 'decode'
     unknown, padding = [], []
@@ -1302,6 +1383,7 @@ def check_decode(image, r):
                 'decode')
 
 
+# Defines check map for the e200 target.
 def check_map(image, mp, r):
     c = 'map'
     bad = 0
@@ -1330,11 +1412,13 @@ def check_map(image, mp, r):
                 f'output sections, {len(mp.symbols)} symbols)')
 
 
+# Defines check hex for the e200 target.
 def check_hex(image, args, flash, r):
     for path in args.hex or [None]:
         check_hex_file(image, args, path, flash, r)
 
 
+# Defines check hex file for the e200 target.
 def check_hex_file(image, args, path, flash, r):
     c = 'hex'
     tmp = None
@@ -1384,6 +1468,7 @@ def check_hex_file(image, args, path, flash, r):
                 f'{mem.size()} bytes at {ranges_text(mem.ranges())}')
 
 
+# Defines cmd smoke for the e200 target.
 def cmd_smoke(args, tools):
     r = Report(args.quiet)
     image = Image(args.elf, tools)
@@ -1415,6 +1500,7 @@ def cmd_smoke(args, tools):
 # startup
 # ---------------------------------------------------------------------------
 
+# Defines startup sections for the e200 target.
 def startup_sections(img, mp, extra, objects):
     names = set(extra or [])
     s = img.section_at(img.entry)
@@ -1434,6 +1520,7 @@ def startup_sections(img, mp, extra, objects):
     return names
 
 
+# Defines cmd startup for the e200 target.
 def cmd_startup(args, tools):
     r = Report(args.quiet)
     a = Image(args.gcc_elf, tools, args.labels[0])
@@ -1604,12 +1691,14 @@ def cmd_startup(args, tools):
     return r.summary(args.werror)
 
 
+# Defines uses register for the e200 target.
 def uses_register(insn, reg):
     """Whether insn reads GPR reg (as an operand or a base register)."""
     ops = split_operands(insn.operands)
     return any(o == reg or o.endswith(f'({reg})') for o in ops)
 
 
+# Defines high half value for the e200 target.
 def high_half_value(insn):
     try:
         return (int(split_operands(insn.operands)[-1], 0) << 16) & 0xFFFFFFFF
@@ -1617,6 +1706,7 @@ def high_half_value(insn):
         return None
 
 
+# Adds end for the e200 code generator.
 def addend(insn):
     """The constant an addi form adds to the address already in its
     register (rD = rA), or None."""
@@ -1633,10 +1723,12 @@ def addend(insn):
     return None
 
 
+# Defines describe for the e200 target.
 def describe(img, addr):
     return ', '.join(sorted(img.roles(addr))) or img.symbolize(addr)
 
 
+# Defines compare function for the e200 target.
 def compare_function(func, a, ia, b, ib, r, referenced, show_diff):
     """Compares one function of two images. Instructions must match after
     structural_key; their address operands must stand for the same symbol
@@ -1647,10 +1739,12 @@ def compare_function(func, a, ia, b, ib, r, referenced, show_diff):
     problems = []
     symbolic = 0
 
+    # Defines note refs for the e200 target.
     def note_refs(va, vb):
         for n in a.names_at(va) & b.names_at(vb):
             referenced[n] = (a.sym[n].value, b.sym[n].value)
 
+    # Defines local for the e200 target.
     def local(insn, insns):
         return insns[0].addr <= insn.target <= insns[-1].addr
 
@@ -1709,6 +1803,7 @@ def compare_function(func, a, ia, b, ib, r, referenced, show_diff):
         r.ok('code', f'{func}: {len(ia)} instruction(s) match'
                      + (f' ({symbolic} through symbols)' if symbolic else ''))
         return
+    # Defines show for the e200 target.
     def show(img, insns, tag):
         return '; '.join(
             f'{hx(i.addr)} {i.text()}' +
@@ -1731,10 +1826,12 @@ def compare_function(func, a, ia, b, ib, r, referenced, show_diff):
 # opcodes
 # ---------------------------------------------------------------------------
 
+# Reports whether is vle mnemonic holds for the e200 target.
 def is_vle_mnemonic(m):
     return m.startswith(('e_', 'se_'))
 
 
+# Defines code stats for the e200 target.
 def code_stats(img):
     funcs = img.functions()
     vle_secs = {s.name for s in img.sections if s.vle}
@@ -1757,6 +1854,7 @@ def code_stats(img):
     return st, mn, funcs
 
 
+# Defines cmd opcodes for the e200 target.
 def cmd_opcodes(args, tools):
     r = Report(args.quiet)
     a = Image(args.a_elf, tools, args.labels[0])
@@ -1844,12 +1942,14 @@ LAYOUT_RE = re.compile(r'^\s*(\d+)(:\d+-\d+)?\s*\|( +)(\S.*)$')
 SIZEOF_RE = re.compile(r'\|\s*\[sizeof=(\d+)')
 
 
+# Defines Register Map for the e200 target.
 class RegisterMap:
     """The peripheral registers of a device header such as NXP's MPC5744P.h:
     the module instances from its '#define ADC_0 (*(volatile struct ADC_tag
     *) 0xFBE00000UL)' lines and the register offsets from clang's record
     layouts (-fdump-record-layouts-complete) for the PowerPC EABI."""
 
+    # Defines init for the e200 target.
     def __init__(self, header, tools):
         insts = []
         self._typedefs = {}       # MSCR_tag -> union SIUL2_MSCR_union_tag
@@ -1884,6 +1984,7 @@ class RegisterMap:
         self.modules.sort()
 
     @staticmethod
+    # Defines parse for the e200 target.
     def _parse(text):
         """{'struct X_tag': (sizeof, [(offset, member, count, element
         size)])} for the members of each record; count is None for a member
@@ -1924,6 +2025,7 @@ class RegisterMap:
                 members.append((off, name, count, etype))
         return records
 
+    # Defines lookup for the e200 target.
     def lookup(self, addr):
         """(register, byte offset in it) for a peripheral address, such as
         ('SIUL2.MSCR[17]', 3), or None outside every module. Where modules
@@ -1939,6 +2041,7 @@ class RegisterMap:
                 best = (rank, hit)
         return best[1] if best else None
 
+    # Defines member for the e200 target.
     def _member(self, prefix, members, off):
         """Names the member at off; descends into struct members (eDMA
         TCD[3] -> TCD[3].CITER) but not into the register unions."""
@@ -1975,10 +2078,12 @@ NO_GPR_WRITE = re.compile(
     r'wait|illegal)')
 
 
+# Defines Access for the e200 target.
 class Access:
     __slots__ = ('insn', 'addr', 'width', 'store')
 
 
+# Defines mem access for the e200 target.
 def mem_access(insn):
     """(store?, bytes, update?, indexed?) of a load or store, or None."""
     m = insn.mnemonic
@@ -1997,6 +2102,7 @@ def mem_access(insn):
     return None
 
 
+# Defines gpr for the e200 target.
 def gpr(op):
     try:
         n = int(op)
@@ -2005,6 +2111,7 @@ def gpr(op):
     return n if 0 <= n < 32 else None
 
 
+# Defines imm for the e200 target.
 def imm(op):
     try:
         return int(op, 0)
@@ -2012,11 +2119,13 @@ def imm(op):
         return None
 
 
+# Defines rotl 32 for the e200 target.
 def rotl32(v, n):
     v &= 0xFFFFFFFF
     return ((v << n) | (v >> (32 - n))) & 0xFFFFFFFF if n % 32 else v
 
 
+# Defines mask 32 for the e200 target.
 def mask32(mb, me):
     m = 0
     i = mb
@@ -2027,6 +2136,7 @@ def mask32(mb, me):
         i = (i + 1) % 32
 
 
+# Adds  for the e200 code generator.
 def add(a, b):
     """Sum of two abstract values: ints, ('sp', offset) or None."""
     if a is None or b is None:
@@ -2040,6 +2150,7 @@ def add(a, b):
     return None
 
 
+# Defines step for the e200 target.
 def step(state, i):
     """Applies insn i to (GPR values, stack slot values). Returns the new
     state and the effective address and Access of a load or store."""
@@ -2051,6 +2162,7 @@ def step(state, i):
     k = [imm(o) for o in ops]
     acc = None
 
+    # Defines put for the e200 target.
     def put(n, val):
         if n is not None:
             if val is None or (isinstance(val, int) and not
@@ -2061,6 +2173,7 @@ def step(state, i):
             else:
                 regs[n] = val
 
+    # Defines known for the e200 target.
     def known(x):
         return isinstance(x, int)
 
@@ -2171,11 +2284,13 @@ def step(state, i):
     return (regs, stack), None
 
 
+# Defines meet for the e200 target.
 def meet(a, b):
     return ({n: x for n, x in a[0].items() if b[0].get(n) == x},
             {n: x for n, x in a[1].items() if b[1].get(n) == x})
 
 
+# Defines function accesses for the e200 target.
 def function_accesses(insns):
     """The loads and stores of one function, with the addresses that
     constant propagation over its branches finds (None when unknown,
@@ -2219,6 +2334,7 @@ def function_accesses(insns):
     return accs
 
 
+# Defines Reg Access for the e200 target.
 class RegAccess:
     """A load or store of a peripheral register: the register (or the first
     and last of the ones a wide access spans), the byte offset in it, the
@@ -2226,10 +2342,12 @@ class RegAccess:
     instruction."""
     __slots__ = ('name', 'off', 'covered', 'width', 'store', 'addr', 'insn')
 
+    # Defines kind for the e200 target.
     def kind(self):
         return 'w' if self.store else 'r'
 
 
+# Defines register accesses for the e200 target.
 def register_accesses(img, regmap):
     """{function: [RegAccess]} for the loads and stores of device registers
     (constant addresses outside the image's sections), and {function:
@@ -2261,6 +2379,7 @@ def register_accesses(img, regmap):
     return found, unknown
 
 
+# Defines access text for the e200 target.
 def access_text(kinds):
     """'writes 32 bits, reads 8 bits at +3 (2x)' for a Counter of
     (offset, bytes, 'r'|'w')."""
@@ -2273,6 +2392,7 @@ def access_text(kinds):
     return ', '.join(parts)
 
 
+# Defines register summary for the e200 target.
 def register_summary(found):
     """{register: Counter((offset, bytes, 'r'|'w'))} over all functions."""
     regs = defaultdict(Counter)
@@ -2282,6 +2402,7 @@ def register_summary(found):
     return regs
 
 
+# Defines access clusters for the e200 target.
 def access_clusters(accs_a, accs_b, regmap):
     """Groups the accesses of one function in two images by overlapping
     bytes: [(name, Counter for a, Counter for b)], each Counter of
@@ -2319,6 +2440,7 @@ def access_clusters(accs_a, accs_b, regmap):
 RULE_TOKEN = re.compile(r'^([rw]?)(\d+)(?:\+(\d+))?$')
 
 
+# Defines load rules for the e200 target.
 def load_rules(path):
     """[(pattern, [(direction or None, bits, offset or None)], level,
     reference)] from a rules file (see mpc5744p_access_rules.tsv)."""
@@ -2348,6 +2470,7 @@ def load_rules(path):
     return rules
 
 
+# Defines check rules for the e200 target.
 def check_rules(img, found, rules, r):
     """Reports the accesses of an image that a rule does not allow."""
     bad = defaultdict(lambda: (Counter(), set()))
@@ -2378,6 +2501,7 @@ def check_rules(img, found, rules, r):
                       'cover are allowed')
 
 
+# Defines cmd registers for the e200 target.
 def cmd_registers(args, tools):
     r = Report(args.quiet)
     regmap = RegisterMap(args.header, tools) if args.header else None
@@ -2480,6 +2604,7 @@ def cmd_registers(args, tools):
     return r.summary(args.werror)
 
 
+# Defines cmd coverage for the e200 target.
 def cmd_coverage(args, tools):
     """Sums up the registers JSON files of many examples."""
     r = Report(args.quiet)
@@ -2528,6 +2653,7 @@ def cmd_coverage(args, tools):
 
 # ---------------------------------------------------------------------------
 
+# Defines main for the e200 target.
 def main():
     p = argparse.ArgumentParser(
         description=__doc__.split('\n\n')[0],
