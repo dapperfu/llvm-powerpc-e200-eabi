@@ -39,4 +39,5 @@ define void @call_absolute() {
   call void inttoptr (i32 1024 to ptr)()
   ret void
 }
-; Verifies: SRS065
+; Records the e200 behavior covered by absolute-call.
+; [Req: SRS065]
