@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check the two-way links between the requirements and the files of this branch.
 
-Every file that differs from the LLVM baseline must have a row in
-reqs/trace/file_register.tsv that names the requirements justifying it, and
-every requirement must be reachable from a file through an "Implements: <UID>"
+Every file that differs from the branch point recorded in BASELINE must have
+a row in reqs/trace/file_register.tsv that names the requirements justifying
+it, and every requirement must be reachable from a file through an "Implements: <UID>"
 or "Verifies: <UID>" comment, or through a "[Req: <UID>]" comment. A
+document-class row is a record of those links and is not itself a link. A
 "[Req:]" comment counts as Implements outside test trees and as Verifies
 under llvm/test, clang/test, lld/test, lldb/test, compiler-rt/test,
 mlir/test, bolt/test, and flang/test. The older tokens keep the role they
@@ -67,7 +68,11 @@ import check_reqs  # noqa: E402  (reuses the .sdoc parser)
 # [Req: SRS177]
 # [Req: SRS172]
 
-BASELINE = "369509affcce99a137dd0f966b3e2d5cf0e6db12"
+# powerpc-unknown-eabi forked from upstream at this commit. The register
+# covers files that differ from here. The previous pin, 369509affcce, sits
+# 5710 upstream files earlier, so the check rejected the branch for files
+# this history already contains.
+BASELINE = "53764bb41498a56c9c4f7fd49c1f22bb2a5544dc"
 DISPOSITIONS = ("baseline", "test", "code", "blocked-source", "document", "too-much")
 CLASSES = ("required", "build-dependency", "tooling", "document")
 OLD_LINK = re.compile(r"\b(Implements|Verifies): ((?:SSS|SRS|IRS|STD)\d+)\b")
@@ -209,8 +214,12 @@ def main(argv):
         covered.add(path)
         _, cls, uids, _, _ = row
         # A requirement document quotes link comments as examples; it is the
-        # target of the links, never a carrier of them.
-        found = set() if path.endswith(".sdoc") else links_in(os.path.join(root, path), path)
+        # target of the links, never a carrier of them. Document-class rows
+        # are the same kind of record: they discuss links, they do not add any.
+        if path.endswith(".sdoc") or cls == "document":
+            found = set()
+        else:
+            found = links_in(os.path.join(root, path), path)
         linked = set(uid for _, uid in found)
         if cls == "required":
             for uid in uids:
