@@ -124,6 +124,7 @@ def IIC_SprMSGSYNC   : InstrItinClass;
 def IIC_SprMSGSNDP   : InstrItinClass;
 def IIC_SprSTOP      : InstrItinClass;
 def IIC_SprMFPMR     : InstrItinClass;
+// Defines the IIC_SprMTPMR scheduling model.
 def IIC_SprMTPMR     : InstrItinClass;
 
 //===----------------------------------------------------------------------===//
@@ -144,7 +145,9 @@ include "PPCScheduleA2.td"
 include "PPCScheduleE500.td"
 include "PPCScheduleE500mc.td"
 include "PPCScheduleE5500.td"
-// Implements: SRS011
+// Records the e200 behavior covered by PPCSchedule.
+// [Req: SRS011]
+
 include "PPCScheduleE200z0.td"
 include "PPCScheduleE200z4.td"
 include "PPCScheduleE200z210.td"
@@ -153,7 +156,9 @@ include "PPCScheduleE200z4201.td"
 include "PPCScheduleE200z4256.td"
 include "PPCScheduleE200z448.td"
 include "PPCScheduleE200z6.td"
-// Implements: SRS233
+// Records the e200 behavior covered by PPCSchedule.
+// [Req: SRS233]
+
 include "PPCScheduleE200z710.td"
 include "PPCScheduleE200z7260.td"
 include "PPCScheduleE200z760.td"
