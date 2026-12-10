@@ -2,8 +2,9 @@
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4251n3 < %s | FileCheck %s --check-prefix=Z4251
 
 ; 1:1 LSP intrinsic selection.
-; Verifies: STD117
-; Verifies: SRS240
+; [Req: STD117]
+; [Req: SRS240]
+
 
 declare i32 @llvm.ppc.lsp.zaddwgui(i32, i32)
 declare i32 @llvm.ppc.lsp.zvaddw(i32, i32)
