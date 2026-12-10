@@ -1,0 +1,1087 @@
+[DOCUMENT]
+TITLE: e200 LLVM toolchain baseline: proposed software test description
+VERSION: 1.0
+DATE: 2026-12-09
+OPTIONS:
+  ENABLE_MID: False
+
+[[SECTION]]
+TITLE: 1 Scope
+
+[TEXT]
+STATEMENT: >>>
+Each case in this document is a proposed procedure for a new software or interface requirement. None of these cases was executed while the baseline was written. An existing test file named in a comment is a candidate procedure, not a recorded pass.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 4 Test descriptions
+
+[REQUIREMENT]
+UID: STD118
+TITLE: Proposed test for SRS241
+STATEMENT: >>>
+The proposed qualification procedure for SRS241 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS241. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS241
+
+[REQUIREMENT]
+UID: STD119
+TITLE: Proposed test for SRS242
+STATEMENT: >>>
+The proposed qualification procedure for SRS242 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS242. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS242
+
+[REQUIREMENT]
+UID: STD120
+TITLE: Proposed test for SRS243
+STATEMENT: >>>
+The proposed qualification procedure for SRS243 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS243. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS243
+
+[REQUIREMENT]
+UID: STD121
+TITLE: Proposed test for SRS244
+STATEMENT: >>>
+The proposed qualification procedure for SRS244 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS244. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS244
+
+[REQUIREMENT]
+UID: STD122
+TITLE: Proposed test for SRS245
+STATEMENT: >>>
+The proposed qualification procedure for SRS245 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS245. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS245
+
+[REQUIREMENT]
+UID: STD123
+TITLE: Proposed test for SRS246
+STATEMENT: >>>
+The proposed qualification procedure for SRS246 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS246. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS246
+
+[REQUIREMENT]
+UID: STD124
+TITLE: Proposed test for SRS247
+STATEMENT: >>>
+The proposed qualification procedure for SRS247 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS247. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS247
+
+[REQUIREMENT]
+UID: STD125
+TITLE: Proposed test for SRS248
+STATEMENT: >>>
+The proposed qualification procedure for SRS248 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS248. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS248
+
+[REQUIREMENT]
+UID: STD126
+TITLE: Proposed test for SRS249
+STATEMENT: >>>
+The proposed qualification procedure for SRS249 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS249. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS249
+
+[REQUIREMENT]
+UID: STD127
+TITLE: Proposed test for SRS250
+STATEMENT: >>>
+The proposed qualification procedure for SRS250 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS250. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS250
+
+[REQUIREMENT]
+UID: STD128
+TITLE: Proposed test for SRS251
+STATEMENT: >>>
+The proposed qualification procedure for SRS251 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS251. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS251
+
+[REQUIREMENT]
+UID: STD129
+TITLE: Proposed test for SRS252
+STATEMENT: >>>
+The proposed qualification procedure for SRS252 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS252. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS252
+
+[REQUIREMENT]
+UID: STD130
+TITLE: Proposed test for SRS253
+STATEMENT: >>>
+The proposed qualification procedure for SRS253 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS253. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS253
+
+[REQUIREMENT]
+UID: STD131
+TITLE: Proposed test for SRS254
+STATEMENT: >>>
+The proposed qualification procedure for SRS254 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS254. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS254
+
+[REQUIREMENT]
+UID: STD132
+TITLE: Proposed test for SRS255
+STATEMENT: >>>
+The proposed qualification procedure for SRS255 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS255. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS255
+
+[REQUIREMENT]
+UID: STD133
+TITLE: Proposed test for SRS256
+STATEMENT: >>>
+The proposed qualification procedure for SRS256 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS256. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS256
+
+[REQUIREMENT]
+UID: STD134
+TITLE: Proposed test for SRS257
+STATEMENT: >>>
+The proposed qualification procedure for SRS257 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS257. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS257
+
+[REQUIREMENT]
+UID: STD135
+TITLE: Proposed test for SRS258
+STATEMENT: >>>
+The proposed qualification procedure for SRS258 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS258. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS258
+
+[REQUIREMENT]
+UID: STD136
+TITLE: Proposed test for SRS259
+STATEMENT: >>>
+The proposed qualification procedure for SRS259 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS259. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS259
+
+[REQUIREMENT]
+UID: STD137
+TITLE: Proposed test for SRS260
+STATEMENT: >>>
+The proposed qualification procedure for SRS260 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS260. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS260
+
+[REQUIREMENT]
+UID: STD138
+TITLE: Proposed test for SRS261
+STATEMENT: >>>
+The proposed qualification procedure for SRS261 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS261. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS261
+
+[REQUIREMENT]
+UID: STD139
+TITLE: Proposed test for SRS262
+STATEMENT: >>>
+The proposed qualification procedure for SRS262 SHALL exercise the family behavior on one processor whose row marks it Required and on one processor whose row marks it Prohibited or Unknown, and SHALL record which result applies.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS262. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS262
+
+[REQUIREMENT]
+UID: STD140
+TITLE: Proposed test for SRS263
+STATEMENT: >>>
+The proposed qualification procedure for SRS263 SHALL select -mcpu=e200z0 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS263. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS263
+
+[REQUIREMENT]
+UID: STD141
+TITLE: Proposed test for SRS264
+STATEMENT: >>>
+The proposed qualification procedure for SRS264 SHALL select -mcpu=e200z0h and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS264. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS264
+
+[REQUIREMENT]
+UID: STD142
+TITLE: Proposed test for SRS265
+STATEMENT: >>>
+The proposed qualification procedure for SRS265 SHALL select -mcpu=e200z1 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS265. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS265
+
+[REQUIREMENT]
+UID: STD143
+TITLE: Proposed test for SRS266
+STATEMENT: >>>
+The proposed qualification procedure for SRS266 SHALL select -mcpu=e200z3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS266. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS266
+
+[REQUIREMENT]
+UID: STD144
+TITLE: Proposed test for SRS267
+STATEMENT: >>>
+The proposed qualification procedure for SRS267 SHALL select -mcpu=e200z446n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS267. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS267
+
+[REQUIREMENT]
+UID: STD145
+TITLE: Proposed test for SRS268
+STATEMENT: >>>
+The proposed qualification procedure for SRS268 SHALL select -mcpu=e200z448n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS268. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS268
+
+[REQUIREMENT]
+UID: STD146
+TITLE: Proposed test for SRS269
+STATEMENT: >>>
+The proposed qualification procedure for SRS269 SHALL select -mcpu=e200z4251n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS269. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS269
+
+[REQUIREMENT]
+UID: STD147
+TITLE: Proposed test for SRS270
+STATEMENT: >>>
+The proposed qualification procedure for SRS270 SHALL select -mcpu=e200z425n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS270. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS270
+
+[REQUIREMENT]
+UID: STD148
+TITLE: Proposed test for SRS271
+STATEMENT: >>>
+The proposed qualification procedure for SRS271 SHALL select -mcpu=e200z4256n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS271. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS271
+
+[REQUIREMENT]
+UID: STD149
+TITLE: Proposed test for SRS272
+STATEMENT: >>>
+The proposed qualification procedure for SRS272 SHALL select -mcpu=e200z4204n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS272. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS272
+
+[REQUIREMENT]
+UID: STD150
+TITLE: Proposed test for SRS273
+STATEMENT: >>>
+The proposed qualification procedure for SRS273 SHALL select -mcpu=e200z4201n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS273. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS273
+
+[REQUIREMENT]
+UID: STD151
+TITLE: Proposed test for SRS274
+STATEMENT: >>>
+The proposed qualification procedure for SRS274 SHALL select -mcpu=e200z210n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS274. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS274
+
+[REQUIREMENT]
+UID: STD152
+TITLE: Proposed test for SRS275
+STATEMENT: >>>
+The proposed qualification procedure for SRS275 SHALL select -mcpu=e200z6 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS275. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS275
+
+[REQUIREMENT]
+UID: STD153
+TITLE: Proposed test for SRS276
+STATEMENT: >>>
+The proposed qualification procedure for SRS276 SHALL select -mcpu=e200z759n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS276. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS276
+
+[REQUIREMENT]
+UID: STD154
+TITLE: Proposed test for SRS277
+STATEMENT: >>>
+The proposed qualification procedure for SRS277 SHALL select -mcpu=e200z760 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS277. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS277
+
+[REQUIREMENT]
+UID: STD155
+TITLE: Proposed test for SRS278
+STATEMENT: >>>
+The proposed qualification procedure for SRS278 SHALL select -mcpu=e200z7260n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS278. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS278
+
+[REQUIREMENT]
+UID: STD156
+TITLE: Proposed test for SRS279
+STATEMENT: >>>
+The proposed qualification procedure for SRS279 SHALL select -mcpu=e200z4d and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS279. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS279
+
+[REQUIREMENT]
+UID: STD157
+TITLE: Proposed test for SRS280
+STATEMENT: >>>
+The proposed qualification procedure for SRS280 SHALL select -mcpu=e200z6vle and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS280. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS280
+
+[REQUIREMENT]
+UID: STD158
+TITLE: Proposed test for SRS281
+STATEMENT: >>>
+The proposed qualification procedure for SRS281 SHALL select -mcpu=e200z710n3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS281. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS281
+
+[REQUIREMENT]
+UID: STD159
+TITLE: Proposed test for SRS282
+STATEMENT: >>>
+The proposed qualification procedure for SRS282 SHALL select -mcpu=e200z425Bn3 and SHALL compare the reported features with the capability row.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of SRS282. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS282
+
+[REQUIREMENT]
+UID: STD160
+TITLE: Proposed test for IRS061
+STATEMENT: >>>
+The proposed qualification procedure for IRS061 SHALL pass -mvle with a VLE Required processor and with a VLE Prohibited processor.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS061. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS061
+
+[REQUIREMENT]
+UID: STD161
+TITLE: Proposed test for IRS062
+STATEMENT: >>>
+The proposed qualification procedure for IRS062 SHALL pass -mno-vle with a classic Required processor and with a classic Prohibited processor.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS062. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS062
+
+[REQUIREMENT]
+UID: STD162
+TITLE: Proposed test for IRS063
+STATEMENT: >>>
+The proposed qualification procedure for IRS063 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z0 -mvle -msoft-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS063. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS063
+
+[REQUIREMENT]
+UID: STD163
+TITLE: Proposed test for IRS064
+STATEMENT: >>>
+The proposed qualification procedure for IRS064 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z0h -mvle -msoft-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS064. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS064
+
+[REQUIREMENT]
+UID: STD164
+TITLE: Proposed test for IRS065
+STATEMENT: >>>
+The proposed qualification procedure for IRS065 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z1 -mno-vle -msoft-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS065. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS065
+
+[REQUIREMENT]
+UID: STD165
+TITLE: Proposed test for IRS066
+STATEMENT: >>>
+The proposed qualification procedure for IRS066 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z1 -mvle -msoft-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS066. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS066
+
+[REQUIREMENT]
+UID: STD166
+TITLE: Proposed test for IRS067
+STATEMENT: >>>
+The proposed qualification procedure for IRS067 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z3 -mno-vle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS067. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS067
+
+[REQUIREMENT]
+UID: STD167
+TITLE: Proposed test for IRS068
+STATEMENT: >>>
+The proposed qualification procedure for IRS068 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS068. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS068
+
+[REQUIREMENT]
+UID: STD168
+TITLE: Proposed test for IRS069
+STATEMENT: >>>
+The proposed qualification procedure for IRS069 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z446n3 -mno-vle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS069. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS069
+
+[REQUIREMENT]
+UID: STD169
+TITLE: Proposed test for IRS070
+STATEMENT: >>>
+The proposed qualification procedure for IRS070 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z446n3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS070. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS070
+
+[REQUIREMENT]
+UID: STD170
+TITLE: Proposed test for IRS071
+STATEMENT: >>>
+The proposed qualification procedure for IRS071 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z448n3 -mno-vle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS071. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS071
+
+[REQUIREMENT]
+UID: STD171
+TITLE: Proposed test for IRS072
+STATEMENT: >>>
+The proposed qualification procedure for IRS072 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z448n3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS072. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS072
+
+[REQUIREMENT]
+UID: STD172
+TITLE: Proposed test for IRS073
+STATEMENT: >>>
+The proposed qualification procedure for IRS073 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z4251n3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS073. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS073
+
+[REQUIREMENT]
+UID: STD173
+TITLE: Proposed test for IRS074
+STATEMENT: >>>
+The proposed qualification procedure for IRS074 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z425n3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS074. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS074
+
+[REQUIREMENT]
+UID: STD174
+TITLE: Proposed test for IRS075
+STATEMENT: >>>
+The proposed qualification procedure for IRS075 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z4256n3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS075. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS075
+
+[REQUIREMENT]
+UID: STD175
+TITLE: Proposed test for IRS076
+STATEMENT: >>>
+The proposed qualification procedure for IRS076 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z4204n3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS076. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS076
+
+[REQUIREMENT]
+UID: STD176
+TITLE: Proposed test for IRS077
+STATEMENT: >>>
+The proposed qualification procedure for IRS077 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z4201n3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS077. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS077
+
+[REQUIREMENT]
+UID: STD177
+TITLE: Proposed test for IRS078
+STATEMENT: >>>
+The proposed qualification procedure for IRS078 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z210n3 -mvle -msoft-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS078. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS078
+
+[REQUIREMENT]
+UID: STD178
+TITLE: Proposed test for IRS079
+STATEMENT: >>>
+The proposed qualification procedure for IRS079 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z6 -mno-vle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS079. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS079
+
+[REQUIREMENT]
+UID: STD179
+TITLE: Proposed test for IRS080
+STATEMENT: >>>
+The proposed qualification procedure for IRS080 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z759n3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS080. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS080
+
+[REQUIREMENT]
+UID: STD180
+TITLE: Proposed test for IRS081
+STATEMENT: >>>
+The proposed qualification procedure for IRS081 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z760 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS081. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS081
+
+[REQUIREMENT]
+UID: STD181
+TITLE: Proposed test for IRS082
+STATEMENT: >>>
+The proposed qualification procedure for IRS082 SHALL run the command `--target=powerpc-unknown-unknown-eabi -mcpu=e200z7260n3 -mvle -mhard-float` and SHALL record acceptance, the canonical processor, and the feature flags.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS082. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS082
+
+[REQUIREMENT]
+UID: STD182
+TITLE: Proposed test for IRS083
+STATEMENT: >>>
+The proposed qualification procedure for IRS083 SHALL run -mcpu=mpc5604p and SHALL compare the result with -mcpu=e200z0h.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS083. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS083
+
+[REQUIREMENT]
+UID: STD183
+TITLE: Proposed test for IRS084
+STATEMENT: >>>
+The proposed qualification procedure for IRS084 SHALL run -mcpu=mpc5607b and SHALL compare the result with -mcpu=e200z0h.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS084. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS084
+
+[REQUIREMENT]
+UID: STD184
+TITLE: Proposed test for IRS085
+STATEMENT: >>>
+The proposed qualification procedure for IRS085 SHALL run -mcpu=spc560b50 and SHALL compare the result with -mcpu=e200z0h.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS085. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS085
+
+[REQUIREMENT]
+UID: STD185
+TITLE: Proposed test for IRS086
+STATEMENT: >>>
+The proposed qualification procedure for IRS086 SHALL run -mcpu=mpc5534 and SHALL compare the result with -mcpu=e200z3.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS086. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS086
+
+[REQUIREMENT]
+UID: STD186
+TITLE: Proposed test for IRS087
+STATEMENT: >>>
+The proposed qualification procedure for IRS087 SHALL run -mcpu=mpc5644a and SHALL compare the result with -mcpu=e200z448n3.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS087. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS087
+
+[REQUIREMENT]
+UID: STD187
+TITLE: Proposed test for IRS088
+STATEMENT: >>>
+The proposed qualification procedure for IRS088 SHALL run -mcpu=spc564a80 and SHALL compare the result with -mcpu=e200z448n3.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS088. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS088
+
+[REQUIREMENT]
+UID: STD188
+TITLE: Proposed test for IRS089
+STATEMENT: >>>
+The proposed qualification procedure for IRS089 SHALL run -mcpu=spc58nh92 and SHALL compare the result with -mcpu=e200z4256n3.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS089. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS089
+
+[REQUIREMENT]
+UID: STD189
+TITLE: Proposed test for IRS090
+STATEMENT: >>>
+The proposed qualification procedure for IRS090 SHALL run -mcpu=mpc5553 and SHALL compare the result with -mcpu=e200z6.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS090. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS090
+
+[REQUIREMENT]
+UID: STD190
+TITLE: Proposed test for IRS091
+STATEMENT: >>>
+The proposed qualification procedure for IRS091 SHALL run -mcpu=mpc5554 and SHALL compare the result with -mcpu=e200z6.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS091. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS091
+
+[REQUIREMENT]
+UID: STD191
+TITLE: Proposed test for IRS092
+STATEMENT: >>>
+The proposed qualification procedure for IRS092 SHALL run -mcpu=mpc5674f and SHALL compare the result with -mcpu=e200z760.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS092. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS092
+
+[REQUIREMENT]
+UID: STD192
+TITLE: Proposed test for IRS093
+STATEMENT: >>>
+The proposed qualification procedure for IRS093 SHALL run -mcpu=mpc5676r and SHALL compare the result with -mcpu=e200z760.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS093. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS093
+
+[REQUIREMENT]
+UID: STD193
+TITLE: Proposed test for IRS094
+STATEMENT: >>>
+The proposed qualification procedure for IRS094 SHALL run -mcpu=mpc5777c and SHALL compare the result with -mcpu=e200z759n3.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS094. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS094
+
+[REQUIREMENT]
+UID: STD194
+TITLE: Proposed test for IRS095
+STATEMENT: >>>
+The proposed qualification procedure for IRS095 SHALL run -mcpu=mpc5565 and SHALL compare the result with -mcpu=e200z6vle.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS095. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS095
+
+[REQUIREMENT]
+UID: STD195
+TITLE: Proposed test for IRS096
+STATEMENT: >>>
+The proposed qualification procedure for IRS096 SHALL run -mcpu=mpc5566 and SHALL compare the result with -mcpu=e200z6vle.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS096. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS096
+
+[REQUIREMENT]
+UID: STD196
+TITLE: Proposed test for IRS097
+STATEMENT: >>>
+The proposed qualification procedure for IRS097 SHALL run -mcpu=spc56el60 and SHALL compare the result with -mcpu=e200z4d.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS097. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS097
+
+[REQUIREMENT]
+UID: STD197
+TITLE: Proposed test for IRS098
+STATEMENT: >>>
+The proposed qualification procedure for IRS098 SHALL run -mcpu=mpc5746c and SHALL record the diagnostic.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS098. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS098
+
+[REQUIREMENT]
+UID: STD198
+TITLE: Proposed test for IRS099
+STATEMENT: >>>
+The proposed qualification procedure for IRS099 SHALL run -mcpu=e200z4246 and -mcpu=e200z758.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS099. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS099
+
+[REQUIREMENT]
+UID: STD199
+TITLE: Proposed test for IRS100
+STATEMENT: >>>
+The proposed qualification procedure for IRS100 SHALL inspect the baseline record for -mcpu=s32r372 and SHALL record that no confirming manual was cited.  The procedure SHALL record the command, the exit status, and the selected canonical processor. This procedure is proposed. It was not executed while this baseline was written, and a missing execution record SHALL NOT be reported as a pass.
+<<<
+COMMENT: >>>
+Pass criterion: the observations match the acceptance text of IRS100. Qualification method: Test. Verification status: Unverified. This case specifies a procedure. It does not record a result.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS100
+
+[[/SECTION]]
