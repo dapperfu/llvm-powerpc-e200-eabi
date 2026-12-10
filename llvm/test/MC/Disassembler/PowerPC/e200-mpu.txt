@@ -62,5 +62,6 @@
 
 # CHECK: tlbsync
 0x7c 0x00 0x04 0x6c
-# Verifies: SRS049
-# Verifies: SRS023
+# Records the e200 behavior covered by e200-mpu.
+# [Req: SRS049]
+# [Req: SRS023]
