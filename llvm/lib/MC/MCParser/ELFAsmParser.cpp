@@ -257,7 +257,9 @@ bool ELFAsmParser::parseSectionName(StringRef &SectionName) {
   return false;
 }
 
-// Implements: IRS017
+// Records the e200 behavior covered by ELFAsmParser.
+// [Req: IRS017]
+
 static unsigned parseSectionFlags(const Triple &TT, StringRef flagsStr,
                                   bool *UseLastGroup) {
   unsigned flags = 0;
@@ -323,6 +325,7 @@ static unsigned parseSectionFlags(const Triple &TT, StringRef flagsStr,
         return -1U;
       flags |= ELF::SHF_X86_64_LARGE;
       break;
+    // Adds the e200 behavior in parseSectionFlags.
     case 'v':
       // PowerPC VLE code section (VLE Programming Interface Manual, Rev. 1,
       // section 2.2.2). The letter follows GNU as.
@@ -674,6 +677,7 @@ EndStmt:
                                 Type))
     Error(loc, "changed section type for " + SectionName + ", expected: 0x" +
                    utohexstr(Section->getType()));
+  // Adds the e200 behavior in ELFAsmParser::parseSectionArguments.
   // SHF_PPC_VLE marks PowerPC sections that hold VLE code (VLEPIM Rev. 1,
   // 2.2.2). The ELF streamer adds it to a section that receives VLE
   // instructions, as GNU as does, so a directive may add or omit it.
