@@ -83,4 +83,5 @@ SECTIONS {
   . = 0x20000;
   .booke : { *(.booke) booke.o(.text) }
 }
-# Verifies: SRS124
+# Records the e200 behavior covered by ppc32-vle-fill.
+# [Req: SRS124]
