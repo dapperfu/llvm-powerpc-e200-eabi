@@ -1,4 +1,6 @@
-/* Implements: IRS060 */
+/* Records the e200 behavior covered by boot header.
+ * [Req: IRS060]
+ */
 /* Table 57-3 searches 00FA_0000h, and Table 57-4 puts the
  * CPU reset vectors at offsets 04h, 10h, and 14h. Table 57-5
  * prints 005Ah and three CPU enable bits, not 0x005A000B.
