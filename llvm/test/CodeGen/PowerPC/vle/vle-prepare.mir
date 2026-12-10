@@ -170,4 +170,5 @@ body: |
     $r3 = ADD4 %13, %14
     BLR implicit $lr, implicit $rm, implicit $r3
 ...
-# Verifies: SRS059
+# Records the e200 behavior covered by vle-prepare.
+# [Req: SRS059]
