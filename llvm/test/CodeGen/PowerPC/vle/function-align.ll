@@ -32,4 +32,5 @@ define i32 @minsize(i32 %a) minsize optsize {
   %r = add i32 %a, 1
   ret i32 %r
 }
-; Verifies: SRS036
+; Records the e200 behavior covered by function-align.
+; [Req: SRS036]
