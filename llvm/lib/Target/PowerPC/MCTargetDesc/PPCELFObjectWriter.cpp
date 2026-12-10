@@ -37,8 +37,10 @@ PPCELFObjectWriter::PPCELFObjectWriter(bool Is64Bit, uint8_t OSABI)
                             Is64Bit ?  ELF::EM_PPC64 : ELF::EM_PPC,
                             /*HasRelocationAddend*/ true) {}
 
-// Implements: SRS045
-// Implements: IRS022
+// Records the e200 behavior covered by PPCELFObjectWriter.
+// [Req: SRS045]
+// [Req: IRS022]
+
 unsigned PPCELFObjectWriter::getRelocType(const MCFixup &Fixup,
                                           const MCValue &Target,
                                           bool IsPCRel) const {
@@ -126,6 +128,7 @@ unsigned PPCELFObjectWriter::getRelocType(const MCFixup &Fixup,
     case PPC::fixup_ppc_brcond14abs:
       Type = ELF::R_PPC_REL14;
       break;
+    // VLE branches (VLEPIM Rev. 1, Table 2-4).
     // VLE branches (VLEPIM Rev. 1, Table 2-4).
     case PPC::fixup_ppc_vle_rel8:
     case PPC::fixup_ppc_vle_rel15:
@@ -421,6 +424,7 @@ unsigned PPCELFObjectWriter::getRelocType(const MCFixup &Fixup,
         break;
       }
       break;
+    // VLE relocations (VLEPIM Rev. 1, Table 2-4).
     // VLE relocations (VLEPIM Rev. 1, Table 2-4).
     case PPC::fixup_ppc_vle_split16a:
       switch (Spec) {
