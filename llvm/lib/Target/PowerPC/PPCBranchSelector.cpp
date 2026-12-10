@@ -298,11 +298,13 @@ int PPCBSel::computeBranchSize(MachineFunction &Fn,
 // can move an aligned block's padding, but never past that bound. Branches
 // that grow afterwards (long-branch expansion in large functions) are checked
 // again with the same bound by widenVLEBranches.
+// Defines max Padding Before for the e200 target.
 static unsigned maxPaddingBefore(const MachineBasicBlock &MBB) {
   uint64_t A = MBB.getAlignment().value();
   return A > 2 ? A - 2 : 0;
 }
 
+// Defines reaches BD 8 for the e200 target.
 bool PPCBSel::reachesBD8(MachineFunction &Fn, const MachineBasicBlock *Src,
                          const MachineBasicBlock *Dest, unsigned BrOffset) {
   auto CodeSize = [&](unsigned N) {
@@ -326,6 +328,7 @@ bool PPCBSel::reachesBD8(MachineFunction &Fn, const MachineBasicBlock *Src,
 /// Return the target block of a VLE branch that has a BD8 form, or nullptr:
 /// e_b, e_bc on a CR0 field predicate, and e_bc 0 or 1 on a CR0 bit (BO16
 /// has no CTR forms; VLEPEM Table 2-6).
+// Returns the bd 8 candidate for the e200 code generator.
 static MachineBasicBlock *getBD8Candidate(const MachineInstr &MI) {
   switch (MI.getOpcode()) {
   case PPC::E_B:
@@ -344,6 +347,7 @@ static MachineBasicBlock *getBD8Candidate(const MachineInstr &MI) {
   }
 }
 
+// Defines replace Branch for the e200 target.
 static MachineInstr *replaceBranch(MachineInstr &MI, const MCInstrDesc &Desc,
                                    ArrayRef<MachineOperand> Ops) {
   MachineFunction &MF = *MI.getMF();
@@ -357,7 +361,11 @@ static MachineInstr *replaceBranch(MachineInstr &MI, const MCInstrDesc &Desc,
   return NewMI;
 }
 
-// Implements: SRS097
+// Records the e200 behavior covered by PPCBranchSelector.
+// [Req: SRS097]
+
+// Records the e200 behavior covered by PPCBranchSelector.
+// [Req: SRS097]
 bool PPCBSel::shrinkVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
   bool EverChanged = false;
   bool Changed = true;
@@ -404,7 +412,11 @@ bool PPCBSel::shrinkVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
   return EverChanged;
 }
 
-// Implements: SRS064
+// Records the e200 behavior covered by PPCBranchSelector.
+// [Req: SRS064]
+
+// Records the e200 behavior covered by PPCBranchSelector.
+// [Req: SRS064]
 bool PPCBSel::widenVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
   bool Changed = false;
   for (MachineBasicBlock &MBB : Fn) {
@@ -444,6 +456,7 @@ bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
   unsigned FuncSize = ComputeBlockSizes(Fn);
 
   // Use the 16-bit VLE branches where they reach.
+  // Use the 16-bit VLE branches where they reach.
   bool IsVLE = Fn.getSubtarget<PPCSubtarget>().hasVLE();
   bool EverMadeChange = false;
   if (IsVLE && shrinkVLEBranches(Fn, TII)) {
@@ -456,6 +469,7 @@ bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
   // common case.
   if (FuncSize < (1 << 15)) {
     BlockSizes.clear();
+    // Adds the e200 behavior in PPCBSel::runOnMachineFunction.
     return EverMadeChange;
   }
 
@@ -489,6 +503,7 @@ bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
                   I->getOpcode() == PPC::BDZ8  || I->getOpcode() == PPC::BDZ) &&
                  !I->getOperand(0).isImm())
           Dest = I->getOperand(0).getMBB();
+        // Adds the e200 behavior in PPCBSel::runOnMachineFunction.
         else if ((I->getOpcode() == PPC::E_BCC ||
                   I->getOpcode() == PPC::E_BC) &&
                  !I->getOperand(2).isImm())
@@ -538,6 +553,7 @@ bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
           BuildMI(MBB, I, dl, TII->get(PPC::BDNZ)).addImm(2);
         } else if (I->getOpcode() == PPC::BDZ8) {
           BuildMI(MBB, I, dl, TII->get(PPC::BDNZ8)).addImm(2);
+        // VLE branch immediates count halfwords: skip the e_b below.
         } else if (I->getOpcode() == PPC::E_BCC) {
           // VLE branch immediates count halfwords: skip the e_b below.
           PPC::Predicate Pred = (PPC::Predicate)I->getOperand(0).getImm();
@@ -559,6 +575,7 @@ bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
         }
 
         // Uncond branch to the real destination.
+        // Adds the e200 behavior in PPCBSel::runOnMachineFunction.
         bool IsVLE =
             I->getOpcode() == PPC::E_BCC || I->getOpcode() == PPC::E_BC;
         I = BuildMI(MBB, I, dl, TII->get(IsVLE ? PPC::E_B : PPC::B))
@@ -576,6 +593,7 @@ bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
       }
     }
 
+    // Adds the e200 behavior in PPCBSel::runOnMachineFunction.
     // Long branches move code apart: lengthen the BD8 branches that no
     // longer reach.
     if (IsVLE && widenVLEBranches(Fn, TII))
