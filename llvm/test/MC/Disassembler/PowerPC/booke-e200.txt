@@ -30,5 +30,6 @@
 
 # CHECK: dcblc 2, 0, 31
 0x7c 0x40 0xfb 0x0c
-# Verifies: SRS049
-# Verifies: SRS024
+# Records the e200 behavior covered by booke-e200.
+# [Req: SRS049]
+# [Req: SRS024]
