@@ -439,4 +439,5 @@ body: |
     $r3 = LI target-flags(ppc-lo) @g
     BLR implicit $lr, implicit $rm
 ...
-# Verifies: SRS057
+# Records the e200 behavior covered by vle-conversion.
+# [Req: SRS057]
