@@ -89,6 +89,7 @@
 // LINK: "{{[^"]*}}ld.lld{{(\.exe)?}}" "-Bstatic" "-m" "elf32ppc"
 // LINK-SAME: "{{[^"]*}}libclang_rt.builtins.a"
 // LINK-NOT: libgcc
-// Verifies: IRS002
-// Verifies: IRS003
-// Verifies: IRS004
+// Records the e200 behavior covered by ppc-e200.
+// [Req: IRS002]
+// [Req: IRS003]
+// [Req: IRS004]
