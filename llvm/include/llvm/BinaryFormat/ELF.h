@@ -1217,7 +1217,8 @@ enum : unsigned {
 
   // Section contains PowerPC Variable-Length Encoding (VLE) instructions
   // (VLE Programming Interface Manual, Rev. 1, section 2.2.2).
-  // Implements: IRS021
+  // [Req: IRS021]
+
   SHF_PPC_VLE = 0x10000000,
 
   // Section contains text/data which may be replicated in other sections.
@@ -1528,7 +1529,8 @@ enum : unsigned {
 
   // Segment contains PowerPC Variable-Length Encoding (VLE) instructions
   // (VLE Programming Interface Manual, Rev. 1, section 2.2.2).
-  // Implements: IRS021
+  // [Req: IRS021]
+
   PF_PPC_VLE = 0x10000000
 };
 
