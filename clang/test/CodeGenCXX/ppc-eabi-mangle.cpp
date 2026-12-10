@@ -13,14 +13,19 @@ void *operator new(size_t);
 void *operator new[](size_t);
 
 // CHECK: define{{.*}} void @_Z1fi(i32
+// Defines f for the e200 target.
 void f(ptrdiff_t) {}
 // CHECK: define{{.*}} void @_Z1gl(i32
+// Defines g for the e200 target.
 void g(int32_t) {}
 // CHECK: define{{.*}} void @_Z1hm(i32
+// Defines h for the e200 target.
 void h(uint32_t) {}
 
+// Defines alloc for the e200 target.
 int *alloc() {
   // CHECK: call{{.*}} @_Znwj(i32
   return new int;
 }
-// Verifies: SRS112
+// Records the e200 behavior covered by ppc-eabi-mangle.
+// [Req: SRS112]
