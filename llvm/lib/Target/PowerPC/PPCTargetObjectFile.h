@@ -31,7 +31,8 @@ namespace llvm {
   public:
     /// Return true if \p GO goes in .sdata, .sbss or .sdata2 and is
     /// addressed as sym@sda21 (32-bit PowerPC EABI, 4.8).
-    // Implements: SRS071
+    // [Req: SRS071]
+
     bool isGlobalInSmallSection(const GlobalObject *GO,
                                 const TargetMachine &TM) const;
 
