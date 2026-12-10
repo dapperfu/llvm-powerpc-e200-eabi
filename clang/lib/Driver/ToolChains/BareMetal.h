@@ -116,7 +116,9 @@ public:
   CXXStdlibType GetDefaultCXXStdlibType() const override;
 
   RuntimeLibType GetDefaultRuntimeLibType() const override;
-  // Implements: SRS106
+  // Records the e200 behavior covered by BareMetal.
+  // [Req: SRS106]
+
   const char *getDefaultLinker() const override;
 
   UnwindLibType GetUnwindLibType(const llvm::opt::ArgList &Args) const override;
