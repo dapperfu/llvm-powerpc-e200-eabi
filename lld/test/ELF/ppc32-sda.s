@@ -138,5 +138,6 @@ SECTIONS {
   .sbss : { *(.sbss) }
   .data : { *(.data) }
 }
-# Verifies: SRS119
-# Verifies: IRS026
+# Records the e200 behavior covered by ppc32-sda.
+# [Req: SRS119]
+# [Req: IRS026]
