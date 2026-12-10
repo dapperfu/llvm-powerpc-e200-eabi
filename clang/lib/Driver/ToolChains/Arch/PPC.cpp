@@ -143,9 +143,14 @@ void ppc::getPPCTargetFeatures(const Driver &D, const llvm::Triple &Triple,
   // A family or unsuffixed silicon name does not select one instruction set.
   // e200z446n3, e200z759n3 and e200z760 are processors and are not in this
   // list. The comparison is the whole string.
-  // Implements: SRS217
-  // Implements: IRS058
-  // Implements: IRS059
+  // [Req: SRS217]
+  // [Req: IRS058]
+  // [Req: IRS059]
+
+  // Adds the e200 behavior in ppc::getPPCTargetFeatures.
+  // [Req: SRS217]
+  // [Req: IRS058]
+  // [Req: IRS059]
   std::string CPU = getCPUName(D, Args, Triple);
   if (const llvm::PPC::E200AmbiguousCPU *Ambiguous =
           llvm::PPC::ambiguousE200CPU(CPU)) {
@@ -161,6 +166,7 @@ void ppc::getPPCTargetFeatures(const Driver &D, const llvm::Triple &Triple,
   handleTargetFeaturesGroup(D, Triple, Args, Features,
                             options::OPT_m_ppc_Features_Group);
 
+  // Adds the e200 behavior in ppc::getPPCTargetFeatures.
   ppc::FloatABI FloatABI = ppc::getPPCFloatABI(D, Triple, Args);
   if (FloatABI == ppc::FloatABI::Soft)
     Features.push_back("-hard-float");
@@ -319,8 +325,12 @@ ppc::ReadGOTPtrMode ppc::getPPCReadGOTPtrMode(const Driver &D, const llvm::Tripl
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Configuration management of a Clang driver unit.
 ///   Review: Independent review not performed.
-// Implements: IRS004
-// Implements: SRS083
+// [Req: IRS004]
+// [Req: SRS083]
+
+// Returns the ppc float abi for the e200 code generator.
+// [Req: IRS004]
+// [Req: SRS083]
 ppc::FloatABI ppc::getPPCFloatABI(const Driver &D, const llvm::Triple &Triple,
                                   const ArgList &Args) {
   ppc::FloatABI ABI = ppc::FloatABI::Invalid;
@@ -357,8 +367,9 @@ ppc::FloatABI ppc::getPPCFloatABI(const Driver &D, const llvm::Triple &Triple,
 
   // The e200z210n3 has no hardware floating-point unit (AN4802 Rev. 0,
   // Table 3). A request for one is an error.
-  // Implements: SRS221
-  // Implements: IRS056
+  // [Req: SRS221]
+  // [Req: IRS056]
+
   if (getCPUName(D, Args, Triple) == "e200z210n3" &&
       ABI == ppc::FloatABI::Hard) {
     std::string Which = "-mhard-float";
