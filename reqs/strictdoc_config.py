@@ -6,6 +6,7 @@ Run StrictDoc through the Makefile in this directory (make strictdoc-help).
 from strictdoc.core.project_config import ProjectConfig
 
 
+# Defines create config for the e200 target.
 def create_config() -> ProjectConfig:
     return ProjectConfig(
         project_title="MPC5744P LLVM Toolchain Requirements",
