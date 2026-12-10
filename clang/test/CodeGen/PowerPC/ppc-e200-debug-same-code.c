@@ -33,4 +33,5 @@
 // RUN:   | grep -v 'file format' > %t2g.dis
 // RUN: diff %t2.dis %t2g.dis
 
-// Verifies: SRS150
+// Records the e200 behavior covered by ppc-e200-debug-same-code.
+// [Req: SRS150]
