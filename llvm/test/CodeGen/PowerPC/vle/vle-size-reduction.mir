@@ -572,4 +572,5 @@ body: |
     $r8 = MFLR implicit $lr
     SE_BLR implicit $lr, implicit $rm
 ...
-# Verifies: SRS099
+# Records the e200 behavior covered by vle-size-reduction.
+# [Req: SRS099]
