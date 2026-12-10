@@ -25,6 +25,8 @@
 // ASM-NOT: efsmadd
 // ASM: efsmul
 // ASM: efsadd
+// Defines madd for the e200 target.
 float madd(float a, float b, float c) { return a * b + c; }
 
-// Verifies: SRS084
+// Records the e200 behavior covered by ppc-e200-fp-contract.
+// [Req: SRS084]
