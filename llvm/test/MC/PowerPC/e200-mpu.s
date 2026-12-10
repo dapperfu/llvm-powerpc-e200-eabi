@@ -63,4 +63,5 @@
 mpure
 mpuwe
 mpusync
-# Verifies: SRS023
+# Records the e200 behavior covered by e200-mpu.
+# [Req: SRS023]
