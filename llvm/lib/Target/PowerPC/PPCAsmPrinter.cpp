@@ -182,6 +182,7 @@ public:
   bool doInitialization(Module &M) override {
     if (!TOC.empty())
       TOC.clear();
+    // Adds the e200 behavior in doInitialization.
     ModuleHasVLE.reset();
     SectionIsVLE.clear();
     return AsmPrinter::doInitialization(M);
@@ -224,6 +225,7 @@ public:
                                            int64_t Offset);
   bool runOnMachineFunction(MachineFunction &MF) override {
     Subtarget = &MF.getSubtarget<PPCSubtarget>();
+    // Adds the e200 behavior in runOnMachineFunction.
     markVLESection(MF);
     bool Changed = AsmPrinter::runOnMachineFunction(MF);
     emitXRayTable();
@@ -849,7 +851,10 @@ const MCExpr *PPCAsmPrinter::symbolWithSpecifier(const MCSymbol *S,
 // share one. PPC64LinuxTargetObjectFile gives a function whose VLE mode
 // differs from the module's its own section; an explicit section attribute
 // can still put both kinds of function in one section, which is an error.
-// Implements: IRS017
+// [Req: IRS017]
+
+// Defines mark VLE Section for the e200 target.
+// [Req: IRS017]
 void PPCAsmPrinter::markVLESection(const MachineFunction &MF) {
   if (MF.front().isBeginSection())
     return;
@@ -878,7 +883,11 @@ void PPCAsmPrinter::markVLESection(const MachineFunction &MF) {
     Sec->setFlags(Sec->getFlags() | ELF::SHF_PPC_VLE);
 }
 
-// Implements: SRS154
+// Records the e200 behavior covered by PPCAsmPrinter.
+// [Req: SRS154]
+
+// Records the e200 behavior covered by PPCAsmPrinter.
+// [Req: SRS154]
 void PPCAsmPrinter::EmitToStreamer(MCStreamer &S, const MCInst &Inst) {
   if (Subtarget && Subtarget->hasVLE()) {
     const MCInstrInfo &MII = *TM.getMCInstrInfo();
@@ -899,8 +908,9 @@ void PPCAsmPrinter::EmitToStreamer(MCStreamer &S, const MCInst &Inst) {
 void PPCAsmPrinter::emitInstruction(const MachineInstr *MI) {
   // e200z4204n3 and e200z210n3 emit VLE instructions selected from their
   // processor features. There is no instruction-list gate on this path.
-  // Implements: SRS220
-  // Implements: SRS221
+  // [Req: SRS220]
+  // [Req: SRS221]
+
   PPC_MC::verifyInstructionPredicates(MI->getOpcode(),
                                       getSubtargetInfo().getFeatureBits());
 
@@ -1054,6 +1064,7 @@ void PPCAsmPrinter::emitInstruction(const MachineInstr *MI) {
     // L1$pb:
     MCSymbol *PICBase = MF->getPICBaseSymbol();
 
+    // Adds the e200 behavior in PPCAsmPrinter::emitInstruction.
     // Emit 'bcl 20,31,.+4' so the link stack is not corrupted. VLE has no
     // bcl; e_bl is its branch and link (VLEPEM 2.3.2).
     EmitToStreamer(
@@ -1757,6 +1768,7 @@ void PPCAsmPrinter::emitInstruction(const MachineInstr *MI) {
     break;
   }
   case PPC::PseudoEIEIO: {
+    // In VLE code, ori 2,2,0 is e_ori 2,2,0 (VLEPEM ch. 3).
     // In VLE code, ori 2,2,0 is e_ori 2,2,0 (VLEPEM ch. 3).
     MCInst Ori =
         Subtarget->hasVLE()
