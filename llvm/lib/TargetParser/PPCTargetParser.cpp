@@ -42,7 +42,8 @@ static const CPUInfo *getCPUInfoByName(StringRef CPU) {
   return nullptr;
 }
 
-// Implements: IRS002
+// Records the e200 behavior covered by PPCTargetParser.
+// [Req: IRS002]
 // This function rewrites a few device and family spellings to one exact CPU name.
 // AN4802 Table 3 prints distinct cores such as e200z420n3, e200z4201n3, and e200z4204n3.
 // Each case comment below is not re-opened by this function header.
@@ -90,6 +91,7 @@ StringRef normalizeCPUName(StringRef CPUName) {
       .Case("G4", "g4")
       .Case("G4+", "g4+")
       .Case("8548", "e500")
+      // Adds the e200 behavior in normalizeCPUName.
       // The name mpc5744p tells the compiler to use the MPC5744P main File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
       // core. That core is the e200z4251n3. The lockstep checker is a File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
       // different core, and this name does not select it. File: e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf PDF p. 717, 15
@@ -183,8 +185,13 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
       //   review is outstanding. File: e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf PDF p. 8
-      // Implements: IRS047
-      // Implements: SRS180
+      // Records the e200 behavior covered by PPCTargetParser.
+      // [Req: IRS047]
+      // [Req: SRS180]
+
+      // The name s32r372 selects the compiler model e200z7260n3. The File: none. No architecture PDF defines this object.
+      // [Req: IRS047]
+      // [Req: SRS180]
       .Case("mpc5743r", "e200z425n3")
       // The name mpc5566 selects the compiler model e200z6vle. The manual File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
       // says this chip's core is an e200z6 and that VLE is present. File: e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf PDF p. 68, 21
@@ -1046,8 +1053,9 @@ StringRef normalizeCPUName(StringRef CPUName) {
       //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
       //   review is outstanding. File: e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf PDF p. 2867
-      // Implements: SRS207
-      // Implements: IRS052
+      // Records the e200 behavior covered by PPCTargetParser.
+      // [Req: SRS207]
+      // [Req: IRS052]
       // The name mpc5746c is not rewritten to one core in this function. File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
       // Table 2-1 calls the main core e200z420n3 and the peripheral core File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
       // e200z210n3. Section 61.1 calls those cores one e200z4204n3 and one File: e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf PDF p. 103, 2411
@@ -1152,6 +1160,7 @@ StringRef normalizeCPUName(StringRef CPUName) {
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: CPU-name traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines exact E 200 z 760 Spelling for the e200 target.
 StringRef exactE200z760Spelling(StringRef CPU) {
   // e200z760RM, Rev. 2, cover (PDF page 1): the manual supports e200z760n3.
   // That cover name and e200z760 are one processor. The comparison is the
@@ -1194,6 +1203,7 @@ StringRef exactE200z760Spelling(StringRef CPU) {
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Rejected-name traceability.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// Defines ambiguous E 200 CPU for the e200 target.
 const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
   // Whole-string match. e200z446n3, e200z759n3 and e200z760 are processors
   // and are not in this table. e200z4RM Rev. 0 supports e200z446n3. The
@@ -1270,7 +1280,9 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
       //   Evidence: Device-to-core configuration traceability. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
       //   Review: AI-assisted reference check only. Independent human File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
       //   review is outstanding. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
-      // Implements: SRS207 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/S32R274 Series Reference Manual Rev 4 (truncated download) [S32R274RM].pdf PDF p. unavailable
+      // Records the e200 behavior covered by PPCTargetParser.
+      // [Req: SRS207]
+
       {"e200z420", "specify an exact supported e200z420 processor variant",
        "supported variants: e200z4201n3 (S32R274 Core_0), e200z4204n3"},
       {"e200z4201", "the exact name is e200z4201n3",
@@ -1542,7 +1554,9 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
       //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
       //   review is outstanding. File: e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf PDF p. 187; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
-      // Implements: SRS238
+      // Records the e200 behavior covered by PPCTargetParser.
+      // [Req: SRS238]
+
       {"mpc5777", "MPC5777C and MPC5777M are different parts",
        "supported variants: mpc5777c (application cores are e200z759n3); "
        "mpc5777m does not name one instruction set"},
@@ -1597,7 +1611,9 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
       //   Evidence: Device-to-core configuration traceability. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
       //   Review: AI-assisted reference check only. Independent human File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
       //   review is outstanding. File: e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251, 171
-      // Implements: SRS238
+      // Records the e200 behavior covered by PPCTargetParser.
+      // [Req: SRS238]
+
       {"mpc5777m",
        "microcontroller 'mpc5777m' contains multiple programmable CPU "
        "architectures; select an exact CPU implementation using -mcpu=",
@@ -1656,7 +1672,9 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
       //   Evidence: Device-to-core configuration traceability. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
       //   Review: AI-assisted reference check only. Independent human File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
       //   review is outstanding. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
-      // Implements: SRS238
+      // Records the e200 behavior covered by PPCTargetParser.
+      // [Req: SRS238]
+
       {"e200z720n3",
        "CPU 'e200z720n3' is the preproduction MPC5777M revision 1.0 "
        "application core (AN4802 Table 2) and is out of scope",
@@ -1720,7 +1738,9 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
       //   Evidence: Device-to-core configuration traceability. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
       //   Review: AI-assisted reference check only. Independent human File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
       //   review is outstanding. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2; e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf PDF p. 251
-      // Implements: SRS238
+      // Records the e200 behavior covered by PPCTargetParser.
+      // [Req: SRS238]
+
       {"e200z709",
        "CPU 'e200z709' is the MPC5777M revision 2.0 lockstep checker and is "
        "not an independently programmable compiler target",
@@ -1778,7 +1798,9 @@ const E200AmbiguousCPU *ambiguousE200CPU(StringRef CPU) {
       //   Evidence: Device-to-core configuration traceability. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
       //   Review: AI-assisted reference check only. Independent human File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
       //   review is outstanding. File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
-      // Implements: SRS238 File: e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf PDF p. 2, 4
+      // Records the e200 behavior covered by PPCTargetParser.
+      // [Req: SRS238]
+
       {"e200z719",
        "CPU 'e200z719' is the preproduction MPC5777M revision 1.0 lockstep "
        "checker and is out of scope",
@@ -1801,6 +1823,7 @@ void fillValidTuneCPUList(SmallVectorImpl<StringRef> &Values) {
 }
 
 bool isValidCPU(StringRef CPU) {
+  // Adds the e200 behavior in isValidCPU.
   const CPUInfo *Info = getCPUInfoByName(exactE200z760Spelling(CPU));
   if (!Info)
     return false;
@@ -1818,8 +1841,12 @@ StringRef getNormalizedPPCTargetCPU(const Triple &T, StringRef CPUName) {
     // normalizeCPUName is the high-level rewriter (power7, mpc5744p). The
     // e200z760 cover spelling is an exact full-string match after that, not
     // a case in that rewriter.
-    // Implements: SRS213
-    // Implements: IRS057
+    // [Req: SRS213]
+    // [Req: IRS057]
+
+    // Adds the e200 behavior in getNormalizedPPCTargetCPU.
+    // [Req: SRS213]
+    // [Req: IRS057]
     StringRef CPU = exactE200z760Spelling(normalizeCPUName(CPUName));
     if (CPU != "generic" && CPU != "native")
       return CPU;
@@ -1844,8 +1871,12 @@ StringRef getNormalizedPPCTuneCPU(const Triple &T, StringRef CPUName) {
 std::optional<StringMap<bool>> getPPCDefaultTargetFeatures(const Triple &T,
                                                            StringRef CPU) {
   // The feature table names the one e200z760 model, not the cover spelling.
-  // Implements: SRS213
-  // Implements: IRS057
+  // [Req: SRS213]
+  // [Req: IRS057]
+
+  // Adds the e200 behavior in getPPCDefaultTargetFeatures.
+  // [Req: SRS213]
+  // [Req: IRS057]
   CPU = exactE200z760Spelling(CPU);
   std::optional<StringMap<bool>> FeaturesOpt = getCPUDefaultTargetFeatures(
       CPU, BasicFeatureStrTab, BasicPPCSubTypeKV, BasicPPCFeatureKV);
