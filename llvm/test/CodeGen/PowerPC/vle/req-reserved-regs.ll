@@ -16,4 +16,5 @@ define i32 @one_free() nounwind {
 
 ; FULL: error: inline assembly requires more registers than available
 
-; Verifies: SRS017
+; Records the e200 behavior covered by req-reserved-regs.
+; [Req: SRS017]
