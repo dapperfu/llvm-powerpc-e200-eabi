@@ -55,8 +55,10 @@ PPCSubtarget::PPCSubtarget(const Triple &TT, StringRef CPU, StringRef TuneCPU,
     // Device names rewrite to the one core they name. The cover spelling
     // selects the one e200z760 model. A family name such as e200z7 is not
     // rewritten.
-    // Implements: SRS213
-    // Implements: IRS057
+    // Records the e200 behavior covered by PPCSubtarget.
+    // [Req: SRS213]
+    // [Req: IRS057]
+
     : PPCGenSubtargetInfo(
           TT, PPC::exactE200z760Spelling(PPC::normalizeCPUName(CPU)),
           TuneCPU.empty()
@@ -69,6 +71,7 @@ PPCSubtarget::PPCSubtarget(const Triple &TT, StringRef CPU, StringRef TuneCPU,
           PPC::exactE200z760Spelling(PPC::normalizeCPUName(CPU)),
           TuneCPU.empty()
               ? TuneCPU
+              // Defines exact E 200 z 760 Spelling for the e200 target.
               : PPC::exactE200z760Spelling(PPC::normalizeCPUName(TuneCPU)),
           FS)),
       InstrInfo(*this), TLInfo(TM, *this) {
@@ -96,8 +99,13 @@ void PPCSubtarget::initializeEnvironment() {
 
 void PPCSubtarget::initSubtargetFeatures(StringRef CPU, StringRef TuneCPU,
                                          StringRef FS) {
-  // Implements: SRS213
-  // Implements: IRS057
+  // Records the e200 behavior covered by PPCSubtarget.
+  // [Req: SRS213]
+  // [Req: IRS057]
+
+  // Adds the e200 behavior in PPCSubtarget::initSubtargetFeatures.
+  // [Req: SRS213]
+  // [Req: IRS057]
   CPU = PPC::exactE200z760Spelling(PPC::normalizeCPUName(CPU));
   if (!TuneCPU.empty())
     TuneCPU = PPC::exactE200z760Spelling(PPC::normalizeCPUName(TuneCPU));
@@ -136,10 +144,14 @@ void PPCSubtarget::initSubtargetFeatures(StringRef CPU, StringRef TuneCPU,
   // If not SPE, set standard FPU. The e200z210n3 has no floating-point unit.
   // The e200z4204n3 keeps floating-point values in the GPRs (scalar embedded
   // floating point), not in classic FPRs.
-  // Implements: SRS220
-  // Implements: SRS221
+  // [Req: SRS220]
+  // [Req: SRS221]
+
   if (!HasSPE)
     HasFPU = true;
+  // Adds the e200 behavior in PPCSubtarget::initSubtargetFeatures.
+  // [Req: SRS220]
+  // [Req: SRS221]
   if (CPUName == "e200z210n3" || CPUName == "e200z4204n3" ||
       CPUName == "e200z0" || CPUName == "e200z0h")
     HasFPU = false;
@@ -151,7 +163,10 @@ void PPCSubtarget::initSubtargetFeatures(StringRef CPU, StringRef TuneCPU,
 
   // VLE instructions execute only from big-endian pages (VLE Programming
   // Environments Manual, Rev. 0, 2.5.5).
-  // Implements: IRS046
+  // [Req: IRS046]
+
+  // Adds the e200 behavior in PPCSubtarget::initSubtargetFeatures.
+  // [Req: IRS046]
   if (HasVLE && IsLittleEndian)
     report_fatal_error("VLE is only supported for big-endian targets.\n",
                        false);
