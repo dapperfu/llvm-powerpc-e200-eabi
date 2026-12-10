@@ -135,6 +135,7 @@ se_and 3, 4
 # CHECK: se_and. 3, 4 # encoding: [0x47,0x43]
 # DIS: se_and. 3, 4
 se_and. 3, 4
-# Verifies: SRS019
-# Verifies: SRS032
-# Verifies: IRS013
+# Records the e200 behavior covered by vle-16-c-r-rr.
+# [Req: SRS019]
+# [Req: SRS032]
+# [Req: IRS013]
