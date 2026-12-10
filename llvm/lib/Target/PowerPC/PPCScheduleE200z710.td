@@ -79,27 +79,37 @@
 // Reference Part Number: AN4802
 // Reference Location: Section 2.1, Table 3, page 4
 // Reference Revision: Rev 0, 10/2013
+// Defines the integer execution unit (single-issue) in this e200 schedule.
+// [Req: SRS233]
 def E200Z710_EU  : FuncUnit; // Integer execution unit (single-issue)
 // Load/store unit.
 // Reference Part Number: AN4802
 // Reference Location: Section 2.1, Table 3, page 4
 // Reference Revision: Rev 0, 10/2013
 // FIXME: Authoritative core reference required.
+// Defines the E200Z710_LSU scheduling model.
+// [Req: SRS233]
 def E200Z710_LSU : FuncUnit; // Load/store unit
 // Branch control unit.
 // Reference Part Number: AN4802
 // Reference Location: Section 2.1, Table 3, page 4
 // Reference Revision: Rev 0, 10/2013
 // FIXME: Authoritative core reference required.
+// Defines the branch unit in this e200 schedule.
+// [Req: SRS233]
 def E200Z710_BU  : FuncUnit; // Branch unit
 // Scalar EFPU2 floating-point unit. AN4802 lists scalar floating point.
 // Reference Part Number: AN4802
 // Reference Location: Section 2.1, Table 3, page 4
 // Reference Revision: Rev 0, 10/2013
+// Defines the eFPU2 scalar in this e200 schedule.
+// [Req: SRS233]
 def E200Z710_FPU : FuncUnit; // EFPU2 scalar
 
 // Operand cycles are [latency of each result, 1 for each source]: Table 15-3
 // gives one latency per class; the core forwards results.
+// Defines the PPCE200Z710Itineraries scheduling model.
+// [Req: SRS233]
 def PPCE200Z710Itineraries : ProcessorItineraries<
   [E200Z710_EU, E200Z710_LSU, E200Z710_BU, E200Z710_FPU], [], [
   // Simple integer operations use latency 1, throughput 1.
@@ -502,7 +512,10 @@ def PPCE200Z710Itineraries : ProcessorItineraries<
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Model classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
-// Implements: SRS233
+// [Req: SRS233]
+
+// Defines the PPCE200Z710Model scheduling model.
+// [Req: SRS233]
 def PPCE200Z710Model : SchedMachineModel {
   // Single issue.
   // Reference Part Number: AN4802
