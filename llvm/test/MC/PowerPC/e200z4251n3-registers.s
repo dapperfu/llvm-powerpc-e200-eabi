@@ -98,4 +98,5 @@ mtmpu0cfg 3
 # ERR: :[[#@LINE+1]]:1: error: invalid instruction
 mtsir 3
 .endif
-# Verifies: SRS014
+# Records the e200 behavior covered by e200z4251n3-registers.
+# [Req: SRS014]
