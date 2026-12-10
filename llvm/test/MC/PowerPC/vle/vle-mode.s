@@ -80,6 +80,7 @@ tlbie 4
 # ERR: [[#@LINE+1]]:1: error: instruction is not available in VLE code
 extlwi 3, 4, 8, 0
 .endif
-# Verifies: SRS001
-# Verifies: SRS002
-# Verifies: SRS035
+# Records the e200 behavior covered by vle-mode.
+# [Req: SRS001]
+# [Req: SRS002]
+# [Req: SRS035]
