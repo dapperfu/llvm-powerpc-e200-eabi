@@ -324,6 +324,7 @@ entry:
   %s4 = add i32 %s3, %a
   ret i32 %s4
 }
-; Verifies: SRS097
-; Verifies: SRS099
-; Verifies: SRS101
+; Records the e200 behavior covered by size-reduction.
+; [Req: SRS097]
+; [Req: SRS099]
+; [Req: SRS101]
