@@ -182,5 +182,6 @@
 
 # CHECK: e_cror 17, 18, 19
 0x7e 0x32 0x9b 0x82
-# Verifies: SRS049
-# Verifies: SRS050
+# Records the e200 behavior covered by vle-32-d-sci8-m-x.
+# [Req: SRS049]
+# [Req: SRS050]
