@@ -11,4 +11,5 @@
 // RUN:   -mcpu=e200z4251n3 -ffile-prefix-map=%t/b=/src x.c -o %t/b.o
 // RUN: cmp %t/a.o %t/b.o
 
-// Verifies: SRS156
+// Records the e200 behavior covered by ppc-e200-reproducible.
+// [Req: SRS156]
