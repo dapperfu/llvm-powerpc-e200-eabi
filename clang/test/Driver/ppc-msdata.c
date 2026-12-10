@@ -17,4 +17,5 @@
 // NONE-NOT: error:
 // SYSV: error: unsupported argument 'sysv' to option '-msdata='
 // PPC64: error: unsupported option '-msdata=' for target 'powerpc64-unknown-linux-gnu'
-// Verifies: IRS005
+// Records the e200 behavior covered by ppc-msdata.
+// [Req: IRS005]
