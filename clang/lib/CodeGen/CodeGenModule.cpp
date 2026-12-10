@@ -114,7 +114,9 @@ static CGCXXABI *createCXXABI(CodeGenModule &CGM) {
 }
 
 static std::unique_ptr<TargetCodeGenInfo>
-// Implements: SRS083
+// Records the e200 behavior covered by CodeGenModule.
+// [Req: SRS083]
+
 createTargetCodeGenInfo(CodeGenModule &CGM) {
   const TargetInfo &Target = CGM.getTarget();
   const llvm::Triple &Triple = Target.getTriple();
@@ -2161,13 +2163,17 @@ void CodeGenModule::EmitOpenCLMetadata() {
   }
 }
 
-// Implements: IRS005
+// Records the e200 behavior covered by CodeGenModule.
+// [Req: IRS005]
+
 void CodeGenModule::EmitBackendOptionsMetadata(
     const CodeGenOptions &CodeGenOpts) {
   if (getTriple().isRISCV()) {
     getModule().addModuleFlag(llvm::Module::Min, "SmallDataLimit",
                               CodeGenOpts.SmallDataLimit);
   }
+  // 32-bit PowerPC EABI small data (-msdata=eabi -G N).
+  // [Req: IRS005]
   // 32-bit PowerPC EABI small data (-msdata=eabi -G N).
   if (getTriple().isPPC32() && CodeGenOpts.SmallDataLimit) {
     getModule().addModuleFlag(llvm::Module::Min, "SmallDataLimit",
