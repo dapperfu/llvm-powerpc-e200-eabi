@@ -1291,6 +1291,10 @@ constexpr EnumStringDef<unsigned, 2> ElfX86_64SectionFlagsDefs[] = {
 constexpr auto ElfX86_64SectionFlags =
     BUILD_ENUM_STRINGS(ElfX86_64SectionFlagsDefs);
 
+constexpr EnumStringDef<unsigned, 2> ElfPPCSectionFlagsDefs[] = {
+    ENUM_ENT(SHF_PPC_VLE, "v")};
+constexpr auto ElfPPCSectionFlags = BUILD_ENUM_STRINGS(ElfPPCSectionFlagsDefs);
+
 static std::vector<const EnumString<unsigned, 2> *>
 getSectionFlagsForTarget(unsigned EOSAbi, unsigned EMachine) {
   std::vector<const EnumString<unsigned, 2> *> Ret;
@@ -1325,6 +1329,10 @@ getSectionFlagsForTarget(unsigned EOSAbi, unsigned EMachine) {
     break;
   case EM_X86_64:
     for (const auto &Entry : EnumStrings(ElfX86_64SectionFlags))
+      Ret.push_back(&Entry);
+    break;
+  case EM_PPC:
+    for (const auto &Entry : EnumStrings(ElfPPCSectionFlags))
       Ret.push_back(&Entry);
     break;
   case EM_XCORE:
@@ -4681,11 +4689,19 @@ template <class ELFT> void GNUELFDumper<ELFT>::printSectionDetails() {
   }
 }
 
-static inline std::string printPhdrFlags(unsigned Flag) {
+static inline std::string printPhdrFlags(unsigned Flag, unsigned EMachine) {
   std::string Str;
   Str = (Flag & PF_R) ? "R" : " ";
   Str += (Flag & PF_W) ? "W" : " ";
   Str += (Flag & PF_X) ? "E" : " ";
+  // Purpose: Name PF_PPC_VLE on a PowerPC program header.
+  // Rationale: Bit 0x10000000 is a processor-specific flag. VLEPIM assigns it to a VLE segment, and other machines use the same bit for something else.
+  // Assumptions: The caller passes the file's e_machine.
+  // Constraints: Only EM_PPC appends the VLE letter. Other machines keep the three-letter R/W/E field.
+  // Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.2
+  // Reference: Req: SRS143, plans/20261210_213234_e200-all-llvm-tools.md
+  if (EMachine == ELF::EM_PPC && (Flag & ELF::PF_PPC_VLE))
+    Str += "v";
   return Str;
 }
 
@@ -4793,7 +4809,7 @@ template <class ELFT> void GNUELFDumper<ELFT>::printProgramHeaders() {
     Fields[3].Str = to_string(format_hex(Phdr.p_paddr, Width));
     Fields[4].Str = to_string(format_hex(Phdr.p_filesz, SizeWidth));
     Fields[5].Str = to_string(format_hex(Phdr.p_memsz, SizeWidth));
-    Fields[6].Str = printPhdrFlags(Phdr.p_flags);
+    Fields[6].Str = printPhdrFlags(Phdr.p_flags, Header.e_machine);
     Fields[7].Str = to_string(format_hex(Phdr.p_align, 1));
     for (const Field &F : Fields)
       printField(F);
@@ -6362,6 +6378,20 @@ StringRef getNoteTypeName(const typename ELFT::Note &Note, unsigned ELFType) {
   return FindNote(GenericNoteTypes);
 }
 
+// Purpose: Read the APU identifier word stored in .PPC.EMB.apuinfo.
+// Rationale: VLEPIM section 2.2.1 puts the APU id in the high half of the descriptor and the revision in the low half. Identifier 0x0104 is VLE.
+// Assumptions: The descriptor is one word in the object's endianness, and note type 2 is the APU information note.
+// Constraints: A descriptor shorter than four bytes is not decoded. An identifier other than 0x0104 is printed as a number.
+// Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.1 and Table 2-1
+// Reference: Req: SRS143, plans/20261210_213234_e200-all-llvm-tools.md
+template <typename ELFT>
+static bool readAPUInfoWord(ArrayRef<uint8_t> Desc, uint32_t &Word) {
+  if (Desc.size() < sizeof(uint32_t))
+    return false;
+  Word = support::endian::read32<ELFT::Endianness>(Desc.data());
+  return true;
+}
+
 template <class ELFT>
 static void processNotesHelper(
     const ELFDumper<ELFT> &Dumper,
@@ -6465,6 +6495,8 @@ template <class ELFT> void GNUELFDumper<ELFT>::printNotes() {
 
     StringRef NoteType =
         getNoteTypeName<ELFT>(Note, this->Obj.getHeader().e_type);
+    if (NoteType.empty() && Name == "APUinfo" && Type == 2)
+      NoteType = "APU information";
     if (!NoteType.empty())
       OS << NoteType << '\n';
     else
@@ -6513,6 +6545,17 @@ template <class ELFT> void GNUELFDumper<ELFT>::printNotes() {
     } else if (Name == "Android") {
       if (printAndroidNote(OS, Type, Descriptor))
         return Error::success();
+    } else if (Name == "APUinfo") {
+      uint32_t Word = 0;
+      if (readAPUInfoWord<ELFT>(Descriptor, Word)) {
+        unsigned Id = Word >> 16;
+        unsigned Rev = Word & 0xffff;
+        if (Id == 0x0104)
+          OS << "    VLE revision " << Rev << '\n';
+        else
+          OS << "    APU " << format_hex(Id, 4) << " revision " << Rev << '\n';
+        return Error::success();
+      }
     }
     if (!Descriptor.empty()) {
       OS << "   description data:";
@@ -8062,7 +8105,12 @@ template <class ELFT> void LLVMELFDumper<ELFT>::printProgramHeaders() {
     W.printHex("PhysicalAddress", Phdr.p_paddr);
     W.printNumber("FileSize", Phdr.p_filesz);
     W.printNumber("MemSize", Phdr.p_memsz);
-    W.printFlags("Flags", Phdr.p_flags, EnumStrings(ElfSegmentFlags));
+    SmallVector<FlagEntry, 1> PPCFlags;
+    if (this->Obj.getHeader().e_machine == ELF::EM_PPC &&
+        (Phdr.p_flags & ELF::PF_PPC_VLE))
+      PPCFlags.emplace_back("PF_PPC_VLE", ELF::PF_PPC_VLE);
+    W.printFlags("Flags", Phdr.p_flags, EnumStrings(ElfSegmentFlags), 0u, 0u,
+                 0u, PPCFlags);
     W.printNumber("Alignment", Phdr.p_align);
   }
 }
@@ -8747,6 +8795,8 @@ template <class ELFT> void LLVMELFDumper<ELFT>::printNotes() {
 
     StringRef NoteType =
         getNoteTypeName<ELFT>(Note, this->Obj.getHeader().e_type);
+    if (NoteType.empty() && Name == "APUinfo" && Type == 2)
+      NoteType = "APU information";
     if (!NoteType.empty())
       W.printString("Type", NoteType);
     else
@@ -8795,6 +8845,17 @@ template <class ELFT> void LLVMELFDumper<ELFT>::printNotes() {
     } else if (Name == "Android") {
       if (printAndroidNoteLLVMStyle(Type, Descriptor, W))
         return Error::success();
+    } else if (Name == "APUinfo") {
+      uint32_t Word = 0;
+      if (readAPUInfoWord<ELFT>(Descriptor, Word)) {
+        unsigned Id = Word >> 16;
+        unsigned Rev = Word & 0xffff;
+        W.printHex("APU", Id);
+        W.printNumber("Revision", Rev);
+        if (Id == 0x0104)
+          W.printString("Name", "VLE");
+        return Error::success();
+      }
     }
     if (!Descriptor.empty()) {
       W.printBinaryBlock("Description data", Descriptor);
