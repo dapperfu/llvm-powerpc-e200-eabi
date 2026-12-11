@@ -1,0 +1,21 @@
+document	role	disposition
+Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf	encodings	Opcode rows are vle_opcodes.tsv. e_ and se_ encodings are PPCInstrVLEGen.td. Skips are vle_encoding_skip.tsv.
+Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf	relocation and APU	Rev. 1 defines the VLE relocation numbers and the APU note. No instruction opcode table. The relocation enum follows Table 2-4.
+Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf	relocation and APU	July 2007 programming-interface manual. Same role as VLEPIM. No separate opcode table was added.
+New VLE Instructions for Improving Interrupt Handler Efficiency [EB696].pdf	encodings	Table 2 adds ten D8(RA) instructions. They are E_LDMVGPRW through E_STMVDSRRW in PPCInstrVLE.td.
+Creating VLE Applications for the MPC5500 Family [EB687].pdf	application note	No opcode table. Not an instruction encoding source.
+Additional SPE Instructions for Devices that Support VLE [EB689].pdf	SPE encodings	The eight named SPE mnemonics are already in PPCInstrSPE.td. No second encoding was added.
+Signal Processing Engine Programming Environments Manual [SPEPEM].pdf	SPE encodings	Already implemented in PPCInstrSPE.td.
+Signal Processing Engine APU Programming Interface Manual [PM0045].pdf	SPE interface	Programming interface for the SPE APU. Encodings stay in PPCInstrSPE.td.
+Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf	SPE2 encodings	Already implemented in the SPE2 definitions. No new row was paired from this pass.
+LSPAPURM.pdf	LSP encodings	Already implemented in PPCInstrLSP.td.
+Book E Enhanced PowerPC Architecture Version 1.0.pdf	Book E encodings	Shared Book E rows stay in the classic decoder. The VLEPEM skip log counts them.
+EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf	Book E reference	Reference manual. Not a second opcode list.
+Programmer's Reference Manual for Book E Processors [RM0004].pdf	Book E reference	Same manual role as the other RM0004 copy. Not a second opcode list.
+rm0004-programmers-reference-manual-for-book-e-processors-stmicroelectronics.pdf	Book E reference	Duplicate of the RM0004 manual. Not extracted again.
+Power ISA Version 2.07 B.pdf	Book VLE architecture	Book VLE is the architecture statement of the same variable-length set. Length selection follows section 2.2 of VLEPEM. No additional opcode row was paired.
+PowerPC User Instruction Set Architecture Book I Version 2.01.pdf	classic	Classic user instructions stay in the existing PowerPC tables.
+PowerPC Virtual Environment Architecture Book II Version 2.01.pdf	classic	No e200 instruction encoding was added.
+PowerPC Operating Environment Architecture Book III Version 2.01.pdf	classic	No e200 instruction encoding was added.
+PowerPC Microprocessor Family Programming Environments Manual for 64 and 32-Bit Microprocessors Version 2.0.pdf	classic	No e200 instruction encoding was added.
+AN4802.pdf	core differences	Qorivva MPC57xx e200zx core differences. No instruction opcode table.
