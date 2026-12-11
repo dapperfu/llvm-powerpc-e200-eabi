@@ -282,7 +282,7 @@ llvm/test/CodeGen/PowerPC/inline-asm-physical-fpr-spe.ll	build-dependency	SRS170
 llvm/test/CodeGen/PowerPC/legalize-invert-br_cc.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/lsp-isel.ll	required	SRS240,STD117	LLVM test that each LSP intrinsic selects one LSP instruction.	
 llvm/test/CodeGen/PowerPC/milicode32.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
-llvm/test/CodeGen/PowerPC/mpc5748g-empty.ll	required	STD081	Empty module that names an MPC5748G core and emits no instruction.	
+llvm/test/CodeGen/PowerPC/Inputs/mpc5748g-empty.ll	required	STD081	Empty module that names an MPC5748G core and emits no instruction.	
 llvm/test/CodeGen/PowerPC/mpc5748g.ll	required	SRS220,SRS221,STD098,STD099	Code generator emits VLE for both MPC5748G cores, scalar efsadd on e200z4204n3, and a soft-float call on e200z210n3.	
 llvm/test/CodeGen/PowerPC/nomerge.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/O0-pipeline.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
@@ -639,3 +639,4 @@ llvm/include/llvm/ObjCopy/CommonConfig.h	build-dependency	IRS041	Carries the SRe
 llvm/tools/llvm-objcopy/ObjcopyOpts.td	build-dependency	IRS041	Declares the --srec-forceS3 option of llvm-objcopy for IRS041.	
 llvm/tools/llvm-objcopy/ObjcopyOptions.cpp	build-dependency	IRS041	Reads --srec-forceS3 into the objcopy configuration for IRS041.	
 llvm/tools/llvm-objcopy/llvm-objcopy.cpp	required	SRS152	Removes the separate output file of llvm-objcopy and llvm-strip when a run reports an error.	
+llvm/lib/Target/PowerPC/PPCRegisterInfo.h	build-dependency		Keeps CRRC and CRBITRC as the minimal classes of CR registers despite the VLE operand classes.	

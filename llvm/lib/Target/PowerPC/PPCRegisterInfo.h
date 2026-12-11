@@ -95,6 +95,20 @@ public:
   void adjustStackMapLiveOutMask(uint32_t *Mask) const override;
 
   BitVector getReservedRegs(const MachineFunction &MF) const override;
+
+  // The VLE operand classes VLECRRC, VLECRBITRC and VLECR0BITRC, and the
+  // classes TableGen infers from them, are smaller than CRRC and CRBITRC, so
+  // the generated mapping would give CR0 a one-register class. Generic passes
+  // such as anti-dependency breaking rename within the minimal class, so a CR
+  // field or bit keeps CRRC or CRBITRC, as without the VLE classes.
+  const TargetRegisterClass *
+  getMinimalPhysRegClass(MCRegister Reg) const override {
+    if (PPC::CRRCRegClass.contains(Reg))
+      return &PPC::CRRCRegClass;
+    if (PPC::CRBITRCRegClass.contains(Reg))
+      return &PPC::CRBITRCRegClass;
+    return PPCGenRegisterInfo::getMinimalPhysRegClass(Reg);
+  }
   bool isAsmClobberable(const MachineFunction &MF,
                         MCRegister PhysReg) const override;
   bool isCallerPreservedPhysReg(MCRegister PhysReg,
