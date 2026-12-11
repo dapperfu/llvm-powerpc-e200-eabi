@@ -88,6 +88,7 @@ clang/test/CodeGen/PowerPC/e200-runtime-calls.c	required	IRS034	Checks that the 
 clang/test/Driver/mpc5748g-multicore-make.test	required	SRS224,STD102	Checks the single Make description of the MPC5748G application and that an empty or rejected processor name builds no executable (STD102).	
 clang/test/Driver/mpc5748g-multicore-cores.test	required	SRS225,STD103	Checks that core 0 and core 1 are built as e200z4204n3 and core 2 as e200z210n3, each from its own objects (STD103).	
 clang/test/Driver/mpc5748g-multicore-windows.test	required	SRS226,STD104	Checks the code, private SRAM and shared windows of the three MPC5748G images (STD104).	
+clang/test/Driver/mpc5748g-multicore-boot-header.test	required	IRS060,STD105	Checks that only the core 0 image holds the four MPC5748G boot header words (STD105).	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	

@@ -1,0 +1,32 @@
+REQUIRES: powerpc-registered-target
+Verifies: IRS060
+Verifies: STD105
+
+The core 0 image alone holds the MPC5748G boot header: 0x005A000B at
+0x00FA0000, the core 2 entry 0x01380000 at 0x00FA0004, the core 0 entry
+0x01000000 at 0x00FA0010 and the core 1 entry 0x011C0000 at 0x00FA0014. The
+core 1 and core 2 images have no section, and their S-records no data, at
+those addresses.
+
+RUN: rm -rf %t && mkdir -p %t
+RUN: make -s -C %S/../../../llvm/utils/mpc5748g/multicore OUT=%t \
+RUN:   CLANG=%clang LLD=ld.lld OBJCOPY=llvm-objcopy core0 core1 core2 \
+RUN:   %t/core0/core0.srec %t/core1/core1.srec %t/core2/core2.srec
+
+RUN: llvm-objdump -s %t/core0/core0.elf | FileCheck %s --check-prefix=HDR
+RUN: FileCheck %s --check-prefix=SREC < %t/core0/core0.srec
+RUN: llvm-readelf -S %t/core1/core1.elf %t/core2/core2.elf | FileCheck %s --check-prefix=NOHDR
+RUN: cat %t/core1/core1.srec %t/core2/core2.srec | FileCheck %s --check-prefix=NOSREC
+
+HDR-DAG: fa0000 005a000b
+HDR-DAG: fa0004 01380000
+HDR-DAG: fa0010 01000000
+HDR-DAG: fa0014 011c0000
+
+SREC-DAG: S30900FA0000005A000B
+SREC-DAG: S30900FA000401380000
+SREC-DAG: S30900FA001001000000
+SREC-DAG: S30900FA0014011C0000
+
+NOHDR-NOT: 00fa00
+NOSREC-NOT: 00FA00
