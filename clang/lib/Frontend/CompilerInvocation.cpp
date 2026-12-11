@@ -2734,6 +2734,8 @@ bool clang::ParseDiagnosticArgs(DiagnosticOptions &Opts, ArgList &Args,
   return Diags->getNumErrors() == NumErrorsBefore;
 }
 
+// Reads -O0, -O1, -O2, -O3, -Os and -Oz.
+// Implements: IRS006
 unsigned clang::getOptimizationLevel(const ArgList &Args, InputKind IK,
                                      DiagnosticsEngine &Diags) {
   unsigned DefaultOpt = 0;
@@ -2774,6 +2776,7 @@ unsigned clang::getOptimizationLevel(const ArgList &Args, InputKind IK,
   return DefaultOpt;
 }
 
+// Implements: IRS006
 unsigned clang::getOptimizationLevelSize(const ArgList &Args) {
   if (Arg *A = Args.getLastArg(options::OPT_O_Group)) {
     if (A->getOption().matches(options::OPT_O)) {

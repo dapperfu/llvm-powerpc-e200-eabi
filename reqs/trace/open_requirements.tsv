@@ -1,5 +1,4 @@
 uid	gaps	disposition	note
-IRS006	C1,C2	baseline	clang driver -O options
 IRS008	C1,C2	baseline	lld option parsing
 IRS009	C1,C2	baseline	tool exit status
 IRS010	C1,C2	baseline	SourceMgr/clang diagnostic format
