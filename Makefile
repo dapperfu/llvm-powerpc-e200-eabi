@@ -5,6 +5,7 @@
 #   make clean           remove the build directory
 #   make check-deb-name    check the package filename
 #   make check-prefix-bin  check the install path and tool prefix
+#   make check-pack-deb   check private shared libraries in the package
 #
 # The package installs at /opt/e200_toolchain. Executables in bin are named
 # with the powerpc-unknown-eabi- prefix. JOBS is the parallel build count
@@ -24,7 +25,7 @@ CMAKE ?= cmake
 
 .DEFAULT_GOAL := deb
 
-.PHONY: deb deb-dep clean check-deb-name check-prefix-bin
+.PHONY: deb deb-dep clean check-deb-name check-prefix-bin check-pack-deb
 
 deb:
 	cd '$(ROOT)' && ./tools/deb/deb-name.sh >/dev/null
@@ -70,3 +71,6 @@ check-deb-name:
 
 check-prefix-bin:
 	'$(ROOT)/tools/deb/test-prefix-bin.sh'
+
+check-pack-deb:
+	'$(ROOT)/tools/deb/test-pack-deb.sh'

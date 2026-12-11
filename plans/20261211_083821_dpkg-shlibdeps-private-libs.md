@@ -38,6 +38,6 @@ After that package exists, check off the two open items in [plans/20261211_06054
 
 - [x] Create `$stage/DEBIAN` before `dpkg-shlibdeps` in `tools/deb/pack-deb.sh`, with a traceability comment.
 - [x] Add `tools/deb/test-pack-deb.sh` for a private SONAME and commit it with the pack-deb.sh fix.
-- [ ] Add a `check-pack-deb` target in the Makefile.
+- [x] Add a `check-pack-deb` target in the Makefile.
 - [ ] Re-run `pack-deb.sh` on the existing stage and confirm `dpkg-deb -I`.
 - [ ] Check off the two open items in `plans/20261211_060545_make-deb-package.md`.
