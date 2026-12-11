@@ -2,7 +2,7 @@
 # Purpose: Link the freestanding program for every working variant and the EWL program for every VLE hard-float variant.
 # Rationale: The package is acceptable only when those links use the clang and libraries in the installation and no other toolchain.
 # Assumptions: The argument is the toolchain prefix. Its bin/powerpc-unknown-eabi-clang is the driver that selects the variant directories.
-# Constraints: Freestanding links pass --no-default-config. The EWL link uses the default config and adds only -lhosted.
+# Constraints: Freestanding links pass --no-default-config and the archive from -print-libgcc-file-name. The EWL link uses the default config and adds only -lhosted.
 # Reference: [Req: SRS283], plans/20261211_111737_working-target-runtimes.md
 # Reference: [Req: STD200], plans/20261211_111737_working-target-runtimes.md
 
@@ -43,8 +43,13 @@ awk "/^VARIANTS='/,/^'/" "$RUNTIMES" | while read -r cpu enc float; do
         flags+=(-msoft-float)
     fi
     echo "freestanding $cpu $enc $float"
+    # -nostdlib drops compiler-rt, so the archive the driver names is passed on the link.
+    #
+    # [Req: SRS283]
+    # [Reference: plans/20261211_111737_working-target-runtimes.md]
+    rt=$("$CLANG" "${flags[@]}" -rtlib=compiler-rt -print-libgcc-file-name)
     "$CLANG" "${flags[@]}" --no-default-config -ffreestanding -nostdlib \
-        -rtlib=compiler-rt "$ROOT/tools/e200/smoke/freestanding.c" \
+        "$ROOT/tools/e200/smoke/freestanding.c" "$rt" \
         -o "$out/freestanding.elf"
     if [ "$enc" = vle ] && [ "$float" = hard ]; then
         echo "ewl $cpu $enc $float"
