@@ -35,4 +35,4 @@ The plan file is committed alone. `README.md` is committed alone afterward. The 
 ## TODOs
 
 - [x] Replace README.md with the mirrored project README, updated so this branch is the challenge and in-tree links match this tree.
-- [ ] Commit README.md alone with the commit template and Requirements: N/A.
+- [x] Commit README.md alone with the commit template and Requirements: N/A.
