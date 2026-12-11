@@ -117,7 +117,7 @@ echo "$VARIANTS" | while read -r name cpu vle float; do
   # does not have, so the soft-float variants get no EWL until IRS029 settles
   # the format. The C++ libraries are left out, as EWL has no sources for the
   # C++ ABI library they need.
-  # [Req: SRS229]
+  # Implements: SRS229
 
   if [ "$vle" = yes ] && [ "$float" = hard ]; then
     run "$dir-ewl.cmake.log" cmake -G Ninja -S "$EWL" -B "$dir-ewl" \

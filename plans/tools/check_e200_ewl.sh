@@ -59,7 +59,8 @@ line() {
 
 # The archives of the variant are all there, and every code section in them
 # is VLE code, which llvm-readelf marks with V. Empty sections hold no code.
-# [Req: SRS229]
+# Verifies: SRS229
+# Verifies: STD108
 
 # Defines check archives for the e200 target.
 check_archives() {
