@@ -1,7 +1,7 @@
 # Purpose: Write a manifest that lists every file with a SHA-256 checksum.
 # Rationale: The package requirement asks for a checksum of each installed file.
 # Assumptions: The directory tree is the package contents. Symbolic links are recorded as links, not followed.
-# Constraints: The manifest file itself is omitted when it is inside the tree.
+# Constraints: The manifest file itself is omitted when it is inside the tree. Section lines are written only for ELF32 images.
 # Reference: [Req: SRS179], plans/2026-12-10_open-code-requirements.md
 """Write a SHA-256 manifest for a directory tree."""
 
@@ -40,8 +40,8 @@ def write_manifest(root, destination):
         rel = os.path.relpath(path, root)
         lines.append("%s  %s\n" % (checksum(path), rel))
         with open(path, "rb") as handle:
-            magic = handle.read(4)
-        if magic == b"\x7fELF":
+            header = handle.read(5)
+        if len(header) >= 5 and header[:4] == b"\x7fELF" and header[4] == 1:
             for section in ElfImage(path).sections:
                 if section["name"]:
                     lines.append(

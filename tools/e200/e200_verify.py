@@ -1,7 +1,7 @@
 # Purpose: Report each file and ELF section whose SHA-256 differs from the manifest.
 # Rationale: An image check has to name the section that changed, not only the file.
 # Assumptions: Manifest lines are "<sha256>  <relative path>". ELF files yield one line per section.
-# Constraints: A non-ELF file is checked as a whole file only.
+# Constraints: A non-ELF file is checked as a whole file only. ELF64 is checked as a whole file only.
 # Reference: [Req: SRS200], plans/2026-12-10_open-code-requirements.md
 """Verify files and ELF sections against a SHA-256 manifest."""
 
@@ -35,7 +35,9 @@ def check(root, manifest_path):
         actual = checksum(path)
         if actual != digest:
             mismatches.append("%s file %s != %s" % (rel, actual, digest))
-        if open(path, "rb").read(4) == b"\x7fELF":
+        with open(path, "rb") as handle:
+            header = handle.read(5)
+        if len(header) >= 5 and header[:4] == b"\x7fELF" and header[4] == 1:
             image = ElfImage(path)
             for section in image.sections:
                 if not section["name"]:
