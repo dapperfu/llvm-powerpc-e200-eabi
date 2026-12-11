@@ -129,7 +129,13 @@ build_variant() {
         -DCOMPILER_RT_INCLUDE_TESTS=OFF \
         -DLLVM_CMAKE_DIR="$BUILD/lib/cmake/llvm"
     run_log "$dir.build.log" ninja -C "$dir"
-    cp "$dir/lib/generic/libclang_rt.builtins-powerpc.a" "$out/libclang_rt.builtins.a"
+    local archive
+    archive=$(find "$dir" -name 'libclang_rt.builtins*.a' -print -quit)
+    if [ -z "$archive" ]; then
+        echo "$0: $id produced no builtins archive" >&2
+        return 1
+    fi
+    cp "$archive" "$out/libclang_rt.builtins.a"
 
     if [ "$enc" = vle ] && [ "$float" = hard ]; then
         local ewl=$WORK/ewl/$cpu
@@ -148,7 +154,15 @@ build_variant() {
 slots=0
 while read -r cpu enc float; do
     [ -n "${cpu:-}" ] || continue
-    build_variant "$cpu" "$enc" "$float" || printf '%s %s %s\n' "$cpu" "$enc" "$float" >"$WORK/failed.d/${cpu}_${enc}_${float}" &
+    (
+        set +e
+        build_variant "$cpu" "$enc" "$float"
+        status=$?
+        if [ "$status" -ne 0 ]; then
+            printf '%s %s %s\n' "$cpu" "$enc" "$float" >"$WORK/failed.d/${cpu}_${enc}_${float}"
+        fi
+        exit "$status"
+    ) &
     slots=$((slots + 1))
     if [ "$slots" -ge "$JOBS" ]; then
         wait -n || true
