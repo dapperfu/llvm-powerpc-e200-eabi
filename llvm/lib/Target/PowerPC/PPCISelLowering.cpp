@@ -135,7 +135,11 @@ static bool isSPEVectorType(EVT VT) {
 // [Req: SRS079]
 // Expands i64 multiply and shifts inline and makes i64 divide and remainder
 // calls to the runtime library.
+// Also selects which bit manipulation, overflow and saturating intrinsics are
+// legal or expanded inline, and makes trap, stack save and restore and
+// variable-sized allocation legal or custom-lowered.
 // Implements: SRS058
+// Implements: SRS068
 PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
                                      const PPCSubtarget &STI)
     : TargetLowering(TM, STI), Subtarget(STI) {
@@ -8388,6 +8392,8 @@ PPCTargetLowering::LowerGET_DYNAMIC_AREA_OFFSET(SDValue Op,
   return DAG.getNode(PPCISD::DYNAREAOFFSET, dl, VTs, Ops);
 }
 
+// Restores the stack pointer and keeps the back chain word.
+// Implements: SRS068
 SDValue PPCTargetLowering::LowerSTACKRESTORE(SDValue Op,
                                              SelectionDAG &DAG) const {
   // When we pop the dynamic allocation we need to restore the SP link.
@@ -8461,6 +8467,8 @@ PPCTargetLowering::getFramePointerFrameIndex(SelectionDAG & DAG) const {
   return DAG.getFrameIndex(FPSI, PtrVT);
 }
 
+// Allocates a variable-sized stack area that keeps the back chain word.
+// Implements: SRS068
 SDValue PPCTargetLowering::LowerDYNAMIC_STACKALLOC(SDValue Op,
                                                    SelectionDAG &DAG) const {
   MachineFunction &MF = DAG.getMachineFunction();
@@ -19738,6 +19746,8 @@ bool PPCTargetLowering::isLegalAddressingMode(const DataLayout &DL,
   return true;
 }
 
+// Returns the link register value of the requested frame.
+// Implements: SRS068
 SDValue PPCTargetLowering::LowerRETURNADDR(SDValue Op,
                                            SelectionDAG &DAG) const {
   MachineFunction &MF = DAG.getMachineFunction();
@@ -19774,6 +19784,8 @@ SDValue PPCTargetLowering::LowerRETURNADDR(SDValue Op,
                      MachinePointerInfo());
 }
 
+// Returns the address of the requested frame.
+// Implements: SRS068
 SDValue PPCTargetLowering::LowerFRAMEADDR(SDValue Op,
                                           SelectionDAG &DAG) const {
   SDLoc dl(Op);
