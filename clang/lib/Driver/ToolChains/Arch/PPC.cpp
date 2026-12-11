@@ -47,6 +47,25 @@ void ppc::getPPCTargetFeatures(const Driver &D, const llvm::Triple &Triple,
    * Reference: [Req: IRS061], plans/2026-12-10_open-code-requirements.md
    * Reference: [Req: IRS062], plans/2026-12-10_open-code-requirements.md
    * Reference: [Req: IRS063], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS064], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS065], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS066], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS067], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS068], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS069], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS070], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS071], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS072], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS073], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS074], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS075], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS076], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS077], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS078], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS079], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS080], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS081], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS082], plans/2026-12-10_open-code-requirements.md
    * Reference: [Req: SRS072], plans/2026-12-10_open-code-requirements.md
    * Reference: [Req: SRS159], plans/2026-12-10_open-code-requirements.md
    * Reference: [Req: SRS260], plans/2026-12-10_open-code-requirements.md
