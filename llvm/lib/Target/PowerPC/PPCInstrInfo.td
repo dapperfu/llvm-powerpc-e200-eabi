@@ -4802,6 +4802,13 @@ def : InstAlias<"sc", (SC 0)>;
 def : InstAlias<"sync", (SYNC 0)>, Requires<[HasSYNC]>;
 def : InstAlias<"hwsync", (SYNC 0), 0>, Requires<[HasSYNC]>;
 def : InstAlias<"msync", (SYNC 0), 0>, Requires<[HasSYNC]>;
+// Purpose: Accept msync on a core whose only synchronization instruction is msync.
+// Rationale: The HasSYNC alias above is off when HasOnlyMSYNC is set, and the MSYNC opcode is codegen-only, so the assembler would otherwise reject the mnemonic.
+// Assumptions: HasOnlyMSYNC and HasSYNC are mutually exclusive.
+// Constraints: lwsync stays on the HasSYNC alias, so this core does not accept it.
+// Reference: e200_references/cores/E200Z0.pdf, section 3.4, printed p. 3-2, PDF p. 56
+// Reference: Req: SRS255, plans/2026-12-10_e200z0-core.md
+def : InstAlias<"msync", (MSYNC)>, Requires<[HasOnlyMSYNC]>;
 def : InstAlias<"lwsync", (SYNC 1)>, Requires<[HasSYNC]>;
 def : InstAlias<"ptesync", (SYNC 2)>, Requires<[HasSYNC]>;
 
