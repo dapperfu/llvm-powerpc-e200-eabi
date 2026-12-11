@@ -2365,6 +2365,8 @@ template <class ELFT> void Writer<ELFT>::checkPPCVLE() {
 
 // The linker is expected to define SECNAME_start and SECNAME_end
 // symbols for a few sections. This function defines them.
+// Defines the symbols that bound the constructor and destructor arrays.
+// Implements: SRS131
 template <class ELFT> void Writer<ELFT>::addStartEndSymbols() {
   // If the associated output section does not exist, there is ambiguity as to
   // how we define _start and _end symbols for an init/fini section. Users

@@ -883,6 +883,8 @@ elf::getInputSections(const OutputSection &os,
 // because the compiler keeps the original initialization order in a
 // translation unit and we need to respect that.
 // For more detail, read the section of the GCC's manual about init_priority.
+// Orders constructor and destructor entries by priority.
+// Implements: SRS131
 void OutputSection::sortInitFini() {
   // Sort sections by priority.
   sort([](InputSectionBase *s) { return getPriority(s->name); });

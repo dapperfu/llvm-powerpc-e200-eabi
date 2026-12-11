@@ -103,9 +103,9 @@ lldb/tools/driver/CMakeLists.txt	tooling	SSS040	Drops -static from the lldb driv
 lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129,SRS118,SRS127	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
 lld/ELF/Config.h	required	SRS129,SRS119	Linker state for the small data areas and the merged APU information.	
 lld/ELF/Driver.cpp	required	SRS129,IRS008,SRS115	Creates the merged APU information section.	
-lld/ELF/OutputSections.cpp	required	SRS120,SRS124	Fills gaps in VLE code with a defined instruction and propagates the VLE flag.	
+lld/ELF/OutputSections.cpp	required	SRS120,SRS124,SRS131	Fills gaps in VLE code with a defined instruction and propagates the VLE flag.	
 lld/ELF/Target.h	required	SRS129,SRS119	Declares the PowerPC small data and APU information entry points.	
-lld/ELF/Writer.cpp	required	SRS119,IRS026,SRS120,SRS121,SRS223	Defines _SDA_BASE_ and _SDA2_BASE_ and keeps VLE code in VLE-flagged segments. A link of the two MPC5748G processors is a standard PowerPC ELF link.	
+lld/ELF/Writer.cpp	required	SRS119,IRS026,SRS120,SRS121,SRS223,SRS131	Defines _SDA_BASE_ and _SDA2_BASE_ and keeps VLE code in VLE-flagged segments. A link of the two MPC5748G processors is a standard PowerPC ELF link.	
 lld/ELF/InputFiles.cpp	required	SRS115	Reads relocatable objects and their sections, including those that carry the VLE flag.	
 lld/ELF/Relocations.cpp	required	SRS128	Reports undefined strong references.	
 lld/ELF/Symbols.cpp	required	SRS128	Reports duplicate strong definitions.	
@@ -132,6 +132,7 @@ lld/test/ELF/e200-gc-sections.s	required	SRS125	Checks that --gc-sections remove
 lld/test/ELF/e200-map-format.s	required	IRS042	Checks the columns and address order of the link map, including a separate load address.	
 lld/test/ELF/e200-map-request.s	required	SRS126	Checks that the map is written only on request and lists every section and global symbol.	
 lld/test/ELF/e200-branch-range.s	required	SRS127	Checks that VLE branches link at the limit of their range and are reported as errors one step beyond it.	
+lld/test/ELF/e200-init-array.s	required	SRS131	Checks the priority order of the constructor and destructor arrays and their bounding symbols.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
