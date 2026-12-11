@@ -66,7 +66,7 @@ SRS152	C1,C2	baseline	output file removal on error
 SRS153	C1,C2	baseline	crash handling
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only
 SRS157	C1,C2	code	version with revision/config; runtime version symbol
-SRS158	C1,C2	baseline	-frecord-command-line
+SRS158	C1,C2	code	Baseline clang -frecord-command-line writes the version and full command line to the non-loaded section .GCC.command.line, but ld.lld only writes its version ("Linker: LLD ...") to .comment and has no option to record the options it was run with. Needs a linker option (or a decision on a successor requirement) before a test can close it.
 SRS159	C1,C2	code	qualified-configuration driver mode
 SRS160	C1	document	analysis
 SRS161	C1,C2	too-much	determined padding over all outputs
