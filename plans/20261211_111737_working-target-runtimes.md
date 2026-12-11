@@ -4,7 +4,7 @@
 
 ## Decisions
 
-- Install into `/opt/e200_toolchain` from `make deb`.
+- Install into `/opt/e200-toolchain` from `make deb`.
 - A working target is a processor the driver accepts with `-mvle` and `-mhard-float`: e200z4201n3, e200z4204n3, e200z4251n3, e200z4256n3, e200z425Bn3, e200z425n3, e200z446n3, e200z448n3, e200z710n3, e200z7260n3, e200z759n3, e200z760.
 - One builtins archive per CPU, encoding, and float ABI. Soft and hard for every working CPU. VLE for every working CPU. Classic Book E as well when `e200ClassicProhibited` is false and classic is Required: e200z446n3, e200z448n3, e200z759n3, e200z760. e200z710n3 and e200z425Bn3 stay VLE-only because classic is Unknown.
 - EWL C99, math, runtime, semihosting, and UART are built for each VLE hard-float variant and installed in that variant's directory. Headers are shared. A config file next to clang applies them unless `--no-default-config`.
