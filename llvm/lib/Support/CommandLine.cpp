@@ -2645,6 +2645,8 @@ public:
 #endif
 
 namespace {
+// Prints the version of the LLVM tools for --version.
+// Implements: IRS012
 class VersionPrinter {
 public:
   void print(const std::vector<VersionPrinterTy> &ExtraPrinters) {

@@ -1,0 +1,19 @@
+## Verifies: IRS012
+## Each tool of the toolchain prints its version identification for
+## --version. The compiler driver is checked in clang/test/Driver/e200-version.c.
+
+# RUN: ld.lld --version | FileCheck %s
+# RUN: llc --version | FileCheck %s
+# RUN: llvm-mc --version | FileCheck %s
+# RUN: llvm-objcopy --version | FileCheck %s
+# RUN: llvm-strip --version | FileCheck %s
+# RUN: llvm-ar --version | FileCheck %s
+# RUN: llvm-nm --version | FileCheck %s
+# RUN: llvm-size --version | FileCheck %s
+# RUN: llvm-objdump --version | FileCheck %s
+# RUN: llvm-readelf --version | FileCheck %s
+# RUN: llvm-symbolizer --version | FileCheck %s
+# RUN: llvm-addr2line --version | FileCheck %s
+# RUN: llvm-dwarfdump --version | FileCheck %s
+
+# CHECK: {{LLVM version|LLD}} {{[0-9]+\.[0-9]+\.[0-9]+}}
