@@ -81,6 +81,13 @@ def FeatureAltivec   : SubtargetFeature<"altivec","HasAltivec", "true",
 def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
                                         "Enable SPE instructions",
                                         [FeatureHardFloat]>;
+// Purpose: Name variable-length encoding as a processor feature the driver can turn on.
+// Rationale: VLE is a 16-bit and 32-bit encoding, so the feature bit is separate from Book E.
+// Assumptions: Instruction selection for VLE encodings is still the generic PowerPC selector.
+// Constraints: FeatureEFPU2 implies FeatureSPE, so a core that prohibits SPE cannot set EFPU2.
+// Reference: [Req: SRS258], plans/2026-12-10_open-code-requirements.md
+def FeatureVLE : SubtargetFeature<"vle", "HasVLE", "true",
+                                  "Enable VLE variable-length encoding">;
 def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
                                         "Enable Embedded Floating-Point APU 2 instructions",
                                         [FeatureSPE]>;
