@@ -7,7 +7,6 @@ IRS009	C1,C2	baseline	tool exit status
 IRS010	C1,C2	baseline	SourceMgr/clang diagnostic format
 IRS012	C1,C2	baseline	cl::PrintVersion
 IRS014	C1,C2	baseline	PPCAsmParser register parsing
-IRS016	C1,C2	baseline	AsmParser directives
 IRS019	C1	baseline	Verified by ppc-e200-asm-output.c; C1 needs a link at the PowerPC instruction printer.
 IRS020	C1,C2	code	Baseline writes e_flags 0; PPCEABI and Power-Arch-32-bit-ABI-supp-1.0-Embedded Table 4-1 require EF_PPC_EMB (0x80000000) in object and executable files.
 IRS028	C1	baseline	clang PPC32 TargetInfo type sizes
@@ -34,10 +33,8 @@ SRS010	C1,C2	baseline	per-function target-cpu attribute
 SRS018	C1,C2	code	PPCRegisterInfo.td DwarfRegNum values follow GCC, not the IRS (Table 3-34 of the ABI supplement). See IRS037.
 SRS029	C1	document	inspection of single TableGen source
 SRS039	C1	code	link existing branch relaxation or add
-SRS041	C1,C2	baseline	generic AsmParser directives
 SRS044	C1,C2	code	Baseline llvm-mc writes e_flags 0; the IRS requires EF_PPC_EMB (0x80000000). Needs the PowerPC ELF streamer to set it.
 SRS046	C1,C2	too-much	object identity over all inputs; representative test only
-SRS047	C1,C2	baseline	MC symbol attributes
 SRS048	C1,C2	baseline	-g for assembly
 SRS053	C1,C2	too-much	round trip for every instruction; representative test only
 SRS058	C1,C2	baseline	type legalisation of i64

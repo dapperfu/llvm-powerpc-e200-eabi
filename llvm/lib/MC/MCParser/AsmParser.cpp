@@ -5570,6 +5570,10 @@ bool AsmParser::parseDirectiveEndIf(SMLoc DirectiveLoc) {
   return false;
 }
 
+// The data, alignment, macro, repetition, conditional, include, incbin, org,
+// call frame and line directives of the assembler interface.
+// [Req: IRS016]
+// [Req: SRS041]
 void AsmParser::initializeDirectiveKindMap() {
   /* Lookup will be done with the directive
    * converted to lower case, so all these

@@ -1,0 +1,152 @@
+# RUN: rm -rf %t && split-file %s %t && cd %t
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -filetype=obj \
+# RUN:   dir.s -o dir.o
+# RUN: llvm-objdump -d -j .text dir.o | FileCheck %s --check-prefix=DIS
+# RUN: llvm-objdump -s -j .data -j .mysec dir.o | FileCheck %s --check-prefix=DATA
+# RUN: llvm-readobj -S --symbols dir.o | FileCheck %s --check-prefix=SYM
+# RUN: llvm-dwarfdump --debug-line dir.o | FileCheck %s --check-prefix=LINE
+#
+# A source that uses each directive of the assembler interface assembles to
+# the expected object: section, data, alignment, macro, repetition,
+# conditional, include, incbin, org, symbol, call frame and line directives.
+# The symbol table records the type, size, binding and visibility given,
+# and a function symbol's value is the address of its first instruction.
+#
+# Verifies: IRS016
+# Verifies: SRS041
+# Verifies: SRS047
+
+# .include supplies INC_VAL = 0x11; fn starts at offset 0.
+# DIS:      00000000 <fn>:
+# DIS-NEXT:   0: 48 13 se_li 3, 1
+# DIS-NEXT:   2: 49 13 se_li 3, 17
+# DIS-NEXT:   4: 00 04 se_blr
+
+# .byte .short .balign .long .quad .ascii .asciz .string .space .fill
+# .align .p2align .equ .macro/.endm .rept/.endr .if/.else/.endif .incbin
+# .org
+# DATA:      Contents of section .data:
+# DATA-NEXT:  0000 01020300 04050607 08090a0b 0c0d0e0f
+# DATA-NEXT:  0010 61626300 6400eeee dddd0000 7f555566
+# DATA-NEXT:  0020 66667741 424344cc cccccccc cccccccc
+# DATA-NEXT:  0030 cccccccc cccccccc cccccccc cccccccc
+# DATA-NEXT:  0040 99
+# DATA:      Contents of section .mysec:
+# DATA-NEXT:  0000 00000001
+
+# SYM:      Name: .bss
+# SYM-NEXT: Type: SHT_NOBITS
+# SYM:      Name: .mysec
+# SYM-NEXT: Type: SHT_PROGBITS
+# SYM-NEXT: Flags [
+# SYM-NEXT:   SHF_ALLOC
+# SYM-NEXT:   SHF_WRITE
+# SYM:      Name: .eh_frame
+# SYM:      Name: .debug_line
+
+# SYM:      Name: loc
+# SYM-NEXT: Value: 0x41
+# SYM-NEXT: Size: 0
+# SYM-NEXT: Binding: Local
+# SYM:      Name: lcm
+# SYM-NEXT: Value:
+# SYM-NEXT: Size: 4
+# SYM-NEXT: Binding: Local
+# SYM-NEXT: Type: Object
+# SYM-NEXT: Other: 0
+# SYM-NEXT: Section: .bss
+# SYM:      Name: fn
+# SYM-NEXT: Value: 0x0
+# SYM-NEXT: Size: 6
+# SYM-NEXT: Binding: Global
+# SYM-NEXT: Type: Function
+# SYM-NEXT: Other: 0
+# SYM-NEXT: Section: .text
+# SYM:      Name: w
+# SYM-NEXT: Value: 0x0
+# SYM-NEXT: Size: 0
+# SYM-NEXT: Binding: Weak
+# SYM:      Name: hid
+# SYM-NEXT: Value: 0x41
+# SYM-NEXT: Size: 0
+# SYM-NEXT: Binding: Global
+# SYM-NEXT: Type: None
+# SYM-NEXT: Other [
+# SYM-NEXT:   STV_HIDDEN
+# SYM:      Name: cm
+# SYM-NEXT: Value: 0x4
+# SYM-NEXT: Size: 8
+# SYM-NEXT: Binding: Global
+# SYM-NEXT: Type: Object
+# SYM-NEXT: Other: 0
+# SYM-NEXT: Section: Common
+
+# .file and .loc: the instructions map to line 10 of dir.c.
+# LINE:      name: "dir.c"
+# LINE:      0x0000000000000000 10 0 1 0 0 0 is_stmt
+# LINE:      0x0000000000000006 10 0 1 0 0 0 is_stmt end_sequence
+
+#--- inc.s
+  .set INC_VAL, 0x11
+
+#--- blob.bin
+ABCD
+#--- dir.s
+  .file "dir.s"
+  .file 1 "dir.c"
+  .include "inc.s"
+  .text
+  .globl fn
+  .type fn, @function
+fn:
+  .cfi_startproc
+  .loc 1 10
+  se_li 3, 1
+  se_li 3, INC_VAL
+  .cfi_def_cfa_offset 0
+  se_blr
+  .cfi_endproc
+  .size fn, .-fn
+  .data
+  .weak w
+w:
+  .byte 1
+  .short 0x0203
+  .balign 4
+  .long 0x04050607
+  .quad 0x08090a0b0c0d0e0f
+  .ascii "ab"
+  .asciz "c"
+  .string "d"
+  .space 2, 0xee
+  .fill 2, 1, 0xdd
+  .align 2
+  .p2align 2
+  .equ EQ, 0x7f
+  .byte EQ
+  .macro twice v
+  .byte \v, \v
+  .endm
+  twice 0x55
+  .rept 3
+  .byte 0x66
+  .endr
+  .if EQ == 0x7f
+  .byte 0x77
+  .else
+  .byte 0x00
+  .endif
+  .incbin "blob.bin", 0, 4
+  .org 64, 0xcc
+  .byte 0x99
+  .local loc
+  .hidden hid
+  .globl hid
+hid:
+loc:
+  .comm cm, 8, 4
+  .lcomm lcm, 4
+  .bss
+  .space 4
+  .section .mysec, "aw", @progbits
+  .long 1
