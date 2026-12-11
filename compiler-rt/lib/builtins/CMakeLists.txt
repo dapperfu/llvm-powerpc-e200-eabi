@@ -980,7 +980,8 @@ set(mips64el_SOURCES ${GENERIC_TF_SOURCES}
 
 set(nvptx64_SOURCES ${GENERIC_SOURCES})
 
-set(powerpc_SOURCES ${GENERIC_SOURCES})
+set(powerpc_SOURCES ${GENERIC_SOURCES}
+  ppc/e200_version.c)
 
 set(powerpcspe_SOURCES ${GENERIC_SOURCES})
 
