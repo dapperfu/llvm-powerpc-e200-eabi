@@ -1535,6 +1535,7 @@ static bool isAIXLayout(const ASTContext &Context) {
   return Context.getTargetInfo().getTriple().getOS() == llvm::Triple::AIX;
 }
 
+// Implements: IRS030
 void ItaniumRecordLayoutBuilder::LayoutBitField(const FieldDecl *D) {
   bool FieldPacked = Packed || D->hasAttr<PackedAttr>();
   uint64_t FieldSize = D->getBitWidthValue();
@@ -1853,6 +1854,7 @@ void ItaniumRecordLayoutBuilder::LayoutBitField(const FieldDecl *D) {
                   Context.toCharUnitsFromBits(UnpackedFieldAlign));
 }
 
+// Implements: IRS030
 void ItaniumRecordLayoutBuilder::LayoutField(const FieldDecl *D,
                                              bool InsertExtraPadding) {
   auto *FieldClass = D->getType()->getAsCXXRecordDecl();
@@ -2138,6 +2140,7 @@ void ItaniumRecordLayoutBuilder::LayoutField(const FieldDecl *D,
     Diag(D->getLocation(), diag::warn_unpacked_field) << D;
 }
 
+// Implements: IRS030
 void ItaniumRecordLayoutBuilder::FinishLayout(const NamedDecl *D) {
   // In C++, records cannot be of size 0.
   if (Context.getLangOpts().CPlusPlus && getSizeInBits() == 0) {
