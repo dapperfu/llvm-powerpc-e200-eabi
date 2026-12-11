@@ -3,14 +3,17 @@
 #   make deb             configure, build, and pack the toolchain
 #   make deb-dep         install Debian build dependencies
 #   make clean           remove the build directory
-#   make check-deb-name  check the package filename
+#   make check-deb-name    check the package filename
+#   make check-prefix-bin  check the install path and tool prefix
 #
-# PREFIX is the absolute path recorded in the package. LINK_JOBS limits
-# parallel links. DEB_TAG selects one tag when several tags point at HEAD.
+# The package installs at /opt/e200_toolchain. Executables in bin are named
+# with the powerpc-unknown-eabi- prefix. LINK_JOBS limits parallel links.
+# DEB_TAG selects one tag when several tags point at HEAD.
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
-PREFIX ?= /opt/nxp/powerpc-vle-llvm
+override PREFIX := /opt/e200_toolchain
+override TOOL_PREFIX := powerpc-unknown-eabi-
 BUILD_DIR ?= $(ROOT)/build/llvm
 STAGE ?= $(ROOT)/build/deb/stage
 DEB_DIR ?= $(ROOT)/build/deb
@@ -19,7 +22,7 @@ CMAKE ?= cmake
 
 .DEFAULT_GOAL := deb
 
-.PHONY: deb deb-dep clean check-deb-name
+.PHONY: deb deb-dep clean check-deb-name check-prefix-bin
 
 deb:
 	cd '$(ROOT)' && ./tools/deb/deb-name.sh >/dev/null
@@ -32,6 +35,12 @@ deb:
 	'$(CMAKE)' --build '$(BUILD_DIR)'
 	rm -rf '$(STAGE)'
 	DESTDIR='$(STAGE)' '$(CMAKE)' --install '$(BUILD_DIR)'
+	# Purpose: Rename staged executables so this bin directory does not shadow host clang, ld, or llvm tools.
+	# Rationale: Clang treats powerpc-unknown-eabi-clang as the e200 target and looks up powerpc-unknown-eabi-ld before the host linker.
+	# Assumptions: cmake --install has filled bin with the unprefixed LLVM names.
+	# Constraints: The rename runs before the manifest, so the checksum list names the files the package installs.
+	# Reference: plans/20261210_211313_deb-install-prefix.md
+	'$(ROOT)/tools/deb/prefix-bin.sh' '$(STAGE)$(PREFIX)/bin' '$(TOOL_PREFIX)'
 	install -D -m 644 '$(ROOT)/llvm/LICENSE.TXT' \
 		'$(STAGE)$(PREFIX)/licenses/llvm/LICENSE.TXT'
 	install -D -m 644 '$(ROOT)/clang/LICENSE.TXT' \
@@ -56,3 +65,6 @@ clean:
 
 check-deb-name:
 	'$(ROOT)/tools/deb/test-deb-name.sh'
+
+check-prefix-bin:
+	'$(ROOT)/tools/deb/test-prefix-bin.sh'
