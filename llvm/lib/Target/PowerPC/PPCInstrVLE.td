@@ -7552,7 +7552,8 @@ defm : VLEBranchMnemonic<"ge", 4, 0, CR0LT>;
 defm : VLEBranchMnemonic<"gt", 44, 1, CR0GT>;
 // Defines the VLE nl instruction.
 defm : VLEBranchMnemonic<"nl", 4, 0, CR0LT>;
-// Defines the VLE ne instruction.
+// Defines the VLE ne instruction. se_bne is se_bc 0, 2 (VLEPIM Table A-15).
+// Implements: SRS290
 defm : VLEBranchMnemonic<"ne", 68, 0, CR0EQ>;
 // Defines the VLE ng instruction.
 defm : VLEBranchMnemonic<"ng", 36, 0, CR0GT>;
