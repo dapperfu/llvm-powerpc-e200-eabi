@@ -47,8 +47,8 @@ public:
 
   // The ELF section and symbol directives: .section, .text, .data, .bss,
   // .type, .size, .weak, .local, .hidden.
-  // [Req: IRS016]
-  // [Req: SRS041]
+  // Implements: IRS016
+  // Implements: SRS041
   void Initialize(MCAsmParser &Parser) override {
     // Call the base implementation.
     this->MCAsmParserExtension::Initialize(Parser);
