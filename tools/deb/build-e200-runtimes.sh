@@ -112,13 +112,19 @@ build_variant() {
     run_log "$dir.cmake.log" cmake -G Ninja -S "$ROOT/compiler-rt/lib/builtins" -B "$dir" \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_C_COMPILER="$CLANG" \
+        -DCMAKE_CXX_COMPILER="$BUILD/bin/clang++" \
         -DCMAKE_ASM_COMPILER="$CLANG" \
         -DCMAKE_AR="$BUILD/bin/llvm-ar" \
         -DCMAKE_RANLIB="$BUILD/bin/llvm-ranlib" \
         -DCMAKE_NM="$BUILD/bin/llvm-nm" \
         -DCMAKE_C_COMPILER_TARGET="$TRIPLE" \
+        -DCMAKE_CXX_COMPILER_TARGET="$TRIPLE" \
         -DCMAKE_ASM_COMPILER_TARGET="$TRIPLE" \
+        -DCMAKE_C_COMPILER_WORKS=ON \
+        -DCMAKE_CXX_COMPILER_WORKS=ON \
+        -DCMAKE_ASM_COMPILER_WORKS=ON \
         -DCMAKE_C_FLAGS="$flags" \
+        -DCMAKE_CXX_FLAGS="$flags" \
         -DCMAKE_ASM_FLAGS="$flags" \
         -DCMAKE_SYSTEM_NAME=Generic \
         -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
