@@ -84,7 +84,6 @@ SRS201	C1,C2	code	sanitizer builds of host tools
 SRS202	C1,C2	code	image comparison tool
 SRS218	C1	code	e200z760 and e200z759n3 do not change the four previously named cores
 SRS219	C1,C2	code	named cores are the four previous cores plus e200z760 and e200z759n3
-SRS226	C2	test	linker scripts place the data-sheet windows; no test file carries a Verifies comment
 SRS227	C2	test	startup initialises data and starts the other cores; no test file carries a Verifies comment
 SRS228	C2	test	Makefile rebuilds one core and merges the flash file; no test file carries a Verifies comment
 SRS237	C2	test	e200z425Bn3 model is linked; no test file carries a Verifies comment

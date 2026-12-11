@@ -1,0 +1,42 @@
+REQUIRES: powerpc-registered-target
+Verifies: SRS226
+Verifies: STD104
+
+Each image places its code and private SRAM in the data-sheet window SRS226
+names, and core 0 also has the shared window at 0x4003F000:
+  core 0  text 0x01000000+0x1C0000  SRAM 0x40000000+0x3F000  shared 0x4003F000+0x1000
+  core 1  text 0x011C0000+0x1C0000  SRAM 0x40040000+0x40000
+  core 2  text 0x01380000+0x200000  SRAM 0x40080000+0x40000
+The text windows end at 0x011C0000, 0x01380000 and 0x01580000, and the SRAM
+windows at 0x4003F000, 0x40080000 and 0x400C0000, so neither set overlaps,
+and the shared window lies between the core 0 and core 1 SRAM windows. The
+linker places every allocated section in a region of the script and rejects
+an overflow (SRS123), so the section addresses below and the MEMORY lines of
+the scripts together show the windows.
+
+RUN: rm -rf %t && mkdir -p %t
+RUN: make -s -C %S/../../../llvm/utils/mpc5748g/multicore OUT=%t \
+RUN:   CLANG=%clang LLD=ld.lld OBJCOPY=llvm-objcopy core0 core1 core2
+
+RUN: FileCheck %s --check-prefix=LD0 < %S/../../../llvm/utils/mpc5748g/multicore/core0.ld
+RUN: FileCheck %s --check-prefix=LD1 < %S/../../../llvm/utils/mpc5748g/multicore/core1.ld
+RUN: FileCheck %s --check-prefix=LD2 < %S/../../../llvm/utils/mpc5748g/multicore/core2.ld
+RUN: llvm-readelf -S %t/core0/core0.elf | FileCheck %s --check-prefix=ELF0
+RUN: llvm-readelf -S %t/core1/core1.elf | FileCheck %s --check-prefix=ELF1
+RUN: llvm-readelf -S %t/core2/core2.elf | FileCheck %s --check-prefix=ELF2
+
+LD0: m_text : ORIGIN = 0x01000000, LENGTH = 0x1C0000
+LD0: m_data : ORIGIN = 0x40000000, LENGTH = 0x3F000
+LD0: m_shared : ORIGIN = 0x4003F000, LENGTH = 0x1000
+LD1: m_text : ORIGIN = 0x011C0000, LENGTH = 0x1C0000
+LD1: m_data : ORIGIN = 0x40040000, LENGTH = 0x40000
+LD2: m_text : ORIGIN = 0x01380000, LENGTH = 0x200000
+LD2: m_data : ORIGIN = 0x40080000, LENGTH = 0x40000
+
+ELF0: .startup PROGBITS 01000000
+ELF0: .sdata PROGBITS 40000000
+ELF0: .shared NOBITS 4003f000 {{[0-9a-f]+}} 001000
+ELF1: .startup PROGBITS 011c0000
+ELF1: .sdata PROGBITS 40040000
+ELF2: .startup PROGBITS 01380000
+ELF2: .sdata PROGBITS 40080000
