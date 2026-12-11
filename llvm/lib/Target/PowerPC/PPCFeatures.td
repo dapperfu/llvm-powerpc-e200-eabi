@@ -91,6 +91,14 @@ def FeatureVLE : SubtargetFeature<"vle", "HasVLE", "true",
 def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
                                         "Enable Embedded Floating-Point APU 2 instructions",
                                         [FeatureSPE]>;
+// Purpose: Name scalar embedded floating point that does not include SPE.
+// Rationale: FeatureEFPU2 implies FeatureSPE, and AN4802 Table 3 lists scalar floating point with signal processing absent or LSP.
+// Assumptions: Instruction selection for the scalar embedded operations is unchanged.
+// Constraints: This feature does not imply FeatureSPE, FeatureFPU, or FeatureHardFloat.
+// Reference: [Req: SRS272], plans/2026-12-10_an4802-scalar-fp.md
+// Reference: e200_references/instructions/AN4802.pdf, Table 3
+def FeatureScalarEFP : SubtargetFeature<"scalar-efp", "HasScalarEFP", "true",
+                                        "Scalar embedded floating point in general-purpose registers">;
 def FeatureMFOCRF    : SubtargetFeature<"mfocrf","HasMFOCRF", "true",
                                         "Enable the MFOCRF instruction">;
 def FeatureFSqrt     : SubtargetFeature<"fsqrt","HasFSQRT", "true",
