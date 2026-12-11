@@ -11,7 +11,6 @@ IRS016	C1,C2	baseline	AsmParser directives
 IRS018	C1,C2	baseline	PPCMCAsmInfo comment/separator
 IRS019	C1	baseline	Verified by ppc-e200-asm-output.c; C1 needs a link at the PowerPC instruction printer.
 IRS020	C1,C2	code	Baseline writes e_flags 0; PPCEABI and Power-Arch-32-bit-ABI-supp-1.0-Embedded Table 4-1 require EF_PPC_EMB (0x80000000) in object and executable files.
-IRS027	C1,C2	baseline	PPCRegisterInfo/CallingConv roles
 IRS028	C1	baseline	clang PPC32 TargetInfo type sizes
 IRS029	C1,C2	document	long double format plus safety manual statement
 IRS030	C1,C2	baseline	clang record layout
