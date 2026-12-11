@@ -80,6 +80,40 @@
 #undef R_PPC_REL16_LO
 #undef R_PPC_REL16_HI
 #undef R_PPC_REL16_HA
+#undef R_PPC_EMB_NADDR32
+#undef R_PPC_EMB_NADDR16
+#undef R_PPC_EMB_NADDR16_LO
+#undef R_PPC_EMB_NADDR16_HI
+#undef R_PPC_EMB_NADDR16_HA
+#undef R_PPC_EMB_SDAI16
+#undef R_PPC_EMB_SDA2I16
+#undef R_PPC_EMB_SDA2REL
+#undef R_PPC_EMB_SDA21
+#undef R_PPC_EMB_MRKREF
+#undef R_PPC_EMB_RELSEC16
+#undef R_PPC_EMB_RELST_LO
+#undef R_PPC_EMB_RELST_HI
+#undef R_PPC_EMB_RELST_HA
+#undef R_PPC_EMB_BIT_FLD
+#undef R_PPC_EMB_RELSDA
+#undef R_PPC_VLE_REL8
+#undef R_PPC_VLE_REL15
+#undef R_PPC_VLE_REL24
+#undef R_PPC_VLE_LO16A
+#undef R_PPC_VLE_LO16D
+#undef R_PPC_VLE_HI16A
+#undef R_PPC_VLE_HI16D
+#undef R_PPC_VLE_HA16A
+#undef R_PPC_VLE_HA16D
+#undef R_PPC_VLE_SDA21
+#undef R_PPC_VLE_SDA21_LO
+#undef R_PPC_VLE_SDAREL_LO16A
+#undef R_PPC_VLE_SDAREL_LO16D
+#undef R_PPC_VLE_SDAREL_HI16A
+#undef R_PPC_VLE_SDAREL_HI16D
+#undef R_PPC_VLE_SDAREL_HA16A
+#undef R_PPC_VLE_SDAREL_HA16D
+#undef R_PPC_VLE_ADDR20
 
 ELF_RELOC(R_PPC_NONE,                   0)      /* No relocation. */
 ELF_RELOC(R_PPC_ADDR32,                 1)
@@ -154,3 +188,43 @@ ELF_RELOC(R_PPC_REL16,                  249)
 ELF_RELOC(R_PPC_REL16_LO,               250)
 ELF_RELOC(R_PPC_REL16_HI,               251)
 ELF_RELOC(R_PPC_REL16_HA,               252)
+// Purpose: Number the embedded and VLE relocations from the local manuals.
+// Rationale: readobj, yaml2obj, and the PowerPC object writer share this list.
+// Assumptions: VLEPIM Table 2-4 assigns 216 through 232. IRS022 assigns ADDR20 to 233. The embedded endpoints match IRS022.
+// Constraints: Do not reuse the later GNU numbers that put SDA2REL at 225.
+// Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, Table 2-4
+// Reference: Req: IRS022, plans/20261210_213234_e200-all-llvm-tools.md
+ELF_RELOC(R_PPC_EMB_NADDR32,            101)
+ELF_RELOC(R_PPC_EMB_NADDR16,            102)
+ELF_RELOC(R_PPC_EMB_NADDR16_LO,         103)
+ELF_RELOC(R_PPC_EMB_NADDR16_HI,         104)
+ELF_RELOC(R_PPC_EMB_NADDR16_HA,         105)
+ELF_RELOC(R_PPC_EMB_SDAI16,             106)
+ELF_RELOC(R_PPC_EMB_SDA2I16,            107)
+ELF_RELOC(R_PPC_EMB_SDA2REL,            108)
+ELF_RELOC(R_PPC_EMB_SDA21,              109)
+ELF_RELOC(R_PPC_EMB_MRKREF,             110)
+ELF_RELOC(R_PPC_EMB_RELSEC16,           111)
+ELF_RELOC(R_PPC_EMB_RELST_LO,           112)
+ELF_RELOC(R_PPC_EMB_RELST_HI,           113)
+ELF_RELOC(R_PPC_EMB_RELST_HA,           114)
+ELF_RELOC(R_PPC_EMB_BIT_FLD,            115)
+ELF_RELOC(R_PPC_EMB_RELSDA,             116)
+ELF_RELOC(R_PPC_VLE_REL8,               216)
+ELF_RELOC(R_PPC_VLE_REL15,              217)
+ELF_RELOC(R_PPC_VLE_REL24,              218)
+ELF_RELOC(R_PPC_VLE_LO16A,              219)
+ELF_RELOC(R_PPC_VLE_LO16D,              220)
+ELF_RELOC(R_PPC_VLE_HI16A,              221)
+ELF_RELOC(R_PPC_VLE_HI16D,              222)
+ELF_RELOC(R_PPC_VLE_HA16A,              223)
+ELF_RELOC(R_PPC_VLE_HA16D,              224)
+ELF_RELOC(R_PPC_VLE_SDA21,              225)
+ELF_RELOC(R_PPC_VLE_SDA21_LO,           226)
+ELF_RELOC(R_PPC_VLE_SDAREL_LO16A,       227)
+ELF_RELOC(R_PPC_VLE_SDAREL_LO16D,       228)
+ELF_RELOC(R_PPC_VLE_SDAREL_HI16A,       229)
+ELF_RELOC(R_PPC_VLE_SDAREL_HI16D,       230)
+ELF_RELOC(R_PPC_VLE_SDAREL_HA16A,       231)
+ELF_RELOC(R_PPC_VLE_SDAREL_HA16D,       232)
+ELF_RELOC(R_PPC_VLE_ADDR20,             233)
