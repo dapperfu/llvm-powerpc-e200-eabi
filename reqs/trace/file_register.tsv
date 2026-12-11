@@ -639,4 +639,4 @@ llvm/include/llvm/ObjCopy/CommonConfig.h	build-dependency	IRS041	Carries the SRe
 llvm/tools/llvm-objcopy/ObjcopyOpts.td	build-dependency	IRS041	Declares the --srec-forceS3 option of llvm-objcopy for IRS041.	
 llvm/tools/llvm-objcopy/ObjcopyOptions.cpp	build-dependency	IRS041	Reads --srec-forceS3 into the objcopy configuration for IRS041.	
 llvm/tools/llvm-objcopy/llvm-objcopy.cpp	required	SRS152	Removes the separate output file of llvm-objcopy and llvm-strip when a run reports an error.	
-llvm/lib/Target/PowerPC/PPCRegisterInfo.h	build-dependency		Keeps CRRC and CRBITRC as the minimal classes of CR registers despite the VLE operand classes.	
+llvm/lib/Target/PowerPC/PPCRegisterInfo.h	build-dependency	SRS170	Keeps CRRC and CRBITRC as the minimal classes of CR registers despite the VLE operand classes.	

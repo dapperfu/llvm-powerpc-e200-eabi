@@ -101,6 +101,7 @@ public:
   // the generated mapping would give CR0 a one-register class. Generic passes
   // such as anti-dependency breaking rename within the minimal class, so a CR
   // field or bit keeps CRRC or CRBITRC, as without the VLE classes.
+  // Implements: SRS170
   const TargetRegisterClass *
   getMinimalPhysRegClass(MCRegister Reg) const override {
     if (PPC::CRRCRegClass.contains(Reg))

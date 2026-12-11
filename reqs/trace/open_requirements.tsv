@@ -39,7 +39,7 @@ SRS166	C1	document	qualification kit
 SRS167	C1,C2	too-much	file/network access audit
 SRS168	C1	document	host demonstration
 SRS169	C1	document	analysis
-SRS170	C1,C2	document	Closed by a recorded run of the baseline regression suite against c1944abf9538 (only the known attr-availability-erroneous-diags.c failure, which fails on the baseline too).
+SRS170	C2	document	Closed by a recorded run of the baseline regression suite against c1944abf9538 (only the known attr-availability-erroneous-diags.c failure, which fails on the baseline too).
 SRS173	C1	document	inspection; build log
 SRS174	C1	document	inspection
 SRS175	C1	document	inspection; register sources
