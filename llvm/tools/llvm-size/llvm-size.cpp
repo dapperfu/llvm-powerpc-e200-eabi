@@ -824,6 +824,8 @@ printUniversalSlice(const MachOUniversalBinary::ObjectForArch &Slice,
 
 /// Print the section sizes for @p File. If @p File is an archive, print the
 /// section sizes for each archive member.
+// Reports the section sizes of a file.
+// Implements: SRS146
 static void printFileSectionSizes(StringRef File, SizePrinter &Printer) {
   // Attempt to open the binary.
   Expected<OwningBinary<Binary>> BinaryOrErr = createBinary(File);

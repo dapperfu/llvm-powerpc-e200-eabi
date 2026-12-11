@@ -44,7 +44,6 @@ SRS139	C1	document	re-entrancy analysis
 SRS140	C1	document	stack use document
 SRS141	C1,C2	too-much	libunwind build for target not packaged
 SRS142	C1	document	start-up contract document
-SRS146	C1,C2	baseline	llvm-ar/nm/size/strip
 SRS147	C1,C2	baseline	llvm-symbolizer/addr2line
 SRS148	C1,C2	baseline	DWARF generation
 SRS149	C1	code	DEFECT: PPCMCAsmInfo sets MinInstAlignment 4, so the line table min_inst_length is 4 and 2-byte VLE offsets are truncated (lines at odd half-words lost, end_sequence short). Fix needs MinInstAlignment 2 for VLE; MCAsmInfo is per triple, not per CPU, so the fix changes bytes for other 32-bit PowerPC cores on the same triple (SRS171). Awaiting user decision.

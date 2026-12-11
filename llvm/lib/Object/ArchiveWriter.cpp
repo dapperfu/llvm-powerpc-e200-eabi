@@ -1460,6 +1460,8 @@ void warnToStderr(Error Err) {
   llvm::logAllUnhandledErrors(std::move(Err), llvm::errs(), "warning: ");
 }
 
+// Writes an archive and its symbol index.
+// Implements: SRS146
 Error writeArchive(StringRef ArcName, ArrayRef<NewArchiveMember> NewMembers,
                    SymtabWritingMode WriteSymtab, object::Archive::Kind Kind,
                    bool Deterministic, bool Thin,

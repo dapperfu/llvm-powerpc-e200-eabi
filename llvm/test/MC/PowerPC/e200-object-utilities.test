@@ -1,0 +1,92 @@
+# RUN: rm -rf %t && split-file %s %t && cd %t
+#
+# The utilities create and update archives of e200 objects with a symbol
+# index, list symbols, report section sizes and remove symbols and debug
+# information.
+#
+# Verifies: SRS146
+
+# RUN: llvm-mc -filetype=obj -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -g a.s -o a.o
+# RUN: llvm-mc -filetype=obj -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 b.s -o b.o
+# RUN: llvm-mc -filetype=obj -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 c.s -o c.o
+
+## Create an archive with a symbol index, then update it with a new member.
+# RUN: llvm-ar rcs lib.a a.o b.o
+# RUN: llvm-nm --print-armap lib.a | FileCheck %s --check-prefix=MAP1
+# RUN: llvm-ar rs lib.a c.o
+# RUN: llvm-ar t lib.a | FileCheck %s --check-prefix=MEMBERS
+# RUN: llvm-nm --print-armap lib.a | FileCheck %s --check-prefix=MAP2
+
+# MAP1:      Archive map
+# MAP1-NEXT: func_a in a.o
+# MAP1-NEXT: data_a in a.o
+# MAP1-NEXT: func_b in b.o
+# MAP1-EMPTY:
+
+# MEMBERS:      a.o
+# MEMBERS-NEXT: b.o
+# MEMBERS-NEXT: c.o
+
+# MAP2:      Archive map
+# MAP2-NEXT: func_a in a.o
+# MAP2-NEXT: data_a in a.o
+# MAP2-NEXT: func_b in b.o
+# MAP2-NEXT: func_c in c.o
+# MAP2-EMPTY:
+
+## List symbols.
+# RUN: llvm-nm a.o | FileCheck %s --check-prefix=NM
+# NM:      00000000 D data_a
+# NM-NEXT: 00000000 T func_a
+# NM-NEXT:          U func_b
+# NM-NEXT: 00000004 t local_a
+
+## Report section sizes.
+# RUN: llvm-size -A a.o | FileCheck %s --check-prefix=SIZE
+# SIZE:      .text 6 0
+# SIZE:      .data 8 0
+
+## Remove debug information only, then all symbols not needed.
+# RUN: llvm-strip --strip-debug a.o -o a.nodebug.o
+# RUN: llvm-readelf -S a.o | FileCheck %s --check-prefix=DEBUG
+# RUN: llvm-readelf -S a.nodebug.o | FileCheck %s --check-prefix=NODEBUG
+# RUN: llvm-nm a.nodebug.o | FileCheck %s --check-prefix=NM
+# RUN: llvm-strip --strip-unneeded a.o -o a.unneeded.o
+# RUN: llvm-nm a.unneeded.o | FileCheck %s --check-prefix=UNNEEDED
+# RUN: llvm-strip a.o -o a.stripped.o
+# RUN: llvm-readelf -S a.stripped.o | FileCheck %s --check-prefix=NODEBUG
+## Stripping leaves the code unchanged.
+# RUN: llvm-objcopy -O binary -j .text a.o text.before
+# RUN: llvm-objcopy -O binary -j .text a.stripped.o text.after
+# RUN: cmp text.before text.after
+
+# DEBUG:       .debug_line
+# NODEBUG-NOT: .debug_
+# UNNEEDED-NOT: local_a
+# UNNEEDED:     D data_a
+# UNNEEDED:     T func_a
+# UNNEEDED:     U func_b
+
+#--- a.s
+.text
+.globl func_a
+func_a:
+  e_bl func_b
+local_a:
+  se_blr
+.data
+.globl data_a
+data_a:
+  .long 1, 2
+
+#--- b.s
+.text
+.globl func_b
+func_b:
+  se_blr
+
+#--- c.s
+.text
+.globl func_c
+func_c:
+  se_blr

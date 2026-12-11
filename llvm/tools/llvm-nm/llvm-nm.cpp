@@ -1991,6 +1991,8 @@ static void dumpSymbolsNameFromMachOFilesetEntry(
   }
 }
 
+// Lists the symbols of an object.
+// Implements: SRS146
 static void dumpSymbolNamesFromObject(
     SymbolicFile &Obj, std::vector<NMSymbol> &SymbolList,
     bool PrintSymbolObject, bool PrintObjectLabel, StringRef ArchiveName = {},

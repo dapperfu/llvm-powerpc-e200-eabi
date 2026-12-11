@@ -296,6 +296,8 @@ static bool isUnneededSymbol(const Symbol &Sym) {
          Sym.Type != STT_SECTION;
 }
 
+// Removes symbols, as llvm-strip requests.
+// Implements: SRS146
 static Error updateAndRemoveSymbols(const CommonConfig &Config,
                                     const ELFConfig &ELFConfig, Object &Obj) {
   // TODO: update or remove symbols only if there is an option that affects
@@ -408,6 +410,8 @@ static Error updateAndRemoveSymbols(const CommonConfig &Config,
   return Obj.removeSymbols(RemoveSymbolsPred);
 }
 
+// Removes sections, including the debug sections, as llvm-strip requests.
+// Implements: SRS146
 static Error replaceAndRemoveSections(const CommonConfig &Config,
                                       const ELFConfig &ELFConfig, Object &Obj) {
   SectionPred RemovePred = [](const SectionBase &) { return false; };
