@@ -179,7 +179,8 @@ static std::unique_ptr<Writer> createWriter(const CommonConfig &Config,
   case FileFormat::IHex:
     return std::make_unique<IHexWriter>(Obj, Out, Config.OutputFilename);
   case FileFormat::SREC:
-    return std::make_unique<SRECWriter>(Obj, Out, Config.OutputFilename);
+    return std::make_unique<SRECWriter>(Obj, Out, Config.OutputFilename,
+                                        Config.SRecForceS3);
   default:
     return createELFWriter(Config, Obj, Out, OutputElfType);
   }

@@ -3047,6 +3047,8 @@ size_t SRECWriter::writeTerminator(uint8_t *Buf, uint8_t Type) {
 Expected<size_t>
 SRECWriter::getTotalSize(WritableMemoryBuffer &EmptyBuffer) const {
   SRECSizeCalculator SizeCalc(EmptyBuffer, 0);
+  if (ForceS3)
+    SizeCalc.setMinType(SRecord::S3);
   for (const SectionBase *Sec : Sections)
     if (Error Err = Sec->accept(SizeCalc))
       return std::move(Err);
@@ -3059,12 +3061,17 @@ SRECWriter::getTotalSize(WritableMemoryBuffer &EmptyBuffer) const {
   return Header.getSize() + SizeCalc.getBufferOffset() + Terminator.getSize();
 }
 
-// Writes S-records at the load addresses of the sections.
+// Writes S-records at the load addresses of the sections; with
+// --srec-forceS3 every data record is S3 (32-bit address) and the terminator
+// S7.
 // Implements: SRS145
+// Implements: IRS041
 Error SRECWriter::write() {
   uint32_t HeaderSize =
       writeHeader(reinterpret_cast<uint8_t *>(Buf->getBufferStart()));
   SRECSectionWriter Writer(*Buf, HeaderSize);
+  if (ForceS3)
+    Writer.setMinType(SRecord::S3);
   for (const SectionBase *S : Sections) {
     if (Error E = S->accept(Writer))
       return E;

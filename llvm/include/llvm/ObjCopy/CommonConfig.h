@@ -211,6 +211,8 @@ struct CommonConfig {
   FileFormat InputFormat = FileFormat::Unspecified;
   StringRef OutputFilename;
   FileFormat OutputFormat = FileFormat::Unspecified;
+  // With OutputFormat SREC: write S3 data records and an S7 terminator.
+  bool SRecForceS3 = false;
 
   // Only applicable when --output-format!=binary (e.g. elf64-x86-64).
   std::optional<MachineInfo> OutputArch;

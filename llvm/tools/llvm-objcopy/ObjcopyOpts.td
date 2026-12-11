@@ -301,3 +301,7 @@ defm pad_to
 defm remove_note
     : Eq<"remove-note", "Remove note(s) with <type_id> and optional <name>">,
       MetaVarName<"[name/]type_id">;
+
+def srec_forceS3 : Flag<["--"], "srec-forceS3">,
+                   HelpText<"With -O srec, write S3 data records with 32-bit "
+                            "addresses and an S7 terminator at any address">;

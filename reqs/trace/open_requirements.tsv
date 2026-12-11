@@ -2,7 +2,6 @@ uid	gaps	disposition	note
 IRS010	C1,C2	code	Baseline clang and llvm-mc write "file:line:col: error|warning|note: message". ld.lld and the binary utilities write the tool name and severity first ("ld.lld: error: bad.lds:4: malformed number: }", "llvm-objcopy: error: 'missing.o': No such file or directory"), and ld.lld gives related locations as ">>>" lines, not as "note:" diagnostics. Needs the lld and llvm-objcopy/llvm-nm error handlers to put the location first and emit notes.
 IRS014	C1,C2	code	Baseline llvm-mc accepts %r3 and 3 but rejects the bare spelling r3 ("invalid operand for instruction") on every powerpc ELF CPU; cr0-cr7 and SPR numbers are accepted. Needs PPCAsmParser to accept bare GPR names.
 IRS029	C1,C2	document	long double format plus safety manual statement
-IRS041	C1,C2	code	Baseline llvm-objcopy -O srec chooses the smallest record type that holds the highest address, so an image below 16 MiB (for example .text at 0x00F98000, the code flash of the reference devices) is written with S2 records (24-bit addresses) and an S8 termination, not S3/S7; there is no option to force 32-bit records. ELF, Intel HEX and raw binary output work. Needs an llvm-objcopy option or default that writes S3/S7 records.
 IRS043	C1,C2	too-much	needs whole-image instruction audit; partly e200_image_check.py
 IRS045	C1	document	machine state statement in start-up contract
 IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources

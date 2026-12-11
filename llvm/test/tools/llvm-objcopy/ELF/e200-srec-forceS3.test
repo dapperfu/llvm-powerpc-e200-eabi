@@ -1,0 +1,38 @@
+# Verifies: IRS041
+## An image of the reference devices below 16 MiB (.text at 0x00F98000, entry
+## 0x00F98000) converts with --srec-forceS3 to S3 data records with 32-bit
+## addresses and an S7 terminator. Without the option the writer still picks
+## the smallest record type (S2/S8). The ELF image itself and the Intel HEX and
+## binary conversions are covered by SRS145.
+
+# RUN: yaml2obj %s -o %t.elf
+# RUN: llvm-objcopy -O srec --srec-forceS3 %t.elf - | FileCheck %s --check-prefix=S3
+# RUN: llvm-objcopy -O srec %t.elf - | FileCheck %s --check-prefix=S2
+
+# S3:      S0
+# S3-NEXT: S30900F98000015A0000
+# S3-NEXT: S70500F98000
+# S3-NOT:  {{^S[12589]}}
+# S2:      S0
+# S2-NEXT: S208F98000015A0000
+# S2-NEXT: S804F98000
+
+!ELF
+FileHeader:
+  Class:   ELFCLASS32
+  Data:    ELFDATA2MSB
+  Type:    ET_EXEC
+  Machine: EM_PPC
+  Entry:   0x00F98000
+Sections:
+  - Name:    .text
+    Type:    SHT_PROGBITS
+    Flags:   [ SHF_ALLOC, SHF_EXECINSTR ]
+    Address: 0x00F98000
+    Content: "015A0000"
+ProgramHeaders:
+  - Type:     PT_LOAD
+    Flags:    [ PF_R, PF_X ]
+    FirstSec: .text
+    LastSec:  .text
+    VAddr:    0x00F98000

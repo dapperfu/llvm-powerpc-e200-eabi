@@ -407,11 +407,14 @@ private:
 
 class SRECWriter : public ASCIIHexWriter {
 public:
-  SRECWriter(Object &Obj, raw_ostream &OS, StringRef OutputFile)
-      : ASCIIHexWriter(Obj, OS, OutputFile) {}
+  SRECWriter(Object &Obj, raw_ostream &OS, StringRef OutputFile,
+             bool ForceS3 = false)
+      : ASCIIHexWriter(Obj, OS, OutputFile), ForceS3(ForceS3) {}
   Error write() override;
 
 private:
+  // Write S3 data records and an S7 terminator whatever the addresses.
+  bool ForceS3;
   size_t writeHeader(uint8_t *Buf);
   size_t writeTerminator(uint8_t *Buf, uint8_t Type);
   Expected<size_t>
@@ -472,6 +475,8 @@ public:
   Error visit(const StringTableSection &S) override;
   Error visit(const DynamicRelocationSection &S) override;
   uint8_t getType() const { return Type; };
+  // Raise the record type to at least \p T for every record.
+  void setMinType(uint8_t T) { Type = std::max(Type, T); }
 
 protected:
   // Offset in the output buffer.

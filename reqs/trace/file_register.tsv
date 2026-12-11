@@ -247,7 +247,7 @@ llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp	required	IRS038,SRS096	Chooses the se
 llvm/lib/TargetParser/TargetDataLayout.cpp	required	SRS009	Computes the PowerPC data layout given to the optimiser.	
 llvm/lib/CodeGen/AsmPrinter/EHStreamer.cpp	required	SRS113	Writes the exception tables.	
 llvm/lib/CodeGen/AsmPrinter/DwarfCFIException.cpp	required	SRS113	Writes the .eh_frame unwind entries.	
-llvm/lib/ObjCopy/ELF/ELFObject.cpp	required	SRS145	Writes raw binary, Intel HEX and S-record images from an ELF file.	
+llvm/lib/ObjCopy/ELF/ELFObject.cpp	required	SRS145,IRS041	Writes raw binary, Intel HEX and S-record images from an ELF file.	
 llvm/lib/Object/ArchiveWriter.cpp	required	SRS146	Writes archives with a symbol index.	
 llvm/lib/ObjCopy/ELF/ELFObjcopy.cpp	required	SRS146	Removes symbols and debug sections for llvm-strip.	
 llvm/lib/DebugInfo/Symbolize/Symbolize.cpp	required	SRS147	Maps addresses to functions, source files and lines for llvm-symbolizer and llvm-addr2line.	
@@ -430,6 +430,7 @@ llvm/test/MC/PowerPC/e200-object-utilities.test	required	SRS146	Checks llvm-ar, 
 llvm/test/CodeGen/PowerPC/e200z425Bn3-model.test	required	SRS237	Checks the e200z425Bn3 model record and its VLE, scalar SPE and LSP behaviour.	
 llvm/test/MC/PowerPC/e200-elf-flags.s	required	SRS044,IRS020	Checks the ELF class, byte order, machine and EF_PPC_EMB flag of assembler objects.	
 llvm/test/DebugInfo/PowerPC/e200-dwarf-regnums.ll	required	SRS018,IRS037	Checks the DWARF register numbers of debug and EH frames for the embedded ABI.	
+llvm/test/tools/llvm-objcopy/ELF/e200-srec-forceS3.test	required	IRS041	Checks S3 data records and the S7 terminator of --srec-forceS3 for an image below 16 MiB.	
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051,IRS007	Disassembles sections that carry the VLE flag as VLE, and reads --mcpu and --mattr.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
 llvm/tools/llc/llc.cpp	required	IRS007	Selects the code generator target, processor and features from -mtriple, -mcpu and -mattr.	
@@ -628,3 +629,7 @@ third-party/e200_ewl2	build-dependency	SRS229	The EWL C library sources that the
 clang/tools/driver/driver.cpp	required	IRS009	Returns the exit status of the compiler driver.	
 lld/Common/ErrorHandler.cpp	required	IRS009	Exits the linker with its status.	
 lld/Common/Version.cpp	required	IRS012	Gives the linker version.	
+llvm/lib/ObjCopy/ELF/ELFObject.h	build-dependency	IRS041	Declares the force-S3 state of SRECWriter that ELFObject.cpp uses for IRS041.	
+llvm/include/llvm/ObjCopy/CommonConfig.h	build-dependency	IRS041	Carries the SRecForceS3 setting from the llvm-objcopy options to the S-record writer for IRS041.	
+llvm/tools/llvm-objcopy/ObjcopyOpts.td	build-dependency	IRS041	Declares the --srec-forceS3 option of llvm-objcopy for IRS041.	
+llvm/tools/llvm-objcopy/ObjcopyOptions.cpp	build-dependency	IRS041	Reads --srec-forceS3 into the objcopy configuration for IRS041.	
