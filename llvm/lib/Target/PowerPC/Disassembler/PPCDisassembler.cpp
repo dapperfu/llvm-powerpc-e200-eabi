@@ -344,6 +344,76 @@ static DecodeStatus decodeDispSPE2Operand(MCInst &Inst, uint64_t Imm,
   return MCDisassembler::Success;
 }
 
+/*
+ * Purpose: Rebuild a VLE register, SCI8, OIM5, SD4, or halfword branch field.
+ * Rationale: Those fields are not a plain 5-bit register number or a sign-extended immediate of the same width.
+ * Assumptions: RX encoding maps 0-7 to r0-r7 and 8-15 to r24-r31. An alternate register field is r8-r23. SCI8 follows VLEPEM Appendix A.2.
+ * Constraints: A field outside its width fails. The branch immediate stored here is the halfword count, and the printer shifts it back to bytes.
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix A
+ * Reference: Req: SRS049, SRS053, plans/20261210_213234_e200-all-llvm-tools.md
+ */
+static DecodeStatus decodeVLERegOperand(MCInst &Inst, uint64_t RegNo,
+                                        uint64_t Address,
+                                        const MCDisassembler *Decoder) {
+  if (RegNo > 15)
+    return MCDisassembler::Fail;
+  unsigned Arch = RegNo < 8 ? static_cast<unsigned>(RegNo)
+                            : static_cast<unsigned>(RegNo) + 16;
+  return decodeRegisterClass(Inst, Arch, RRegs);
+}
+
+static DecodeStatus decodeVLEAltRegOperand(MCInst &Inst, uint64_t RegNo,
+                                           uint64_t Address,
+                                           const MCDisassembler *Decoder) {
+  if (RegNo > 15)
+    return MCDisassembler::Fail;
+  return decodeRegisterClass(Inst, RegNo + 8, RRegs);
+}
+
+static DecodeStatus decodeSCI8Operand(MCInst &Inst, uint64_t Imm,
+                                      uint64_t Address,
+                                      const MCDisassembler *Decoder) {
+  if (Imm > 0x7FF)
+    return MCDisassembler::Fail;
+  unsigned SCL = (Imm >> 8) & 3;
+  unsigned UI8 = Imm & 0xFF;
+  unsigned Shift = SCL * 8;
+  uint32_t Byte = 0xFFu << Shift;
+  uint32_t Fill = ((Imm >> 10) & 1) ? 0xFFFFFFFFu : 0;
+  uint32_t Bits = (Fill & ~Byte) | (UI8 << Shift);
+  Inst.addOperand(MCOperand::createImm(SignExtend64<32>(Bits)));
+  return MCDisassembler::Success;
+}
+
+static DecodeStatus decodeOIM5Operand(MCInst &Inst, uint64_t Imm,
+                                      uint64_t Address,
+                                      const MCDisassembler *Decoder) {
+  if (!isUInt<5>(Imm))
+    return MCDisassembler::Fail;
+  Inst.addOperand(MCOperand::createImm(Imm + 1));
+  return MCDisassembler::Success;
+}
+
+template <unsigned Scale>
+static DecodeStatus decodeSD4Operand(MCInst &Inst, uint64_t Imm,
+                                     uint64_t Address,
+                                     const MCDisassembler *Decoder) {
+  if (!isUInt<4>(Imm))
+    return MCDisassembler::Fail;
+  Inst.addOperand(MCOperand::createImm(Imm << Scale));
+  return MCDisassembler::Success;
+}
+
+template <unsigned N>
+static DecodeStatus decodeVLEBrTarget(MCInst &Inst, uint64_t Imm,
+                                      uint64_t Address,
+                                      const MCDisassembler *Decoder) {
+  if (!isUInt<N>(Imm))
+    return MCDisassembler::Fail;
+  Inst.addOperand(MCOperand::createImm(SignExtend64<N>(Imm)));
+  return MCDisassembler::Success;
+}
+
 static DecodeStatus decodeCRBitMOperand(MCInst &Inst, uint64_t Imm,
                                         int64_t Address,
                                         const MCDisassembler *Decoder) {
@@ -383,6 +453,30 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
     if (result != MCDisassembler::Fail) {
       Size = 8;
       return result;
+    }
+  }
+
+  /*
+   * Purpose: Choose a 2-byte or 4-byte VLE decode from the primary opcode nibble.
+   * Rationale: VLEPEM section 2.2 defines a 16-bit instruction as every primary opcode whose top nibble is not 1, 3, 5, 7, or 15.
+   * Assumptions: VLE is big-endian only. DecoderTableVLE16 comes from the VLE namespace instructions whose size is two bytes.
+   * Constraints: A 16-bit miss does not fall through to a 4-byte decode. A little-endian subtarget does not use this rule. Opcode 4 stays on the 4-byte path because its nibble is 1.
+   * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.2
+   * Reference: Req: SRS050, plans/20261210_213234_e200-all-llvm-tools.md
+   */
+  if (STI.hasFeature(PPC::FeatureVLE) && !IsLittleEndian && Bytes.size() >= 2) {
+    uint16_t Half = support::endian::read16be(Bytes.data());
+    unsigned Nibble = Half >> 12;
+    if (Nibble != 1 && Nibble != 3 && Nibble != 5 && Nibble != 7 &&
+        Nibble != 15) {
+      DecodeStatus Result =
+          decodeInstruction(DecoderTableVLE16, MI, Half, Address, this, STI);
+      if (Result != MCDisassembler::Fail) {
+        Size = 2;
+        return Result;
+      }
+      Size = 0;
+      return MCDisassembler::Fail;
     }
   }
 
@@ -437,7 +531,7 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
    * Purpose: Decode VLE loads and stores before the classic table.
    * Rationale: Primary opcodes 12, 13, 14, and 20 through 23 are classic arithmetic or rotate instructions and the VLE D-form loads and stores.
    * Assumptions: DecoderTableVLE32 is generated from DecoderNamespace VLE. The word was read as four bytes.
-   * Constraints: A miss on those primary opcodes does not fall through. Any other miss uses the classic table. A processor without FeatureVLE does not consult this table.
+   * Constraints: A miss on primary opcodes 6, 7, 12, 13, 14, 20 through 23, 28, 29, 30, and 60 through 63 does not fall through. Any other miss uses the classic table. A processor without FeatureVLE does not consult this table. A 16-bit opcode was already accepted or rejected above.
    * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.2.2.2 and Appendix B Table B-2
    * Reference: e200_references/instructions/Power ISA Version 2.07 B.pdf, Book VLE
    * Reference: Req: SRS049, plans/20261210_211726_vle-decode-split.md
@@ -449,8 +543,9 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
     if (result != MCDisassembler::Fail)
       return result;
     unsigned Opcode = Inst >> 26;
-    if (Opcode == 12 || Opcode == 13 || Opcode == 14 ||
-        (Opcode >= 20 && Opcode <= 23))
+    if (Opcode == 6 || Opcode == 7 || Opcode == 12 || Opcode == 13 ||
+        Opcode == 14 || (Opcode >= 20 && Opcode <= 23) || Opcode == 28 ||
+        Opcode == 29 || Opcode == 30 || Opcode >= 60)
       return MCDisassembler::Fail;
   }
 
