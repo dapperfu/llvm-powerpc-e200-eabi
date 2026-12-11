@@ -980,7 +980,15 @@ set(mips64el_SOURCES ${GENERIC_TF_SOURCES}
 
 set(nvptx64_SOURCES ${GENERIC_SOURCES})
 
-set(powerpc_SOURCES ${GENERIC_SOURCES}
+# Purpose: Build the EABI GPR save and restore helpers into the 32-bit PowerPC builtins.
+# Rationale: Compiler-generated prologues and epilogues call _savegpr_m and _restgpr_m, which are not in the generic sources.
+# Assumptions: savegpr.S and restgpr.S compile for both VLE and Book E from __VLE__.
+# Constraints: The helpers stay on the 32-bit powerpc list. The 64-bit archive does not use them.
+# Reference: Req: SRS133, plans/20261211_111737_working-target-runtimes.md
+set(powerpc_SOURCES
+  ppc/savegpr.S
+  ppc/restgpr.S
+  ${GENERIC_SOURCES}
   ppc/e200_version.c)
 
 set(powerpcspe_SOURCES ${GENERIC_SOURCES})
