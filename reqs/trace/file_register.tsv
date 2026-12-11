@@ -14,10 +14,10 @@ clang/lib/Basic/Targets.cpp	required	IRS001	Selects the 32-bit PowerPC target fo
 clang/lib/Basic/Targets/PPC.cpp	required	SRS104,IRS011,SRS007,SRS107,SRS220,SRS221,IRS055,IRS056,IRS048,IRS049,SRS182,SRS213,SRS214,SRS217,SRS232,SRS111	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103,IRS057,SRS213,SRS232,IRS033,IRS028,SRS111	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/CodeGen/CodeGenModule.cpp	required	SRS083,IRS005,SRS110	Records the floating-point choice of the processor on the module.	
-clang/lib/Driver/ToolChain.cpp	required	SRS108	Computes the runtime library variant flags from the processor, VLE and floating-point option.	
+clang/lib/Driver/ToolChain.cpp	required	SRS284	Computes the multilib flags (processor, VLE, float ABI) of an e200 runtime variant for a multilib.yaml.	
 clang/lib/Driver/ToolChains/Arch/PPC.cpp	required	IRS004,SRS083,SRS221,IRS056,IRS058,IRS059,SRS217	Selects embedded or all-software floating point for the processor.	
 clang/lib/Driver/ToolChains/Arch/PPC.h	required	IRS004	Selects embedded or all-software floating point for the processor.	
-clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
+clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106,SRS284	Links PowerPC EABI bare-metal programs with the toolchain linker and the runtime directory of the selected e200 variant.	
 clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
 clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150,IRS038,IRS028	Passes the target options, including the small data options, to the compiler.	
 clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
@@ -43,7 +43,7 @@ clang/test/CodeGen/PowerPC/e200-abi-return-aggregate.test	required	SRS087	Checks
 clang/test/CodeGen/PowerPC/e200-va-list.test	required	IRS033	Checks the SVR4 va_list layout and va_arg of a double without floating-point registers.	
 clang/test/CodeGen/PowerPC/e200-cfi-sections.test	required	IRS038	Checks that call frame information is in .debug_frame, and also in .eh_frame with C++ exceptions.	
 clang/test/CodeGen/PowerPC/e200-data-layout.test	required	SRS009	Checks the data layout string and the sizes, alignments and byte order that follow from it.	
-clang/test/Driver/baremetal-multilib-ppc-e200.yaml	required	SRS108	Regression test for: Runtime library selection.	SRS212: also runs under e200z1, e200z4
+clang/test/Driver/baremetal-multilib-ppc-e200.yaml	required	SRS284	Regression test for: Runtime library selection.	SRS212: also runs under e200z1, e200z4
 clang/test/Driver/ppc-e200-ambiguous.c	required	SRS238,SRS207,SRS217,IRS054	Rejects preproduction and ambiguous MPC5777 names; keeps other family rejects.	
 clang/test/Driver/ppc-e200-baremetal.c	required	SRS106	Checks that the driver uses ld.lld and the toolchain runtime directory and runs no GCC tool.	
 clang/test/Driver/ppc-e200-contradictory-features.c	required	SRS007,SRS107	Checks the rejection of options that contradict the e200z4251n3 processor model.	
@@ -641,3 +641,5 @@ llvm/tools/llvm-objcopy/ObjcopyOpts.td	build-dependency	IRS041	Declares the --sr
 llvm/tools/llvm-objcopy/ObjcopyOptions.cpp	build-dependency	IRS041	Reads --srec-forceS3 into the objcopy configuration for IRS041.	
 llvm/tools/llvm-objcopy/llvm-objcopy.cpp	required	SRS152	Removes the separate output file of llvm-objcopy and llvm-strip when a run reports an error.	
 llvm/lib/Target/PowerPC/PPCRegisterInfo.h	build-dependency	SRS170	Keeps CRRC and CRBITRC as the minimal classes of CR registers despite the VLE operand classes.	
+clang/test/Driver/Inputs/resource_dir_ppc_e200/lib/powerpc-unknown-unknown-eabi/e200z4251n3/vle/hard/libclang_rt.builtins.a	build-dependency	SRS284	Empty input archive for ppc-e200-runtime-dir.c; a fixture carries no link comment.	
+clang/test/Driver/ppc-e200-runtime-dir.c	required	SRS284	Regression test for: Runtime directory selection for e200 processors.	

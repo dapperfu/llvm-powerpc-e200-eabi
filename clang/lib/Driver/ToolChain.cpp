@@ -472,10 +472,10 @@ static void getRISCVMultilibFlags(const Driver &D, const llvm::Triple &Triple,
 // The CPU, VLE and the float ABI decide which code a PowerPC runtime library
 // variant may hold: VLE and Book E code cannot share a section, and e200 cores
 // differ in their instruction sets and floating-point units.
-// [Req: SRS108]
+// [Req: SRS284]
 
 // Returns the ppc multilib flags for the e200 code generator.
-// [Req: SRS108]
+// [Req: SRS284]
 static void getPPCMultilibFlags(const Driver &D, const llvm::Triple &Triple,
                                 const llvm::opt::ArgList &Args,
                                 Multilib::flags_list &Result) {

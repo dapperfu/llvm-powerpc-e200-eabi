@@ -14,6 +14,7 @@
 
 #include "Arch/AArch64.h"
 #include "Arch/ARM.h"
+#include "Arch/PPC.h"
 #include "Arch/RISCV.h"
 #include "clang/Driver/Compilation.h"
 #include "clang/Driver/Driver.h"
@@ -21,6 +22,7 @@
 #include "clang/Options/Options.h"
 #include "llvm/Option/ArgList.h"
 #include "llvm/Support/Path.h"
+#include "llvm/TargetParser/PPCTargetParser.h"
 #include "llvm/Support/VirtualFileSystem.h"
 
 using namespace llvm::opt;
@@ -724,6 +726,57 @@ std::string BareMetal::getCompilerRTPath() const {
   return ToolChain::getCompilerRTPath();
 }
 
+/// Returns <cpu>/<encoding>/<float ABI> for 32-bit PowerPC when -mcpu names
+/// an e200 processor, or nothing for any other processor.
+///
+/// -mcpu=mpc5744p is looked up as e200z4251n3. The float ABI is the one
+/// ppc::getPPCFloatABI chooses: hard unless -msoft-float is given or the
+/// processor has no floating-point unit. The encoding is vle when the
+/// processor defaults to VLE or -mvle is given, and booke when -mno-vle is
+/// given. A processor that has no classic encoding stays vle; one without
+/// VLE stays booke. The VLE-only list matches the one in
+/// clang/lib/Basic/Targets/PPC.cpp.
+// Implements: SRS284
+static std::optional<std::string>
+getE200RuntimeSubdir(const Driver &D, const llvm::Triple &Triple,
+                     const ArgList &Args) {
+  if (Triple.getArch() != llvm::Triple::ppc)
+    return std::nullopt;
+  const Arg *A = Args.getLastArg(options::OPT_mcpu_EQ);
+  if (!A)
+    return std::nullopt;
+  std::string CPU = StringRef(A->getValue()).lower();
+  if (CPU == "mpc5744p")
+    CPU = "e200z4251n3";
+  else
+    CPU = A->getValue();
+  if (!StringRef(CPU).starts_with("e200"))
+    return std::nullopt;
+
+  std::optional<llvm::StringMap<bool>> Defaults =
+      llvm::PPC::getPPCDefaultTargetFeatures(Triple, CPU);
+  bool HasVLE = Defaults && Defaults->lookup("vle");
+  bool ClassicOptional = CPU == "e200z446n3" || CPU == "e200z448n3" ||
+                         CPU == "e200z4d";
+  bool VLEOnly = llvm::is_contained(
+      {"e200z4251n3", "e200z425n3", "e200z4256n3", "e200z0", "e200z0h",
+       "e200z4201n3", "e200z7260n3"},
+      CPU);
+  bool NoVLE = !HasVLE && !ClassicOptional;
+
+  bool UseVLE = HasVLE;
+  if (const Arg *V = Args.getLastArg(options::OPT_mvle, options::OPT_mno_vle))
+    UseVLE = V->getOption().matches(options::OPT_mvle);
+  if (VLEOnly)
+    UseVLE = true;
+  if (NoVLE)
+    UseVLE = false;
+
+  bool Hard = ppc::getPPCFloatABI(D, Triple, Args) != ppc::FloatABI::Soft;
+  return CPU + "/" + (UseVLE ? "vle" : "booke") + "/" +
+         (Hard ? "hard" : "soft");
+}
+
 /// Double Reference: addMultilibsFilePaths.
 /// Adds the file paths the multilib set's callback returns for the
 /// selected multilib, if they exist under the install path.
@@ -871,6 +924,15 @@ BareMetal::BareMetal(const Driver &D, const llvm::Triple &Triple,
     PPaths.push_back((GCCInstallation.getParentLibPath() + "/../bin").str());
   } else {
     getProgramPaths().push_back(getDriver().Dir);
+    // An e200 processor has its runtime libraries one directory deeper than
+    // the target's runtime directory, so search that directory first.
+    if (std::optional<std::string> Sub =
+            getE200RuntimeSubdir(D, Triple, Args))
+      if (std::optional<std::string> RuntimeDir = getRuntimePath()) {
+        SmallString<128> Dir(*RuntimeDir);
+        llvm::sys::path::append(Dir, *Sub);
+        getLibraryPaths().insert(getLibraryPaths().begin(), std::string(Dir));
+      }
     findMultilibs(D, Triple, Args);
     const SmallString<128> SysRootDir(computeSysRoot());
     if (!SysRootDir.empty()) {
