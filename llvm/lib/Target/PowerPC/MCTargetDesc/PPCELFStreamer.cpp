@@ -92,7 +92,8 @@ void PPCELFStreamer::markVLE(const MCSubtargetInfo &STI) {
   // Reference: Req: IRS024, plans/20261210_213234_e200-all-llvm-tools.md
   if (!STI.hasFeature(PPC::FeatureVLE))
     return;
-  auto *Sec = dyn_cast_or_null<MCSectionELF>(getCurrentSectionOnly());
+  // MCSectionELF has no classof. This ELF streamer static_casts, and a missing section stays null.
+  auto *Sec = static_cast<MCSectionELF *>(getCurrentSectionOnly());
   if (!Sec)
     return;
   Sec->setFlags(Sec->getFlags() | ELF::SHF_PPC_VLE);
