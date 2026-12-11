@@ -16,7 +16,6 @@ IRS027	C1,C2	baseline	PPCRegisterInfo/CallingConv roles
 IRS028	C1	baseline	clang PPC32 TargetInfo type sizes
 IRS029	C1,C2	document	long double format plus safety manual statement
 IRS030	C1,C2	baseline	clang record layout
-IRS031	C1,C2	baseline	CC_PPC32_SVR4 soft-float paths
 IRS032	C1,C2	baseline	PPCFrameLowering
 IRS033	C1,C2	baseline	clang PPC32 va_list
 IRS034	C1,C2	baseline	RuntimeLibcalls names
@@ -61,7 +60,6 @@ SRS076	C1,C2	baseline	LTO pipeline
 SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
 SRS082	C1,C2	baseline	fptosi semantics
 SRS085	C1,C2	baseline	no SPEFSCR writes
-SRS086	C1,C2	baseline	CC_PPC32_SVR4
 SRS087	C1,C2	baseline	RetCC_PPC
 SRS088	C1,C2	baseline	CSR_SVR432
 SRS089	C1	baseline	PPCFrameLowering

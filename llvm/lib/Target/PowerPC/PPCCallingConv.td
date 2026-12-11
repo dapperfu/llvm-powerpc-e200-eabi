@@ -270,6 +270,10 @@ def CC_PPC32_SVR4_VarArg : CallingConv<[
   CCDelegateTo<CC_PPC32_SVR4_Common>
 ]>;
 
+// Argument passing of the PPC32 embedded ABI, including the soft-float
+// paths through CC_PPC32_SVR4_Common.
+// [Req: SRS086]
+// [Req: IRS031]
 // In contrast to CC_PPC32_SVR4_VarArg, this calling convention first tries to
 // put vector arguments in vector registers before putting them on the stack.
 let Entry = 1 in
