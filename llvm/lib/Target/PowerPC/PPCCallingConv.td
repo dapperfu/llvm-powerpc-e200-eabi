@@ -65,7 +65,7 @@ def RetCC_PPC_Cold : CallingConv<[
 // Return-value convention for PowerPC
 let Entry = 1 in
 // Defines the Ret CC PPC definition used by the e200 PowerPC target.
-// [Req: SRS087]
+// Implements: SRS087
 def RetCC_PPC : CallingConv<[
   CCIfCC<"CallingConv::AnyReg", CCDelegateTo<RetCC_PPC64_AnyReg>>,
 
@@ -271,13 +271,13 @@ def CC_PPC32_SVR4_VarArg : CallingConv<[
   CCDelegateTo<CC_PPC32_SVR4_Common>
 ]>;
 
-// Argument passing of the PPC32 embedded ABI, including the soft-float
-// paths through CC_PPC32_SVR4_Common.
-// [Req: SRS086]
-// [Req: IRS031]
 // In contrast to CC_PPC32_SVR4_VarArg, this calling convention first tries to
 // put vector arguments in vector registers before putting them on the stack.
+// For e200 it is the argument passing of the PPC32 embedded ABI, including
+// the soft-float paths through CC_PPC32_SVR4_Common.
 let Entry = 1 in
+// Implements: SRS086
+// Implements: IRS031
 def CC_PPC32_SVR4 : CallingConv<[
   // The first 12 Vector arguments are passed in AltiVec registers.
   CCIfType<[v16i8, v8i16, v4i32, v2i64, v1i128, v4f32, v2f64],
@@ -317,8 +317,8 @@ def CSR_Altivec : CalleeSavedRegs<(add V20, V21, V22, V23, V24, V25, V26, V27,
 
 // SPE does not use FPRs, so break out the common register set as base.
 // Nonvolatile GPRs and CR fields of the PPC32 embedded ABI.
-// [Req: SRS088]
-// [Req: IRS027]
+// Implements: SRS088
+// Implements: IRS027
 def CSR_SVR432_COMM : CalleeSavedRegs<(add R14, R15, R16, R17, R18, R19, R20,
                                           R21, R22, R23, R24, R25, R26, R27,
                                           R28, R29, R30, R31, CR2, CR3, CR4
