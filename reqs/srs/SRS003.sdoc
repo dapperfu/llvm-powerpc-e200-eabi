@@ -319,4 +319,116 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SSS035
 
+[REQUIREMENT]
+UID: SRS284
+TITLE: Runtime directory selection for e200 processors
+STATEMENT: >>>
+For 32-bit PowerPC, when -mcpu names an e200 processor, the compiler driver SHALL append <cpu>/<encoding>/<float ABI> to the runtime library path, where -mcpu=mpc5744p SHALL be normalized to e200z4251n3, the float ABI SHALL be hard unless the processor forbids hardware floating point or -msoft-float is given, the encoding SHALL be vle when the processor defaults to VLE or -mvle is given and booke when -mno-vle is given, the encoding SHALL stay vle when the processor forbids classic code and booke when it forbids VLE, and -print-libgcc-file-name with -rtlib=compiler-rt SHALL print the libclang_rt.builtins.a in that directory for both --target=powerpc-unknown-eabi and --target=powerpc-unknown-unknown-eabi. Any other processor SHALL keep the existing bare-metal path.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: for --target=powerpc-unknown-eabi -mcpu=mpc5744p the printed path ends in powerpc-unknown-unknown-eabi/e200z4251n3/vle/hard/libclang_rt.builtins.a and the file exists in the installed tree. Supersedes SRS108 at the user's direction of 2026-12-11.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS108
+- TYPE: Parent
+  VALUE: SSS011
+
+[REQUIREMENT]
+UID: SRS285
+TITLE: Builtins archive variants
+STATEMENT: >>>
+The software SHALL deliver one compiler-rt builtins archive for each of these 32 variants and no other: VLE hard-float and VLE soft-float for e200z4201n3, e200z4204n3, e200z4251n3, e200z4256n3, e200z425Bn3, e200z425n3, e200z446n3, e200z448n3, e200z710n3, e200z7260n3, e200z759n3 and e200z760; and classic Book E hard-float and soft-float for e200z446n3, e200z448n3, e200z759n3 and e200z760.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: the installed tree holds exactly 32 libclang_rt.builtins.a files at the paths of SRS286. Processors that the driver rejects with -mvle -mhard-float (for example e200z0, e200z0h, e200z1, e200z210n3 with hard float, e200z6 with VLE) get no archive. Classic is not built for e200z710n3 and e200z425Bn3 because it is Unknown for them. Supersedes SRS138 at the user's direction of 2026-12-11.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS138
+- TYPE: Parent
+  VALUE: SSS011
+
+[REQUIREMENT]
+UID: SRS286
+TITLE: Runtime installation layout
+STATEMENT: >>>
+The package SHALL install under /opt/e200-toolchain, SHALL rename every program in bin with the prefix powerpc-unknown-eabi-, SHALL install each builtins archive as lib/clang/<major>/lib/powerpc-unknown-unknown-eabi/<cpu>/{vle|booke}/{hard|soft}/libclang_rt.builtins.a, SHALL provide the symlink lib/clang/<major>/lib/powerpc-unknown-eabi to powerpc-unknown-unknown-eabi, and SHALL NOT install an unsuffixed libclang_rt.builtins.a in the triple directory.
+<<<
+COMMENT: >>>
+Qualification method: Inspection and Test. Acceptance: the listed paths and the symlink exist in the package; no libclang_rt.builtins.a is directly in the triple directory; LLVM_BUILTIN_TARGETS is empty. Supersedes SRS178 for the layout; SRS178's relocatable single tree remains the intent. Directed by the user on 2026-12-11.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS178
+- TYPE: Parent
+  VALUE: SSS042
+
+[REQUIREMENT]
+UID: SRS287
+TITLE: EWL installation and default configuration
+STATEMENT: >>>
+For each VLE hard-float variant directory the package SHALL install libc99.a, libm.a, librt.a, libhosted.a and libuart_e200.a, and a libc.a linker script containing GROUP ( libc99.a libm.a librt.a ); SHALL copy the EWL C headers to lib/clang-runtimes/ewl/include; and SHALL install bin/powerpc-unknown-unknown-eabi.cfg and bin/powerpc-unknown-eabi.cfg, each containing -isystem <CFGDIR>/../lib/clang-runtimes/ewl/include, -D__PPC_EABI__=1 and -include lib_c99.prefix. EWL SHALL be built with --target=powerpc-unknown-unknown-eabi -mcpu=<cpu> -mvle -mhard-float -mbig-endian -mlong-double-64 -D__VLE__=1.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: printf and sqrt link with the default configuration, -nostartfiles and -lhosted for every VLE hard-float variant, without __gcc_qtod, __gcc_dtoq or __gcc_qlt. -mlong-double-64 matches EWL's 64-bit long double. Supersedes SRS229 at the user's direction of 2026-12-11; SRS230 and SRS231 remain in force.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS229
+- TYPE: Parent
+  VALUE: SSS074
+
+[REQUIREMENT]
+UID: SRS288
+TITLE: Runtime build during packaging
+STATEMENT: >>>
+make deb SHALL build Clang and LLD for PowerPC into build/llvm, install them into a staging tree under /opt/e200-toolchain, rename the bin tools, and then run tools/deb/build-e200-runtimes.sh with the build-tree Clang, the staged prefix and the job count; that script SHALL delete and reconfigure every variant's build directory, SHALL configure each builtins variant with the C, C++ and assembler compilers set to that Clang, their targets set to powerpc-unknown-unknown-eabi, compiler checks set to ON, and the flags -mcpu=<cpu> -mbig-endian -mregnames, -mvle or -mno-vle, -mhard-float or -msoft-float, and -ffreestanding, SHALL build the variants in parallel, and SHALL exit with failure when any variant fails.
+<<<
+COMMENT: >>>
+Qualification method: Inspection and Test. Acceptance: a forced failure of one variant makes the script exit nonzero and name that variant; no runtime build tree is reused. Directed by the user on 2026-12-11.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS042
+
+[REQUIREMENT]
+UID: SRS289
+TITLE: Register save and restore routines in the builtins
+STATEMENT: >>>
+Each builtins archive SHALL contain _savegpr_14 and _restgpr_14, built from compiler-rt/lib/builtins/ppc/savegpr.S and restgpr.S.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: llvm-nm of each of the 32 archives lists both symbols as defined. Directed by the user on 2026-12-11.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS011
+
+[REQUIREMENT]
+UID: SRS290
+TITLE: se_bne alias
+STATEMENT: >>>
+When the processor has VLE the assembler SHALL accept se_bne <target> as se_bc 0, 2, <target>, and the instruction printer SHALL print se_bc 0, 2, <target> as se_bne <target>; for a processor without VLE, such as e200z6, the assembler SHALL reject se_bne.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: llvm-mc assembles se_bne for -mcpu=e200z4251n3 to the se_bc 0, 2 encoding, prints it back as se_bne, and diagnoses it for -mcpu=e200z6. Authority: VLEPIM defines se_bne as a short branch taken when CR0[EQ] is clear. DEVKIT's setjmp.S uses it. Directed by the user on 2026-12-11.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[REQUIREMENT]
+UID: SRS291
+TITLE: Installed runtime smoke check
+STATEMENT: >>>
+tools/e200/smoke/check.sh <prefix> SHALL read the variant list from the runtime build script, and for every variant SHALL check that -print-libgcc-file-name names an existing file and SHALL link tools/e200/smoke/freestanding.c, which needs __divdi3, with -nostdlib, --no-default-config and the printed archive; and for every VLE hard-float variant SHALL link tools/e200/smoke/ewl.c, which calls printf and sqrt, with the default configuration, -nostartfiles and -lhosted.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: the script exits zero on a good tree and nonzero when one archive is removed. Directed by the user on 2026-12-11.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS042
+
 [[/SECTION]]
