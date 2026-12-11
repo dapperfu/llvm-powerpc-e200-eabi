@@ -8,7 +8,7 @@ The EWL CMake toolchain file uses `/opt/e200_toolchain` and those prefixed tool 
 
 ## TODOs
 
-- [ ] Add `tools/deb/prefix-bin.sh` to rename `bin` entries and add the `ld` alias.
+- [x] Add `tools/deb/prefix-bin.sh` to rename `bin` entries and add the `ld` alias.
 - [ ] Point `make deb` at `/opt/e200_toolchain` and run the rename before the manifest.
 - [ ] Add `tools/deb/test-prefix-bin.sh` and run it.
 - [ ] Select the prefixed compilers in `third-party/e200_ewl2/cmake/powerpc-vle-llvm.cmake`.
