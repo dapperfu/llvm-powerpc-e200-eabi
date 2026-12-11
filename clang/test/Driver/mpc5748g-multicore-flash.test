@@ -1,0 +1,31 @@
+REQUIRES: powerpc-registered-target
+Verifies: SRS228
+Verifies: STD107
+
+The Make description rebuilds one named core without relinking the other
+two, and the flash file is the srec_cat merge of the three S-records: S-record
+text that covers the core 0 header at 0x00FA0000 and the three text windows,
+and not an ELF file. srec_cat writes the records below 16 MiB as S2.
+
+RUN: rm -rf %t && mkdir -p %t
+RUN: make -s -C %S/../../../llvm/utils/mpc5748g/multicore OUT=%t \
+RUN:   CLANG=%clang LLD=ld.lld OBJCOPY=llvm-objcopy core0 core1 core2 flash
+
+RUN: FileCheck %s --check-prefix=SREC < %t/flash.srec
+RUN: not llvm-readelf -h %t/flash.srec 2>&1 | FileCheck %s --check-prefix=NOTELF
+
+SREC:     S0
+SREC-DAG: {{^S2..FA0000|^S3..00FA0000}}
+SREC-DAG: {{^S3..01000000}}
+SREC-DAG: {{^S3..011C0000}}
+SREC-DAG: {{^S3..01380000}}
+NOTELF: error: {{.*}}The file was not recognized as a valid object file
+
+Rebuild core 1 alone: only its ELF becomes newer than the stamp.
+RUN: touch %t/stamp
+RUN: rm %t/core1/app.o
+RUN: make -s -C %S/../../../llvm/utils/mpc5748g/multicore OUT=%t \
+RUN:   CLANG=%clang LLD=ld.lld OBJCOPY=llvm-objcopy core1
+RUN: test %t/core1/core1.elf -nt %t/stamp
+RUN: not test %t/core0/core0.elf -nt %t/stamp
+RUN: not test %t/core2/core2.elf -nt %t/stamp
