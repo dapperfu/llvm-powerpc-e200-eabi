@@ -51,6 +51,15 @@ uint32_t OutputSection::getPhdrFlags() const {
     ret |= PF_W;
   if (flags & SHF_EXECINSTR)
     ret |= PF_X;
+  /*
+   * Purpose: Mark a segment that contains VLE code.
+   * Rationale: The output section already keeps SHF_PPC_VLE, and the segment that contains that section needs the matching program-header flag.
+   * Assumptions: The flag bit is copied from the input section onto the output section before program headers are built.
+   * Constraints: Only an EM_PPC segment receives PF_PPC_VLE. A section without the VLE flag does not set it.
+   * Reference: Req: SRS120, plans/20261210_213234_e200-all-llvm-tools.md
+   */
+  if (ctx.arg.emachine == EM_PPC && (flags & SHF_PPC_VLE))
+    ret |= PF_PPC_VLE;
   return ret;
 }
 
