@@ -117,6 +117,14 @@ enum dwarf_regnums {
                                                  nullptr, nullptr, nullptr,    \
   }
 
+/*
+ * Purpose: Name the 32-bit PowerPC registers the way the core manual names them.
+ * Rationale: VLEPEM section 1.1 uses the Book E names r0 through r31, cr, lr, ctr, and xer. Those are the names this context already displays.
+ * Assumptions: The DWARF numbers beside those names are the ones the compiler emits. The remote g packet carries the 32 general-purpose registers.
+ * Constraints: No register is added that this context does not already number. A selected CPU still uses this Book E set.
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 1.1
+ * Reference: Req: SRS192, plans/20261210_213234_e200-all-llvm-tools.md
+ */
 static const RegisterInfo g_register_infos[] = {
     // General purpose registers.             eh_frame,                 DWARF,
     // Generic,    Process Plugin
@@ -922,12 +930,15 @@ bool ABISysV_ppc::RegisterIsCalleeSaved(const RegisterInfo *reg_info) {
         return true;
     }
 
-    if (name[0] == 'f' && name[1] >= '0' && name[1] <= '9') {
-      if (name[3] == '1' && name[4] >= '4')
-        return true;
-      if ((name[3] == '2' || name[3] == '3') && name[4] != '\0')
-        return true;
-    }
+    /*
+     * Purpose: Leave floating-point save locations to the compiler's call-frame information.
+     * Rationale: SRS194 unwinds from the CFI the compiler emits. The 64-bit SysV rule that keeps f14 through f31 is not that information.
+     * Assumptions: eh_frame names a floating-point register when the compiler saved one.
+     * Constraints: This fallback does not mark f0 through f31 callee-saved. The frame pointer and the other integer names below are unchanged.
+     * Reference: Req: SRS194, plans/20261210_213234_e200-all-llvm-tools.md
+     */
+    if (name[0] == 'f' && name[1] >= '0' && name[1] <= '9')
+      return false;
 
     if (name[0] == 's' && name[1] == 'p' && name[2] == '\0') // sp
       return true;
