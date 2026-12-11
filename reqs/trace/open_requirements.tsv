@@ -50,7 +50,7 @@ SRS095	C1,C2	code	DEFECT: CIE code_alignment_factor is 4, so DW_CFA_advance_loc 
 SRS096	C1,C2	baseline	-fstack-usage
 SRS102	C1	too-much	needs acquirer benchmark programs
 SRS105	C1,C2	baseline	clang language modes
-SRS109	C1,C2	baseline	volatile codegen
+SRS109	C1,C2	code	Baseline gives one access of the right width, in order, for 8-, 16- and 32-bit volatile scalars, but splits a 64-bit volatile (long long, double) into two 32-bit loads, high word last (llc -O2, e200z4251n3 and e200z710n3). Cores without a 64-bit load/store (e200z4251n3) cannot meet the statement as written; needs code for SPE cores (evldd/evstdd) and a decision on a successor requirement.
 SRS110	C1,C2	baseline	section/aligned/weak/used attributes
 SRS111	C1,C2	baseline	Sema inline asm checks
 SRS112	C1	baseline	Itanium ABI
