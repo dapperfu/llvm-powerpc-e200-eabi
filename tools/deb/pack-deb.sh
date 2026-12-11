@@ -73,6 +73,14 @@ if [ -d "$installed/lib" ]; then
     libopt="-l$installed/lib"
 fi
 
+# dpkg-shlibdeps treats a shared library as part of this package only when a
+# DEBIAN directory is an ancestor of both the binary and the library. Create
+# that directory before the scan so a private SONAME such as libclang.so.24.0git
+# is not reported as unpackaged.
+#
+# Reference: plans/20261211_083821_dpkg-shlibdeps-private-libs.md
+mkdir -p "$stage/DEBIAN"
+
 shlibs_out=$ctrl/shlibs.out
 (
     cd "$ctrl"
