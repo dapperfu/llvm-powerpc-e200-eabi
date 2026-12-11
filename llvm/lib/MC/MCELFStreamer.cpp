@@ -134,7 +134,7 @@ static unsigned CombineSymbolTypes(unsigned T1, unsigned T2) {
 }
 
 // Records the binding, type and visibility given for each symbol.
-// [Req: SRS047]
+// Implements: SRS047
 bool MCELFStreamer::emitSymbolAttribute(MCSymbol *S, MCSymbolAttr Attribute) {
   auto *Symbol = static_cast<MCSymbolELF *>(S);
 
@@ -288,7 +288,7 @@ void MCELFStreamer::emitCommonSymbol(MCSymbol *S, uint64_t Size,
 }
 
 // Records the size given for a symbol.
-// [Req: SRS047]
+// Implements: SRS047
 void MCELFStreamer::emitELFSize(MCSymbol *Symbol, const MCExpr *Value) {
   static_cast<MCSymbolELF *>(Symbol)->setSize(Value);
 }
