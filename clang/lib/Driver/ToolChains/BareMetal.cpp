@@ -138,8 +138,8 @@ static bool findRISCVMultilibs(const Driver &D,
  * Rationale: -print-libgcc-file-name uses the first library path, and one unsuffixed archive cannot be the runtime for every working target.
  * Assumptions: The CPU name is already normalized. VLE is the default when the core defaults to VLE, and hard float is the default unless that core prohibits it.
  * Constraints: The list is the processors the driver accepts with VLE and hardware floating point. Classic Book E is included only for e200z446n3, e200z448n3, e200z759n3, and e200z760.
- * Reference: Req: SRS108, plans/20261211_111737_working-target-runtimes.md
- * Reference: Req: SRS283, plans/20261211_111737_working-target-runtimes.md
+ * Reference: [Req: SRS108], plans/20261211_111737_working-target-runtimes.md
+ * Reference: [Req: SRS283], plans/20261211_111737_working-target-runtimes.md
  */
 static bool findPPCMultilibs(const Driver &D, const llvm::Triple &TargetTriple,
                              const ArgList &Args, DetectedMultilibs &Result) {
