@@ -148,6 +148,8 @@ bool link(ArrayRef<const char *> args, llvm::raw_ostream &stdoutOS,
 } // namespace lld
 
 // Parses a linker -m option.
+// Accepts the emulation name given with -m, including elf32ppc.
+// Implements: IRS008
 static std::tuple<ELFKind, uint16_t, uint8_t> parseEmulation(Ctx &ctx,
                                                              StringRef emul) {
   uint8_t osabi = 0;
@@ -1391,6 +1393,8 @@ static bool remapInputs(Ctx &ctx, StringRef line, const Twine &location) {
 }
 
 // Initializes Config members by the command line options.
+// Reads the options, including -Map, -e and --gc-sections.
+// Implements: IRS008
 static void readConfigs(Ctx &ctx, opt::InputArgList &args) {
   ctx.e.verbose = args.hasArg(OPT_verbose);
   ctx.e.vsDiagnostics =
@@ -2224,6 +2228,8 @@ void LinkerDriver::loadFiles() {
   loadJobs.clear();
 }
 
+// Reads the inputs, including the linker script given with -T.
+// Implements: IRS008
 void LinkerDriver::createFiles(opt::InputArgList &args) {
   llvm::TimeTraceScope timeScope("Load input files");
   SaveAndRestore saveDefer(deferLoad, true);
