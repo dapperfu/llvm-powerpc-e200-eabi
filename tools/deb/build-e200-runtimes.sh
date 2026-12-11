@@ -144,10 +144,21 @@ build_variant() {
 
     if [ "$enc" = vle ] && [ "$float" = hard ]; then
         local ewl=$WORK/ewl/$cpu
+        rm -rf "$ewl"
         mkdir -p "$ewl"
+        # The build-tree clang has no default triple and does not predefine __VLE__. EWL checks the compiler before it adds the variant flags, so the triple and -D__VLE__=1 are set on this cmake command.
+        #
+        # [Req: SRS229]
+        # [Reference: plans/20261211_111737_working-target-runtimes.md]
         run_log "$ewl.cmake.log" cmake -G Ninja -S "$EWL_SRC" -B "$ewl" \
             -DEWL_LLVM_ROOT="$BUILD" \
-            -DEWL_TARGET_FLAGS="--target=${TRIPLE};-mcpu=${cpu};-mvle;-mhard-float;-mbig-endian" \
+            -DCMAKE_C_COMPILER_TARGET="$TRIPLE" \
+            -DCMAKE_CXX_COMPILER_TARGET="$TRIPLE" \
+            -DCMAKE_ASM_COMPILER_TARGET="$TRIPLE" \
+            -DCMAKE_C_COMPILER_WORKS=ON \
+            -DCMAKE_CXX_COMPILER_WORKS=ON \
+            -DCMAKE_ASM_COMPILER_WORKS=ON \
+            -DEWL_TARGET_FLAGS="--target=${TRIPLE};-mcpu=${cpu};-mvle;-mhard-float;-mbig-endian;-D__VLE__=1" \
             -DEWL_LIB_OUT="$ewl/lib"
         run_log "$ewl.build.log" ninja -C "$ewl" ewl_c99 ewl_m ewl_rt ewl_hosted ewl_uart_e200
         cp "$ewl/lib/libc99.a" "$ewl/lib/libm.a" "$ewl/lib/librt.a" \
