@@ -93,13 +93,19 @@ echo "$VARIANTS" | while read -r name cpu vle float; do
   [ "$vle" = yes ] && flags="$flags -mvle"
   [ "$float" = soft ] && flags="$flags -msoft-float"
   dir=$WORK/$name
+  # The library is freestanding: compiler-rt's abort hook then traps instead
+  # of calling abort(), and the C++ personality routine (gcc_personality_v0.c,
+  # which needs the _Unwind_* functions) is left out by not looking for
+  # unwind.h.
+  # Implements: SRS135
   run "$dir.cmake.log" cmake -G Ninja -S "$ROOT/compiler-rt/lib/builtins" -B "$dir" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_COMPILER="$BIN/clang" -DCMAKE_ASM_COMPILER="$BIN/clang" \
     -DCMAKE_AR="$BIN/llvm-ar" -DCMAKE_RANLIB="$BIN/llvm-ranlib" \
     -DCMAKE_NM="$BIN/llvm-nm" \
     -DCMAKE_C_COMPILER_TARGET=$TRIPLE -DCMAKE_ASM_COMPILER_TARGET=$TRIPLE \
-    -DCMAKE_C_FLAGS="$flags" -DCMAKE_ASM_FLAGS="$flags" \
+    -DCMAKE_C_FLAGS="$flags -ffreestanding" -DCMAKE_ASM_FLAGS="$flags" \
+    -DHAVE_UNWIND_H=OFF \
     -DCMAKE_SYSTEM_NAME=Generic -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
     -DCOMPILER_RT_BAREMETAL_BUILD=ON -DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON \
     -DCOMPILER_RT_BUILTINS_ENABLE_PIC=OFF \

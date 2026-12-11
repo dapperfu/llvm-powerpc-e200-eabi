@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Check the e200z4251n3 runtime library of a build or installed tree: every
-# code section that is not empty carries the VLE flag, and the whole archive
-# decodes for e200z4251n3 with no unknown word and no privileged instruction.
+# code section that is not empty carries the VLE flag, the whole archive
+# decodes for e200z4251n3 with no unknown word and no privileged instruction,
+# and it needs no symbol outside itself but memcpy, memmove, memset and
+# memcmp.
 #
 # Usage: plans/tools/check_e200_runtime.sh RUNTIMES BIN
 #   RUNTIMES  the clang-runtimes directory, e.g. build/lib/clang-runtimes
-#   BIN       the directory of llvm-readelf and llvm-objdump
+#   BIN       the directory of llvm-readelf, llvm-objdump and llvm-nm
 #
 # Prints each failure and exits with status 1 if there is one.
 
@@ -38,7 +40,23 @@ check_runtime() {
   fi
 }
 
+# The library needs no symbol it does not define except the block memory
+# functions of the IRS, which the C library supplies.
+# Verifies: SRS135
+# Defines check undefined for the e200 target.
+check_undefined() {
+  local undef def extra
+  [ -f "$ARCHIVE" ] || return
+  undef=$("$2/llvm-nm" -u "$ARCHIVE" | awk 'NF == 2 { print $2 }' | sort -u)
+  def=$("$2/llvm-nm" -g --defined-only "$ARCHIVE" |
+    awk 'NF == 3 { print $3 }' | sort -u)
+  extra=$(comm -23 <(echo "$undef") <(echo "$def") |
+    grep -v -x -E 'memcpy|memmove|memset|memcmp' || true)
+  [ -z "$extra" ] || fail "undefined symbols outside the IRS set:" $extra
+}
+
 check_runtime "$1" "$2"
+check_undefined "$1" "$2"
 if [ "$failures" -gt 0 ]; then
   echo "$0: $failures failures" >&2
   exit 1
