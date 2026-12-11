@@ -7,14 +7,14 @@
 #   make check-prefix-bin  check the install path and tool prefix
 #   make check-pack-deb   check private shared libraries in the package
 #
-# The package installs at /opt/e200_toolchain. Executables in bin are named
+# The package installs at /opt/e200-toolchain. Executables in bin are named
 # with the powerpc-unknown-eabi- prefix. JOBS is the parallel build count
 # (nproc unless overridden). LINK_JOBS limits parallel links.
 # DEB_TAG selects one tag when several tags point at HEAD.
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
-override PREFIX := /opt/e200_toolchain
+override PREFIX := /opt/e200-toolchain
 override TOOL_PREFIX := powerpc-unknown-eabi-
 # Purpose: Keep the LLVM configure from building one unsuffixed builtins archive.
 # Rationale: That archive would be found for every CPU. The per-variant archives are built by tools/deb/build-e200-runtimes.sh after clang is installed.
