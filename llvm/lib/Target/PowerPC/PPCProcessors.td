@@ -173,6 +173,8 @@ def : ProcessorModel<"ppc64le", P8Model, ProcessorFeatures.P8Features>;
 // Reference: [Req: SRS280], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS281], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS282], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS272], plans/2026-12-10_an4802-scalar-fp.md
+// Reference: e200_references/instructions/AN4802.pdf, Table 3
 // Reference: [Req: SRS218], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS235], plans/2026-12-10_open-code-requirements.md
 def : ProcessorModel<"e200z0", NoSchedModel, [FeatureVLE]>;
@@ -181,17 +183,17 @@ def : ProcessorModel<"e200z1", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureI
 def : ProcessorModel<"e200z3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
 def : ProcessorModel<"e200z446n3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
 def : ProcessorModel<"e200z448n3", NoSchedModel, [FeatureVLE, FeatureSPE]>;
-def : ProcessorModel<"e200z4251n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
-def : ProcessorModel<"e200z425n3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z4251n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
+def : ProcessorModel<"e200z425n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
 def : ProcessorModel<"e200z4256n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
-def : ProcessorModel<"e200z4204n3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
-def : ProcessorModel<"e200z4201n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z4204n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
+def : ProcessorModel<"e200z4201n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
 def : ProcessorModel<"e200z210n3", NoSchedModel, [FeatureVLE]>;
 def : ProcessorModel<"e200z6", NoSchedModel, [FeatureBookE, FeatureHardFloat]>;
 def : ProcessorModel<"e200z759n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
 def : ProcessorModel<"e200z760", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
-def : ProcessorModel<"e200z7260n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z7260n3", NoSchedModel, [FeatureVLE]>;
 def : ProcessorModel<"e200z4d", NoSchedModel, [FeatureVLE, FeatureSPE]>;
 def : ProcessorModel<"e200z6vle", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureHardFloat]>;
-def : ProcessorModel<"e200z710n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
-def : ProcessorModel<"e200z425Bn3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z710n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
+def : ProcessorModel<"e200z425Bn3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
