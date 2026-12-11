@@ -94,7 +94,7 @@ clang/test/Driver/mpc5748g-multicore-flash.test	required	SRS228,STD107	Checks th
 clang/test/Sema/e200-inline-asm-registers.c	required	SRS111	Checks inline assembly register names, clobbers and constraints against the e200z4251n3 and a classic AltiVec core.	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
-compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
+compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133,SRS289	Adds the register save and restore functions to the runtime library build.	
 compiler-rt/lib/builtins/ppc/restgpr.S	required	SRS133	Register save and restore functions that compiler-generated code calls.	
 compiler-rt/lib/builtins/ppc/savegpr.S	required	SRS133	Register save and restore functions that compiler-generated code calls.	
 docs/bmw-security.html	document	SSS040	Security-research note on e200 cores identified in BMW production controllers.	Kept as a project page; no requirement asks for this page.
@@ -108,8 +108,8 @@ docs/.nojekyll	tooling	SSS040	Makes GitHub Pages serve docs/requirements_html, t
 docs/requirements_html/	document	SSS040	Generated StrictDoc HTML of the requirements, including the traceability matrix; never edited by hand.	
 docs/security-elevator-speech.html	document	SSS040	Security elevator speech page, merged from powerpc-unknown-eabi; no requirement asks for this content.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content.
 e200_references	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
-.gitignore	tooling	SRS178	Keeps the package written by make deb out of version control.	
-.gitmodules	build-dependency	SRS229	Declares the third-party/e200_ewl2 submodule, the EWL sources that the runtime build compiles.	
+.gitignore	tooling	SRS286	Keeps the package written by make deb out of version control.	
+.gitmodules	build-dependency	SRS287	Declares the third-party/e200_ewl2 submodule, the EWL sources that the runtime build compiles.	
 human.md	document	SSS040	Empty file reserved for human commentary.	No requirement asks for this file. It is empty and is not a requirement carrier.
 lldb/tools/driver/CMakeLists.txt	tooling	SSS040	Drops -static from the lldb driver link when LLVM_BUILD_STATIC is set, so the driver can link the shared liblldb.	No requirement asks for this host-build workaround.
 lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129,SRS118,SRS127,SRS130,IRS020	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
@@ -475,7 +475,7 @@ llvm/utils/spc58nh92/Makefile	build-dependency	SSS037	Differs from the pinned ba
 llvm/utils/spc58nh92/README.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 llvm/utils/spc58nh92/sections.ldinc	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 llvm/utils/spc58nh92/startup.S	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
-Makefile	tooling	SRS178,SRS230	Builds the tools, runtime library variants and headers into one install tree and packages it; restored at the user's request so a .deb can be generated. It also installs the EWL configuration file beside clang and checks the C library of the staged tree.	SRS178, SRS179: installs under the fixed prefix /opt/e200-toolchain rather than a tree that can be moved, and writes no SHA-256 manifest; its windows-toolchain target refers to the excluded utils/e200-windows
+Makefile	tooling	SRS286,SRS287,SRS288,SRS230	Builds Clang and LLD into build/llvm, stages /opt/e200-toolchain with prefixed tools, builds every runtime variant, installs the EWL configuration files, checks the tree and packages it.	SRS178, SRS179: installs under the fixed prefix /opt/e200-toolchain rather than a tree that can be moved, and writes no SHA-256 manifest; its windows-toolchain target refers to the excluded utils/e200-windows
 .nojekyll	tooling	SSS040	Makes GitHub Pages serve the published requirements HTML, whose _static directory Jekyll would otherwise drop.	
 plans/automotive.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 plans/catepillar_ecms.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
@@ -557,10 +557,8 @@ plans/single-reference/scope.tsv	document	SSS040	Planning or traceability record
 plans/single-reference/verification-gap-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
 plans/spc570_plan.md	document	SSS040	Planning or traceability record for the e200 branch.	
 plans/tools/apply_lsp_wiring.py	tooling	SRS237,SRS238,SRS239,SRS240	Idempotent script that wires FeatureLSP, the e200z425Bn3 model, and the LSP disassembler.	
-plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138,SRS229,SRS231,SRS135,SRS133	Builds the runtime library variants for the processor with the toolchain itself, and the EWL C library with its -lc linker script for the VLE variants with hardware floating point. Also: x Also: x Also: x Also: x	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
-plans/tools/check_e200_ewl.sh	required	SRS229,STD108,SRS230,STD109,SRS231,STD110,SRS178	Checks the EWL archives, the compile and link commands of the driver, and a copy of an installed tree at another path; make deb runs it on the staged tree.	
 plans/tools/double_reference_check.py	tooling	SSS040	Tool used to check or annotate the e200 traceability records.	
-plans/tools/e200_ewl.cfg	required	SRS230	Default configuration file of clang for its target: the EWL headers before clang's own, __PPC_EABI__ and the C99 configuration prefix.	
+plans/tools/e200_ewl.cfg	required	SRS230,SRS287	Default configuration file of clang for its target: the EWL headers before clang's own, __PPC_EABI__ and the C99 configuration prefix.	
 plans/tools/e200_image_check.py	tooling	IRS043,IRS040	Checks that every instruction of an image is implemented by the core and that the boot header is in place.	SSS038: has modes that compare against images built by NXP GCC
 plans/tools/e200_image_example/link.ld	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
 plans/tools/e200_image_example/main.c	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
@@ -631,7 +629,7 @@ reqs/trace/independent-review.md	tooling	SSS080	Independent review of the e200 r
 reqs/trace/instruction-inventory.tsv	tooling	SRS262	Mnemonic inventory referenced by the shared instruction-family requirements.	
 reqs/trace/open_requirements.tsv	tooling	SRS172,SSS040	States for each requirement still without a code or test link how it will be closed, so that no requirement is left open without a record.	
 reqs/trace/processor-capability-matrix.tsv	tooling	SSS081	Normative index of the processor capability rows in SRS003.	
-third-party/e200_ewl2	build-dependency	SRS229	The EWL C library sources that the runtime build compiles for each VLE variant with hardware floating point.	
+third-party/e200_ewl2	build-dependency	SRS287	The EWL C library sources that tools/deb/build-e200-runtimes.sh compiles for each VLE hard-float variant.	
 clang/tools/driver/driver.cpp	required	IRS009	Returns the exit status of the compiler driver.	
 lld/Common/ErrorHandler.cpp	required	IRS009	Exits the linker with its status.	
 lld/Common/Version.cpp	required	IRS012	Gives the linker version.	
@@ -641,5 +639,9 @@ llvm/tools/llvm-objcopy/ObjcopyOpts.td	build-dependency	IRS041	Declares the --sr
 llvm/tools/llvm-objcopy/ObjcopyOptions.cpp	build-dependency	IRS041	Reads --srec-forceS3 into the objcopy configuration for IRS041.	
 llvm/tools/llvm-objcopy/llvm-objcopy.cpp	required	SRS152	Removes the separate output file of llvm-objcopy and llvm-strip when a run reports an error.	
 llvm/lib/Target/PowerPC/PPCRegisterInfo.h	build-dependency	SRS170	Keeps CRRC and CRBITRC as the minimal classes of CR registers despite the VLE operand classes.	
-clang/test/Driver/Inputs/resource_dir_ppc_e200/lib/powerpc-unknown-unknown-eabi/e200z4251n3/vle/hard/libclang_rt.builtins.a	build-dependency	SRS284	Empty input archive for ppc-e200-runtime-dir.c; a fixture carries no link comment.	
 clang/test/Driver/ppc-e200-runtime-dir.c	required	SRS284	Regression test for: Runtime directory selection for e200 processors.	
+clang/test/Driver/Inputs/resource_dir_ppc_e200/lib/powerpc-unknown-unknown-eabi/e200z4251n3/vle/hard/libclang_rt.builtins.a	build-dependency	SRS284	Empty input archive for ppc-e200-runtime-dir.c; a fixture carries no link comment.	
+tools/deb/build-e200-runtimes.sh	tooling	SRS285,SRS288,SRS287,SRS286,SRS231,SRS135,SRS133	Builds the 32 builtins variants and the EWL libraries of the VLE hard-float variants with the build-tree Clang into the staged prefix.	
+tools/e200/smoke/check.sh	tooling	SRS291,SRS289,SRS285,SRS286,SRS287,SRS230,SRS231	Checks every runtime variant of an installed tree: the printed builtins archive exists, has the register save routines, and links freestanding and EWL programs.	
+tools/e200/smoke/freestanding.c	tooling	SRS291	Freestanding link program for the smoke check; needs __divdi3.	
+tools/e200/smoke/ewl.c	tooling	SRS291	EWL link program for the smoke check; calls printf and sqrt.	

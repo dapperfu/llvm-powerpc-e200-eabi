@@ -11,30 +11,28 @@
 #                                 container; see "Windows installer" below
 #   make windows-toolchain-clean  remove the installer and the zip
 #
-# The package holds clang, lld, lldb, the LLVM binutils, the compiler-rt
-# builtins for the e200 cores and the EWL C library (third-party/e200_ewl2),
-# which is compiled with that clang for each VLE runtime variant with hardware
-# floating point. clang uses EWL by default through the configuration file
-# beside it (plans/tools/e200_ewl.cfg), which names EWL relative to clang's
-# own directory, so the installed tree can be moved. It installs to
-# /opt/e200-toolchain and puts nothing else on the system except its
-# copyright file, so "dpkg -r powerpc-vle-llvm" removes it completely.
+# The package holds clang, lld, the LLVM binutils, a compiler-rt builtins
+# archive for each of the 32 e200 runtime variants and the EWL C library
+# (third-party/e200_ewl2) for the twelve VLE hard-float variants, all built
+# with the clang of the build tree by tools/deb/build-e200-runtimes.sh. Each
+# variant is in
+#   lib/clang/<major>/lib/powerpc-unknown-unknown-eabi/<cpu>/{vle|booke}/{hard|soft}
+# and clang picks the directory from -mcpu, -mvle/-mno-vle and the float ABI.
+# lib/clang/<major>/lib/powerpc-unknown-eabi links to the same tree. clang
+# uses EWL by default through bin/powerpc-unknown-unknown-eabi.cfg and
+# bin/powerpc-unknown-eabi.cfg (from plans/tools/e200_ewl.cfg), which name
+# EWL relative to clang's own directory, so the installed tree can be moved.
+# It installs to /opt/e200-toolchain and puts nothing else on the system
+# except its copyright file, so "dpkg -r powerpc-vle-llvm" removes it.
 #
-# The tools in the bin directory of the package carry the target triple as
-# a prefix (powerpc-unknown-eabi-clang, powerpc-unknown-eabi-ld.lld,
-# powerpc-unknown-eabi-llvm-objdump, ...), so that directory can be put in
-# PATH without hiding the clang, lld and llvm-* tools of the system. They
-# are links to the LLVM install tree in lib/llvm of the package, whose bin
-# directory has the same tools under their plain names; keep that one out
-# of PATH.
+# Every program in bin is renamed with the prefix powerpc-unknown-eabi-
+# (powerpc-unknown-eabi-clang, powerpc-unknown-eabi-ld.lld, ...), so that
+# directory can be put in PATH without hiding the system's tools. clang takes
+# its target from that prefix; the build-tree clang has no default target.
 #
-# The clang, lld and binutils tools are linked statically (DEB_STATIC=ON).
-# lldb cannot be linked statically, because liblldb is always a shared
-# library. lldb and liblldb.so are therefore linked dynamically, the package
-# ships liblldb.so, and it depends on the C library, the C++ standard library
-# and libgcc_s of the build host. With DEB_STATIC=OFF only libstdc++ is
-# linked statically and the package depends on the C library version of the
-# build host.
+# The tools are linked statically (DEB_STATIC=ON). With DEB_STATIC=OFF only
+# libstdc++ is linked statically. Either way the package depends on the C
+# library version of the build host.
 #
 # "make deb-toolchain" installs that host side on Ubuntu 20.04, 22.04, 24.04
 # and any later Ubuntu 2x.04 release, and on a derivative of one of those.
@@ -50,9 +48,9 @@ DEB_PREFIX  ?= /opt/e200-toolchain
 # Default target of the tools and the prefix of their names in
 # $(DEB_PREFIX)/bin. clang takes its target from this prefix.
 DEB_TRIPLE  ?= powerpc-unknown-eabi
-# The LLVM install tree, with the tools under their plain names.
-DEB_LLVM_DIR ?= $(DEB_PREFIX)/lib/llvm
-DEB_BUILD   ?= build-deb
+DEB_BUILD   ?= build/llvm
+# Variants of the runtime libraries built at once.
+DEB_JOBS    ?= $(shell nproc 2>/dev/null || echo 4)
 DEB_STATIC  ?= ON
 # Filename carries the Debian Version so artifacts sort by date, commit, dirty.
 DEB_OUT     ?= $(DEB_NAME)-$(DEB_VERSION).deb
@@ -63,7 +61,7 @@ DEB_CMAKE_ARGS ?=
 
 ROOT  := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 BUILD := $(abspath $(DEB_BUILD))
-STAGE := $(BUILD)/deb-root
+STAGE := $(abspath $(DEB_BUILD)/../deb-root)
 NINJA ?= ninja
 
 # LLVM needs CMake 3.31 or newer. Take the first one that is new enough from
@@ -75,11 +73,8 @@ CMAKE ?= $(shell for c in cmake $(wildcard $(HOME)/.local/share/cmake-*/bin/cmak
 	  if [ "$$(printf '%s\n' $(CMAKE_MIN) $$v | sort -V | head -n1)" = $(CMAKE_MIN) ]; then \
 	    command -v $$c; break; fi; done)
 
-# What goes in the package: the compiler, the linker, the debugger and the
-# binutils. lldb is built without Python, Lua, curses, libedit and libxml2, so
-# its run-time libraries are the C library, the C++ standard library, libgcc_s
-# and liblldb.so, which the package ships.
-DEB_COMPONENTS := clang clang-resource-headers lld lldb \
+# What goes in the package: the compiler, the linker and the binutils.
+DEB_COMPONENTS := clang clang-resource-headers lld \
 	llvm-ar llvm-ranlib llvm-nm llvm-objdump llvm-objcopy llvm-strip \
 	llvm-size llvm-readobj llvm-readelf llvm-strings llvm-cxxfilt \
 	llvm-symbolizer llvm-addr2line llvm-dwarfdump llvm-mc llc opt
@@ -89,20 +84,17 @@ space := $(empty) $(empty)
 ifeq ($(DEB_STATIC),ON)
 LINK_ARGS := -DLLVM_BUILD_STATIC=ON -DZLIB_USE_STATIC_LIBS=ON \
 	-DLLVM_USE_STATIC_ZSTD=ON
-# lldb needs these libraries of the build host; the versions are the installed
-# ones. Deferred (=) so that dpkg-query runs only in the deb recipe.
-DEB_DEPENDS = libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libstdc++6 (>= $(shell dpkg-query -W -f='$${Version}\n' libstdc++6 | head -n1)), libgcc-s1 (>= $(shell dpkg-query -W -f='$${Version}\n' libgcc-s1 | head -n1))
 else
 LINK_ARGS := -DLLVM_STATIC_LINK_CXX_STDLIB=ON
-DEB_DEPENDS := libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //'))
 endif
+DEB_DEPENDS := libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //'))
 
 # <llvm version>~git<commit date>.<commit>[.dirty]
 LLVM_VERSION := $(shell sed -n 's/^ *set(LLVM_VERSION_\(MAJOR\|MINOR\|PATCH\) \([0-9]*\))/\2/p' \
 	$(ROOT)/cmake/Modules/LLVMVersion.cmake | paste -sd.)
 GIT_STAMP := $(shell git -C $(ROOT) log -1 --date=format:%Y%m%d --format=%cd.%h 2>/dev/null)
 GIT_DIRTY := $(shell git -C $(ROOT) diff --quiet HEAD -- llvm clang lld compiler-rt cmake \
-	third-party/e200_ewl2 plans/tools/build_e200_runtimes.sh plans/tools/e200_ewl.cfg \
+	third-party/e200_ewl2 tools/deb tools/e200 plans/tools/e200_ewl.cfg \
 	2>/dev/null || echo .dirty)
 DEB_VERSION ?= $(LLVM_VERSION)$(if $(GIT_STAMP),~git$(GIT_STAMP)$(GIT_DIRTY))
 # Expanded only by the deb recipe: there is no dpkg on a Windows host.
@@ -119,10 +111,11 @@ deb:
 	@[ -f $(ROOT)/third-party/e200_ewl2/CMakeLists.txt ] || { echo "make deb: third-party/e200_ewl2 is not checked out; run git submodule update --init third-party/e200_ewl2" >&2; exit 1; }
 	$(CMAKE) -G Ninja -S $(ROOT)/llvm -B $(BUILD) \
 	  -DCMAKE_BUILD_TYPE=Release \
-	  -DCMAKE_INSTALL_PREFIX=$(DEB_LLVM_DIR) \
-	  -DLLVM_ENABLE_PROJECTS="clang;lld;lldb" \
+	  -DCMAKE_INSTALL_PREFIX=$(DEB_PREFIX) \
+	  -DLLVM_ENABLE_PROJECTS="clang;lld" \
 	  -DLLVM_TARGETS_TO_BUILD=PowerPC \
-	  -DLLVM_DEFAULT_TARGET_TRIPLE=$(DEB_TRIPLE) \
+	  -DLLVM_DEFAULT_TARGET_TRIPLE= \
+	  -DLLVM_BUILTIN_TARGETS= \
 	  -DLLVM_ENABLE_ASSERTIONS=OFF \
 	  -DLLVM_INSTALL_TOOLCHAIN_ONLY=OFF \
 	  "-DLLVM_DISTRIBUTION_COMPONENTS=$(subst $(space),;,$(strip $(DEB_COMPONENTS)))" \
@@ -130,45 +123,47 @@ deb:
 	  -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_DOCS=OFF \
 	  -DLLVM_ENABLE_BINDINGS=OFF -DLLVM_ENABLE_PLUGINS=OFF \
 	  -DCLANG_PLUGIN_SUPPORT=OFF \
-	  -DLLDB_ENABLE_PYTHON=OFF -DLLDB_ENABLE_LUA=OFF \
-	  -DLLDB_ENABLE_CURSES=OFF -DLLDB_ENABLE_LIBEDIT=OFF \
-	  -DLLDB_ENABLE_LIBXML2=OFF -DLLDB_INCLUDE_TESTS=OFF \
 	  -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_LIBEDIT=OFF \
 	  -DLLVM_ENABLE_LIBPFM=OFF \
 	  $(LINK_ARGS) $(DEB_CMAKE_ARGS)
 	$(NINJA) -C $(BUILD) distribution
 	rm -rf $(STAGE)
 	DESTDIR=$(STAGE) $(NINJA) -C $(BUILD) install-distribution-stripped
-	# compiler-rt builtins for each e200 multilib variant, and EWL for the
-	# VLE variants with hardware floating point, built with the clang that
-	# was just built.
-	PATH="$(dir $(CMAKE)):$$PATH" $(ROOT)/plans/tools/build_e200_runtimes.sh \
-	  $(BUILD) $(BUILD)/e200-rt
-	cp -a $(BUILD)/lib/clang-runtimes $(STAGE)$(DEB_LLVM_DIR)/lib/
-	# $(DEB_PREFIX)/bin: every executable as <triple>-<tool>, a relative
-	# link into the LLVM install tree. Replace that directory on every
-	# run so a name left by an earlier staging cannot stop the links.
-	# The .cfg file beside the tools is not a tool.
-	rm -rf $(STAGE)$(DEB_PREFIX)/bin
-	mkdir -p $(STAGE)$(DEB_PREFIX)/bin
-	for tool in $(STAGE)$(DEB_LLVM_DIR)/bin/*; do \
-	  if [ -L "$$tool" ] || { [ -f "$$tool" ] && [ -x "$$tool" ]; }; then \
-	    ln -sfnr "$$tool" "$(STAGE)$(DEB_PREFIX)/bin/$(DEB_TRIPLE)-$${tool##*/}" || exit 1; \
-	  fi; \
+	# Every program in bin gets the prefix $(DEB_TRIPLE)-; clang takes its
+	# target from it. Links among the tools (clang++ -> clang) are pointed
+	# at the renamed files.
+	# Implements: SRS286
+	for tool in $(STAGE)$(DEB_PREFIX)/bin/*; do \
+	  case "$${tool##*/}" in $(DEB_TRIPLE)-*|*.cfg) continue;; esac; \
+	  mv "$$tool" "$(STAGE)$(DEB_PREFIX)/bin/$(DEB_TRIPLE)-$${tool##*/}" || exit 1; \
 	done
-	# EWL by default: clang reads <normalized triple>.cfg from its own
-	# directory for its target, by whatever name it is run.
+	for link in $(STAGE)$(DEB_PREFIX)/bin/*; do \
+	  [ -L "$$link" ] || continue; \
+	  target=$$(readlink "$$link"); \
+	  case "$$target" in */*|$(DEB_TRIPLE)-*) ;; \
+	    *) ln -sfn "$(DEB_TRIPLE)-$$target" "$$link" || exit 1;; esac; \
+	done
+	# The builtins for every e200 variant and EWL for the VLE hard-float
+	# ones, rebuilt from scratch with the build-tree clang.
+	# Implements: SRS288
+	PATH="$(dir $(CMAKE)):$$PATH" $(ROOT)/tools/deb/build-e200-runtimes.sh \
+	  $(BUILD)/bin/clang $(STAGE)$(DEB_PREFIX) $(DEB_JOBS)
+	# EWL by default, for both spellings of the target.
+	# Implements: SRS287
 	# Implements: SRS230
-	triple=$$($(BUILD)/bin/clang --target=$(DEB_TRIPLE) -print-target-triple 2>/dev/null) && \
-	  [ -n "$$triple" ] && \
-	  install -m 644 $(ROOT)/plans/tools/e200_ewl.cfg $(STAGE)$(DEB_LLVM_DIR)/bin/$$triple.cfg
-	# The check copies the staged tree; on one file system that is links.
-	TMPDIR=$(BUILD) $(ROOT)/plans/tools/check_e200_ewl.sh $(STAGE)$(DEB_PREFIX)
+	for triple in powerpc-unknown-unknown-eabi powerpc-unknown-eabi; do \
+	  install -m 644 $(ROOT)/plans/tools/e200_ewl.cfg \
+	    $(STAGE)$(DEB_PREFIX)/bin/$$triple.cfg || exit 1; \
+	done
+	$(ROOT)/tools/e200/smoke/check.sh $(STAGE)$(DEB_PREFIX)
+	$(ROOT)/plans/tools/check_e200_runtime.sh \
+	  $$(echo $(STAGE)$(DEB_PREFIX)/lib/clang/*/lib/powerpc-unknown-unknown-eabi) \
+	  $(BUILD)/bin
 	install -D -m 644 $(ROOT)/LICENSE.TXT \
 	  $(STAGE)/usr/share/doc/$(DEB_NAME)/copyright
 	{ echo; \
-	  echo "The EWL C library in $(DEB_LLVM_DIR)/lib/clang-runtimes (the"; \
-	  echo "headers in ewl/include and the libc99.a, libm.a, librt.a,"; \
+	  echo "The EWL C library in $(DEB_PREFIX)/lib (the headers in"; \
+	  echo "lib/clang-runtimes/ewl/include and the libc99.a, libm.a, librt.a,"; \
 	  echo "libhosted.a and libuart_e200.a archives) is the Embedded Warrior"; \
 	  echo "Library 15.1 of Freescale Semiconductor, now NXP, built from"; \
 	  echo "third-party/e200_ewl2. Its copyright notices are those in its"; \
@@ -186,7 +181,7 @@ deb:
 	  echo "Priority: optional"; \
 	  echo "Homepage: https://llvm.org/"; \
 	  echo "Description: LLVM toolchain for PowerPC e200 cores with VLE"; \
-	  echo " clang, lld, lldb and the LLVM binutils for bare-metal PowerPC EABI,"; \
+	  echo " clang, lld and the LLVM binutils for bare-metal PowerPC EABI,"; \
 	  echo " with the compiler-rt builtins for the NXP e200 cores in Book E"; \
 	  echo " and VLE encodings, and the EWL C library for the VLE cores with"; \
 	  echo " hardware floating point, which clang uses by default. Installed"; \

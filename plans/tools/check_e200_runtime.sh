@@ -6,7 +6,8 @@
 # and it defines every helper of the IRS runtime interface.
 #
 # Usage: plans/tools/check_e200_runtime.sh RUNTIMES BIN
-#   RUNTIMES  the clang-runtimes directory, e.g. build/lib/clang-runtimes
+#   RUNTIMES  the triple runtime directory, e.g.
+#             /opt/e200-toolchain/lib/clang/<major>/lib/powerpc-unknown-unknown-eabi
 #   BIN       the directory of llvm-readelf, llvm-objdump, llvm-nm, llvm-mc
 #             and ld.lld
 #
@@ -14,7 +15,7 @@
 
 set -eu
 [ $# -eq 2 ] || { echo "usage: $0 RUNTIMES BIN" >&2; exit 2; }
-ARCHIVE=$1/e200z4251n3/lib/libclang_rt.builtins.a
+ARCHIVE=$1/e200z4251n3/vle/hard/libclang_rt.builtins.a
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 failures=0
 # Defines fail for the e200 target.

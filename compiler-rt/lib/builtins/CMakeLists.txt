@@ -1038,6 +1038,7 @@ set(nvptx64_SOURCES ${GENERIC_SOURCES})
 
 # The register save and restore functions of the 32-bit PowerPC ELF ABI.
 # Implements: SRS133
+# Implements: SRS289
 set(powerpc_SOURCES
   ppc/restgpr.S
   ppc/savegpr.S

@@ -308,7 +308,7 @@ plans/qemu-mpc5744p.md	excluded		Development notes that record existing work, me
 plans/spe2-encodings.tsv	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 plans/spe2pim-index.tsv	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 plans/spe2pim.md	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
-plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138	Builds the runtime library variants for the processor with the toolchain itself.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+tools/deb/build-e200-runtimes.sh	tooling	SRS134,SRS285	Builds the runtime library variants for the processor with the toolchain itself.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 plans/tools/check_spe2_probe.py	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 plans/tools/check_spe2pim_syntax.py	excluded		Vector SPE / SPE2 programming interface; no requirement names it and IRS011 forbids __SPE__ for the processor.	
 plans/tools/e200_devkit_check.sh	excluded		Runs against a board project outside this repository; no requirement names that project.	
