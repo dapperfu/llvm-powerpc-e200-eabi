@@ -10,7 +10,7 @@ IRS014	C1,C2	baseline	PPCAsmParser register parsing
 IRS016	C1,C2	baseline	AsmParser directives
 IRS018	C1,C2	baseline	PPCMCAsmInfo comment/separator
 IRS019	C1	baseline	Verified by ppc-e200-asm-output.c; C1 needs a link at the PowerPC instruction printer.
-IRS020	C1,C2	baseline	ELFObjectWriter header
+IRS020	C1,C2	code	Baseline writes e_flags 0; PPCEABI and Power-Arch-32-bit-ABI-supp-1.0-Embedded Table 4-1 require EF_PPC_EMB (0x80000000) in object and executable files.
 IRS027	C1,C2	baseline	PPCRegisterInfo/CallingConv roles
 IRS028	C1	baseline	clang PPC32 TargetInfo type sizes
 IRS029	C1,C2	document	long double format plus safety manual statement
@@ -37,7 +37,7 @@ SRS018	C1,C2	baseline	DWARF numbering in td
 SRS029	C1	document	inspection of single TableGen source
 SRS039	C1	code	link existing branch relaxation or add
 SRS041	C1,C2	baseline	generic AsmParser directives
-SRS044	C1,C2	baseline	ELF header from MC
+SRS044	C1,C2	code	Baseline llvm-mc writes e_flags 0; the IRS requires EF_PPC_EMB (0x80000000). Needs the PowerPC ELF streamer to set it.
 SRS046	C1,C2	too-much	object identity over all inputs; representative test only
 SRS047	C1,C2	baseline	MC symbol attributes
 SRS048	C1,C2	baseline	-g for assembly
@@ -77,7 +77,7 @@ SRS125	C1,C2	baseline	lld --gc-sections
 SRS126	C1,C2	baseline	lld -Map
 SRS127	C1,C2	too-much	needs VLE range-extension thunks or diagnostic test
 SRS128	C1,C2	baseline	lld symbol errors
-SRS130	C1,C2	baseline	lld ELF header
+SRS130	C1,C2	code	Baseline ld.lld writes e_flags 0 for elf32ppc; the IRS requires EF_PPC_EMB (0x80000000). Needs lld to set or propagate it.
 SRS131	C1,C2	baseline	lld init_array
 SRS132	C1,C2	baseline	lld debug sections/--strip-debug
 SRS133	C2	test	runtime completeness check
