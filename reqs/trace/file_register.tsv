@@ -17,7 +17,7 @@ clang/lib/CodeGen/CodeGenModule.cpp	required	SRS083,IRS005	Records the floating-
 clang/lib/Driver/ToolChain.cpp	required	SRS108	Computes the runtime library variant flags from the processor, VLE and floating-point option.	
 clang/lib/Driver/ToolChains/Arch/PPC.cpp	required	IRS004,SRS083,SRS221,IRS056,IRS058,IRS059,SRS217	Selects embedded or all-software floating point for the processor.	
 clang/lib/Driver/ToolChains/Arch/PPC.h	required	IRS004	Selects embedded or all-software floating point for the processor.	
-clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
+clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106,SRS108	Links PowerPC EABI bare-metal programs with the toolchain runtime and selects the e200 builtins directory from the processor, encoding, and float ABI.	
 clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
 clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150	Passes the target options, including the small data options, to the compiler.	
 clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
@@ -520,3 +520,7 @@ third-party/e200_ewl2	build-dependency	SRS229	The EWL C library sources that the
 plans/20261210_211313_deb-install-prefix.md	document	SSS042	Records the Debian install path /opt/e200_toolchain and the powerpc-unknown-eabi- executable prefix.	
 tools/deb/prefix-bin.sh	tooling	SRS178	Renames each file in the staged bin directory so its name starts with powerpc-unknown-eabi-, and adds powerpc-unknown-eabi-ld when lld is present.	
 tools/deb/test-prefix-bin.sh	tooling	SRS178	Checks the rename on a fake bin directory and checks that make deb keeps /opt/e200_toolchain.	
+clang/test/Driver/ppc-e200-builtins.c	required	SRS108	Checks that -print-libgcc-file-name names the e200 variant directory.	
+plans/20261211_111737_working-target-runtimes.md	document	SSS040	Plan for one compiler-rt archive per working e200 target and EWL for each VLE hard-float variant.	
+tools/deb/build-e200-runtimes.sh	tooling	SRS108,SRS133,SRS229,SRS230,SRS231	Builds and installs those archives and the EWL libraries with the just-built clang.	
+tools/e200/smoke/ewl.c	required	SRS231	C program that calls printf and sqrt for a VLE hard-float variant.	
