@@ -84,6 +84,8 @@ constexpr EnumStringDef<MCAsmInfo::AtSpecifierKind> ELFAtSpecifierDefs[] = {
     {{"sda21"}, PPC::S_SDA21},
     {{"sda21@l"}, PPC::S_SDA21_LO},
     {{"sdarel"}, PPC::S_SDAREL},
+    {{"sdarel@h"}, PPC::S_SDAREL_HI},
+    {{"sdarel@ha"}, PPC::S_SDAREL_HA},
     {{"<<invalid>>"}, PPC::S_PCREL_OPT},
     {{"tls"}, PPC::S_TLS},
     {{"tls@pcrel"}, PPC::S_TLS_PCREL},

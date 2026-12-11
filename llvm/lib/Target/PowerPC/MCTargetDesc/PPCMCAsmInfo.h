@@ -121,7 +121,9 @@ enum Specifier {
   // Constraints: These do not change the meaning of @l, @h, or @ha.
   // Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, Table 2-4
   // Reference: Req: IRS022, plans/20261210_213234_e200-all-llvm-tools.md
-  S_SDAREL,    // symbol@sdarel
+  S_SDAREL,     // symbol@sdarel
+  S_SDAREL_HI, // symbol@sdarel@h
+  S_SDAREL_HA, // symbol@sdarel@ha
   S_SDA21,     // symbol@sda21
   S_SDA21_LO,  // symbol@sda21@l
 };
