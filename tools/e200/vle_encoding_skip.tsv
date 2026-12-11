@@ -1,0 +1,13 @@
+mnemonic	form	opcode	reason
+e_lbz	D	30000000	already defined in PPCInstrVLE.td
+e_lha	D	38000000	already defined in PPCInstrVLE.td
+e_lhz	D	58000000	already defined in PPCInstrVLE.td
+e_lwz	D	50000000	already defined in PPCInstrVLE.td
+e_stb	D	34000000	already defined in PPCInstrVLE.td
+e_sth	D	5C000000	already defined in PPCInstrVLE.td
+e_stw	D	54000000	already defined in PPCInstrVLE.td
+se_bctrl	C	0007	LK=1 form is printed in VLEPEM section 3 and was absent from the table
+se_blrl	C	0005	LK=1 form is printed in VLEPEM section 3 and was absent from the table
+e_or2is	I16L	7000C800	opcode already used by e_and2i.
+# shared Book E rows left in the classic decoder: 587
+# VLE definitions emitted: 126
