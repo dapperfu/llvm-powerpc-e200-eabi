@@ -1230,8 +1230,11 @@ def IsPPC4xx  : Predicate<"Subtarget->isPPC4xx()">;
 def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
 // Defines the spe instruction.
+// In VLE code SPE mnemonics need the spe feature, so e200 cores without SPE
+// reject them. Elsewhere the assembler accepts them, as the baseline release
+// does.
 def HasSPE  : Predicate<"Subtarget->hasSPE()">,
-              AssemblerPredicate<(all_of FeatureSPE), "spe">;
+              AssemblerPredicate<(any_of FeatureSPE, (none_of FeatureVLE)), "spe">;
 // Records the e200 behavior covered by PPCFeatures.
 // [Req: SRS239]
 
