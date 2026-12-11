@@ -236,6 +236,12 @@ def EFDTSTLT       : EFXForm_3<765, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
 }
 
 // Single-precision floating point
+// Purpose: Select embedded single-precision operations in general-purpose registers.
+// Rationale: The SPE manual defines these scalar operations on GPRs, which is the soft-or-embedded f32 lowering.
+// Assumptions: HasSPE is set only when the processor capability row marks SPE or EFPU2 and does not prohibit SPE.
+// Constraints: A processor that prohibits SPE does not match these patterns.
+// Reference: e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+// Reference: [Req: SRS078], plans/2026-12-10_open-code-requirements.md
 def EFSABS         : EFXForm_2<708, (outs spe4rc:$RT), (ins spe4rc:$RA),
                                 "efsabs $RT, $RA", IIC_FPSGeneral,
                                 [(set f32:$RT, (fabs f32:$RA))]>;
