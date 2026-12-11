@@ -361,7 +361,7 @@ llvm/utils/spc58nh92/Makefile	build-dependency	SSS037	Differs from the pinned ba
 llvm/utils/spc58nh92/README.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 llvm/utils/spc58nh92/sections.ldinc	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 llvm/utils/spc58nh92/startup.S	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
-Makefile	tooling	SRS178	Installs clang, lld, and the LLVM tools at /opt/e200_toolchain, prefixes each bin name with powerpc-unknown-eabi-, writes the SHA-256 manifest, and packs the Debian package.	SRS178: dpkg installs the tree at the absolute path /opt/e200_toolchain. Executables use an $ORIGIN rpath into lib, and llvm-config still reports that absolute prefix.
+Makefile	tooling	SRS178	Installs clang, lld, and the LLVM tools at /opt/e200-toolchain, prefixes each bin name with powerpc-unknown-eabi-, writes the SHA-256 manifest, and packs the Debian package.	SRS178: dpkg installs the tree at the absolute path /opt/e200-toolchain. Executables use an $ORIGIN rpath into lib, and llvm-config still reports that absolute prefix.
 .nojekyll	tooling	SSS040	Makes GitHub Pages serve the published requirements HTML, whose _static directory Jekyll would otherwise drop.	
 plans/automotive.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 plans/catepillar_ecms.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
@@ -519,7 +519,7 @@ reqs/trace/processor-capability-matrix.tsv	tooling	SSS081	Normative index of the
 third-party/e200_ewl2	build-dependency	SRS229	The EWL C library sources that the runtime build compiles for each VLE variant with hardware floating point.	
 plans/20261210_211313_deb-install-prefix.md	document	SSS042	Records the Debian install path /opt/e200_toolchain and the powerpc-unknown-eabi- executable prefix.	
 tools/deb/prefix-bin.sh	tooling	SRS178	Renames each file in the staged bin directory so its name starts with powerpc-unknown-eabi-, and adds powerpc-unknown-eabi-ld when lld is present.	
-tools/deb/test-prefix-bin.sh	tooling	SRS178	Checks the rename on a fake bin directory and checks that make deb keeps /opt/e200_toolchain.	
+tools/deb/test-prefix-bin.sh	tooling	SRS178	Checks the rename on a fake bin directory and checks that make deb keeps /opt/e200-toolchain.	
 clang/test/Driver/ppc-e200-builtins.c	required	SRS108	Checks that -print-libgcc-file-name names the e200 variant directory.	
 plans/20261211_111737_working-target-runtimes.md	document	SSS040	Plan for one compiler-rt archive per working e200 target and EWL for each VLE hard-float variant.	
 tools/deb/build-e200-runtimes.sh	tooling	SRS108,SRS133,SRS229,SRS230,SRS231	Builds and installs those archives and the EWL libraries with the just-built clang.	
