@@ -112,8 +112,16 @@ void PPCSubtarget::initSubtargetFeatures(StringRef CPU, StringRef TuneCPU,
     report_fatal_error(
         "SPE and traditional floating point cannot both be enabled.\n", false);
 
-  // If not SPE, set standard FPU
-  if (!HasSPE)
+  // Purpose: Keep the classic FPU off when AN4802 gives scalar embedded floating point or no floating point.
+  // Rationale: The generic path turns the classic FPU on for every processor that does not have SPE.
+  // Assumptions: HasScalarEFP is set only for Table 3 rows whose floating-point column is Scalar.
+  // Constraints: e200z7260n3 is vector SPE2, and e200z210n3 has no floating point. Neither is classic FPU.
+  // Reference: [Req: SRS272], plans/2026-12-10_an4802-scalar-fp.md
+  // Reference: [Req: SRS274], plans/2026-12-10_an4802-scalar-fp.md
+  // Reference: [Req: SRS278], plans/2026-12-10_an4802-scalar-fp.md
+  // Reference: e200_references/instructions/AN4802.pdf, Table 3
+  if (!HasSPE && !HasScalarEFP && CPUName != "e200z210n3" &&
+      CPUName != "e200z7260n3")
     HasFPU = true;
 
   StackAlignment = getPlatformStackAlignment();
