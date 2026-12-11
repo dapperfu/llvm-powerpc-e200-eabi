@@ -3257,6 +3257,8 @@ CodeGenModule::getMostBaseClasses(const CXXRecordDecl *RD) {
   return MostBases.takeVector();
 }
 
+// Applies noinline among the function attributes.
+// Implements: SRS110
 void CodeGenModule::SetLLVMFunctionAttributesForDefinition(GlobalDecl GD,
                                                            llvm::Function *F) {
   const Decl *D = GD.getDecl();
@@ -3538,6 +3540,8 @@ static bool shouldKeepInlineFunction(llvm::GlobalValue::LinkageTypes Linkage,
          Linkage != llvm::GlobalValue::AvailableExternallyLinkage;
 }
 
+// Applies used and the alignment attribute.
+// Implements: SRS110
 void CodeGenModule::SetCommonAttributes(GlobalDecl GD, llvm::GlobalValue *GV) {
   const Decl *D = GD.getDecl();
   if (isa_and_nonnull<NamedDecl>(D))
@@ -3712,6 +3716,8 @@ bool CodeGenModule::GetCPUAndFeaturesAttributes(GlobalDecl GD,
   return AddedAttr;
 }
 
+// Applies the section attribute and #pragma clang section.
+// Implements: SRS110
 void CodeGenModule::setNonAliasAttributes(GlobalDecl GD,
                                           llvm::GlobalObject *GO) {
   const Decl *D = GD.getDecl();
@@ -6967,6 +6973,8 @@ void CodeGenModule::EmitGlobalVarDefinition(const VarDecl *D,
       DI->EmitGlobalVariable(GV, D);
 }
 
+// Gives weak linkage to a declaration with the weak attribute.
+// Implements: SRS110
 llvm::GlobalValue::LinkageTypes
 CodeGenModule::getLLVMLinkageForDeclarator(const DeclaratorDecl *D,
                                            GVALinkage Linkage) {

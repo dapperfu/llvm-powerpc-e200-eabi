@@ -1,0 +1,43 @@
+# REQUIRES: powerpc-registered-target
+# RUN: rm -rf %t && split-file %s %t && cd %t
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config \
+# RUN:   -O2 -c a.c -o a.o
+# RUN: llvm-readelf -s -S a.o | FileCheck %s
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config \
+# RUN:   -O2 -S a.c -o - | FileCheck %s --check-prefix=ASM
+#
+# The section attribute and #pragma clang section place objects and
+# functions in named sections; aligned sets alignment; weak gives a weak
+# symbol; used keeps an unreferenced static object; noinline keeps a call.
+#
+# Verifies: SRS110
+
+# CHECK-DAG: ] .mydata PROGBITS {{[0-9a-f]+ [0-9a-f]+ [0-9a-f]+}} 00 WA 0 0 64
+# CHECK-DAG: ] .mytext PROGBITS {{[0-9a-f]+ [0-9a-f]+ [0-9a-f]+}} 00 AX
+# CHECK-DAG: ] .pdata PROGBITS {{[0-9a-f]+ [0-9a-f]+ [0-9a-f]+}} 00 WA
+# CHECK-DAG: OBJECT  GLOBAL DEFAULT {{[0-9]+}} in_sect
+# CHECK-DAG: OBJECT  LOCAL  DEFAULT {{[0-9]+}} kept
+# CHECK-DAG: FUNC    WEAK   DEFAULT {{[0-9]+}} weak_fn
+# CHECK-DAG: OBJECT  GLOBAL DEFAULT {{[0-9]+}} pragma_obj
+
+# ASM-LABEL: caller:
+# ASM:       e_bl callee
+# ASM:       .section .mydata,"aw"
+# ASM:       .p2align 3
+# ASM-NEXT:  in_sect:
+# ASM:       .p2align 6
+# ASM-NEXT:  aligned_obj:
+# ASM-NOT:   dropped
+
+#--- a.c
+__attribute__((section(".mydata"), aligned(8))) int in_sect = 1;
+__attribute__((section(".mydata"), aligned(64))) int aligned_obj = 2;
+__attribute__((section(".mytext"))) int in_text_fn(void) { return 3; }
+__attribute__((weak)) int weak_fn(void) { return 4; }
+__attribute__((used)) static int kept = 5;
+static int dropped = 6;
+__attribute__((noinline)) int callee(int a) { return a + 1; }
+int caller(int a) { return callee(a) * 2; }
+#pragma clang section data = ".pdata"
+int pragma_obj = 7;
+#pragma clang section data = ""
