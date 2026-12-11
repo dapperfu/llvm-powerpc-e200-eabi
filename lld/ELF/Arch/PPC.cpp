@@ -713,9 +713,17 @@ static void applyVleOrEmb(Ctx &ctx, uint8_t *loc, const Relocation &rel,
   case R_PPC_VLE_SDA21_LO: {
     int reg = 0;
     int64_t off = placedOffset(ctx, loc, rel, val, &reg);
-    if (rel.type == R_PPC_VLE_SDA21)
-      checkInt(ctx, loc, off, 16, rel);
     uint32_t imm = lo(off);
+    /*
+     * Purpose: Range-check a VLE SDA21 offset only when it is stored as a 16-bit displacement from a non-zero base.
+     * Rationale: Table 2-5 stores the low 16 bits and sign-extends them into e_li when the base register is 0. That form is the sdata0 case, and the full address is not required to fit in 16 bits.
+     * Assumptions: reg is 13, 2, or 0, chosen from the symbol's small-data section.
+     * Constraints: R_PPC_VLE_SDA21_LO stays unchecked because it is defined as #lo. A non-zero base still rejects an offset outside signed 16 bits.
+     * Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, Table 2-5
+     * Reference: Req: SRS117, plans/20261210_213234_e200-all-llvm-tools.md
+     */
+    if (rel.type == R_PPC_VLE_SDA21 && reg != 0)
+      checkInt(ctx, loc, off, 16, rel);
     if (reg == 0) {
       uint32_t insn = (read32(ctx, loc) & 0x03e00000u) | (28u << 26);
       write32(ctx, loc, insn);
