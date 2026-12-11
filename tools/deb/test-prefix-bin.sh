@@ -1,5 +1,5 @@
 #!/bin/sh
-# Purpose: Check that staged toolchain executables gain the powerpc-unknown-eabi- prefix and that the package path stays /opt/e200_toolchain.
+# Purpose: Check that staged toolchain executables gain the powerpc-unknown-eabi- prefix and that the package path stays /opt/e200-toolchain.
 # Rationale: The rename and the install path can be checked on a fake bin directory, without building LLVM.
 # Assumptions: prefix-bin.sh is the program make deb runs, and GNU make is on PATH.
 # Constraints: The test does not configure or compile the toolchain.
@@ -29,18 +29,18 @@ if [ ! -x "$script" ]; then
     fail "prefix-bin.sh is not executable"
 fi
 
-grep -F 'override PREFIX := /opt/e200_toolchain' "$repo/Makefile" >/dev/null \
-    || fail "Makefile PREFIX is not /opt/e200_toolchain"
+grep -F 'override PREFIX := /opt/e200-toolchain' "$repo/Makefile" >/dev/null \
+    || fail "Makefile PREFIX is not /opt/e200-toolchain"
 grep -F 'override TOOL_PREFIX := powerpc-unknown-eabi-' "$repo/Makefile" >/dev/null \
     || fail "Makefile TOOL_PREFIX is not powerpc-unknown-eabi-"
 
 install_line=$(make -C "$repo" -n deb PREFIX=/tmp/not-the-package TOOL_PREFIX=host- 2>/dev/null \
     | grep -F 'CMAKE_INSTALL_PREFIX=' || true)
 case $install_line in
-    *"CMAKE_INSTALL_PREFIX='/opt/e200_toolchain'"*)
+    *"CMAKE_INSTALL_PREFIX='/opt/e200-toolchain'"*)
         ;;
     *)
-        fail "make deb does not install to /opt/e200_toolchain: $install_line"
+        fail "make deb does not install to /opt/e200-toolchain: $install_line"
         ;;
 esac
 prefix_line=$(make -C "$repo" -n deb PREFIX=/tmp/not-the-package TOOL_PREFIX=host- 2>/dev/null \
@@ -53,10 +53,10 @@ case $prefix_line in
         ;;
 esac
 case $prefix_line in
-    *"/opt/e200_toolchain/bin"*)
+    *"/opt/e200-toolchain/bin"*)
         ;;
     *)
-        fail "make deb does not prefix /opt/e200_toolchain/bin: $prefix_line"
+        fail "make deb does not prefix /opt/e200-toolchain/bin: $prefix_line"
         ;;
 esac
 
