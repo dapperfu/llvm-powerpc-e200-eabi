@@ -40,7 +40,6 @@ SRS123	C1,C2	baseline	lld region overflow
 SRS125	C1,C2	baseline	lld --gc-sections
 SRS126	C1,C2	baseline	lld -Map
 SRS127	C1,C2	too-much	needs VLE range-extension thunks or diagnostic test
-SRS128	C1,C2	baseline	lld symbol errors
 SRS130	C1,C2	code	Baseline ld.lld writes e_flags 0 for elf32ppc; the IRS requires EF_PPC_EMB (0x80000000). Needs lld to set or propagate it.
 SRS131	C1,C2	baseline	lld init_array
 SRS132	C1,C2	baseline	lld debug sections/--strip-debug

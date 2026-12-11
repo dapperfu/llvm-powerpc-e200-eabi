@@ -552,6 +552,8 @@ bool Symbol::shouldReplace(Ctx &ctx, const Defined &other) const {
   return !isGlobal() && other.isGlobal();
 }
 
+// Reports an error for a duplicate strong definition.
+// Implements: SRS128
 void elf::reportDuplicate(Ctx &ctx, const Symbol &sym, const InputFile *newFile,
                           InputSectionBase *errSec, uint64_t errOffset) {
   if (ctx.arg.allowMultipleDefinition)

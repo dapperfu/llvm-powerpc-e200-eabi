@@ -640,6 +640,8 @@ static void reportUndefinedSymbol(Ctx &ctx, const UndefinedDiag &undef,
     ctx.e.error(msg.str(), ErrorTag::SymbolNotFound, {sym.getName()});
 }
 
+// Reports an error for each undefined strong reference.
+// Implements: SRS128
 void elf::reportUndefinedSymbols(Ctx &ctx) {
   // Find the first "undefined symbol" diagnostic for each diagnostic, and
   // collect all "referenced from" lines at the first diagnostic.
