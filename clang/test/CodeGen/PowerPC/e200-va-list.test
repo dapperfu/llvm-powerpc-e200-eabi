@@ -1,0 +1,40 @@
+# RUN: split-file %s %t
+# RUN: %clang_cc1 -triple powerpc-unknown-eabi -target-cpu e200z4251n3 \
+# RUN:   -O1 -emit-llvm -o - %t/va.c | FileCheck %s
+#
+# va_list has the SVR4 layout: a one-element array of a 12-byte structure
+# holding the GPR count (char), the FPR count (char), a reserved short, the
+# overflow argument area pointer and the register save area pointer. On a
+# core without floating-point registers, a double is fetched from an
+# even-aligned GPR pair (two of the eight GPR slots) and, past r10, from the
+# overflow area aligned to 8 bytes.
+#
+# Verifies: IRS033
+
+# CHECK: %struct.__va_list_tag = type { i8, i8, i16, ptr, ptr }
+
+# CHECK-LABEL: define{{.*}} i32 @size()
+# CHECK:       ret i32 12
+
+# CHECK-LABEL: define{{.*}} double @dbl(
+# CHECK:       %numUsedRegs = load i8, ptr %ap
+# CHECK:       [[N1:%.*]] = add i8 %numUsedRegs, 1
+# CHECK:       icmp ult i8 [[N1]], 8
+# CHECK:       [[EVEN:%.*]] = and i8 [[N1]], 6
+# CHECK:       getelementptr inbounds nuw i8, ptr %ap, i32 8
+# CHECK:       add nuw nsw i8 [[EVEN]], 2
+# CHECK:       using_overflow:
+# CHECK:       getelementptr inbounds nuw i8, ptr %ap, i32 4
+# CHECK:       call align 8 ptr @llvm.ptrmask.p0.i32(ptr {{.*}}, i32 -8)
+
+#--- va.c
+#include <stdarg.h>
+unsigned size(void) { return sizeof(va_list); }
+double dbl(int n, ...) {
+  va_list ap;
+  double v;
+  va_start(ap, n);
+  v = va_arg(ap, double);
+  va_end(ap);
+  return v;
+}

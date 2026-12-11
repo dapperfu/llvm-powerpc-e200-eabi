@@ -12,7 +12,7 @@ clang/lib/AST/TextNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names th
 clang/lib/AST/TypePrinter.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/Basic/Targets.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 clang/lib/Basic/Targets/PPC.cpp	required	SRS104,IRS011,SRS007,SRS107,SRS220,SRS221,IRS055,IRS056,IRS048,IRS049,SRS182,SRS213,SRS214,SRS217,SRS232	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
-clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103,IRS057,SRS213,SRS232	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103,IRS057,SRS213,SRS232,IRS033	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/CodeGen/CodeGenModule.cpp	required	SRS083,IRS005	Records the floating-point choice of the processor on the module.	
 clang/lib/Driver/ToolChain.cpp	required	SRS108	Computes the runtime library variant flags from the processor, VLE and floating-point option.	
 clang/lib/Driver/ToolChains/Arch/PPC.cpp	required	IRS004,SRS083,SRS221,IRS056,IRS058,IRS059,SRS217	Selects embedded or all-software floating point for the processor.	
@@ -22,7 +22,7 @@ clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-
 clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150	Passes the target options, including the small data options, to the compiler.	
 clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
 clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
-clang/lib/CodeGen/Targets/PPC.cpp	required	SRS087	Classifies PPC32 return values, including aggregates, for the e200 ABI.	
+clang/lib/CodeGen/Targets/PPC.cpp	required	SRS087,IRS033	Classifies PPC32 return values, including aggregates, for the e200 ABI.	
 clang/test/CodeGenCXX/ppc-eabi-mangle.cpp	required	SRS112	Regression test for: C++ binary interface.	
 clang/test/CodeGen/PowerPC/lsp-builtins.c	required	SRS240,STD117	Clang test that the LSP builtins lower to the LSP intrinsics.	
 clang/test/CodeGen/PowerPC/ppc32-sdata.c	required	SRS071,IRS005	Regression test for: Small data areas; Small data options.	SRS212: runs only under e200z4, none of which a requirement names
@@ -33,6 +33,7 @@ clang/test/CodeGen/PowerPC/ppc-e200-reproducible.c	required	SRS156	Checks that t
 clang/test/CodeGen/PowerPC/ppc-e200-sections.c	required	IRS025	Checks the section of each kind of code and data, with and without small data.	
 clang/test/CodeGen/PowerPC/ppc-sfvarargs.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 clang/test/CodeGen/PowerPC/e200-abi-return-aggregate.test	required	SRS087	Checks that small aggregates return in registers and larger ones in memory.	
+clang/test/CodeGen/PowerPC/e200-va-list.test	required	IRS033	Checks the SVR4 va_list layout and va_arg of a double without floating-point registers.	
 clang/test/Driver/baremetal-multilib-ppc-e200.yaml	required	SRS108	Regression test for: Runtime library selection.	SRS212: also runs under e200z1, e200z4
 clang/test/Driver/ppc-e200-ambiguous.c	required	SRS238,SRS207,SRS217,IRS054	Rejects preproduction and ambiguous MPC5777 names; keeps other family rejects.	
 clang/test/Driver/ppc-e200-baremetal.c	required	SRS106	Checks that the driver uses ld.lld and the toolchain runtime directory and runs no GCC tool.	

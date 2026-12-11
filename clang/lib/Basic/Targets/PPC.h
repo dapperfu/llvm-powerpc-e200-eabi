@@ -545,6 +545,8 @@ public:
     MaxAtomicPromoteWidth = MaxAtomicInlineWidth = 32;
   }
 
+  // The SVR4 va_list structure.
+  // Implements: IRS033
   BuiltinVaListKind getBuiltinVaListKind() const override {
     // This is the ELF definition
     return TargetInfo::PowerABIBuiltinVaList;

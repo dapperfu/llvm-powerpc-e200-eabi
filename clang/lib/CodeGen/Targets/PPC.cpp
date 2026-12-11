@@ -471,6 +471,10 @@ ABIArgInfo PPC32_SVR4_ABIInfo::classifyReturnType(QualType RetTy) const {
 
 // TODO: this implementation is now likely redundant with
 // DefaultABIInfo::EmitVAArg.
+// Fetches a variable argument through the SVR4 va_list; without FPRs a
+// double comes from an even-aligned GPR pair or the 8-byte aligned overflow
+// area.
+// Implements: IRS033
 RValue PPC32_SVR4_ABIInfo::EmitVAArg(CodeGenFunction &CGF, Address VAList,
                                      QualType Ty, AggValueSlot Slot) const {
   if (getTarget().getTriple().isOSDarwin()) {
