@@ -29,6 +29,8 @@
 #include "llvm/MC/MCInst.h"
 #include "llvm/MC/MCInstrDesc.h"
 #include "llvm/MC/MCObjectWriter.h"
+#include "llvm/ADT/StringRef.h"
+#include "llvm/MC/MCSectionELF.h"
 #include "llvm/Support/SourceMgr.h"
 
 using namespace llvm;
@@ -80,8 +82,36 @@ void PPCELFStreamer::emitPrefixedInstruction(const MCInst &Inst,
   }
 }
 
+void PPCELFStreamer::markVLE(const MCSubtargetInfo &STI) {
+  // Purpose: Mark a VLE code section and record the VLE APU note.
+  // Rationale: VLEPIM section 2.2.2 selects decoding from SHF_PPC_VLE, and section 2.2.1 records identifier 0x0104.
+  // Assumptions: The note is emitted once per object. Revision 1 is the revision VLEPIM Table 2-1 illustrates.
+  // Constraints: A CPU without FeatureVLE does not set the flag. The note section itself is not marked executable.
+  // Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.1 and Table 2-1
+  // Reference: Req: IRS021, plans/20261210_213234_e200-all-llvm-tools.md
+  // Reference: Req: IRS024, plans/20261210_213234_e200-all-llvm-tools.md
+  if (!STI.hasFeature(PPC::FeatureVLE))
+    return;
+  auto *Sec = dyn_cast_or_null<MCSectionELF>(getCurrentSectionOnly());
+  if (!Sec)
+    return;
+  Sec->setFlags(Sec->getFlags() | ELF::SHF_PPC_VLE);
+  if (EmittedApuInfo)
+    return;
+  EmittedApuInfo = true;
+  pushSection();
+  switchSection(getContext().getELFSection(".PPC.EMB.apuinfo", ELF::SHT_NOTE, 0));
+  emitInt32(8);
+  emitInt32(4);
+  emitInt32(2);
+  emitBytes(StringRef("APUinfo\0", 8));
+  emitInt32(0x01040001);
+  popSection();
+}
+
 void PPCELFStreamer::emitInstruction(const MCInst &Inst,
                                      const MCSubtargetInfo &STI) {
+  markVLE(STI);
   auto &Emitter = static_cast<PPCMCCodeEmitter &>(getAssembler().getEmitter());
 
   // If the instruction is a part of the GOT to PC-Rel link time optimization

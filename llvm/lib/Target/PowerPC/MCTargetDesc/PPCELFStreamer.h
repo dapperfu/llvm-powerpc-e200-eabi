@@ -29,6 +29,7 @@ class PPCELFStreamer : public MCELFStreamer {
   // instruction or not, the label may refer to the instruction or the nop.
   MCSymbol *LastLabel;
   SMLoc LastLabelLoc;
+  bool EmittedApuInfo = false;
 
 public:
   PPCELFStreamer(MCContext &Context, std::unique_ptr<MCAsmBackend> MAB,
@@ -40,6 +41,7 @@ public:
   // EmitLabel updates LastLabel and LastLabelLoc when a new label is emitted.
   void emitLabel(MCSymbol *Symbol, SMLoc Loc = SMLoc()) override;
 private:
+  void markVLE(const MCSubtargetInfo &STI);
   void emitPrefixedInstruction(const MCInst &Inst, const MCSubtargetInfo &STI);
   void emitGOTToPCRelReloc(const MCInst &Inst);
   void emitGOTToPCRelLabel(const MCInst &Inst);
