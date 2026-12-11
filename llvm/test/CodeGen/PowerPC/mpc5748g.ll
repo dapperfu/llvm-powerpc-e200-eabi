@@ -7,8 +7,8 @@
 ; [Req: STD098]
 ; [Req: STD099]
 
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj -o %t420.o %S/mpc5748g-empty.ll
-; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj -o %t210.o %S/mpc5748g-empty.ll
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4204n3 -filetype=obj -o %t420.o %S/Inputs/mpc5748g-empty.ll
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z210n3 -filetype=obj -o %t210.o %S/Inputs/mpc5748g-empty.ll
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4204n3 %s -o - | FileCheck %s --check-prefixes=Z420,BOTH
 ; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z210n3 %s -o - | FileCheck %s --check-prefixes=Z210,BOTH
 

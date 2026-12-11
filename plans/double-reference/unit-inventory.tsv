@@ -11042,7 +11042,7 @@ phase	path	line	kind	symbol	discovery	normalized_header	mentions_nxp_or_freescal
 6	llvm/test/CodeGen/PowerPC/e200z710n3.ll	1	test-file	e200z710n3.ll	FILE_IS_THE_UNIT	NO	NO	NO	SRS233;STD112	YES
 6	llvm/test/CodeGen/PowerPC/e200z760.ll	1	test-file	e200z760.ll	FILE_IS_THE_UNIT	NO	NO	NO	SRS213;SRS218;STD091	YES
 6	llvm/test/CodeGen/PowerPC/fence-obj.ll	1	test-file	fence-obj.ll	FILE_IS_THE_UNIT	NO	NO	NO	SRS067	YES
-6	llvm/test/CodeGen/PowerPC/mpc5748g-empty.ll	1	test-file	mpc5748g-empty.ll	FILE_IS_THE_UNIT	NO	NO	NO	STD081	YES
+6	llvm/test/CodeGen/PowerPC/Inputs/mpc5748g-empty.ll	1	test-file	mpc5748g-empty.ll	FILE_IS_THE_UNIT	NO	NO	NO	STD081	YES
 6	llvm/test/CodeGen/PowerPC/mpc5748g.ll	1	test-file	mpc5748g.ll	FILE_IS_THE_UNIT	NO	NO	NO	SRS220;SRS221;STD098;STD099	YES
 6	llvm/test/CodeGen/PowerPC/ppc32-sdata.ll	1	test-file	ppc32-sdata.ll	FILE_IS_THE_UNIT	NO	NO	NO	NONE	NO
 6	llvm/test/CodeGen/PowerPC/ppc32-sibcall.ll	1	test-file	ppc32-sibcall.ll	FILE_IS_THE_UNIT	NO	NO	NO	NONE	NO

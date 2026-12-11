@@ -325,17 +325,17 @@
 #   Review: AI-assisted reference check only. Independent human
 #   review is outstanding.
 # The baseline e200z4 name is not in this list.
-# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z2 -o %t.z2.s %S/../../CodeGen/PowerPC/mpc5748g-empty.ll
+# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z2 -o %t.z2.s %S/../../CodeGen/PowerPC/Inputs/mpc5748g-empty.ll
 # RUN: not test -f %t.z2.s
-# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z420 -o %t.z420.s %S/../../CodeGen/PowerPC/mpc5748g-empty.ll
+# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z420 -o %t.z420.s %S/../../CodeGen/PowerPC/Inputs/mpc5748g-empty.ll
 # RUN: not test -f %t.z420.s
-# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z210 -o %t.z210.s %S/../../CodeGen/PowerPC/mpc5748g-empty.ll
+# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z210 -o %t.z210.s %S/../../CodeGen/PowerPC/Inputs/mpc5748g-empty.ll
 # RUN: not test -f %t.z210.s
-# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200Z4 -o %t.Z4.s %S/../../CodeGen/PowerPC/mpc5748g-empty.ll
+# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200Z4 -o %t.Z4.s %S/../../CodeGen/PowerPC/Inputs/mpc5748g-empty.ll
 # RUN: not test -f %t.Z4.s
-# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200Z2 -o %t.Z2.s %S/../../CodeGen/PowerPC/mpc5748g-empty.ll
+# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200Z2 -o %t.Z2.s %S/../../CodeGen/PowerPC/Inputs/mpc5748g-empty.ll
 # RUN: not test -f %t.Z2.s
-# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=mpc5748g -o %t.dev.s %S/../../CodeGen/PowerPC/mpc5748g-empty.ll
+# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=mpc5748g -o %t.dev.s %S/../../CodeGen/PowerPC/Inputs/mpc5748g-empty.ll
 # RUN: not test -f %t.dev.s
 # RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=mpc5748g -filetype=obj %s -o %t.dev.o
 # RUN: not test -f %t.dev.o
