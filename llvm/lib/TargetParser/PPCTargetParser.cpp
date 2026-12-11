@@ -99,10 +99,12 @@ void fillValidTuneCPUList(SmallVectorImpl<StringRef> &Values) {
 }
 
 bool isValidCPU(StringRef CPU) {
-  const CPUInfo *Info = getCPUInfoByName(CPU);
-  if (!Info)
-    return false;
-  return true;
+  // Purpose: Accept a chip alias as the core it names.
+  // Rationale: The driver rewrites the alias before codegen, and the front end checks the same spelling.
+  // Assumptions: normalizeCPUName leaves an unknown spelling unchanged.
+  // Constraints: A rejected spelling is not in the CPU table and stays invalid.
+  // Reference: [Req: IRS083], plans/2026-12-10_open-code-requirements.md
+  return getCPUInfoByName(normalizeCPUName(CPU)) != nullptr;
 }
 
 StringRef getNormalizedPPCTargetCPU(const Triple &T, StringRef CPUName) {
