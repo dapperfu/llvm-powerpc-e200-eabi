@@ -39,6 +39,18 @@ LLVM_ABI StringRef getNormalizedPPCTuneCPU(const Triple &T,
 // normalize them.
 LLVM_ABI StringRef normalizeCPUName(StringRef CPUName);
 
+// Purpose: Expose the e200 capability decisions the driver enforces.
+// Rationale: The processor models and the driver must agree on VLE and hard float.
+// Assumptions: The caller passes a name already normalized by normalizeCPUName.
+// Constraints: A rejected spelling is not a CPU and is not normalized to one.
+// Reference: [Req: IRS061], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: IRS062], plans/2026-12-10_open-code-requirements.md
+LLVM_ABI bool e200DefaultsToVLE(StringRef CPU);
+LLVM_ABI bool e200VLEProhibited(StringRef CPU);
+LLVM_ABI bool e200ClassicProhibited(StringRef CPU);
+LLVM_ABI bool e200HardFloatProhibited(StringRef CPU);
+LLVM_ABI StringRef e200RejectedCPU(StringRef CPU);
+
 LLVM_ABI std::optional<llvm::StringMap<bool>>
 getPPCDefaultTargetFeatures(const Triple &T, StringRef CPUName);
 

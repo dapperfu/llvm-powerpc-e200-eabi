@@ -15,6 +15,7 @@
 #include "BasicSubtarget.h"
 #include "llvm/ADT/StringSwitch.h"
 #include "llvm/TargetParser/Host.h"
+#include <initializer_list>
 
 #define GET_SUBTARGETFEATURES_ENUM
 #define GET_SUBTARGETFEATURES_KV
@@ -73,6 +74,17 @@ StringRef normalizeCPUName(StringRef CPUName) {
       .Cases({"powerpc", "powerpc32"}, "ppc")
       .Case("powerpc64", "ppc64")
       .Case("powerpc64le", "ppc64le")
+      .Cases({"mpc5604p", "mpc5607b", "spc560b50"}, "e200z0h")
+      .Case("mpc5534", "e200z3")
+      .Cases({"mpc5644a", "spc564a80"}, "e200z448n3")
+      .Case("mpc5744p", "e200z4251n3")
+      .Case("mpc5743r", "e200z425n3")
+      .Case("spc58nh92", "e200z4256n3")
+      .Cases({"mpc5553", "mpc5554"}, "e200z6")
+      .Case("mpc5777c", "e200z759n3")
+      .Cases({"mpc5674f", "mpc5676r", "e200z760n3"}, "e200z760")
+      .Case("spc56el60", "e200z4d")
+      .Cases({"mpc5565", "mpc5566"}, "e200z6vle")
       .Default(CPUName);
 }
 
@@ -150,6 +162,53 @@ std::optional<StringMap<bool>> getPPCDefaultTargetFeatures(const Triple &T,
 bool isValidFeatureName(StringRef Name) {
   return findInBasicSubtargetKV(Name, BasicFeatureStrTab,
                                 ArrayRef(BasicPPCFeatureKV));
+}
+
+// Purpose: Tell the driver which e200 spellings are VLE, classic, or soft-float only.
+// Rationale: The capability rows prohibit some encoding and float combinations, and the driver must reject those before it writes a file.
+// Assumptions: Aliases have already been normalized to the core spelling.
+// Constraints: s32r372 is not a confirmed alias. mpc5746c, the lockstep checkers, and the names SSS045 and SSS076 reject are not CPUs.
+// Reference: [Req: IRS083], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: IRS098], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: IRS099], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: IRS100], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS258], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS259], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS261], plans/2026-12-10_open-code-requirements.md
+static bool isNamed(StringRef CPU, std::initializer_list<StringRef> Names) {
+  for (StringRef Name : Names)
+    if (CPU == Name)
+      return true;
+  return false;
+}
+
+bool e200DefaultsToVLE(StringRef CPU) {
+  return isNamed(CPU, {"e200z0",     "e200z0h",      "e200z1",      "e200z3",
+                       "e200z446n3", "e200z448n3",   "e200z4251n3", "e200z425n3",
+                       "e200z4256n3","e200z4204n3",  "e200z4201n3", "e200z210n3",
+                       "e200z759n3", "e200z760",     "e200z7260n3", "e200z4d",
+                       "e200z6vle",  "e200z710n3",   "e200z425Bn3"});
+}
+
+bool e200VLEProhibited(StringRef CPU) { return CPU == "e200z6"; }
+
+bool e200ClassicProhibited(StringRef CPU) {
+  return isNamed(CPU, {"e200z0",      "e200z0h",     "e200z4251n3", "e200z425n3",
+                       "e200z4256n3", "e200z4204n3", "e200z4201n3", "e200z210n3",
+                       "e200z7260n3"});
+}
+
+bool e200HardFloatProhibited(StringRef CPU) {
+  return isNamed(CPU, {"e200z0", "e200z0h", "e200z1", "e200z210n3"});
+}
+
+StringRef e200RejectedCPU(StringRef CPU) {
+  return StringSwitch<StringRef>(CPU)
+      .Case("mpc5746c", "use -mcpu=e200z4204n3 or -mcpu=e200z210n3")
+      .Cases({"e200z4246", "e200z758", "e200z424", "e200z709", "e200z719"},
+             "a lockstep checker is not a selectable processor")
+      .Case("s32r372", "s32r372 is not a confirmed alias")
+      .Default("");
 }
 
 bool canDisableFeatureOnAIX(StringRef Name) {
