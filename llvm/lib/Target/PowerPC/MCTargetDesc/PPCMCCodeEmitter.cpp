@@ -22,6 +22,7 @@
 #include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/Support/Casting.h"
 #include "llvm/Support/EndianStream.h"
+#include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/MathExtras.h"
 #include "llvm/TargetParser/Triple.h"
 #include <cassert>
@@ -232,10 +233,20 @@ uint64_t PPCMCCodeEmitter::getImmEncoding(const MCInst &MI, unsigned OpNo,
   return 0;
 }
 
+/*
+ * Purpose: Reject a register used as a D-form displacement before it is read as a relocation.
+ * Rationale: getExpr on a register returns the register number, and layout then dereferences that number.
+ * Assumptions: A displacement is an immediate or a relocatable expression.
+ * Constraints: The diagnostic names the opcode and does not select a replacement instruction.
+ * Reference: Req: SRS061, /keg/cursor/.cursor/plans/vle_frame_index_8c87f0b9.plan.md
+ */
 unsigned PPCMCCodeEmitter::getDispRIEncoding(const MCInst &MI, unsigned OpNo,
                                              SmallVectorImpl<MCFixup> &Fixups,
                                              const MCSubtargetInfo &STI) const {
   const MCOperand &MO = MI.getOperand(OpNo);
+  if (MO.isReg())
+    report_fatal_error("displacement operand is a register in " +
+                       Twine(MCII.getName(MI.getOpcode())));
   if (MO.isImm())
     return getMachineOpValue(MI, MO, Fixups, STI) & 0xFFFF;
 
@@ -531,11 +542,21 @@ uint64_t PPCMCCodeEmitter::getVLEBrEncoding(
   return 0;
 }
 
+/*
+ * Purpose: Reject a register used as a split 16-bit VLE immediate before it is read as a relocation.
+ * Rationale: getExpr on a register returns the register number, and layout then dereferences that number.
+ * Assumptions: The operand is an immediate or a relocatable expression.
+ * Constraints: The diagnostic names the opcode and does not select a replacement instruction.
+ * Reference: Req: SRS061, /keg/cursor/.cursor/plans/vle_frame_index_8c87f0b9.plan.md
+ */
 template <MCFixupKind Kind>
 uint64_t PPCMCCodeEmitter::getVLESplit16Encoding(
     const MCInst &MI, unsigned OpNo, SmallVectorImpl<MCFixup> &Fixups,
     const MCSubtargetInfo &STI) const {
   const MCOperand &MO = MI.getOperand(OpNo);
+  if (MO.isReg())
+    report_fatal_error("split16 operand is a register in " +
+                       Twine(MCII.getName(MI.getOpcode())));
   if (MO.isImm())
     return static_cast<uint32_t>(MO.getImm()) & 0xFFFF;
   addFixup(Fixups, 0, MO.getExpr(), Kind);
