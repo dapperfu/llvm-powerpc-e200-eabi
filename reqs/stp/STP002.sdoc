@@ -1,0 +1,24 @@
+[DOCUMENT]
+TITLE: e200 LLVM toolchain baseline: software test plan
+VERSION: 1.0
+DATE: 2026-12-09
+OPTIONS:
+  ENABLE_MID: False
+
+[[SECTION]]
+TITLE: 4 Test requirements
+
+[REQUIREMENT]
+UID: STP026
+TITLE: Proposed qualification of the e200 baseline
+STATEMENT: >>>
+The qualification program for the requirements that name SSS080 as a parent, and for the requirements added with them, SHALL use Inspection, Analysis, Test, or Demonstration as each requirement's comment states. A Software Test Description case in STD002 SHALL remain proposed and unexecuted until a Software Test Report records a result for that case. This plan SHALL NOT record an unexecuted case as passed, and it SHALL NOT describe the toolchain as qualified to ISO 26262 or IEC 61508.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: Every new requirement has a method and an acceptance sentence, and no new case is marked passed. Requirement status: Baseline. Implementation status: N/A. Verification status: Unverified. Verification evidence: No Software Test Report is created, because no new case was executed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS080
+
+[[/SECTION]]

@@ -1,0 +1,251 @@
+uid	gaps	disposition	note
+IRS001	C1,C2	baseline	clang Triple/driver target selection
+IRS006	C1,C2	baseline	clang driver -O options
+IRS007	C1,C2	baseline	llc/llvm-mc -mtriple/-mcpu/-mattr
+IRS008	C1,C2	baseline	lld option parsing
+IRS009	C1,C2	baseline	tool exit status
+IRS010	C1,C2	baseline	SourceMgr/clang diagnostic format
+IRS012	C1,C2	baseline	cl::PrintVersion
+IRS014	C1,C2	baseline	PPCAsmParser register parsing
+IRS016	C1,C2	baseline	AsmParser directives
+IRS018	C1,C2	baseline	PPCMCAsmInfo comment/separator
+IRS019	C1	baseline	Verified by ppc-e200-asm-output.c; C1 needs a link at the PowerPC instruction printer.
+IRS020	C1,C2	baseline	ELFObjectWriter header
+IRS023	C1,C2	baseline	PPCELFObjectWriter uses RELA
+IRS027	C1,C2	baseline	PPCRegisterInfo/CallingConv roles
+IRS028	C1	baseline	clang PPC32 TargetInfo type sizes
+IRS029	C1,C2	document	long double format plus safety manual statement
+IRS030	C1,C2	baseline	clang record layout
+IRS031	C1,C2	baseline	CC_PPC32_SVR4 soft-float paths
+IRS032	C1,C2	baseline	PPCFrameLowering
+IRS033	C1,C2	baseline	clang PPC32 va_list
+IRS034	C1,C2	baseline	RuntimeLibcalls names
+IRS035	C1,C2	baseline	Itanium C++ ABI
+IRS037	C1,C2	baseline	PPC DWARF numbering in PPCRegisterInfo.td
+IRS038	C1,C2	baseline	AsmPrinter CFI sections
+IRS039	C1,C2	baseline	lld ScriptParser
+IRS040	C1	test	demonstration image with boot header (plans/tools/e200_image_example)
+IRS041	C1,C2	baseline	llvm-objcopy srec/ihex/binary
+IRS042	C1,C2	baseline	lld MapFile
+IRS043	C1,C2	too-much	needs whole-image instruction audit; partly e200_image_check.py
+IRS044	C1	baseline	Verified by ppc-e200-no-privileged.c; C1 needs a link at instruction selection.
+IRS045	C1	document	machine state statement in start-up contract
+IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+IRS060	C2	test	core 0 boot header is linked; no test file carries a Verifies comment
+SRS003	C1	baseline	PPC subtarget, EM_PPC
+SRS009	C1,C2	baseline	clang/llvm PPC32 data layout
+SRS010	C1,C2	baseline	per-function target-cpu attribute
+SRS018	C1,C2	baseline	DWARF numbering in td
+SRS029	C1	document	inspection of single TableGen source
+SRS039	C1	code	link existing branch relaxation or add
+SRS041	C1,C2	baseline	generic AsmParser directives
+SRS044	C1,C2	baseline	ELF header from MC
+SRS046	C1,C2	too-much	object identity over all inputs; representative test only
+SRS047	C1,C2	baseline	MC symbol attributes
+SRS048	C1,C2	baseline	-g for assembly
+SRS053	C1,C2	too-much	round trip for every instruction; representative test only
+SRS058	C1,C2	baseline	type legalisation of i64
+SRS061	C1	code	link VLE load/store selection
+SRS062	C1	code	link VLE compare selection
+SRS063	C1	code	link VLE branch selection
+SRS066	C1,C2	baseline	SelectionDAG memcpy lowering
+SRS067	C1	code	link atomic lowering
+SRS068	C1,C2	baseline	generic intrinsic lowering
+SRS069	C1,C2	baseline	PPC32 vaarg lowering
+SRS070	C1,C2	baseline	PPC inline asm constraints
+SRS072	C1	code	diagnose PIC/TLS for e200
+SRS074	C1,C2	code	diagnose time-base read etc.
+SRS075	C1,C2	too-much	equal behaviour across -O levels needs execution testing
+SRS076	C1,C2	baseline	LTO pipeline
+SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
+SRS082	C1,C2	baseline	fptosi semantics
+SRS085	C1,C2	baseline	no SPEFSCR writes
+SRS086	C1,C2	baseline	CC_PPC32_SVR4
+SRS087	C1,C2	baseline	RetCC_PPC
+SRS088	C1,C2	baseline	CSR_SVR432
+SRS089	C1	baseline	PPCFrameLowering
+SRS091	C1,C2	baseline	prologue/epilogue
+SRS092	C1,C2	baseline	frame pointer
+SRS094	C1,C2	baseline	clang record layout
+SRS095	C1,C2	code	DEFECT: CIE code_alignment_factor is 4, so DW_CFA_advance_loc cannot express 2-byte VLE offsets (CFA change after e_stwu at 0x6 recorded at 0x8). Same fix and SRS171 trade-off as SRS149.
+SRS096	C1,C2	baseline	-fstack-usage
+SRS102	C1	too-much	needs acquirer benchmark programs
+SRS105	C1,C2	baseline	clang language modes
+SRS109	C1,C2	baseline	volatile codegen
+SRS110	C1,C2	baseline	section/aligned/weak/used attributes
+SRS111	C1,C2	baseline	Sema inline asm checks
+SRS112	C1	baseline	Itanium ABI
+SRS113	C1,C2	baseline	EH tables
+SRS114	C1,C2	baseline	clang freestanding headers
+SRS115	C1,C2	baseline	lld input handling
+SRS118	C1,C2	baseline	lld unknown relocation error
+SRS122	C1,C2	baseline	lld scripts
+SRS123	C1,C2	baseline	lld region overflow
+SRS125	C1,C2	baseline	lld --gc-sections
+SRS126	C1,C2	baseline	lld -Map
+SRS127	C1,C2	too-much	needs VLE range-extension thunks or diagnostic test
+SRS128	C1,C2	baseline	lld symbol errors
+SRS130	C1,C2	baseline	lld ELF header
+SRS131	C1,C2	baseline	lld init_array
+SRS132	C1,C2	baseline	lld debug sections/--strip-debug
+SRS133	C2	test	runtime completeness check
+SRS134	C2	test	runtime built for e200z4251n3 check
+SRS135	C1,C2	test	undefined-symbol check on runtime archive
+SRS136	C1,C2	too-much	exhaustive integer helper validation
+SRS137	C1,C2	too-much	IEC 60559 helper validation needs test vectors
+SRS138	C1	document	variant list inspection
+SRS139	C1	document	re-entrancy analysis
+SRS140	C1	document	stack use document
+SRS141	C1,C2	too-much	libunwind build for target not packaged
+SRS142	C1	document	start-up contract document
+SRS145	C1,C2	baseline	llvm-objcopy
+SRS146	C1,C2	baseline	llvm-ar/nm/size/strip
+SRS147	C1,C2	baseline	llvm-symbolizer/addr2line
+SRS148	C1,C2	baseline	DWARF generation
+SRS149	C1	code	DEFECT: PPCMCAsmInfo sets MinInstAlignment 4, so the line table min_inst_length is 4 and 2-byte VLE offsets are truncated (lines at odd half-words lost, end_sequence short). Fix needs MinInstAlignment 2 for VLE; MCAsmInfo is per triple, not per CPU, so the fix changes bytes for other 32-bit PowerPC cores on the same triple (SRS171). Awaiting user decision.
+SRS152	C1,C2	baseline	output file removal on error
+SRS153	C1,C2	baseline	crash handling
+SRS155	C1,C2	too-much	every unsupported construct; representative tests only
+SRS156	C1	baseline	Verified by ppc-e200-reproducible.c; C1 needs links at the baseline determinism code.
+SRS157	C1,C2	code	version with revision/config; runtime version symbol
+SRS158	C1,C2	baseline	-frecord-command-line
+SRS159	C1,C2	code	qualified-configuration driver mode
+SRS160	C1	document	analysis
+SRS161	C1,C2	too-much	determined padding over all outputs
+SRS162	C1,C2	baseline	malformed input errors
+SRS163	C1,C2	document	depends on safety manual limitation list
+SRS164	C1	document	safety manual
+SRS165	C1	document	known defect list
+SRS166	C1	document	qualification kit
+SRS167	C1,C2	too-much	file/network access audit
+SRS168	C1	document	host demonstration
+SRS169	C1	document	analysis
+SRS170	C1,C2	document	Closed by a recorded run of the baseline regression suite against c1944abf9538 (only the known attr-availability-erroneous-diags.c failure, which fails on the baseline too).
+SRS171	C1,C2	too-much	output identity for every other processor
+SRS173	C1	document	inspection; build log
+SRS174	C1	document	inspection
+SRS175	C1	document	inspection; register sources
+SRS176	C1	document	inspection
+SRS179	C1	code	SHA-256 manifest in package
+SRS181	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS183	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS184	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS185	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS186	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS188	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS189	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS190	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
+SRS191	C1,C2	code	debugger VLE and Book E decoding
+SRS192	C1,C2	code	debugger register model
+SRS193	C1,C2	code	debugger breakpoints and stepping
+SRS194	C1,C2	code	debugger frame unwinding
+SRS195	C1,C2	code	debugger GDB remote connection
+SRS196	C1,C2	code	fuzz drivers
+SRS197	C1,C2	code	control-flow report
+SRS198	C1,C2	code	instruction-level emulator
+SRS199	C1,C2	code	differential encoding check
+SRS200	C1,C2	code	image SHA-256 verification
+SRS201	C1,C2	code	sanitizer builds of host tools
+SRS202	C1,C2	code	image comparison tool
+SRS218	C1	code	e200z760 and e200z759n3 do not change the four previously named cores
+SRS219	C1,C2	code	named cores are the four previous cores plus e200z760 and e200z759n3
+SRS224	C2	test	multicore Makefile is linked; no test file carries a Verifies comment
+SRS225	C2	test	each core processor is named in the Makefile; no test file carries a Verifies comment
+SRS226	C2	test	linker scripts place the data-sheet windows; no test file carries a Verifies comment
+SRS227	C2	test	startup initialises data and starts the other cores; no test file carries a Verifies comment
+SRS228	C2	test	Makefile rebuilds one core and merges the flash file; no test file carries a Verifies comment
+SRS237	C2	test	e200z425Bn3 model is linked; no test file carries a Verifies comment
+SRS241	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS242	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS243	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS244	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS245	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS246	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS247	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS248	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS249	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS250	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS251	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS252	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS253	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS254	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS255	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS256	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS257	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS258	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS259	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS260	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS261	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS262	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS263	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS264	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS265	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS266	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS267	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS268	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS269	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS270	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS271	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS272	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS273	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS274	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS275	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS276	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS277	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS278	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS279	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS280	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS281	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS282	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS061	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS062	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS063	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS064	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS065	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS066	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS067	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS068	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS069	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS070	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS071	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS072	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS073	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS074	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS075	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS076	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS077	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS078	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS079	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS080	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS081	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS082	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS083	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS084	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS085	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS086	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS087	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS088	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS089	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS090	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS091	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS092	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS093	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS094	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS095	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS096	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS097	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS098	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS099	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
+IRS100	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
+SRS001	C1	code	VLE-only MPC5744P mode has no Implements comment on the processor definition.
+SRS006	C1	code	Processor-implied features have no Implements comment on the processor definition.
+SRS008	C1	code	Target registration in every tool has no Implements comment.
+SRS026	C1	code	Unimplemented instructions have no Implements comment on the feature definition.
+SRS211	C1	code	MPC5748G leaving other processors unchanged has no Implements comment.
+SRS215	C1	code	The e200z760 instruction set has no Implements comment on the feature definition.
+SRS216	C1	code	The e200z759n3 instruction set has no Implements comment on the feature definition.
+SRS229	C2	test	C library variants are linked from the runtime build. No test file carries a Verifies comment.
+SRS230	C2	test	Default C library headers are linked from the runtime build. No test file carries a Verifies comment.
+SRS231	C2	test	The C library link is recorded on the runtime build. No test file carries a Verifies comment.
+SRS235	C1,C2	code	MPC5777 additions leaving other processors unchanged have no Implements or Verifies comment.

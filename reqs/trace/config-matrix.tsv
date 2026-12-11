@@ -1,0 +1,23 @@
+command	processor	encoding	float_mode	applicability	requirement	triple_note
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z0 -mvle -msoft-float	e200z0	VLE	soft	Required	IRS063	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z0h -mvle -msoft-float	e200z0h	VLE	soft	Required	IRS064	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z1 -mno-vle -msoft-float	e200z1	classic	soft	Required	IRS065	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z1 -mvle -msoft-float	e200z1	VLE	soft	Required	IRS066	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z3 -mno-vle -mhard-float	e200z3	classic	hard	Required	IRS067	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z3 -mvle -mhard-float	e200z3	VLE	hard	Required	IRS068	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z446n3 -mno-vle -mhard-float	e200z446n3	classic	hard	Required	IRS069	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z446n3 -mvle -mhard-float	e200z446n3	VLE	hard	Required	IRS070	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z448n3 -mno-vle -mhard-float	e200z448n3	classic	hard	Required	IRS071	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z448n3 -mvle -mhard-float	e200z448n3	VLE	hard	Required	IRS072	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z4251n3 -mvle -mhard-float	e200z4251n3	VLE	hard	Required	IRS073	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z425n3 -mvle -mhard-float	e200z425n3	VLE	hard	Required	IRS074	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z4256n3 -mvle -mhard-float	e200z4256n3	VLE	hard	Required	IRS075	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z4204n3 -mvle -mhard-float	e200z4204n3	VLE	hard	Required	IRS076	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z4201n3 -mvle -mhard-float	e200z4201n3	VLE	hard	Required	IRS077	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z210n3 -mvle -msoft-float	e200z210n3	VLE	soft	Required	IRS078	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z6 -mno-vle -mhard-float	e200z6	classic	hard	Required	IRS079	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z759n3 -mvle -mhard-float	e200z759n3	VLE	hard	Required	IRS080	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z760 -mvle -mhard-float	e200z760	VLE	hard	Required	IRS081	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z7260n3 -mvle -mhard-float	e200z7260n3	VLE	hard	Required	IRS082	required triple powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z760 -mno-vle -mhard-float	e200z760	classic	hard	Required	SSS068	capability required by SSS068; no separate verbatim command-line requirement was added
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z759n3 -mno-vle -mhard-float	e200z759n3	classic	hard	Required	SSS068	capability required by SSS068; no separate verbatim command-line requirement was added

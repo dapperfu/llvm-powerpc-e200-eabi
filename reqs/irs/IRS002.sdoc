@@ -1,0 +1,659 @@
+[DOCUMENT]
+TITLE: e200 LLVM toolchain baseline: interface requirements
+VERSION: 1.0
+DATE: 2026-12-09
+OPTIONS:
+  ENABLE_MID: False
+
+[[SECTION]]
+TITLE: 1 Scope
+
+[TEXT]
+STATEMENT: >>>
+These interface requirements state command lines. The 20 mandatory lines use the triple --target=powerpc-unknown-unknown-eabi. Repository driver tests that were inspected use --target=powerpc-unknown-eabi. The two spellings are not recorded as equivalent.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 3 Requirements
+
+[REQUIREMENT]
+UID: IRS061
+TITLE: Explicit VLE option
+STATEMENT: >>>
+The compiler driver SHALL accept -mvle when the selected processor's capability row marks VLE Required or Optional, and SHALL reject -mvle when that row marks VLE Prohibited. Acceptance SHALL select VLE encoding as SRS258 requires.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mvle is accepted for a VLE Required processor and rejected for a VLE Prohibited processor, with no output file on rejection. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: clang/lib/Basic/Targets/PPC.cpp classifies some cores as VLE-only.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS258
+
+[REQUIREMENT]
+UID: IRS062
+TITLE: Explicit classic encoding option
+STATEMENT: >>>
+The compiler driver SHALL accept -mno-vle when the selected processor's capability row marks classic instruction encoding Required or Optional, and SHALL reject -mno-vle when that row marks classic instruction encoding Prohibited. Acceptance SHALL select classic encoding as SRS259 requires.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mno-vle is accepted for a classic Required processor and rejected for a classic Prohibited processor, with no output file on rejection. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing driver tests reject -mno-vle for some VLE-only names. They were not executed in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS259
+
+[REQUIREMENT]
+UID: IRS063
+TITLE: e200z0 VLE software floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS263 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z0 -mvle -msoft-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z0, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS263
+
+[REQUIREMENT]
+UID: IRS064
+TITLE: e200z0h VLE software floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS264 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z0h -mvle -msoft-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z0h, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS264
+
+[REQUIREMENT]
+UID: IRS065
+TITLE: e200z1 classic software floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS265 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z1 -mno-vle -msoft-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z1, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS265
+
+[REQUIREMENT]
+UID: IRS066
+TITLE: e200z1 VLE software floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS265 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z1 -mvle -msoft-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z1, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS265
+
+[REQUIREMENT]
+UID: IRS067
+TITLE: e200z3 classic hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS266 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z3 -mno-vle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS266
+
+[REQUIREMENT]
+UID: IRS068
+TITLE: e200z3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS266 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS266
+
+[REQUIREMENT]
+UID: IRS069
+TITLE: e200z446n3 classic hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS267 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z446n3 -mno-vle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z446n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS267
+
+[REQUIREMENT]
+UID: IRS070
+TITLE: e200z446n3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS267 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z446n3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z446n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS267
+
+[REQUIREMENT]
+UID: IRS071
+TITLE: e200z448n3 classic hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS268 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z448n3 -mno-vle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z448n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS268
+
+[REQUIREMENT]
+UID: IRS072
+TITLE: e200z448n3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS268 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z448n3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z448n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS268
+
+[REQUIREMENT]
+UID: IRS073
+TITLE: e200z4251n3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS269 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z4251n3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z4251n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS269
+
+[REQUIREMENT]
+UID: IRS074
+TITLE: e200z425n3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS270 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z425n3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z425n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS270
+
+[REQUIREMENT]
+UID: IRS075
+TITLE: e200z4256n3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS271 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z4256n3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z4256n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS271
+
+[REQUIREMENT]
+UID: IRS076
+TITLE: e200z4204n3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS272 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z4204n3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z4204n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS272
+
+[REQUIREMENT]
+UID: IRS077
+TITLE: e200z4201n3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS273 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z4201n3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z4201n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS273
+
+[REQUIREMENT]
+UID: IRS078
+TITLE: e200z210n3 VLE software floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS274 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z210n3 -mvle -msoft-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z210n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS274
+
+[REQUIREMENT]
+UID: IRS079
+TITLE: e200z6 classic hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS275 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z6 -mno-vle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z6, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS275
+
+[REQUIREMENT]
+UID: IRS080
+TITLE: e200z759n3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS276 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z759n3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z759n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS276
+
+[REQUIREMENT]
+UID: IRS081
+TITLE: e200z760 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS277 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z760 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z760, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS277
+
+[REQUIREMENT]
+UID: IRS082
+TITLE: e200z7260n3 VLE hardware floating-point configuration
+STATEMENT: >>>
+The toolchain SHALL accept the following compiler configuration and SHALL generate code that conforms to the capability row of SRS278 and to the family requirements that row marks Required:
+
+--target=powerpc-unknown-unknown-eabi -mcpu=e200z7260n3 -mvle -mhard-float
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts the command as written, the canonical processor is e200z7260n3, enabled features match the Required cells, and Prohibited cells are not enabled. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi rather than --target=powerpc-unknown-unknown-eabi. Acceptance of the four-component triple was not executed. Gaps: Target triple discrepancy: required spelling is powerpc-unknown-unknown-eabi; inspected tests use powerpc-unknown-eabi.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS082
+- TYPE: Parent
+  VALUE: SRS278
+
+[REQUIREMENT]
+UID: IRS083
+TITLE: Alias mpc5604p
+STATEMENT: >>>
+The compiler driver SHALL select the e200z0h processor when -mcpu=mpc5604p is given, and SHALL apply the capability row of SRS264. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5604p selects e200z0h and reports the same capability row as -mcpu=e200z0h. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS264
+
+[REQUIREMENT]
+UID: IRS084
+TITLE: Alias mpc5607b
+STATEMENT: >>>
+The compiler driver SHALL select the e200z0h processor when -mcpu=mpc5607b is given, and SHALL apply the capability row of SRS264. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5607b selects e200z0h and reports the same capability row as -mcpu=e200z0h. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS264
+
+[REQUIREMENT]
+UID: IRS085
+TITLE: Alias spc560b50
+STATEMENT: >>>
+The compiler driver SHALL select the e200z0h processor when -mcpu=spc560b50 is given, and SHALL apply the capability row of SRS264. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=spc560b50 selects e200z0h and reports the same capability row as -mcpu=e200z0h. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS264
+
+[REQUIREMENT]
+UID: IRS086
+TITLE: Alias mpc5534
+STATEMENT: >>>
+The compiler driver SHALL select the e200z3 processor when -mcpu=mpc5534 is given, and SHALL apply the capability row of SRS266. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5534 selects e200z3 and reports the same capability row as -mcpu=e200z3. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS266
+
+[REQUIREMENT]
+UID: IRS087
+TITLE: Alias mpc5644a
+STATEMENT: >>>
+The compiler driver SHALL select the e200z448n3 processor when -mcpu=mpc5644a is given, and SHALL apply the capability row of SRS268. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. RM0029 section 1.4.2 names the e200z448n3 on SPC564A80 devices. The MPC5644A manual page was not re-opened here.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5644a selects e200z448n3 and reports the same capability row as -mcpu=e200z448n3. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. RM0029 section 1.4.2 names the e200z448n3 on SPC564A80 devices. The MPC5644A manual page was not re-opened here.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS268
+
+[REQUIREMENT]
+UID: IRS088
+TITLE: Alias spc564a80
+STATEMENT: >>>
+The compiler driver SHALL select the e200z448n3 processor when -mcpu=spc564a80 is given, and SHALL apply the capability row of SRS268. The alias SHALL NOT select a different processor. Stakeholder inventory, PPCTargetParser.cpp .Case, and RM0029 section 1.4.2, PDF p. 74.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=spc564a80 selects e200z448n3 and reports the same capability row as -mcpu=e200z448n3. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory, PPCTargetParser.cpp .Case, and RM0029 section 1.4.2, PDF p. 74.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS268
+
+[REQUIREMENT]
+UID: IRS089
+TITLE: Alias spc58nh92
+STATEMENT: >>>
+The compiler driver SHALL select the e200z4256n3 processor when -mcpu=spc58nh92 is given, and SHALL apply the capability row of SRS271. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. DS12304 lists the orderable and does not print the core name. RM0452 names e200z4256n3 and does not print SPC58NH92.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=spc58nh92 selects e200z4256n3 and reports the same capability row as -mcpu=e200z4256n3. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. DS12304 lists the orderable and does not print the core name. RM0452 names e200z4256n3 and does not print SPC58NH92.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS271
+
+[REQUIREMENT]
+UID: IRS090
+TITLE: Alias mpc5553
+STATEMENT: >>>
+The compiler driver SHALL select the e200z6 processor when -mcpu=mpc5553 is given, and SHALL apply the capability row of SRS275. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5553 selects e200z6 and reports the same capability row as -mcpu=e200z6. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS275
+
+[REQUIREMENT]
+UID: IRS091
+TITLE: Alias mpc5554
+STATEMENT: >>>
+The compiler driver SHALL select the e200z6 processor when -mcpu=mpc5554 is given, and SHALL apply the capability row of SRS275. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5554 selects e200z6 and reports the same capability row as -mcpu=e200z6. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS275
+
+[REQUIREMENT]
+UID: IRS092
+TITLE: Alias mpc5674f
+STATEMENT: >>>
+The compiler driver SHALL select the e200z760 processor when -mcpu=mpc5674f is given, and SHALL apply the capability row of SRS277. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5674f selects e200z760 and reports the same capability row as -mcpu=e200z760. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS277
+
+[REQUIREMENT]
+UID: IRS093
+TITLE: Alias mpc5676r
+STATEMENT: >>>
+The compiler driver SHALL select the e200z760 processor when -mcpu=mpc5676r is given, and SHALL apply the capability row of SRS277. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Homogeneous multicore alias policy already used for a single programmable ISA is unchanged. This alias names one canonical processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5676r selects e200z760 and reports the same capability row as -mcpu=e200z760. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Homogeneous multicore alias policy already used for a single programmable ISA is unchanged. This alias names one canonical processor.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS277
+
+[REQUIREMENT]
+UID: IRS094
+TITLE: Alias mpc5777c
+STATEMENT: >>>
+The compiler driver SHALL select the e200z759n3 processor when -mcpu=mpc5777c is given, and SHALL apply the capability row of SRS276. The alias SHALL NOT select a different processor. SSS076 requires this alias. IRS058 rejects other spellings of the processor name and does not name mpc5777c. This requirement is the chip alias, not a second core spelling.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5777c selects e200z759n3 and reports the same capability row as -mcpu=e200z759n3. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: SSS076 requires this alias. IRS058 rejects other spellings of the processor name and does not name mpc5777c. This requirement is the chip alias, not a second core spelling.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS276
+- TYPE: Parent
+  VALUE: SSS076
+
+[REQUIREMENT]
+UID: IRS095
+TITLE: Alias mpc5565
+STATEMENT: >>>
+The compiler driver SHALL select the e200z6vle processor when -mcpu=mpc5565 is given, and SHALL apply the capability row of SRS280. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5565 selects e200z6vle and reports the same capability row as -mcpu=e200z6vle. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS280
+
+[REQUIREMENT]
+UID: IRS096
+TITLE: Alias mpc5566
+STATEMENT: >>>
+The compiler driver SHALL select the e200z6vle processor when -mcpu=mpc5566 is given, and SHALL apply the capability row of SRS280. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=mpc5566 selects e200z6vle and reports the same capability row as -mcpu=e200z6vle. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. Chip-manual page was not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS280
+
+[REQUIREMENT]
+UID: IRS097
+TITLE: Alias spc56el60
+STATEMENT: >>>
+The compiler driver SHALL select the e200z4d processor when -mcpu=spc56el60 is given, and SHALL apply the capability row of SRS279. The alias SHALL NOT select a different processor. Stakeholder inventory and PPCTargetParser.cpp .Case. RM0032 prints e200z4d.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: -mcpu=spc56el60 selects e200z4d and reports the same capability row as -mcpu=e200z4d. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp contains the mapping. clang/test/Driver/ppc-e200-silicon-aliases.c names many of these aliases and was not executed in this baseline. Gaps: Stakeholder inventory and PPCTargetParser.cpp .Case. RM0032 prints e200z4d.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS083
+- TYPE: Parent
+  VALUE: SRS279
+
+[REQUIREMENT]
+UID: IRS098
+TITLE: Reject mpc5746c
+STATEMENT: >>>
+The compiler driver SHALL reject -mcpu=mpc5746c, SHALL NOT select a processor, SHALL report an error, and SHALL NOT write an output file. The diagnostic SHALL name e200z4204n3 and e200z210n3 as the explicit processor selections. The MPC5746C manual citation recorded beside the driver table is MPC5746CRM PDF p. 103 and 2411. This baseline did not re-open that PDF.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The command fails, no output file is written, and the diagnostic names e200z4204n3 and e200z210n3. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: llvm/lib/TargetParser/PPCTargetParser.cpp ambiguousE200CPU lists mpc5746c. clang/test/Driver/ppc-e200-ambiguous.c is the named test and was not executed. Gaps: PDF was not re-opened.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS084
+
+[REQUIREMENT]
+UID: IRS099
+TITLE: Reject lockstep checkers e200z4246 and e200z758
+STATEMENT: >>>
+The toolchain SHALL NOT select a target processor for -mcpu=e200z4246 or -mcpu=e200z758. Each request SHALL report an error and SHALL NOT write an output file. RM0452 records Checker Core_2s as e200z4246. The MPC5777C manual comment records the checker core as e200z758. e200z424 remains rejected by SSS045, and e200z709 and e200z719 remain rejected by SSS076. A lockstep checker SHALL NOT be an independently selectable processor.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Both names fail and leave no output file. e200z424, e200z709, and e200z719 remain rejected by their existing requirements. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Those two checker names are not in the ProcessorModel list that was read. Gaps: The cited manual pages were not re-opened in this baseline.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS084
+- TYPE: Parent
+  VALUE: SSS045
+
+[REQUIREMENT]
+UID: IRS100
+TITLE: s32r372 is not a confirmed alias
+STATEMENT: >>>
+The requirements baseline SHALL classify -mcpu=s32r372 as unconfirmed. The toolchain SHALL NOT gain a confirmed-alias obligation for that spelling from the parser mapping to e200z7260n3. No manual in e200_references was found that names s32r372 together with e200z7260n3. The S32R274 manual SHALL NOT be used as evidence for s32r372. The current parser mapping SHALL be recorded as an unresolved discrepancy.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: The baseline records the alias as unconfirmed, names the parser mapping, and does not cite a manual that was not opened. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: PPCTargetParser.cpp .Case maps s32r372 to e200z7260n3 and records SOURCE_MISSING. Gaps: Chip manual absent from e200_references.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS084
+
+[[/SECTION]]

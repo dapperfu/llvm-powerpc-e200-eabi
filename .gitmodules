@@ -1,0 +1,6 @@
+[submodule "third-party/e200_ewl2"]
+	path = third-party/e200_ewl2
+	url = https://github.com/dapperfu/e200_ewl2.git
+[submodule "e200_references"]
+	path = e200_references
+	url = https://github.com/dapperfu/e200_references.git

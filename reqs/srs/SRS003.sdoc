@@ -1,0 +1,307 @@
+[DOCUMENT]
+TITLE: e200 LLVM toolchain baseline: processor requirements
+VERSION: 1.0
+DATE: 2026-12-09
+OPTIONS:
+  ENABLE_MID: False
+
+[[SECTION]]
+TITLE: 1 Scope
+
+[TEXT]
+STATEMENT: >>>
+Each requirement in this document is one processor. The 16 stakeholder processors are included. e200z4d, e200z6vle, e200z710n3, and e200z425Bn3 are reconciled from existing requirements and from ProcessorModel definitions. e200z425Bn3 stays selectable only as SSS079 states. e200z720n3 and e200z719 stay out of scope under SSS075.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 3 Requirements
+
+[REQUIREMENT]
+UID: SRS263
+TITLE: e200z0 processor capability
+STATEMENT: >>>
+When -mcpu=e200z0 is selected, the toolchain SHALL treat that spelling as the e200z0 processor and SHALL apply this capability row: classic instruction encoding Prohibited; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Unknown; embedded floating point Prohibited; EFPU2 Prohibited; LSP Unknown; hardware floating-point mode Prohibited; software floating-point mode Required; classic floating-point registers Prohibited; register architecture 32-bit general-purpose registers and no floating-point registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z0Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. The e200z0h comment records that the e200z0 is the same VLE-only core aside from the e200z0h buffer and bus.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z0, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Implemented. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: Book E facilities, SPE, SPE2, LSP, atomics, and synchronization were not given a separate manual section in this baseline. Authority: e200z0CORERM, Rev. 0, 4/2008. The processor-model comment records a VLE-only core with no floating-point registers. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Prohibited), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Prohibited), EFPU2 SRS248 (Prohibited), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Prohibited), software floating-point mode SRS251 (Required), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS263.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS264
+TITLE: e200z0h processor capability
+STATEMENT: >>>
+When -mcpu=e200z0h is selected, the toolchain SHALL treat that spelling as the e200z0h processor and SHALL apply this capability row: classic instruction encoding Prohibited; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Unknown; embedded floating point Prohibited; EFPU2 Prohibited; LSP Unknown; hardware floating-point mode Prohibited; software floating-point mode Required; classic floating-point registers Prohibited; register architecture 32-bit general-purpose registers and no floating-point registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z0Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. ProcessorModel features: DirectiveE200, FeatureVLE, FeatureISEL, FeatureMSYNC, FeatureMFTB.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z0h, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Implemented. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: Same open capability cells as the e200z0. Scheduling was not compared instruction by instruction with chapter 4. Authority: e200z0CORERM, Rev. 0, 4/2008, section 1.1, printed p. 1-1 and 1-2, PDF p. 23 and 24, for the branch target buffer, four-entry instruction buffer, and separate data bus. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Prohibited), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Prohibited), EFPU2 SRS248 (Prohibited), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Prohibited), software floating-point mode SRS251 (Required), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS264.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS265
+TITLE: e200z1 processor capability
+STATEMENT: >>>
+When -mcpu=e200z1 is selected, the toolchain SHALL treat that spelling as the e200z1 processor and SHALL apply this capability row: classic instruction encoding Required; VLE instruction encoding Required; Book E facilities Required; SPE Unknown; SPE2 Unknown; embedded floating point Prohibited; EFPU2 Prohibited; LSP Unknown; hardware floating-point mode Prohibited; software floating-point mode Required; classic floating-point registers Prohibited; register architecture 32-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model NoSchedModel. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. The model sets FeatureBookE, FeatureISEL, FeatureMSYNC, and FeatureMFTB.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z1, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel omits FeatureVLE although VLE is Required. SPE, SPE2, and LSP are Unknown. Authority: e200z1RM, Rev. 0, 09/2008, section 1.1, printed p. 1-1, PDF p. 21. Section 3.9, PDF p. 58, records the isel APU. The same comment records that Book E floating-point instructions are not supported. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Required), classic encoding SRS243 (Required), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Prohibited), EFPU2 SRS248 (Prohibited), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Prohibited), software floating-point mode SRS251 (Required), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS265.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS266
+TITLE: e200z3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z3 is selected, the toolchain SHALL treat that spelling as the e200z3 processor and SHALL apply this capability row: classic instruction encoding Required; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Unknown; embedded floating point Required; EFPU2 Unknown; LSP Unknown; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 64-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model NoSchedModel. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. The model sets FeatureBookE, FeatureSPFP, and FeatureEFPMulAdd. Those flags are implementation evidence, not a substitute for the omitted VLE and 64-bit register-file flags.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel omits FeatureVLE and FeatureGPR64File. SPE is Unknown. Software floating-point mode is Unknown. Classic floating-point registers are Unknown. Authority: e200z3coreRM, Rev. 2, 06/2008, printed p. 1-3 and 1-4, PDF p. 35 and 36, and section 3.10.6, printed p. 3-15, PDF p. 143, for scalar and vector single-precision floating point. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Required), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Required), EFPU2 SRS248 (Unknown), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS266.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS267
+TITLE: e200z446n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z446n3 is selected, the toolchain SHALL treat that spelling as the e200z446n3 processor and SHALL apply this capability row: classic instruction encoding Required; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Unknown; embedded floating point Unknown; EFPU2 Unknown; LSP Unknown; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 64-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model NoSchedModel. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. Stakeholder mandatory encoding is classic and VLE. Stakeholder mandatory floating-point mode is hardware.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z446n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel omits FeatureVLE and FeatureGPR64File. EFPU2 is set on the model, and the architectural EFPU2 cell remains Unknown because the transcribed sentence does not name EFPU2. Software floating-point mode is Unknown. Authority: e200z4RM. The processor-model comment says the manual describes a dual-issue core with 64-bit general-purpose registers and VLE. The page number was not copied into this requirement. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Required), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Unknown), EFPU2 SRS248 (Unknown), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS267.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS268
+TITLE: e200z448n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z448n3 is selected, the toolchain SHALL treat that spelling as the e200z448n3 processor and SHALL apply this capability row: classic instruction encoding Required; VLE instruction encoding Required; Book E facilities Unknown; SPE Required; SPE2 Unknown; embedded floating point Required; EFPU2 Unknown; LSP Unknown; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 32 general-purpose registers of 64 bits; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z448Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. Aliases mpc5644a and spc564a80 resolve to this processor in PPCTargetParser.cpp.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z448n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel omits FeatureVLE and FeatureSPE. It sets FeatureEFPU2 and FeatureGPR64File. EFPU2 as a named unit is Unknown relative to the transcribed page, which says single-precision floating point. Software floating-point mode is Unknown. Authority: RM0029, Doc ID 15177 Rev 8, September 2013, section 1.4.2, PDF p. 74. The page lists variable-length encoding, thirty-two 64-bit general-purpose registers, an SPE APU, and single-precision floating point, scalar and vector. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Required), VLE SRS244 (Required), SPE SRS245 (Required), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Required), EFPU2 SRS248 (Unknown), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS268.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS269
+TITLE: e200z4251n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z4251n3 is selected, the toolchain SHALL treat that spelling as the e200z4251n3 processor and SHALL apply this capability row: classic instruction encoding Prohibited; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Prohibited; embedded floating point Required; EFPU2 Required; LSP Required; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Prohibited; register architecture 32-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z4Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. EFPU2 is Required only for scalar single-precision. SSS005 prohibits double-precision embedded floating-point instructions, floating-point register instructions, and vector instructions. The SPE2 cell is Prohibited because SSS005 prohibits vector instructions.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z4251n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel sets FeatureBookE although classic encoding is Prohibited. It sets FeatureMFTB although SSS005 says the compiler shall not generate time base accesses. Software floating-point mode is Unknown. SPE is Unknown. Authority: SSS004, SSS005, and SSS012. MPC5744PRM section 14.2, as recorded in the processor-model comment, says the fixed-length set is not directly supported. Section 14.3 lists EFPU2 and LSP. AN4802 Rev. 0 Table 3 prints Book E as No for this core. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Prohibited), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Prohibited), embedded floating point SRS247 (Required), EFPU2 SRS248 (Required), LSP SRS249 (Required), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS269.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+- TYPE: Parent
+  VALUE: SSS004
+- TYPE: Parent
+  VALUE: SSS005
+- TYPE: Parent
+  VALUE: SSS012
+
+[REQUIREMENT]
+UID: SRS270
+TITLE: e200z425n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z425n3 is selected, the toolchain SHALL treat that spelling as the e200z425n3 processor and SHALL apply this capability row: classic instruction encoding Prohibited; VLE instruction encoding Required; Book E facilities Unknown; SPE Prohibited; SPE2 Unknown; embedded floating point Required; EFPU2 Required; LSP Required; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 32-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model NoSchedModel. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. Checker core e200z424 remains rejected by SSS045.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z425n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Implemented. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: Software floating-point mode, classic floating-point registers, Book E facilities, SPE2, atomics, and synchronization are Unknown. Feature flags on the model are FeatureVLE, FeatureEFPU2, FeatureOnlyScalarEFP, and FeatureLSP. Authority: MPC5746RRM Rev. 6, sections 7.1 and 8.1, pages 149 and 157, PDF pages 746 and 754, as recorded in the processor-model comment. The SSS applicable-document entry for AN4658 records no Book E encodings and no SPE. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Prohibited), VLE SRS244 (Required), SPE SRS245 (Prohibited), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Required), EFPU2 SRS248 (Required), LSP SRS249 (Required), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS270.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+- TYPE: Parent
+  VALUE: SSS045
+
+[REQUIREMENT]
+UID: SRS271
+TITLE: e200z4256n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z4256n3 is selected, the toolchain SHALL treat that spelling as the e200z4256n3 processor and SHALL apply this capability row: classic instruction encoding Prohibited; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Unknown; embedded floating point Required; EFPU2 Required; LSP Required; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 32-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z4256Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. Alias spc58nh92 is the stakeholder mapping to this processor. The part-number citation is DS12304, not a core-name citation.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z4256n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel omits FeatureLSP. Checker e200z4246 is not this processor. Software floating-point mode is Unknown. The RM0452 cover does not print SPC58NH92. Authority: RM0452 Rev 4, June 2021, section 2.1.2 and section 14.1, pages 58 and 425. Section 14.1 says the fixed-length instruction set is not directly supported and names EFPU2. Section 2.1.2 says the cores include LSP. The chapter header says e200z4d. DS12304 lists SPC58NH92 and does not print e200z4256n3. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Prohibited), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Required), EFPU2 SRS248 (Required), LSP SRS249 (Required), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS271.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS272
+TITLE: e200z4204n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z4204n3 is selected, the toolchain SHALL treat that spelling as the e200z4204n3 processor and SHALL apply this capability row: classic instruction encoding Prohibited; VLE instruction encoding Required; Book E facilities Unknown; SPE Prohibited; SPE2 Prohibited; embedded floating point Required; EFPU2 Required; LSP Prohibited; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Prohibited; register architecture 32-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z4204Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. EFPU2 is Required only for scalar single-precision embedded floating point. EFPU2 instructions beyond scalar single-precision are Prohibited by SSS070. Double-precision floating-point operations SHALL be software floating point, as SSS070 requires. The software floating-point mode cell is the -msoft-float driver option and remains Unknown. The model sets FeatureVLE and FeatureOnlyScalarEFP.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z4204n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Implemented. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The -msoft-float driver option is Unknown. SSS070 requires double-precision operations to be software floating point while single precision uses scalar embedded floating point. Book E facilities other than non-VLE encodings are Unknown. The model sets FeatureVLE and FeatureOnlyScalarEFP and does not set FeatureEFPU2. Authority: SSS070. AN4802 Rev. 0 Table 3, PDF p. 4, prints Book E No, 32x32, and floating point Scalar for the MPC5748G revision 1.0 row. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Prohibited), VLE SRS244 (Required), SPE SRS245 (Prohibited), SPE2 SRS246 (Prohibited), embedded floating point SRS247 (Required), EFPU2 SRS248 (Required), LSP SRS249 (Prohibited), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS272.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+- TYPE: Parent
+  VALUE: SSS070
+
+[REQUIREMENT]
+UID: SRS273
+TITLE: e200z4201n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z4201n3 is selected, the toolchain SHALL treat that spelling as the e200z4201n3 processor and SHALL apply this capability row: classic instruction encoding Prohibited; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Unknown; embedded floating point Required; EFPU2 Required; LSP Unknown; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 32-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z4201Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. Classic encoding is Prohibited from the AN4802 Book E column as used for fixed-length encoding. Book E facilities remain Unknown.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z4201n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: Chip-manual citation is a reference gap. LSP, SPE, SPE2, software floating-point mode, and classic floating-point registers are Unknown. The model sets FeatureVLE, FeatureEFPU2, and FeatureOnlyScalarEFP. Authority: AN4802 Rev. 0 Table 3, PDF p. 4, lists e200z4201n3 with Book E No, 32x32, and floating point Scalar. No opened chip manual in the processor-model comment prints this core name. MPC5744PRM text search recorded no e200z4201 string. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Prohibited), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Required), EFPU2 SRS248 (Required), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS273.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS274
+TITLE: e200z210n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z210n3 is selected, the toolchain SHALL treat that spelling as the e200z210n3 processor and SHALL apply this capability row: classic instruction encoding Prohibited; VLE instruction encoding Required; Book E facilities Unknown; SPE Prohibited; SPE2 Prohibited; embedded floating point Prohibited; EFPU2 Prohibited; LSP Prohibited; hardware floating-point mode Prohibited; software floating-point mode Required; classic floating-point registers Prohibited; register architecture 32-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z210Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. A hardware floating-point request is an error under SSS070.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z210n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Implemented. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: Book E facilities other than the prohibited non-VLE encodings are Unknown. The model sets FeatureVLE only. Authority: SSS070. MPC5748GRM section 58.1 and AN4802 Rev. 0 Table 3, PDF p. 4, floating point No, as recorded in the processor-model comment. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Prohibited), VLE SRS244 (Required), SPE SRS245 (Prohibited), SPE2 SRS246 (Prohibited), embedded floating point SRS247 (Prohibited), EFPU2 SRS248 (Prohibited), LSP SRS249 (Prohibited), hardware floating-point mode SRS250 (Prohibited), software floating-point mode SRS251 (Required), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS274.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+- TYPE: Parent
+  VALUE: SSS070
+
+[REQUIREMENT]
+UID: SRS275
+TITLE: e200z6 processor capability
+STATEMENT: >>>
+When -mcpu=e200z6 is selected, the toolchain SHALL treat that spelling as the e200z6 processor and SHALL apply this capability row: classic instruction encoding Required; VLE instruction encoding Prohibited; Book E facilities Required; SPE Unknown; SPE2 Unknown; embedded floating point Required; EFPU2 Unknown; LSP Unknown; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 64-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z6Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. The model sets FeatureBookE and FeatureSPFP and does not set FeatureVLE.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z6, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel omits FeatureGPR64File. SPE is Unknown. Software floating-point mode is Unknown. The VLE core is the separate name e200z6vle. Authority: e200z6RM, Rev. 0, 6/2004, chapter 1, PDF p. 27, and printed p. 3-15, PDF p. 135, for scalar and vector single-precision forms. The processor-model comment says the opened manual has no VLE string. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Required), classic encoding SRS243 (Required), VLE SRS244 (Prohibited), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Required), EFPU2 SRS248 (Unknown), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS275.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS276
+TITLE: e200z759n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z759n3 is selected, the toolchain SHALL treat that spelling as the e200z759n3 processor and SHALL apply this capability row: classic instruction encoding Required; VLE instruction encoding Required; Book E facilities Unknown; SPE Required; SPE2 Prohibited; embedded floating point Unknown; EFPU2 Required; LSP Unknown; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 64-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model NoSchedModel. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. SPE version 2.1 is Prohibited by SSS068.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z759n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel feature list does not include FeatureSPE. Scheduling is NoSchedModel. Software floating-point mode and LSP are Unknown. The name e200z759 does not select this processor, as IRS058 requires. Authority: SSS068 and e200z759n3CRM, Rev. 2, January 2015, section 1.1, printed p. 23, PDF p. 21. Chapter 1 records SPE 1.1, EFPU2, a 64-bit general-purpose register file, and VLE in addition to the base PowerISA 2.06 set. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Required), VLE SRS244 (Required), SPE SRS245 (Required), SPE2 SRS246 (Prohibited), embedded floating point SRS247 (Unknown), EFPU2 SRS248 (Required), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS276.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+- TYPE: Parent
+  VALUE: SSS067
+- TYPE: Parent
+  VALUE: SSS068
+
+[REQUIREMENT]
+UID: SRS277
+TITLE: e200z760 processor capability
+STATEMENT: >>>
+When -mcpu=e200z760 is selected, the toolchain SHALL treat that spelling as the e200z760 processor and SHALL apply this capability row: classic instruction encoding Required; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Required; embedded floating point Unknown; EFPU2 Required; LSP Unknown; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture thirty-two 64-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z760Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. Classic encoding is Required because SSS068 requires the base instruction set. The mandatory compiler configuration in IRS002 is the VLE hard-float line.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z760, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: SPE 1.1 as a separate family is Unknown. SPE2 is the signal-processing family SSS068 requires. Software floating-point mode and LSP are Unknown. Scheduling latencies were not compared with a table in this baseline. Authority: SSS068 and e200z760RM, Rev. 2, 06/2012, PDF p. 44 and 45, and chapter 6, printed p. 6-1, PDF p. 274. Chapter 5 records EFPU2. The names e200z760 and e200z760n3 select this one core under SSS067. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Required), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Required), embedded floating point SRS247 (Unknown), EFPU2 SRS248 (Required), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS277.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+- TYPE: Parent
+  VALUE: SSS067
+- TYPE: Parent
+  VALUE: SSS068
+
+[REQUIREMENT]
+UID: SRS278
+TITLE: e200z7260n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z7260n3 is selected, the toolchain SHALL treat that spelling as the e200z7260n3 processor and SHALL apply this capability row: classic instruction encoding Prohibited; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Required; embedded floating point Unknown; EFPU2 Required; LSP Unknown; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 32 registers of 64 bits; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z7260Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. s32r372 is an unconfirmed source mapping, not a confirmed alias.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z7260n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: Reference gap for a chip manual and for the S32R274 file. Software floating-point mode, LSP, and SPE 1.x as a separate family are Unknown. The model sets FeatureVLE, FeatureSPE2, FeatureEFPU2, and FeatureGPR64File. Authority: AN4802 Rev. 0 Table 3, PDF p. 4, MPC5775K row: Book E No, 32x64, SPE2, floating point Vector. No MPC5775K manual is in e200_references. The S32R274 PDF in the processor-model comment does not open. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Prohibited), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Required), embedded floating point SRS247 (Unknown), EFPU2 SRS248 (Required), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS278.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS279
+TITLE: e200z4d processor capability
+STATEMENT: >>>
+When -mcpu=e200z4d is selected, the toolchain SHALL treat that spelling as the e200z4d processor and SHALL apply this capability row: classic instruction encoding Required; VLE instruction encoding Required; Book E facilities Unknown; SPE Required; SPE2 Unknown; embedded floating point Unknown; EFPU2 Unknown; LSP Unknown; hardware floating-point mode Unknown; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 64-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model NoSchedModel. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. This processor is reconciled from the existing model and from alias spc56el60. It is not one of the 16 stakeholder-mandatory models. It is not promoted from an unsupported name. The model already exists.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z4d, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel omits FeatureVLE and FeatureSPE. Hardware and software floating-point modes are Unknown because no stakeholder line and no transcribed sentence choose -mhard-float or -msoft-float. The model sets FeatureGPR64File and FeatureEFPU2. Authority: RM0032 section 18.1, as recorded in the processor-model comment: a dual-issue e200z4d with 64-bit general-purpose registers that implements VLE and the SPE category. The page number was not copied here. This name is not an n3 cover name. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Required), VLE SRS244 (Required), SPE SRS245 (Required), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Unknown), EFPU2 SRS248 (Unknown), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Unknown), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS279.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS280
+TITLE: e200z6vle processor capability
+STATEMENT: >>>
+When -mcpu=e200z6vle is selected, the toolchain SHALL treat that spelling as the e200z6vle processor and SHALL apply this capability row: classic instruction encoding Required; VLE instruction encoding Required; Book E facilities Required; SPE Unknown; SPE2 Unknown; embedded floating point Required; EFPU2 Unknown; LSP Unknown; hardware floating-point mode Unknown; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 64-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z6Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. Aliases mpc5565 and mpc5566 resolve to this name in PPCTargetParser.cpp. This requirement does not copy the e200z6 VLE prohibition onto this core.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z6vle, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: The ProcessorModel omits FeatureVLE. SPE, hardware floating-point mode, and software floating-point mode are Unknown. The model sets FeatureSPFP and FeatureEFPMulAdd and shares PPCE200Z6Model with e200z6. Authority: e200z6RMAD1, 2006, section 1.1 change, PDF p. 1, records that the e200z6 with VLE implements the VLE APU. The base core without VLE remains e200z6. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Required), classic encoding SRS243 (Required), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Required), EFPU2 SRS248 (Unknown), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Unknown), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS280.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+
+[REQUIREMENT]
+UID: SRS281
+TITLE: e200z710n3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z710n3 is selected, the toolchain SHALL treat that spelling as the e200z710n3 processor and SHALL apply this capability row: classic instruction encoding Unknown; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Unknown; embedded floating point Required; EFPU2 Required; LSP Unknown; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 32-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model PPCE200Z710Model. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. Preproduction revision 1.0 and the names e200z720n3 and e200z719 stay out of scope under SSS075.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z710n3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: Classic encoding is Unknown because section 15.1 does not say the fixed-length set is unsupported, while AN4802 prints Book E No. Software floating-point mode, SPE, SPE2, and LSP are Unknown. The model sets FeatureVLE, FeatureEFPU2, and FeatureOnlyScalarEFP. Authority: SSS077. MPC5777MRM Rev. 4.3 set, section 15.1, page 551, PDF page 607, and Table 7-1, page 195, PDF page 251. AN4802 Rev. 0 Table 3, PDF p. 4, prints Book E No and floating point Scalar for MPC5777M revision 2.0. Section 15.1 does not say the fixed-length set is unsupported. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Unknown), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Required), EFPU2 SRS248 (Required), LSP SRS249 (Unknown), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS281.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+- TYPE: Parent
+  VALUE: SSS076
+- TYPE: Parent
+  VALUE: SSS077
+
+[REQUIREMENT]
+UID: SRS282
+TITLE: e200z425Bn3 processor capability
+STATEMENT: >>>
+When -mcpu=e200z425Bn3 is selected, the toolchain SHALL treat that spelling as the e200z425Bn3 processor and SHALL apply this capability row: classic instruction encoding Unknown; VLE instruction encoding Required; Book E facilities Unknown; SPE Unknown; SPE2 Unknown; embedded floating point Required; EFPU2 Required; LSP Required; hardware floating-point mode Required; software floating-point mode Unknown; classic floating-point registers Unknown; register architecture 32-bit general-purpose registers; part-word atomics Unknown; synchronization Unknown; scheduling model NoSchedModel. The toolchain SHALL conform to the shared family requirement named in the comment for each capability marked Required. The toolchain SHALL NOT enable a capability marked Prohibited. The toolchain SHALL NOT treat a capability marked Unknown as Required or as Prohibited. Scheduling SHALL remain NoSchedModel until a cited latency table exists, as SSS079 requires.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: The driver accepts -mcpu=e200z425Bn3, the reported capability row matches this requirement, a Prohibited capability is rejected, and an Unknown capability is not diagnosed by SRS261. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: No test was executed for this requirement in this baseline. ProcessorModel evidence is llvm/lib/Target/PowerPC/PPCProcessors.td. Gaps: Classic encoding is Unknown. SSS076's earlier hold is succeeded for selectability by SSS079, and SSS076's text stays in force for every other sentence in SSS076. Software floating-point mode is Unknown. The model sets FeatureVLE, FeatureEFPU2, FeatureOnlyScalarEFP, and FeatureLSP. Authority: SSS079. MPC5777MRM Rev. 4.3 Chapter 14, as SSS079 cites, for VLE, scalar EFPU2, and LSP. LSP encodings are LSPAPURM Rev. 3. AN4802 Table 3 prints the revision 1.0 row. SSS079 says that row is not a reason to withhold the production target after LSP encodings were published. Family links: PowerPC EABI SRS241 (Required), Book E facilities SRS242 (Unknown), classic encoding SRS243 (Unknown), VLE SRS244 (Required), SPE SRS245 (Unknown), SPE2 SRS246 (Unknown), embedded floating point SRS247 (Required), EFPU2 SRS248 (Required), LSP SRS249 (Required), hardware floating-point mode SRS250 (Required), software floating-point mode SRS251 (Unknown), registers SRS252 (Required), scheduling SRS256 (Required), ELF SRS257 (Required) UID SRS282.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS081
+- TYPE: Parent
+  VALUE: SSS079
+
+[[/SECTION]]

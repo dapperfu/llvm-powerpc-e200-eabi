@@ -1,0 +1,519 @@
+path	class	uids	justification	deviation
+clang/include/clang/AST/ASTContext.h	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/include/clang/AST/TypeBase.h	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/include/clang/Basic/BuiltinsPPC.def	build-dependency	SRS240	Clang LSP builtin table for SRS240. The link comment stays pending until the builtins are verified.	
+clang/include/clang/Basic/DiagnosticCommonKinds.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/include/clang/Basic/TargetInfo.h	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/include/clang/Options/Options.td	required	IRS003,IRS005	Defines the -mvle driver option.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/AST/ASTContext.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/AST/FormatString.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/lib/AST/JSONNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/AST/TextNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/AST/TypePrinter.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/Basic/Targets.cpp	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/lib/Basic/Targets/PPC.cpp	required	SRS104,IRS011,SRS007,SRS107,SRS220,SRS221,IRS055,IRS056,IRS048,IRS049,SRS182,SRS213,SRS214,SRS217,SRS232	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103,IRS057,SRS213,SRS232	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/CodeGen/CodeGenModule.cpp	required	SRS083,IRS005	Records the floating-point choice of the processor on the module.	
+clang/lib/Driver/ToolChain.cpp	required	SRS108	Computes the runtime library variant flags from the processor, VLE and floating-point option.	
+clang/lib/Driver/ToolChains/Arch/PPC.cpp	required	IRS004,SRS083,SRS221,IRS056,IRS058,IRS059,SRS217	Selects embedded or all-software floating point for the processor.	
+clang/lib/Driver/ToolChains/Arch/PPC.h	required	IRS004	Selects embedded or all-software floating point for the processor.	
+clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
+clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
+clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150	Passes the target options, including the small data options, to the compiler.	
+clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
+clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/test/CodeGenCXX/ppc-eabi-mangle.cpp	required	SRS112	Regression test for: C++ binary interface.	
+clang/test/CodeGen/PowerPC/lsp-builtins.c	required	SRS240,STD117	Clang test that the LSP builtins lower to the LSP intrinsics.	
+clang/test/CodeGen/PowerPC/ppc32-sdata.c	required	SRS071,IRS005	Regression test for: Small data areas; Small data options.	SRS212: runs only under e200z4, none of which a requirement names
+clang/test/CodeGen/PowerPC/ppc-e200-asm-output.c	required	IRS019	Checks that the compiler's assembly output reassembles without diagnostics.	
+clang/test/CodeGen/PowerPC/ppc-e200-debug-same-code.c	required	SRS150	Checks that code and data are identical with and without -g.	
+clang/test/CodeGen/PowerPC/ppc-e200-no-privileged.c	required	IRS044	Checks that representative C code produces no privileged instruction.	
+clang/test/CodeGen/PowerPC/ppc-e200-reproducible.c	required	SRS156	Checks that two builds in different directories give identical objects.	
+clang/test/CodeGen/PowerPC/ppc-e200-sections.c	required	IRS025	Checks the section of each kind of code and data, with and without small data.	
+clang/test/CodeGen/PowerPC/ppc-sfvarargs.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/Driver/baremetal-multilib-ppc-e200.yaml	required	SRS108	Regression test for: Runtime library selection.	SRS212: also runs under e200z1, e200z4
+clang/test/Driver/ppc-e200-ambiguous.c	required	SRS238,SRS207,SRS217,IRS054	Rejects preproduction and ambiguous MPC5777 names; keeps other family rejects.	
+clang/test/Driver/ppc-e200-baremetal.c	required	SRS106	Checks that the driver uses ld.lld and the toolchain runtime directory and runs no GCC tool.	
+clang/test/Driver/ppc-e200-contradictory-features.c	required	SRS007,SRS107	Checks the rejection of options that contradict the e200z4251n3 processor model.	
+clang/test/Driver/ppc-e200.c	required	IRS002,IRS003,IRS004	Regression test for: Processor option; VLE option; Floating-point options.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
+clang/test/Driver/ppc-e200-dwarf-version.c	required	IRS036	Checks the default DWARF version for the e200z4251n3 and that options override it.	
+clang/test/Driver/ppc-e200-fp-contract.c	required	SRS084	Checks that contraction is off by default for the e200z4251n3 and that options still select it.	
+clang/test/Driver/ppc-e200-silicon-aliases.c	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/test/Driver/ppc-e200-soft-float.c	required	SRS083	Checks that -msoft-float turns off hard float for the e200z4251n3.	
+clang/test/Driver/ppc-e200z425n3.c	required	IRS047,IRS048,SRS180,SRS182	Driver test for the e200z425n3 processor option, VLE, and rejected -mno-vle.	
+clang/test/Driver/ppc-e200z710n3.c	required	SRS232	Driver accepts -mcpu=e200z710n3 for MPC5777M rev 2.0.	
+clang/test/Driver/ppc-e200z760.c	required	IRS057,IRS058	Driver test for e200z760, e200z759n3, and the rejected name e200z7.	
+clang/test/Driver/ppc-features.cpp	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/Driver/ppc-mpc5566-cpu.c	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+clang/test/Driver/ppc-mpc5744p-cpu.c	required	IRS002	Checks that -mcpu=mpc5744p selects the same core and macros as -mcpu=e200z4251n3.	
+clang/test/Driver/ppc-mpc5748g.c	required	IRS052,IRS053,IRS054,SRS207,SRS221	Driver test for the two MPC5748G core names, hard float on Core 2, and rejected spellings.	STD097 also requires e200z760 and e200z759n3 in the processor list; this file does not select those cores yet
+clang/test/Driver/ppc-msdata.c	required	IRS005	Regression test for: Small data options.	
+clang/test/Driver/s32r-cpu.c	build-dependency	SSS040	S32R274 or S32R372 support file. No software requirement exists for it yet.	SSS040: no SRS or IRS requirement exists for this S32R274 or S32R372 file yet
+clang/test/Headers/stdint.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/Misc/target-invalid-cpu-note/powerpc.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/Preprocessor/ppc-e200.c	required	IRS011,SRS104	Regression test for: Predefined macros; Predefined macros.	SRS212: also runs under e200z4
+clang/test/Preprocessor/ppc-e200z425n3.c	required	IRS049,SRS180	Predefined macros for the e200z425n3.	
+clang/test/Preprocessor/ppc-e200z710n3.c	required	SRS232,SRS233	Preprocessor macros for e200z710n3 VLE/EFPU without SPE or family macro.	
+clang/test/Preprocessor/ppc-e200z760.c	required	SRS213,SRS214,SRS217	Predefined macros for the e200z760 and the e200z759n3.	
+clang/test/Preprocessor/ppc-eabi-types.c	required	SRS103,IRS028	Regression test for: Target type properties; Scalar types.	
+clang/test/Preprocessor/ppc-mpc5748g.c	required	IRS055,IRS056,STD084	Checks the predefined macros of the e200z4204n3 and the e200z210n3.	
+CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
+compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
+compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
+compiler-rt/lib/builtins/ppc/restgpr.S	required	SRS133	Register save and restore functions that compiler-generated code calls.	
+compiler-rt/lib/builtins/ppc/savegpr.S	required	SRS133	Register save and restore functions that compiler-generated code calls.	
+docs/bmw-security.html	document	SSS040	Security-research note on e200 cores identified in BMW production controllers.	Kept as a project page; no requirement asks for this page.
+docs/caterpillar-ecm.html	document	SSS040	Technical brief on a Caterpillar ECM toolchain.	Kept as a project page; no requirement asks for this page.
+docs/e200-llvm-dmedi-black-belt-project.html	document	SSS040	DMEDI Black Belt proposal for a production LLVM e200 toolchain.	Kept as a project page; no requirement asks for this page.
+docs/elevator-speech.html	document	SSS040	Project overview page linked from README.md.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content.
+docs/fork-vs-mainline.html	document	SSS040	Comparison of this fork with mainline LLVM, including the modelled e200 processors.	Kept as a project page; no requirement asks for this page.
+docs/.gitignore	tooling	SSS040	Keeps the StrictDoc cache and stamp out of the committed HTML.	
+docs/index.html	document	SSS040	Front page of the published site, linking the requirements and the notes beside them.	Kept as a project page; no requirement asks for this page.
+docs/.nojekyll	tooling	SSS040	Makes GitHub Pages serve docs/requirements_html, the published traceability matrix, without Jekyll dropping its _static directory.	
+docs/requirements_html/	document	SSS040	Generated StrictDoc HTML of the requirements, including the traceability matrix; never edited by hand.	
+docs/security-elevator-speech.html	document	SSS040	Security elevator speech page, merged from powerpc-unknown-eabi; no requirement asks for this content.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content.
+e200_references	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+.gitignore	tooling	SRS178	Keeps the package written by make deb out of version control.	
+.gitmodules	build-dependency	SRS229	Declares the third-party/e200_ewl2 submodule, the EWL sources that the runtime build compiles.	
+human.md	document	SSS040	Empty file reserved for human commentary.	No requirement asks for this file. It is empty and is not a requirement carrier.
+lldb/tools/driver/CMakeLists.txt	tooling	SSS040	Drops -static from the lldb driver link when LLVM_BUILD_STATIC is set, so the driver can link the shared liblldb.	No requirement asks for this host-build workaround.
+lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
+lld/ELF/Config.h	required	SRS129,SRS119	Linker state for the small data areas and the merged APU information.	
+lld/ELF/Driver.cpp	required	SRS129	Creates the merged APU information section.	
+lld/ELF/OutputSections.cpp	required	SRS120,SRS124	Fills gaps in VLE code with a defined instruction and propagates the VLE flag.	
+lld/ELF/Target.h	required	SRS129,SRS119	Declares the PowerPC small data and APU information entry points.	
+lld/ELF/Writer.cpp	required	SRS119,IRS026,SRS120,SRS121,SRS223	Defines _SDA_BASE_ and _SDA2_BASE_ and keeps VLE code in VLE-flagged segments. A link of the two MPC5748G processors is a standard PowerPC ELF link.	
+lld/test/ELF/lto/ppc-e200-cpu.ll	required	SRS008	Checks that the linker's LTO accepts the e200z4251n3 and emits VLE code.	
+lld/test/ELF/ppc32-apuinfo.s	required	SRS129,IRS024	Regression test for: APU information merging; APU information section.	
+lld/test/ELF/ppc32-emb-spe.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+lld/test/ELF/ppc32-sda.s	required	SRS119,IRS026	Regression test for: Small data areas; Small data base symbols.	
+lld/test/ELF/ppc32-vle-fill.s	required	SRS124	Regression test for: Defined fill.	
+lld/test/ELF/ppc32-vle-reloc.s	required	SRS116,SRS117	Regression test for: Relocation processing; Relocation overflow.	
+lld/test/ELF/ppc32-vle-sections.s	required	SRS120,IRS021,SRS121	Regression test for: VLE marking of the output; VLE flags; Mixed encodings.	
+lld/test/ELF/ppc-mpc5748g.s	required	SRS223,STD101	Objects carry no processor-name note, and a link of the two MPC5748G cores writes an output file.	
+llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
+llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
+llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/include/llvm/TargetParser/PPCTargetParser.def	required	SRS004,SRS203,SRS204,IRS053,IRS047,IRS057,IRS058,SRS180,SRS213,SRS214,SRS232,SRS233,SRS237,SRS238	Registers the e200z4251n3 processor name with the target parser used by the driver.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/include/llvm/TargetParser/PPCTargetParser.h	build-dependency	SSS037,IRS057,SRS213	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/MC/MCAsmInfoELF.cpp	required	IRS017	Prints the section flag character that requests the VLE section flag.	
+llvm/lib/MC/MCParser/ELFAsmParser.cpp	required	IRS017	Parses the VLE section flag character in the .section directive.	
+llvm/lib/ObjectYAML/ELFYAML.cpp	required	SRS143	Names the VLE section and segment flags in the YAML form of target files used by the inspection utilities.	
+llvm/lib/TargetParser/PPCTargetParser.cpp	required	IRS002,IRS052,SRS207,IRS047,IRS057,SRS180,SRS213,SRS238	Maps the MPC5744P device name to its core so that -mcpu=mpc5744p selects the e200z4251n3.	
+llvm/lib/Target/PowerPC/AsmParser/PPCAsmParser.cpp	required	SRS034,SRS035,SRS031,SRS033,SRS220,SRS221	Parses VLE instructions and rejects out-of-range operands, unencodable registers and non-VLE mnemonics.	
+llvm/lib/Target/PowerPC/CMakeLists.txt	required	SRS151	Adds the VLE code generation passes to the standard PowerPC target build.	
+llvm/lib/Target/PowerPC/Disassembler/PPCDisassembler.cpp	required	SRS049,SRS050,SRS051,SRS052,SRS239	Decodes 16-bit and 32-bit VLE instructions and selects their length from the primary opcode.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCAsmBackend.cpp	required	SRS038,SRS040,SRS036	Applies VLE fixups, pads VLE code with VLE no-operations and relaxes VLE branches.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFObjectWriter.cpp	required	SRS045,IRS022	Maps each VLE fixup and modifier to its PPC32ABI-EMB relocation type.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.cpp	required	SRS043,IRS024,SRS042	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.h	required	SRS043	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCFixupKinds.h	required	SRS045	Declares the fixup kinds of the VLE instruction fields.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.cpp	required	SRS054,IRS013,SRS055	Prints VLE instructions, their simplified mnemonics and branch targets.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.h	required	SRS055,SRS054	Prints VLE instructions, their simplified mnemonics and branch targets.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.cpp	required	SRS037,IRS015	Defines the operand modifiers accepted on VLE instruction fields.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.h	required	SRS037	Defines the operand modifiers accepted on VLE instruction fields.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.cpp	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.h	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.cpp	required	SRS021,SRS035,SRS207,SRS209,IRS054,IRS057,IRS058,IRS059,SRS213,SRS217,SRS223	Restricts VLE code to VLE instructions and the Book E instructions shared with VLE. The object writer does not record an MPC5748G processor name.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.h	required	SRS021,SRS035	Restricts VLE code to VLE instructions and the Book E instructions shared with VLE.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCVLESharedInstrs.def	required	SRS021,SRS022	Table of the Book E instructions that VLEPEM lists as shared with VLE.	SRS175, SSS054: its SPE2 encodings come from a black-box probe of the NXP assembler, not from an applicable document
+llvm/lib/Target/PowerPC/PPCAsmPrinter.cpp	required	IRS017,SRS154,SRS220,SRS221	Checks each instruction before emission in VLE code and prints the VLE flag on code sections.	
+llvm/lib/Target/PowerPC/PPCBranchSelector.cpp	required	SRS097,SRS064	Replaces out-of-range VLE conditional branches with an inverted branch around an unconditional branch.	
+llvm/lib/Target/PowerPC/PPCCallingConv.td	build-dependency	SRS086	PPCISelLowering.cpp refers to the calling-convention entries added here.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCEarlyReturn.cpp	required	SRS073	Keeps conditional returns, which VLE cannot encode, out of VLE code.	
+llvm/lib/Target/PowerPC/PPCFeatures.td	required	SRS005,SRS002,SRS239,SRS240,SRS023	Defines the VLE, EFPU2, MPU, decorated storage, cache-bypass, isel and VLE system call features.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCFrameLowering.cpp	required	SRS093,SRS090	Allocates and probes VLE stack frames beyond the range of the short allocation forms.	
+llvm/lib/Target/PowerPC/PPC.h	required	SRS097	Declares the VLE code generation passes.	
+llvm/lib/Target/PowerPC/PPCInstr64Bit.td	required	SRS033	Rejects a symbol in an operand field that only a constant can fill.	
+llvm/lib/Target/PowerPC/PPCInstrE200.td	required	SRS023	Defines the MPU, decorated storage, cache-bypass, debug notify halt and volatile-context instructions.	
+llvm/lib/Target/PowerPC/PPCInstrFormats.td	required	SRS023,SRS024	Defines the VLE instruction formats and the EREF encoding of wait.	
+llvm/lib/Target/PowerPC/PPCInstrInfo.cpp	required	SRS073	Target hooks that keep code generation to available instructions in VLE code.	
+llvm/lib/Target/PowerPC/PPCInstrInfo.h	required	SRS073	Declares the hooks of PPCInstrInfo.cpp.	
+llvm/lib/Target/PowerPC/PPCInstrInfo.td	required	SRS071,SRS024,SRS023,SRS014,SRS240	Shared instruction definitions: the Book E instructions usable in VLE mode and the system instructions.	
+llvm/lib/Target/PowerPC/PPCInstrLSP.td	required	SRS239,SRS240	LSPAPURM Rev. 3 encodings and one-to-one intrinsic selection.	
+llvm/lib/Target/PowerPC/PPCInstrSPE2.td	build-dependency	SRS022	Included by PPCInstrSPE.td; TableGen fails without it.	SRS026, SSS040: defines SPE2 instructions that the e200z4251n3 does not implement and no requirement names; SRS175, SSS054: its SPE2 encodings come from a black-box probe of the NXP assembler, not from an applicable document
+llvm/lib/Target/PowerPC/PPCInstrSPE.td	required	SRS022	Defines the scalar single-precision embedded floating-point instructions.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCInstrVLE.td	required	SRS019,SRS020,SRS027,SRS028,SRS030,SRS025	Defines every 16-bit and 32-bit VLE instruction, its operands, effects and simplified mnemonics.	
+llvm/lib/Target/PowerPC/PPCInstrVSX.td	build-dependency	SRS012	Follows a register class change in PPCRegisterInfo.td; TableGen fails without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCISelDAGToDAG.cpp	build-dependency	SRS061	Selection code that the patterns of PPCInstrSPE.td call; confirm the dependency by trial build before committing.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCISelLowering.cpp	required	SRS056,SRS077,SRS079,SRS071,SRS060,SRS080,SRS065	Lowers operations for VLE and EFPU2: legal types, addresses, comparisons, calls, atomics, small data and floating point.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCISelLowering.h	required	SRS071	Lowers operations for VLE and EFPU2: legal types, addresses, comparisons, calls, atomics, small data and floating point.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCMCInstLower.cpp	required	SRS071	Lowers small-data operands to their relocation modifiers.	
+llvm/lib/Target/PowerPC/PPCOperands.td	required	SRS033	Defines the immediate, displacement and branch-target operand kinds of the VLE formats.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCProcessors.td	required	SRS004,SRS203,SRS204,SRS180,SRS213,SRS214,SRS232,SRS237	Defines the e200z4251n3 processor model and the features it implies.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCRegisterClasses.td	required	SRS098	Register classes that the 16-bit VLE forms can encode.	
+llvm/lib/Target/PowerPC/PPCRegisterInfo.cpp	required	SRS017,SRS098	Reserved registers and the registers the core lacks; confirm the UIDs when the file is read for linking.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCRegisterInfoMMA.td	build-dependency	SRS012	Follows a register definition change in PPCRegisterInfo.td; TableGen fails without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCRegisterInfo.td	required	SRS012,SRS098,SRS016,SRS013	Defines the general-purpose, condition and special registers and the 16-bit register sets.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCScheduleE200z0.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/PowerPC/PPCScheduleE200z210.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/PowerPC/PPCScheduleE200z4201.td	build-dependency	SSS040	S32R274 or S32R372 support file. No software requirement exists for it yet.	SSS040: no SRS or IRS requirement exists for this S32R274 or S32R372 file yet
+llvm/lib/Target/PowerPC/PPCScheduleE200z4204.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/PowerPC/PPCScheduleE200z4256.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/PowerPC/PPCScheduleE200z448.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/PowerPC/PPCScheduleE200z4.td	required	SRS011	Cost model of the e200z4251n3 pipeline taken from e200z4RM.	
+llvm/lib/Target/PowerPC/PPCScheduleE200z6.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/PowerPC/PPCScheduleE200z710.td	required	SRS233	Single-issue schedule for e200z710n3 from MPC5777MRM Rev 4.3 Tables 15-3/15-6.	
+llvm/lib/Target/PowerPC/PPCScheduleE200z7260.td	build-dependency	SSS040	S32R274 or S32R372 support file. No software requirement exists for it yet.	SSS040: no SRS or IRS requirement exists for this S32R274 or S32R372 file yet
+llvm/lib/Target/PowerPC/PPCScheduleE200z760.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/lib/Target/PowerPC/PPCScheduleP10.td	build-dependency	SRS019	Itinerary references renamed by the instruction definition changes; TableGen fails without them.	
+llvm/lib/Target/PowerPC/PPCScheduleP7.td	build-dependency	SRS019	Itinerary references renamed by the instruction definition changes; TableGen fails without them.	
+llvm/lib/Target/PowerPC/PPCScheduleP8.td	build-dependency	SRS019	Itinerary references renamed by the instruction definition changes; TableGen fails without them.	
+llvm/lib/Target/PowerPC/PPCScheduleP9.td	build-dependency	SRS019	Itinerary references renamed by the instruction definition changes; TableGen fails without them.	
+llvm/lib/Target/PowerPC/PPCSchedule.td	required	SRS011,SRS233	Includes the e200z4251n3 pipeline model.	
+llvm/lib/Target/PowerPC/PPCSubtarget.cpp	required	IRS046,SRS220,SRS221,IRS057,SRS213	Reports an error for contradictory feature selections such as VLE on a little-endian target.	
+llvm/lib/Target/PowerPC/PPCSubtarget.h	required	SRS015,SRS098	Subtarget feature accessors.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCTargetMachine.cpp	required	SRS097	Adds the VLE passes to the code generation pipeline and the option that disables 16-bit selection.	
+llvm/lib/Target/PowerPC/PPCTargetObjectFile.cpp	required	SRS071,IRS025	Places objects in the small data sections and keeps VLE code in VLE-flagged sections.	
+llvm/lib/Target/PowerPC/PPCTargetObjectFile.h	required	SRS071	Places objects in the small data sections and keeps VLE code in VLE-flagged sections.	
+llvm/lib/Target/PowerPC/PPCTargetParserDef.td	required	SRS011,SRS233	Attaches the pipeline model to the processor definition.	
+llvm/lib/Target/PowerPC/PPCTargetTransformInfo.cpp	required	SRS081,SRS011	Optimiser tuning for the core.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCTargetTransformInfo.h	required	SRS081	Optimiser tuning for the core.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCVLEBaseSelect.cpp	required	SRS097,SRS059	Chooses base registers and constants so that 16-bit load, store and load-immediate forms apply.	
+llvm/lib/Target/PowerPC/PPCVLEConversion.cpp	required	SRS057,SRS073	Converts selected Book E instructions to their VLE equivalents after register allocation.	
+llvm/lib/Target/PowerPC/PPCVLEPrepare.cpp	required	SRS059	Prepares constants for the shortest VLE load-immediate sequence.	
+llvm/lib/Target/PowerPC/PPCVLESizeReduction.cpp	required	SRS100,SRS101,SRS097,SRS099	Replaces 32-bit VLE instructions by 16-bit forms with the same effect.	
+llvm/test/CodeGen/PowerPC/2008-03-05-RegScavengerAssert.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/e200-cpus.ll	required	SRS004	Regression test for: Processor model.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
+llvm/test/CodeGen/PowerPC/e200-efp-compare.ll	required	SRS080	Regression test for: Comparisons with NaN operands.	
+llvm/test/CodeGen/PowerPC/e200-efp-gpr.ll	required	SRS078	Regression test for: Floating-point values in general-purpose registers.	SRS212: also runs under e200z3
+llvm/test/CodeGen/PowerPC/e200-efp-madd.ll	required	SRS084	Regression test for: No value-changing floating-point transformations by default.	SRS212: runs only under e200z3, e200z4, e200z6, none of which a requirement names
+llvm/test/CodeGen/PowerPC/e200-efpu2.ll	required	SRS077	Regression test for: Single-precision operations.	SRS212: runs only under e200z4, e200z6, e200z7, none of which a requirement names
+llvm/test/CodeGen/PowerPC/e200-spe-float.ll	required	SRS077,SRS079	Regression test for: Single-precision operations; Double-precision operations.	SRS212: runs only under e200z3, e200z4, e200z6, e200z7, e500, none of which a requirement names
+llvm/test/CodeGen/PowerPC/e200z0.ll	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/CodeGen/PowerPC/e200z4251n3.ll	required	SRS004,SRS006,SRS005,SRS001	Regression test for: Processor model; Features implied by the processor; Subtarget features; VLE is the only mode for the MPC5744P.	SRS212: also runs under e200z4
+llvm/test/CodeGen/PowerPC/e200z4256n3.ll	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/CodeGen/PowerPC/e200z425n3.ll	required	SRS180	Code generation check for the e200z425n3.	
+llvm/test/CodeGen/PowerPC/e200z448n3.ll	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/CodeGen/PowerPC/e200z6vle-madd.ll	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/CodeGen/PowerPC/e200z710n3.ll	required	SRS233,STD112	Codegens se_add and efsadd for e200z710n3.	
+llvm/test/CodeGen/PowerPC/e200z760.ll	required	SRS213,SRS218,STD091	Code generation check for the e200z760.	
+llvm/test/CodeGen/PowerPC/fast-isel-cmp-imm.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/fence-obj.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e500, pwr8, none of which a requirement names; SRS171 to be checked: exercises a change that reaches processors other than the e200z4251n3
+llvm/test/CodeGen/PowerPC/fma-assoc.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/fp-strict-conv-spe.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/fp-strict-fcmp-spe.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/fp-strict.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/inline-asm-physical-fpr-spe.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/legalize-invert-br_cc.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/lsp-isel.ll	required	SRS240,STD117	LLVM test that each LSP intrinsic selects one LSP instruction.	
+llvm/test/CodeGen/PowerPC/milicode32.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/mpc5748g-empty.ll	required	STD081	Empty module that names an MPC5748G core and emits no instruction.	
+llvm/test/CodeGen/PowerPC/mpc5748g.ll	required	SRS220,SRS221,STD098,STD099	Code generator emits VLE for both MPC5748G cores, scalar efsadd on e200z4204n3, and a soft-float call on e200z210n3.	
+llvm/test/CodeGen/PowerPC/nomerge.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/O0-pipeline.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/O3-pipeline.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/ppc32-sdata.ll	required	SRS071	Regression test for: Small data areas.	SRS212: runs only under e200z4, e500, none of which a requirement names
+llvm/test/CodeGen/PowerPC/ppc32-sibcall.ll	required	SRS065	Regression test for: Calls and returns.	SRS212: runs only under e500, none of which a requirement names; SRS171 to be checked: exercises a change that reaches processors other than the e200z4251n3
+llvm/test/CodeGen/PowerPC/pr55463.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/register-pressure.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/s32r-cores.ll	build-dependency	SSS040	S32R274 or S32R372 support file. No software requirement exists for it yet.	SSS040: no SRS or IRS requirement exists for this S32R274 or S32R372 file yet
+llvm/test/CodeGen/PowerPC/spe-frame-base-offset.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/spe.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/stack-no-redzone.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/CodeGen/PowerPC/vle/absolute-call.ll	required	SRS065	Regression test for: Calls and returns.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/atomics.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/base-select.ll	required	SRS097	Regression test for: Selection of 16-bit instructions.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/branch-select.ll	required	SRS064	Regression test for: Branch reach within a function.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/cfence-sched.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/codegen.ll	required	SRS057,SRS061	Regression test for: Integer arithmetic and logic; Loads and stores.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/cr-fields.ll	required	SRS063	Regression test for: Branches.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/early-return.ll	required	SRS073	Regression test for: Only available instructions are emitted.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/eieio.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/fallthrough-branch.ll	required	SRS063	Regression test for: Branches.	
+llvm/test/CodeGen/PowerPC/vle/fence.ll	required	SRS067	Regression test for: Atomic operations.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/frame.ll	required	SRS089,SRS093	Regression test for: Stack frame layout; Large stack frames.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/function-align.ll	required	SRS036	Regression test for: Alignment and padding of code.	SRS212: also runs under e200z4
+llvm/test/CodeGen/PowerPC/vle/Inputs/req-reserved-regs-full.ll	build-dependency	SRS017	Input of req-reserved-regs.ll; a fixture carries no link comment.	
+llvm/test/CodeGen/PowerPC/vle/little-endian.ll	required	IRS046	Regression test for: Byte order.	SRS212: also runs under e200z4
+llvm/test/CodeGen/PowerPC/vle/mixed-vle-sections.ll	required	IRS017	Regression test for: VLE section notation.	SRS212: also runs under e200z4
+llvm/test/CodeGen/PowerPC/vle/no-predication.mir	required	SRS073	Regression test for: Only available instructions are emitted.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/not-in-vle.ll	required	SRS154	Regression test for: Check of emitted instructions.	SRS212: runs only under e200z1, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/pic.ll	required	SRS072	Regression test for: Unsupported code models.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/regalloc-hints.ll	required	SRS098	Regression test for: Register preference for 16-bit forms.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/req-16bit-forms-off.ll	required	SRS100	Checks that -ppc-vle-16bit-forms=0 stops the optional 16-bit forms.	
+llvm/test/CodeGen/PowerPC/vle/req-global-address.ll	required	SRS060	Checks the absolute high/low address forms for globals and functions.	
+llvm/test/CodeGen/PowerPC/vle/req-legal-types.ll	required	SRS056	Checks the legal value types: i32 and f32 in registers, narrow integers widened, f64 by calls.	
+llvm/test/CodeGen/PowerPC/vle/req-register-classes.ll	required	SRS012,SRS013,SRS015	Checks 64-bit pairs in 32-bit registers, condition register field saves and no FPR/vector/64-bit register use.	
+llvm/test/CodeGen/PowerPC/vle/req-reserved-regs.ll	required	SRS017	Checks that r1, r2 and r13 are never allocated.	
+llvm/test/CodeGen/PowerPC/vle/req-soft-float.ll	required	SRS083	Checks that soft float emits no embedded floating-point instruction.	
+llvm/test/CodeGen/PowerPC/vle/scmp-ucmp.ll	required	SRS062	Regression test for: Comparison and selection.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/section-flags.ll	required	IRS017	Regression test for: VLE section notation.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/sibcall.ll	required	SRS065	Regression test for: Calls and returns.	SRS212: also runs under e200z4
+llvm/test/CodeGen/PowerPC/vle/size-reduction.ll	required	SRS097,SRS099,SRS101	Regression test for: Selection of 16-bit instructions; 16-bit selection preserves effects; Multiple-register save and restore.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/stack-probe.ll	required	SRS090	Regression test for: Stack frame validity at every instruction.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/tls.ll	required	SRS072	Regression test for: Unsupported code models.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-base-select.mir	required	SRS097	Regression test for: Selection of 16-bit instructions.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-branch-select.mir	required	SRS064	Regression test for: Branch reach within a function.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-conversion.mir	required	SRS057	Regression test for: Integer arithmetic and logic.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir	required	SRS059	Regression test for: Constant materialisation.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir	required	SRS099	Regression test for: 16-bit selection preserves effects.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/Disassembler/PowerPC/booke-e200.txt	required	SRS049,SRS024	Regression test for: Instruction decoding; System instructions.	SRS212: runs only under e200z4, e200z7, none of which a requirement names
+llvm/test/MC/Disassembler/PowerPC/e200-decorated.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4
+llvm/test/MC/Disassembler/PowerPC/e200-mpu.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4
+llvm/test/MC/Disassembler/PowerPC/ppc64-encoding-e500.txt	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/MC/Disassembler/PowerPC/spe-e200.txt	required	SRS049,SRS022	Regression test for: Instruction decoding; Scalar single-precision embedded floating point.	SRS212: runs only under e200z3, e200z4, none of which a requirement names
+llvm/test/MC/Disassembler/PowerPC/spe-opcode4.txt	required	SRS052	Regression test for: Undecodable input.	SRS212: runs only under e200z4, e500, g4, none of which a requirement names
+llvm/test/MC/Disassembler/PowerPC/vle-16-c-r-rr.txt	required	SRS049,SRS050	Regression test for: Instruction decoding; Instruction length.	
+llvm/test/MC/Disassembler/PowerPC/vle-16-imm-sd4.txt	required	SRS049,SRS050	Regression test for: Instruction decoding; Instruction length.	
+llvm/test/MC/Disassembler/PowerPC/vle-32-d-sci8-m-x.txt	required	SRS049,SRS050	Regression test for: Instruction decoding; Instruction length.	
+llvm/test/MC/Disassembler/PowerPC/vle-32-i16-li20.txt	required	SRS049,SRS050	Regression test for: Instruction decoding; Instruction length.	
+llvm/test/MC/Disassembler/PowerPC/vle-branches.txt	required	SRS049,SRS055	Regression test for: Instruction decoding; Branch targets and relocations.	
+llvm/test/MC/Disassembler/PowerPC/vle-mode.txt	required	SRS051	Regression test for: Selection of VLE decoding.	
+llvm/test/MC/ELF/section-flags-unknown.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/MC/PowerPC/booke-dnh.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/booke-e200-spr.s	required	SRS014	Regression test for: Special-purpose registers by number and name.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/booke-e200.s	required	SRS024	Regression test for: System instructions.	SRS212: runs only under e200z4, e200z6, e200z7, none of which a requirement names
+llvm/test/MC/PowerPC/booke-wait.s	required	SRS024	Regression test for: System instructions.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/branch-hint-suffix.s	required	SRS031	Regression test for: Instruction parsing.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/e200-ambiguous.s	required	SRS238,STD113	Standalone tools reject ambiguous e200z7/mpc5777m with production z710 note.	
+llvm/test/MC/PowerPC/e200-decorated.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: also runs under e200z4
+llvm/test/MC/PowerPC/e200-mpu.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: also runs under e200z4
+llvm/test/MC/PowerPC/e200-vle-only-nospe2.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z0-nospe.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z0.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z4251n3-efp.s	required	SRS022	Regression test for: Scalar single-precision embedded floating point.	SRS212: also runs under e200z4
+llvm/test/MC/PowerPC/e200z4251n3-registers.s	required	SRS014	Regression test for: Special-purpose registers by number and name.	
+llvm/test/MC/PowerPC/e200z4256n3-novector.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z4256n3.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z425n3.s	required	SRS180	Assembler check for the e200z425n3.	
+llvm/test/MC/PowerPC/e200z448n3.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z4d-nospe2.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z4d.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z6vle.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z710n3-nospe.s	required	SRS233,STD112	Rejects SPE vector mnemonic on e200z710n3.	
+llvm/test/MC/PowerPC/e200z710n3.s	required	SRS233,STD112	Assembles VLE and efsadd for e200z710n3.	
+llvm/test/MC/PowerPC/e200z760-spe2-evrnd.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200z760.s	required	IRS059,SRS213,SRS214,SRS215,SRS216,SRS217,STD091,STD092,STD093,STD094,STD095	Assembler check for the e200z760 and the e200z759n3.	
+llvm/test/MC/PowerPC/lsp-encoding.s	required	SRS239,STD116	MC test of the LSP instruction encodings.	
+llvm/test/MC/PowerPC/lsp-invalid.s	required	SRS239,STD116	MC test that rejected LSP encodings fail.	
+llvm/test/MC/PowerPC/mpc5748g.s	required	SRS203,SRS204,SRS207,SRS209,SRS211,SRS220,SRS221,IRS054,STD081,STD082,STD083,STD085,STD089,STD098,STD099,SRS223,STD101	Assembler and tool test for both MPC5748G cores, rejected names, the unchanged e200z4 model, and the absence of a processor-name note.	
+llvm/test/MC/PowerPC/ppc32-eabi-sda21.s	required	SRS045,IRS015	Regression test for: Relocation emission; Operand modifiers.	
+llvm/test/MC/PowerPC/ppc32-tls.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/MC/PowerPC/ppc64-encoding-spe.s	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/MC/PowerPC/s32r-cpu.s	build-dependency	SSS040	S32R274 or S32R372 support file. No software requirement exists for it yet.	SSS040: no SRS or IRS requirement exists for this S32R274 or S32R372 file yet
+llvm/test/MC/PowerPC/spe-e200-invalid.s	required	SRS026	Regression test for: Unimplemented instructions are unavailable.	SRS212: runs only under e200z3, e200z4, e200z6, e500, none of which a requirement names
+llvm/test/MC/PowerPC/spe-e200.s	required	SRS022	Regression test for: Scalar single-precision embedded floating point.	SRS212: runs only under e200z4, e200z7, none of which a requirement names
+llvm/test/MC/PowerPC/vle-esc.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: also runs under e200z4
+llvm/test/MC/PowerPC/vle/req-local-refs.s	required	SRS038	Checks that branches within a section resolve at assembly time and others get relocations.	
+llvm/test/MC/PowerPC/vle/req-tools-cpu.s	required	SRS008	Checks that llc, llvm-mc and llvm-objdump accept the e200z4251n3.	
+llvm/test/MC/PowerPC/vle/section-flag-change.s	required	IRS017	Regression test for: VLE section notation.	
+llvm/test/MC/PowerPC/vle/section-flag.s	required	IRS017,SRS042,IRS021	Regression test for: VLE section notation; VLE section marking; VLE flags.	
+llvm/test/MC/PowerPC/vle/vle-16-c-r-rr-invalid.s	required	SRS033,SRS034,SRS016	Regression test for: Operand range checking; Register checking of 16-bit forms; Register classes of the 16-bit forms.	
+llvm/test/MC/PowerPC/vle/vle-16-c-r-rr.s	required	SRS019,SRS032,IRS013	Regression test for: 16-bit VLE instructions; Instruction encoding; Instruction syntax.	
+llvm/test/MC/PowerPC/vle/vle-16-imm-sd4-invalid.s	required	SRS033,SRS034	Regression test for: Operand range checking; Register checking of 16-bit forms.	
+llvm/test/MC/PowerPC/vle/vle-16-imm-sd4.s	required	SRS019,SRS032,SRS027	Regression test for: 16-bit VLE instructions; Instruction encoding; Operand kinds.	
+llvm/test/MC/PowerPC/vle/vle-32-d-sci8-m-x-invalid.s	required	SRS033	Regression test for: Operand range checking.	
+llvm/test/MC/PowerPC/vle/vle-32-d-sci8-m-x.s	required	SRS020,SRS032,SRS027	Regression test for: 32-bit VLE instructions; Instruction encoding; Operand kinds.	
+llvm/test/MC/PowerPC/vle/vle-32-i16-li20.s	required	SRS020,SRS032	Regression test for: 32-bit VLE instructions; Instruction encoding.	
+llvm/test/MC/PowerPC/vle/vle-branches-invalid.s	required	SRS040	Regression test for: Unreachable branch targets.	
+llvm/test/MC/PowerPC/vle/vle-branches.s	required	SRS039	Regression test for: Branch size selection.	
+llvm/test/MC/PowerPC/vle/vle-const-field-invalid.s	required	SRS033	Regression test for: Operand range checking.	SRS212: runs only under e200z4, e500, none of which a requirement names
+llvm/test/MC/PowerPC/vle/vle-debug-line-16bit.s	required	SRS149	Line and CFA rows of 16-bit VLE code land on 2-byte instruction boundaries; a regression test for the .debug_line placement fix.	
+llvm/test/MC/PowerPC/vle/vle-e200z4-z7.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: runs only under e200z3, e200z4, e200z7, none of which a requirement names
+llvm/test/MC/PowerPC/vle/vle-mode.s	required	SRS001,SRS002,SRS035	Regression test for: VLE is the only mode for the MPC5744P; Mode is per target; Non-VLE mnemonics rejected in VLE code.	
+llvm/test/MC/PowerPC/vle/vle-pic-relocs.s	required	SRS037	Regression test for: Symbolic operands.	
+llvm/test/MC/PowerPC/vle/vle-relocs-invalid.s	required	SRS045	Regression test for: Relocation emission.	
+llvm/test/MC/PowerPC/vle/vle-relocs.s	required	SRS045,IRS022	Regression test for: Relocation emission; Relocation types.	
+llvm/test/MC/PowerPC/vle/vle-reservations.s	required	SRS021	Regression test for: Instructions shared with Book E.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/MC/PowerPC/vle/vle-sections.s	required	SRS042,SRS043,IRS024	Regression test for: VLE section marking; APU information; APU information section.	
+llvm/test/MC/PowerPC/vle/vle-simplified.s	required	SRS025,SRS054	Regression test for: Simplified mnemonics; Printing of simplified mnemonics.	
+llvm/test/tools/llvm-objdump/ELF/PowerPC/address-pairs.yaml	required	SRS055	Regression test for: Branch targets and relocations.	
+llvm/test/tools/llvm-objdump/ELF/PowerPC/vle-sections.yaml	required	SRS144,SRS051	Regression test for: Disassembly utility; Selection of VLE decoding.	
+llvm/test/tools/llvm-readobj/ELF/reloc-types-ppc.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/tools/llvm-readobj/ELF/section-arch-flags.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+llvm/test/tools/llvm-readobj/ELF/segment-ppc-vle-flag.test	required	SRS143,IRS021	Regression test for: Object and image inspection; VLE flags.	
+llvm/test/tools/obj2yaml/ELF/ppc-vle-flags.yaml	required	SRS143	Regression test for: Object and image inspection.	
+llvm/test/Transforms/LoopVectorize/PowerPC/e200-interleave.ll	required	SRS011	Regression test for: Processor cost model.	SRS212: also runs under e200z4
+llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/e200-sqrt.ll	required	SRS081	Regression test for: Special operands and results.	SRS212: runs only under e200z4, none of which a requirement names
+llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/lit.local.cfg	build-dependency	SRS077	Enables the PowerPC tests of this directory; e200-sqrt.ll does not run without it.	
+llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051	Disassembles sections that carry the VLE flag as VLE.	
+llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
+llvm/utils/mpc5744p/app.ld	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/mpc5744p/app/main.c	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/mpc5744p/boot_header.S	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/mpc5744p/.gitignore	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/mpc5744p/Makefile	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/mpc5744p/README.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/mpc5744p/sections.ldinc	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/mpc5744p/startup.S	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/mpc5748g/multicore/app/add.c	build-dependency	SRS225	Single-precision add compiled into each core image so that image shows its own processor.	
+llvm/utils/mpc5748g/multicore/app/app.c	build-dependency	SRS225	Per-core entry points. Each link keeps only its own main.	
+llvm/utils/mpc5748g/multicore/app/core0.c	build-dependency	SRS225	Hook linked only into the core 0 image.	
+llvm/utils/mpc5748g/multicore/app/core1.c	build-dependency	SRS225	Hook linked only into the core 1 image.	
+llvm/utils/mpc5748g/multicore/app/core2.c	build-dependency	SRS225	Hook linked only into the core 2 image.	
+llvm/utils/mpc5748g/multicore/app/shared.h	build-dependency	SRS226	Address of the core 0 shared SRAM window.	
+llvm/utils/mpc5748g/multicore/boot_header.S	required	IRS060	Boot header words in the core 0 image only.	
+llvm/utils/mpc5748g/multicore/core0.ld	required	SRS226,IRS060	Core 0 code, private SRAM, shared window, and boot-header addresses.	
+llvm/utils/mpc5748g/multicore/core1.ld	required	SRS226	Core 1 code and private SRAM on the data-sheet windows.	
+llvm/utils/mpc5748g/multicore/core2.ld	required	SRS226	Core 2 code and private SRAM on the data-sheet windows.	
+llvm/utils/mpc5748g/multicore/.gitignore	build-dependency	SRS224	Ignores the generated multicore object files so they stay out of the source tree.	
+llvm/utils/mpc5748g/multicore/Makefile	required	SRS224,SRS225,SRS228	One Make description of the MPC5748G application: three core images and an srec_cat flash file, with no default processor of e200z4.	
+llvm/utils/mpc5748g/multicore/sections.ldinc	build-dependency	SRS226,SRS227	Section placement included by each core linker script, including the data load inside text.	
+llvm/utils/mpc5748g/multicore/softfloat.S	build-dependency	SRS225	Soft-float add stub so the core 2 image can link.	
+llvm/utils/mpc5748g/multicore/startup.S	required	SRS227	Copies initialized data, clears BSS, sets r13, and on core 0 starts the other cores.	
+llvm/utils/s32r274/README.md	document	SSS040	Notes which S32R274 and S32R372 cores are separate compile targets.	SSS040: no SRS or IRS requirement exists for this S32R274 or S32R372 file yet
+llvm/utils/spc58nh92/app.ld	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/spc58nh92/app/main.c	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/spc58nh92/boot_header.S	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/spc58nh92/.gitignore	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/spc58nh92/Makefile	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/spc58nh92/README.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/spc58nh92/sections.ldinc	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/utils/spc58nh92/startup.S	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+Makefile	tooling	SRS178,SRS230	Builds the tools, runtime library variants and headers into one install tree and packages it; restored at the user's request so a .deb can be generated. It also installs the EWL configuration file beside clang and checks the C library of the staged tree.	SRS178, SRS179: installs under the fixed prefix /opt/e200-toolchain rather than a tree that can be moved, and writes no SHA-256 manifest; its windows-toolchain target refers to the excluded utils/e200-windows
+.nojekyll	tooling	SSS040	Makes GitHub Pages serve the published requirements HTML, whose _static directory Jekyll would otherwise drop.	
+plans/automotive.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/catepillar_ecms.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/commit-untracked-recovered-work.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/core_annotate_plan.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/baseline.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/continuation-ppc-registers.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/discrepancy-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/errata-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/execution-plan.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__include__clang__AST__ASTContext.h.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__include__clang__Basic__TargetInfo.h.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__AST__FormatString.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__Basic__Targets__PPC.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__Basic__Targets__PPC.h.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__CodeGen__CodeGenModule.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__Driver__ToolChains__Arch__PPC.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__Driver__ToolChains__Arch__PPC.h.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__Driver__ToolChains__BareMetal.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__Driver__ToolChains__BareMetal.h.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__Driver__ToolChains__Clang.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/clang__lib__Driver__ToolChains__CommonArgs.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/compiler-rt__lib__builtins__clear_cache.c.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/compiler-rt__lib__builtins__CMakeLists.txt.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__include__llvm__BinaryFormat__ELF.h.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__include__llvm__TargetParser__PPCTargetParser.def.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__MC__MCAsmInfoELF.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__MC__MCParser__ELFAsmParser.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__ObjectYAML__ELFYAML.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__Disassembler__PPCDisassembler.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__MCTargetDesc__PPCAsmBackend.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__PPCInstrFormats.td.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__PPCRegisterClasses.td.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__PPCRegisterInfo.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__PPCSchedule.td.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__PPCTargetParserDef.td.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__PPCVLEBaseSelect.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__PPCVLEConversion.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__PPCVLEPrepare.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/files/llvm__lib__Target__PowerPC__PPCVLESizeReduction.cpp.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/header-baseline-count.txt	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/independent-review-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference.md	document	SSS040	Plan to close the traceability debt named by SSS040.	
+plans/double-reference/path-map.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/ppc-register-info-checkpoint.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/qualification-gap-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/reference-manifest.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/unit-inventory.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/double-reference/verification-gap-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/e200-abi-elf-status.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/e200-automotive-implementation.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/e200-branch-documentation-traceability.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/e200-capability-matrix.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/e200-comprehensive-automotive-support.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/e200-final-implementation-report.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/e200-scheduling-status.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/e200-spe2-inventory.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/e200-traceability-index.tsv	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/e200z6-rm-review.md	document	SSS040	Review of the e200z6 core reference manual against the baseline e200z6 processor model.	No requirement names this manual as an authority.
+plans/lsp-encodings.tsv	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/lsp-encodings-unblock.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/mpc5748g-independent-cores.md	document	SSS073,SSS072	Records that each MPC5748G core is one compiler invocation and that the application build owns the image.	SSS073: the plan text still describes replaced requirement SSS071
+plans/mpc5748g-multicore.md	document	SSS073	Records three independently linked MPC5748G executables and one srec_cat flash file.	
+plans/mpc5777m-production-rev2-scope.md	document	SSS075,SSS079,SSS077	Plan for MPC5777M production rev 2.0 scope reduction.	
+plans/readme-product-rewrite.md	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/s32r274-s32r372-architecture.md	document	SSS040	Architecture notes for S32R274 and S32R372. No software requirement exists yet.	SSS040: no SRS or IRS requirement exists for this S32R274 or S32R372 file yet
+plans/single-reference/baseline.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/discrepancy-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/engineering-report.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/errata-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/execution-plan.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/header-baseline-count.txt	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/instruction-census.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/out-of-scope-features.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/phase1-checkpoint.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/qualification-gap-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/scope.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/single-reference/verification-gap-register.tsv	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/spc570_plan.md	document	SSS040	Planning or traceability record for the e200 branch.	
+plans/tools/apply_lsp_wiring.py	tooling	SRS237,SRS238,SRS239,SRS240	Idempotent script that wires FeatureLSP, the e200z425Bn3 model, and the LSP disassembler.	
+plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138,SRS229,SRS231	Builds the runtime library variants for the processor with the toolchain itself, and the EWL C library with its -lc linker script for the VLE variants with hardware floating point.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+plans/tools/check_e200_ewl.sh	required	SRS229,SRS230,SRS231,SRS178	Checks the EWL archives, the compile and link commands of the driver, and a copy of an installed tree at another path; make deb runs it on the staged tree.	
+plans/tools/double_reference_check.py	tooling	SSS040	Tool used to check or annotate the e200 traceability records.	
+plans/tools/e200_ewl.cfg	required	SRS230	Default configuration file of clang for its target: the EWL headers before clang's own, __PPC_EABI__ and the C99 configuration prefix.	
+plans/tools/e200_image_check.py	tooling	IRS043,IRS040	Checks that every instruction of an image is implemented by the core and that the boot header is in place.	SSS038: has modes that compare against images built by NXP GCC
+plans/tools/e200_image_example/link.ld	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
+plans/tools/e200_image_example/main.c	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
+plans/tools/e200_image_example/run.sh	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	SSS038: also drives or compares against NXP GCC when it is present
+plans/tools/e200_image_example/startup.S	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
+plans/tools/e200_isa_audit.py	tooling	SRS026	Compares the defined instruction set against the manual tables to show nothing unimplemented is available.	
+plans/tools/extract_lsp_encodings.py	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+plans/tools/gen_lsp_intrinsics.py	tooling	SRS240	Generates the LSP intrinsic and builtin definitions.	
+plans/tools/gen_lsp_mc_tests.py	tooling	SRS239,STD116	Generates the LSP encoding and invalid-encoding tests.	
+plans/tools/gen_lsp_td.py	tooling	SRS239,SRS240	Generates PPCInstrLSP.td encodings and intrinsic selection patterns from the LSPAPURM inventory.	
+plans/tools/gen_vle_shared.py	tooling	SRS021	Generates PPCVLESharedInstrs.def from the VLEPEM shared-instruction list.	Its optional second input, plans/spe2-encodings.tsv, is excluded, so a regenerated table lacks the SPE2 rows and the link comment of the committed one
+plans/tools/mpc5744p_access_rules.tsv	tooling	SRS109	Access-width rules of the device registers, read by the image checker.	
+plans/tools/_redo_blame_pdf.py	tooling	SSS040	Tool used to check or annotate the e200 traceability records.	
+README.md	document	SSS040	Links the published requirements and traceability matrix from the repository front page.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content. Beyond the links, it carries a project description.
+reference/abi/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/abi/PPCEABI.pdf	document	SRS175	Applicable document PPCEABI of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/chips/MPC5566/MPC5566.pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/chips/MPC5566/MPC5566RM.pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/chips/MPC5674F/MPC5674F ECC Initialization and Application Information [AN4513].pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/chips/MPC5674F/MPC5674F Software Initialization and Optimization [AN4097].pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/chips/MPC567xF/MPC567xF-MPC5676R Hardware Requirements-Example Circuits [AN3971].pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/chips/MPC5743R/AN5234.pdf	document	SRS175	Applicable document AN5234 of SSS 2.1.	
+reference/chips/MPC5744P/MPC5744PRM-6.1.pdf	document	SRS175	Applicable document MPC5744PRM of SSS 2.1.	
+reference/chips/MPC5748G/MPC5748G.md	document	SSS070	Research record MPC5748GREF: the public description of the MPC5748G, the working instruction set, and the documents still required.	
+reference/chips/S32R274/S32R274-Series-Reference-Manual-4.pdf	document	SSS040	S32R274 series reference manual stored in reference/. It is not an authority named in SSS 2.1.	
+reference/cores/e200z4/e200z4RM-0.pdf	document	SRS175	Applicable document e200z4RM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/cores/e200z6/e200z6RM-0.pdf	document	SSS040	e200z6 PowerPC Core Reference Manual, Rev. 0, stored in reference/.	No requirement names this manual as an authority.
+reference/cores/e200z6/e200z6RMAD1.pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/cores/e200z6/e200z6RMAD.pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/cores/e200z759n3/e200z759CRM-2.pdf	document	SSS068	Applicable document e200z759CRM: the e200z759n3 core reference manual, Rev. 2, the authority for the e200z759n3 processor.	
+reference/cores/e200z760n3/e200z760RM.pdf	document	SSS068	Applicable document e200z760RM: the e200z760n3 core reference manual, Rev. 2, the authority for the e200z760 processor.	
+reference/cores/e200z760n3/Using the Performance Monitor Unit on the e200z760n3 Power Architecture Core [AN4341].pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/instructions/eTPU/eTPU2 Time Base Running at Full Speed [AN4756].pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/instructions/Power/EREFRM.pdf	document	SRS175	Applicable document EREF of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/instructions/Power/PowerISA_V2.07B.pdf	document	SRS175	Applicable document PowerISA of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/instructions/SPE/EB689.pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/instructions/SPE/SPE2PIM.pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/instructions/VLE/EB687.pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/instructions/VLE/EB696.pdf	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+reference/instructions/VLE/VLEPEM.pdf	document	SRS175	Applicable document VLEPEM of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
+reference/README.md	document	SSS068	Index of the manuals in reference/, including the filenames of e200z760RM and e200z759CRM.	
+reqs/check_reqs.py	tooling	SSS040	Checks that every SRS and IRS requirement has an STD test case and every SSS requirement a child.	
+reqs/irs/IRS001.sdoc	tooling	SSS040	Interface requirements that code and tests on this branch link to.	
+reqs/irs/IRS002.sdoc	tooling	SSS082	Command-line requirements for e200 configurations, aliases, and rejected names.	
+reqs/Makefile	tooling	SSS040,SSS041	Repeatable validate, generate and export steps for the requirements work product.	
+reqs/ocd/OCD001.sdoc	tooling	SSS040	Operational concept that the SSS requirements are derived from.	
+reqs/pre-commit	tooling	SSS041	Rejects a commit of requirement changes that do not validate.	
+reqs/srs/SRS001.sdoc	tooling	SSS040	Software requirements that code and tests on this branch link to.	
+reqs/srs/SRS002.sdoc	tooling	SSS080	Shared architectural software requirements for the e200 baseline.	
+reqs/srs/SRS003.sdoc	tooling	SSS081	Per-processor capability requirements for the e200 baseline.	
+reqs/sss/SSS001.sdoc	tooling	SSS040	System requirements; parent of every SRS and IRS requirement.	
+reqs/sss/SSS002.sdoc	tooling	SSS080	System requirements for the shared e200 baseline.	
+reqs/std/STD001.sdoc	tooling	SSS040	Test cases; every test on this branch realises one of them.	
+reqs/std/STD002.sdoc	tooling	SSS080	Proposed test cases for the e200 baseline requirements.	
+reqs/stp/STP001.sdoc	tooling	SSS040	Test plan for qualifying the SRS and IRS requirements.	
+reqs/stp/STP002.sdoc	tooling	SSS080	Test plan stating that the new e200 cases are proposed and unexecuted.	
+reqs/strictdoc_config.py	tooling	SSS040	Enables the StrictDoc traceability screens that produce the traceability matrix SSS040 calls for.	
+reqs/trace/admission_plan.tsv	tooling	SSS040	Per-file admission decision for every file of the source branch: the requirement that admits it, or the reason it is left behind.	
+reqs/trace/baseline-census.md	tooling	SSS040	Census of processors, aliases, rejections, and feature mismatches for the e200 baseline update.	
+reqs/trace/baseline-links.tsv	tooling	SSS080	Child-to-parent index for the e200 baseline requirements.	
+reqs/trace/baseline-update-report.md	tooling	SSS080	Quantitative report for the e200 requirements baseline update.	
+reqs/trace_check.py	tooling	SRS177,SRS172,SSS040	Searches every file for requirement link comments and fails on a file without a requirement or a requirement without a file.	
+reqs/trace/config-matrix.tsv	tooling	SSS082	Mandatory compiler configurations and additional combinations already required.	
+reqs/trace/documentation-findings.md	document	SSS040	Records the documentation findings for this branch.	
+reqs/trace/file_register.tsv	tooling	SSS040	The file side of the traceability matrix: one justification per file that differs from the baseline.	
+reqs/trace/independent-review.md	tooling	SSS080	Independent review of the e200 requirements baseline and the SRS272 correction.	
+reqs/trace/instruction-inventory.tsv	tooling	SRS262	Mnemonic inventory referenced by the shared instruction-family requirements.	
+reqs/trace/open_requirements.tsv	tooling	SRS172,SSS040	States for each requirement still without a code or test link how it will be closed, so that no requirement is left open without a record.	
+reqs/trace/processor-capability-matrix.tsv	tooling	SSS081	Normative index of the processor capability rows in SRS003.	
+third-party/e200_ewl2	build-dependency	SRS229	The EWL C library sources that the runtime build compiles for each VLE variant with hardware floating point.	

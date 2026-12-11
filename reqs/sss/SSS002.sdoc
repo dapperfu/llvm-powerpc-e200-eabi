@@ -1,0 +1,81 @@
+[DOCUMENT]
+TITLE: e200 LLVM toolchain baseline: System/Subsystem Specification
+VERSION: 1.0
+DATE: 2026-12-09
+OPTIONS:
+  ENABLE_MID: False
+
+[[SECTION]]
+TITLE: 1 Scope
+
+[TEXT]
+STATEMENT: >>>
+This document adds the e200 baseline that SSS001 does not already state as a single processor obligation. SSS001 stays as written. A requirement here names its parent. Same-series parent links are not used, because a same-series parent would record supersession.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 2 Referenced documents
+
+[TEXT]
+STATEMENT: >>>
+The documents of SSS001 section 2 remain applicable. This document also cites e200z0CORERM, e200z1RM, e200z3coreRM, e200z4RM, e200z6RM, e200z6RMAD1, e200z760RM, e200z759n3CRM, RM0029, RM0032, RM0452, DS12304, AN4802, MPC5746RRM, MPC5777MRM, LSPAPURM, VLEPEM, SPEPEM, SPE2PIM, PPCEABI, and PPC32ABI-EMB by the identifiers given in the requirements that use them. A page that was not read in this baseline is a reference gap and is not invented.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: 3 Requirements
+
+[REQUIREMENT]
+UID: SSS080
+TITLE: Shared architectural families
+STATEMENT: >>>
+The toolchain SHALL specify each shared architectural family once, in the software requirements that name this requirement as a parent, and a processor requirement SHALL apply a family by naming that requirement rather than by copying its statement.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: Each family requirement has one statement, and each processor requirement names the family identifiers in its comment. Requirement status: Baseline. Implementation status: N/A. Verification status: Unverified. Verification evidence: Inspection of reqs/srs/SRS002.sdoc.
+<<<
+
+[REQUIREMENT]
+UID: SSS081
+TITLE: Selectable e200 processors
+STATEMENT: >>>
+The toolchain SHALL provide each processor named by a software requirement that names this requirement as a parent as a distinct selectable target, and SHALL apply the capability row in that requirement.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each listed -mcpu spelling is a distinct processor and reports the capability row of its software requirement. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: ProcessorModel definitions exist in PPCProcessors.td. Tests were not executed in this baseline.
+<<<
+
+[REQUIREMENT]
+UID: SSS082
+TITLE: Mandatory compiler configurations
+STATEMENT: >>>
+The toolchain SHALL accept each compiler configuration written in an interface requirement that names this requirement as a parent, with the target triple and options spelled in that requirement.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each of the 20 command lines is accepted and selects the processor named in that line. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing tests use --target=powerpc-unknown-eabi. The required triple is --target=powerpc-unknown-unknown-eabi. Gaps: Triple spelling discrepancy.
+<<<
+
+[REQUIREMENT]
+UID: SSS083
+TITLE: Confirmed chip aliases
+STATEMENT: >>>
+The toolchain SHALL resolve each confirmed chip alias named by an interface requirement that names this requirement as a parent to the canonical processor named in that requirement, and SHALL apply that processor's capability row.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each confirmed alias selects the named canonical processor and no other. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Mappings are present in llvm/lib/TargetParser/PPCTargetParser.cpp. Gaps: Several chip-manual pages were not re-opened.
+<<<
+
+[REQUIREMENT]
+UID: SSS084
+TITLE: Rejected and unconfirmed names
+STATEMENT: >>>
+The toolchain SHALL NOT select a processor for a name that an interface requirement naming this requirement as a parent rejects, and SHALL report an error and write no output file for that name. An unconfirmed alias named by such a requirement SHALL NOT be treated as a confirmed architectural obligation.
+<<<
+COMMENT: >>>
+Qualification method: Test. Acceptance: Each rejected name fails and leaves no output file. The unconfirmed alias is not recorded as confirmed. Requirement status: Baseline. Implementation status: Partial. Verification status: Unverified. Verification evidence: Existing rejection text in SSS001 is unchanged.
+<<<
+
+[[/SECTION]]
