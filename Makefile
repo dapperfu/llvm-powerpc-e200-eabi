@@ -1,10 +1,12 @@
 # Packaging for the PowerPC e200/VLE LLVM toolchain.
 #
-#   make deb        build the toolchain and write
-#                   powerpc-vle-llvm-<version>.deb
-#                   (<llvm>~git<YYYYMMDD>.<commit>[.dirty])
-#   make deb-clean  remove the package and its staging tree (keeps the build)
-#   make clean      remove the build tree and the packages
+#   make deb            build the toolchain and write
+#                       powerpc-vle-llvm-<version>.deb
+#                       (<llvm>~git<YYYYMMDD>.<commit>[.dirty])
+#   make deb-toolchain  install the host packages that build needs, on
+#                       Ubuntu 20.04, 22.04, 24.04 and any later 2x.04
+#   make deb-clean      remove the package and its staging tree (keeps the build)
+#   make clean          remove the build tree and the packages
 #   make windows-toolchain        build the Windows installer in a Windows
 #                                 container; see "Windows installer" below
 #   make windows-toolchain-clean  remove the installer and the zip
@@ -33,6 +35,15 @@
 # and libgcc_s of the build host. With DEB_STATIC=OFF only libstdc++ is
 # linked statically and the package depends on the C library version of the
 # build host.
+#
+# "make deb-toolchain" installs that host side on Ubuntu 20.04, 22.04, 24.04
+# and any later Ubuntu 2x.04 release, and on a derivative of one of those.
+# Linux Mint records the Ubuntu base in /etc/upstream-release/lsb-release.
+# The packages are a C++ compiler, Ninja, Python 3.8 or newer, Git, and the
+# static zlib and zstd the link uses. The CMake in those Ubuntu archives is
+# older than 3.31, which LLVM rejects, so when cmake is older than that the
+# target adds the Kitware archive for the Ubuntu release and installs CMake
+# from there. It needs root, or sudo.
 
 DEB_NAME    ?= powerpc-vle-llvm
 DEB_PREFIX  ?= /opt/e200-toolchain
@@ -97,7 +108,12 @@ DEB_VERSION ?= $(LLVM_VERSION)$(if $(GIT_STAMP),~git$(GIT_STAMP)$(GIT_DIRTY))
 # Expanded only by the deb recipe: there is no dpkg on a Windows host.
 DEB_ARCH = $(shell dpkg --print-architecture)
 
-.PHONY: deb deb-clean clean
+# Packages "make deb" configures and links against. CMake is separate: the
+# Ubuntu package is too old on the 2x.04 releases, so it comes from Kitware.
+DEB_HOST_PACKAGES := build-essential ninja-build python3 git \
+	zlib1g-dev libzstd-dev
+
+.PHONY: deb deb-toolchain deb-clean clean
 deb:
 	@[ -n "$(CMAKE)" ] || { echo "make deb: need CMake >= $(CMAKE_MIN); set CMAKE=/path/to/cmake" >&2; exit 1; }
 	@[ -f $(ROOT)/third-party/e200_ewl2/CMakeLists.txt ] || { echo "make deb: third-party/e200_ewl2 is not checked out; run git submodule update --init third-party/e200_ewl2" >&2; exit 1; }
@@ -181,6 +197,91 @@ deb:
 	# xz: read by every dpkg, unlike the zstd default of newer Ubuntu.
 	dpkg-deb --root-owner-group -Zxz --build $(STAGE) $(DEB_OUT)
 	@echo "wrote $(DEB_OUT) ($(DEB_NAME) $(DEB_VERSION) $(DEB_ARCH))"
+
+# Ubuntu 2x.04, or a derivative of one. Kitware publishes CMake per codename.
+deb-toolchain:
+	@set -eu; \
+	. /etc/os-release; \
+	ubuntu_version=; \
+	ubuntu_codename=; \
+	if [ "$${ID:-}" = ubuntu ]; then \
+	  ubuntu_version=$${VERSION_ID:-}; \
+	  ubuntu_codename=$${VERSION_CODENAME:-$${UBUNTU_CODENAME:-}}; \
+	fi; \
+	if [ -z "$$ubuntu_version" ] && [ -r /etc/upstream-release/lsb-release ]; then \
+	  . /etc/upstream-release/lsb-release; \
+	  if [ "$${DISTRIB_ID:-}" = Ubuntu ]; then \
+	    ubuntu_version=$${DISTRIB_RELEASE:-}; \
+	    ubuntu_codename=$${DISTRIB_CODENAME:-}; \
+	  fi; \
+	fi; \
+	if [ -z "$$ubuntu_version" ] && [ -n "$${UBUNTU_CODENAME:-}" ]; then \
+	  case "$${VERSION_ID:-}" in \
+	    2*.04) ubuntu_version=$${VERSION_ID:-}; ubuntu_codename=$$UBUNTU_CODENAME ;; \
+	  esac; \
+	fi; \
+	case "$$ubuntu_version" in \
+	  2*.04) ;; \
+	  *) echo "make deb-toolchain: need Ubuntu 20.04, 22.04, 24.04 or a later 2x.04 release (this is $${PRETTY_NAME:-unknown})" >&2; exit 1 ;; \
+	esac; \
+	[ -n "$$ubuntu_codename" ] || { echo "make deb-toolchain: could not tell the Ubuntu codename" >&2; exit 1; }; \
+	if [ "$$(id -u)" -eq 0 ]; then SUDO=; else \
+	  command -v sudo >/dev/null 2>&1 || { echo "make deb-toolchain: need root or sudo" >&2; exit 1; }; \
+	  SUDO=sudo; \
+	fi; \
+	apt() { $$SUDO env DEBIAN_FRONTEND=noninteractive apt-get "$$@"; }; \
+	cmake_ok() { \
+	  command -v cmake >/dev/null 2>&1 || return 1; \
+	  v=$$(cmake --version 2>/dev/null | sed -n '1s/[^0-9]*//p'); \
+	  [ -n "$$v" ] || return 1; \
+	  [ "$$(printf '%s\n' $(CMAKE_MIN) "$$v" | sort -V | head -n1)" = $(CMAKE_MIN) ]; \
+	}; \
+	apt update; \
+	apt install -y ca-certificates gpg wget $(DEB_HOST_PACKAGES); \
+	if ! cmake_ok; then \
+	  case "$$ubuntu_codename" in \
+	    focal|jammy|noble|resolute) ;; \
+	    *) echo "make deb-toolchain: Ubuntu $$ubuntu_version ($$ubuntu_codename) has no Kitware CMake archive; install CMake >= $(CMAKE_MIN) and re-run" >&2; exit 1 ;; \
+	  esac; \
+	  key=/usr/share/keyrings/kitware-archive-keyring.gpg; \
+	  if [ ! -f /usr/share/doc/kitware-archive-keyring/copyright ]; then \
+	    tmp=$$(mktemp); \
+	    trap 'rm -f "$$tmp" "$$tmp.gpg"' EXIT; \
+	    wget -nv -O "$$tmp" https://apt.kitware.com/keys/kitware-archive-latest.asc; \
+	    gpg --batch --yes --dearmor -o "$$tmp.gpg" "$$tmp"; \
+	    $$SUDO tee "$$key" < "$$tmp.gpg" >/dev/null; \
+	    rm -f "$$tmp" "$$tmp.gpg"; \
+	    trap - EXIT; \
+	  fi; \
+	  line="deb [signed-by=$$key] https://apt.kitware.com/ubuntu/ $$ubuntu_codename main"; \
+	  list=/etc/apt/sources.list.d/kitware.list; \
+	  if ! grep -qxF "$$line" "$$list" 2>/dev/null; then \
+	    echo "$$line" | $$SUDO tee "$$list" >/dev/null; \
+	  fi; \
+	  apt update; \
+	  if [ ! -f /usr/share/doc/kitware-archive-keyring/copyright ]; then \
+	    $$SUDO rm -f "$$key"; \
+	    apt install -y kitware-archive-keyring; \
+	  fi; \
+	  apt install -y cmake; \
+	fi; \
+	cmake_ok || { \
+	  echo "make deb-toolchain: cmake on PATH is older than $(CMAKE_MIN) or is not installed" >&2; \
+	  exit 1; }; \
+	command -v ninja >/dev/null 2>&1 || { echo "make deb-toolchain: ninja was not installed" >&2; exit 1; }; \
+	command -v g++ >/dev/null 2>&1 || { echo "make deb-toolchain: g++ was not installed" >&2; exit 1; }; \
+	gv=$$(g++ -dumpversion); \
+	[ "$$(printf '%s\n' 7.4 "$$gv" | sort -V | head -n1)" = 7.4 ] || { \
+	  echo "make deb-toolchain: g++ $$gv is older than 7.4" >&2; exit 1; }; \
+	python3 -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 8) else 1)' || { \
+	  echo "make deb-toolchain: python3 must be 3.8 or newer" >&2; exit 1; }; \
+	command -v git >/dev/null 2>&1 || { echo "make deb-toolchain: git was not installed" >&2; exit 1; }; \
+	command -v dpkg-deb >/dev/null 2>&1 || { echo "make deb-toolchain: dpkg-deb was not found" >&2; exit 1; }; \
+	for lib in libz.a libzstd.a libstdc++.a libc.a libgcc.a; do \
+	  p=$$(g++ -print-file-name=$$lib); \
+	  [ -f "$$p" ] || { echo "make deb-toolchain: $$lib was not found" >&2; exit 1; }; \
+	done; \
+	echo "make deb-toolchain: cmake $$(cmake --version | sed -n '1s/^cmake version //p'), ninja $$(ninja --version), g++ $$gv (Ubuntu $$ubuntu_version)"
 
 deb-clean:
 	rm -rf $(STAGE) $(DEB_OUT)
