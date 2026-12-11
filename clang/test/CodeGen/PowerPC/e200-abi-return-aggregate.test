@@ -1,0 +1,21 @@
+# RUN: split-file %s %t
+# RUN: %clang_cc1 -triple powerpc-unknown-eabi -target-cpu e200z4251n3 \
+# RUN:   -emit-llvm -o - %t/agg.c | FileCheck %s
+#
+# An aggregate of at most 8 bytes is returned in r3:r4 (as an i64 or i32 in
+# the IR); a larger aggregate is returned in memory through a hidden
+# pointer argument.
+#
+# Verifies: SRS087
+
+# CHECK: define{{.*}} i32 @f4()
+# CHECK: define{{.*}} i64 @f8()
+# CHECK: define{{.*}} void @f12(ptr {{.*}}sret(%struct.s12)
+
+#--- agg.c
+struct s4 { int a; };
+struct s8 { int a, b; };
+struct s12 { int a, b, c; };
+struct s4 f4(void) { struct s4 r = {1}; return r; }
+struct s8 f8(void) { struct s8 r = {1, 2}; return r; }
+struct s12 f12(void) { struct s12 r = {1, 2, 3}; return r; }

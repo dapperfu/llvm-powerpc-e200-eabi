@@ -22,6 +22,7 @@ clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-
 clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150	Passes the target options, including the small data options, to the compiler.	
 clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
 clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/lib/CodeGen/Targets/PPC.cpp	required	SRS087	Classifies PPC32 return values, including aggregates, for the e200 ABI.	
 clang/test/CodeGenCXX/ppc-eabi-mangle.cpp	required	SRS112	Regression test for: C++ binary interface.	
 clang/test/CodeGen/PowerPC/lsp-builtins.c	required	SRS240,STD117	Clang test that the LSP builtins lower to the LSP intrinsics.	
 clang/test/CodeGen/PowerPC/ppc32-sdata.c	required	SRS071,IRS005	Regression test for: Small data areas; Small data options.	SRS212: runs only under e200z4, none of which a requirement names
@@ -31,6 +32,7 @@ clang/test/CodeGen/PowerPC/ppc-e200-no-privileged.c	required	IRS044	Checks that 
 clang/test/CodeGen/PowerPC/ppc-e200-reproducible.c	required	SRS156	Checks that two builds in different directories give identical objects.	
 clang/test/CodeGen/PowerPC/ppc-e200-sections.c	required	IRS025	Checks the section of each kind of code and data, with and without small data.	
 clang/test/CodeGen/PowerPC/ppc-sfvarargs.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
+clang/test/CodeGen/PowerPC/e200-abi-return-aggregate.test	required	SRS087	Checks that small aggregates return in registers and larger ones in memory.	
 clang/test/Driver/baremetal-multilib-ppc-e200.yaml	required	SRS108	Regression test for: Runtime library selection.	SRS212: also runs under e200z1, e200z4
 clang/test/Driver/ppc-e200-ambiguous.c	required	SRS238,SRS207,SRS217,IRS054	Rejects preproduction and ambiguous MPC5777 names; keeps other family rejects.	
 clang/test/Driver/ppc-e200-baremetal.c	required	SRS106	Checks that the driver uses ld.lld and the toolchain runtime directory and runs no GCC tool.	
@@ -119,7 +121,7 @@ llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.h	required	SRS021,SRS035	Re
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCVLESharedInstrs.def	required	SRS021,SRS022	Table of the Book E instructions that VLEPEM lists as shared with VLE.	SRS175, SSS054: its SPE2 encodings come from a black-box probe of the NXP assembler, not from an applicable document
 llvm/lib/Target/PowerPC/PPCAsmPrinter.cpp	required	IRS017,SRS154,SRS220,SRS221	Checks each instruction before emission in VLE code and prints the VLE flag on code sections.	
 llvm/lib/Target/PowerPC/PPCBranchSelector.cpp	required	SRS097,SRS064	Replaces out-of-range VLE conditional branches with an inverted branch around an unconditional branch.	
-llvm/lib/Target/PowerPC/PPCCallingConv.td	required	SRS086,IRS031	Defines the PPC32 embedded argument passing used for e200, and the calling-convention entries PPCISelLowering.cpp refers to.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCCallingConv.td	required	SRS086,IRS031,SRS087	Defines the PPC32 embedded argument passing and return values used for e200, and the calling-convention entries PPCISelLowering.cpp refers to.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCEarlyReturn.cpp	required	SRS073	Keeps conditional returns, which VLE cannot encode, out of VLE code.	
 llvm/lib/Target/PowerPC/PPCFeatures.td	required	SRS005,SRS002,SRS239,SRS240,SRS023	Defines the VLE, EFPU2, MPU, decorated storage, cache-bypass, isel and VLE system call features.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCFrameLowering.cpp	required	SRS093,SRS090	Allocates and probes VLE stack frames beyond the range of the short allocation forms.	
@@ -249,6 +251,7 @@ llvm/test/CodeGen/PowerPC/vle/vle-conversion.mir	required	SRS057	Regression test
 llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir	required	SRS059	Regression test for: Constant materialisation.	SRS212: runs only under e200z4, none of which a requirement names
 llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir	required	SRS099	Regression test for: 16-bit selection preserves effects.	SRS212: runs only under e200z4, none of which a requirement names
 llvm/test/CodeGen/PowerPC/e200-abi-args.ll	required	SRS086,IRS031	Checks argument passing of the PPC32 embedded ABI for e200 without floating-point registers.	
+llvm/test/CodeGen/PowerPC/e200-abi-return.ll	required	SRS087	Checks scalar and sret return values of the PPC32 embedded ABI for e200.	
 llvm/test/MC/Disassembler/PowerPC/booke-e200.txt	required	SRS049,SRS024	Regression test for: Instruction decoding; System instructions.	SRS212: runs only under e200z4, e200z7, none of which a requirement names
 llvm/test/MC/Disassembler/PowerPC/e200-decorated.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4
 llvm/test/MC/Disassembler/PowerPC/e200-mpu.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4

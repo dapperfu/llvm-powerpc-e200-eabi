@@ -60,7 +60,6 @@ SRS076	C1,C2	baseline	LTO pipeline
 SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
 SRS082	C1,C2	baseline	fptosi semantics
 SRS085	C1,C2	baseline	no SPEFSCR writes
-SRS087	C1,C2	baseline	RetCC_PPC
 SRS088	C1,C2	baseline	CSR_SVR432
 SRS089	C1	baseline	PPCFrameLowering
 SRS091	C1,C2	baseline	prologue/epilogue

@@ -65,6 +65,7 @@ def RetCC_PPC_Cold : CallingConv<[
 // Return-value convention for PowerPC
 let Entry = 1 in
 // Defines the Ret CC PPC definition used by the e200 PowerPC target.
+// [Req: SRS087]
 def RetCC_PPC : CallingConv<[
   CCIfCC<"CallingConv::AnyReg", CCDelegateTo<RetCC_PPC64_AnyReg>>,
 
