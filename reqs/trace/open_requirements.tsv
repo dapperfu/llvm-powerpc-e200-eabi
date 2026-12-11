@@ -19,7 +19,6 @@ SRS075	C1,C2	too-much	equal behaviour across -O levels needs execution testing
 SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
 SRS102	C1	too-much	needs acquirer benchmark programs
 SRS109	C1,C2	code	Baseline gives one access of the right width, in order, for 8-, 16- and 32-bit volatile scalars, but splits a 64-bit volatile (long long, double) into two 32-bit loads, high word last (llc -O2, e200z4251n3 and e200z710n3). Cores without a 64-bit load/store (e200z4251n3) cannot meet the statement as written; needs code for SPE cores (evldd/evstdd) and a decision on a successor requirement.
-SRS111	C1,C2	code	Baseline clang (e200z4251n3) rejects unknown GPR names (r40, r99) in clobbers and register variables, but accepts the clobbers f31 and v3 although the core has no FPRs or vector registers, and the FPR constraint "d" reaches an assertion in SelectionDAGBuilder (getCopyToParts, "Copying to an illegal type!") instead of a diagnostic. Needs PPCTargetInfo register names and constraint validation that follow the selected processor.
 SRS136	C1,C2	too-much	exhaustive integer helper validation
 SRS137	C1,C2	too-much	IEC 60559 helper validation needs test vectors
 SRS138	C1	document	variant list inspection

@@ -2066,6 +2066,36 @@ ArrayRef<const char *> PPCTargetInfo::getGCCRegNames() const {
   return llvm::ArrayRef(GCCRegNames);
 }
 
+// A register name in an inline assembly operand, clobber or register
+// variable must name a register of the selected processor: f0-f31 need
+// floating-point registers, v0-v31, vs0-vs63, vrsave and vscr need vector
+// registers, and spe_acc and spefscr need SPE.
+// Implements: SRS111
+bool PPCTargetInfo::isValidGCCRegisterName(StringRef Name) const {
+  if (!TargetInfo::isValidGCCRegisterName(Name))
+    return false;
+  // getNormalizedGCCRegisterName calls this function, so resolve the alias
+  // here. Additional names (vs0-vs63) are classified by their own spelling.
+  StringRef N = Name;
+  if (!N.empty() && (N[0] == '%' || N[0] == '#'))
+    N = N.drop_front();
+  for (const GCCRegAlias &GRA : getGCCRegAliases())
+    for (const char *A : GRA.Aliases)
+      if (A && N == A)
+        N = GRA.Register;
+  unsigned Num;
+  if (N.starts_with("vs") && !N.drop_front(2).getAsInteger(10, Num))
+    return HasVSX;
+  if (N.size() > 1 && N[0] == 'f' && !N.drop_front().getAsInteger(10, Num))
+    return hasFPRegisters();
+  if ((N.size() > 1 && N[0] == 'v' && !N.drop_front().getAsInteger(10, Num)) ||
+      N == "vrsave" || N == "vscr")
+    return hasVectorRegisters();
+  if (N == "spe_acc" || N == "spefscr")
+    return HasSPE;
+  return true;
+}
+
 const TargetInfo::GCCRegAlias PPCTargetInfo::GCCRegAliases[] = {
     // While some of these aliases do map to different registers
     // they still share the same register name.

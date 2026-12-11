@@ -307,6 +307,15 @@ public:
 
   ArrayRef<TargetInfo::AddlRegName> getGCCAddlRegNames() const override;
 
+  /// The processor has floating-point registers: hard float without SPE,
+  /// whose floating point lives in the GPRs.
+  bool hasFPRegisters() const { return FloatABI == HardFloat && !HasSPE; }
+  /// The processor has the AltiVec vector registers.
+  bool hasVectorRegisters() const { return HasAltivec || HasVSX; }
+
+  bool isValidGCCRegisterName(StringRef Name) const override;
+
+  // Implements: SRS111
   bool validateAsmConstraint(const char *&Name,
                              TargetInfo::ConstraintInfo &Info) const override {
     switch (*Name) {
@@ -315,8 +324,8 @@ public:
     case 'O': // Zero
       break;
     case 'f': // Floating point register
-      // Don't use floating point registers on soft float ABI.
-      if (FloatABI == SoftFloat)
+      // Only a processor with floating-point registers has them.
+      if (!hasFPRegisters())
         return false;
       [[fallthrough]];
     case 'b': // Base register
@@ -326,10 +335,14 @@ public:
     // I just took a guess at what the actions should be.
     // Also, is more specific checking needed?  I.e. specific registers?
     case 'd': // Floating point register (containing 64-bit value)
+      if (!hasFPRegisters())
+        return false;
+      Info.setAllowsRegister();
+      break;
     case 'v': // Altivec vector register
       // Don't use floating point and altivec vector registers
       // on soft float ABI
-      if (FloatABI == SoftFloat)
+      if (FloatABI == SoftFloat || !hasVectorRegisters())
         return false;
       Info.setAllowsRegister();
       break;
@@ -340,8 +353,12 @@ public:
       case 's': // VSX vector register to hold scalar double data
       case 'w': // VSX vector register to hold scalar double data
       case 'a': // Any VSX register
-      case 'c': // An individual CR bit
       case 'i': // FP or VSX register to hold 64-bit integers data
+        // The VSX registers overlay the floating-point registers.
+        if (!hasFPRegisters())
+          return false;
+        break;
+      case 'c': // An individual CR bit
         break;
       default:
         return false;
