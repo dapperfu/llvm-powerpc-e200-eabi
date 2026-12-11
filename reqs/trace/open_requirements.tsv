@@ -29,7 +29,6 @@ SRS109	C1,C2	code	Baseline gives one access of the right width, in order, for 8-
 SRS111	C1,C2	code	Baseline clang (e200z4251n3) rejects unknown GPR names (r40, r99) in clobbers and register variables, but accepts the clobbers f31 and v3 although the core has no FPRs or vector registers, and the FPR constraint "d" reaches an assertion in SelectionDAGBuilder (getCopyToParts, "Copying to an illegal type!") instead of a diagnostic. Needs PPCTargetInfo register names and constraint validation that follow the selected processor.
 SRS130	C1,C2	code	Baseline ld.lld writes e_flags 0 for elf32ppc; the IRS requires EF_PPC_EMB (0x80000000). Needs lld to set or propagate it.
 SRS133	C2	test	runtime completeness check
-SRS134	C2	test	runtime built for e200z4251n3 check
 SRS135	C1,C2	test	undefined-symbol check on runtime archive
 SRS136	C1,C2	too-much	exhaustive integer helper validation
 SRS137	C1,C2	too-much	IEC 60559 helper validation needs test vectors

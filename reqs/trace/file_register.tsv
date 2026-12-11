@@ -564,6 +564,7 @@ plans/tools/gen_lsp_td.py	tooling	SRS239,SRS240	Generates PPCInstrLSP.td encodin
 plans/tools/gen_vle_shared.py	tooling	SRS021	Generates PPCVLESharedInstrs.def from the VLEPEM shared-instruction list.	Its optional second input, plans/spe2-encodings.tsv, is excluded, so a regenerated table lacks the SPE2 rows and the link comment of the committed one
 plans/tools/mpc5744p_access_rules.tsv	tooling	SRS109	Access-width rules of the device registers, read by the image checker.	
 plans/tools/_redo_blame_pdf.py	tooling	SSS040	Tool used to check or annotate the e200 traceability records.	
+plans/tools/check_e200_runtime.sh	required	SRS134	Checks that the e200z4251n3 runtime archive is VLE code that decodes for that processor with no privileged instruction.	
 README.md	document	SSS040	Links the published requirements and traceability matrix from the repository front page.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content. Beyond the links, it carries a project description.
 reference/abi/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
 reference/abi/PPCEABI.pdf	document	SRS175	Applicable document PPCEABI of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
