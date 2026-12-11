@@ -866,6 +866,9 @@ void DefineFixedPointMacros(const TargetInfo &TI, MacroBuilder &Builder,
         ConstructFixedPointLiteral(llvm::APFixedPoint::getMin(FXSema), Suffix));
 }
 
+// Defines the type and limit macros from which the freestanding headers in
+// clang/lib/Headers take the values of the target.
+// Implements: SRS114
 static void InitializePredefinedMacros(const TargetInfo &TI,
                                        const LangOptions &LangOpts,
                                        const FrontendOptions &FEOpts,

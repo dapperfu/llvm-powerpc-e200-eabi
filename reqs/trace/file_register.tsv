@@ -21,7 +21,7 @@ clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106	Links PowerPC EABI bar
 clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
 clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150,IRS038,IRS028	Passes the target options, including the small data options, to the compiler.	
 clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
-clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
+clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103,SRS114	Makes the standard-header types and limit macros follow the embedded binary interface.	
 clang/lib/CodeGen/Targets/PPC.cpp	required	SRS087,IRS033	Classifies PPC32 return values, including aggregates, for the e200 ABI.	
 clang/lib/CodeGen/CGDebugInfo.cpp	required	SRS156	Remaps debug information paths so that output does not depend on the build directory.	
 clang/lib/Driver/Driver.cpp	required	IRS001	Computes the target triple from --target.	
@@ -79,6 +79,7 @@ clang/test/CodeGen/PowerPC/e200-language-modes.test	required	SRS105	Checks that 
 clang/test/CodeGen/PowerPC/e200-attributes.test	required	SRS110	Checks the section, aligned, weak, used and noinline attributes and #pragma clang section.	
 clang/test/CodeGenCXX/e200-itanium-abi.cpp	required	IRS035,SRS112	Checks Itanium mangling, virtual tables, guarded statics, type information and exceptions, and their disabling.	
 clang/test/CodeGen/PowerPC/e200-eh-tables.test	required	SRS113	Checks the unwind and exception tables with exceptions enabled and their absence without.	
+clang/test/CodeGen/PowerPC/e200-freestanding-headers.c	required	SRS114	Checks that each freestanding header is supplied and gives the values of the target.	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
