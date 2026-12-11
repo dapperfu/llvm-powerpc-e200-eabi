@@ -426,6 +426,7 @@ llvm/test/Transforms/LoopVectorize/PowerPC/e200-interleave.ll	required	SRS011	Re
 llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/e200-sqrt.ll	required	SRS081	Regression test for: Special operands and results.	SRS212: runs only under e200z4, none of which a requirement names
 llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/lit.local.cfg	build-dependency	SRS077	Enables the PowerPC tests of this directory; e200-sqrt.ll does not run without it.	
 llvm/test/MC/PowerPC/e200-object-utilities.test	required	SRS146	Checks llvm-ar, llvm-nm, llvm-size and llvm-strip on e200 objects.	
+llvm/test/CodeGen/PowerPC/e200z425Bn3-model.test	required	SRS237	Checks the e200z425Bn3 model record and its VLE, scalar SPE and LSP behaviour.	
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051,IRS007	Disassembles sections that carry the VLE flag as VLE, and reads --mcpu and --mattr.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
 llvm/tools/llc/llc.cpp	required	IRS007	Selects the code generator target, processor and features from -mtriple, -mcpu and -mattr.	

@@ -1,0 +1,46 @@
+; Verifies: SRS237
+; The e200z425Bn3 processor model enables DirectiveE200, FeatureVLE,
+; FeatureEFPU2, FeatureOnlyScalarEFP and FeatureLSP, and has NoSchedModel.
+; The record is read from the TableGen description; the behaviour shows the
+; features: VLE and LSP instructions assemble, single-precision addition is
+; efsadd, and the double-precision and vector SPE forms are rejected.
+
+; RUN: rm -rf %t && split-file %s %t
+; RUN: llvm-tblgen -print-records -I %p/../../../include \
+; RUN:   -I %p/../../../lib/Target/PowerPC %p/../../../lib/Target/PowerPC/PPC.td \
+; RUN:   | FileCheck %s --check-prefix=REC
+; RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z425Bn3 %t/ok.s | FileCheck %s --check-prefix=OK
+; RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z425Bn3 %t/bad.s 2>&1 | FileCheck %s --check-prefix=BAD
+; RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z425Bn3 %t/f.ll -o - | FileCheck %s --check-prefix=CG
+
+; REC:      string Name = "e200z425Bn3";
+; REC-NEXT: SchedMachineModel SchedModel = NoSchedModel;
+; REC-NEXT: ProcessorItineraries ProcItin = NoItineraries;
+; REC-NEXT: list<SubtargetFeature> Features = [DirectiveE200, FeatureVLE, FeatureEFPU2, FeatureOnlyScalarEFP, FeatureLSP];
+
+; OK: se_add 3, 4
+; OK: zvaddih 3, 4, 5
+; OK: efsadd 3, 4, 5
+
+; BAD: error: instruction use requires an option to be enabled
+; BAD-NEXT: efdadd 3, 4, 5
+; BAD: error: instruction use requires an option to be enabled
+; BAD-NEXT: evldd 3, 8(4)
+
+; CG:      efsadd 3, 3, 4
+; CG-NEXT: se_blr
+
+;--- ok.s
+se_add 3, 4
+zvaddih 3, 4, 5
+efsadd 3, 4, 5
+
+;--- bad.s
+efdadd 3, 4, 5
+evldd 3, 8(4)
+
+;--- f.ll
+define float @f(float %a, float %b) {
+  %c = fadd float %a, %b
+  ret float %c
+}

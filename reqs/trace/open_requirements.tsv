@@ -83,7 +83,6 @@ SRS201	C1,C2	code	sanitizer builds of host tools
 SRS202	C1,C2	code	image comparison tool
 SRS218	C1	code	e200z760 and e200z759n3 do not change the four previously named cores
 SRS219	C1,C2	code	named cores are the four previous cores plus e200z760 and e200z759n3
-SRS237	C2	test	e200z425Bn3 model is linked; no test file carries a Verifies comment
 SRS241	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.
 SRS242	C1	code	Requirements baseline only. No Implements comment was added outside reqs.
 SRS243	C1,C2	code	Requirements baseline only. No Implements comment was added outside reqs.

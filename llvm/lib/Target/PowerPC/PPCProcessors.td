@@ -616,7 +616,7 @@ def : ProcessorModel<"e200z425n3", NoSchedModel,
 //   Review: AI-assisted reference check only. Independent human
 //   review is outstanding.
 // The model line is unchanged. This commit did not run a test.
-// [Req: SRS237]
+// Implements: SRS237
 def : ProcessorModel<"e200z425Bn3", NoSchedModel,
                   [DirectiveE200, FeatureVLE, FeatureEFPU2,
                    FeatureOnlyScalarEFP, FeatureLSP]>;
