@@ -433,5 +433,26 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
       return MCDisassembler::Fail;
   }
 
+  /*
+   * Purpose: Decode VLE loads and stores before the classic table.
+   * Rationale: Primary opcodes 12, 13, 14, and 20 through 23 are classic arithmetic or rotate instructions and the VLE D-form loads and stores.
+   * Assumptions: DecoderTableVLE32 is generated from DecoderNamespace VLE. The word was read as four bytes.
+   * Constraints: A miss on those primary opcodes does not fall through. Any other miss uses the classic table. A processor without FeatureVLE does not consult this table.
+   * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.2.2.2 and Appendix B Table B-2
+   * Reference: e200_references/instructions/Power ISA Version 2.07 B.pdf, Book VLE
+   * Reference: Req: SRS049, plans/20261210_211726_vle-decode-split.md
+   * Reference: Req: SRS061, plans/20261210_211726_vle-decode-split.md
+   */
+  if (STI.hasFeature(PPC::FeatureVLE)) {
+    DecodeStatus result =
+        decodeInstruction(DecoderTableVLE32, MI, Inst, Address, this, STI);
+    if (result != MCDisassembler::Fail)
+      return result;
+    unsigned Opcode = Inst >> 26;
+    if (Opcode == 12 || Opcode == 13 || Opcode == 14 ||
+        (Opcode >= 20 && Opcode <= 23))
+      return MCDisassembler::Fail;
+  }
+
   return decodeInstruction(DecoderTable32, MI, Inst, Address, this, STI);
 }
