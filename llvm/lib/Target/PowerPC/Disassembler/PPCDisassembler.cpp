@@ -403,5 +403,20 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
       return result;
   }
 
+  // Purpose: Decode lightweight signal processing before AltiVec.
+  // Rationale: LSP and AltiVec both use primary opcode 4.
+  // Assumptions: DecoderTableLSP32 is generated from DecoderNamespace LSP.
+  // Constraints: An opcode-4 word that is not LSP does not fall through on an LSP target.
+  // Reference: [Req: SRS239], plans/2026-12-10_lsp-spe2.md
+  // Reference: e200_references/instructions/LSPAPURM.pdf, Table 15
+  if (STI.hasFeature(PPC::FeatureLSP)) {
+    DecodeStatus result =
+        decodeInstruction(DecoderTableLSP32, MI, Inst, Address, this, STI);
+    if (result != MCDisassembler::Fail)
+      return result;
+    if ((Inst >> 26) == 4)
+      return MCDisassembler::Fail;
+  }
+
   return decodeInstruction(DecoderTable32, MI, Inst, Address, this, STI);
 }

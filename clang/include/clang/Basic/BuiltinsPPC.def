@@ -1278,6 +1278,7 @@ CUSTOM_BUILTIN(galois_field_mult_xts, galois_field_mult, "VVV", false,
                "future-vector")
 
 // FIXME: Obviously incomplete.
+#include "BuiltinsPPCLSP.def"
 
 #undef BUILTIN
 #undef TARGET_BUILTIN
