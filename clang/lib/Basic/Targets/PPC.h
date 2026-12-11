@@ -494,6 +494,8 @@ class LLVM_LIBRARY_VISIBILITY PPC32TargetInfo : public PPCTargetInfo {
   bool IsEABI = false;
 
 public:
+  // Sets the 32-bit type sizes and alignments.
+  // Implements: IRS028
   PPC32TargetInfo(const llvm::Triple &Triple, const TargetOptions &Opts)
       : PPCTargetInfo(Triple, Opts) {
     resetDataLayout();

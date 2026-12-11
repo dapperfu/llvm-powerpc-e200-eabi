@@ -61,4 +61,4 @@
 // ELF: #define __WCHAR_TYPE__ int
 // Records the e200 behavior covered by ppc-eabi-types.
 // [Req: SRS103]
-// [Req: IRS028]
+/* Verifies: IRS028 */

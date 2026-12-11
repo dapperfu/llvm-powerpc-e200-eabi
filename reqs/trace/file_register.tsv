@@ -12,14 +12,14 @@ clang/lib/AST/TextNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names th
 clang/lib/AST/TypePrinter.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/Basic/Targets.cpp	required	IRS001	Selects the 32-bit PowerPC target for a powerpc triple. Also differs from the pinned baseline because upstream/main was merged (SSS037 build dependency).	SSS037: the file is an upstream change, not a change made for this specification
 clang/lib/Basic/Targets/PPC.cpp	required	SRS104,IRS011,SRS007,SRS107,SRS220,SRS221,IRS055,IRS056,IRS048,IRS049,SRS182,SRS213,SRS214,SRS217,SRS232	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
-clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103,IRS057,SRS213,SRS232,IRS033	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/Basic/Targets/PPC.h	required	SRS104,SRS103,IRS057,SRS213,SRS232,IRS033,IRS028	Target features, predefined macros and type properties of the processor in the front end.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/CodeGen/CodeGenModule.cpp	required	SRS083,IRS005	Records the floating-point choice of the processor on the module.	
 clang/lib/Driver/ToolChain.cpp	required	SRS108	Computes the runtime library variant flags from the processor, VLE and floating-point option.	
 clang/lib/Driver/ToolChains/Arch/PPC.cpp	required	IRS004,SRS083,SRS221,IRS056,IRS058,IRS059,SRS217	Selects embedded or all-software floating point for the processor.	
 clang/lib/Driver/ToolChains/Arch/PPC.h	required	IRS004	Selects embedded or all-software floating point for the processor.	
 clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
 clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
-clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150,IRS038	Passes the target options, including the small data options, to the compiler.	
+clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150,IRS038,IRS028	Passes the target options, including the small data options, to the compiler.	
 clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
 clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
 clang/lib/CodeGen/Targets/PPC.cpp	required	SRS087,IRS033	Classifies PPC32 return values, including aggregates, for the e200 ABI.	
@@ -67,6 +67,7 @@ clang/test/Preprocessor/ppc-eabi-types.c	required	SRS103,IRS028	Regression test 
 clang/test/Preprocessor/ppc-mpc5748g.c	required	IRS055,IRS056,STD084	Checks the predefined macros of the e200z4204n3 and the e200z210n3.	
 clang/test/Driver/e200-target-triple.c	required	IRS001	Checks that powerpc eabi triples select the 32-bit big-endian PowerPC target.	
 clang/test/Driver/e200-opt-levels.c	required	IRS006	Checks that each -O option is accepted and sets the optimisation level.	
+clang/test/CodeGen/PowerPC/e200-c-types.c	required	IRS028	Checks the sizes, alignments, char signedness and floating formats of the C types.	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	

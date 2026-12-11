@@ -1215,6 +1215,8 @@ void Clang::AddPreprocessingOptions(Compilation &C, const JobAction &JA,
 }
 
 // FIXME: Move to target hook.
+// Plain char is unsigned on PowerPC.
+// Implements: IRS028
 static bool isSignedCharDefault(const llvm::Triple &Triple) {
   switch (Triple.getArch()) {
   default:
