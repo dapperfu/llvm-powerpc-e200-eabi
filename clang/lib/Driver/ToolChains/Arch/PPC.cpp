@@ -13,6 +13,7 @@
 #include "llvm/ADT/StringSwitch.h"
 #include "llvm/Option/ArgList.h"
 #include "llvm/TargetParser/Host.h"
+#include "llvm/TargetParser/PPCTargetParser.h"
 
 using namespace clang::driver;
 using namespace clang::driver::tools;
@@ -38,6 +39,56 @@ const char *ppc::getPPCAsmModeForCPU(StringRef Name) {
 void ppc::getPPCTargetFeatures(const Driver &D, const llvm::Triple &Triple,
                                const ArgList &Args,
                                std::vector<StringRef> &Features) {
+  /*
+   * Purpose: Accept or reject VLE, classic encoding, and hard float for an e200 core.
+   * Rationale: The capability row of the selected processor marks some of those modes prohibited.
+   * Assumptions: Chip aliases are normalized before the row is consulted.
+   * Constraints: A prohibited mode is an error and does not add a feature. s32r372 is not mapped.
+   * Reference: [Req: IRS061], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS062], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: IRS063], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: SRS072], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: SRS159], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: SRS260], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: SRS261], plans/2026-12-10_open-code-requirements.md
+   */
+  if (Arg *CPUArg = Args.getLastArg(options::OPT_mcpu_EQ)) {
+    StringRef Requested = CPUArg->getValue();
+    StringRef Why = llvm::PPC::e200RejectedCPU(Requested);
+    if (!Why.empty()) {
+      D.Diag(diag::err_drv_unsupported_opt_for_target)
+          << (CPUArg->getAsString(Args) + " (" + Why.str() + ")").c_str()
+          << Triple.str();
+    }
+    StringRef CPU = llvm::PPC::normalizeCPUName(Requested);
+    if (Args.hasArg(options::OPT_mvle) && llvm::PPC::e200VLEProhibited(CPU))
+      D.Diag(diag::err_drv_unsupported_opt_for_target)
+          << "-mvle" << CPU;
+    if (Args.hasArg(options::OPT_mno_vle) &&
+        llvm::PPC::e200ClassicProhibited(CPU))
+      D.Diag(diag::err_drv_unsupported_opt_for_target)
+          << "-mno-vle" << CPU;
+    if (llvm::PPC::e200HardFloatProhibited(CPU) &&
+        Args.hasArg(options::OPT_mhard_float))
+      D.Diag(diag::err_drv_unsupported_opt_for_target)
+          << "-mhard-float" << CPU;
+    if (llvm::PPC::e200DefaultsToVLE(CPU) && !Args.hasArg(options::OPT_mno_vle))
+      Features.push_back("+vle");
+    if (llvm::PPC::e200HardFloatProhibited(CPU) &&
+        !Args.hasArg(options::OPT_mhard_float))
+      Features.push_back("-hard-float");
+    if (CPU.starts_with("e200") &&
+        (Args.hasArg(options::OPT_fPIC) || Args.hasArg(options::OPT_fpic) ||
+         Args.hasArg(options::OPT_fPIE) || Args.hasArg(options::OPT_fpie)))
+      D.Diag(diag::err_drv_unsupported_opt_for_target)
+          << "-fPIC" << CPU;
+    if (Args.hasArg(options::OPT_mqualified_eabi)) {
+      if (!llvm::PPC::e200DefaultsToVLE(CPU) && !llvm::PPC::e200VLEProhibited(CPU))
+        D.Diag(diag::err_drv_unsupported_opt_for_target)
+            << "-mcpu=" + CPU.str() << "qualified e200 configuration";
+    }
+  }
+
   if (Triple.getSubArch() == llvm::Triple::PPCSubArch_spe)
     Features.push_back("+spe");
 
