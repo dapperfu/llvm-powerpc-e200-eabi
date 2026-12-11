@@ -16,15 +16,11 @@ ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
 override PREFIX := /opt/e200_toolchain
 override TOOL_PREFIX := powerpc-unknown-eabi-
-# Purpose: Cross-compile the e200 compiler-rt builtins into the package.
-# Rationale: Clang looks up libclang_rt.builtins.a by the normalized triple. LLVM_ENABLE_RUNTIMES with no target list builds the host runtime, and this clang has only the PowerPC backend.
-# Assumptions: The just-built clang accepts these flags, and the per-target runtime directory is lib/clang/<major>/lib/<triple>.
-# Constraints: One hard-float e200z4251n3 archive. The triple does not encode the CPU, VLE, endianness, or float ABI, so those flags are explicit.
-# Reference: Req: SRS133, plans/20261211_110105_deb-compiler-rt-builtins.md
-# Reference: Req: SRS134, plans/20261211_110105_deb-compiler-rt-builtins.md
-# Reference: Req: SRS178, plans/20261211_110105_deb-compiler-rt-builtins.md
-BUILTIN_TRIPLE := powerpc-unknown-unknown-eabi
-BUILTIN_CFLAGS := --target=$(BUILTIN_TRIPLE) -mcpu=e200z4251n3 -mbig-endian -mvle -mregnames -mhard-float -ffreestanding
+# Purpose: Keep the LLVM configure from building one unsuffixed builtins archive.
+# Rationale: That archive would be found for every CPU. The per-variant archives are built by tools/deb/build-e200-runtimes.sh after clang is installed.
+# Assumptions: An empty LLVM_BUILTIN_TARGETS clears a previous configure that named powerpc-unknown-unknown-eabi.
+# Constraints: The script, not this configure, chooses the CPU, VLE, and float flags.
+# Reference: [Req: SRS283], plans/20261211_111737_working-target-runtimes.md
 BUILD_DIR ?= $(ROOT)/build/llvm
 STAGE ?= $(ROOT)/build/deb/stage
 DEB_DIR ?= $(ROOT)/build/deb
@@ -43,15 +39,7 @@ deb:
 		-DCMAKE_INSTALL_PREFIX='$(PREFIX)' \
 		-DLLVM_ENABLE_PROJECTS='clang;lld' \
 		-DLLVM_TARGETS_TO_BUILD=PowerPC \
-		-DLLVM_BUILTIN_TARGETS='$(BUILTIN_TRIPLE)' \
-		-DBUILTINS_$(BUILTIN_TRIPLE)_COMPILER_RT_BAREMETAL_BUILD=ON \
-		-DBUILTINS_$(BUILTIN_TRIPLE)_COMPILER_RT_BUILTINS_ENABLE_PIC=OFF \
-		-DBUILTINS_$(BUILTIN_TRIPLE)_COMPILER_RT_INCLUDE_TESTS=OFF \
-		-DBUILTINS_$(BUILTIN_TRIPLE)_CMAKE_SYSTEM_NAME=Generic \
-		-DBUILTINS_$(BUILTIN_TRIPLE)_CMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
-		-DBUILTINS_$(BUILTIN_TRIPLE)_CMAKE_C_FLAGS='$(BUILTIN_CFLAGS)' \
-		-DBUILTINS_$(BUILTIN_TRIPLE)_CMAKE_CXX_FLAGS='$(BUILTIN_CFLAGS)' \
-		-DBUILTINS_$(BUILTIN_TRIPLE)_CMAKE_ASM_FLAGS='$(BUILTIN_CFLAGS)' \
+		-DLLVM_BUILTIN_TARGETS='' \
 		-DLLVM_PARALLEL_LINK_JOBS='$(LINK_JOBS)'
 	'$(CMAKE)' --build '$(BUILD_DIR)' --parallel '$(JOBS)'
 	rm -rf '$(STAGE)'
@@ -62,6 +50,12 @@ deb:
 	# Constraints: The rename runs before the manifest, so the checksum list names the files the package installs.
 	# Reference: plans/20261210_211313_deb-install-prefix.md
 	'$(ROOT)/tools/deb/prefix-bin.sh' '$(STAGE)$(PREFIX)/bin' '$(TOOL_PREFIX)'
+	# Purpose: Install one builtins archive per working target, and EWL for each VLE hard-float variant.
+	# Rationale: The staged clang is the compiler, and the manifest must list the archives the package delivers.
+	# Assumptions: cmake --install has created the prefix, and build/llvm/bin/clang accepts the e200 processors.
+	# Constraints: This runs before the manifest. DEVKIT is not modified.
+	# Reference: [Req: SRS283], plans/20261211_111737_working-target-runtimes.md
+	'$(ROOT)/tools/deb/build-e200-runtimes.sh' '$(BUILD_DIR)' '$(STAGE)$(PREFIX)' '$(JOBS)'
 	install -D -m 644 '$(ROOT)/llvm/LICENSE.TXT' \
 		'$(STAGE)$(PREFIX)/licenses/llvm/LICENSE.TXT'
 	install -D -m 644 '$(ROOT)/clang/LICENSE.TXT' \
