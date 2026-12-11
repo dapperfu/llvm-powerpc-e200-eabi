@@ -198,6 +198,9 @@ static std::string computeMipsDataLayout(const Triple &TT, StringRef ABIName) {
   return Ret;
 }
 
+// For 32-bit big-endian PowerPC: big-endian, 32-bit pointers, 64-bit
+// integers aligned to 8.
+// Implements: SRS009
 static std::string computePowerDataLayout(const Triple &T, StringRef ABIName) {
   bool is64Bit = T.isPPC64();
   std::string Ret;

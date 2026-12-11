@@ -1,0 +1,43 @@
+# RUN: split-file %s %t
+# RUN: %clang_cc1 -triple powerpc-unknown-eabi -target-cpu e200z4251n3 \
+# RUN:   -O1 -emit-llvm -o - %t/dl.c | FileCheck %s
+#
+# The optimiser is given a big-endian data layout with 32-bit pointers and
+# the sizes and alignments of the IRS binary interface: long long and double
+# 8 bytes aligned to 8, int, long and pointers 4 bytes aligned to 4, short 2,
+# char 1. The folded constants below follow from that layout.
+#
+# Verifies: SRS009
+
+# CHECK: target datalayout = "E-m:e-p:32:32-Fn32-i64:64-n32"
+
+# CHECK-LABEL: define{{.*}} i32 @ptr_size()
+# CHECK:       ret i32 4
+# CHECK-LABEL: define{{.*}} i32 @ll_offset()
+# CHECK:       ret i32 8
+# CHECK-LABEL: define{{.*}} i32 @dbl_offset()
+# CHECK:       ret i32 8
+# CHECK-LABEL: define{{.*}} i32 @short_offset()
+# CHECK:       ret i32 2
+# CHECK-LABEL: define{{.*}} i32 @int_offset()
+# CHECK:       ret i32 4
+# The first byte of the int 1 is its most significant byte.
+# CHECK-LABEL: define{{.*}} i32 @first_byte()
+# CHECK:       ret i32 0
+
+#--- dl.c
+#include <stddef.h>
+struct sl { char c; long long v; };
+struct sd { char c; double v; };
+struct ss { char c; short v; };
+struct si { char c; int v; };
+int ptr_size(void) { return sizeof(void *); }
+int ll_offset(void) { return offsetof(struct sl, v); }
+int dbl_offset(void) { return offsetof(struct sd, v); }
+int short_offset(void) { return offsetof(struct ss, v); }
+int int_offset(void) { return offsetof(struct si, v); }
+int first_byte(void) {
+  union { int i; unsigned char b[4]; } u;
+  u.i = 1;
+  return u.b[0];
+}
