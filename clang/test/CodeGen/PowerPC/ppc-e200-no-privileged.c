@@ -36,5 +36,4 @@ int atom(void) { return __atomic_fetch_add(&counter, 1, __ATOMIC_SEQ_CST); }
 
 // CHECK-NOT: {{[[:space:]](mtmsr|mfmsr|wrtee|wrteei|mtspr|mfspr|rfi|se_rfi|rfci|se_rfci|rfdi|se_rfdi|rfmci|se_rfmci|tlb[a-z]*|dcbi|iccci|dci|ici|mtdcr|mfdcr|mtpmr|mfpmr)[[:space:]]}}
 
-// Records the e200 behavior covered by ppc-e200-no-privileged.
-// [Req: IRS044]
+/* Verifies: IRS044 */

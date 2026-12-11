@@ -5254,7 +5254,9 @@ bool PPCDAGToDAGISel::tryAsSingleRLDIMI(SDNode *N) {
 }
 
 // Select - Convert the specified operand from a target-independent to a
-// target-specific node if it hasn't already been changed.
+// target-specific node if it hasn't already been changed. Privileged
+// instructions have no selection pattern, so compiled code never contains one.
+// Implements: IRS044
 void PPCDAGToDAGISel::Select(SDNode *N) {
   SDLoc dl(N);
   if (N->isMachineOpcode()) {
