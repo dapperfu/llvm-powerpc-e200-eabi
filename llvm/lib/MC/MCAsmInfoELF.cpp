@@ -127,6 +127,17 @@ static void printSwitchToSection(const MCAsmInfo &MAI, const MCSection &Section,
   } else if (Arch == Triple::x86_64) {
     if (Flags & ELF::SHF_X86_64_LARGE)
       OS << 'l';
+  /*
+   * Purpose: Print the gas letter v for a VLE section.
+   * Rationale: The assembler accepts v as SHF_PPC_VLE, and the textual form has to round-trip as that same letter.
+   * Assumptions: Generic letters such as a and x are already printed. 32-bit PowerPC is EM_PPC.
+   * Constraints: ppc64 and every other target do not print v. The same bit is a different flag on those machines.
+   * Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.2
+   * Reference: Req: IRS021, plans/20261211_123813_vle-section-flag.md
+   */
+  } else if (T.isPPC32()) {
+    if (Flags & ELF::SHF_PPC_VLE)
+      OS << 'v';
   }
 
   OS << '"';
