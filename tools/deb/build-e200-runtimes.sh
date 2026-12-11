@@ -107,11 +107,11 @@ build_variant() {
     else
         flags="$flags -msoft-float"
     fi
+    rm -rf "$dir"
     mkdir -p "$dir" "$out"
     run_log "$dir.cmake.log" cmake -G Ninja -S "$ROOT/compiler-rt/lib/builtins" -B "$dir" \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_C_COMPILER="$CLANG" \
-        -DCMAKE_CXX_COMPILER="$BUILD/bin/clang++" \
         -DCMAKE_ASM_COMPILER="$CLANG" \
         -DCMAKE_AR="$BUILD/bin/llvm-ar" \
         -DCMAKE_RANLIB="$BUILD/bin/llvm-ranlib" \
@@ -119,7 +119,6 @@ build_variant() {
         -DCMAKE_C_COMPILER_TARGET="$TRIPLE" \
         -DCMAKE_ASM_COMPILER_TARGET="$TRIPLE" \
         -DCMAKE_C_FLAGS="$flags" \
-        -DCMAKE_CXX_FLAGS="$flags" \
         -DCMAKE_ASM_FLAGS="$flags" \
         -DCMAKE_SYSTEM_NAME=Generic \
         -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
