@@ -1822,6 +1822,53 @@ fetchBinaryByBuildID(const ObjectFile &Obj) {
   return std::move(*DebugBinary);
 }
 
+// Purpose: Select VLE decoding for one PowerPC section from the file flags.
+// Rationale: VLEPIM section 2.2.2 uses SHF_PPC_VLE on a section and PF_PPC_VLE on a segment. The CPU name does not carry that choice.
+// Assumptions: A segment covers a section when their virtual address ranges overlap. A relocatable object usually has the section flag and no program headers.
+// Constraints: The test is EM_PPC only. A section with neither flag stays on the primary decoder, so opcode 14 remains addi.
+// Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.2
+// Reference: Req: SRS144, plans/20261210_213234_e200-all-llvm-tools.md
+static bool isPPCVLESection(const ObjectFile &Obj, const SectionRef &Section) {
+  if (!Obj.isELF() || Obj.getArch() != Triple::ppc)
+    return false;
+  if (ELFSectionRef(Section).getFlags() & ELF::SHF_PPC_VLE)
+    return true;
+
+  auto InVLESegment = [&](auto *Elf) {
+    if (!Elf)
+      return false;
+    auto PhdrsOrErr = Elf->getELFFile().program_headers();
+    if (!PhdrsOrErr) {
+      consumeError(PhdrsOrErr.takeError());
+      return false;
+    }
+    uint64_t Addr = Section.getAddress();
+    uint64_t Size = Section.getSize();
+    if (Size == 0)
+      return false;
+    for (const auto &Phdr : *PhdrsOrErr) {
+      if ((Phdr.p_flags & ELF::PF_PPC_VLE) == 0 || Phdr.p_memsz == 0)
+        continue;
+      uint64_t PEnd = Phdr.p_vaddr + Phdr.p_memsz;
+      uint64_t SEnd = Addr + Size;
+      if (Addr < PEnd && Phdr.p_vaddr < SEnd)
+        return true;
+    }
+    return false;
+  };
+  return InVLESegment(dyn_cast<ELF32BEObjectFile>(&Obj)) ||
+         InVLESegment(dyn_cast<ELF32LEObjectFile>(&Obj));
+}
+
+static bool ppcObjectUsesVLE(const ObjectFile &Obj) {
+  if (!Obj.isELF() || Obj.getArch() != Triple::ppc)
+    return false;
+  for (const SectionRef &Section : Obj.sections())
+    if (isPPCVLESection(Obj, Section))
+      return true;
+  return false;
+}
+
 static void
 disassembleObject(ObjectFile &Obj, const ObjectFile &DbgObj,
                   DisassemblerTarget &PrimaryTarget,
@@ -2094,6 +2141,15 @@ disassembleObject(ObjectFile &Obj, const ObjectFile &DbgObj,
     uint64_t SectSize = Section.getSize();
     if (!SectSize)
       continue;
+
+    // A VLE section uses the secondary target built with +vle and no CPU name.
+    // A classic section in the same image stays on the primary decoder.
+    if (Obj.getArch() == Triple::ppc && SecondaryTarget) {
+      if (isPPCVLESection(Obj, Section))
+        DT = &*SecondaryTarget;
+      else
+        DT = &PrimaryTarget;
+    }
 
     // For relocatable object files, read the LLVM_BB_ADDR_MAP section
     // corresponding to this section, if present.
@@ -2817,6 +2873,8 @@ static void disassembleObject(ObjectFile *Obj, bool InlineRelocs,
     }
   }
 
+  // A user -mcpu wins. An empty name here means the file, not the command line, chooses the decoder.
+  const bool UserChoseCPU = !MCPU.empty();
   if (MCPU.empty())
     MCPU = Obj->tryGetCPUName().value_or("").str();
 
@@ -2877,6 +2935,18 @@ static void disassembleObject(ObjectFile *Obj, bool InlineRelocs,
         reportWarning(Error, Obj->getFileName());
       }
     }
+  } else if (!UserChoseCPU && ppcObjectUsesVLE(*Obj)) {
+    // Purpose: Disassemble a VLE section with +vle and no CPU name.
+    // Rationale: SRS144 requires a VLE image to disassemble with no target option. CPU future is the name tryGetCPUName used to return, and it has no VLE decoder.
+    // Assumptions: The primary target was built without +vle. The copy constructor reads the global MCPU, so it is cleared for this one construction.
+    // Constraints: A user -mcpu is left unchanged. A section without SHF_PPC_VLE or PF_PPC_VLE keeps the primary decoder.
+    // Reference: Req: SRS144, plans/20261210_213234_e200-all-llvm-tools.md
+    SubtargetFeatures VLEFeatures = Features;
+    VLEFeatures.AddFeature("+vle");
+    std::string SavedCPU = MCPU;
+    MCPU.clear();
+    SecondaryTarget.emplace(PrimaryTarget, VLEFeatures);
+    MCPU = std::move(SavedCPU);
   }
 
   const ObjectFile *DbgObj = Obj;
