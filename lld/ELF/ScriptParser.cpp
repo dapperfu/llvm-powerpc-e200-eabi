@@ -239,6 +239,9 @@ void ScriptParser::readVersion() {
   expect("}");
 }
 
+// Reads the script commands, including MEMORY, SECTIONS, ENTRY, PROVIDE,
+// ASSERT and symbol assignment.
+// Implements: IRS039
 void ScriptParser::readLinkerScript() {
   readStmts([&](StringRef t) { readLinkerScriptStmt(t); });
 }
@@ -1032,6 +1035,9 @@ OutputDesc *ScriptParser::readOverlaySectionDescription() {
   return osd;
 }
 
+// Reads an output section, including AT, ALIGN, FILL, KEEP, SORT and the
+// location counter.
+// Implements: IRS039
 OutputDesc *ScriptParser::readOutputSectionDescription(StringRef outSec) {
   OutputDesc *cmd =
       ctx.script->createOutputSection(unquote(outSec), getCurrentLocation());
