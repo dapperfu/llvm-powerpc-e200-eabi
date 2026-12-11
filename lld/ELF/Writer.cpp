@@ -168,9 +168,27 @@ void elf::addReservedSymbols(Ctx &ctx) {
     if (ctx.symtab->find("__gnu_local_gp"))
       ctx.sym.mipsLocalGp = addAbsolute("__gnu_local_gp");
   } else if (ctx.arg.emachine == EM_PPC) {
-    // glibc *crt1.o has a undefined reference to _SDA_BASE_. Since we don't
-    // support Small Data Area, define it arbitrarily as 0.
-    addOptionalRegular(ctx, "_SDA_BASE_", nullptr, 0, STV_HIDDEN);
+    /*
+     * Purpose: Define the two small-data base symbols before relocation scanning.
+     * Rationale: Small-data relocations subtract these symbols. Their sections are not known yet, so each symbol starts at absolute zero and a later pass attaches it.
+     * Assumptions: A definition that came from an input file is left unchanged. Both symbols are hidden.
+     * Constraints: PPC64 is unchanged.
+     * Reference: e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf, Table 4-2
+     * Reference: Req: SRS119, plans/20261210_213234_e200-all-llvm-tools.md
+     */
+    auto defineBase = [&](StringRef name) {
+      if (Symbol *s = ctx.symtab->find(name)) {
+        if (!s->isDefined() && !s->isCommon())
+          addOptionalRegular(ctx, name, nullptr, 0, STV_HIDDEN);
+        return;
+      }
+      Symbol *sym = ctx.symtab->addSymbol(Defined{
+          ctx.internalFile, name, STB_GLOBAL, STV_HIDDEN, STT_NOTYPE, 0, 0,
+          nullptr});
+      sym->isUsedInRegularObj = true;
+    };
+    defineBase("_SDA_BASE_");
+    defineBase("_SDA2_BASE_");
   } else if (ctx.arg.emachine == EM_PPC64) {
     addPPC64SaveRestore(ctx);
   }
@@ -2186,6 +2204,39 @@ template <class ELFT> void Writer<ELFT>::finalizeSections() {
   // 3) Assign the final values for the linker script symbols. Linker scripts
   //    sometimes using forward symbol declarations. We want to set the correct
   //    values. They also might change after adding the thunks.
+  if (ctx.arg.emachine == EM_PPC && !ctx.arg.relocatable) {
+    /*
+     * Purpose: Point each small-data base 32768 bytes past the start of its section.
+     * Rationale: A signed 16-bit offset reaches either direction from the middle of the small-data area. An absent section leaves the base at absolute zero.
+     * Assumptions: The early definition is still absolute and belongs to the linker. .sdata is preferred over .sbss, and .sdata2 over the embedded and bss names.
+     * Constraints: A symbol defined by an input file is not moved. PPC64 is unchanged.
+     * Reference: Req: SRS119, SRS227, plans/20261210_213234_e200-all-llvm-tools.md
+     */
+    auto hasInput = [](OutputSection *sec) {
+      for (SectionCommand *cmd : sec->commands)
+        if (auto *isd = dyn_cast<InputSectionDescription>(cmd))
+          for (InputSection *isec : isd->sections)
+            if (isec->isLive())
+              return true;
+      return false;
+    };
+    auto bind = [&](StringRef symName, ArrayRef<StringRef> names) {
+      auto *d = dyn_cast_or_null<Defined>(ctx.symtab->find(symName));
+      if (!d || d->file != ctx.internalFile || d->section)
+        return;
+      for (StringRef name : names) {
+        OutputSection *sec = findSection(ctx, name);
+        if (!sec || !hasInput(sec))
+          continue;
+        d->section = sec;
+        d->value = 32768;
+        return;
+      }
+    };
+    bind("_SDA_BASE_", {".sdata", ".sbss"});
+    bind("_SDA2_BASE_",
+         {".sdata2", ".PPC.EMB.sdata2", ".sbss2", ".PPC.EMB.sbss2"});
+  }
   finalizeAddressDependentContent();
 
   // A section dropped as unneeded must have stayed unneeded.
