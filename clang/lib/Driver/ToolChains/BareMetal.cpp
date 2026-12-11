@@ -14,7 +14,9 @@
 
 #include "Arch/AArch64.h"
 #include "Arch/ARM.h"
+#include "Arch/PPC.h"
 #include "Arch/RISCV.h"
+#include "llvm/TargetParser/PPCTargetParser.h"
 #include "clang/Driver/Compilation.h"
 #include "clang/Driver/Driver.h"
 #include "clang/Driver/MultilibBuilder.h"
@@ -22,6 +24,8 @@
 #include "llvm/Option/ArgList.h"
 #include "llvm/Support/Path.h"
 #include "llvm/Support/VirtualFileSystem.h"
+
+#include <vector>
 
 using namespace llvm::opt;
 using namespace clang;
@@ -127,6 +131,88 @@ static bool findRISCVMultilibs(const Driver &D,
     return Result.Multilibs.select(D, Flags, Result.SelectedMultilibs);
   }
   return false;
+}
+
+/*
+ * Purpose: Select the compiler-rt directory for one e200 processor, encoding, and float ABI.
+ * Rationale: -print-libgcc-file-name uses the first library path, and one unsuffixed archive cannot be the runtime for every working target.
+ * Assumptions: The CPU name is already normalized. VLE is the default when the core defaults to VLE, and hard float is the default unless that core prohibits it.
+ * Constraints: The list is the processors the driver accepts with VLE and hardware floating point. Classic Book E is included only for e200z446n3, e200z448n3, e200z759n3, and e200z760.
+ * Reference: Req: SRS108, plans/20261211_111737_working-target-runtimes.md
+ * Reference: Req: SRS283, plans/20261211_111737_working-target-runtimes.md
+ */
+static bool findPPCMultilibs(const Driver &D, const llvm::Triple &TargetTriple,
+                             const ArgList &Args, DetectedMultilibs &Result) {
+  if (TargetTriple.getArch() != llvm::Triple::ppc)
+    return false;
+
+  StringRef CPU;
+  if (Arg *CPUArg = Args.getLastArg(options::OPT_mcpu_EQ))
+    CPU = llvm::PPC::normalizeCPUName(CPUArg->getValue());
+  if (!CPU.starts_with("e200"))
+    return false;
+
+  bool Hard = ppc::getPPCFloatABI(D, Args) != ppc::FloatABI::Soft;
+  if (llvm::PPC::e200HardFloatProhibited(CPU))
+    Hard = false;
+
+  bool VLE = llvm::PPC::e200DefaultsToVLE(CPU);
+  if (Arg *Enc = Args.getLastArg(options::OPT_mvle, options::OPT_mno_vle))
+    VLE = Enc->getOption().matches(options::OPT_mvle);
+  if (llvm::PPC::e200VLEProhibited(CPU))
+    VLE = false;
+  if (llvm::PPC::e200ClassicProhibited(CPU))
+    VLE = true;
+
+  struct Variant {
+    const char *CPU;
+    bool VLE;
+    bool Hard;
+  };
+  static const Variant Variants[] = {
+      {"e200z4201n3", true, true},  {"e200z4201n3", true, false},
+      {"e200z4204n3", true, true},  {"e200z4204n3", true, false},
+      {"e200z4251n3", true, true},  {"e200z4251n3", true, false},
+      {"e200z4256n3", true, true},  {"e200z4256n3", true, false},
+      {"e200z425Bn3", true, true},  {"e200z425Bn3", true, false},
+      {"e200z425n3", true, true},   {"e200z425n3", true, false},
+      {"e200z446n3", true, true},   {"e200z446n3", true, false},
+      {"e200z446n3", false, true},  {"e200z446n3", false, false},
+      {"e200z448n3", true, true},   {"e200z448n3", true, false},
+      {"e200z448n3", false, true},  {"e200z448n3", false, false},
+      {"e200z710n3", true, true},   {"e200z710n3", true, false},
+      {"e200z7260n3", true, true},  {"e200z7260n3", true, false},
+      {"e200z759n3", true, true},   {"e200z759n3", true, false},
+      {"e200z759n3", false, true},  {"e200z759n3", false, false},
+      {"e200z760", true, true},     {"e200z760", true, false},
+      {"e200z760", false, true},    {"e200z760", false, false},
+  };
+
+  std::vector<MultilibBuilder> Builders;
+  Multilib::flags_list Flags;
+  StringRef LastCPU;
+  for (const Variant &V : Variants) {
+    std::string CpuFlag = std::string("-mcpu=") + V.CPU;
+    std::string Suffix = std::string("/") + V.CPU +
+                         (V.VLE ? "/vle/" : "/booke/") +
+                         (V.Hard ? "hard" : "soft");
+    Builders.push_back(MultilibBuilder(Suffix)
+                           .flag(CpuFlag)
+                           .flag(V.VLE ? "-mvle" : "-mno-vle")
+                           .flag(V.Hard ? "-mhard-float" : "-msoft-float"));
+    if (LastCPU != V.CPU) {
+      addMultilibFlag(CPU == V.CPU, CpuFlag, Flags);
+      LastCPU = V.CPU;
+    }
+  }
+  addMultilibFlag(VLE, "-mvle", Flags);
+  addMultilibFlag(!VLE, "-mno-vle", Flags);
+  addMultilibFlag(Hard, "-mhard-float", Flags);
+  addMultilibFlag(!Hard, "-msoft-float", Flags);
+
+  Result.Multilibs =
+      MultilibSetBuilder().Either(Builders).makeMultilibSet();
+  return Result.Multilibs.select(D, Flags, Result.SelectedMultilibs);
 }
 
 static std::string computeClangRuntimesSysRoot(const Driver &D,
@@ -285,6 +371,24 @@ void BareMetal::findMultilibs(const Driver &D, const llvm::Triple &Triple,
       computeClangRuntimesSysRoot(D, /*IncludeTriple=*/false);
   if (loadMultilibsFromYAML(Args, D, FallbackDir)) {
     SysRoot = FallbackDir;
+  } else if (isPPCBareMetal(Triple) && !detectGCCToolchainAdjacent(D)) {
+    DetectedMultilibs Result;
+    if (findPPCMultilibs(D, Triple, Args, Result)) {
+      SelectedMultilibs = Result.SelectedMultilibs;
+      Multilibs = Result.Multilibs;
+      if (std::optional<std::string> RuntimeDir = getRuntimePath()) {
+        size_t Insert = 0;
+        for (const Multilib &M : getOrderedMultilibs()) {
+          if (M.isDefault())
+            continue;
+          SmallString<128> LibPath(*RuntimeDir);
+          llvm::sys::path::append(LibPath, M.gccSuffix());
+          getLibraryPaths().insert(getLibraryPaths().begin() + Insert,
+                                   std::string(LibPath));
+          ++Insert;
+        }
+      }
+    }
   } else if (isRISCVBareMetal(Triple) && !detectGCCToolchainAdjacent(D)) {
     DetectedMultilibs Result;
     if (findRISCVMultilibs(D, Triple, Args, Result)) {
