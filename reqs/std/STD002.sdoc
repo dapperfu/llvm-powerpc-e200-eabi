@@ -1084,4 +1084,17 @@ RELATIONS:
 - TYPE: Parent
   VALUE: IRS100
 
+[REQUIREMENT]
+UID: STD200
+TITLE: Inspection for SRS283
+STATEMENT: >>>
+The inspection for SRS283 SHALL search the trace records, tests and source comments with git grep for SRS171 and SHALL record that no match outside the requirement documents and their generated HTML cites SRS171 as a constraint.
+<<<
+COMMENT: >>>
+Pass criterion: the only matches are the SRS171 requirement itself, the SRS283 link to it, and test cases in STD documents that name SRS171 as their parent. Qualification method: Inspection.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS283
+
 [[/SECTION]]

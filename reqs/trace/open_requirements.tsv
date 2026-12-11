@@ -40,7 +40,6 @@ SRS167	C1,C2	too-much	file/network access audit
 SRS168	C1	document	host demonstration
 SRS169	C1	document	analysis
 SRS170	C1,C2	document	Closed by a recorded run of the baseline regression suite against c1944abf9538 (only the known attr-availability-erroneous-diags.c failure, which fails on the baseline too).
-SRS171	C1,C2	too-much	output identity for every other processor
 SRS173	C1	document	inspection; build log
 SRS174	C1	document	inspection
 SRS175	C1	document	inspection; register sources
@@ -158,3 +157,4 @@ SRS211	C1	code	MPC5748G leaving other processors unchanged has no Implements com
 SRS215	C1	code	The e200z760 instruction set has no Implements comment on the feature definition.
 SRS216	C1	code	The e200z759n3 instruction set has no Implements comment on the feature definition.
 SRS235	C1,C2	code	MPC5777 additions leaving other processors unchanged have no Implements or Verifies comment.
+SRS283	C1	document	Withdrawal of SRS171; met by the trace records citing no SRS171 constraint.

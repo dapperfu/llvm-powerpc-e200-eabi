@@ -304,4 +304,19 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SSS079
 
+[REQUIREMENT]
+UID: SRS283
+TITLE: Output for other processors not held to the baseline
+STATEMENT: >>>
+SRS171 SHALL NOT apply: the output of the tools for a processor other than the e200z4251n3 is not required to be identical to the output of the baseline LLVM release.
+<<<
+COMMENT: >>>
+Qualification method: Inspection. Acceptance: No trace record, test or code comment cites SRS171 as a constraint. Supersedes SRS171 at the user's direction of 2026-12-11. Behaviour for other processors remains covered by SRS170 (the baseline regression tests pass).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS171
+- TYPE: Parent
+  VALUE: SSS035
+
 [[/SECTION]]
