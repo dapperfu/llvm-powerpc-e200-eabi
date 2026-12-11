@@ -270,6 +270,7 @@ llvm/test/MC/PowerPC/e200-ambiguous.s	required	SRS238,STD113	Standalone tools re
 llvm/test/MC/PowerPC/e200-decorated.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: also runs under e200z4
 llvm/test/MC/PowerPC/e200-mpu.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: also runs under e200z4
 llvm/test/MC/PowerPC/e200-vle-only-nospe2.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
+llvm/test/MC/PowerPC/e200-vle-se-bne.s	required	SRS025	se_bne assembles as se_bc 0, 2 on a VLE core and is rejected on e200z6.	
 llvm/test/MC/PowerPC/e200z0-nospe.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 llvm/test/MC/PowerPC/e200z0.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 llvm/test/MC/PowerPC/e200z4251n3-efp.s	required	SRS022	Regression test for: Scalar single-precision embedded floating point.	SRS212: also runs under e200z4
