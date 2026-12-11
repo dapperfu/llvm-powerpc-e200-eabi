@@ -498,6 +498,9 @@ static bool addPass(PassManagerBase &PM, const char *argv0, StringRef PassName,
   return false;
 }
 
+// Selects the target from -mtriple and the processor and features from -mcpu
+// and -mattr.
+// Implements: IRS007
 static int compileModule(char **argv, SmallVectorImpl<PassPlugin> &PluginList,
                          LLVMContext &Context, std::string &OutputFilename) {
   // Load the module to be compiled...

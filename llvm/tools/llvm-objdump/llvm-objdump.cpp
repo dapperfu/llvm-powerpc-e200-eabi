@@ -3850,6 +3850,8 @@ static void parseOtoolOptions(const llvm::opt::InputArgList &InputArgs) {
   }
 }
 
+// Reads --mcpu and --mattr, among the other options.
+// Implements: IRS007
 static void parseObjdumpOptions(const llvm::opt::InputArgList &InputArgs) {
   parseIntArg(InputArgs, OBJDUMP_adjust_vma_EQ, AdjustVMA);
   AllHeaders = InputArgs.hasArg(OBJDUMP_all_headers);

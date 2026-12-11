@@ -1,0 +1,55 @@
+# RUN: rm -rf %t && split-file %s %t && cd %t
+#
+# The code generator and the assembler select the target with -mtriple, the
+# processor with -mcpu and features with -mattr; the disassembler accepts
+# --mcpu and --mattr and decodes by them.
+#
+# Verifies: IRS007
+
+## llc: -mtriple selects 32-bit PowerPC ELF or 64-bit PowerPC ELF.
+# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4251n3 -filetype=obj a.ll -o eabi.o
+# RUN: llvm-readobj -h eabi.o | FileCheck %s --check-prefix=EABI
+# RUN: llc -mtriple=powerpc64-unknown-linux-gnu -filetype=obj a.ll -o p64.o
+# RUN: llvm-readobj -h p64.o | FileCheck %s --check-prefix=P64
+# EABI: Class: 32-bit
+# EABI: Machine: EM_PPC (0x14)
+# P64:  Class: 64-bit
+# P64:  Machine: EM_PPC64
+
+## llc: -mcpu selects VLE (e200z4251n3) or Book E (e500) code; -mattr=+vle
+## adds VLE to a processor without it.
+# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4251n3 a.ll -o - | FileCheck %s --check-prefix=VLE
+# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e500 a.ll -o - | FileCheck %s --check-prefix=BOOKE
+# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e500 -mattr=+vle a.ll -o - | FileCheck %s --check-prefix=VLE
+# VLE:        se_add 3, 4
+# VLE-NEXT:   se_blr
+# BOOKE:      add 3, 3, 4
+# BOOKE-NEXT: blr
+
+## llvm-mc: -mcpu=e500 rejects a VLE instruction; -mattr=+vle accepts it.
+# RUN: not llvm-mc -triple=powerpc-unknown-eabi -mcpu=e500 -show-encoding v.s 2>&1 | FileCheck %s --check-prefix=MCNO
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e500 -mattr=+vle -show-encoding v.s | FileCheck %s --check-prefix=MCYES
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -show-encoding v.s | FileCheck %s --check-prefix=MCYES
+# MCNO:  error: instruction use requires an option to be enabled
+# MCYES: se_add 3, 4 # encoding: [0x04,0x43]
+
+## llvm-objdump: --mcpu and --mattr decide whether an SPE instruction decodes.
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e500 -mattr=+spe -filetype=obj spe.s -o spe.o
+# RUN: llvm-objdump -d --mcpu=e500 spe.o | FileCheck %s --check-prefix=DEC
+# RUN: llvm-objdump -d --mcpu=e500 --mattr=-spe spe.o | FileCheck %s --check-prefix=UNK
+# RUN: llvm-objdump -d --mcpu=pwr4 spe.o | FileCheck %s --check-prefix=UNK
+# RUN: llvm-objdump -d --mcpu=pwr4 --mattr=+spe spe.o | FileCheck %s --check-prefix=DEC
+# DEC: 0: 10 64 2a c0 efsadd 3, 4, 5
+# UNK: 0: 10 64 2a c0 <unknown>
+
+#--- a.ll
+define i32 @f(i32 %a, i32 %b) {
+  %r = add i32 %a, %b
+  ret i32 %r
+}
+
+#--- v.s
+se_add 3, 4
+
+#--- spe.s
+efsadd 3, 4, 5

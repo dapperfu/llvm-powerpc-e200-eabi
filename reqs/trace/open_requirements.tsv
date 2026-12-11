@@ -1,7 +1,6 @@
 uid	gaps	disposition	note
 IRS001	C1,C2	baseline	clang Triple/driver target selection
 IRS006	C1,C2	baseline	clang driver -O options
-IRS007	C1,C2	baseline	llc/llvm-mc -mtriple/-mcpu/-mattr
 IRS008	C1,C2	baseline	lld option parsing
 IRS009	C1,C2	baseline	tool exit status
 IRS010	C1,C2	baseline	SourceMgr/clang diagnostic format

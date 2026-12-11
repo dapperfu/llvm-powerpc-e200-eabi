@@ -181,6 +181,7 @@ llvm/lib/Target/PowerPC/PPCVLEConversion.cpp	required	SRS057,SRS073	Converts sel
 llvm/lib/Target/PowerPC/PPCVLEPrepare.cpp	required	SRS059	Prepares constants for the shortest VLE load-immediate sequence.	
 llvm/lib/Target/PowerPC/PPCVLESizeReduction.cpp	required	SRS100,SRS101,SRS097,SRS099	Replaces 32-bit VLE instructions by 16-bit forms with the same effect.	
 llvm/lib/CodeGen/SelectionDAG/SelectionDAG.cpp	required	SRS066	Lowers memory block copy, move and set inline or to calls of the runtime interface.	
+llvm/lib/CodeGen/CommandFlags.cpp	required	IRS007	Reads -mcpu and -mattr for the code generator.	
 llvm/test/CodeGen/PowerPC/2008-03-05-RegScavengerAssert.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/e200-cpus.ll	required	SRS004	Regression test for: Processor model.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
 llvm/test/CodeGen/PowerPC/e200-efp-compare.ll	required	SRS080	Regression test for: Comparisons with NaN operands.	
@@ -341,6 +342,7 @@ llvm/test/MC/PowerPC/e200-rela.s	required	IRS023	Checks that e200 relocatable ob
 llvm/test/MC/PowerPC/e200-asm-syntax.s	required	IRS018	Checks the comment, statement separator and label syntax of the assembler.	
 llvm/test/MC/PowerPC/e200-directives.test	required	IRS016,SRS041,SRS047	Checks that a source using every directive of the interface assembles to the expected object and symbol table.	
 llvm/test/MC/PowerPC/e200-asm-debug-line.s	required	SRS048	Checks that -g gives a line table mapping each assembly instruction to its line.	
+llvm/test/MC/PowerPC/e200-tool-target-options.test	required	IRS007	Checks that -mtriple, -mcpu and -mattr select target, processor and features in llc, llvm-mc and llvm-objdump.	
 llvm/test/tools/llvm-objdump/ELF/PowerPC/address-pairs.yaml	required	SRS055	Regression test for: Branch targets and relocations.	
 llvm/test/tools/llvm-objdump/ELF/PowerPC/vle-sections.yaml	required	SRS144,SRS051	Regression test for: Disassembly utility; Selection of VLE decoding.	
 llvm/test/tools/llvm-readobj/ELF/reloc-types-ppc.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
@@ -350,8 +352,10 @@ llvm/test/tools/obj2yaml/ELF/ppc-vle-flags.yaml	required	SRS143	Regression test 
 llvm/test/Transforms/LoopVectorize/PowerPC/e200-interleave.ll	required	SRS011	Regression test for: Processor cost model.	SRS212: also runs under e200z4
 llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/e200-sqrt.ll	required	SRS081	Regression test for: Special operands and results.	SRS212: runs only under e200z4, none of which a requirement names
 llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/lit.local.cfg	build-dependency	SRS077	Enables the PowerPC tests of this directory; e200-sqrt.ll does not run without it.	
-llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051	Disassembles sections that carry the VLE flag as VLE.	
+llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051,IRS007	Disassembles sections that carry the VLE flag as VLE, and reads --mcpu and --mattr.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
+llvm/tools/llc/llc.cpp	required	IRS007	Selects the code generator target, processor and features from -mtriple, -mcpu and -mattr.	
+llvm/tools/llvm-mc/llvm-mc.cpp	required	IRS007	Selects the assembler target, processor and features from -triple, -mcpu and -mattr.	
 llvm/utils/mpc5744p/app.ld	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 llvm/utils/mpc5744p/app/main.c	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 llvm/utils/mpc5744p/boot_header.S	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification

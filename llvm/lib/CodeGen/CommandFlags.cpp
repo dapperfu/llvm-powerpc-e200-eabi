@@ -193,6 +193,8 @@ codegen::getTargetOptions(const cl::LibraryOptionsContext &LibraryOptions,
   return Options;
 }
 
+// Returns the processor named by -mcpu.
+// Implements: IRS007
 std::string codegen::getCPUStr(const cl::LibraryOptionsContext &C) {
   std::string MCPU = getMCPU(C);
 
@@ -217,6 +219,8 @@ std::string codegen::getTuneCPUStr(const cl::LibraryOptionsContext &C) {
   return TuneCPU;
 }
 
+// Returns the features named by -mattr.
+// Implements: IRS007
 std::string codegen::getFeaturesStr(const cl::LibraryOptionsContext &C) {
   SubtargetFeatures Features;
 

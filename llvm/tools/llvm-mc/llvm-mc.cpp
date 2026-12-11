@@ -268,6 +268,9 @@ static cl::opt<std::string>
                   cl::desc("Specify time trace file destination"),
                   cl::value_desc("filename"));
 
+// Selects the target from -triple (alias -mtriple); main passes -mcpu and
+// -mattr to the subtarget.
+// Implements: IRS007
 static const Target *GetTarget(const char *ProgName) {
   // Figure out the target triple.
   if (TripleName.empty())
