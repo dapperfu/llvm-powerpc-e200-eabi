@@ -1,0 +1,82 @@
+# REQUIRES: ppc
+## Verifies: SRS076
+## Link-time optimisation of a two-module program for the MPC5744P main core
+## (e200z4251n3). The IR is what clang -O2 -flto gives for
+##   a.c: int helper(int x); __attribute__((used)) int result;
+##        void _start(void) { result = helper(20); for (;;); }
+##   b.c: static int sq(int x) { return x * x; }
+##        int helper(int x) { return sq(x) + 2; }
+##        int unused(int x) { return x * 3; }
+## reduced to the functions and their target attributes. The linker optimises
+## across the modules: helper is inlined into _start and folded to 402,
+## unused is removed, and the output holds only VLE code in a VLE section.
+## Running the image on the device is outside this host test.
+
+# RUN: rm -rf %t && split-file %s %t && cd %t
+# RUN: llvm-as a.ll -o a.o
+# RUN: llvm-as b.ll -o b.o
+# RUN: ld.lld -m elf32ppc -T lds --gc-sections a.o b.o -o lto.elf
+# RUN: llvm-readelf -S lto.elf | FileCheck %s --check-prefix=SEC
+# RUN: llvm-objdump -d --no-show-raw-insn lto.elf | FileCheck %s --check-prefix=DIS
+# RUN: llvm-nm lto.elf | FileCheck %s --check-prefix=NM
+
+# SEC:     .text PROGBITS 00001000 {{.*}} AXV
+
+# DIS:      <_start>:
+# DIS-NEXT: 1000: e_lis 3, 16384
+# DIS-NEXT: 1004: e_li 4, 402
+# DIS-NEXT: 1008: e_stw 4, 0(3)
+# DIS-NEXT: 100c: se_b 0x100c <_start+0xc>
+# DIS-EMPTY:
+
+# NM:     T _start
+# NM:     B result
+# NM-NOT: helper
+# NM-NOT: unused
+
+#--- a.ll
+target datalayout = "E-m:e-p:32:32-Fn32-i64:64-n32"
+target triple = "powerpc-unknown-unknown-eabi"
+
+@result = dso_local global i32 0, align 4
+@llvm.compiler.used = appending global [1 x ptr] [ptr @result], section "llvm.metadata"
+
+define dso_local void @_start() local_unnamed_addr #0 {
+entry:
+  %call = tail call i32 @helper(i32 noundef 20)
+  store i32 %call, ptr @result, align 4
+  br label %for.cond
+
+for.cond:
+  br label %for.cond
+}
+
+declare dso_local i32 @helper(i32 noundef) local_unnamed_addr #0
+
+attributes #0 = { nounwind "target-cpu"="e200z4251n3" "target-features"="+booke,+decorated-cache-bypass,+decorated-storage,+dnh,+efp-madd,+efp-scalar-only,+efpu2,+hard-float,+icbt,+isel,+lsp,+mpu,+msync,+partword-atomics,+spe,+spfp,+vle,+vle-esc,+volatile-context" }
+
+#--- b.ll
+target datalayout = "E-m:e-p:32:32-Fn32-i64:64-n32"
+target triple = "powerpc-unknown-unknown-eabi"
+
+define dso_local i32 @helper(i32 noundef %x) local_unnamed_addr #0 {
+entry:
+  %mul = mul nsw i32 %x, %x
+  %add = add nsw i32 %mul, 2
+  ret i32 %add
+}
+
+define dso_local i32 @unused(i32 noundef %x) local_unnamed_addr #0 {
+entry:
+  %mul = mul nsw i32 %x, 3
+  ret i32 %mul
+}
+
+attributes #0 = { nounwind "target-cpu"="e200z4251n3" "target-features"="+booke,+decorated-cache-bypass,+decorated-storage,+dnh,+efp-madd,+efp-scalar-only,+efpu2,+hard-float,+icbt,+isel,+lsp,+mpu,+msync,+partword-atomics,+spe,+spfp,+vle,+vle-esc,+volatile-context" }
+
+#--- lds
+ENTRY(_start)
+SECTIONS {
+  .text 0x1000 : { *(.text*) }
+  .bss 0x40000000 : { *(.bss*) }
+}

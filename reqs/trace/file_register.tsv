@@ -120,6 +120,7 @@ lld/ELF/MarkLive.cpp	required	SRS125	Removes, under --gc-sections, the input sec
 lld/ELF/MapFile.cpp	required	IRS042,SRS126	Writes the link map.	
 lld/ELF/InputSection.cpp	required	SRS132	Applies relocations to the debug sections.	
 lld/ELF/ScriptLexer.cpp	required	SRS162	Reports malformed linker scripts.	
+lld/ELF/LTO.cpp	required	SRS076	Runs link-time optimisation of bitcode inputs.	
 lld/test/ELF/lto/ppc-e200-cpu.ll	required	SRS008	Checks that the linker's LTO accepts the e200z4251n3 and emits VLE code.	
 lld/test/ELF/ppc32-apuinfo.s	required	SRS129,IRS024	Regression test for: APU information merging; APU information section.	
 lld/test/ELF/ppc32-emb-spe.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
@@ -146,6 +147,7 @@ lld/test/ELF/e200-symbolize.test	required	SRS147	Checks llvm-symbolizer and llvm
 lld/test/ELF/e200-tool-exit-status.s	required	IRS009	Checks the exit status of the assembler, code generator, linker and binary utilities on valid and invalid inputs.	
 lld/test/ELF/e200-tool-version.test	required	IRS012	Checks that the linker and the LLVM tools print their version for --version.	
 lld/test/ELF/e200-malformed-input.test	required	SRS162	Checks that the linker and binary utilities reject truncated and corrupted objects, archives and scripts without crashing or writing output.	
+lld/test/ELF/e200-lto.test	required	SRS076	Checks link-time optimisation of a two-module e200z4251n3 program: cross-module inlining, removal of unused code and VLE-only output.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
