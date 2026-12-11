@@ -556,7 +556,16 @@ public:
 
 class PPCTargetELFStreamer : public PPCTargetStreamer {
 public:
-  PPCTargetELFStreamer(MCStreamer &S) : PPCTargetStreamer(S) {}
+  // Implements: SRS044
+  PPCTargetELFStreamer(MCStreamer &S, const Triple &TT)
+      : PPCTargetStreamer(S) {
+    // An object for a 32-bit embedded ABI target carries EF_PPC_EMB.
+    if (!TT.isPPC64() && (TT.getEnvironment() == Triple::EABI ||
+                          TT.getEnvironment() == Triple::EABIHF)) {
+      ELFObjectWriter &W = getStreamer().getWriter();
+      W.setELFHeaderEFlags(W.getELFHeaderEFlags() | ELF::EF_PPC_EMB);
+    }
+  }
 
   MCELFStreamer &getStreamer() {
     return static_cast<MCELFStreamer &>(Streamer);
@@ -776,7 +785,7 @@ static MCTargetStreamer *
 createObjectTargetStreamer(MCStreamer &S, const MCSubtargetInfo &STI) {
   const Triple &TT = STI.getTargetTriple();
   if (TT.isOSBinFormatELF())
-    return new PPCTargetELFStreamer(S);
+    return new PPCTargetELFStreamer(S, TT);
   if (TT.isOSBinFormatXCOFF())
     return new PPCTargetXCOFFStreamer(S);
   return new PPCTargetMachOStreamer(S);

@@ -268,6 +268,13 @@ enum {
 #include "ELFRelocs/PowerPC.def"
 };
 
+// Specific e_flags for 32-bit PowerPC: PPCEABI and the Power Architecture
+// 32-bit ABI Supplement 1.0 Embedded, Table 4-1, mark embedded objects with
+// EF_PPC_EMB.
+enum {
+  EF_PPC_EMB = 0x80000000
+};
+
 // Specific e_flags for PPC64
 enum {
   // e_flags bits specifying ABI:

@@ -12,7 +12,6 @@ IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other s
 SRS018	C1,C2	code	PPCRegisterInfo.td DwarfRegNum values follow GCC, not the IRS (Table 3-34 of the ABI supplement). See IRS037.
 SRS029	C1	document	inspection of single TableGen source
 SRS039	C1	code	link existing branch relaxation or add
-SRS044	C1,C2	code	Baseline llvm-mc writes e_flags 0; the IRS requires EF_PPC_EMB (0x80000000). Needs the PowerPC ELF streamer to set it.
 SRS046	C1,C2	too-much	object identity over all inputs; representative test only
 SRS053	C1,C2	too-much	round trip for every instruction; representative test only
 SRS061	C1	code	link VLE load/store selection
