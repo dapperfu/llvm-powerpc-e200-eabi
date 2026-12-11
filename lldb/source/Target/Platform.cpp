@@ -46,6 +46,8 @@
 #include "lldb/lldb-private-enumerations.h"
 #include "llvm/ADT/ArrayRef.h"
 #include "llvm/ADT/STLExtras.h"
+#include "llvm/MC/MCSubtargetInfo.h"
+#include "llvm/MC/TargetRegistry.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/FormatVariadic.h"
 #include "llvm/Support/Path.h"
@@ -2065,6 +2067,39 @@ size_t Platform::ConnectToWaitingProcesses(lldb_private::Debugger &debugger,
   return 0;
 }
 
+/*
+ * Purpose: Report the byte length of one VLE instruction from its first byte.
+ * Rationale: VLEPEM section 2.2 makes the primary opcode select 2 or 4 bytes, and the MC decoder uses that same rule.
+ * Assumptions: The byte is the first byte of a big-endian VLE instruction.
+ * Constraints: The nibble test is used only after VLE has already been selected.
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.2
+ * Reference: Req: SRS193, plans/20261210_213234_e200-all-llvm-tools.md
+ */
+static size_t PPCVLEOpcodeSize(uint8_t first) {
+  unsigned nibble = first >> 4;
+  if (nibble == 1 || nibble == 3 || nibble == 5 || nibble == 7 || nibble == 15)
+    return 4;
+  return 2;
+}
+
+static bool DisassemblyCPUHasVLE(Target &target) {
+  const char *cpu = target.GetDisassemblyCPU();
+  const char *features = target.GetDisassemblyFeatures();
+  if (features && llvm::StringRef(features).contains("+vle"))
+    return true;
+  if (!cpu || cpu[0] == '\0')
+    return false;
+  std::string error;
+  const llvm::Triple &triple = target.GetArchitecture().GetTriple();
+  const llvm::Target *mc_target =
+      llvm::TargetRegistry::lookupTarget(triple, error);
+  if (!mc_target)
+    return false;
+  std::unique_ptr<llvm::MCSubtargetInfo> info(mc_target->createMCSubtargetInfo(
+      triple, cpu, features ? features : ""));
+  return info && info->checkFeatures("+vle");
+}
+
 llvm::ArrayRef<uint8_t> Platform::SoftwareTrapOpcodeBytes(const ArchSpec &arch,
                                                           size_t size_hint) {
   llvm::ArrayRef<uint8_t> trap_opcode;
@@ -2134,7 +2169,13 @@ llvm::ArrayRef<uint8_t> Platform::SoftwareTrapOpcodeBytes(const ArchSpec &arch,
   case llvm::Triple::ppc:
   case llvm::Triple::ppc64: {
     static const uint8_t g_ppc_opcode[] = {0x7f, 0xe0, 0x00, 0x08};
-    trap_opcode = llvm::ArrayRef<uint8_t>(g_ppc_opcode, sizeof(g_ppc_opcode));
+    // se_illegal is the 16-bit VLE trap, encoding 0x0000.
+    static const uint8_t g_vle_illegal[] = {0x00, 0x00};
+    if (arch.GetTriple().getArch() == llvm::Triple::ppc && size_hint == 2)
+      trap_opcode =
+          llvm::ArrayRef<uint8_t>(g_vle_illegal, sizeof(g_vle_illegal));
+    else
+      trap_opcode = llvm::ArrayRef<uint8_t>(g_ppc_opcode, sizeof(g_ppc_opcode));
   } break;
 
   case llvm::Triple::ppc64le: {
@@ -2193,6 +2234,11 @@ size_t Platform::GetTrapOpcodeSizeHint(Target &target, Address addr,
     return (bytes[0] & 0b11) == 0b11 ? 4 : 2;
   }
 
+  if (bytes.size() && triple.getArch() == llvm::Triple::ppc &&
+      (addr.GetAddressClass() == AddressClass::eCodeAlternateISA ||
+       DisassemblyCPUHasVLE(target)))
+    return PPCVLEOpcodeSize(bytes[0]);
+
   if (triple.isARM()) {
     if (auto addr_class = addr.GetAddressClass();
         addr_class == AddressClass::eCodeAlternateISA) {
@@ -2217,10 +2263,27 @@ size_t Platform::GetSoftwareBreakpointTrapOpcode(Target &target,
   }
 
   size_t size_hint = 0;
-  // Check for either ARM or RISC-V short instruction conditions.
-  if (addr_class == AddressClass::eCodeAlternateISA ||
-      (arch.GetFlags() & ArchSpec::eRISCV_rvc))
+  /*
+   * Purpose: Size a PowerPC software breakpoint from the VLE instruction it replaces.
+   * Rationale: A 16-bit VLE instruction takes se_illegal and a 32-bit one keeps the existing trap word. The length is the same nibble rule the MC decoder uses.
+   * Assumptions: The breakpoint address can be read from the file or from process memory. se_illegal is the published 16-bit encoding 0x0000.
+   * Constraints: Classic PowerPC and PPC64 keep the 4-byte trap. A VLE site whose byte cannot be read keeps that 4-byte trap as well.
+   * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.2
+   * Reference: Req: SRS193, plans/20261210_213234_e200-all-llvm-tools.md
+   */
+  if (arch.GetTriple().getArch() == llvm::Triple::ppc && bp_site &&
+      (addr_class == AddressClass::eCodeAlternateISA ||
+       DisassemblyCPUHasVLE(target))) {
+    uint8_t first = 0;
+    Status error;
+    lldb::BreakpointLocationSP bp_loc_sp(bp_site->GetConstituentAtIndex(0));
+    if (bp_loc_sp &&
+        target.ReadMemory(bp_loc_sp->GetAddress(), &first, 1, error) == 1)
+      size_hint = PPCVLEOpcodeSize(first);
+  } else if (addr_class == AddressClass::eCodeAlternateISA ||
+             (arch.GetFlags() & ArchSpec::eRISCV_rvc)) {
     size_hint = 2;
+  }
   auto trap_opcode = SoftwareTrapOpcodeBytes(arch, size_hint);
 
   if (bp_site &&
