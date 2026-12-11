@@ -172,7 +172,7 @@ llvm/lib/Target/PowerPC/PPCScheduleP9.td	build-dependency	SRS019	Itinerary refer
 llvm/lib/Target/PowerPC/PPCSchedule.td	required	SRS011,SRS233	Includes the e200z4251n3 pipeline model.	
 llvm/lib/Target/PowerPC/PPCSubtarget.cpp	required	IRS046,SRS220,SRS221,IRS057,SRS213	Reports an error for contradictory feature selections such as VLE on a little-endian target.	
 llvm/lib/Target/PowerPC/PPCSubtarget.h	required	SRS015,SRS098	Subtarget feature accessors.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
-llvm/lib/Target/PowerPC/PPCTargetMachine.cpp	required	SRS097	Adds the VLE passes to the code generation pipeline and the option that disables 16-bit selection.	
+llvm/lib/Target/PowerPC/PPCTargetMachine.cpp	required	SRS097,SRS010	Adds the VLE passes to the code generation pipeline and the option that disables 16-bit selection.	
 llvm/lib/Target/PowerPC/PPCTargetObjectFile.cpp	required	SRS071,IRS025	Places objects in the small data sections and keeps VLE code in VLE-flagged sections.	
 llvm/lib/Target/PowerPC/PPCTargetObjectFile.h	required	SRS071	Places objects in the small data sections and keeps VLE code in VLE-flagged sections.	
 llvm/lib/Target/PowerPC/PPCTargetParserDef.td	required	SRS011,SRS233	Attaches the pipeline model to the processor definition.	
@@ -272,6 +272,7 @@ llvm/test/CodeGen/PowerPC/e200-vaarg.ll	required	SRS069	Checks the SVR4 register
 llvm/test/CodeGen/PowerPC/e200-fp-to-int.ll	required	SRS082	Checks that floating-point to integer conversions use round-toward-zero instructions or the runtime conversion functions.	
 llvm/test/CodeGen/PowerPC/e200-no-spefscr-write.ll	required	SRS085	Checks that floating-point code, including strict operations, never writes SPEFSCR on four e200 cores.	
 llvm/test/CodeGen/PowerPC/e200-inline-asm.ll	required	SRS070	Checks VLE inline assembly with register, immediate, memory and early-clobber operands and a clobber list.	
+llvm/test/CodeGen/PowerPC/e200-per-function-cpu.test	required	SRS010	Checks that per-function processor and features select VLE or Book E code after modules are linked.	
 llvm/test/MC/Disassembler/PowerPC/booke-e200.txt	required	SRS049,SRS024	Regression test for: Instruction decoding; System instructions.	SRS212: runs only under e200z4, e200z7, none of which a requirement names
 llvm/test/MC/Disassembler/PowerPC/e200-decorated.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4
 llvm/test/MC/Disassembler/PowerPC/e200-mpu.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4

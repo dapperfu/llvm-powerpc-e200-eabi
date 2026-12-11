@@ -255,6 +255,9 @@ void PPCTargetMachine::reset() {
   LastSubtarget.clear();
 }
 
+// Builds the subtarget from the target-cpu and target-features attributes of
+// each function.
+// Implements: SRS010
 const PPCSubtarget *
 PPCTargetMachine::getSubtargetImpl(const Function &F) const {
   AttributeSet FnAttrs = F.getAttributes().getFnAttrs();

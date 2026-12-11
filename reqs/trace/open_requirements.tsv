@@ -22,7 +22,6 @@ IRS045	C1	document	machine state statement in start-up contract
 IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS060	C2	test	core 0 boot header is linked; no test file carries a Verifies comment
-SRS010	C1,C2	baseline	per-function target-cpu attribute
 SRS018	C1,C2	code	PPCRegisterInfo.td DwarfRegNum values follow GCC, not the IRS (Table 3-34 of the ABI supplement). See IRS037.
 SRS029	C1	document	inspection of single TableGen source
 SRS039	C1	code	link existing branch relaxation or add

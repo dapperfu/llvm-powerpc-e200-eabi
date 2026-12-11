@@ -1,0 +1,59 @@
+# RUN: rm -rf %t && split-file %s %t && cd %t
+# RUN: llvm-link vle.ll booke.ll -o linked.bc
+# RUN: llc -mtriple=powerpc-unknown-eabi linked.bc -o - | FileCheck %s --check-prefix=ASM
+# RUN: llc -mtriple=powerpc-unknown-eabi -filetype=obj linked.bc -o linked.o
+# RUN: llvm-objdump -d linked.o | FileCheck %s --check-prefix=DIS
+# RUN: llvm-readobj -S linked.o | FileCheck %s --check-prefix=SEC
+#
+# The code generator honours the processor and features recorded on each
+# function, also after modules built for different processors are combined
+# as at link time: the e200z4251n3 function and the e500 function with +vle
+# are VLE code in sections with the VLE flag, the e500 function is Book E
+# code in .text.
+#
+# Verifies: SRS010
+
+# ASM:      .section .text.vle_fn,"axv",@progbits
+# ASM:      vle_fn:
+# ASM-NEXT: .Lfunc_begin
+# ASM:      se_add 3, 4
+# ASM:      booke_fn:
+# ASM:      add 3, 3, 4
+# ASM-NEXT: blr
+# ASM:      spe_fn:
+# ASM:      se_add 3, 4
+
+# DIS:      <booke_fn>:
+# DIS-NEXT: 7c 63 22 14 add 3, 3, 4
+# DIS:      <vle_fn>:
+# DIS-NEXT: 04 43 se_add 3, 4
+# DIS:      <spe_fn>:
+# DIS-NEXT: 04 43 se_add 3, 4
+
+# SEC:      Name: .text.vle_fn
+# SEC:        SHF_PPC_VLE
+# SEC:      Name: .text.spe_fn
+# SEC:        SHF_PPC_VLE
+
+#--- vle.ll
+target datalayout = "E-m:e-p:32:32-Fn32-i64:64-n32"
+target triple = "powerpc-unknown-eabi"
+define i32 @vle_fn(i32 %a, i32 %b) #0 {
+  %r = add i32 %a, %b
+  ret i32 %r
+}
+attributes #0 = { "target-cpu"="e200z4251n3" }
+
+#--- booke.ll
+target datalayout = "E-m:e-p:32:32-Fn32-i64:64-n32"
+target triple = "powerpc-unknown-eabi"
+define i32 @booke_fn(i32 %a, i32 %b) #0 {
+  %r = add i32 %a, %b
+  ret i32 %r
+}
+define i32 @spe_fn(i32 %a, i32 %b) #1 {
+  %r = add i32 %a, %b
+  ret i32 %r
+}
+attributes #0 = { "target-cpu"="e500" }
+attributes #1 = { "target-cpu"="e500" "target-features"="+vle" }
