@@ -103,6 +103,19 @@ PPCRegisterInfo::PPCRegisterInfo(const PPCTargetMachine &TM)
   ImmToIdxMap[PPC::SPESTW] = PPC::SPESTWX;
   ImmToIdxMap[PPC::SPELWZ] = PPC::SPELWZX;
 
+  /*
+   * Purpose: Tell frame-index elimination that the VLE D-form loads and stores have an immediate displacement.
+   * Rationale: Without the map entry the pass treats e_stw as register-plus-register and the encoder reads a register number as a relocation.
+   * Assumptions: A signed 16-bit displacement fits the e_ form. The indexed forms are the X-form opcodes VLE already lists.
+   * Constraints: An offset that does not fit selects lbzx, lhax, lhzx, lwzx, stbx, sthx, or stwx. This map does not add an update form.
+   * Reference: Req: SRS061, /keg/cursor/.cursor/plans/vle_frame_index_8c87f0b9.plan.md
+   * Reference: tools/e200/vle_opcodes.tsv, lbzx, lhax, lhzx, lwzx, stbx, sthx, stwx
+   */
+  ImmToIdxMap[PPC::E_LBZ] = PPC::LBZX; ImmToIdxMap[PPC::E_STB] = PPC::STBX;
+  ImmToIdxMap[PPC::E_LHZ] = PPC::LHZX; ImmToIdxMap[PPC::E_LHA] = PPC::LHAX;
+  ImmToIdxMap[PPC::E_STH] = PPC::STHX;
+  ImmToIdxMap[PPC::E_LWZ] = PPC::LWZX; ImmToIdxMap[PPC::E_STW] = PPC::STWX;
+
   // Power10
   ImmToIdxMap[PPC::PLBZ]   = PPC::LBZX; ImmToIdxMap[PPC::PLBZ8]   = PPC::LBZX8;
   ImmToIdxMap[PPC::PLHZ]   = PPC::LHZX; ImmToIdxMap[PPC::PLHZ8]   = PPC::LHZX8;
