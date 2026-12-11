@@ -141,7 +141,7 @@ llvm/lib/Target/PowerPC/PPCInstrSPE.td	required	SRS022,SRS082	Defines the scalar
 llvm/lib/Target/PowerPC/PPCInstrVLE.td	required	SRS019,SRS020,SRS027,SRS028,SRS030,SRS025	Defines every 16-bit and 32-bit VLE instruction, its operands, effects and simplified mnemonics.	
 llvm/lib/Target/PowerPC/PPCInstrVSX.td	build-dependency	SRS012	Follows a register class change in PPCRegisterInfo.td; TableGen fails without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCISelDAGToDAG.cpp	build-dependency	SRS061	Selection code that the patterns of PPCInstrSPE.td call; confirm the dependency by trial build before committing.	SSS040: also carries vector SPE or SPE2 content that no requirement names
-llvm/lib/Target/PowerPC/PPCISelLowering.cpp	required	SRS056,SRS077,SRS079,SRS071,SRS060,SRS080,SRS065,SRS058,SRS068,SRS069	Lowers operations for VLE and EFPU2: legal types, addresses, comparisons, calls, atomics, small data and floating point.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCISelLowering.cpp	required	SRS056,SRS077,SRS079,SRS071,SRS060,SRS080,SRS065,SRS058,SRS068,SRS069,SRS085	Lowers operations for VLE and EFPU2: legal types, addresses, comparisons, calls, atomics, small data and floating point.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCISelLowering.h	required	SRS071	Lowers operations for VLE and EFPU2: legal types, addresses, comparisons, calls, atomics, small data and floating point.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCMCInstLower.cpp	required	SRS071	Lowers small-data operands to their relocation modifiers.	
 llvm/lib/Target/PowerPC/PPCOperands.td	required	SRS033	Defines the immediate, displacement and branch-target operand kinds of the VLE formats.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -263,6 +263,7 @@ llvm/test/CodeGen/PowerPC/e200-mem-block.ll	required	SRS066	Checks inline and li
 llvm/test/CodeGen/PowerPC/e200-intrinsics.ll	required	SRS068	Checks that the generic bit, overflow, saturating, trap, return address, frame address and stack intrinsics lower without runtime calls.	
 llvm/test/CodeGen/PowerPC/e200-vaarg.ll	required	SRS069	Checks the SVR4 register save area and va_list initialisation of a variable-argument function on e200.	
 llvm/test/CodeGen/PowerPC/e200-fp-to-int.ll	required	SRS082	Checks that floating-point to integer conversions use round-toward-zero instructions or the runtime conversion functions.	
+llvm/test/CodeGen/PowerPC/e200-no-spefscr-write.ll	required	SRS085	Checks that floating-point code, including strict operations, never writes SPEFSCR on four e200 cores.	
 llvm/test/MC/Disassembler/PowerPC/booke-e200.txt	required	SRS049,SRS024	Regression test for: Instruction decoding; System instructions.	SRS212: runs only under e200z4, e200z7, none of which a requirement names
 llvm/test/MC/Disassembler/PowerPC/e200-decorated.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4
 llvm/test/MC/Disassembler/PowerPC/e200-mpu.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4

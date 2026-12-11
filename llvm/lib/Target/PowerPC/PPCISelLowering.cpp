@@ -138,8 +138,11 @@ static bool isSPEVectorType(EVT VT) {
 // Also selects which bit manipulation, overflow and saturating intrinsics are
 // legal or expanded inline, and makes trap, stack save and restore and
 // variable-sized allocation legal or custom-lowered.
+// On SPE cores no rounding-mode operation is custom-lowered, so generated
+// code never writes SPEFSCR.
 // Implements: SRS058
 // Implements: SRS068
+// Implements: SRS085
 PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
                                      const PPCSubtarget &STI)
     : TargetLowering(TM, STI), Subtarget(STI) {
