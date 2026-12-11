@@ -61,6 +61,19 @@ enum Fixups {
   /// instrs like 'lxv'. Produces the same relocation as fixup_ppc_half16ds.
   fixup_ppc_half16dq,
 
+  // Purpose: Place VLE branch and split immediate fields.
+  // Rationale: VLEPIM Table 2-2 stores these fields in bit positions the classic fixups do not use.
+  // Assumptions: The fixup offset is the first byte of the instruction. The value is a byte displacement for branches and a 16-bit or 21-bit immediate otherwise.
+  // Constraints: Branch fixups require a halfword-aligned displacement. Big-endian bit numbers match VLEPIM.
+  // Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, Table 2-2 and Table 2-4
+  // Reference: Req: IRS022, plans/20261210_213234_e200-all-llvm-tools.md
+  fixup_ppc_vle_br24,
+  fixup_ppc_vle_br15,
+  fixup_ppc_vle_br8,
+  fixup_ppc_vle_split16a,
+  fixup_ppc_vle_split16d,
+  fixup_ppc_vle_low21,
+
   // Marker
   LastTargetFixupKind,
   NumTargetFixupKinds = LastTargetFixupKind - FirstTargetFixupKind

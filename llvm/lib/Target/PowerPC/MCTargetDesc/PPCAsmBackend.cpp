@@ -28,6 +28,23 @@
 #include <cstdint>
 using namespace llvm;
 
+// Purpose: Select the 16-bit VLE immediate before it is split into a VLE field.
+// Rationale: VLEPIM defines #lo, #hi, and #ha before the bits are placed in split16a or split16d.
+// Assumptions: An unresolved RELA fixup passes a zero value, so this returns zero.
+// Constraints: Only the high, high-adjusted, and low selections are applied here. Small-data bases are applied by the linker.
+// Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, Table 2-3 and Table 2-4
+// Reference: Req: IRS022, plans/20261210_213234_e200-all-llvm-tools.md
+static uint64_t vleField16(const MCValue &Target, uint64_t Value) {
+  switch (Target.getSpecifier()) {
+  case PPC::S_HI:
+    return (Value >> 16) & 0xFFFF;
+  case PPC::S_HA:
+    return ((Value >> 16) + ((Value & 0x8000) ? 1 : 0)) & 0xFFFF;
+  default:
+    return Value & 0xFFFF;
+  }
+}
+
 static uint64_t adjustFixupValue(MCContext &Ctx, const MCFixup &Fixup,
                                  unsigned Kind, uint64_t Value,
                                  const MCValue &Target, StringRef SecName,
@@ -90,6 +107,52 @@ static uint64_t adjustFixupValue(MCContext &Ctx, const MCFixup &Fixup,
   case PPC::fixup_ppc_pcrel34:
   case PPC::fixup_ppc_imm34:
     return Value & 0x3ffffffff;
+  case PPC::fixup_ppc_vle_br24:
+    if ((Value & 1) != 0) {
+      Ctx.reportError(Fixup.getLoc(),
+                      "branch target not a multiple of two (" + Twine(int64_t(Value)) +
+                          ")" + describeBranch());
+    }
+    if (!isIntN(25, int64_t(Value))) {
+      Ctx.reportError(Fixup.getLoc(),
+                      "branch target out of range (" + Twine(int64_t(Value)) + ")" +
+                          describeBranch());
+    }
+    return ((Value >> 1) & 0xFFFFFF) << 1;
+  case PPC::fixup_ppc_vle_br15:
+    if ((Value & 1) != 0) {
+      Ctx.reportError(Fixup.getLoc(),
+                      "branch target not a multiple of two (" + Twine(int64_t(Value)) +
+                          ")" + describeBranch());
+    }
+    if (!isIntN(16, int64_t(Value))) {
+      Ctx.reportError(Fixup.getLoc(),
+                      "branch target out of range (" + Twine(int64_t(Value)) + ")" +
+                          describeBranch());
+    }
+    return ((Value >> 1) & 0x7FFF) << 1;
+  case PPC::fixup_ppc_vle_br8:
+    if ((Value & 1) != 0) {
+      Ctx.reportError(Fixup.getLoc(),
+                      "branch target not a multiple of two (" + Twine(int64_t(Value)) +
+                          ")" + describeBranch());
+    }
+    if (!isIntN(9, int64_t(Value))) {
+      Ctx.reportError(Fixup.getLoc(),
+                      "branch target out of range (" + Twine(int64_t(Value)) + ")" +
+                          describeBranch());
+    }
+    return (Value >> 1) & 0xFF;
+  case PPC::fixup_ppc_vle_split16a: {
+    uint64_t Imm = vleField16(Target, Value);
+    return ((Imm >> 11) << 16) | (Imm & 0x7FF);
+  }
+  case PPC::fixup_ppc_vle_split16d: {
+    uint64_t Imm = vleField16(Target, Value);
+    return ((Imm >> 11) << 21) | (Imm & 0x7FF);
+  }
+  case PPC::fixup_ppc_vle_low21:
+    return Value & 0x1FFFFF;
   }
 }
 
@@ -103,6 +166,7 @@ static unsigned getFixupKindNumBytes(unsigned Kind) {
   case PPC::fixup_ppc_half16:
   case PPC::fixup_ppc_half16ds:
   case PPC::fixup_ppc_half16dq:
+  case PPC::fixup_ppc_vle_br8:
     return 2;
   case FK_Data_4:
   case PPC::fixup_ppc_brcond14:
@@ -110,6 +174,11 @@ static unsigned getFixupKindNumBytes(unsigned Kind) {
   case PPC::fixup_ppc_br24:
   case PPC::fixup_ppc_br24abs:
   case PPC::fixup_ppc_br24_notoc:
+  case PPC::fixup_ppc_vle_br24:
+  case PPC::fixup_ppc_vle_br15:
+  case PPC::fixup_ppc_vle_split16a:
+  case PPC::fixup_ppc_vle_split16d:
+  case PPC::fixup_ppc_vle_low21:
     return 4;
   case PPC::fixup_ppc_pcrel32:
   case PPC::fixup_ppc_imm32:
@@ -200,7 +269,14 @@ MCFixupKindInfo PPCAsmBackend::getFixupKindInfo(MCFixupKind Kind) const {
       {"fixup_ppc_imm32", 0, 32, 0},
       {"fixup_ppc_pcrel34", 0, 34, 0},
       {"fixup_ppc_imm34", 0, 34, 0},
-      {"fixup_ppc_nofixup", 0, 0, 0}};
+      {"fixup_ppc_nofixup", 0, 0, 0},
+      {"fixup_ppc_half16dq", 0, 16, 0},
+      {"fixup_ppc_vle_br24", 7, 24, 0},
+      {"fixup_ppc_vle_br15", 16, 15, 0},
+      {"fixup_ppc_vle_br8", 8, 8, 0},
+      {"fixup_ppc_vle_split16a", 0, 32, 0},
+      {"fixup_ppc_vle_split16d", 0, 32, 0},
+      {"fixup_ppc_vle_low21", 11, 21, 0}};
   const static MCFixupKindInfo InfosLE[PPC::NumTargetFixupKinds] = {
       // name                    offset  bits  flags
       {"fixup_ppc_br24", 2, 24, 0},
@@ -214,7 +290,14 @@ MCFixupKindInfo PPCAsmBackend::getFixupKindInfo(MCFixupKind Kind) const {
       {"fixup_ppc_imm32", 0, 32, 0},
       {"fixup_ppc_pcrel34", 0, 34, 0},
       {"fixup_ppc_imm34", 0, 34, 0},
-      {"fixup_ppc_nofixup", 0, 0, 0}};
+      {"fixup_ppc_nofixup", 0, 0, 0},
+      {"fixup_ppc_half16dq", 0, 16, 0},
+      {"fixup_ppc_vle_br24", 7, 24, 0},
+      {"fixup_ppc_vle_br15", 16, 15, 0},
+      {"fixup_ppc_vle_br8", 8, 8, 0},
+      {"fixup_ppc_vle_split16a", 0, 32, 0},
+      {"fixup_ppc_vle_split16d", 0, 32, 0},
+      {"fixup_ppc_vle_low21", 11, 21, 0}};
   // clang-format on
 
   // Fixup kinds from .reloc directive are like R_PPC_NONE/R_PPC64_NONE. They
