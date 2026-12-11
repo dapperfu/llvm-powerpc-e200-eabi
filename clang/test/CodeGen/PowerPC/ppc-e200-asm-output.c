@@ -15,5 +15,4 @@
 // RUN: %clang -c --target=powerpc-unknown-eabi -mcpu=e200z4251n3 %ts.s \
 // RUN:   -o %ts.o 2>&1 | count 0
 
-// Records the e200 behavior covered by ppc-e200-asm-output.
-// [Req: IRS019]
+/* Verifies: IRS019 */

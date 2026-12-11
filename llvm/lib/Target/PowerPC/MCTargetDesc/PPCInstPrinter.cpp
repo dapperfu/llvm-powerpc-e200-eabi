@@ -43,7 +43,8 @@ void PPCInstPrinter::printRegName(raw_ostream &OS, MCRegister Reg) {
 // Records the e200 behavior covered by PPCInstPrinter.
 // [Req: SRS054]
 // [Req: IRS013]
-
+// Prints each instruction in the syntax the assembler accepts.
+// Implements: IRS019
 void PPCInstPrinter::printInst(const MCInst *MI, uint64_t Address,
                                StringRef Annot, const MCSubtargetInfo &STI,
                                raw_ostream &O) {

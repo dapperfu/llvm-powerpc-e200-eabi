@@ -113,7 +113,7 @@ llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFObjectWriter.cpp	required	SRS045,IRS0
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.cpp	required	SRS043,IRS024,SRS042	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.h	required	SRS043	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCFixupKinds.h	required	SRS045	Declares the fixup kinds of the VLE instruction fields.	
-llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.cpp	required	SRS054,IRS013,SRS055	Prints VLE instructions, their simplified mnemonics and branch targets.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.cpp	required	SRS054,IRS013,SRS055,IRS019	Prints VLE instructions, their simplified mnemonics and branch targets.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.h	required	SRS055,SRS054	Prints VLE instructions, their simplified mnemonics and branch targets.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.cpp	required	SRS037,IRS015,IRS018	Defines the operand modifiers accepted on VLE instruction fields and the comment syntax of the assembler.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.h	required	SRS037	Defines the operand modifiers accepted on VLE instruction fields.	
