@@ -1729,18 +1729,24 @@ bool PPCAsmParser::parseInstruction(ParseInstructionInfo &Info, StringRef Name,
     return Error(NameLoc, "instruction is not implemented on e200z760");
 
   // The first operand is the token for the instruction name.
-  // If the next character is a '+' or '-', we need to add it to the
-  // instruction name, to match what TableGen is doing.
+  // A branch hint is written as a '+' or '-' suffix on a mnemonic that
+  // starts with 'b', matching the TableGen names such as bdz+ and beq-.
+  // VLE mnemonics do not use that suffix. A following sign is the
+  // displacement, as in e_b -8 and e_ldmvgprw -4(1).
+  // Reference: e200_references/instructions/New VLE Instructions for Improving Interrupt Handler Efficiency [EB696].pdf, section 5
+  // Reference: Req: SRS031, plans/20261210_213234_e200-all-llvm-tools.md
   std::string NewOpcode;
-  if (parseOptionalToken(AsmToken::Plus)) {
-    NewOpcode = std::string(Name);
-    NewOpcode += '+';
-    Name = NewOpcode;
-  }
-  if (parseOptionalToken(AsmToken::Minus)) {
-    NewOpcode = std::string(Name);
-    NewOpcode += '-';
-    Name = NewOpcode;
+  if (Name.starts_with("b")) {
+    if (parseOptionalToken(AsmToken::Plus)) {
+      NewOpcode = std::string(Name);
+      NewOpcode += '+';
+      Name = NewOpcode;
+    }
+    if (parseOptionalToken(AsmToken::Minus)) {
+      NewOpcode = std::string(Name);
+      NewOpcode += '-';
+      Name = NewOpcode;
+    }
   }
   // If the instruction ends in a '.', we need to create a separate
   // token for it, to match what TableGen is doing.
