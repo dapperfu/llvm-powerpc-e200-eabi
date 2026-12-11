@@ -1,0 +1,38 @@
+REQUIRES: powerpc-registered-target
+Verifies: SRS225
+Verifies: STD103
+
+The Make description compiles and links core 0 and core 1 as e200z4204n3 and
+core 2 as e200z210n3: the single-precision addition is efsadd on the two
+e200z4204n3 cores and a call to __addsf3 on the e200z210n3 core, which has
+no SPE. An application object has a VLE branch relocation, and no executable
+has a .e200.cpu section.
+
+RUN: rm -rf %t && mkdir -p %t
+RUN: make -s -C %S/../../../llvm/utils/mpc5748g/multicore OUT=%t \
+RUN:   CLANG=%clang LLD=ld.lld OBJCOPY=llvm-objcopy core0 core1 core2
+
+RUN: llvm-objdump -d --mcpu=e200z4204n3 %t/core0/add.o | FileCheck %s --check-prefix=SPE
+RUN: llvm-objdump -d --mcpu=e200z4204n3 %t/core1/add.o | FileCheck %s --check-prefix=SPE
+RUN: llvm-objdump -dr --mcpu=e200z210n3 %t/core2/add.o | FileCheck %s --check-prefix=SOFT
+RUN: llvm-objdump -d --mcpu=e200z4204n3 %t/core0/core0.elf | FileCheck %s --check-prefix=SPE
+RUN: llvm-objdump -d --mcpu=e200z4204n3 %t/core1/core1.elf | FileCheck %s --check-prefix=SPE
+RUN: llvm-objdump -d --mcpu=e200z210n3 %t/core2/core2.elf | FileCheck %s --check-prefix=SOFTELF
+RUN: llvm-readobj -r %t/core0/app.o | FileCheck %s --check-prefix=REL
+RUN: llvm-readelf -S %t/core0/core0.elf %t/core1/core1.elf %t/core2/core2.elf \
+RUN:   | FileCheck %s --check-prefix=NOCPU
+
+SPE: efsadd 3, 3, 4
+
+SOFT-NOT:  efsadd
+SOFT:      e_bl
+SOFT-NEXT: R_PPC_VLE_REL24 __addsf3
+SOFT-NOT:  efsadd
+
+SOFTELF-NOT: efsadd
+SOFTELF:     <__addsf3>:
+SOFTELF-NOT: efsadd
+
+REL: R_PPC_VLE_REL24
+
+NOCPU-NOT: .e200.cpu
