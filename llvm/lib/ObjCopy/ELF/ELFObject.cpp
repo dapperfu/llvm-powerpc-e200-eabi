@@ -2738,6 +2738,8 @@ Error BinaryWriter::write() {
   return Error::success();
 }
 
+// Lays out the raw binary by the load addresses of the sections.
+// Implements: SRS145
 Error BinaryWriter::finalize() {
   // Compute the section LMA based on its sh_offset and the containing segment's
   // p_offset and p_paddr. Also compute the minimum LMA of all non-empty
@@ -2861,6 +2863,8 @@ IHexWriter::getTotalSize(WritableMemoryBuffer &EmptyBuffer) const {
          IHexRecord::getLineLength(0);
 }
 
+// Writes Intel HEX records at the load addresses of the sections.
+// Implements: SRS145
 Error IHexWriter::write() {
   IHexSectionWriter Writer(*Buf);
   // Write sections.
@@ -3055,6 +3059,8 @@ SRECWriter::getTotalSize(WritableMemoryBuffer &EmptyBuffer) const {
   return Header.getSize() + SizeCalc.getBufferOffset() + Terminator.getSize();
 }
 
+// Writes S-records at the load addresses of the sections.
+// Implements: SRS145
 Error SRECWriter::write() {
   uint32_t HeaderSize =
       writeHeader(reinterpret_cast<uint8_t *>(Buf->getBufferStart()));

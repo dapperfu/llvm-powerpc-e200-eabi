@@ -135,6 +135,7 @@ lld/test/ELF/e200-map-request.s	required	SRS126	Checks that the map is written o
 lld/test/ELF/e200-branch-range.s	required	SRS127	Checks that VLE branches link at the limit of their range and are reported as errors one step beyond it.	
 lld/test/ELF/e200-init-array.s	required	SRS131	Checks the priority order of the constructor and destructor arrays and their bounding symbols.	
 lld/test/ELF/e200-debug-sections.s	required	SRS132	Checks that debug sections are relocated and that --strip-debug removes them without changing loaded content.	
+lld/test/ELF/e200-objcopy-load-addresses.s	required	SRS145	Checks the raw binary, S-record and Intel HEX forms of an image whose .data has separate load and run addresses.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -226,6 +227,7 @@ llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp	required	IRS038,SRS096	Chooses the se
 llvm/lib/TargetParser/TargetDataLayout.cpp	required	SRS009	Computes the PowerPC data layout given to the optimiser.	
 llvm/lib/CodeGen/AsmPrinter/EHStreamer.cpp	required	SRS113	Writes the exception tables.	
 llvm/lib/CodeGen/AsmPrinter/DwarfCFIException.cpp	required	SRS113	Writes the .eh_frame unwind entries.	
+llvm/lib/ObjCopy/ELF/ELFObject.cpp	required	SRS145	Writes raw binary, Intel HEX and S-record images from an ELF file.	
 llvm/test/CodeGen/PowerPC/2008-03-05-RegScavengerAssert.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/e200-cpus.ll	required	SRS004	Regression test for: Processor model.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
 llvm/test/CodeGen/PowerPC/e200-efp-compare.ll	required	SRS080	Regression test for: Comparisons with NaN operands.	
