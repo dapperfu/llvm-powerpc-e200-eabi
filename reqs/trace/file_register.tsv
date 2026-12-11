@@ -168,7 +168,7 @@ llvm/lib/MC/MCELFStreamer.cpp	required	SRS047	Records the type, size, binding an
 llvm/lib/MC/MCContext.cpp	required	SRS156	Remaps the paths the assembler writes so that output does not depend on the build directory.	
 llvm/lib/ObjectYAML/ELFYAML.cpp	required	SRS143	Names the VLE section and segment flags in the YAML form of target files used by the inspection utilities.	
 llvm/lib/TargetParser/PPCTargetParser.cpp	required	IRS002,IRS052,SRS207,IRS047,IRS057,SRS180,SRS213,SRS238	Maps the MPC5744P device name to its core so that -mcpu=mpc5744p selects the e200z4251n3.	
-llvm/lib/Target/PowerPC/AsmParser/PPCAsmParser.cpp	required	SRS034,SRS035,SRS031,SRS033,SRS220,SRS221	Parses VLE instructions and rejects out-of-range operands, unencodable registers and non-VLE mnemonics.	
+llvm/lib/Target/PowerPC/AsmParser/PPCAsmParser.cpp	required	SRS034,SRS035,SRS031,SRS033,SRS220,SRS221,IRS014	Parses VLE instructions and rejects out-of-range operands, unencodable registers and non-VLE mnemonics.	
 llvm/lib/Target/PowerPC/CMakeLists.txt	required	SRS151	Adds the VLE code generation passes to the standard PowerPC target build.	
 llvm/lib/Target/PowerPC/Disassembler/PPCDisassembler.cpp	required	SRS049,SRS050,SRS051,SRS052,SRS239	Decodes 16-bit and 32-bit VLE instructions and selects their length from the primary opcode.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCAsmBackend.cpp	required	SRS038,SRS040,SRS036	Applies VLE fixups, pads VLE code with VLE no-operations and relaxes VLE branches.	
@@ -431,6 +431,7 @@ llvm/test/CodeGen/PowerPC/e200z425Bn3-model.test	required	SRS237	Checks the e200
 llvm/test/MC/PowerPC/e200-elf-flags.s	required	SRS044,IRS020	Checks the ELF class, byte order, machine and EF_PPC_EMB flag of assembler objects.	
 llvm/test/DebugInfo/PowerPC/e200-dwarf-regnums.ll	required	SRS018,IRS037	Checks the DWARF register numbers of debug and EH frames for the embedded ABI.	
 llvm/test/tools/llvm-objcopy/ELF/e200-srec-forceS3.test	required	IRS041	Checks S3 data records and the S7 terminator of --srec-forceS3 for an image below 16 MiB.	
+llvm/test/MC/PowerPC/e200-register-names.s	required	IRS014	Checks the r, %r, number, cr and SPR-number register spellings of the assembler.	
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051,IRS007	Disassembles sections that carry the VLE flag as VLE, and reads --mcpu and --mattr.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
 llvm/tools/llc/llc.cpp	required	IRS007	Selects the code generator target, processor and features from -mtriple, -mcpu and -mattr.	

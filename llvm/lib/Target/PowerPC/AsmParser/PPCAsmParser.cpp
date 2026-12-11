@@ -111,6 +111,7 @@ class PPCAsmParser : public MCTargetAsmParser {
   bool isPPC64() const { return IsPPC64; }
 
   MCRegister matchRegisterName(int64_t &IntVal);
+  bool isBareRegisterOperand();
 
   bool parseRegister(MCRegister &Reg, SMLoc &StartLoc, SMLoc &EndLoc) override;
   ParseStatus tryParseRegister(MCRegister &Reg, SMLoc &StartLoc,
@@ -1686,6 +1687,28 @@ MCRegister PPCAsmParser::matchRegisterName(int64_t &IntVal) {
   return RegNo;
 }
 
+// A bare general-purpose register name r0 to r31 or condition register field
+// cr0 to cr7 that makes up the whole operand (it is followed by a comma, a
+// closing parenthesis or the end of the statement) names that register. Any
+// other use of such an identifier, as in r3+4 or r3@l, is a symbol.
+// Implements: IRS014
+bool PPCAsmParser::isBareRegisterOperand() {
+  const AsmToken &Tok = getParser().getTok();
+  if (!Tok.is(AsmToken::Identifier))
+    return false;
+  std::string Lower = Tok.getString().lower();
+  StringRef Name(Lower);
+  unsigned N;
+  bool IsGPR = Name.consume_front("r") && !Name.getAsInteger(10, N) && N < 32;
+  Name = Lower;
+  bool IsCR = Name.consume_front("cr") && !Name.getAsInteger(10, N) && N < 8;
+  if (!IsGPR && !IsCR)
+    return false;
+  AsmToken Next = getLexer().peekTok();
+  return Next.is(AsmToken::Comma) || Next.is(AsmToken::RParen) ||
+         Next.is(AsmToken::EndOfStatement);
+}
+
 bool PPCAsmParser::parseRegister(MCRegister &Reg, SMLoc &StartLoc,
                                  SMLoc &EndLoc) {
   if (!tryParseRegister(Reg, StartLoc, EndLoc).isSuccess())
@@ -1806,6 +1829,15 @@ bool PPCAsmParser::parseOperand(OperandVector &Operands) {
     return false;
   }
   case AsmToken::Identifier:
+    if (isBareRegisterOperand()) {
+      int64_t IntVal;
+      if (!matchRegisterName(IntVal))
+        return Error(S, "invalid register name");
+      Operands.push_back(
+          PPCOperand::CreateImm(IntVal, S, E, isPPC64(), getContext()));
+      return false;
+    }
+    [[fallthrough]];
   case AsmToken::LParen:
   case AsmToken::Plus:
   case AsmToken::Minus:
@@ -1896,6 +1928,11 @@ bool PPCAsmParser::parseOperand(OperandVector &Operands) {
         return Error(S, "invalid register number");
       break;
     case AsmToken::Identifier:
+      if (isBareRegisterOperand()) {
+        if (!matchRegisterName(IntVal))
+          return Error(S, "invalid register name");
+        break;
+      }
       if (getParser().parseParenExpression(EVal, E))
         return Error(S, "identifier does not expand to register number");
       if (!EVal->evaluateAsAbsolute(IntVal) || IntVal < 0 || IntVal > 31)
