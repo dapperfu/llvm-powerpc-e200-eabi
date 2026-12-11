@@ -111,7 +111,7 @@ e200_references	build-dependency	SSS037	Differs from the pinned baseline because
 .gitmodules	build-dependency	SRS229	Declares the third-party/e200_ewl2 submodule, the EWL sources that the runtime build compiles.	
 human.md	document	SSS040	Empty file reserved for human commentary.	No requirement asks for this file. It is empty and is not a requirement carrier.
 lldb/tools/driver/CMakeLists.txt	tooling	SSS040	Drops -static from the lldb driver link when LLVM_BUILD_STATIC is set, so the driver can link the shared liblldb.	No requirement asks for this host-build workaround.
-lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129,SRS118,SRS127	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
+lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129,SRS118,SRS127,SRS130	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
 lld/ELF/Config.h	required	SRS129,SRS119	Linker state for the small data areas and the merged APU information.	
 lld/ELF/Driver.cpp	required	SRS129,IRS008,SRS115,SRS132	Creates the merged APU information section.	
 lld/ELF/OutputSections.cpp	required	SRS120,SRS124,SRS131	Fills gaps in VLE code with a defined instruction and propagates the VLE flag.	
@@ -155,6 +155,7 @@ lld/test/ELF/e200-tool-version.test	required	IRS012	Checks that the linker and t
 lld/test/ELF/e200-malformed-input.test	required	SRS162	Checks that the linker and binary utilities reject truncated and corrupted objects, archives and scripts without crashing or writing output.	
 lld/test/ELF/e200-lto.test	required	SRS076	Checks link-time optimisation of a two-module e200z4251n3 program: cross-module inlining, removal of unused code and VLE-only output.	
 lld/test/ELF/e200-boot-header.s	required	IRS040	Checks that a linker script and section attributes place the MPC5744P boot header and entry address at boot location 0.	
+lld/test/ELF/e200-elf-flags.s	required	SRS130	Checks the ELF class, byte order, machine, entry and EF_PPC_EMB flag of linked executables.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names

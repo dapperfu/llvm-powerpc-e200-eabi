@@ -50,6 +50,7 @@ public:
   bool needsThunk(RelExpr expr, RelType relocType, const InputFile *file,
                   uint64_t branchAddr, const Symbol &s,
                   int64_t a) const override;
+  uint32_t calcEFlags() const override;
   uint32_t getThunkSectionSpacing() const override;
   bool inBranchRange(RelType type, uint64_t src, uint64_t dst) const override;
   void relocate(uint8_t *loc, const Relocation &rel,
@@ -288,6 +289,23 @@ bool PPC::needsThunk(RelExpr expr, RelType type, const InputFile *file,
   if (s.isUndefWeak())
     return false;
   return !PPC::inBranchRange(type, branchAddr, s.getVA(ctx, a));
+}
+
+// The output carries EF_PPC_EMB, the embedded ABI flag of PPCEABI and the
+// Power Architecture 32-bit ABI Supplement 1.0 Embedded (Table 4-1), when an
+// input object carries it. Other e_flags bits are not defined for 32-bit
+// PowerPC and are dropped.
+// Implements: SRS130
+uint32_t PPC::calcEFlags() const {
+  uint32_t flags = 0;
+  for (InputFile *f : ctx.objectFiles) {
+    uint32_t e =
+        f->ekind == ELF32BEKind
+            ? cast<ObjFile<ELF32BE>>(f)->getObj().getHeader().e_flags
+            : cast<ObjFile<ELF32LE>>(f)->getObj().getHeader().e_flags;
+    flags |= e & EF_PPC_EMB;
+  }
+  return flags;
 }
 
 uint32_t PPC::getThunkSectionSpacing() const { return 0x2000000; }
