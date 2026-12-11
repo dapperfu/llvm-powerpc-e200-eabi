@@ -210,18 +210,16 @@ Software floating point uses that command with `-msoft-float` added.
 
 `__copy_mem` can call `__copy_longs_aligned` or `__copy_longs_unaligned`. `__move_mem` can call any of the four long-copy functions. Those callee frames are the ones already listed.
 
-## Compiler crash
+## Remainder and complex multiply and divide
 
-`clang` crashes during code generation on these four sources for both variants. The crash occurs at `-O0`, `-O1`, `-Os`, `-O2`, and `-O3`. No object file and no `.su` file are produced. This record gives no byte count for them.
+These four functions are the ones that previously produced no `.su` file. The byte count is each function's own frame. Hardware-float and software-float match. `__moddi3` calls `__udivmoddi4`, whose frame is already listed. The command is the compiler-rt command above, on that source.
 
-| Function | Source | Hardware-float | Software-float |
-| --- | --- | --- | --- |
-| `__moddi3` | `moddi3.c` | no `.su` file | no `.su` file |
-| `__divmoddi4` | `divmoddi4.c` | no `.su` file | no `.su` file |
-| `__muldc3` | `muldc3.c` | no `.su` file | no `.su` file |
-| `__divdc3` | `divdc3.c` | no `.su` file | no `.su` file |
-
-The command is the compiler-rt command above, on that source.
+| Function | Source | Hardware-float bytes | Software-float bytes |
+| --- | --- | ---: | ---: |
+| `__moddi3` | `moddi3.c` | 32 | 32 |
+| `__divmoddi4` | `divmoddi4.c` | 32 | 32 |
+| `__muldc3` | `muldc3.c` | 112 | 112 |
+| `__divdc3` | `divdc3.c` | 112 | 112 |
 
 ## Symbols this runtime build does not define
 
