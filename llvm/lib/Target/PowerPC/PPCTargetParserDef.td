@@ -26,6 +26,7 @@ def PPCA2Model : SchedMachineModel;
 def PPCE500Model : SchedMachineModel;
 def PPCE500mcModel : SchedMachineModel;
 def PPCE5500Model : SchedMachineModel;
+def PPCE200Z0Model : SchedMachineModel;
 
 include "PPCProcessors.td"
 

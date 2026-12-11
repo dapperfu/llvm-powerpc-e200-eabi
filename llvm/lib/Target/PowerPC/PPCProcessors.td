@@ -148,8 +148,8 @@ def : ProcessorModel<"ppc64", G5Model,
 def : ProcessorModel<"ppc64le", P8Model, ProcessorFeatures.P8Features>;
 
 // Purpose: Select each e200 core by the spelling its capability requirement names.
-// Rationale: NoSchedModel is used because the named pipeline models are not in this tree, and SRS256 forbids inventing latencies.
-// Assumptions: Unknown capability cells are left unset. FeatureEFPU2 is set only when SPE is not Prohibited, because that feature implies SPE.
+// Rationale: e200z0 and e200z0h use PPCE200Z0Model. Every other e200 row that names NoSchedModel stays there, because SRS256 forbids inventing latencies.
+// Assumptions: Unknown capability cells are left unset. FeatureEFPU2 is set only when SPE is not Prohibited, because that feature implies SPE. FeatureMFTB stays off on e200z0 because TBU and TBL are unimplemented.
 // Constraints: These definitions do not change the feature lists of the baseline processors above.
 // Reference: [Req: SRS001], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS006], plans/2026-12-10_open-code-requirements.md
@@ -175,17 +175,24 @@ def : ProcessorModel<"ppc64le", P8Model, ProcessorFeatures.P8Features>;
 // Reference: [Req: SRS282], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS272], plans/2026-12-10_an4802-scalar-fp.md
 // Reference: e200_references/instructions/AN4802.pdf, Table 3
+// Reference: [Req: SRS239], plans/2026-12-10_lsp-spe2.md
+// Reference: e200_references/instructions/LSPAPURM.pdf, Table 15
 // Reference: [Req: SRS218], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS235], plans/2026-12-10_open-code-requirements.md
-def : ProcessorModel<"e200z0", NoSchedModel, [FeatureVLE]>;
-def : ProcessorModel<"e200z0h", NoSchedModel, [FeatureVLE]>;
+// Reference: e200_references/cores/E200Z0.pdf, Table 4-2
+// Reference: Req: SRS263, plans/2026-12-10_e200z0-core.md
+// Reference: Req: SRS264, plans/2026-12-10_e200z0-core.md
+def : ProcessorModel<"e200z0", PPCE200Z0Model,
+                     [Directive32, FeatureVLE, FeatureISEL, FeatureMSYNC]>;
+def : ProcessorModel<"e200z0h", PPCE200Z0Model,
+                     [Directive32, FeatureVLE, FeatureISEL, FeatureMSYNC]>;
 def : ProcessorModel<"e200z1", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureISEL]>;
 def : ProcessorModel<"e200z3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
 def : ProcessorModel<"e200z446n3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
 def : ProcessorModel<"e200z448n3", NoSchedModel, [FeatureVLE, FeatureSPE]>;
-def : ProcessorModel<"e200z4251n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
-def : ProcessorModel<"e200z425n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
-def : ProcessorModel<"e200z4256n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z4251n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
+def : ProcessorModel<"e200z425n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
+def : ProcessorModel<"e200z4256n3", NoSchedModel, [FeatureVLE, FeatureEFPU2, FeatureLSP]>;
 def : ProcessorModel<"e200z4204n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
 def : ProcessorModel<"e200z4201n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
 def : ProcessorModel<"e200z210n3", NoSchedModel, [FeatureVLE]>;
@@ -196,4 +203,4 @@ def : ProcessorModel<"e200z7260n3", NoSchedModel, [FeatureVLE]>;
 def : ProcessorModel<"e200z4d", NoSchedModel, [FeatureVLE, FeatureSPE]>;
 def : ProcessorModel<"e200z6vle", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureHardFloat]>;
 def : ProcessorModel<"e200z710n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
-def : ProcessorModel<"e200z425Bn3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
+def : ProcessorModel<"e200z425Bn3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
