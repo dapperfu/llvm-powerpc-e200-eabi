@@ -82,7 +82,8 @@ check_archives() {
 # --no-default-config leaves all three out. A strict C89 compile of hello.c
 # succeeds.
 # Records the e200 behavior covered by check e200 ewl.
-# [Req: SRS230]
+# Verifies: SRS230
+# Verifies: STD109
 
 # Defines check compile for the e200 target.
 check_compile() {

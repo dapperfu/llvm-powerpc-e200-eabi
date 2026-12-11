@@ -548,7 +548,7 @@ plans/single-reference/verification-gap-register.tsv	document	SSS040	Planning or
 plans/spc570_plan.md	document	SSS040	Planning or traceability record for the e200 branch.	
 plans/tools/apply_lsp_wiring.py	tooling	SRS237,SRS238,SRS239,SRS240	Idempotent script that wires FeatureLSP, the e200z425Bn3 model, and the LSP disassembler.	
 plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138,SRS229,SRS231	Builds the runtime library variants for the processor with the toolchain itself, and the EWL C library with its -lc linker script for the VLE variants with hardware floating point. Also: x	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
-plans/tools/check_e200_ewl.sh	required	SRS229,STD108,SRS230,SRS231,SRS178	Checks the EWL archives, the compile and link commands of the driver, and a copy of an installed tree at another path; make deb runs it on the staged tree.	
+plans/tools/check_e200_ewl.sh	required	SRS229,STD108,SRS230,STD109,SRS231,SRS178	Checks the EWL archives, the compile and link commands of the driver, and a copy of an installed tree at another path; make deb runs it on the staged tree.	
 plans/tools/double_reference_check.py	tooling	SSS040	Tool used to check or annotate the e200 traceability records.	
 plans/tools/e200_ewl.cfg	required	SRS230	Default configuration file of clang for its target: the EWL headers before clang's own, __PPC_EABI__ and the C99 configuration prefix.	
 plans/tools/e200_image_check.py	tooling	IRS043,IRS040	Checks that every instruction of an image is implemented by the core and that the boot header is in place.	SSS038: has modes that compare against images built by NXP GCC
