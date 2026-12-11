@@ -178,7 +178,7 @@ llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.h	required	SRS043	Marks VLE 
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCFixupKinds.h	required	SRS045	Declares the fixup kinds of the VLE instruction fields.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.cpp	required	SRS054,IRS013,SRS055,IRS019	Prints VLE instructions, their simplified mnemonics and branch targets.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.h	required	SRS055,SRS054	Prints VLE instructions, their simplified mnemonics and branch targets.	
-llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.cpp	required	SRS037,IRS015,IRS018	Defines the operand modifiers accepted on VLE instruction fields and the comment syntax of the assembler.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.cpp	required	SRS037,IRS015,IRS018,SRS149,SRS095	Defines the operand modifiers accepted on VLE instruction fields and the comment syntax of the assembler.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.h	required	SRS037	Defines the operand modifiers accepted on VLE instruction fields.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.cpp	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.h	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
@@ -403,7 +403,7 @@ llvm/test/MC/PowerPC/vle/vle-32-i16-li20.s	required	SRS020,SRS032	Regression tes
 llvm/test/MC/PowerPC/vle/vle-branches-invalid.s	required	SRS040	Regression test for: Unreachable branch targets.	
 llvm/test/MC/PowerPC/vle/vle-branches.s	required	SRS039	Regression test for: Branch size selection.	
 llvm/test/MC/PowerPC/vle/vle-const-field-invalid.s	required	SRS033	Regression test for: Operand range checking.	SRS212: runs only under e200z4, e500, none of which a requirement names
-llvm/test/MC/PowerPC/vle/vle-debug-line-16bit.s	required	SRS149	Line and CFA rows of 16-bit VLE code land on 2-byte instruction boundaries; a regression test for the .debug_line placement fix.	
+llvm/test/MC/PowerPC/vle/vle-debug-line-16bit.s	required	SRS149,SRS095	Line and CFA rows of 16-bit VLE code land on 2-byte instruction boundaries; a regression test for the .debug_line placement fix.	
 llvm/test/MC/PowerPC/vle/vle-e200z4-z7.s	required	SRS023	Regression test for: Core-specific instructions.	SRS212: runs only under e200z3, e200z4, e200z7, none of which a requirement names
 llvm/test/MC/PowerPC/vle/vle-mode.s	required	SRS001,SRS002,SRS035	Regression test for: VLE is the only mode for the MPC5744P; Mode is per target; Non-VLE mnemonics rejected in VLE code.	
 llvm/test/MC/PowerPC/vle/vle-pic-relocs.s	required	SRS037	Regression test for: Symbolic operands.	

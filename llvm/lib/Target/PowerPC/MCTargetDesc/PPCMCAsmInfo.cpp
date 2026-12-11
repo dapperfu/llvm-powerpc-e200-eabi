@@ -184,6 +184,8 @@ static bool evaluateAsRelocatable(const MCSpecifierExpr &Expr, MCValue &Res,
 // Sets "#" as the comment character; ";" separates statements (the
 // MCAsmInfo default).
 // Implements: IRS018
+// Implements: SRS149
+// Implements: SRS095
 PPCELFMCAsmInfo::PPCELFMCAsmInfo(bool is64Bit, const Triple &T,
                                  const MCTargetOptions &Options)
     : MCAsmInfoELF(T, Options) {

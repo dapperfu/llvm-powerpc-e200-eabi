@@ -19,7 +19,6 @@ SRS072	C1	code	diagnose PIC/TLS for e200
 SRS074	C1,C2	code	diagnose time-base read etc.
 SRS075	C1,C2	too-much	equal behaviour across -O levels needs execution testing
 SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
-SRS095	C1,C2	code	DEFECT: CIE code_alignment_factor is 4, so DW_CFA_advance_loc cannot express 2-byte VLE offsets (CFA change after e_stwu at 0x6 recorded at 0x8). Same fix and SRS171 trade-off as SRS149.
 SRS102	C1	too-much	needs acquirer benchmark programs
 SRS109	C1,C2	code	Baseline gives one access of the right width, in order, for 8-, 16- and 32-bit volatile scalars, but splits a 64-bit volatile (long long, double) into two 32-bit loads, high word last (llc -O2, e200z4251n3 and e200z710n3). Cores without a 64-bit load/store (e200z4251n3) cannot meet the statement as written; needs code for SPE cores (evldd/evstdd) and a decision on a successor requirement.
 SRS111	C1,C2	code	Baseline clang (e200z4251n3) rejects unknown GPR names (r40, r99) in clobbers and register variables, but accepts the clobbers f31 and v3 although the core has no FPRs or vector registers, and the FPR constraint "d" reaches an assertion in SelectionDAGBuilder (getCopyToParts, "Copying to an illegal type!") instead of a diagnostic. Needs PPCTargetInfo register names and constraint validation that follow the selected processor.
@@ -32,7 +31,6 @@ SRS139	C1	document	re-entrancy analysis
 SRS140	C1	document	stack use document
 SRS141	C1,C2	too-much	libunwind build for target not packaged
 SRS142	C1	document	start-up contract document
-SRS149	C1	code	DEFECT: PPCMCAsmInfo sets MinInstAlignment 4, so the line table min_inst_length is 4 and 2-byte VLE offsets are truncated (lines at odd half-words lost, end_sequence short). Fix needs MinInstAlignment 2 for VLE; MCAsmInfo is per triple, not per CPU, so the fix changes bytes for other 32-bit PowerPC cores on the same triple (SRS171). Awaiting user decision.
 SRS152	C1,C2	code	Baseline tools exit nonzero and write no new output on error, and clang and llvm-mc remove an existing output file. llc (IR parse error), ld.lld (undefined symbol), llvm-objcopy, llvm-strip (missing or non-ELF input) and llvm-ar (missing member) leave a previously existing output file unchanged, so a stale output survives the failed run. Needs these tools to remove the named output on error.
 SRS153	C1,C2	code	Baseline clang meets the statement for injected failures (#pragma clang __debug llvm_fatal_error: "fatal error: error in backend", status 1; #pragma clang __debug crash: crash report, status 132), and llc for a real one (llvm.set.rounding on e200z4251n3: "LLVM ERROR: Cannot select: ... set_rounding", status 134); each removes the output, including an older one. ld.lld, llvm-mc and the binary utilities have no means to inject an internal failure, so the acceptance test cannot be run for them. Needs a fault-injection means that is compiled out of production builds, or an agreed alternative. The llvm.set.rounding selection failure is itself a defect to record.
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only
