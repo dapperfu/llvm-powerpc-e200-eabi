@@ -3997,6 +3997,8 @@ SDValue PPCTargetLowering::LowerBR_CC(SDValue Op, SelectionDAG &DAG) const {
                      DAG.getCondCode(CC), LHS, RHS, Dest);
 }
 
+// Reads the next variable argument through the SVR4 va_list.
+// Implements: SRS069
 SDValue PPCTargetLowering::LowerVAARG(SDValue Op, SelectionDAG &DAG) const {
   SDNode *Node = Op.getNode();
   EVT VT = Node->getValueType(0);
@@ -4096,6 +4098,8 @@ SDValue PPCTargetLowering::LowerVAARG(SDValue Op, SelectionDAG &DAG) const {
   return DAG.getLoad(VT, dl, InChain, Result, MachinePointerInfo());
 }
 
+// Copies an SVR4 va_list.
+// Implements: SRS069
 SDValue PPCTargetLowering::LowerVACOPY(SDValue Op, SelectionDAG &DAG) const {
   assert(!Subtarget.isPPC64() && "LowerVACOPY is PPC32 only");
 
@@ -4253,6 +4257,8 @@ SDValue PPCTargetLowering::LowerINIT_TRAMPOLINE(SDValue Op,
   return CallResult.second;
 }
 
+// Writes the SVR4 va_list: register counts, overflow area, register save area.
+// Implements: SRS069
 SDValue PPCTargetLowering::LowerVASTART(SDValue Op, SelectionDAG &DAG) const {
   MachineFunction &MF = DAG.getMachineFunction();
   PPCFunctionInfo *FuncInfo = MF.getInfo<PPCFunctionInfo>();
@@ -4484,6 +4490,9 @@ SDValue PPCTargetLowering::LowerFormalArguments(
                                      InVals);
 }
 
+// For a variable-argument function, saves r3 to r10 (and no FPR on a core
+// without them) in the register save area.
+// Implements: SRS069
 SDValue PPCTargetLowering::LowerFormalArguments_32SVR4(
     SDValue Chain, CallingConv::ID CallConv, bool isVarArg,
     const SmallVectorImpl<ISD::InputArg> &Ins, const SDLoc &dl,

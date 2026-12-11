@@ -40,7 +40,6 @@ SRS061	C1	code	link VLE load/store selection
 SRS062	C1	code	link VLE compare selection
 SRS063	C1	code	link VLE branch selection
 SRS067	C1	code	link atomic lowering
-SRS069	C1,C2	baseline	PPC32 vaarg lowering
 SRS070	C1,C2	baseline	PPC inline asm constraints
 SRS072	C1	code	diagnose PIC/TLS for e200
 SRS074	C1,C2	code	diagnose time-base read etc.
