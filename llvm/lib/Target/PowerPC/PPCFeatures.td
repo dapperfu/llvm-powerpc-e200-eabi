@@ -395,6 +395,15 @@ def IsPPC4xx  : Predicate<"Subtarget->isPPC4xx()">;
 def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
 def HasSPE  : Predicate<"Subtarget->hasSPE()">;
+// Purpose: Select VLE encodings only for a processor that has variable-length encoding.
+// Rationale: Classic and VLE patterns match the same loads, stores, compares, and branches.
+// Assumptions: FeatureVLE is the subtarget bit the driver sets with +vle.
+// Constraints: NoVLE keeps the existing encodings for every other PowerPC processor.
+// Reference: [Req: SRS061], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS062], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS063], plans/2026-12-10_open-code-requirements.md
+def HasVLE : Predicate<"Subtarget->hasVLE()">;
+def NoVLE : Predicate<"!Subtarget->hasVLE()">;
 def HasICBT : Predicate<"Subtarget->hasICBT()">;
 def HasPartwordAtomics : Predicate<"Subtarget->hasPartwordAtomics()">;
 def HasQuadwordAtomics : Predicate<"Subtarget->hasQuadwordAtomics()">;
