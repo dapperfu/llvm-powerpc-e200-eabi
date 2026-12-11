@@ -434,7 +434,7 @@ void PPCRegisterInfo::adjustStackMapLiveOutMask(uint32_t *Mask) const {
 // [Req: SRS017]
 // Keeps r1 (stack pointer), r2 and r13 (small data bases) and, when a frame
 // pointer is needed, r31 out of register allocation.
-// [Req: IRS027]
+// Implements: IRS027
 BitVector PPCRegisterInfo::getReservedRegs(const MachineFunction &MF) const {
   BitVector Reserved(getNumRegs());
   const PPCSubtarget &Subtarget = MF.getSubtarget<PPCSubtarget>();
