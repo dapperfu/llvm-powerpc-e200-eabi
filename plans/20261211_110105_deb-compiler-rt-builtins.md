@@ -23,6 +23,6 @@ One hard-float e200z4251n3 archive matches this failure and SRS134. A soft-float
 
 ## TODOs
 
-- [ ] Pass the e200 builtins target and its flags from `make deb`, and install the compiler-rt licence.
+- [x] Pass the e200 builtins target and its flags from `make deb`, and install the compiler-rt licence.
 - [ ] Reconfigure, build, and pack without `make clean`, then confirm the archive is in the package and on the path clang prints.
 - [ ] Install the package and rebuild Hello_World_FreeRTOS past the builtins check.
