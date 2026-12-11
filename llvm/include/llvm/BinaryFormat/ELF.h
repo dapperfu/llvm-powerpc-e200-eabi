@@ -1193,7 +1193,17 @@ enum : unsigned {
   SHF_ARM_PURECODE = 0x20000000,
 
   // Section contains only program instructions and no program data.
-  SHF_AARCH64_PURECODE = 0x20000000
+  SHF_AARCH64_PURECODE = 0x20000000,
+
+  // Section contains VLE instructions. The same bit is SHF_MIPS_GPREL and
+  // SHF_HEX_GPREL. Printers select this name only for EM_PPC.
+  // Purpose: Name the VLE section flag from VLEPIM.
+  // Rationale: objdump and the debugger select VLE decoding from this bit.
+  // Assumptions: The bit is processor-specific and is not interpreted for other machines.
+  // Constraints: Do not treat this value as VLE on EM_MIPS or EM_HEXAGON.
+  // Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.2
+  // Reference: Req: IRS021, plans/20261210_213234_e200-all-llvm-tools.md
+  SHF_PPC_VLE = 0x10000000
 };
 
 // Section Group Flags
@@ -1468,7 +1478,16 @@ enum : unsigned {
   PF_W = 2,                // Write
   PF_R = 4,                // Read
   PF_MASKOS = 0x0ff00000,  // Bits for operating system-specific semantics.
-  PF_MASKPROC = 0xf0000000 // Bits for processor-specific semantics.
+  PF_MASKPROC = 0xf0000000, // Bits for processor-specific semantics.
+
+  // Program header contains VLE instructions.
+  // Purpose: Name the VLE segment flag from VLEPIM.
+  // Rationale: A linked image carries the flag on the program header after section flags are merged.
+  // Assumptions: The value matches SHF_PPC_VLE and does not overlap PF_R, PF_W, or PF_X.
+  // Constraints: Printers report this name for EM_PPC only.
+  // Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.2
+  // Reference: Req: IRS021, plans/20261210_213234_e200-all-llvm-tools.md
+  PF_PPC_VLE = 0x10000000
 };
 
 // Dynamic table entry for ELF32.
