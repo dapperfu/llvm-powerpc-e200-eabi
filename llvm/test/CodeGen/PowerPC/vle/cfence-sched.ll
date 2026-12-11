@@ -2,12 +2,15 @@
 ; RUN: llc -verify-machineinstrs -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 \
 ; RUN:   -mattr=+vle < %s | FileCheck %s
 ; RUN: llc -verify-machineinstrs -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 \
-; RUN:   -mattr=+vle -misched-postra-break-antideps=all < %s | FileCheck %s
+; RUN:   -mattr=+vle -misched-postra-break-antideps=all < %s | \
+; RUN:   FileCheck --check-prefix=ANTIDEP %s
 
 ;; The acquire fence of a seq_cst load (CFENCE_VLE) compares the loaded value
 ;; with itself into CR0 and branches on it (E_CTRL_DEP) before se_isync. Like
 ;; CTRL_DEP, E_CTRL_DEP must stay before the isync when the post-RA scheduler
-;; breaks anti-dependencies (as cfence-sched.ll checks for CTRL_DEP).
+;; breaks anti-dependencies (as cfence-sched.ll checks for CTRL_DEP). With
+;; anti-dependency breaking the compare is renamed to CR1 and the select is
+;; scheduled after the isync; the compare and branch still precede it.
 
 define i32 @f(ptr %p, i32 %a) {
 ; CHECK-LABEL: f:
@@ -20,6 +23,17 @@ define i32 @f(ptr %p, i32 %a) {
 ; CHECK-NEXT:    e_bne .+4
 ; CHECK-NEXT:    se_isync
 ; CHECK-NEXT:    se_blr
+;
+; ANTIDEP-LABEL: f:
+; ANTIDEP:       # %bb.0:
+; ANTIDEP-NEXT:    msync
+; ANTIDEP-NEXT:    se_lwz 5, 0(3)
+; ANTIDEP-NEXT:    cmpw 1, 5, 5
+; ANTIDEP-NEXT:    e_bne 1, .+4
+; ANTIDEP-NEXT:    se_isync
+; ANTIDEP-NEXT:    se_cmpi 5, 0
+; ANTIDEP-NEXT:    iseleq 3, 0, 4
+; ANTIDEP-NEXT:    se_blr
   %v = load atomic i32, ptr %p seq_cst, align 4
   %cmp = icmp eq i32 %v, 0
   %sel = select i1 %cmp, i32 0, i32 %a
