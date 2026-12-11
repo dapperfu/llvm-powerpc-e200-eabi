@@ -75,6 +75,7 @@ public:
   bool IsLoad(llvm::MCInst &mc_inst) const;
   bool IsBarrier(llvm::MCInst &mc_inst) const;
   bool IsAuthenticated(llvm::MCInst &mc_inst) const;
+  bool UsesVLE() const;
 
 private:
   MCDisasmInstance(std::unique_ptr<llvm::MCInstrInfo> &&instr_info_up,
@@ -469,7 +470,23 @@ public:
 
       const uint32_t min_op_byte_size = arch.GetMinimumOpcodeByteSize();
       const uint32_t max_op_byte_size = arch.GetMaximumOpcodeByteSize();
-      if (min_op_byte_size == max_op_byte_size) {
+      /*
+       * Purpose: Take a VLE instruction's size from the MC decoder.
+       * Rationale: The PowerPC architecture entry is 4 bytes, and a VLE instruction is 2 or 4. The step and the breakpoint both use this size.
+       * Assumptions: UsesVLE is true when the section, the segment, or the selected CPU selected the +vle decoder.
+       * Constraints: A PowerPC instruction that is not VLE stays on the fixed 4-byte read.
+       * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.2
+       * Reference: Req: SRS193, plans/20261210_213234_e200-all-llvm-tools.md
+       */
+      bool fixed_size = min_op_byte_size == max_op_byte_size;
+      if (fixed_size && arch.GetTriple().getArch() == llvm::Triple::ppc) {
+        bool is_alternate_isa = false;
+        DisassemblerLLVMC::MCDisasmInstance *vle_disasm =
+            GetDisasmToUse(is_alternate_isa);
+        if (vle_disasm && vle_disasm->UsesVLE())
+          fixed_size = false;
+      }
+      if (fixed_size) {
         // Fixed size instructions, just read that amount of data.
         if (!data.ValidOffsetForDataOfSize(data_offset, min_op_byte_size))
           return 0;
@@ -1439,6 +1456,10 @@ bool DisassemblerLLVMC::MCDisasmInstance::IsBarrier(
   return m_instr_info_up->get(mc_inst.getOpcode()).isBarrier();
 }
 
+bool DisassemblerLLVMC::MCDisasmInstance::UsesVLE() const {
+  return m_subtarget_info_up->checkFeatures("+vle");
+}
+
 bool DisassemblerLLVMC::MCDisasmInstance::IsAuthenticated(
     llvm::MCInst &mc_inst) const {
   const auto &InstrDesc = m_instr_info_up->get(mc_inst.getOpcode());
@@ -1719,6 +1740,24 @@ DisassemblerLLVMC::DisassemblerLLVMC(const ArchSpec &arch,
         triple_str, cpu, features_str.c_str(), flavor, *this);
     if (!m_alternate_disasm_up)
       m_disasm_up.reset();
+  } else if (llvm_arch == llvm::Triple::ppc && m_disasm_up &&
+             !m_disasm_up->UsesVLE()) {
+    std::string vle_features = features_str;
+    if (vle_features.find("+vle") == std::string::npos) {
+      if (!vle_features.empty() && vle_features.back() != ',')
+        vle_features.push_back(',');
+      vle_features += "+vle";
+    }
+    /*
+     * Purpose: Keep a +vle decoder beside the classic PowerPC decoder.
+     * Rationale: A VLE section or segment is disassembled with +vle and no CPU name, which is the same choice llvm-objdump makes. A selected CPU that already has +vle uses the primary decoder instead.
+     * Assumptions: Address class eCodeAlternateISA is set for a VLE section or a VLE segment. The primary decoder already carries +vle when the selected CPU has that feature.
+     * Constraints: The alternate decoder is not built when the primary decoder already has +vle. PPC64 is left unchanged.
+     * Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.2
+     * Reference: Req: SRS144, plans/20261210_213234_e200-all-llvm-tools.md
+     */
+    m_alternate_disasm_up = MCDisasmInstance::Create(
+        triple_str, "", vle_features.c_str(), flavor, *this);
   }
 }
 
