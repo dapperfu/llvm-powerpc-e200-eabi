@@ -153,6 +153,9 @@ static void printEhFrame(Ctx &ctx, raw_ostream &os, const EhFrameSection *sec) {
   }
 }
 
+// Writes the map as text: output sections in address order with VMA, LMA
+// and size, then their input sections with file, then the symbols.
+// Implements: IRS042
 static void writeMapFile(Ctx &ctx, raw_fd_ostream &os) {
   // Collect symbol info that we want to print out.
   std::vector<Defined *> syms = getSymbols(ctx);
