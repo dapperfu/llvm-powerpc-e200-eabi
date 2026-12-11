@@ -177,6 +177,7 @@ llvm/lib/Target/PowerPC/PPCVLEBaseSelect.cpp	required	SRS097,SRS059	Chooses base
 llvm/lib/Target/PowerPC/PPCVLEConversion.cpp	required	SRS057,SRS073	Converts selected Book E instructions to their VLE equivalents after register allocation.	
 llvm/lib/Target/PowerPC/PPCVLEPrepare.cpp	required	SRS059	Prepares constants for the shortest VLE load-immediate sequence.	
 llvm/lib/Target/PowerPC/PPCVLESizeReduction.cpp	required	SRS100,SRS101,SRS097,SRS099	Replaces 32-bit VLE instructions by 16-bit forms with the same effect.	
+llvm/lib/CodeGen/SelectionDAG/SelectionDAG.cpp	required	SRS066	Lowers memory block copy, move and set inline or to calls of the runtime interface.	
 llvm/test/CodeGen/PowerPC/2008-03-05-RegScavengerAssert.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/e200-cpus.ll	required	SRS004	Regression test for: Processor model.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
 llvm/test/CodeGen/PowerPC/e200-efp-compare.ll	required	SRS080	Regression test for: Comparisons with NaN operands.	
@@ -257,6 +258,7 @@ llvm/test/CodeGen/PowerPC/e200-abi-return.ll	required	SRS087	Checks scalar and s
 llvm/test/CodeGen/PowerPC/e200-abi-frame.ll	required	SRS088,SRS089,SRS091,SRS092,IRS032	Checks the e200 stack frame layout, register saving and frame pointer use.	
 llvm/test/CodeGen/PowerPC/e200-abi-register-roles.ll	required	IRS027	Checks that r2 and r13 are never allocated and that r14 to r31 are saved under register pressure across a call.	
 llvm/test/CodeGen/PowerPC/e200-i64-arith.ll	required	SRS058	Checks that 64-bit arithmetic is inline and 64-bit division and remainder call the runtime library.	
+llvm/test/CodeGen/PowerPC/e200-mem-block.ll	required	SRS066	Checks inline and library-call lowering of memcpy, memmove and memset.	
 llvm/test/MC/Disassembler/PowerPC/booke-e200.txt	required	SRS049,SRS024	Regression test for: Instruction decoding; System instructions.	SRS212: runs only under e200z4, e200z7, none of which a requirement names
 llvm/test/MC/Disassembler/PowerPC/e200-decorated.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4
 llvm/test/MC/Disassembler/PowerPC/e200-mpu.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4

@@ -10467,6 +10467,9 @@ bool SelectionDAG::hasSwiftErrorArg() const {
              Attribute::SwiftError);
 }
 
+// Expands a small constant-size block that copies memory inline; otherwise
+// lowers it to a call to the runtime library function.
+// Implements: SRS066
 SDValue SelectionDAG::getMemcpy(
     SDValue Chain, const SDLoc &dl, SDValue Dst, SDValue Src, SDValue Size,
     Align DstAlign, Align SrcAlign, bool isVol, bool AlwaysInline,
@@ -10614,6 +10617,9 @@ SDValue SelectionDAG::getAtomicMemcpy(SDValue Chain, const SDLoc &dl,
   return CallResult.second;
 }
 
+// Expands a small constant-size block that moves memory inline; otherwise
+// lowers it to a call to the runtime library function.
+// Implements: SRS066
 SDValue SelectionDAG::getMemmove(SDValue Chain, const SDLoc &dl, SDValue Dst,
                                  SDValue Src, SDValue Size, Align DstAlign,
                                  Align SrcAlign, bool isVol, const CallInst *CI,
@@ -10737,6 +10743,9 @@ SDValue SelectionDAG::getAtomicMemmove(SDValue Chain, const SDLoc &dl,
   return CallResult.second;
 }
 
+// Expands a small constant-size block that sets memory inline; otherwise
+// lowers it to a call to the runtime library function.
+// Implements: SRS066
 SDValue SelectionDAG::getMemset(SDValue Chain, const SDLoc &dl, SDValue Dst,
                                 SDValue Src, SDValue Size, Align Alignment,
                                 bool isVol, bool AlwaysInline,

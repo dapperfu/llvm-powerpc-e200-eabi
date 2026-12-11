@@ -39,7 +39,6 @@ SRS053	C1,C2	too-much	round trip for every instruction; representative test only
 SRS061	C1	code	link VLE load/store selection
 SRS062	C1	code	link VLE compare selection
 SRS063	C1	code	link VLE branch selection
-SRS066	C1,C2	baseline	SelectionDAG memcpy lowering
 SRS067	C1	code	link atomic lowering
 SRS068	C1,C2	baseline	generic intrinsic lowering
 SRS069	C1,C2	baseline	PPC32 vaarg lowering
