@@ -429,6 +429,37 @@ void PPCInstPrinter::printBranchOperand(const MCInst *MI, uint64_t Address,
   }
 }
 
+/*
+ * Purpose: Print a VLE branch target as a byte displacement from the instruction.
+ * Rationale: VLEPEM concatenates the branch field with a zero low bit, so the byte displacement is the field shifted left by one.
+ * Assumptions: The disassembler stored the sign-extended field, not the byte displacement. PrintBranchImmAsAddress adds that displacement to the instruction address.
+ * Constraints: The shift is one. A non-immediate operand is printed by the ordinary operand printer.
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix A.10 and Appendix A.11
+ * Reference: Req: SRS053, plans/20261210_213234_e200-all-llvm-tools.md
+ */
+void PPCInstPrinter::printVLEBranchOperand(const MCInst *MI, uint64_t Address,
+                                           unsigned OpNo,
+                                           const MCSubtargetInfo &STI,
+                                           raw_ostream &O) {
+  if (!MI->getOperand(OpNo).isImm())
+    return printOperand(MI, OpNo, STI, O);
+  int32_t Imm = SignExtend32<32>((unsigned)MI->getOperand(OpNo).getImm() << 1);
+  if (PrintBranchImmAsAddress) {
+    uint64_t Target = Address + Imm;
+    if (!TT.isPPC64())
+      Target &= 0xffffffff;
+    O << formatHex(Target);
+  } else {
+    if (!TT.isOSAIX())
+      O << ".";
+    else
+      O << "$";
+    if (Imm >= 0)
+      O << "+";
+    O << Imm;
+  }
+}
+
 void PPCInstPrinter::printAbsBranchOperand(const MCInst *MI, unsigned OpNo,
                                            const MCSubtargetInfo &STI,
                                            raw_ostream &O) {

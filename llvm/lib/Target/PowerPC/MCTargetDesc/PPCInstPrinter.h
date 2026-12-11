@@ -83,6 +83,16 @@ public:
                            const MCSubtargetInfo &STI, raw_ostream &O);
   void printBranchOperand(const MCInst *MI, uint64_t Address, unsigned OpNo,
                           const MCSubtargetInfo &STI, raw_ostream &O);
+  /*
+   * Purpose: Print a VLE branch displacement in bytes.
+   * Rationale: The encoded field is a halfword count, and the assembler syntax is a byte displacement.
+   * Assumptions: The immediate operand is the sign-extended halfword field. A symbol operand prints as an expression.
+   * Constraints: The shift is one bit. Classic branches stay on printBranchOperand, which shifts by two.
+   * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix A.10 and Appendix A.11
+   * Reference: Req: SRS053, plans/20261210_213234_e200-all-llvm-tools.md
+   */
+  void printVLEBranchOperand(const MCInst *MI, uint64_t Address, unsigned OpNo,
+                             const MCSubtargetInfo &STI, raw_ostream &O);
   void printAbsBranchOperand(const MCInst *MI, unsigned OpNo,
                              const MCSubtargetInfo &STI, raw_ostream &O);
   void printTLSCall(const MCInst *MI, unsigned OpNo, const MCSubtargetInfo &STI,
