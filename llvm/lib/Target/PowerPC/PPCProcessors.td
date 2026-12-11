@@ -146,3 +146,52 @@ def : ProcessorModel<"ppc64", G5Model,
                    Feature64BitSupport /*, Feature64BitRegs */,
                    FeatureMFTB]>;
 def : ProcessorModel<"ppc64le", P8Model, ProcessorFeatures.P8Features>;
+
+// Purpose: Select each e200 core by the spelling its capability requirement names.
+// Rationale: NoSchedModel is used because the named pipeline models are not in this tree, and SRS256 forbids inventing latencies.
+// Assumptions: Unknown capability cells are left unset. FeatureEFPU2 is set only when SPE is not Prohibited, because that feature implies SPE.
+// Constraints: These definitions do not change the feature lists of the baseline processors above.
+// Reference: [Req: SRS001], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS006], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS263], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS264], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS265], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS266], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS267], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS268], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS269], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS270], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS271], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS272], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS273], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS274], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS275], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS276], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS277], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS278], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS279], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS280], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS281], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS282], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS218], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS235], plans/2026-12-10_open-code-requirements.md
+def : ProcessorModel<"e200z0", NoSchedModel, [FeatureVLE]>;
+def : ProcessorModel<"e200z0h", NoSchedModel, [FeatureVLE]>;
+def : ProcessorModel<"e200z1", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureISEL]>;
+def : ProcessorModel<"e200z3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z446n3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z448n3", NoSchedModel, [FeatureVLE, FeatureSPE]>;
+def : ProcessorModel<"e200z4251n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z425n3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z4256n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z4204n3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z4201n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z210n3", NoSchedModel, [FeatureVLE]>;
+def : ProcessorModel<"e200z6", NoSchedModel, [FeatureBookE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z759n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z760", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z7260n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z4d", NoSchedModel, [FeatureVLE, FeatureSPE]>;
+def : ProcessorModel<"e200z6vle", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z710n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z425Bn3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
