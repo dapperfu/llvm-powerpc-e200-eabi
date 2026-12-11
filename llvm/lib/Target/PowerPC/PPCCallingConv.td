@@ -316,6 +316,8 @@ def CSR_Altivec : CalleeSavedRegs<(add V20, V21, V22, V23, V24, V25, V26, V27,
                                        V28, V29, V30, V31)>;
 
 // SPE does not use FPRs, so break out the common register set as base.
+// Nonvolatile GPRs and CR fields of the PPC32 embedded ABI.
+// [Req: SRS088]
 def CSR_SVR432_COMM : CalleeSavedRegs<(add R14, R15, R16, R17, R18, R19, R20,
                                           R21, R22, R23, R24, R25, R26, R27,
                                           R28, R29, R30, R31, CR2, CR3, CR4

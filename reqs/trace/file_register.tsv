@@ -121,10 +121,10 @@ llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.h	required	SRS021,SRS035	Re
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCVLESharedInstrs.def	required	SRS021,SRS022	Table of the Book E instructions that VLEPEM lists as shared with VLE.	SRS175, SSS054: its SPE2 encodings come from a black-box probe of the NXP assembler, not from an applicable document
 llvm/lib/Target/PowerPC/PPCAsmPrinter.cpp	required	IRS017,SRS154,SRS220,SRS221	Checks each instruction before emission in VLE code and prints the VLE flag on code sections.	
 llvm/lib/Target/PowerPC/PPCBranchSelector.cpp	required	SRS097,SRS064	Replaces out-of-range VLE conditional branches with an inverted branch around an unconditional branch.	
-llvm/lib/Target/PowerPC/PPCCallingConv.td	required	SRS086,IRS031,SRS087	Defines the PPC32 embedded argument passing and return values used for e200, and the calling-convention entries PPCISelLowering.cpp refers to.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+llvm/lib/Target/PowerPC/PPCCallingConv.td	required	SRS086,IRS031,SRS087,SRS088	Defines the PPC32 embedded argument passing, return values and nonvolatile registers used for e200, and the calling-convention entries PPCISelLowering.cpp refers to.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCEarlyReturn.cpp	required	SRS073	Keeps conditional returns, which VLE cannot encode, out of VLE code.	
 llvm/lib/Target/PowerPC/PPCFeatures.td	required	SRS005,SRS002,SRS239,SRS240,SRS023	Defines the VLE, EFPU2, MPU, decorated storage, cache-bypass, isel and VLE system call features.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names; SSS040: also carries vector SPE or SPE2 content that no requirement names
-llvm/lib/Target/PowerPC/PPCFrameLowering.cpp	required	SRS093,SRS090	Allocates and probes VLE stack frames beyond the range of the short allocation forms.	
+llvm/lib/Target/PowerPC/PPCFrameLowering.cpp	required	SRS093,SRS090,SRS089,SRS091,SRS092,IRS032	Lays out e200 stack frames, saves and restores registers, uses the frame pointer, and allocates and probes VLE stack frames beyond the range of the short allocation forms.	
 llvm/lib/Target/PowerPC/PPC.h	required	SRS097	Declares the VLE code generation passes.	
 llvm/lib/Target/PowerPC/PPCInstr64Bit.td	required	SRS033	Rejects a symbol in an operand field that only a constant can fill.	
 llvm/lib/Target/PowerPC/PPCInstrE200.td	required	SRS023	Defines the MPU, decorated storage, cache-bypass, debug notify halt and volatile-context instructions.	
@@ -252,6 +252,7 @@ llvm/test/CodeGen/PowerPC/vle/vle-prepare.mir	required	SRS059	Regression test fo
 llvm/test/CodeGen/PowerPC/vle/vle-size-reduction.mir	required	SRS099	Regression test for: 16-bit selection preserves effects.	SRS212: runs only under e200z4, none of which a requirement names
 llvm/test/CodeGen/PowerPC/e200-abi-args.ll	required	SRS086,IRS031	Checks argument passing of the PPC32 embedded ABI for e200 without floating-point registers.	
 llvm/test/CodeGen/PowerPC/e200-abi-return.ll	required	SRS087	Checks scalar and sret return values of the PPC32 embedded ABI for e200.	
+llvm/test/CodeGen/PowerPC/e200-abi-frame.ll	required	SRS088,SRS089,SRS091,SRS092,IRS032	Checks the e200 stack frame layout, register saving and frame pointer use.	
 llvm/test/MC/Disassembler/PowerPC/booke-e200.txt	required	SRS049,SRS024	Regression test for: Instruction decoding; System instructions.	SRS212: runs only under e200z4, e200z7, none of which a requirement names
 llvm/test/MC/Disassembler/PowerPC/e200-decorated.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4
 llvm/test/MC/Disassembler/PowerPC/e200-mpu.txt	required	SRS049,SRS023	Regression test for: Instruction decoding; Core-specific instructions.	SRS212: also runs under e200z4

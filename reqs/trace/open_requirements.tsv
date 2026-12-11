@@ -16,7 +16,6 @@ IRS027	C1,C2	baseline	PPCRegisterInfo/CallingConv roles
 IRS028	C1	baseline	clang PPC32 TargetInfo type sizes
 IRS029	C1,C2	document	long double format plus safety manual statement
 IRS030	C1,C2	baseline	clang record layout
-IRS032	C1,C2	baseline	PPCFrameLowering
 IRS033	C1,C2	baseline	clang PPC32 va_list
 IRS034	C1,C2	baseline	RuntimeLibcalls names
 IRS035	C1,C2	baseline	Itanium C++ ABI
@@ -60,10 +59,6 @@ SRS076	C1,C2	baseline	LTO pipeline
 SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
 SRS082	C1,C2	baseline	fptosi semantics
 SRS085	C1,C2	baseline	no SPEFSCR writes
-SRS088	C1,C2	baseline	CSR_SVR432
-SRS089	C1	baseline	PPCFrameLowering
-SRS091	C1,C2	baseline	prologue/epilogue
-SRS092	C1,C2	baseline	frame pointer
 SRS094	C1,C2	baseline	clang record layout
 SRS095	C1,C2	code	DEFECT: CIE code_alignment_factor is 4, so DW_CFA_advance_loc cannot express 2-byte VLE offsets (CFA change after e_stwu at 0x6 recorded at 0x8). Same fix and SRS171 trade-off as SRS149.
 SRS096	C1,C2	baseline	-fstack-usage
