@@ -23,4 +23,4 @@
 - [x] Restore the EABI GPR save and restore routines and build them into the 32-bit PowerPC builtins.
 - [x] Select the per-target builtins directory in the bare-metal driver, and test `-print-libgcc-file-name`.
 - [ ] Build and install every variant, EWL, the triple symlink, and the clang config from `make deb`.
-- [ ] Add the freestanding smoke program and the EWL program, and link both for every variant before the package is written.
+- [x] Add the freestanding smoke program and the EWL program, and link both for every variant before the package is written.
