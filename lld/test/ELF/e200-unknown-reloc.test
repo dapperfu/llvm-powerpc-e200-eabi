@@ -1,0 +1,37 @@
+# REQUIRES: ppc
+## Verifies: SRS118
+## The linker reports an error for a relocation type that it does not
+## implement (R_PPC_SECTOFF, 33, and R_PPC_UADDR32, 24) and writes no output.
+
+# RUN: yaml2obj %s -o %t.o
+# RUN: not ld.lld -m elf32ppc %t.o -o %t 2>&1 | FileCheck %s
+# RUN: not ls %t
+
+# CHECK-DAG: error: {{.*}}unknown relocation (33) against symbol foo
+# CHECK-DAG: error: {{.*}}unknown relocation (24) against symbol foo
+
+--- !ELF
+FileHeader:
+  Class:   ELFCLASS32
+  Data:    ELFDATA2MSB
+  Type:    ET_REL
+  Machine: EM_PPC
+Sections:
+  - Name:    .text
+    Type:    SHT_PROGBITS
+    Flags:   [ SHF_ALLOC, SHF_EXECINSTR ]
+    Content: '0000000000000000'
+  - Name:    .rela.text
+    Type:    SHT_RELA
+    Info:    .text
+    Relocations:
+      - Offset: 0
+        Symbol: foo
+        Type:   R_PPC_SECTOFF
+      - Offset: 4
+        Symbol: foo
+        Type:   R_PPC_UADDR32
+Symbols:
+  - Name:    foo
+    Section: .text
+    Binding: STB_GLOBAL

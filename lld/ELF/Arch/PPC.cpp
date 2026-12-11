@@ -301,6 +301,8 @@ bool PPC::inBranchRange(RelType type, uint64_t src, uint64_t dst) const {
 
 // Only needed to support relocations used by relocateNonAlloc and
 // preprocessRelocs.
+// Reports an error for a relocation type that is not implemented.
+// Implements: SRS118
 RelExpr PPC::getRelExpr(RelType type, const Symbol &s,
                         const uint8_t *loc) const {
   switch (type) {
@@ -345,6 +347,8 @@ int64_t PPC::getImplicitAddend(const uint8_t *buf, RelType type) const {
   }
 }
 
+// Reports an error for a relocation type that is not implemented.
+// Implements: SRS118
 template <class RelTy>
 void PPC::scanSectionImpl(InputSectionBase &sec, Relocs<RelTy> rels,
                           unsigned shard) {

@@ -100,7 +100,7 @@ e200_references	build-dependency	SSS037	Differs from the pinned baseline because
 .gitmodules	build-dependency	SRS229	Declares the third-party/e200_ewl2 submodule, the EWL sources that the runtime build compiles.	
 human.md	document	SSS040	Empty file reserved for human commentary.	No requirement asks for this file. It is empty and is not a requirement carrier.
 lldb/tools/driver/CMakeLists.txt	tooling	SSS040	Drops -static from the lldb driver link when LLVM_BUILD_STATIC is set, so the driver can link the shared liblldb.	No requirement asks for this host-build workaround.
-lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
+lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129,SRS118	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
 lld/ELF/Config.h	required	SRS129,SRS119	Linker state for the small data areas and the merged APU information.	
 lld/ELF/Driver.cpp	required	SRS129,IRS008,SRS115	Creates the merged APU information section.	
 lld/ELF/OutputSections.cpp	required	SRS120,SRS124	Fills gaps in VLE code with a defined instruction and propagates the VLE flag.	
@@ -117,6 +117,7 @@ lld/test/ELF/ppc32-vle-sections.s	required	SRS120,IRS021,SRS121	Regression test 
 lld/test/ELF/ppc-mpc5748g.s	required	SRS223,STD101	Objects carry no processor-name note, and a link of the two MPC5748G cores writes an output file.	
 lld/test/ELF/e200-linker-options.s	required	IRS008	Checks that ld.lld accepts -m elf32ppc, -T, -Map, -e and --gc-sections.	
 lld/test/ELF/e200-input-files.s	required	SRS115	Checks that ld.lld links an object and an archive with VLE-flagged sections.	
+lld/test/ELF/e200-unknown-reloc.test	required	SRS118	Checks that ld.lld reports an error for relocation types it does not implement.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
