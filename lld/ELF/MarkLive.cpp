@@ -605,6 +605,7 @@ void MarkLive<ELFT, TrackWhyLive>::markParallel() {
 // Before calling this function, Live bits are off for all
 // input sections. This function make some or all of them on
 // so that they are emitted to the output file.
+// Implements: SRS125
 template <class ELFT> void elf::markLive(Ctx &ctx) {
   llvm::TimeTraceScope timeScope("markLive");
   // If --gc-sections is not given, retain all input sections.
