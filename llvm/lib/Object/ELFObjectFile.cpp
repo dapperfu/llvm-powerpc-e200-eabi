@@ -431,6 +431,34 @@ Expected<SubtargetFeatures> ELFObjectFileBase::getFeatures() const {
   }
 }
 
+// Purpose: Tell a disassembler that this 32-bit PowerPC image is VLE.
+// Rationale: VLEPIM section 2.2.2 selects the variable-length decoder from SHF_PPC_VLE or PF_PPC_VLE. CPU future has no VLE feature, so opcode 14 would print as addi.
+// Assumptions: The flag is set on a section or on a program header. A mixed image still reports no CPU so each section can choose its own decoder.
+// Constraints: EM_PPC64 is unchanged and still reports future. A 32-bit image without either flag still reports future.
+// Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.2
+// Reference: Req: SRS144, plans/20261210_213234_e200-all-llvm-tools.md
+static bool ppcImageUsesVLE(const ELFObjectFileBase &Obj) {
+  for (const SectionRef &Sec : Obj.sections()) {
+    if (ELFSectionRef(Sec).getFlags() & ELF::SHF_PPC_VLE)
+      return true;
+  }
+  auto SegmentUsesVLE = [](auto *Elf) {
+    if (!Elf)
+      return false;
+    auto PhdrsOrErr = Elf->getELFFile().program_headers();
+    if (!PhdrsOrErr) {
+      consumeError(PhdrsOrErr.takeError());
+      return false;
+    }
+    for (const auto &Phdr : *PhdrsOrErr)
+      if (Phdr.p_flags & ELF::PF_PPC_VLE)
+        return true;
+    return false;
+  };
+  return SegmentUsesVLE(dyn_cast<ELF32BEObjectFile>(&Obj)) ||
+         SegmentUsesVLE(dyn_cast<ELF32LEObjectFile>(&Obj));
+}
+
 std::optional<StringRef> ELFObjectFileBase::tryGetCPUName() const {
   switch (getEMachine()) {
   case ELF::EM_AMDGPU:
@@ -438,6 +466,9 @@ std::optional<StringRef> ELFObjectFileBase::tryGetCPUName() const {
   case ELF::EM_CUDA:
     return getNVPTXCPUName();
   case ELF::EM_PPC:
+    if (ppcImageUsesVLE(*this))
+      return std::nullopt;
+    return StringRef("future");
   case ELF::EM_PPC64:
     return StringRef("future");
   case ELF::EM_BPF:
