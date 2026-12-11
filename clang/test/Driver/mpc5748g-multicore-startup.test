@@ -1,0 +1,55 @@
+REQUIRES: powerpc-registered-target
+Verifies: SRS227
+Verifies: STD106
+
+For each image, .data runs in that core's SRAM and is loaded inside that
+core's text window, _SDA_BASE_ is 0x8000 past the start of .sdata, and the
+startup sets r13 to _SDA_BASE_ before it calls the entry. Only the core 0
+startup writes the mode-entry block at 0xFFFB8000: the run configurations
+that start core 1 at 0x011C0000 and core 2 at 0x01380000 with the run bit
+(bit 0) set, then the keys 0x5AF0 (23280) and 0xA50F (42255).
+
+RUN: rm -rf %t && mkdir -p %t
+RUN: make -s -C %S/../../../llvm/utils/mpc5748g/multicore OUT=%t \
+RUN:   CLANG=%clang LLD=ld.lld OBJCOPY=llvm-objcopy core0 core1 core2
+
+RUN: llvm-readelf -l -s %t/core0/core0.elf | FileCheck %s --check-prefix=MAP0
+RUN: llvm-readelf -l -s %t/core1/core1.elf | FileCheck %s --check-prefix=MAP1
+RUN: llvm-readelf -l -s %t/core2/core2.elf | FileCheck %s --check-prefix=MAP2
+
+MAP0: LOAD {{.*}} 0x40000000 0x010{{[0-9a-f]+}}
+MAP0: 40008000 {{.*}} _SDA_BASE_
+MAP1: LOAD {{.*}} 0x40040000 0x011c{{[0-9a-f]+}}
+MAP1: 40048000 {{.*}} _SDA_BASE_
+MAP2: LOAD {{.*}} 0x40080000 0x0138{{[0-9a-f]+}}
+MAP2: 40088000 {{.*}} _SDA_BASE_
+
+RUN: llvm-objdump -d --no-show-raw-insn --mcpu=e200z4204n3 %t/core0/core0.elf \
+RUN:   | FileCheck %s --check-prefix=CORE0
+RUN: llvm-objdump -d --no-show-raw-insn --mcpu=e200z4204n3 %t/core1/core1.elf \
+RUN:   | FileCheck %s --check-prefixes=OTHER,R13-1
+RUN: llvm-objdump -d --no-show-raw-insn --mcpu=e200z210n3 %t/core2/core2.elf \
+RUN:   | FileCheck %s --check-prefixes=OTHER,R13-2
+
+CORE0:      e_lis [[ME:[0-9]+]], 65531
+CORE0-NEXT: e_or2i [[ME]], 32768 # 0xfffb8000
+CORE0:      e_lis [[V1:[0-9]+]], 284
+CORE0:      e_add16i [[V1]], [[V1]], 1 # 0x11c0001
+CORE0:      e_lis [[V2:[0-9]+]], 312
+CORE0:      e_add16i [[V2]], [[V2]], 1 # 0x1380001
+CORE0:      e_or2i {{[0-9]+}}, 23280
+CORE0:      e_stw {{[0-9]+}}, 4([[ME]]) # 0xfffb8004
+CORE0:      e_or2i {{[0-9]+}}, 42255
+CORE0:      e_stw {{[0-9]+}}, 4([[ME]]) # 0xfffb8004
+CORE0:      e_lis 13, 16384
+CORE0-NEXT: e_or2i 13, 32768 # 0x40008000
+CORE0:      e_bl {{.*}} <main0>
+
+OTHER-NOT: 0xfffb8
+OTHER-NOT: 23280
+OTHER-NOT: 42255
+R13-1:     e_or2i 13, 32768 # 0x40048000
+R13-2:     e_or2i 13, 32768 # 0x40088000
+OTHER-NOT: 0xfffb8
+OTHER-NOT: 23280
+OTHER-NOT: 42255
