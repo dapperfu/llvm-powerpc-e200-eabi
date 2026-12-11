@@ -23,6 +23,8 @@
 #include "llvm/MC/MCAsmInfo.h"
 #include "llvm/MC/MCCodeEmitter.h"
 #include "llvm/MC/MCContext.h"
+#include "llvm/ADT/StringExtras.h"
+#include "llvm/TargetParser/PPCTargetParser.h"
 #include "llvm/MC/MCInstPrinter.h"
 #include "llvm/MC/MCInstrInfo.h"
 #include "llvm/MC/MCObjectWriter.h"
@@ -79,6 +81,29 @@ void CodeGenTargetMachineImpl::initAsmInfo() {
   TmpAsmInfo->setPreserveAsmComments(Options.MCOptions.PreserveAsmComments);
 
   TmpAsmInfo->setFullRegisterNames(Options.MCOptions.PPCUseFullRegisterNames);
+
+  /*
+   * Purpose: Record 2-byte instruction steps when the selected CPU uses VLE.
+   * Rationale: A minimum alignment of 4 truncates 2-byte VLE offsets in the line table and in DW_CFA_advance_loc.
+   * Assumptions: The CPU name is the normalized e200 spelling, and +vle or -vle in the feature string is the last word on encoding.
+   * Constraints: A CPU without VLE, including every non-e200 PowerPC core, keeps the alignment of 4.
+   * Reference: [Req: SRS095], plans/2026-12-10_open-code-requirements.md
+   * Reference: [Req: SRS149], plans/2026-12-10_open-code-requirements.md
+   */
+  if (getTargetTriple().isPPC() && !getTargetTriple().isArch64Bit()) {
+    StringRef CPU = llvm::PPC::normalizeCPUName(getTargetCPU());
+    bool VLE = llvm::PPC::e200DefaultsToVLE(CPU);
+    if (llvm::PPC::e200VLEProhibited(CPU))
+      VLE = false;
+    for (StringRef Feat : llvm::split(getTargetFeatureString(), ',')) {
+      if (Feat == "+vle")
+        VLE = true;
+      else if (Feat == "-vle")
+        VLE = false;
+    }
+    if (VLE)
+      TmpAsmInfo->setMinInstAlignment(2);
+  }
 
   AsmInfo.reset(TmpAsmInfo);
 }
