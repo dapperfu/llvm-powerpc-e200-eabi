@@ -110,7 +110,7 @@ lld/ELF/InputFiles.cpp	required	SRS115	Reads relocatable objects and their secti
 lld/ELF/Relocations.cpp	required	SRS128	Reports undefined strong references.	
 lld/ELF/Symbols.cpp	required	SRS128	Reports duplicate strong definitions.	
 lld/ELF/ScriptParser.cpp	required	IRS039	Parses the linker script language.	
-lld/ELF/LinkerScript.cpp	required	SRS122	Applies memory regions, addresses and symbol definitions of the linker script.	
+lld/ELF/LinkerScript.cpp	required	SRS122,SRS123	Applies memory regions, addresses and symbol definitions of the linker script.	
 lld/test/ELF/lto/ppc-e200-cpu.ll	required	SRS008	Checks that the linker's LTO accepts the e200z4251n3 and emits VLE code.	
 lld/test/ELF/ppc32-apuinfo.s	required	SRS129,IRS024	Regression test for: APU information merging; APU information section.	
 lld/test/ELF/ppc32-emb-spe.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
@@ -125,6 +125,7 @@ lld/test/ELF/e200-unknown-reloc.test	required	SRS118	Checks that ld.lld reports 
 lld/test/ELF/e200-symbol-errors.s	required	SRS128	Checks that ld.lld reports undefined and duplicate strong symbols and accepts an undefined weak one.	
 lld/test/ELF/e200-script-commands.s	required	IRS039	Checks that ld.lld accepts and applies the script commands that the IRS lists.	
 lld/test/ELF/e200-script-layout.s	required	SRS122	Checks memory regions, separate load and run addresses, KEEP, symbols and the entry point.	
+lld/test/ELF/e200-region-overflow.s	required	SRS123	Checks that ld.lld reports a memory region overflow and accepts an exact fit.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names

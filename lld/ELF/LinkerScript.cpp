@@ -1918,6 +1918,8 @@ void LinkerScript::recordError(const Twine &msg) {
   msg.toVector(str);
 }
 
+// Reports an error when the contents of a memory region exceed its length.
+// Implements: SRS123
 static void checkMemoryRegion(Ctx &ctx, const MemoryRegion *region,
                               const OutputSection *osec, uint64_t addr) {
   uint64_t osecEnd = addr + osec->size;
