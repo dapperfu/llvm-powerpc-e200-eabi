@@ -1,0 +1,129 @@
+# REQUIRES: ppc
+## Verifies: SRS147
+## llvm-symbolizer and llvm-addr2line map an address of a linked e200 image
+## to its function, source file and line, including a function inlined into
+## another. The IR was produced from this C source (e200.c) by
+##   clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 -O1 -g
+##         -gno-column-info -S -emit-llvm
+##   1 int g;
+##   2 int add(int a, int b)
+##   3 {
+##   4   return a + b;
+##   5 }
+##   6
+##   7 void set(int v)
+##   8 {
+##   9   g = add(v, 1);
+##  10 }
+
+# RUN: rm -rf %t && split-file %s %t && cd %t
+# RUN: llc -filetype=obj e200.ll -o e200.o
+# RUN: ld.lld -m elf32ppc -T lds e200.o -o img
+# RUN: llvm-objdump -d --no-show-raw-insn img | FileCheck %s --check-prefix=DIS
+# RUN: llvm-symbolizer --obj=img 0x1000 0x1004 0x1008 0x100e | FileCheck %s --check-prefix=SYM
+# RUN: llvm-addr2line -f -e img 0x1002 0x100e | FileCheck %s --check-prefix=A2L
+
+# DIS:      1000: se_add 3, 4
+# DIS-NEXT: 1002: se_blr
+# DIS:      1004: e_lis 4, 16384
+# DIS-NEXT: 1008: se_addi 3, 1
+# DIS-NEXT: 100a: e_stw 3, 0(4)
+# DIS-NEXT: 100e: se_blr
+
+# SYM:      add
+# SYM-NEXT: /src/e200.c:4:0
+# SYM-EMPTY:
+# SYM-NEXT: set
+# SYM-NEXT: /src/e200.c:9:0
+# SYM-EMPTY:
+## 0x1008 is add inlined at line 9 of set.
+# SYM-NEXT: add
+# SYM-NEXT: /src/e200.c:4:0
+# SYM-NEXT: set
+# SYM-NEXT: /src/e200.c:9:0
+# SYM-EMPTY:
+# SYM-NEXT: set
+# SYM-NEXT: /src/e200.c:10:0
+
+# A2L:      add
+# A2L-NEXT: /src/e200.c:4
+# A2L-NEXT: set
+# A2L-NEXT: /src/e200.c:10
+
+#--- lds
+ENTRY(set)
+SECTIONS {
+  .text 0x1000 : { *(.text.add) *(.text.set) }
+  .bss 0x40000000 : { *(.bss*) }
+}
+
+#--- e200.ll
+source_filename = "e200.c"
+target datalayout = "E-m:e-p:32:32-Fn32-i64:64-n32"
+target triple = "powerpc-unknown-unknown-eabi"
+
+@g = dso_local local_unnamed_addr global i32 0, align 4, !dbg !0
+
+; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)
+define dso_local i32 @add(i32 noundef %a, i32 noundef %b) local_unnamed_addr #0 !dbg !16 {
+entry:
+    #dbg_value(i32 %a, !20, !DIExpression(), !22)
+    #dbg_value(i32 %b, !21, !DIExpression(), !22)
+  %add = add nsw i32 %b, %a, !dbg !23
+  ret i32 %add, !dbg !24
+}
+
+; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none)
+define dso_local void @set(i32 noundef %v) local_unnamed_addr #1 !dbg !25 {
+entry:
+    #dbg_value(i32 %v, !29, !DIExpression(), !30)
+    #dbg_value(i32 %v, !20, !DIExpression(), !31)
+    #dbg_value(i32 1, !21, !DIExpression(), !31)
+  %add.i = add nsw i32 %v, 1, !dbg !33
+  store i32 %add.i, ptr @g, align 4, !dbg !34, !tbaa !35
+  ret void, !dbg !36
+}
+
+attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="e200z4251n3" "target-features"="+booke,+decorated-cache-bypass,+decorated-storage,+dnh,+efp-madd,+efp-scalar-only,+efpu2,+hard-float,+icbt,+isel,+lsp,+mpu,+msync,+partword-atomics,+spe,+spfp,+vle,+vle-esc,+volatile-context" }
+attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="e200z4251n3" "target-features"="+booke,+decorated-cache-bypass,+decorated-storage,+dnh,+efp-madd,+efp-scalar-only,+efpu2,+hard-float,+icbt,+isel,+lsp,+mpu,+msync,+partword-atomics,+spe,+spfp,+vle,+vle-esc,+volatile-context" }
+
+!llvm.dbg.cu = !{!2}
+!llvm.module.flags = !{!6, !7, !8, !9}
+!llvm.errno.tbaa = !{!11}
+
+!0 = !DIGlobalVariableExpression(var: !1, expr: !DIExpression())
+!1 = distinct !DIGlobalVariable(name: "g", scope: !2, file: !3, line: 1, type: !5, isLocal: false, isDefinition: true)
+!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "clang", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)
+!3 = !DIFile(filename: "e200.c", directory: "/src")
+!4 = !{!0}
+!5 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
+!6 = !{i32 7, !"Dwarf Version", i32 4}
+!7 = !{i32 2, !"Debug Info Version", i32 3}
+!8 = !{i32 2, !"debugger-tuning", !"gdb"}
+!9 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
+!11 = !{!12, !13, i64 0}
+!12 = !{!"__libc_errno", !13, i64 0}
+!13 = !{!"int", !14, i64 0}
+!14 = !{!"omnipotent char", !15, i64 0}
+!15 = !{!"Simple C/C++ TBAA"}
+!16 = distinct !DISubprogram(name: "add", scope: !3, file: !3, line: 2, type: !17, scopeLine: 3, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !19, keyInstructions: true)
+!17 = !DISubroutineType(types: !18)
+!18 = !{!5, !5, !5}
+!19 = !{!20, !21}
+!20 = !DILocalVariable(name: "a", arg: 1, scope: !16, file: !3, line: 2, type: !5)
+!21 = !DILocalVariable(name: "b", arg: 2, scope: !16, file: !3, line: 2, type: !5)
+!22 = !DILocation(line: 0, scope: !16)
+!23 = !DILocation(line: 4, scope: !16, atomGroup: 1, atomRank: 2)
+!24 = !DILocation(line: 4, scope: !16, atomGroup: 1, atomRank: 1)
+!25 = distinct !DISubprogram(name: "set", scope: !3, file: !3, line: 7, type: !26, scopeLine: 8, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !28, keyInstructions: true)
+!26 = !DISubroutineType(types: !27)
+!27 = !{null, !5}
+!28 = !{!29}
+!29 = !DILocalVariable(name: "v", arg: 1, scope: !25, file: !3, line: 7, type: !5)
+!30 = !DILocation(line: 0, scope: !25)
+!31 = distinct !DILocation(line: 0, scope: !16, inlinedAt: !32)
+!32 = distinct !DILocation(line: 9, scope: !25)
+!33 = distinct !DILocation(line: 4, scope: !16, inlinedAt: !32, atomGroup: 1, atomRank: 2)
+!34 = !DILocation(line: 9, scope: !25, atomGroup: 1, atomRank: 1)
+!35 = !{!13, !13, i64 0}
+!36 = !DILocation(line: 10, scope: !25, atomGroup: 2, atomRank: 1)

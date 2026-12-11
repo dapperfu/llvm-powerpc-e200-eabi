@@ -51,6 +51,8 @@ LLVMSymbolizer::LLVMSymbolizer(const Options &Opts)
 
 LLVMSymbolizer::~LLVMSymbolizer() = default;
 
+// Maps an address to its function, source file and line.
+// Implements: SRS147
 template <typename T>
 Expected<DILineInfo>
 LLVMSymbolizer::symbolizeCodeCommon(const T &ModuleSpecifier,
@@ -100,6 +102,9 @@ LLVMSymbolizer::symbolizeCode(ArrayRef<uint8_t> BuildID,
   return symbolizeCodeCommon(BuildID, ModuleOffset);
 }
 
+// Maps an address to its function, source file and line for each inlined
+// frame.
+// Implements: SRS147
 template <typename T>
 Expected<DIInliningInfo> LLVMSymbolizer::symbolizeInlinedCodeCommon(
     const T &ModuleSpecifier, object::SectionedAddress ModuleOffset) {
