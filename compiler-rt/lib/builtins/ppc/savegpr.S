@@ -23,7 +23,7 @@
  * Assumptions: r11 holds the address of the back-chain word and is not modified.
  * Constraints: The GOT forms are omitted. __VLE__ selects e_stw and se_blr.
  * Reference: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf, Section 3.3.4
- * Reference: Req: SRS133, plans/20261211_111737_working-target-runtimes.md
+ * Reference: [Req: SRS133], plans/20261211_111737_working-target-runtimes.md
  */
 
 #include "../assembly.h"
