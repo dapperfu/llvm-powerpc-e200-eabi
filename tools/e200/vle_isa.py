@@ -58,6 +58,8 @@ def _mask_for(form, opcode):
     if "-" in opcode:
         raw = int(opcode.replace("-", "0"), 16)
         half = (raw >> 16) & 0xFFFF
+        if form == "C":
+            return half, 0xFFFF, 2
         if form == "BD8":
             return half, 0xFE00, 2
         if form == "SD4":
@@ -100,12 +102,22 @@ class Isa(object):
             word = (blob[pc] << 8) | blob[pc + 1]
         else:
             word = int.from_bytes(blob[pc : pc + 4], "big")
+        best = None
+        best_score = -1
         for mnemonic, form, value, mask, row_len in self.rows:
             if row_len != length:
                 continue
-            if word & mask == value & mask:
-                return self._fields(mnemonic, form, word, length)
-        return None
+            if word & mask != value & mask:
+                continue
+            score = bin(mask).count("1")
+            if word == value:
+                score += 32
+            if score > best_score:
+                best_score = score
+                best = (mnemonic, form, word, length)
+        if best is None:
+            return None
+        return self._fields(*best)
 
     def _fields(self, mnemonic, form, word, length):
         fields = {}
