@@ -3283,6 +3283,9 @@ static void linkDynamicDebug(Ctx &ctx, ArrayRef<WrappedSymbol> wrapped) {
 
 // Do actual linking. Note that when this function is called,
 // all linker scripts have already been parsed.
+// Among other steps, discards the debug sections under --strip-debug or
+// --strip-all.
+// Implements: SRS132
 template <class ELFT> void LinkerDriver::link(opt::InputArgList &args) {
   llvm::TimeTraceScope timeScope("Link", StringRef("LinkerDriver::Link"));
 

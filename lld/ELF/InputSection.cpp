@@ -1051,6 +1051,8 @@ uint64_t InputSectionBase::getRelocTargetVA(Ctx &ctx, const Relocation &r,
 // treatment such as GOT or PLT (because at runtime no one refers them).
 // So, we handle relocations for non-alloc sections directly in this
 // function as a performance optimization.
+// Relocates non-allocated sections, including the debug sections.
+// Implements: SRS132
 template <class ELFT, class RelTy>
 void InputSection::relocateNonAlloc(Ctx &ctx, uint8_t *buf,
                                     Relocs<RelTy> rels) {
