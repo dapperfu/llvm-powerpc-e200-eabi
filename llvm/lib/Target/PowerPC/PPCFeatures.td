@@ -115,6 +115,14 @@ def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
 // Reference: e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
 def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
                                    "Enable SPE version 2">;
+// Purpose: Mark the e200z760n3 so its manual can reject instructions the other e200 cores still accept.
+// Rationale: efd and efscfd stay legal on e500 and e200z759n3, and chapter 5 encodings that disagree with the shared SPE table have to be selected only for this core.
+// Assumptions: No other ProcessorModel sets this feature.
+// Constraints: The feature does not imply FeatureFPU or FeatureLSP.
+// Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-15
+def FeatureE200Z760 : SubtargetFeature<"e200z760", "IsE200Z760", "true",
+                                       "e200z760n3 core from e200z760RM Rev. 2">;
 def FeatureMFOCRF    : SubtargetFeature<"mfocrf","HasMFOCRF", "true",
                                         "Enable the MFOCRF instruction">;
 def FeatureFSqrt     : SubtargetFeature<"fsqrt","HasFSQRT", "true",
@@ -421,6 +429,16 @@ def IsE500  : Predicate<"Subtarget->isE500()">;
 def HasSPE  : Predicate<"Subtarget->hasSPE()">;
 def HasLSP : Predicate<"Subtarget->hasLSP()">;
 def HasSPE2 : Predicate<"Subtarget->hasSPE2()">;
+// Purpose: Match or reject an encoding from the e200z760n3 manual only on that processor.
+// Rationale: A nested Predicates list replaces the surrounding list, so NotE200Z760 is paired with HasSPE on the double-precision definitions.
+// Assumptions: FeatureE200Z760 is set only by the e200z760 ProcessorModel.
+// Constraints: NotE200Z760 keeps efd and efscfd available to every other processor.
+// Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-15
+def IsE200Z760 : Predicate<"Subtarget->isE200Z760()">,
+                 AssemblerPredicate<(all_of FeatureE200Z760)>;
+def NotE200Z760 : Predicate<"!Subtarget->isE200Z760()">,
+                  AssemblerPredicate<(none_of FeatureE200Z760)>;
 // Purpose: Select VLE encodings only for a processor that has variable-length encoding.
 // Rationale: Classic and VLE patterns match the same loads, stores, compares, and branches.
 // Assumptions: FeatureVLE is the subtarget bit the driver sets with +vle.

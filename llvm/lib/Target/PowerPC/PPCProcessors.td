@@ -148,7 +148,7 @@ def : ProcessorModel<"ppc64", G5Model,
 def : ProcessorModel<"ppc64le", P8Model, ProcessorFeatures.P8Features>;
 
 // Purpose: Select each e200 core by the spelling its capability requirement names.
-// Rationale: e200z0 and e200z0h use PPCE200Z0Model. Every other e200 row that names NoSchedModel stays there, because SRS256 forbids inventing latencies.
+// Rationale: e200z0 and e200z0h use PPCE200Z0Model. e200z760 uses PPCE200Z760Model. Every other e200 row that names NoSchedModel stays there, because SRS256 forbids inventing latencies.
 // Assumptions: Unknown capability cells are left unset. FeatureEFPU2 is set only when SPE is not Prohibited, because that feature implies SPE. FeatureMFTB stays off on e200z0 because TBU and TBL are unimplemented.
 // Constraints: These definitions do not change the feature lists of the baseline processors above.
 // Reference: [Req: SRS001], plans/2026-12-10_open-code-requirements.md
@@ -168,6 +168,8 @@ def : ProcessorModel<"ppc64le", P8Model, ProcessorFeatures.P8Features>;
 // Reference: [Req: SRS275], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS276], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS277], plans/2026-12-10_open-code-requirements.md
+// Reference: [Req: SRS277], plans/2026-12-10_e200z760n3-core.md
+// Reference: e200_references/cores/e200z760n3.pdf, section 1.1, Table 4-3, Tables 5-13 and 5-14, Table 5-15
 // Reference: [Req: SRS278], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS279], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS280], plans/2026-12-10_open-code-requirements.md
@@ -198,7 +200,10 @@ def : ProcessorModel<"e200z4201n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]
 def : ProcessorModel<"e200z210n3", NoSchedModel, [FeatureVLE]>;
 def : ProcessorModel<"e200z6", NoSchedModel, [FeatureBookE, FeatureHardFloat]>;
 def : ProcessorModel<"e200z759n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
-def : ProcessorModel<"e200z760", NoSchedModel, [FeatureVLE, FeatureEFPU2, FeatureSPE2]>;
+def : ProcessorModel<"e200z760", PPCE200Z760Model,
+                     [FeatureVLE, FeatureEFPU2, FeatureSPE2, FeatureE200Z760,
+                      FeatureBookE, FeatureISEL, FeatureMSYNC,
+                      FeaturePartwordAtomic]>;
 def : ProcessorModel<"e200z7260n3", NoSchedModel, [FeatureVLE, FeatureSPE2]>;
 def : ProcessorModel<"e200z4d", NoSchedModel, [FeatureVLE, FeatureSPE]>;
 def : ProcessorModel<"e200z6vle", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureHardFloat]>;
