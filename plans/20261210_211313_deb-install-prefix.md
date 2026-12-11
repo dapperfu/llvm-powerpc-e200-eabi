@@ -12,4 +12,4 @@ When the staged `bin` has `lld` or `ld.lld` and has no `ld`, the rename also add
 - [x] Point `make deb` at `/opt/e200_toolchain` and run the rename before the manifest.
 - [x] Add `tools/deb/test-prefix-bin.sh` and run it.
 - [x] Leave the `third-party/e200_ewl2` submodule pointer unchanged.
-- [ ] Register the new and changed files in `reqs/trace/file_register.tsv`.
+- [x] Register the new and changed files in `reqs/trace/file_register.tsv`.
