@@ -7,7 +7,8 @@
 #   make check-prefix-bin  check the install path and tool prefix
 #
 # The package installs at /opt/e200_toolchain. Executables in bin are named
-# with the powerpc-unknown-eabi- prefix. LINK_JOBS limits parallel links.
+# with the powerpc-unknown-eabi- prefix. JOBS is the parallel build count
+# (nproc unless overridden). LINK_JOBS limits parallel links.
 # DEB_TAG selects one tag when several tags point at HEAD.
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
@@ -18,6 +19,7 @@ BUILD_DIR ?= $(ROOT)/build/llvm
 STAGE ?= $(ROOT)/build/deb/stage
 DEB_DIR ?= $(ROOT)/build/deb
 LINK_JOBS ?= 1
+JOBS ?= $(shell nproc)
 CMAKE ?= cmake
 
 .DEFAULT_GOAL := deb
@@ -32,7 +34,7 @@ deb:
 		-DLLVM_ENABLE_PROJECTS='clang;lld' \
 		-DLLVM_TARGETS_TO_BUILD=PowerPC \
 		-DLLVM_PARALLEL_LINK_JOBS='$(LINK_JOBS)'
-	'$(CMAKE)' --build '$(BUILD_DIR)'
+	'$(CMAKE)' --build '$(BUILD_DIR)' --parallel '$(JOBS)'
 	rm -rf '$(STAGE)'
 	DESTDIR='$(STAGE)' '$(CMAKE)' --install '$(BUILD_DIR)'
 	# Purpose: Rename staged executables so this bin directory does not shadow host clang, ld, or llvm tools.
