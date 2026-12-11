@@ -440,7 +440,7 @@ CharUnits PPC32_SVR4_ABIInfo::getParamTypeAlignment(QualType Ty) const {
 }
 
 // Returns aggregates of at most 8 bytes in r3:r4 and larger ones in memory.
-// [Req: SRS087]
+// Implements: SRS087
 ABIArgInfo PPC32_SVR4_ABIInfo::classifyReturnType(QualType RetTy) const {
   uint64_t Size;
 
