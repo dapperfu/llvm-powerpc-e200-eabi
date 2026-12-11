@@ -1,0 +1,52 @@
+# REQUIRES: powerpc-registered-target
+# RUN: rm -rf %t && split-file %s %t && cd %t
+#
+# Each C and C++ mode of the system specification compiles a freestanding
+# program with only the compiler's own headers (-nostdinc++ and an empty
+# system include path), and sets the language version macro of that mode.
+#
+# Verifies: SRS105
+
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -std=c90 -pedantic-errors -c f.c -o c90.o
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -std=c99 -dM -E f.c | FileCheck %s --check-prefix=C99
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -std=c11 -dM -E f.c | FileCheck %s --check-prefix=C11
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -std=c17 -dM -E f.c | FileCheck %s --check-prefix=C17
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -std=c99 -pedantic-errors -c f.c -o c99.o
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -std=c11 -pedantic-errors -c f.c -o c11.o
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -std=c17 -pedantic-errors -c f.c -o c17.o
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -nostdinc++ -std=c++14 -pedantic-errors -fno-exceptions -fno-rtti -c f.cpp -o cxx14.o
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -nostdinc++ -std=c++17 -pedantic-errors -fno-exceptions -fno-rtti -c f.cpp -o cxx17.o
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -nostdinc++ -std=c++14 -dM -E -x c++ f.cpp | FileCheck %s --check-prefix=CXX14
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config -ffreestanding -nostdlibinc -nostdinc++ -std=c++17 -dM -E -x c++ f.cpp | FileCheck %s --check-prefix=CXX17
+
+# C99-DAG: #define __STDC_VERSION__ 199901L
+# C11:   #define __STDC_VERSION__ 201112L
+# C17:   #define __STDC_VERSION__ 201710L
+# CXX14: #define __cplusplus 201402L
+# CXX17: #define __cplusplus 201703L
+# C99-DAG: #define __STDC_HOSTED__ 0
+
+#--- f.c
+#include <stddef.h>
+#include <limits.h>
+#include <float.h>
+#include <stdarg.h>
+int sum(int n, ...) {
+  va_list ap;
+  int s = 0;
+  int i;
+  va_start(ap, n);
+  for (i = 0; i < n; ++i)
+    s += va_arg(ap, int);
+  va_end(ap);
+  return s + (int)sizeof(size_t) + CHAR_BIT + FLT_RADIX;
+}
+
+#--- f.cpp
+#include <stddef.h>
+#include <stdint.h>
+template <typename T> struct box { T v; constexpr T get() const { return v; } };
+int f() {
+  constexpr box<int32_t> b{4};
+  return b.get() + static_cast<int>(sizeof(size_t));
+}

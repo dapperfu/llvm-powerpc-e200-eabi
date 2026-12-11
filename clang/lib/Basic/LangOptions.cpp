@@ -90,6 +90,9 @@ std::string LangOptions::getOpenCLVersionString() const {
   return Result;
 }
 
+// Sets the language options of each -std mode, C90 to C17 and C++14 to C++17
+// among them.
+// Implements: SRS105
 void LangOptions::setLangDefaults(LangOptions &Opts, Language Lang,
                                   const llvm::Triple &T,
                                   std::vector<std::string> &Includes,
