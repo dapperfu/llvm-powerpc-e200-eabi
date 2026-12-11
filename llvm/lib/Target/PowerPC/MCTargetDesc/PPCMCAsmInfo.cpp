@@ -181,6 +181,9 @@ static bool evaluateAsRelocatable(const MCSpecifierExpr &Expr, MCValue &Res,
   return true;
 }
 
+// Sets "#" as the comment character; ";" separates statements (the
+// MCAsmInfo default).
+// Implements: IRS018
 PPCELFMCAsmInfo::PPCELFMCAsmInfo(bool is64Bit, const Triple &T,
                                  const MCTargetOptions &Options)
     : MCAsmInfoELF(T, Options) {
@@ -197,8 +200,6 @@ PPCELFMCAsmInfo::PPCELFMCAsmInfo(bool is64Bit, const Triple &T,
   // ".comm align is in bytes but .align is pow-2."
   AlignmentIsInBytes = false;
 
-  // "#" starts a comment; ";" separates statements (the MCAsmInfo default).
-  // [Req: IRS018]
   CommentString = "#";
 
   // Debug Information
