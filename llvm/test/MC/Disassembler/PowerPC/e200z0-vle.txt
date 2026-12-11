@@ -1,0 +1,29 @@
+# RUN: split-file %s %t
+# RUN: llvm-mc --disassemble %t/vle.txt -triple powerpc-unknown-unknown -mcpu=e200z0 | FileCheck %s --check-prefix=VLE
+# RUN: llvm-mc --disassemble %t/vle.txt -triple powerpc-unknown-unknown -mcpu=e200z0h | FileCheck %s --check-prefix=VLE
+# RUN: llvm-mc --disassemble %t/classic.txt -triple powerpc-unknown-unknown -M no-aliases | FileCheck %s --check-prefix=CLASSIC
+
+#--- vle.txt
+# VLE: e_lbz 0, 0(0)
+# VLE-NOT: addic
+0x30 0x00 0x00 0x00
+# VLE: e_stb 0, 0(0)
+# VLE-NOT: addic.
+0x34 0x00 0x00 0x00
+# VLE: e_lha 0, 0(0)
+# VLE-NOT: addi
+0x38 0x00 0x00 0x00
+# VLE: e_lwz 0, 0(0)
+0x50 0x00 0x00 0x00
+# VLE: e_stw 0, 0(0)
+0x54 0x00 0x00 0x00
+# VLE: e_lhz 0, 0(0)
+0x58 0x00 0x00 0x00
+# VLE: e_sth 0, 0(0)
+0x5c 0x00 0x00 0x00
+# VLE: add 0, 0, 0
+0x7c 0x00 0x02 0x14
+
+#--- classic.txt
+# CLASSIC: addi 0, 0, 0
+0x38 0x00 0x00 0x00
