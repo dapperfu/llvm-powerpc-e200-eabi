@@ -119,7 +119,8 @@ check_compile() {
 # -lc is the C99, math and runtime libraries of the variant, and links printf
 # and sqrt from the variant's own directory (semihosting supplies the
 # console); -nostdlib links neither archive.
-# [Req: SRS231]
+# Verifies: SRS231
+# Verifies: STD110
 
 # Defines check link for the e200 target.
 check_link() {

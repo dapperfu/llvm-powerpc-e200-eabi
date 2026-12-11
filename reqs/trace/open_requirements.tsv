@@ -172,5 +172,4 @@ SRS026	C1	code	Unimplemented instructions have no Implements comment on the feat
 SRS211	C1	code	MPC5748G leaving other processors unchanged has no Implements comment.
 SRS215	C1	code	The e200z760 instruction set has no Implements comment on the feature definition.
 SRS216	C1	code	The e200z759n3 instruction set has no Implements comment on the feature definition.
-SRS231	C2	test	The C library link is recorded on the runtime build. No test file carries a Verifies comment.
 SRS235	C1,C2	code	MPC5777 additions leaving other processors unchanged have no Implements or Verifies comment.

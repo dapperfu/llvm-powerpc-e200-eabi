@@ -130,7 +130,7 @@ echo "$VARIANTS" | while read -r name cpu vle float; do
     # The -lc of the driver: the C99 library with the math and runtime
     # libraries, as ewl_c9x.specs of the GCC toolchain links them. lld looks
     # for the names in a linker script in the directory of the script first.
-    # [Req: SRS231]
+    # Implements: SRS231
 
     echo 'GROUP ( libc99.a libm.a librt.a )' > "$RUNTIMES/$name/lib/libc.a"
   fi
