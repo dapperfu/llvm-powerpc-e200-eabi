@@ -7,9 +7,10 @@
 // Purpose: Keep VLE loads and stores out of the classic decoder table.
 // Rationale: e_lbz and addic share a primary opcode, so one decoder namespace cannot hold both.
 // Assumptions: The assembler still matches these mnemonics from HasVLE.
-// Constraints: The disassembler does not prefer this table, because the same primary opcode is also a classic instruction.
+// Constraints: The disassembler consults this table when the processor has VLE. A miss on primary opcodes 12, 13, 14, and 20 through 23 does not fall through to the classic table.
 // Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix B
-// Reference: [Req: SRS061], plans/2026-12-10_open-code-requirements.md
+// Reference: Req: SRS049, plans/20261210_211726_vle-decode-split.md
+// Reference: Req: SRS061, plans/20261210_211726_vle-decode-split.md
 let DecoderNamespace = "VLE", Predicates = [HasVLE], AddedComplexity = 20 in {
 def E_LBZ : DForm_1<12, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lbz $RST, $addr", IIC_LdStLoad,
