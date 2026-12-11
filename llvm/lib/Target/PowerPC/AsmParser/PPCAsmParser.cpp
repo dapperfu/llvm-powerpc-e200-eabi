@@ -409,6 +409,70 @@ public:
     }
     return false;
   }
+
+  /*
+   * Purpose: Accept the register numbers and immediates that VLEPEM Appendix A puts in a 16-bit or split field.
+   * Rationale: A 16-bit VLE register is r0-r7 or r24-r31, an alternate register is r8-r23, and a VLE branch displacement is a halfword.
+   * Assumptions: The parser has already turned a register name into its number. SCI8 is the scaled 8-bit immediate of Appendix A.2.
+   * Constraints: GPR8-23 are rejected in an RX field. A branch displacement that is odd is rejected. SCI8 does not take a symbol.
+   * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix A
+   * Reference: Req: SRS031, plans/20261210_213234_e200-all-llvm-tools.md
+   */
+  bool isVLERegNumber() const {
+    if (Kind != Immediate || !isUInt<5>(getImm()))
+      return false;
+    uint64_t Reg = getImm();
+    return Reg <= 7 || Reg >= 24;
+  }
+  bool isVLEAltRegNumber() const {
+    return Kind == Immediate && getImm() >= 8 && getImm() <= 23;
+  }
+  bool isVLEImm16() const {
+    if (Kind == Expression)
+      return true;
+    if (Kind != Immediate && Kind != ContextImmediate)
+      return false;
+    int64_t Value = getImmU16Context();
+    return isInt<16>(Value) || isUInt<16>(Value);
+  }
+  bool isVLEBr8() const {
+    return Kind == Expression ||
+           (Kind == Immediate && (getImm() & 1) == 0 && isInt<9>(getImm()));
+  }
+  bool isVLEBr15() const {
+    return Kind == Expression ||
+           (Kind == Immediate && (getImm() & 1) == 0 && isInt<16>(getImm()));
+  }
+  bool isVLEBr24() const {
+    return Kind == Expression ||
+           (Kind == Immediate && (getImm() & 1) == 0 && isInt<25>(getImm()));
+  }
+  bool isOIM5() const {
+    return Kind == Immediate && getImm() >= 1 && getImm() <= 32;
+  }
+  bool isSD4Byte() const { return Kind == Immediate && isUInt<4>(getImm()); }
+  bool isSD4Half() const {
+    return Kind == Immediate && isUInt<5>(getImm()) && (getImm() & 1) == 0;
+  }
+  bool isSD4Word() const {
+    return Kind == Immediate && isUInt<6>(getImm()) && (getImm() & 3) == 0;
+  }
+  bool isSCI8() const {
+    if (Kind != Immediate)
+      return false;
+    int64_t Value = getImm();
+    if (!isInt<32>(Value) && !isUInt<32>(Value))
+      return false;
+    uint32_t Bits = static_cast<uint32_t>(Value);
+    for (unsigned Scale = 0; Scale < 4; ++Scale) {
+      unsigned Shift = Scale * 8;
+      uint32_t Byte = 0xFFu << Shift;
+      uint32_t Rest = Bits & ~Byte;
+      if (Rest == 0 || Rest == ~Byte)
+        return true;
+    }
+    return false;
+  }
   bool isCondBr() const { return Kind == Expression ||
                                  (Kind == Immediate && isInt<16>(getImm()) &&
                                   (getImm() & 3) == 0); }
@@ -662,6 +726,27 @@ public:
     assert(N == 1 && "Invalid number of operands!");
     if (Kind == Immediate)
       Inst.addOperand(MCOperand::createImm(getImm() / 4));
+    else
+      Inst.addOperand(MCOperand::createExpr(getExpr()));
+  }
+
+  /*
+   * Purpose: Render a VLE register or halfword branch the way the encoder expects it.
+   * Rationale: The 4-bit field is applied by the encoder from the architectural register number. The branch field stores a halfword count, so a byte displacement is divided by two here.
+   * Assumptions: isVLERegNumber or isVLEAltRegNumber already accepted the register. An immediate branch displacement is even.
+   * Constraints: A symbol branch is left as an expression so the fixup can emit R_PPC_VLE_REL8, REL15, or REL24.
+   * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix A
+   * Reference: Req: SRS031, plans/20261210_213234_e200-all-llvm-tools.md
+   */
+  void addVLERegOperands(MCInst &Inst, unsigned N) const {
+    assert(N == 1 && "Invalid number of operands!");
+    Inst.addOperand(MCOperand::createReg(RRegs[getRegNum()]));
+  }
+
+  void addVLEBranchTargetOperands(MCInst &Inst, unsigned N) const {
+    assert(N == 1 && "Invalid number of operands!");
+    if (Kind == Immediate)
+      Inst.addOperand(MCOperand::createImm(getImm() / 2));
     else
       Inst.addOperand(MCOperand::createExpr(getExpr()));
   }
