@@ -93,6 +93,54 @@ unsigned PPCELFObjectWriter::getRelocType(const MCFixup &Fixup,
     break;
   }
 
+  // Purpose: Select VLE and embedded relocations from the fixup and the @ modifier.
+  // Rationale: VLEPIM Table 2-4 assigns different numbers from the classic 16-bit relocations, and the field layout is chosen by the fixup.
+  // Assumptions: Branch fixups are PC-relative even if the generic flag was not set. @sda21 on a contiguous half16 field is the embedded SDA21 relocation used by loads.
+  // Constraints: PPC64 fixups do not use these kinds. An unknown modifier reports an error and returns R_PPC_NONE.
+  // Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, Table 2-4 and Table 2-5
+  // Reference: Req: IRS022, plans/20261210_213234_e200-all-llvm-tools.md
+  auto vleSplit = [&](bool IsA) -> unsigned {
+    switch (Spec) {
+    case PPC::S_HI:
+      return IsA ? ELF::R_PPC_VLE_HI16A : ELF::R_PPC_VLE_HI16D;
+    case PPC::S_HA:
+      return IsA ? ELF::R_PPC_VLE_HA16A : ELF::R_PPC_VLE_HA16D;
+    case PPC::S_SDAREL:
+      return IsA ? ELF::R_PPC_VLE_SDAREL_LO16A : ELF::R_PPC_VLE_SDAREL_LO16D;
+    case PPC::S_SDAREL_HI:
+      return IsA ? ELF::R_PPC_VLE_SDAREL_HI16A : ELF::R_PPC_VLE_SDAREL_HI16D;
+    case PPC::S_SDAREL_HA:
+      return IsA ? ELF::R_PPC_VLE_SDAREL_HA16A : ELF::R_PPC_VLE_SDAREL_HA16D;
+    case PPC::S_None:
+    case PPC::S_LO:
+      return IsA ? ELF::R_PPC_VLE_LO16A : ELF::R_PPC_VLE_LO16D;
+    default:
+      reportError(Loc, "unsupported relocation type");
+      return ELF::R_PPC_NONE;
+    }
+  };
+  switch (Fixup.getKind()) {
+  case PPC::fixup_ppc_vle_br24:
+    return ELF::R_PPC_VLE_REL24;
+  case PPC::fixup_ppc_vle_br15:
+    return ELF::R_PPC_VLE_REL15;
+  case PPC::fixup_ppc_vle_br8:
+    return ELF::R_PPC_VLE_REL8;
+  case PPC::fixup_ppc_vle_split16a:
+    return vleSplit(true);
+  case PPC::fixup_ppc_vle_split16d:
+    return vleSplit(false);
+  case PPC::fixup_ppc_vle_low21:
+    if (Spec == PPC::S_SDA21_LO)
+      return ELF::R_PPC_VLE_SDA21_LO;
+    if (Spec == PPC::S_None || Spec == PPC::S_SDA21)
+      return ELF::R_PPC_VLE_SDA21;
+    reportError(Loc, "unsupported relocation type");
+    return ELF::R_PPC_NONE;
+  default:
+    break;
+  }
+
   // determine the type of the relocation
   unsigned Type = 0;
   if (IsPCRel) {
@@ -209,6 +257,10 @@ unsigned PPCELFObjectWriter::getRelocType(const MCFixup &Fixup,
       case PPC::S_None:
         Type = ELF::R_PPC_ADDR16;
         break;
+      case PPC::S_SDA21:
+        return ELF::R_PPC_EMB_SDA21;
+      case PPC::S_SDAREL:
+        return ELF::R_PPC_SDAREL16;
       case PPC::S_GOT:
         Type = ELF::R_PPC_GOT16;
         break;
