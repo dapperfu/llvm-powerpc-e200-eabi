@@ -4,6 +4,8 @@
 # Assumptions: prefix-bin.sh is the program make deb runs, and GNU make is on PATH.
 # Constraints: The test does not configure or compile the toolchain.
 # Reference: plans/20261210_211313_deb-install-prefix.md
+# Reference: Req: SRS133, plans/20261211_110105_deb-compiler-rt-builtins.md
+# Reference: Req: SRS134, plans/20261211_110105_deb-compiler-rt-builtins.md
 
 set -eu
 
@@ -57,6 +59,18 @@ case $prefix_line in
         fail "make deb does not prefix /opt/e200_toolchain/bin: $prefix_line"
         ;;
 esac
+
+recipe=$(make -C "$repo" -n deb 2>/dev/null || true)
+printf '%s\n' "$recipe" | grep -F "LLVM_BUILTIN_TARGETS='powerpc-unknown-unknown-eabi'" >/dev/null \
+    || fail "make deb does not build builtins for powerpc-unknown-unknown-eabi"
+printf '%s\n' "$recipe" | grep -F 'COMPILER_RT_BAREMETAL_BUILD=ON' >/dev/null \
+    || fail "make deb does not build bare-metal builtins"
+printf '%s\n' "$recipe" | grep -F -- '-mcpu=e200z4251n3' >/dev/null \
+    || fail "make deb builtins are not built for e200z4251n3"
+printf '%s\n' "$recipe" | grep -F -- '-mvle' >/dev/null \
+    || fail "make deb builtins are not built with VLE"
+printf '%s\n' "$recipe" | grep -F -- '-mhard-float' >/dev/null \
+    || fail "make deb builtins are not built with hardware floating point"
 
 if "$script" >/dev/null 2>&1; then
     fail "prefix-bin.sh accepted no arguments"
