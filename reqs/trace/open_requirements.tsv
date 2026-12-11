@@ -1,5 +1,4 @@
 uid	gaps	disposition	note
-IRS009	C1,C2	baseline	tool exit status
 IRS010	C1,C2	baseline	SourceMgr/clang diagnostic format
 IRS012	C1,C2	baseline	cl::PrintVersion
 IRS014	C1,C2	code	Baseline llvm-mc accepts %r3 and 3 but rejects the bare spelling r3 ("invalid operand for instruction") on every powerpc ELF CPU; cr0-cr7 and SPR numbers are accepted. Needs PPCAsmParser to accept bare GPR names.

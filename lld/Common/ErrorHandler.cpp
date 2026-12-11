@@ -80,6 +80,8 @@ raw_ostream &ErrorHandler::errs() {
   return stderrOS ? *stderrOS : llvm::errs();
 }
 
+// Exits the linker with the status that reflects whether errors occurred.
+// Implements: IRS009
 void lld::exitLld(int val) {
   if (hasContext()) {
     ErrorHandler &e = errorHandler();

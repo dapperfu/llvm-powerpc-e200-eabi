@@ -81,6 +81,7 @@ clang/test/CodeGenCXX/e200-itanium-abi.cpp	required	IRS035,SRS112	Checks Itanium
 clang/test/CodeGen/PowerPC/e200-eh-tables.test	required	SRS113	Checks the unwind and exception tables with exceptions enabled and their absence without.	
 clang/test/CodeGen/PowerPC/e200-freestanding-headers.c	required	SRS114	Checks that each freestanding header is supplied and gives the values of the target.	
 clang/test/CodeGen/PowerPC/e200-dwarf.c	required	SRS148	Checks the DWARF 4 and DWARF 5 description of units, functions, types and variables, and none without -g.	
+clang/test/Driver/e200-exit-status.c	required	IRS009	Checks the exit status of the compiler driver on valid and invalid inputs.	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
@@ -138,6 +139,7 @@ lld/test/ELF/e200-init-array.s	required	SRS131	Checks the priority order of the 
 lld/test/ELF/e200-debug-sections.s	required	SRS132	Checks that debug sections are relocated and that --strip-debug removes them without changing loaded content.	
 lld/test/ELF/e200-objcopy-load-addresses.s	required	SRS145	Checks the raw binary, S-record and Intel HEX forms of an image whose .data has separate load and run addresses.	
 lld/test/ELF/e200-symbolize.test	required	SRS147	Checks llvm-symbolizer and llvm-addr2line on a linked e200 image, including an inlined frame.	
+lld/test/ELF/e200-tool-exit-status.s	required	IRS009	Checks the exit status of the assembler, code generator, linker and binary utilities on valid and invalid inputs.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -600,3 +602,5 @@ reqs/trace/instruction-inventory.tsv	tooling	SRS262	Mnemonic inventory reference
 reqs/trace/open_requirements.tsv	tooling	SRS172,SSS040	States for each requirement still without a code or test link how it will be closed, so that no requirement is left open without a record.	
 reqs/trace/processor-capability-matrix.tsv	tooling	SSS081	Normative index of the processor capability rows in SRS003.	
 third-party/e200_ewl2	build-dependency	SRS229	The EWL C library sources that the runtime build compiles for each VLE variant with hardware floating point.	
+clang/tools/driver/driver.cpp	required	IRS009	Returns the exit status of the compiler driver.	
+lld/Common/ErrorHandler.cpp	required	IRS009	Exits the linker with its status.	
