@@ -1,0 +1,23 @@
+# REQUIRES: powerpc-registered-target
+# RUN: rm -rf %t && split-file %s %t && cd %t
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config \
+# RUN:   -O1 -fstack-usage -c su.c -o su.o
+# RUN: FileCheck %s --input-file=su.su
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config \
+# RUN:   -O1 -c su.c -o nosu.o
+# RUN: not ls nosu.su
+#
+# On request (-fstack-usage) the compiler reports the frame size of each
+# function and whether it is static or dynamic; without it, no report.
+#
+# Verifies: SRS096
+
+# CHECK-DAG: su.c:{{[0-9]+}}:leaf	{{[0-9]+}}	static
+# CHECK-DAG: su.c:{{[0-9]+}}:fixed	{{1[0-9][0-9]}}	static
+# CHECK-DAG: su.c:{{[0-9]+}}:dyn	{{[0-9]+}}	dynamic
+
+#--- su.c
+void g(char *);
+int leaf(int a) { return a + 1; }
+void fixed(void) { char b[100]; g(b); }
+void dyn(int n) { char b[n]; g(b); }

@@ -1755,6 +1755,9 @@ void AsmPrinter::emitStackSizeSection(const MachineFunction &MF) {
   OutStreamer->popSection();
 }
 
+// Writes the frame size of the function and whether it is static or dynamic
+// to the .su file requested by -fstack-usage.
+// Implements: SRS096
 void AsmPrinter::emitStackUsage(const MachineFunction &MF) {
   const std::string OutputFilename =
       !StackUsageFile.empty() ? StackUsageFile

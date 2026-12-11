@@ -34,7 +34,6 @@ SRS075	C1,C2	too-much	equal behaviour across -O levels needs execution testing
 SRS076	C1,C2	baseline	LTO pipeline
 SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
 SRS095	C1,C2	code	DEFECT: CIE code_alignment_factor is 4, so DW_CFA_advance_loc cannot express 2-byte VLE offsets (CFA change after e_stwu at 0x6 recorded at 0x8). Same fix and SRS171 trade-off as SRS149.
-SRS096	C1,C2	baseline	-fstack-usage
 SRS102	C1	too-much	needs acquirer benchmark programs
 SRS105	C1,C2	baseline	clang language modes
 SRS109	C1,C2	code	Baseline gives one access of the right width, in order, for 8-, 16- and 32-bit volatile scalars, but splits a 64-bit volatile (long long, double) into two 32-bit loads, high word last (llc -O2, e200z4251n3 and e200z710n3). Cores without a 64-bit load/store (e200z4251n3) cannot meet the statement as written; needs code for SPE cores (evldd/evstdd) and a decision on a successor requirement.
