@@ -126,6 +126,8 @@ void RuntimeLibcallsInfo::setTargetRuntimeLibcallSets(
 
 /// Set default libcall names. If a target wants to opt-out of a libcall it
 /// should be placed here.
+// Selects the runtime function names that generated code calls.
+// Implements: IRS034
 void RuntimeLibcallsInfo::initLibcalls(const Triple &TT,
                                        ExceptionHandling ExceptionModel,
                                        FloatABI::ABIType FloatABI,
