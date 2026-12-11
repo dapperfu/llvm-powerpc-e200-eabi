@@ -1610,9 +1610,32 @@ bool PPCAsmParser::parseOperand(OperandVector &Operands) {
   return false;
 }
 
+/*
+ * Purpose: Reject a mnemonic the e200z760n3 manual leaves unimplemented.
+ * Rationale: Classic floating-point register instructions are trapped, lwsync is absent, double-precision embedded floating point is reserved, and LSP is not part of this core.
+ * Assumptions: Classic floating-point mnemonics start with f, lf, stf, mtfs, or mffs, or are mcrfs. LSP mnemonics in this tree start with zv.
+ * Constraints: The check runs only when FeatureE200Z760 is set. e500 and e200z759n3 still parse these mnemonics.
+ * Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+ * Reference: e200_references/cores/e200z760n3.pdf, section 1.1, section 3.5, and Table 5-15
+ */
+static bool e200z760Excludes(StringRef Mnemonic) {
+  if (Mnemonic == "lwsync" || Mnemonic == "efscfd")
+    return true;
+  if (Mnemonic.starts_with("efd") || Mnemonic.starts_with("zv"))
+    return true;
+  if (Mnemonic.starts_with("f") || Mnemonic.starts_with("lf") ||
+      Mnemonic.starts_with("stf") || Mnemonic.starts_with("mtfs") ||
+      Mnemonic.starts_with("mffs") || Mnemonic == "mcrfs")
+    return true;
+  return false;
+}
+
 /// Parse an instruction mnemonic followed by its operands.
 bool PPCAsmParser::parseInstruction(ParseInstructionInfo &Info, StringRef Name,
                                     SMLoc NameLoc, OperandVector &Operands) {
+  if (getSTI().hasFeature(PPC::FeatureE200Z760) && e200z760Excludes(Name))
+    return Error(NameLoc, "instruction is not implemented on e200z760");
+
   // The first operand is the token for the instruction name.
   // If the next character is a '+' or '-', we need to add it to the
   // instruction name, to match what TableGen is doing.

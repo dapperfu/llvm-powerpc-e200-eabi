@@ -2343,4 +2343,4 @@ let TargetPrefix = "ppc" in {
                             [llvm_v16i8_ty, llvm_v16i8_ty],
                             [IntrNoMem]>;
 }
-include "IntrinsicsPowerPCLSP.td"
+include "llvm/IR/IntrinsicsPowerPCLSP.td"

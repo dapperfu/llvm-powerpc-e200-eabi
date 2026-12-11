@@ -20,10 +20,6 @@ def Z760_LSU : FuncUnit;
 def Z760_MU : FuncUnit;
 def Z760_EFPU : FuncUnit;
 
-// Single-precision vector operations added from chapter 5. Existing
-// IIC_VecComplex is mixed, so these instructions do not use it.
-def IIC_E200Z760VecSP : InstrItinClass;
-
 def PPCE200Z760Itineraries : ProcessorItineraries<
   [Z760_IU, Z760_BU, Z760_LSU, Z760_MU, Z760_EFPU], [], [
   // Integer add, subtract, shift, rotate, logical, cntlzw, and isel.
@@ -46,9 +42,14 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   InstrItinData<IIC_IntMulHW,   [InstrStage<1, [Z760_MU]>], [4, 1, 1]>,
   InstrItinData<IIC_IntMulHWU,  [InstrStage<1, [Z760_MU]>], [4, 1, 1]>,
   InstrItinData<IIC_IntMulLI,   [InstrStage<1, [Z760_MU]>], [4, 1, 1]>,
-  // Divide is not pipelined. Table 4-3 prints 4-15 and says it blocks.
-  InstrItinData<IIC_IntDivW,    [InstrStage<15, [Z760_IU, Z760_BU, Z760_LSU,
-                                                 Z760_MU, Z760_EFPU]>],
+  // Divide is not pipelined. Table 4-3 prints 4-15 and says it blocks
+  // other instructions. A stage lists alternative units, so each unit is its
+  // own overlapping stage. The model uses the upper bound, 15.
+  InstrItinData<IIC_IntDivW,    [InstrStage<15, [Z760_IU], 0>,
+                                 InstrStage<15, [Z760_BU], 0>,
+                                 InstrStage<15, [Z760_LSU], 0>,
+                                 InstrStage<15, [Z760_MU], 0>,
+                                 InstrStage<15, [Z760_EFPU]>],
                                  [15, 1, 1]>,
   // Non-multiple loads and stores. Latency 3, throughput 1.
   // Table 4-4's "33" is latency 3 plus the alignment footnote.
@@ -81,9 +82,8 @@ def PPCE200Z760Itineraries : ProcessorItineraries<
   // efsdiv and evfsdiv. Latency 13, throughput 13.
   InstrItinData<IIC_FPDivD,      [InstrStage<13, [Z760_EFPU]>], [13, 1, 1]>,
   // efssqrt and evfssqrt. Latency 15, throughput 15.
-  InstrItinData<IIC_FPSqrtS,     [InstrStage<15, [Z760_EFPU]>], [15, 1, 1]>,
-  // Chapter 5 vector single precision that is not on a mixed class. Latency 4.
-  InstrItinData<IIC_E200Z760VecSP, [InstrStage<1, [Z760_EFPU]>], [4, 1, 1]>
+  // Chapter 5 vector single precision uses IIC_FPSGeneral, whose latency is 4.
+  InstrItinData<IIC_FPSqrtS,     [InstrStage<15, [Z760_EFPU]>], [15, 1, 1]>
 ]>;
 
 def PPCE200Z760Model : SchedMachineModel {

@@ -396,6 +396,21 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
   // Read the instruction in the proper endianness.
   uint64_t Inst = ReadFunc(Bytes.data());
 
+  /*
+   * Purpose: Decode the e200z760 chapter 5 encodings before the shared SPE table.
+   * Rationale: Extended opcode 650 is evfsnmadd on this core and evfscfui in the shared SPE table.
+   * Assumptions: DecoderTableE200Z76032 is generated from DecoderNamespace E200Z760.
+   * Constraints: A miss falls through to the SPE table. Other processors do not consult this table.
+   * Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+   * Reference: e200_references/cores/e200z760n3.pdf, Table 5-16
+   */
+  if (STI.hasFeature(PPC::FeatureE200Z760)) {
+    DecodeStatus result =
+        decodeInstruction(DecoderTableE200Z76032, MI, Inst, Address, this, STI);
+    if (result != MCDisassembler::Fail)
+      return result;
+  }
+
   if (STI.hasFeature(PPC::FeatureSPE)) {
     DecodeStatus result =
         decodeInstruction(DecoderTableSPE32, MI, Inst, Address, this, STI);

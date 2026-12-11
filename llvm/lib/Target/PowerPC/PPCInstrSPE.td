@@ -79,6 +79,23 @@ class EVXForm_2a<bits<11> xo, dag OOL, dag IOL, string asmstr,
   let RA = 0;
 }
 
+// Purpose: Encode the half-precision conversions whose RA field Table 5-16 and Table 5-17 fix at 4.
+// Rationale: Those rows share an extended opcode with the RA=0 conversion and are distinguished only by that field.
+// Assumptions: The assembler operand is RB. RA is not written by the instruction.
+// Constraints: RA is the constant 4 from the manual. It is not a register operand.
+// Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-16 and Table 5-17
+class EFXForm_RA4<bits<11> xo, dag OOL, dag IOL, string asmstr,
+                  InstrItinClass itin, list<dag> pattern> :
+                  EFXForm_1<xo, OOL, IOL, asmstr, itin, pattern> {
+  let RA = 4;
+}
+class EVXForm_RA4<bits<11> xo, dag OOL, dag IOL, string asmstr,
+                  InstrItinClass itin, list<dag> pattern> :
+                  EVXForm_1<xo, OOL, IOL, asmstr, itin, pattern> {
+  let RA = 4;
+}
+
 class EVXForm_3<bits<11> xo, dag OOL, dag IOL, string asmstr,
               InstrItinClass itin, list<dag> pattern> :
               I<4, OOL, IOL, asmstr, itin> {
@@ -132,6 +149,13 @@ let DecoderNamespace = "SPE", Predicates = [HasSPE] in {
 def BRINC          : EVXForm_1<527, (outs gprc:$RT), (ins gprc:$RA, gprc:$RB),
                                "brinc $RT, $RA, $RB", IIC_IntSimple, []>;
 
+// Purpose: Keep double-precision embedded floating point off e200z760.
+// Rationale: Table 5-15 reserves that opcode space and says a defined double-precision instruction is unimplemented.
+// Assumptions: NotE200Z760 is true for every processor except e200z760.
+// Constraints: A nested Predicates list replaces the surrounding HasSPE list, so HasSPE is repeated.
+// Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-15
+let Predicates = [HasSPE, NotE200Z760] in {
 // Double-precision floating point
 def EFDABS         : EFXForm_2<740, (outs sperc:$RT), (ins sperc:$RA),
                                 "efdabs $RT, $RA", IIC_FPDGeneral,
@@ -234,6 +258,7 @@ def EFDTSTGT       : EFXForm_3<764, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
 def EFDTSTLT       : EFXForm_3<765, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "efdtstlt $crD, $RA, $RB", IIC_FPDGeneral>;
 }
+}
 
 // Single-precision floating point
 // Purpose: Select embedded single-precision operations in general-purpose registers.
@@ -250,9 +275,17 @@ def EFSADD         : EFXForm_1<704, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$
                                 "efsadd $RT, $RA, $RB", IIC_FPAddSub,
                                 [(set f32:$RT, (any_fadd f32:$RA, f32:$RB))]>;
 
+// Purpose: Reject efscfd on e200z760.
+// Rationale: Table 5-17 marks efscfd optional and not implemented.
+// Assumptions: Other SPE processors keep the existing rounding pattern.
+// Constraints: HasSPE is repeated because the nested predicate list replaces the outer one.
+// Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-17
+let Predicates = [HasSPE, NotE200Z760] in {
 def EFSCFD         : EFXForm_2a<719, (outs spe4rc:$RT), (ins sperc:$RB),
                                 "efscfd $RT, $RB", IIC_FPSGeneral,
                                 [(set f32:$RT, (any_fpround f64:$RB))]>;
+}
 
 def EFSCFSF        : EFXForm_2a<723, (outs spe4rc:$RT), (ins spe4rc:$RB),
                                 "efscfsf $RT, $RB", IIC_FPSGeneral, []>;
@@ -405,9 +438,17 @@ def EVFSCFSI       : EVXForm_2a<657, (outs sperc:$RT), (ins sperc:$RB),
                                 []>;
 def EVFSCFUF       : EVXForm_2a<658, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfscfuf $RT, $RB", IIC_VecComplex, []>;
+// Purpose: Keep the historical evfscfui encoding for processors other than e200z760.
+// Rationale: Table 5-16 puts evfscfui at extended opcode 656 and evfsnmadd at 650. This definition uses 650, so e200z760 does not assemble it.
+// Assumptions: e500 and e200z759n3 already accept this encoding.
+// Constraints: The corrected 656 encoding is a separate definition under IsE200Z760.
+// Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-16
+let Predicates = [HasSPE, NotE200Z760] in {
 def EVFSCFUI       : EVXForm_2a<650, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfscfui $RT, $RB", IIC_VecComplex,
                                 []>;
+}
 let isCompare = 1 in {
 def EVFSCMPEQ      : EVXForm_3<654, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "evfscmpeq $crD, $RA, $RB", IIC_FPSGeneral, []>;
@@ -426,12 +467,12 @@ def EVFSCTSIZ       : EVXForm_2a<666, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfsctsiz $RT, $RB", IIC_VecComplex,
                                 []>;
 def EVFSCTUF        : EVXForm_2a<662, (outs sperc:$RT), (ins sperc:$RB),
-                                "evfsctsf $RT, $RB", IIC_VecComplex, []>;
+                                "evfsctuf $RT, $RB", IIC_VecComplex, []>;
 def EVFSCTUI        : EVXForm_2a<660, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfsctui $RT, $RB", IIC_VecComplex,
                                 []>;
 def EVFSCTUIZ       : EVXForm_2a<664, (outs sperc:$RT), (ins sperc:$RB),
-                                "evfsctsiz $RT, $RB", IIC_VecComplex,
+                                "evfsctuiz $RT, $RB", IIC_VecComplex,
                                 []>;
 def EVFSDIV         : EVXForm_1<649, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsdiv $RT, $RA, $RB", IIC_FPDivD,
@@ -815,6 +856,73 @@ def SPESTWX       : XForm_8<31, 151, (outs), (ins spe4rc:$RST, (memrr $RA, $RB):
                            [(store f32:$RST, xaddr:$addr)]>;
 }
 
+// Purpose: Add the single-precision opcodes Table 5-16 and Table 5-17 print that this file did not define.
+// Rationale: Those rows name an extended opcode. The SPE decoder namespace keeps them off the Altivec table, which also uses primary opcode 4.
+// Assumptions: None of these extended opcodes is already used by another definition in this namespace. A fixed RA of 4 distinguishes the half-precision rows from the RA=0 conversion with the same extended opcode.
+// Constraints: evfsnmadd and the corrected evfscfui stay out of this namespace because extended opcode 650 is already evfscfui here. Chapter 6 mnemonics with no opcode bits are not added. The itinerary classes are ones the other processor models already cover.
+// Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-16 and Table 5-17
+def EVFSMADD       : EVXForm_1<642, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsmadd $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSMSUB       : EVXForm_1<643, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsmsub $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSSQRT       : EVXForm_2<647, (outs sperc:$RT), (ins sperc:$RA),
+                               "evfssqrt $RT, $RA", IIC_FPSqrtS, []>;
+def EVFSNMSUB      : EVXForm_1<651, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsnmsub $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSCFH        : EVXForm_RA4<657, (outs sperc:$RT), (ins sperc:$RB),
+                                 "evfscfh $RT, $RB", IIC_FPSGeneral, []>;
+def EVFSCTH        : EVXForm_RA4<661, (outs sperc:$RT), (ins sperc:$RB),
+                                 "evfscth $RT, $RB", IIC_FPSGeneral, []>;
+def EVFSMAX        : EVXForm_1<672, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsmax $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSMIN        : EVXForm_1<673, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsmin $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSADDSUB     : EVXForm_1<674, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsaddsub $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSSUBADD     : EVXForm_1<675, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfssubadd $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSSUM        : EVXForm_1<676, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfssum $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSDIFF       : EVXForm_1<677, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsdiff $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSSUMDIFF    : EVXForm_1<678, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfssumdiff $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSDIFFSUM    : EVXForm_1<679, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsdiffsum $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSADDX       : EVXForm_1<680, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsaddx $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSSUBX       : EVXForm_1<681, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfssubx $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSADDSUBX    : EVXForm_1<682, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsaddsubx $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSSUBADDX    : EVXForm_1<683, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfssubaddx $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSMULX       : EVXForm_1<684, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsmulx $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSMULE       : EVXForm_1<686, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsmule $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSMULO       : EVXForm_1<687, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsmulo $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EFSMAX         : EFXForm_1<688, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
+                               "efsmax $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EFSMIN         : EFXForm_1<689, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
+                               "efsmin $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EFSMADD        : EFXForm_1<706, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
+                               "efsmadd $RT, $RA, $RB", IIC_FPFused, []>;
+def EFSMSUB        : EFXForm_1<707, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
+                               "efsmsub $RT, $RA, $RB", IIC_FPFused, []>;
+def EFSSQRT        : EFXForm_2<711, (outs spe4rc:$RT), (ins spe4rc:$RA),
+                               "efssqrt $RT, $RA", IIC_FPSqrtS, []>;
+def EFSNMADD       : EFXForm_1<714, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
+                               "efsnmadd $RT, $RA, $RB", IIC_FPFused, []>;
+def EFSNMSUB       : EFXForm_1<715, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$RB),
+                               "efsnmsub $RT, $RA, $RB", IIC_FPFused, []>;
+def EFSCFH         : EFXForm_RA4<721, (outs spe4rc:$RT), (ins spe4rc:$RB),
+                                 "efscfh $RT, $RB", IIC_FPSGeneral, []>;
+def EFSCTH         : EFXForm_RA4<725, (outs spe4rc:$RT), (ins spe4rc:$RB),
+                                 "efscth $RT, $RB", IIC_FPSGeneral, []>;
+
 } // HasSPE
 
 let Predicates = [HasSPE] in {
@@ -884,4 +992,17 @@ def : Pat<(i32 (PPCextract_spe f64:$rA, 1)),
 def : Pat<(i32 (PPCextract_spe f64:$rA, 0)),
           (i32 (EXTRACT_SUBREG $rA, sub_32))>;
 
+
+// Purpose: Give e200z760 the Table 5-16 encodings that collide with the shared SPE table.
+// Rationale: Extended opcode 650 is evfsnmadd in the manual and evfscfui in the shared table. The disassembler tries this namespace first on e200z760.
+// Assumptions: IsE200Z760 is set only by the e200z760 processor.
+// Constraints: These definitions do not replace the shared encoding used by e500 and e200z759n3.
+// Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-16
+let DecoderNamespace = "E200Z760", Predicates = [HasSPE, IsE200Z760] in {
+def EVFSNMADD      : EVXForm_1<650, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
+                               "evfsnmadd $RT, $RA, $RB", IIC_FPSGeneral, []>;
+def EVFSCFUI_Z760  : EVXForm_2a<656, (outs sperc:$RT), (ins sperc:$RB),
+                                "evfscfui $RT, $RB", IIC_FPSGeneral, []>;
+}
 }

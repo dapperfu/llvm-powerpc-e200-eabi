@@ -4,7 +4,13 @@
 // Constraints: The patterns apply only when the subtarget has VLE. Other PowerPC processors keep the classic patterns.
 // Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix B
 // Reference: [Req: SRS061], plans/2026-12-10_open-code-requirements.md
-let Predicates = [HasVLE], AddedComplexity = 20 in {
+// Purpose: Keep VLE loads and stores out of the classic decoder table.
+// Rationale: e_lbz and addic share a primary opcode, so one decoder namespace cannot hold both.
+// Assumptions: The assembler still matches these mnemonics from HasVLE.
+// Constraints: The disassembler does not prefer this table, because the same primary opcode is also a classic instruction.
+// Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix B
+// Reference: [Req: SRS061], plans/2026-12-10_open-code-requirements.md
+let DecoderNamespace = "VLE", Predicates = [HasVLE], AddedComplexity = 20 in {
 def E_LBZ : DForm_1<12, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lbz $RST, $addr", IIC_LdStLoad,
                     [(set i32:$RST, (zextloadi8 DForm:$addr))]>;
