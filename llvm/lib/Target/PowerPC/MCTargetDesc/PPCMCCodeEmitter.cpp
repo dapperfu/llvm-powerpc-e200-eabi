@@ -47,6 +47,9 @@ static void addFixup(SmallVectorImpl<MCFixup> &Fixups, uint32_t Offset,
   case PPC::fixup_ppc_brcond14:
   case PPC::fixup_ppc_pcrel34:
   case PPC::fixup_ppc_pcrel32:
+  case PPC::fixup_ppc_vle_br24:
+  case PPC::fixup_ppc_vle_br15:
+  case PPC::fixup_ppc_vle_br8:
     PCRel = true;
   }
   Fixups.push_back(MCFixup::create(Offset, Value, Kind, PCRel));
@@ -457,6 +460,88 @@ static unsigned getOpIdxForMO(const MCInst &MI, const MCOperand &MO) {
   return ~0U; // Silence any warnings about no return.
 }
 
+/*
+ * Purpose: Encode a VLE register, SCI8, OIM5, SD4, split immediate, or halfword branch.
+ * Rationale: Those fields do not use the classic 5-bit register number or the word-aligned branch count.
+ * Assumptions: RX encoding maps r0-r7 to 0-7 and r24-r31 to 8-15. An alternate register is r8-r23 stored as 0-15. SCI8 follows VLEPEM Appendix A.2.
+ * Constraints: A symbol in a branch or split immediate becomes a fixup and the field is left zero. SD4 shifts a byte displacement by the access size.
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix A
+ * Reference: Req: SRS031, plans/20261210_213234_e200-all-llvm-tools.md
+ */
+uint64_t PPCMCCodeEmitter::getVLERegEncoding(
+    const MCInst &MI, unsigned OpNo, SmallVectorImpl<MCFixup> &Fixups,
+    const MCSubtargetInfo &STI) const {
+  uint64_t Enc = getMachineOpValue(MI, MI.getOperand(OpNo), Fixups, STI);
+  assert((Enc <= 7 || (Enc >= 24 && Enc <= 31)) && "VLE RX register");
+  return Enc <= 7 ? Enc : Enc - 16;
+}
+
+uint64_t PPCMCCodeEmitter::getVLEAltRegEncoding(
+    const MCInst &MI, unsigned OpNo, SmallVectorImpl<MCFixup> &Fixups,
+    const MCSubtargetInfo &STI) const {
+  uint64_t Enc = getMachineOpValue(MI, MI.getOperand(OpNo), Fixups, STI);
+  assert(Enc >= 8 && Enc <= 23 && "VLE alternate register");
+  return Enc - 8;
+}
+
+uint64_t PPCMCCodeEmitter::getSCI8Encoding(
+    const MCInst &MI, unsigned OpNo, SmallVectorImpl<MCFixup> &Fixups,
+    const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  assert(MO.isImm() && "SCI8 is an immediate");
+  uint32_t Bits = static_cast<uint32_t>(MO.getImm());
+  for (unsigned Scale = 0; Scale < 4; ++Scale) {
+    unsigned Shift = Scale * 8;
+    uint32_t Byte = 0xFFu << Shift;
+    uint32_t Rest = Bits & ~Byte;
+    unsigned UI8 = (Bits >> Shift) & 0xFF;
+    if (Rest == 0)
+      return (Scale << 8) | UI8;
+    if (Rest == ~Byte)
+      return (1u << 10) | (Scale << 8) | UI8;
+  }
+  llvm_unreachable("SCI8 immediate was accepted by the parser");
+}
+
+uint64_t PPCMCCodeEmitter::getOIM5Encoding(
+    const MCInst &MI, unsigned OpNo, SmallVectorImpl<MCFixup> &Fixups,
+    const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  assert(MO.isImm() && "OIM5 is an immediate");
+  return static_cast<uint64_t>(MO.getImm() - 1);
+}
+
+template <unsigned Scale>
+uint64_t PPCMCCodeEmitter::getSD4Encoding(
+    const MCInst &MI, unsigned OpNo, SmallVectorImpl<MCFixup> &Fixups,
+    const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  assert(MO.isImm() && "SD4 is an immediate");
+  return static_cast<uint64_t>(MO.getImm()) >> Scale;
+}
+
+template <MCFixupKind Kind>
+uint64_t PPCMCCodeEmitter::getVLEBrEncoding(
+    const MCInst &MI, unsigned OpNo, SmallVectorImpl<MCFixup> &Fixups,
+    const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  if (MO.isImm())
+    return static_cast<uint64_t>(MO.getImm());
+  addFixup(Fixups, 0, MO.getExpr(), Kind);
+  return 0;
+}
+
+template <MCFixupKind Kind>
+uint64_t PPCMCCodeEmitter::getVLESplit16Encoding(
+    const MCInst &MI, unsigned OpNo, SmallVectorImpl<MCFixup> &Fixups,
+    const MCSubtargetInfo &STI) const {
+  const MCOperand &MO = MI.getOperand(OpNo);
+  if (MO.isImm())
+    return static_cast<uint32_t>(MO.getImm()) & 0xFFFF;
+  addFixup(Fixups, 0, MO.getExpr(), Kind);
+  return 0;
+}
+
 uint64_t PPCMCCodeEmitter::
 getMachineOpValue(const MCInst &MI, const MCOperand &MO,
                   SmallVectorImpl<MCFixup> &Fixups,
@@ -490,6 +575,9 @@ void PPCMCCodeEmitter::encodeInstruction(const MCInst &MI,
       IsLittleEndian ? llvm::endianness::little : llvm::endianness::big;
   switch (Size) {
   case 0:
+    break;
+  case 2:
+    support::endian::write<uint16_t>(CB, Bits, E);
     break;
   case 4:
     support::endian::write<uint32_t>(CB, Bits, E);

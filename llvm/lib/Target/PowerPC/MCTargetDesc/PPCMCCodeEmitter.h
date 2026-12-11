@@ -91,6 +91,39 @@ public:
                                SmallVectorImpl<MCFixup> &Fixups,
                                const MCSubtargetInfo &STI) const;
 
+  /*
+   * Purpose: Encode the VLE fields whose bits are not a classic PowerPC immediate.
+   * Rationale: A 16-bit register, SCI8, OIM5, SD4, a split 16-bit immediate, and a halfword branch each have their own placement.
+   * Assumptions: The assembler has already rejected a value the field cannot hold. A symbol branch or split immediate arrives as an expression.
+   * Constraints: The branch fixup is PC-relative. SD4 and SCI8 and OIM5 are immediates.
+   * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix A
+   * Reference: Req: SRS031, plans/20261210_213234_e200-all-llvm-tools.md
+   */
+  uint64_t getVLERegEncoding(const MCInst &MI, unsigned OpNo,
+                             SmallVectorImpl<MCFixup> &Fixups,
+                             const MCSubtargetInfo &STI) const;
+  uint64_t getVLEAltRegEncoding(const MCInst &MI, unsigned OpNo,
+                                SmallVectorImpl<MCFixup> &Fixups,
+                                const MCSubtargetInfo &STI) const;
+  uint64_t getSCI8Encoding(const MCInst &MI, unsigned OpNo,
+                           SmallVectorImpl<MCFixup> &Fixups,
+                           const MCSubtargetInfo &STI) const;
+  uint64_t getOIM5Encoding(const MCInst &MI, unsigned OpNo,
+                           SmallVectorImpl<MCFixup> &Fixups,
+                           const MCSubtargetInfo &STI) const;
+  template <unsigned Scale>
+  uint64_t getSD4Encoding(const MCInst &MI, unsigned OpNo,
+                          SmallVectorImpl<MCFixup> &Fixups,
+                          const MCSubtargetInfo &STI) const;
+  template <MCFixupKind Kind>
+  uint64_t getVLEBrEncoding(const MCInst &MI, unsigned OpNo,
+                            SmallVectorImpl<MCFixup> &Fixups,
+                            const MCSubtargetInfo &STI) const;
+  template <MCFixupKind Kind>
+  uint64_t getVLESplit16Encoding(const MCInst &MI, unsigned OpNo,
+                                 SmallVectorImpl<MCFixup> &Fixups,
+                                 const MCSubtargetInfo &STI) const;
+
   /// getMachineOpValue - Return binary encoding of operand. If the machine
   /// operand requires relocation, record the relocation and return zero.
   uint64_t getMachineOpValue(const MCInst &MI, const MCOperand &MO,
