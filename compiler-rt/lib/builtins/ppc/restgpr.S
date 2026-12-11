@@ -83,7 +83,7 @@
  * Assumptions: r11 holds the address of the back-chain word and is not modified. The LR save word is at 4(r11).
  * Constraints: __VLE__ selects e_lwz and se_blr. The three families cover m from 14 through 31.
  * Reference: e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf, Section 3.3.4
- * Reference: Req: SRS133, plans/20261211_111737_working-target-runtimes.md
+ * Reference: [Req: SRS133], plans/20261211_111737_working-target-runtimes.md
  */
 
 #include "../assembly.h"
