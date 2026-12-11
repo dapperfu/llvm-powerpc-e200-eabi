@@ -33,7 +33,7 @@ namespace {
 }
 
 // Relocations are written to SHT_RELA sections with explicit addends.
-// [Req: IRS023]
+// Implements: IRS023
 PPCELFObjectWriter::PPCELFObjectWriter(bool Is64Bit, uint8_t OSABI)
   : MCELFObjectTargetWriter(Is64Bit, OSABI,
                             Is64Bit ?  ELF::EM_PPC64 : ELF::EM_PPC,
