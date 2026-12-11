@@ -21062,6 +21062,14 @@ bool PPCTargetLowering::shouldInlineQuadwordAtomics() const {
   return Subtarget.isPPC64() && Subtarget.hasQuadwordAtomics();
 }
 
+/*
+ * Purpose: Keep atomic read-modify-write on the reservation instructions VLEPEM lists.
+ * Rationale: lwarx and stwcx. keep their Book E encodings in VLE mode, so the existing expansion is the VLE lowering.
+ * Assumptions: The selected processor's manual lists those opcodes. Part-word forms stay on the existing predicate.
+ * Constraints: This does not add a new atomic instruction.
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix B
+ * Reference: [Req: SRS067], plans/2026-12-10_open-code-requirements.md
+ */
 TargetLowering::AtomicExpansionKind
 PPCTargetLowering::shouldExpandAtomicRMWInIR(const AtomicRMWInst *AI) const {
   unsigned Size = AI->getType()->getPrimitiveSizeInBits();
