@@ -1,0 +1,112 @@
+canonical_path	also_filed_as	class	fact	tool_change
+e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf		instruction	Opcode rows stay in vle_opcodes.tsv and PPCInstrVLEGen.td.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf		instruction	Relocation numbers and the APU note. No opcode table.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf		instruction	Same programming-interface role as VLEPIM. No separate opcode table.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/New VLE Instructions for Improving Interrupt Handler Efficiency [EB696].pdf		instruction	Ten D8 instructions already in PPCInstrVLE.td.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Creating VLE Applications for the MPC5500 Family [EB687].pdf		instruction	Application note with no opcode table.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Additional SPE Instructions for Devices that Support VLE [EB689].pdf		instruction	Eight SPE mnemonics already in PPCInstrSPE.td.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf		instruction	SPE encodings already in PPCInstrSPE.td.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Signal Processing Engine APU Programming Interface Manual [PM0045].pdf		instruction	SPE programming interface. Encodings stay in PPCInstrSPE.td.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf		instruction	SPE2 encodings already in the SPE2 definitions.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/LSPAPURM.pdf		instruction	LSP encodings already in PPCInstrLSP.td.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf		instruction	Shared Book E rows stay in the classic decoder.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf		instruction	Reference manual. Not a second opcode list.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf	e200_references/instructions/rm0004-programmers-reference-manual-for-book-e-processors-stmicroelectronics.pdf	instruction	Book E reference. Not a second opcode list.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/Power ISA Version 2.07 B.pdf		instruction	Book VLE states the same variable-length set. No additional opcode row.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/PowerPC User Instruction Set Architecture Book I Version 2.01.pdf		instruction	Classic user instructions stay in the existing tables.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/PowerPC Virtual Environment Architecture Book II Version 2.01.pdf		instruction	No e200 instruction encoding.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/PowerPC Operating Environment Architecture Book III Version 2.01.pdf		instruction	No e200 instruction encoding.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/PowerPC Microprocessor Family Programming Environments Manual for 64 and 32-Bit Microprocessors Version 2.0.pdf		instruction	No e200 instruction encoding.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/instructions/AN4802.pdf	e200_references/cores/MPC57xx e200zx Core Differences [AN4802].pdf	instruction	Qorivva core differences. No opcode table.	No new opcode row. See tools/e200/isa_manual_disposition.tsv.
+e200_references/cores/e200z0 Power Architecture Core Reference Manual [e200z0CORERM].pdf	e200_references/cores/E200Z0.pdf	core	Facilities, integer registers, and the printed latency table are already the e200z0 and e200z0h processor and PPCE200Z0Model.	Schedule already taken from this manual. No second model.
+e200_references/cores/e200z1 Power Architecture Core Reference Manual [e200z1RM].pdf		core	Programmer model, debug APU, and SPE or EFPU exception sections. The pipeline chapter names single-cycle and multi-cycle operation and does not print an instruction latency table.	e200z1 stays NoSchedModel. No CPU added.
+e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf		core	e200z3 programmer model and debug resources. No instruction latency table was copied.	e200z3 stays NoSchedModel. No CPU added.
+e200_references/cores/e200z3 PowerPC Core Reference Manual [UM0434].pdf		core	Earlier e200z3 PowerPC manual. Same core as e200z3coreRM, not a second CPU.	No schedule row and no CPU added.
+e200_references/cores/e200z4 Power Architecture Core Reference Manual [e200z4RM].pdf		core	Supports e200z446n3, which is an existing processor. e200z450n3 is named only as another product line.	No CPU added for e200z450n3. e200z446n3 stays NoSchedModel.
+e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf		core	Facilities, debug registers, and Nexus for the existing e200z6. The errata and the addendum correct this revision.	e200z6 stays NoSchedModel. No CPU added.
+e200_references/cores/Errata to the e200z6 PowerPC Core Reference Manual [e200z6RMAD].pdf		core	Corrections to e200z6RM revision 0, including a cache-lock clear of approximately 134 cycles. Does not define a CPU.	The approximate cycle count is not a pipeline table, so no schedule row was added.
+e200_references/cores/Addendum to the e200z6 PowerPC Core Reference Manual [e200z6RMAD1].pdf		core	Adds debug-status events to the e200z6 manual: imprecise, unconditional, instruction complete, branch taken, interrupt, trap, address compare, return, external, counter, and critical interrupt.	No CPU added. LLDB keeps the Book E register names.
+e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf		core	Book E registers, debug, and embedded floating-point exceptions for the existing e200z759n3. No latency table was copied.	e200z759n3 stays NoSchedModel. No CPU added.
+e200_references/cores/e200z760n3 Power Architecture Core Reference Manual [e200z760RM].pdf	e200_references/cores/e200z760n3.pdf	core	The short filename is this manual plus one trailing byte. Printed cycle tables are already PPCE200Z760Model.	Schedule already taken from this manual. No second model.
+e200_references/cores/Using the Performance Monitor Unit on the e200z760n3 Power Architecture Core [AN4341].pdf		core	Performance-monitor registers PMGC0, PMLCa, PMLCb, and PMC0 through PMC3 on the existing e200z760n3.	No CPU added and no schedule row added.
+e200_references/peripherals/Generic Timer Module Specification Revision 1.5.5.1 [RM0361].pdf		peripheral	Generic timer module specification. Not an e200 instruction.	No instruction and no CPU added.
+e200_references/peripherals/The Clock Monitor Unit (CMU) [AN12080].pdf		peripheral	Clock monitor for the oscillator and a selected clock. Not an e200 instruction.	No instruction and no CPU added.
+e200_references/peripherals/eTPU2 Time Base Running at Full Speed [AN4756].pdf		peripheral	eTPU time base. The note's eTPU instruction timing is not an e200 instruction.	No e200 instruction and no CPU added.
+e200_references/peripherals/MPC5500 and MPC5600 Nexus Support Overview [AN4088].pdf		peripheral	Nexus debug visibility for MPC5500 and MPC5600. Not an instruction set.	No instruction and no CPU added.
+e200_references/abi/PowerPC Embedded Application Binary Interface 32-Bit Implementation [PPCEABI].pdf		abi	Relocation calculations and the small-data bases already applied by the 32-bit linker.	Already applied. No further tool change.
+e200_references/abi/Power Architecture 32-bit Application Binary Interface Supplement 1.0 Embedded.pdf		abi	Embedded 32-bit ABI supplement. No opcode table and no core.	No instruction and no CPU added.
+e200_references/abi/PowerPC e500 Application Binary Interface User's Guide [E500ABIUG].pdf		abi	e500 ABI. Not an e200 core.	No instruction and no CPU added.
+e200_references/boards/DEVKIT-MPC5744P Schematic Rev E1 [SCH-29333].pdf		board	Board schematic. No instruction and no core name.	No CPU added.
+e200_references/boards/DEVKIT-MPC5748G Schematic Rev B [SCH-29030].pdf		board	Board schematic revision B. No instruction and no core name.	No CPU added.
+e200_references/boards/DEVKIT-MPC5748G Schematic Rev D [SCH-29030].pdf		board	Board schematic revision D. No instruction and no core name.	No CPU added.
+e200_references/boards/DEVKIT-MPC5748G Quick Start Guide.pdf		board	Quick start guide names the e200Z2 and e200Z4 families.	Family names only. No CPU added.
+e200_references/chips/A Guide to Transitioning from the MPC556x to the MPC5644A [AN4113].pdf		chip	Names e200z4 and e200z6. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5534 Microcontroller Reference Manual [MPC5534RM].pdf		chip	Names e200z3 and e200z6. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5553 Microcontroller Data Sheet [MPC5553].pdf		chip	Does not print an e200 core name. The paired reference manual is indexed separately. No CPU added.	No CPU added.
+e200_references/chips/MPC5553 and MPC5554 Microcontroller Reference Manual [MPC5553_MPC5554_RM].pdf		chip	Names e200z6. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5554 Microcontroller Data Sheet [MPC5554].pdf		chip	Does not print an e200 core name. The paired reference manual is indexed separately. No CPU added.	No CPU added.
+e200_references/chips/MPC5565 Microcontroller Data Sheet [MPC5565].pdf		chip	Does not print an e200 core name. The paired reference manual is indexed separately. No CPU added.	No CPU added.
+e200_references/chips/MPC5565 Microcontroller Reference Manual [MPC5565RM].pdf		chip	Names e200z6. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5566 Microcontroller Data Sheet [MPC5566].pdf		chip	Does not print an e200 core name. The paired reference manual is indexed separately. No CPU added.	No CPU added.
+e200_references/chips/MPC5566 Microcontroller Reference Manual [MPC5566RM].pdf		chip	Names e200z6. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5566 Rev 0 Chip Errata [MPC5566_REV0].pdf		chip	Names e200z6. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5566 to MPC5674F Migration Guide [AN3903].pdf		chip	Names e200z6 and e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5604P Microcontroller Data Sheet [MPC5604P].pdf		chip	Names e200z0, e200z0h, and e200z6. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5604P Microcontroller Reference Manual [MPC560XPRM].pdf		chip	Names e200z0 and e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5607B Microcontroller Data Sheet [MPC5607B].pdf		chip	Names e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5607B Microcontroller Reference Manual [MPC5607BRM].pdf		chip	Names e200z0 and e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5644A Microcontroller Data Sheet [MPC5644A].pdf		chip	Names e200z3, e200z4, and e200z448n3. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf		chip	Names e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5674F ECC Initialization and Application Information [AN4513].pdf		chip	Does not print an e200 core name. The paired reference manual is indexed separately. No CPU added.	No CPU added.
+e200_references/chips/MPC5674F Microcontroller Data Sheet [MPC5674F].pdf		chip	Names e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 6 [MPC5674FRM].pdf		chip	Names e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5674F Microcontroller Reference Manual Rev 7 [MPC5674FRM].pdf		chip	Names e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5674F Software Initialization and Optimization [AN4097].pdf		chip	Does not print an e200 core name. The paired reference manual is indexed separately. No CPU added.	No CPU added.
+e200_references/chips/MPC5674F to MPC5676R Migration Guide [AN4175].pdf		chip	Names e200z7, e200z759, and e200z760. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5676R Microcontroller Reference Manual [MPC5676RRM].pdf		chip	Names e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC567xF and MPC5676R Hardware Requirements and Example Circuits [AN3971].pdf		chip	Names e200z7, e200z759, and e200z760. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5743R Single-Core Initialization [AN5234].pdf		chip	Names e200z424 and e200z425. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5744P Reference Manual [MPC5744PRM].pdf		chip	Names e200z424, e200z4251n3, and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5746C Microcontroller Data Sheet [MPC5746C].pdf		chip	Names e200z2 and e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5746C Reference Manual [MPC5746CRM].pdf		chip	Names e200z2 and e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5746RRM.pdf		chip	Names E200 z424 and E200 z425. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5748G Microcontroller Data Sheet [MPC5748G].pdf		chip	Names e200z2 and e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5748G Reference Manual [MPC5748GRM].pdf		chip	Names e200z2 and e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC574xG and MPC574xC Clock Calculator Guide [AN5392].pdf		chip	Names e200z2 and e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5777C Mask Set Errata 2N45H [MPC5777C_2N45H].pdf		chip	Names e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5777C Mask Set Errata 3N45H [MPC5777C_3N45H].pdf		chip	Names e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5777C Microcontroller Data Sheet [MPC5777C].pdf		chip	Names e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5777C Reference Manual [MPC5777CRM].pdf		chip	Names e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5777M Microcontroller Data Sheet [MPC5777M].pdf		chip	Names e200z0, e200z4, and e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5777M Reference Manual Rev 4.2 [MPC5777MRM].pdf		chip	Names z4 and e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/MPC5777M Reference Manual Rev 4.3 [MPC5777MRM].pdf		chip	Names z4 and e200z7. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/S32R274RM.pdf		chip	Names e200z4201n3, e200z419, and e200z7260n3. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/S32R372RM.pdf		chip	Names e200z7260n3. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Data Sheet [SPC560B50].pdf		chip	Names e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC560B40x SPC560B50x SPC560C40x SPC560C50x Reference Manual [RM0017].pdf		chip	Names e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC560B54x SPC560B60x and SPC560B64x Reference Manual [RM0037].pdf		chip	Names e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC560D30 and SPC560D40 Reference Manual [RM0045].pdf		chip	Names e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC560P34 and SPC560P40 Reference Manual [RM0046].pdf		chip	Names e200z0 and e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC560P44Lx and SPC560P50Lx Reference Manual [RM0022].pdf		chip	Names e200z0 and e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC563Mxx Reference Manual [RM0015].pdf		chip	Names e200z335. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC564A70B4 and SPC564A70L7 Data Sheet [SPC564A70].pdf		chip	Names e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC564A70B4 and SPC564A70L7 Reference Manual [RM0068].pdf		chip	Names e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC564A74xx and SPC564A80xx Data Sheet [SPC564A80].pdf		chip	Names e200z3 and e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC564A74xx and SPC564A80xx Reference Manual [RM0029].pdf		chip	Names e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC564Bxx and SPC56ECxx Data Sheet [SPC564B].pdf		chip	Names e200z0, e200z0h, and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC564Bxx and SPC56ECxx Reference Manual [RM0070].pdf		chip	Names e200z0h and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC56AP60x SPC56AP54x SPC560P60x SPC560P54x Data Sheet [SPC56AP54L3].pdf		chip	Names e200z0 and e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf		chip	Names e200z4 and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC56EL60x SPC56EL54x SPC564L60x SPC564L54x Data Sheet [SPC56EL60].pdf		chip	Names e200z4 and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC56xP60x and SPC56xP54x Reference Manual [RM0083].pdf		chip	Names e200z0 and e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC570Sx Reference Manual [RM0349].pdf	e200_references/chips/rm0349-spc570sx-32bit-power-architecture-microcontroller-for-automotive-asild-applications-stmicroelectronics.pdf	chip	Names e200z0h. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC572Lx Reference Manual [RM0400].pdf		chip	Names e200z2 and e200z215An3. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC574Kx Reference Manual [RM0408].pdf		chip	Names e200z2, e200z4, e200z410Dn3, e200z409D, and e200z225Bn3. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC574Sx Reference Manual [RM0387].pdf		chip	Names e200z420n3. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC58 2B Line Reference Manual [RM0403].pdf		chip	Names e200z215 and e200z215An3. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC58 4B Line Reference Manual [RM0449].pdf		chip	Names e200z420, e200z420n3, and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC58 C Line Reference Manual [RM0407].pdf		chip	Names e200z420, e200z420n3, and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC58 E and G Line Reference Manual [RM0391].pdf		chip	Names e200z4, e200z420n3, e200z425n3, and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf		chip	Names e200z425, e200z4256n3, e200z4246, and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC58EHx and SPC58NHx H Line Data Sheet [DS12304].pdf		chip	Names e200z4. Confirms that core or family only. No CPU added.	No CPU added.
+e200_references/chips/SPC58xNx Reference Manual [RM0421].pdf		chip	Names e200z4, e200z4256n3, e200z4246, and e200z4d. Confirms that core or family only. No CPU added.	No CPU added.
