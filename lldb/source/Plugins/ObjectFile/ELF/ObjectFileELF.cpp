@@ -836,6 +836,33 @@ uint32_t ObjectFileELF::GetAddressByteSize() const {
   return m_data_nsp->GetAddressByteSize();
 }
 
+/*
+ * Purpose: Tell the disassembler that an address belongs to a VLE section or segment.
+ * Rationale: VLEPIM section 2.2.2 puts SHF_PPC_VLE on the section and PF_PPC_VLE on the segment. The alternate decoder is selected from that address class.
+ * Assumptions: A code address outside both flags is classic PowerPC. The section list and the program headers are already readable here.
+ * Constraints: Only EM_PPC is tested. A data address is not reclassified.
+ * Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.2
+ * Reference: Req: SRS144, plans/20261210_213234_e200-all-llvm-tools.md
+ */
+static bool PPCAddressUsesVLE(ObjectFileELF &obj, addr_t file_addr) {
+  if (obj.GetArchitecture().GetMachine() != llvm::Triple::ppc)
+    return false;
+  if (SectionList *sections = obj.GetSectionList()) {
+    if (SectionSP sect = sections->FindSectionContainingFileAddress(file_addr)) {
+      if (sect->Get() & SHF_PPC_VLE)
+        return true;
+    }
+  }
+  for (const ELFProgramHeader &phdr : obj.ProgramHeaders()) {
+    if (phdr.p_type != PT_LOAD || (phdr.p_flags & PF_PPC_VLE) == 0 ||
+        phdr.p_memsz == 0)
+      continue;
+    if (file_addr >= phdr.p_vaddr && file_addr < phdr.p_vaddr + phdr.p_memsz)
+      return true;
+  }
+  return false;
+}
+
 AddressClass ObjectFileELF::GetAddressClass(addr_t file_addr) {
   Symtab *symtab = GetSymtab();
   if (!symtab)
@@ -850,6 +877,9 @@ AddressClass ObjectFileELF::GetAddressClass(addr_t file_addr) {
   auto res = ObjectFile::GetAddressClass(file_addr);
   if (res != AddressClass::eCode)
     return res;
+
+  if (PPCAddressUsesVLE(*this, file_addr))
+    return AddressClass::eCodeAlternateISA;
 
   auto ub = m_address_class_map.upper_bound(file_addr);
   if (ub == m_address_class_map.begin()) {
