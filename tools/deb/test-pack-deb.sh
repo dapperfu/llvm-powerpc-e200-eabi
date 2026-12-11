@@ -32,7 +32,7 @@ for cmd in gcc readelf dpkg-deb dpkg; do
     fi
 done
 
-prefix=/opt/e200_toolchain
+prefix=/opt/e200-toolchain
 stage=$tmp/stage
 out=$tmp/out
 src=$tmp/src
