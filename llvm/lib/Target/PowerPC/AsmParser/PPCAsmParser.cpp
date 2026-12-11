@@ -1264,6 +1264,19 @@ void PPCAsmParser::processInstruction(MCInst &Inst,
     break;
   }
   case PPC::MFTB: {
+    /*
+     * Purpose: Reject a time-base read on a processor that does not implement it.
+     * Rationale: VLEPEM leaves mftb to the EREF, and a core without that facility must not emit the instruction.
+     * Assumptions: FeatureMFTB is set only on processors whose manual defines the time base.
+     * Constraints: The diagnostic replaces the instruction. It does not invent a runtime call.
+     * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 1.3
+     * Reference: [Req: SRS074], plans/2026-12-10_open-code-requirements.md
+     */
+    if (!getSTI().hasFeature(PPC::FeatureMFTB)) {
+      Error(((PPCOperand &)*Operands[0]).getStartLoc(),
+            "time base is not implemented on this processor");
+      return;
+    }
     if (getSTI().hasFeature(PPC::FeatureMFTB)) {
       assert(Inst.getNumOperands() == 2 && "Expecting two operands");
       Inst.setOpcode(PPC::MFSPR);
