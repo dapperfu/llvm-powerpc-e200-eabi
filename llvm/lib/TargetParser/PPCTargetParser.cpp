@@ -169,7 +169,7 @@ bool isValidFeatureName(StringRef Name) {
 // Purpose: Tell the driver which e200 spellings are VLE, classic, or soft-float only.
 // Rationale: The capability rows prohibit some encoding and float combinations, and the driver must reject those before it writes a file.
 // Assumptions: Aliases have already been normalized to the core spelling.
-// Constraints: s32r372 is not a confirmed alias. mpc5746c, the lockstep checkers, and the names SSS045 and SSS076 reject are not CPUs.
+// Constraints: s32r372 is not a confirmed alias. mpc5746c, mpc5748g, the short family names, the lockstep checkers, and the names SSS045 and SSS076 reject are not CPUs.
 // Reference: [Req: IRS083], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: IRS098], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: IRS099], plans/2026-12-10_open-code-requirements.md
@@ -206,7 +206,12 @@ bool e200HardFloatProhibited(StringRef CPU) {
 
 StringRef e200RejectedCPU(StringRef CPU) {
   return StringSwitch<StringRef>(CPU)
-      .Case("mpc5746c", "use -mcpu=e200z4204n3 or -mcpu=e200z210n3")
+      .Cases({"mpc5746c", "mpc5748g"},
+             "use -mcpu=e200z4204n3 or -mcpu=e200z210n3")
+      .Cases({"e200z4", "e200z420"},
+             "use the full core name, such as -mcpu=e200z4204n3")
+      .Cases({"e200z2", "e200z210"}, "use -mcpu=e200z210n3")
+      .Case("e200z7", "not an alias of e200z760 or e200z759n3")
       .Cases({"e200z4246", "e200z758", "e200z424", "e200z709", "e200z719"},
              "a lockstep checker is not a selectable processor")
       .Case("s32r372", "s32r372 is not a confirmed alias")
