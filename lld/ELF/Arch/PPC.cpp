@@ -661,6 +661,9 @@ static const OutputSection *getSymOutputSection(const Symbol &sym) {
 // [Req: SRS116]
 // [Req: SRS117]
 
+// Reports an error when a VLE branch target is outside the range of its
+// instruction (R_PPC_VLE_REL8, REL15 and REL24).
+// Implements: SRS127
 void PPC::relocate(uint8_t *loc, const Relocation &rel, uint64_t val) const {
   RelType newType;
   std::tie(newType, val) = fromDTPREL(rel.type, val);
