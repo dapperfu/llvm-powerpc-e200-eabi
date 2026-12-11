@@ -836,6 +836,8 @@ GetDISourceLanguageName(const CodeGenModule &CGM) {
   return llvm::DISourceLanguageName(LangTag, LangVersion);
 }
 
+// Describes the compilation unit when debug information is requested.
+// Implements: SRS148
 void CGDebugInfo::CreateCompileUnit() {
   SmallString<64> Checksum;
   std::optional<llvm::DIFile::ChecksumKind> CSKind;

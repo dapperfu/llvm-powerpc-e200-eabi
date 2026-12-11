@@ -1278,6 +1278,9 @@ sortGlobalExprs(SmallVectorImpl<DwarfCompileUnit::GlobalExpr> &GVEs) {
 // Emit all Dwarf sections that should come prior to the content. Create
 // global DIEs and emit initial debug info sections. This is invoked by
 // the target AsmPrinter.
+// Emits the DWARF units that describe the compilation units, functions,
+// types and variables of the module.
+// Implements: SRS148
 void DwarfDebug::beginModule(Module *M) {
   DebugHandlerBase::beginModule(M);
 
