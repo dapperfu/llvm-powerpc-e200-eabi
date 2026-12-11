@@ -99,6 +99,14 @@ def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
 // Reference: e200_references/instructions/AN4802.pdf, Table 3
 def FeatureScalarEFP : SubtargetFeature<"scalar-efp", "HasScalarEFP", "true",
                                         "Scalar embedded floating point in general-purpose registers">;
+// Purpose: Name the lightweight signal processing unit as its own subtarget feature.
+// Rationale: LSP shares primary opcode 4 with AltiVec and is not the SPE instruction set.
+// Assumptions: Encodings are the ones printed in LSPAPURM Table 15.
+// Constraints: This feature does not imply FeatureSPE, FeatureFPU, or FeatureHardFloat.
+// Reference: [Req: SRS239], plans/2026-12-10_lsp-spe2.md
+// Reference: e200_references/instructions/LSPAPURM.pdf, Table 15
+def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
+                                  "Enable Lightweight Signal Processing instructions">;
 def FeatureMFOCRF    : SubtargetFeature<"mfocrf","HasMFOCRF", "true",
                                         "Enable the MFOCRF instruction">;
 def FeatureFSqrt     : SubtargetFeature<"fsqrt","HasFSQRT", "true",
@@ -403,6 +411,7 @@ def IsPPC4xx  : Predicate<"Subtarget->isPPC4xx()">;
 def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
 def HasSPE  : Predicate<"Subtarget->hasSPE()">;
+def HasLSP : Predicate<"Subtarget->hasLSP()">;
 // Purpose: Select VLE encodings only for a processor that has variable-length encoding.
 // Rationale: Classic and VLE patterns match the same loads, stores, compares, and branches.
 // Assumptions: FeatureVLE is the subtarget bit the driver sets with +vle.
