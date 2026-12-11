@@ -133,7 +133,9 @@ static bool isSPEVectorType(EVT VT) {
 // [Req: SRS056]
 // [Req: SRS077]
 // [Req: SRS079]
-
+// Expands i64 multiply and shifts inline and makes i64 divide and remainder
+// calls to the runtime library.
+// Implements: SRS058
 PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
                                      const PPCSubtarget &STI)
     : TargetLowering(TM, STI), Subtarget(STI) {
@@ -321,9 +323,6 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
 
   // Don't use SMUL_LOHI/UMUL_LOHI or SDIVREM/UDIVREM to lower SREM/UREM.
   setOperationAction(ISD::UMUL_LOHI, MVT::i32, Expand);
-  // i64 multiply is expanded inline; i64 divide and remainder become calls
-  // to the runtime library.
-  // [Req: SRS058]
   setOperationAction(ISD::SMUL_LOHI, MVT::i32, Expand);
   setOperationAction(ISD::UMUL_LOHI, MVT::i64, Expand);
   setOperationAction(ISD::SMUL_LOHI, MVT::i64, Expand);
@@ -791,7 +790,6 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
     setOperationAction(ISD::SRL_PARTS, MVT::i64, Custom);
   } else {
     // 32-bit PowerPC wants to expand i64 shifts itself.
-    // [Req: SRS058]
     setOperationAction(ISD::SHL_PARTS, MVT::i32, Custom);
     setOperationAction(ISD::SRA_PARTS, MVT::i32, Custom);
     setOperationAction(ISD::SRL_PARTS, MVT::i32, Custom);
