@@ -1374,13 +1374,20 @@ void PPCAsmParser::processInstruction(MCInst &Inst,
 static std::string PPCMnemonicSpellCheck(StringRef S, const FeatureBitset &FBS,
                                          unsigned VariantID = 0);
 
-// Check that the register+immediate memory operand is in the right position and
-// is expected by the instruction. Returns true if the memory operand syntax is
-// valid; otherwise, returns false.
+/*
+ * Purpose: Accept a VLE memory operand either as the whole instruction or after one register.
+ * Rationale: EB696 load and store multiple mnemonics are written D8(RA), while a normal load is written RT, D(RA). The base register is the last operand in both forms.
+ * Assumptions: A memory instruction has one base register and it is the last parsed operand. The mnemonic occupies index 0.
+ * Constraints: The base is accepted at index 2 or index 3 only. An instruction that is not MemriOp still rejects a parenthesized base.
+ * Reference: e200_references/instructions/New VLE Instructions for Improving Interrupt Handler Efficiency [EB696].pdf, section 5
+ * Reference: Req: SRS031, plans/20261210_213234_e200-all-llvm-tools.md
+ */
 static bool validateMemOp(const OperandVector &Operands, bool isMemriOp) {
   for (size_t idx = 0; idx < Operands.size(); ++idx) {
     const PPCOperand &Op = static_cast<const PPCOperand &>(*Operands[idx]);
-    if (Op.isMemOpBase() != (idx == 3 && isMemriOp))
+    bool ExpectBase = isMemriOp && idx + 1 == Operands.size() &&
+                      (idx == 2 || idx == 3);
+    if (Op.isMemOpBase() != ExpectBase)
       return false;
   }
   return true;
