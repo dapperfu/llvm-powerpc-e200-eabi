@@ -296,6 +296,7 @@ bool PPC::needsThunk(RelExpr expr, RelType type, const InputFile *file,
 // input object carries it. Other e_flags bits are not defined for 32-bit
 // PowerPC and are dropped.
 // Implements: SRS130
+// Implements: IRS020
 uint32_t PPC::calcEFlags() const {
   uint32_t flags = 0;
   for (InputFile *f : ctx.objectFiles) {

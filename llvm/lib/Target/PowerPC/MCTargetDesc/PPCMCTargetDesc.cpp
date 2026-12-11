@@ -557,6 +557,7 @@ public:
 class PPCTargetELFStreamer : public PPCTargetStreamer {
 public:
   // Implements: SRS044
+  // Implements: IRS020
   PPCTargetELFStreamer(MCStreamer &S, const Triple &TT)
       : PPCTargetStreamer(S) {
     // An object for a 32-bit embedded ABI target carries EF_PPC_EMB.

@@ -1,5 +1,6 @@
 # REQUIRES: ppc
 ## Verifies: SRS130
+## Verifies: IRS020
 ## The linker writes a 32-bit big-endian EM_PPC executable with the entry
 ## address and EF_PPC_EMB when an input object carries EF_PPC_EMB, and flags 0
 ## when no input carries it.

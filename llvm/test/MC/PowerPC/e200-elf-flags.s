@@ -1,4 +1,5 @@
 # Verifies: SRS044
+# Verifies: IRS020
 # The assembler writes a 32-bit big-endian EM_PPC relocatable object with
 # EF_PPC_EMB (0x80000000) for the embedded ABI triples, and leaves the flag
 # off for other 32-bit and 64-bit PowerPC triples.
