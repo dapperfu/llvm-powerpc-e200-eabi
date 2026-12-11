@@ -729,6 +729,9 @@ llvm::DIFile *CGDebugInfo::createFile(
   return F;
 }
 
+// Applies -ffile-prefix-map and -fdebug-prefix-map so that debug information
+// does not depend on the build directory.
+// Implements: SRS156
 std::string CGDebugInfo::remapDIPath(StringRef Path) const {
   return CGM.getCodeGenOpts().remapDebugPathPrefix(Path);
 }

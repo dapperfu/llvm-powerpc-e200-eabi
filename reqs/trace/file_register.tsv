@@ -23,6 +23,7 @@ clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150	Passe
 clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
 clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
 clang/lib/CodeGen/Targets/PPC.cpp	required	SRS087,IRS033	Classifies PPC32 return values, including aggregates, for the e200 ABI.	
+clang/lib/CodeGen/CGDebugInfo.cpp	required	SRS156	Remaps debug information paths so that output does not depend on the build directory.	
 clang/test/CodeGenCXX/ppc-eabi-mangle.cpp	required	SRS112	Regression test for: C++ binary interface.	
 clang/test/CodeGen/PowerPC/lsp-builtins.c	required	SRS240,STD117	Clang test that the LSP builtins lower to the LSP intrinsics.	
 clang/test/CodeGen/PowerPC/ppc32-sdata.c	required	SRS071,IRS005	Regression test for: Small data areas; Small data options.	SRS212: runs only under e200z4, none of which a requirement names
@@ -103,6 +104,7 @@ llvm/lib/MC/MCAsmInfoELF.cpp	required	IRS017	Prints the section flag character t
 llvm/lib/MC/MCParser/ELFAsmParser.cpp	required	IRS017,IRS016,SRS041	Parses the ELF section and symbol directives, including the VLE section flag character in the .section directive.	
 llvm/lib/MC/MCParser/AsmParser.cpp	required	IRS016,SRS041,SRS048	Parses the generic data, alignment, macro, conditional, include, call frame and line directives, and generates line information for assembly sources with -g.	
 llvm/lib/MC/MCELFStreamer.cpp	required	SRS047	Records the type, size, binding and visibility of each symbol.	
+llvm/lib/MC/MCContext.cpp	required	SRS156	Remaps the paths the assembler writes so that output does not depend on the build directory.	
 llvm/lib/ObjectYAML/ELFYAML.cpp	required	SRS143	Names the VLE section and segment flags in the YAML form of target files used by the inspection utilities.	
 llvm/lib/TargetParser/PPCTargetParser.cpp	required	IRS002,IRS052,SRS207,IRS047,IRS057,SRS180,SRS213,SRS238	Maps the MPC5744P device name to its core so that -mcpu=mpc5744p selects the e200z4251n3.	
 llvm/lib/Target/PowerPC/AsmParser/PPCAsmParser.cpp	required	SRS034,SRS035,SRS031,SRS033,SRS220,SRS221	Parses VLE instructions and rejects out-of-range operands, unencodable registers and non-VLE mnemonics.	

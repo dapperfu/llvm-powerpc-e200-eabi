@@ -958,6 +958,8 @@ void MCContext::addDebugPrefixMapEntry(const std::string &From,
   DebugPrefixMap.emplace_back(From, To);
 }
 
+// Applies the debug prefix map to paths the assembler writes.
+// Implements: SRS156
 void MCContext::remapDebugPath(SmallVectorImpl<char> &Path) {
   for (const auto &[From, To] : llvm::reverse(DebugPrefixMap))
     if (llvm::sys::path::replace_path_prefix(Path, From, To))

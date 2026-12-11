@@ -81,7 +81,6 @@ SRS149	C1	code	DEFECT: PPCMCAsmInfo sets MinInstAlignment 4, so the line table m
 SRS152	C1,C2	baseline	output file removal on error
 SRS153	C1,C2	baseline	crash handling
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only
-SRS156	C1	baseline	Verified by ppc-e200-reproducible.c; C1 needs links at the baseline determinism code.
 SRS157	C1,C2	code	version with revision/config; runtime version symbol
 SRS158	C1,C2	baseline	-frecord-command-line
 SRS159	C1,C2	code	qualified-configuration driver mode
