@@ -107,6 +107,14 @@ def FeatureScalarEFP : SubtargetFeature<"scalar-efp", "HasScalarEFP", "true",
 // Reference: e200_references/instructions/LSPAPURM.pdf, Table 15
 def FeatureLSP : SubtargetFeature<"lsp", "HasLSP", "true",
                                   "Enable Lightweight Signal Processing instructions">;
+// Purpose: Name SPE version 2 without turning on SPE version 1.1.
+// Rationale: SPE2PIM is the mnemonic authority, and FeatureEFPU2 implies FeatureSPE.
+// Assumptions: SPE2PIM Rev. 1.0-2 prints C intrinsic mappings and does not print opcode bits.
+// Constraints: No SPE2 machine instruction is defined until that manual prints an encoding.
+// Reference: [Req: SRS246], plans/2026-12-10_lsp-spe2.md
+// Reference: e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf
+def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
+                                   "Enable SPE version 2">;
 def FeatureMFOCRF    : SubtargetFeature<"mfocrf","HasMFOCRF", "true",
                                         "Enable the MFOCRF instruction">;
 def FeatureFSqrt     : SubtargetFeature<"fsqrt","HasFSQRT", "true",
@@ -412,6 +420,7 @@ def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
 def HasSPE  : Predicate<"Subtarget->hasSPE()">;
 def HasLSP : Predicate<"Subtarget->hasLSP()">;
+def HasSPE2 : Predicate<"Subtarget->hasSPE2()">;
 // Purpose: Select VLE encodings only for a processor that has variable-length encoding.
 // Rationale: Classic and VLE patterns match the same loads, stores, compares, and branches.
 // Assumptions: FeatureVLE is the subtarget bit the driver sets with +vle.
