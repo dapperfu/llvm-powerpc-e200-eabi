@@ -4782,6 +4782,9 @@ static bool getDebugSimpleTemplateNames(const ToolChain &TC, const Driver &D,
   return true;
 }
 
+// For the e200z4251n3, requests call frame information in .debug_frame even
+// without -g (-fforce-dwarf-frame).
+// Implements: IRS038
 static void
 renderDebugOptions(const ToolChain &TC, const Driver &D, const llvm::Triple &T,
                    const ArgList &Args, types::ID InputType,

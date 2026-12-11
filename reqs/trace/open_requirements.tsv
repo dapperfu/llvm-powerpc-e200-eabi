@@ -13,7 +13,6 @@ IRS030	C1,C2	baseline	clang record layout
 IRS034	C1,C2	baseline	RuntimeLibcalls names
 IRS035	C1,C2	baseline	Itanium C++ ABI
 IRS037	C1,C2	code	Baseline uses GCC DWARF numbers (LR 65, CR fields 68-75, CTR 66); Power-Arch-32-bit-ABI-supp-1.0-Embedded Table 3-34 gives CR 64, SPRs 100+SPR (LR 108, CTR 109), SPE high parts 1200-1231. Changing them breaks GDB compatibility; needs a decision.
-IRS038	C1,C2	baseline	AsmPrinter CFI sections
 IRS039	C1,C2	baseline	lld ScriptParser
 IRS040	C1	test	demonstration image with boot header (plans/tools/e200_image_example)
 IRS041	C1,C2	baseline	llvm-objcopy srec/ihex/binary

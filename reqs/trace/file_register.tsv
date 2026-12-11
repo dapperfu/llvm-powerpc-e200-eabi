@@ -19,7 +19,7 @@ clang/lib/Driver/ToolChains/Arch/PPC.cpp	required	IRS004,SRS083,SRS221,IRS056,IR
 clang/lib/Driver/ToolChains/Arch/PPC.h	required	IRS004	Selects embedded or all-software floating point for the processor.	
 clang/lib/Driver/ToolChains/BareMetal.cpp	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
 clang/lib/Driver/ToolChains/BareMetal.h	required	SRS106	Links PowerPC EABI bare-metal programs with the toolchain's own linker and runtime.	
-clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150	Passes the target options, including the small data options, to the compiler.	
+clang/lib/Driver/ToolChains/Clang.cpp	required	IRS005,SRS107,SRS084,SRS150,IRS038	Passes the target options, including the small data options, to the compiler.	
 clang/lib/Driver/ToolChains/CommonArgs.cpp	required	IRS036	Defaults to DWARF 4 for the e200z4251n3 (IRS036).	
 clang/lib/Frontend/InitPreprocessor.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
 clang/lib/CodeGen/Targets/PPC.cpp	required	SRS087,IRS033	Classifies PPC32 return values, including aggregates, for the e200 ABI.	
@@ -35,6 +35,7 @@ clang/test/CodeGen/PowerPC/ppc-e200-sections.c	required	IRS025	Checks the sectio
 clang/test/CodeGen/PowerPC/ppc-sfvarargs.c	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 clang/test/CodeGen/PowerPC/e200-abi-return-aggregate.test	required	SRS087	Checks that small aggregates return in registers and larger ones in memory.	
 clang/test/CodeGen/PowerPC/e200-va-list.test	required	IRS033	Checks the SVR4 va_list layout and va_arg of a double without floating-point registers.	
+clang/test/CodeGen/PowerPC/e200-cfi-sections.test	required	IRS038	Checks that call frame information is in .debug_frame, and also in .eh_frame with C++ exceptions.	
 clang/test/Driver/baremetal-multilib-ppc-e200.yaml	required	SRS108	Regression test for: Runtime library selection.	SRS212: also runs under e200z1, e200z4
 clang/test/Driver/ppc-e200-ambiguous.c	required	SRS238,SRS207,SRS217,IRS054	Rejects preproduction and ambiguous MPC5777 names; keeps other family rejects.	
 clang/test/Driver/ppc-e200-baremetal.c	required	SRS106	Checks that the driver uses ld.lld and the toolchain runtime directory and runs no GCC tool.	
@@ -182,6 +183,7 @@ llvm/lib/Target/PowerPC/PPCVLEPrepare.cpp	required	SRS059	Prepares constants for
 llvm/lib/Target/PowerPC/PPCVLESizeReduction.cpp	required	SRS100,SRS101,SRS097,SRS099	Replaces 32-bit VLE instructions by 16-bit forms with the same effect.	
 llvm/lib/CodeGen/SelectionDAG/SelectionDAG.cpp	required	SRS066	Lowers memory block copy, move and set inline or to calls of the runtime interface.	
 llvm/lib/CodeGen/CommandFlags.cpp	required	IRS007	Reads -mcpu and -mattr for the code generator.	
+llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp	required	IRS038	Chooses the section of the call frame information.	
 llvm/test/CodeGen/PowerPC/2008-03-05-RegScavengerAssert.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/e200-cpus.ll	required	SRS004	Regression test for: Processor model.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
 llvm/test/CodeGen/PowerPC/e200-efp-compare.ll	required	SRS080	Regression test for: Comparisons with NaN operands.	

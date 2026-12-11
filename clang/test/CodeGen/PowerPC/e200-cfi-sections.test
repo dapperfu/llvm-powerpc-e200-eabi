@@ -1,0 +1,52 @@
+# RUN: rm -rf %t && split-file %s %t && cd %t
+#
+# Call frame information for debuggers is in .debug_frame; with C++
+# exception handling enabled it is also in .eh_frame. Without exception
+# handling there is no .eh_frame.
+#
+# Verifies: IRS038
+
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config \
+# RUN:   -O1 -g -c c.c -o c-g.o
+# RUN: llvm-readobj -S c-g.o | FileCheck %s --check-prefix=DBG
+# RUN: llvm-readobj -S c-g.o | FileCheck %s --check-prefix=NOEH
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config \
+# RUN:   -O1 -c c.c -o c.o
+# RUN: llvm-readobj -S c.o | FileCheck %s --check-prefix=DBG
+# RUN: llvm-readobj -S c.o | FileCheck %s --check-prefix=NOEH
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z425n3 --no-default-config \
+# RUN:   -O1 -g -c c.c -o c-z425.o
+# RUN: llvm-readobj -S c-z425.o | FileCheck %s --check-prefix=DBG
+# RUN: llvm-readobj -S c-z425.o | FileCheck %s --check-prefix=NOEH
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config \
+# RUN:   -O1 -g -fno-exceptions -c plain.cpp -o plain.o
+# RUN: llvm-readobj -S plain.o | FileCheck %s --check-prefix=DBG
+# RUN: llvm-readobj -S plain.o | FileCheck %s --check-prefix=NOEH
+# RUN: %clang --target=powerpc-unknown-eabi -mcpu=e200z4251n3 --no-default-config \
+# RUN:   -O1 -g -fexceptions -c eh.cpp -o eh.o
+# RUN: llvm-readobj -S eh.o | FileCheck %s --check-prefix=DBG
+# RUN: llvm-readobj -S eh.o | FileCheck %s --check-prefix=EH
+# RUN: llvm-dwarfdump --debug-frame eh.o | FileCheck %s --check-prefix=FDE
+
+# DBG:  Name: .debug_frame
+# NOEH-NOT: Name: .eh_frame
+# EH:   Name: .eh_frame
+# FDE:  .debug_frame contents:
+# FDE:  FDE
+
+#--- c.c
+void g(void);
+void f(void) { g(); }
+
+#--- plain.cpp
+void g();
+void f() { g(); }
+
+#--- eh.cpp
+void g();
+void f() {
+  try {
+    g();
+  } catch (...) {
+  }
+}

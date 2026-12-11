@@ -1417,6 +1417,9 @@ static bool emitDebugLabelComment(const MachineInstr *MI, AsmPrinter &AP) {
   return true;
 }
 
+// Puts call frame information in .eh_frame when exception handling needs it
+// and in .debug_frame for debug information or when forced.
+// Implements: IRS038
 AsmPrinter::CFISection
 AsmPrinter::getFunctionCFISectionType(const Function &F) const {
   // Ignore functions that won't get emitted.
