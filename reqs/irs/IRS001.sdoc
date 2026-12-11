@@ -546,10 +546,10 @@ RELATIONS:
 UID: IRS022
 TITLE: Relocation types
 STATEMENT: >>>
-The toolchain SHALL use the relocation types of PPC32ABI-EMB with their numbers, fields and calculations: the VLE types R_PPC_VLE_REL8 (216) to R_PPC_VLE_SDAREL_HA16D (232) and R_PPC_VLE_ADDR20 (233); the embedded types R_PPC_EMB_NADDR32 (101) to R_PPC_EMB_RELSDA (116); and the base types R_PPC_ADDR32, R_PPC_ADDR16, R_PPC_ADDR16_LO, R_PPC_ADDR16_HI, R_PPC_ADDR16_HA, R_PPC_REL32 and R_PPC_NONE.
+The toolchain SHALL use the relocation types printed by VLEPIM Table 2-4, with the calculations in that table: R_PPC_VLE_REL8 (216), R_PPC_VLE_REL15 (217), R_PPC_VLE_REL24 (218), R_PPC_VLE_LO16A (219), R_PPC_VLE_LO16D (220), R_PPC_VLE_HI16A (221), R_PPC_VLE_HI16D (222), R_PPC_VLE_HA16A (223), R_PPC_VLE_HA16D (224), R_PPC_VLE_SDA21 (225), R_PPC_VLE_SDA21_LO (226), R_PPC_VLE_SDAREL_LO16A (227), R_PPC_VLE_SDAREL_LO16D (228), R_PPC_VLE_SDAREL_HI16A (229), R_PPC_VLE_SDAREL_HI16D (230), R_PPC_VLE_SDAREL_HA16A (231), and R_PPC_VLE_SDAREL_HA16D (232). It SHALL also use R_PPC_VLE_ADDR20 (233). It SHALL use the embedded types R_PPC_EMB_NADDR32 (101), R_PPC_EMB_NADDR16 (102), R_PPC_EMB_NADDR16_LO (103), R_PPC_EMB_NADDR16_HI (104), R_PPC_EMB_NADDR16_HA (105), R_PPC_EMB_SDAI16 (106), R_PPC_EMB_SDA2I16 (107), R_PPC_EMB_SDA2REL (108), R_PPC_EMB_SDA21 (109), R_PPC_EMB_MRKREF (110), R_PPC_EMB_RELSEC16 (111), R_PPC_EMB_RELST_LO (112), R_PPC_EMB_RELST_HI (113), R_PPC_EMB_RELST_HA (114), R_PPC_EMB_BIT_FLD (115), and R_PPC_EMB_RELSDA (116), and the base types R_PPC_ADDR32, R_PPC_ADDR16, R_PPC_ADDR16_LO, R_PPC_ADDR16_HI, R_PPC_ADDR16_HA, R_PPC_REL32 and R_PPC_NONE.
 <<<
 COMMENT: >>>
-Qualification method: Test. Acceptance: Each type is emitted by the assembler under its number and applied by the linker with its calculation.
+Qualification method: Test. Acceptance: Each type is emitted by the assembler under its number and applied by the linker with its calculation. VLEPIM Rev. 1 Table 2-4 assigns 216 through 232. R_PPC_VLE_ADDR20 remains 233 because that table does not assign 233. The embedded names are the PPC32ABI-EMB numbers whose endpoints this requirement already named.
 <<<
 RELATIONS:
 - TYPE: Parent
