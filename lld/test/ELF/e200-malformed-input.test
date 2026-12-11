@@ -1,0 +1,116 @@
+# REQUIRES: ppc
+## Verifies: SRS162
+## The linker and the binary utilities report truncated and corrupted objects,
+## a truncated archive and a malformed linker script as errors: each exits
+## nonzero without crashing ("not" fails the test on a signal) and writes no
+## output file. The compiler and the assembler are checked in
+## clang/test/Driver/e200-malformed-input.c.
+
+# RUN: rm -rf %t && split-file %s %t && cd %t
+# RUN: llvm-mc -filetype=obj -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 g.s -o g.o
+# RUN: llvm-ar rcs g.a g.o
+# RUN: %python corrupt.py
+
+## trunc-hdr.o
+# RUN: not ld.lld -m elf32ppc trunc-hdr.o -o trunc-hdr.o.elf 2>&1 | FileCheck %s
+# RUN: not ls trunc-hdr.o.elf
+# RUN: not llvm-objcopy -O binary trunc-hdr.o trunc-hdr.o.bin 2>&1 | FileCheck %s
+# RUN: not ls trunc-hdr.o.bin
+# RUN: not llvm-strip trunc-hdr.o -o trunc-hdr.o.strip 2>&1 | FileCheck %s
+# RUN: not ls trunc-hdr.o.strip
+# RUN: not llvm-nm trunc-hdr.o 2>&1 | FileCheck %s
+# RUN: not llvm-size trunc-hdr.o 2>&1 | FileCheck %s
+# RUN: not llvm-objdump -d trunc-hdr.o 2>&1 | FileCheck %s
+# RUN: not llvm-readelf -a trunc-hdr.o 2>&1 | FileCheck %s
+# RUN: not llvm-dwarfdump trunc-hdr.o 2>&1 | FileCheck %s
+# RUN: not llvm-symbolizer --obj=trunc-hdr.o 0 2>&1 | FileCheck %s
+
+## trunc-mid.o
+# RUN: not ld.lld -m elf32ppc trunc-mid.o -o trunc-mid.o.elf 2>&1 | FileCheck %s
+# RUN: not ls trunc-mid.o.elf
+# RUN: not llvm-objcopy -O binary trunc-mid.o trunc-mid.o.bin 2>&1 | FileCheck %s
+# RUN: not ls trunc-mid.o.bin
+# RUN: not llvm-strip trunc-mid.o -o trunc-mid.o.strip 2>&1 | FileCheck %s
+# RUN: not ls trunc-mid.o.strip
+# RUN: not llvm-nm trunc-mid.o 2>&1 | FileCheck %s
+# RUN: not llvm-size trunc-mid.o 2>&1 | FileCheck %s
+# RUN: not llvm-objdump -d trunc-mid.o 2>&1 | FileCheck %s
+# RUN: not llvm-readelf -a trunc-mid.o 2>&1 | FileCheck %s
+# RUN: not llvm-dwarfdump trunc-mid.o 2>&1 | FileCheck %s
+# RUN: not llvm-symbolizer --obj=trunc-mid.o 0 2>&1 | FileCheck %s
+
+## bad-shoff.o
+# RUN: not ld.lld -m elf32ppc bad-shoff.o -o bad-shoff.o.elf 2>&1 | FileCheck %s
+# RUN: not ls bad-shoff.o.elf
+# RUN: not llvm-objcopy -O binary bad-shoff.o bad-shoff.o.bin 2>&1 | FileCheck %s
+# RUN: not ls bad-shoff.o.bin
+# RUN: not llvm-strip bad-shoff.o -o bad-shoff.o.strip 2>&1 | FileCheck %s
+# RUN: not ls bad-shoff.o.strip
+# RUN: not llvm-nm bad-shoff.o 2>&1 | FileCheck %s
+# RUN: not llvm-size bad-shoff.o 2>&1 | FileCheck %s
+# RUN: not llvm-objdump -d bad-shoff.o 2>&1 | FileCheck %s
+# RUN: not llvm-readelf -a bad-shoff.o 2>&1 | FileCheck %s
+# RUN: not llvm-dwarfdump bad-shoff.o 2>&1 | FileCheck %s
+# RUN: not llvm-symbolizer --obj=bad-shoff.o 0 2>&1 | FileCheck %s
+
+## bad-shnum.o
+# RUN: not ld.lld -m elf32ppc bad-shnum.o -o bad-shnum.o.elf 2>&1 | FileCheck %s
+# RUN: not ls bad-shnum.o.elf
+# RUN: not llvm-objcopy -O binary bad-shnum.o bad-shnum.o.bin 2>&1 | FileCheck %s
+# RUN: not ls bad-shnum.o.bin
+# RUN: not llvm-strip bad-shnum.o -o bad-shnum.o.strip 2>&1 | FileCheck %s
+# RUN: not ls bad-shnum.o.strip
+# RUN: not llvm-nm bad-shnum.o 2>&1 | FileCheck %s
+# RUN: not llvm-size bad-shnum.o 2>&1 | FileCheck %s
+# RUN: not llvm-objdump -d bad-shnum.o 2>&1 | FileCheck %s
+# RUN: not llvm-readelf -a bad-shnum.o 2>&1 | FileCheck %s
+# RUN: not llvm-dwarfdump bad-shnum.o 2>&1 | FileCheck %s
+# RUN: not llvm-symbolizer --obj=bad-shnum.o 0 2>&1 | FileCheck %s
+
+## trunc.a
+# RUN: not ld.lld -m elf32ppc trunc.a -o trunc.a.elf 2>&1 | FileCheck %s
+# RUN: not ls trunc.a.elf
+# RUN: not llvm-objcopy -O binary trunc.a trunc.a.bin 2>&1 | FileCheck %s
+# RUN: not ls trunc.a.bin
+# RUN: not llvm-strip trunc.a -o trunc.a.strip 2>&1 | FileCheck %s
+# RUN: not ls trunc.a.strip
+# RUN: not llvm-nm trunc.a 2>&1 | FileCheck %s
+# RUN: not llvm-size trunc.a 2>&1 | FileCheck %s
+# RUN: not llvm-objdump -d trunc.a 2>&1 | FileCheck %s
+# RUN: not llvm-readelf -a trunc.a 2>&1 | FileCheck %s
+# RUN: not llvm-dwarfdump trunc.a 2>&1 | FileCheck %s
+# RUN: not llvm-symbolizer --obj=trunc.a 0 2>&1 | FileCheck %s
+
+## Corrupted objects are rejected when an archive index is built from them.
+# RUN: not llvm-ar rcs bad.a bad-shoff.o 2>&1 | FileCheck %s
+# RUN: not ls bad.a
+
+## Truncated linker script.
+# RUN: not ld.lld -m elf32ppc -T trunc.lds g.o -o script.elf 2>&1 | FileCheck %s
+# RUN: not ls script.elf
+
+# CHECK: error:
+
+#--- g.s
+.globl _start
+_start:
+  se_blr
+.data
+.long 1
+
+#--- trunc.lds
+SECTIONS { .text : { *(.text)
+
+#--- corrupt.py
+import struct
+o = open("g.o", "rb").read()
+a = open("g.a", "rb").read()
+open("trunc-hdr.o", "wb").write(o[:40])
+open("trunc-mid.o", "wb").write(o[:200])
+d = bytearray(o)
+d[0x20:0x24] = struct.pack(">I", 0xFFFFFF00)  # e_shoff past the end
+open("bad-shoff.o", "wb").write(d)
+d = bytearray(o)
+d[0x30:0x32] = struct.pack(">H", 99)  # e_shnum larger than the table
+open("bad-shnum.o", "wb").write(d)
+open("trunc.a", "wb").write(a[: len(a) // 2])

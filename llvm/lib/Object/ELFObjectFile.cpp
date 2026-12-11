@@ -72,6 +72,8 @@ createPtr(MemoryBufferRef Object, bool InitContent) {
   return std::make_unique<ELFObjectFile<ELFT>>(std::move(*Ret));
 }
 
+// Returns an error, not a crash, for a truncated or corrupted ELF file.
+// Implements: SRS162
 Expected<std::unique_ptr<ObjectFile>>
 ObjectFile::createELFObjectFile(MemoryBufferRef Obj, bool InitContent) {
   std::pair<unsigned char, unsigned char> Ident =

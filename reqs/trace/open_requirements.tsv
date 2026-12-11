@@ -51,7 +51,6 @@ SRS158	C1,C2	code	Baseline clang -frecord-command-line writes the version and fu
 SRS159	C1,C2	code	qualified-configuration driver mode
 SRS160	C1	document	analysis
 SRS161	C1,C2	too-much	determined padding over all outputs
-SRS162	C1,C2	baseline	malformed input errors
 SRS163	C1,C2	document	depends on safety manual limitation list
 SRS164	C1	document	safety manual
 SRS165	C1	document	known defect list

@@ -83,6 +83,7 @@ clang/test/CodeGen/PowerPC/e200-freestanding-headers.c	required	SRS114	Checks th
 clang/test/CodeGen/PowerPC/e200-dwarf.c	required	SRS148	Checks the DWARF 4 and DWARF 5 description of units, functions, types and variables, and none without -g.	
 clang/test/Driver/e200-exit-status.c	required	IRS009	Checks the exit status of the compiler driver on valid and invalid inputs.	
 clang/test/Driver/e200-version.c	required	IRS012	Checks that the compiler driver prints its version and target for --version.	
+clang/test/Driver/e200-malformed-input.c	required	SRS162	Checks that the compiler and assembler reject malformed sources without crashing or writing output.	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
@@ -117,6 +118,7 @@ lld/ELF/LinkerScript.cpp	required	SRS122,SRS123	Applies memory regions, addresse
 lld/ELF/MarkLive.cpp	required	SRS125	Removes, under --gc-sections, the input sections not reachable from the roots.	
 lld/ELF/MapFile.cpp	required	IRS042,SRS126	Writes the link map.	
 lld/ELF/InputSection.cpp	required	SRS132	Applies relocations to the debug sections.	
+lld/ELF/ScriptLexer.cpp	required	SRS162	Reports malformed linker scripts.	
 lld/test/ELF/lto/ppc-e200-cpu.ll	required	SRS008	Checks that the linker's LTO accepts the e200z4251n3 and emits VLE code.	
 lld/test/ELF/ppc32-apuinfo.s	required	SRS129,IRS024	Regression test for: APU information merging; APU information section.	
 lld/test/ELF/ppc32-emb-spe.s	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
@@ -142,6 +144,7 @@ lld/test/ELF/e200-objcopy-load-addresses.s	required	SRS145	Checks the raw binary
 lld/test/ELF/e200-symbolize.test	required	SRS147	Checks llvm-symbolizer and llvm-addr2line on a linked e200 image, including an inlined frame.	
 lld/test/ELF/e200-tool-exit-status.s	required	IRS009	Checks the exit status of the assembler, code generator, linker and binary utilities on valid and invalid inputs.	
 lld/test/ELF/e200-tool-version.test	required	IRS012	Checks that the linker and the LLVM tools print their version for --version.	
+lld/test/ELF/e200-malformed-input.test	required	SRS162	Checks that the linker and binary utilities reject truncated and corrupted objects, archives and scripts without crashing or writing output.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -239,6 +242,7 @@ llvm/lib/ObjCopy/ELF/ELFObjcopy.cpp	required	SRS146	Removes symbols and debug se
 llvm/lib/DebugInfo/Symbolize/Symbolize.cpp	required	SRS147	Maps addresses to functions, source files and lines for llvm-symbolizer and llvm-addr2line.	
 llvm/lib/CodeGen/AsmPrinter/DwarfDebug.cpp	required	SRS148	Emits the DWARF debug information.	
 llvm/lib/Support/CommandLine.cpp	required	IRS012	Prints the LLVM tool version for --version.	
+llvm/lib/Object/ELFObjectFile.cpp	required	SRS162	Validates ELF input for the binary utilities. Also differs from the pinned baseline because upstream/main was merged (SSS037 build dependency).	SSS037: the file is an upstream change, not a change made for this specification
 llvm/test/CodeGen/PowerPC/2008-03-05-RegScavengerAssert.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/e200-cpus.ll	required	SRS004	Regression test for: Processor model.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
 llvm/test/CodeGen/PowerPC/e200-efp-compare.ll	required	SRS080	Regression test for: Comparisons with NaN operands.	

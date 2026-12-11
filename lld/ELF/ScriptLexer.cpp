@@ -75,6 +75,8 @@ std::string ScriptLexer::getCurrentLocation() {
 }
 
 // We don't want to record cascading errors. Keep only the first one.
+// Reports a malformed linker script as an error.
+// Implements: SRS162
 void ScriptLexer::setError(const Twine &msg) {
   if (errCount(ctx))
     return;
