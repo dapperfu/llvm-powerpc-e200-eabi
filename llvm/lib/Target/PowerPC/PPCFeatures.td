@@ -442,11 +442,13 @@ def NotE200Z760 : Predicate<"!Subtarget->isE200Z760()">,
 // Purpose: Select VLE encodings only for a processor that has variable-length encoding.
 // Rationale: Classic and VLE patterns match the same loads, stores, compares, and branches.
 // Assumptions: FeatureVLE is the subtarget bit the driver sets with +vle.
-// Constraints: NoVLE keeps the existing encodings for every other PowerPC processor.
+// Constraints: NoVLE keeps the existing encodings for every other PowerPC processor. The assembler matches a VLE mnemonic only when FeatureVLE is set.
 // Reference: [Req: SRS061], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS062], plans/2026-12-10_open-code-requirements.md
 // Reference: [Req: SRS063], plans/2026-12-10_open-code-requirements.md
-def HasVLE : Predicate<"Subtarget->hasVLE()">;
+// Reference: Req: SRS031, plans/20261210_213234_e200-all-llvm-tools.md
+def HasVLE : Predicate<"Subtarget->hasVLE()">,
+             AssemblerPredicate<(all_of FeatureVLE)>;
 def NoVLE : Predicate<"!Subtarget->hasVLE()">;
 def HasICBT : Predicate<"Subtarget->hasICBT()">;
 def HasPartwordAtomics : Predicate<"Subtarget->hasPartwordAtomics()">;
