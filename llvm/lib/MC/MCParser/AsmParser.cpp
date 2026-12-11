@@ -1725,6 +1725,8 @@ bool AsmParser::parseBinOpRHS(unsigned Precedence, const MCExpr *&Res,
 ///   ::= EndOfStatement
 ///   ::= Label* Directive ...Operands... EndOfStatement
 ///   ::= Label* Identifier OperandList* EndOfStatement
+/// With -g, records a line entry for each instruction of an assembly source.
+// Implements: SRS048
 bool AsmParser::parseStatement(ParseStatementInfo &Info,
                                MCAsmParserSemaCallback *SI) {
   assert(!hasPendingError() && "parseStatement started with pending error");
@@ -2301,7 +2303,6 @@ bool AsmParser::parseAndMatchAndEmitTargetInstruction(ParseStatementInfo &Info,
 
   // If we are generating dwarf for the current section then generate a .loc
   // directive for the instruction.
-  // [Req: SRS048]
   if (!ParseHadError && enabledGenDwarfForAssembly() &&
       getContext().getGenDwarfSectionSyms().count(
           getStreamer().getCurrentSectionOnly())) {
@@ -5573,8 +5574,8 @@ bool AsmParser::parseDirectiveEndIf(SMLoc DirectiveLoc) {
 
 // The data, alignment, macro, repetition, conditional, include, incbin, org,
 // call frame and line directives of the assembler interface.
-// [Req: IRS016]
-// [Req: SRS041]
+// Implements: IRS016
+// Implements: SRS041
 void AsmParser::initializeDirectiveKindMap() {
   /* Lookup will be done with the directive
    * converted to lower case, so all these
