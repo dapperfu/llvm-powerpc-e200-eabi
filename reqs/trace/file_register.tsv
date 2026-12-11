@@ -109,7 +109,7 @@ llvm/lib/Target/PowerPC/AsmParser/PPCAsmParser.cpp	required	SRS034,SRS035,SRS031
 llvm/lib/Target/PowerPC/CMakeLists.txt	required	SRS151	Adds the VLE code generation passes to the standard PowerPC target build.	
 llvm/lib/Target/PowerPC/Disassembler/PPCDisassembler.cpp	required	SRS049,SRS050,SRS051,SRS052,SRS239	Decodes 16-bit and 32-bit VLE instructions and selects their length from the primary opcode.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCAsmBackend.cpp	required	SRS038,SRS040,SRS036	Applies VLE fixups, pads VLE code with VLE no-operations and relaxes VLE branches.	
-llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFObjectWriter.cpp	required	SRS045,IRS022,IRS023	Maps each VLE fixup and modifier to its PPC32ABI-EMB relocation type, written with explicit addends.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFObjectWriter.cpp	required	SRS045,IRS022,IRS023,SRS003	Maps each VLE fixup and modifier to its PPC32ABI-EMB relocation type, written with explicit addends.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.cpp	required	SRS043,IRS024,SRS042	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.h	required	SRS043	Marks VLE sections and emits the .PPC.EMB.apuinfo section.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCFixupKinds.h	required	SRS045	Declares the fixup kinds of the VLE instruction fields.	
@@ -145,7 +145,7 @@ llvm/lib/Target/PowerPC/PPCISelLowering.cpp	required	SRS056,SRS077,SRS079,SRS071
 llvm/lib/Target/PowerPC/PPCISelLowering.h	required	SRS071	Lowers operations for VLE and EFPU2: legal types, addresses, comparisons, calls, atomics, small data and floating point.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCMCInstLower.cpp	required	SRS071	Lowers small-data operands to their relocation modifiers.	
 llvm/lib/Target/PowerPC/PPCOperands.td	required	SRS033	Defines the immediate, displacement and branch-target operand kinds of the VLE formats.	SSS040: also carries vector SPE or SPE2 content that no requirement names
-llvm/lib/Target/PowerPC/PPCProcessors.td	required	SRS004,SRS203,SRS204,SRS180,SRS213,SRS214,SRS232,SRS237	Defines the e200z4251n3 processor model and the features it implies.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+llvm/lib/Target/PowerPC/PPCProcessors.td	required	SRS004,SRS203,SRS204,SRS180,SRS213,SRS214,SRS232,SRS237,SRS003	Defines the e200z4251n3 processor model and the features it implies.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
 llvm/lib/Target/PowerPC/PPCRegisterClasses.td	required	SRS098	Register classes that the 16-bit VLE forms can encode.	
 llvm/lib/Target/PowerPC/PPCRegisterInfo.cpp	required	SRS017,SRS098,IRS027	Reserved registers, including the stack pointer and small data bases, and the registers the core lacks; confirm the UIDs when the file is read for linking.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 llvm/lib/Target/PowerPC/PPCRegisterInfoMMA.td	build-dependency	SRS012	Follows a register definition change in PPCRegisterInfo.td; TableGen fails without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names

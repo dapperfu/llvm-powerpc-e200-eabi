@@ -493,6 +493,8 @@ def : ProcessorModel<"e200z448n3", PPCE200Z448Model,
 //   review is outstanding.
 // Book E No, dual issue, 32x32, LSP, and scalar floating point.
 // [Req: SRS004]
+// Defined in the 32-bit big-endian PowerPC target (powerpc).
+// Implements: SRS003
 def : ProcessorModel<"e200z4251n3", PPCE200Z4Model,
                   [DirectiveE200, FeatureBookE, FeatureVLE, FeatureISEL,
                    FeatureMSYNC, FeatureMFTB, FeatureEFPU2,
