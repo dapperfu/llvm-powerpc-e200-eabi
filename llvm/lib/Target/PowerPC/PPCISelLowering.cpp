@@ -19393,6 +19393,7 @@ Align PPCTargetLowering::getPrefLoopAlignment(
 
 /// getConstraintType - Given a constraint, return the type of
 /// constraint it is for this target.
+// Implements: SRS070
 PPCTargetLowering::ConstraintType
 PPCTargetLowering::getConstraintType(StringRef Constraint) const {
   if (Constraint.size() == 1) {
@@ -19483,6 +19484,8 @@ PPCTargetLowering::getSingleConstraintMatchWeight(
   return weight;
 }
 
+// Maps register constraints and named register clobbers to registers.
+// Implements: SRS070
 std::pair<unsigned, const TargetRegisterClass *>
 PPCTargetLowering::getRegForInlineAsmConstraint(const TargetRegisterInfo *TRI,
                                                 StringRef Constraint,
@@ -19622,6 +19625,7 @@ PPCTargetLowering::getRegForInlineAsmConstraint(const TargetRegisterInfo *TRI,
 
 /// LowerAsmOperandForConstraint - Lower the specified operand into the Ops
 /// vector.  If it is invalid, don't add anything to Ops.
+// Implements: SRS070
 void PPCTargetLowering::LowerAsmOperandForConstraint(SDValue Op,
                                                      StringRef Constraint,
                                                      std::vector<SDValue> &Ops,
