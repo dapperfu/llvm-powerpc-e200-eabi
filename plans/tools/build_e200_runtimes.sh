@@ -96,8 +96,10 @@ echo "$VARIANTS" | while read -r name cpu vle float; do
   # The library is freestanding: compiler-rt's abort hook then traps instead
   # of calling abort(), and the C++ personality routine (gcc_personality_v0.c,
   # which needs the _Unwind_* functions) is left out by not looking for
-  # unwind.h.
+  # unwind.h. The atomic helpers (atomic.c), which the code generator calls
+  # for 8-byte atomics and for some 1- and 2-byte forms, are built in.
   # Implements: SRS135
+  # Implements: SRS133
   run "$dir.cmake.log" cmake -G Ninja -S "$ROOT/compiler-rt/lib/builtins" -B "$dir" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_COMPILER="$BIN/clang" -DCMAKE_ASM_COMPILER="$BIN/clang" \
@@ -105,7 +107,7 @@ echo "$VARIANTS" | while read -r name cpu vle float; do
     -DCMAKE_NM="$BIN/llvm-nm" \
     -DCMAKE_C_COMPILER_TARGET=$TRIPLE -DCMAKE_ASM_COMPILER_TARGET=$TRIPLE \
     -DCMAKE_C_FLAGS="$flags -ffreestanding" -DCMAKE_ASM_FLAGS="$flags" \
-    -DHAVE_UNWIND_H=OFF \
+    -DHAVE_UNWIND_H=OFF -DCOMPILER_RT_EXCLUDE_ATOMIC_BUILTIN=OFF \
     -DCMAKE_SYSTEM_NAME=Generic -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
     -DCOMPILER_RT_BAREMETAL_BUILD=ON -DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON \
     -DCOMPILER_RT_BUILTINS_ENABLE_PIC=OFF \
