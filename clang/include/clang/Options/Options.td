@@ -6268,6 +6268,13 @@ def mprefixed: Flag<["-"], "mprefixed">, Group<m_ppc_Features_Group>;
 def mno_prefixed: Flag<["-"], "mno-prefixed">, Group<m_ppc_Features_Group>;
 def mspe : Flag<["-"], "mspe">, Group<m_ppc_Features_Group>;
 def mno_spe : Flag<["-"], "mno-spe">, Group<m_ppc_Features_Group>;
+def mvle : Flag<["-"], "mvle">, Group<m_ppc_Features_Group>,
+  HelpText<"Select VLE variable-length encoding">;
+def mno_vle : Flag<["-"], "mno-vle">, Group<m_ppc_Features_Group>,
+  HelpText<"Select classic 32-bit PowerPC encoding">;
+def mqualified_eabi : Flag<["-"], "mqualified-eabi">, Group<m_Group>,
+  Flags<[TargetSpecific]>,
+  HelpText<"Reject options outside the qualified e200 configuration">;
 def mefpu2 : Flag<["-"], "mefpu2">, Group<m_ppc_Features_Group>;
 } // let Flags = [TargetSpecific]
 def msave_reg_params : Flag<["-"], "msave-reg-params">, Group<m_Group>,
