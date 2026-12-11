@@ -239,4 +239,141 @@ def E_STH : DForm_1<23, (outs), (ins gprc:$RST, (memri $D, $RA):$dst),
                     "e_sth $RST, $dst", IIC_LdStStore,
                     [(truncstorei16 i32:$RST, DForm:$dst)]>;
 include "PPCInstrVLEGen.td"
+
+// Purpose: Encode the EB696 volatile-register load and store instructions.
+// Rationale: Those ten mnemonics are not in the VLEPEM opcode table. Table 2 prints the primary opcode, the register-set field, the base, the extended opcode, and D8.
+// Assumptions: Assembly syntax is D8(RA), as section 5 prints it. rA of 0 means the displacement alone, which the processor does and this description does not model beyond the encoding.
+// Constraints: No selection pattern. The register-set field is fixed. A row without those bits is not added.
+// Reference: e200_references/instructions/New VLE Instructions for Improving Interrupt Handler Efficiency [EB696].pdf, Table 2 and section 5
+// Reference: Req: SRS031, SRS049, plans/20261210_213234_e200-all-llvm-tools.md
+def E_LDMVGPRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                       "e_ldmvgprw $addr", IIC_LdStLoad> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 0;
+  bits<8> XO = 16;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayLoad = 1;
+}
+def E_STMVGPRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                       "e_stmvgprw $addr", IIC_LdStStore> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 0;
+  bits<8> XO = 17;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayStore = 1;
+}
+def E_LDMVSPRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                       "e_ldmvsprw $addr", IIC_LdStLoad> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 1;
+  bits<8> XO = 16;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayLoad = 1;
+}
+def E_STMVSPRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                       "e_stmvsprw $addr", IIC_LdStStore> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 1;
+  bits<8> XO = 17;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayStore = 1;
+}
+def E_LDMVSRRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                       "e_ldmvsrrw $addr", IIC_LdStLoad> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 4;
+  bits<8> XO = 16;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayLoad = 1;
+}
+def E_STMVSRRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                       "e_stmvsrrw $addr", IIC_LdStStore> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 4;
+  bits<8> XO = 17;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayStore = 1;
+}
+def E_LDMVCSRRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                        "e_ldmvcsrrw $addr", IIC_LdStLoad> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 5;
+  bits<8> XO = 16;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayLoad = 1;
+}
+def E_STMVCSRRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                        "e_stmvcsrrw $addr", IIC_LdStStore> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 5;
+  bits<8> XO = 17;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayStore = 1;
+}
+def E_LDMVDSRRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                        "e_ldmvdsrrw $addr", IIC_LdStLoad> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 6;
+  bits<8> XO = 16;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayLoad = 1;
+}
+def E_STMVDSRRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
+                        "e_stmvdsrrw $addr", IIC_LdStStore> {
+  bits<5> RA;
+  bits<8> D;
+  bits<5> Set = 6;
+  bits<8> XO = 17;
+  let Inst{6...10} = Set;
+  let Inst{11...15} = RA;
+  let Inst{16...23} = XO;
+  let Inst{24...31} = D;
+  let MemriOp = 1;
+  let mayStore = 1;
+}
 }
