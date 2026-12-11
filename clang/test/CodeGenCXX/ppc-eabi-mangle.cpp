@@ -27,5 +27,4 @@ int *alloc() {
   // CHECK: call{{.*}} @_Znwj(i32
   return new int;
 }
-// Records the e200 behavior covered by ppc-eabi-mangle.
-// [Req: SRS112]
+/* Verifies: SRS112 */

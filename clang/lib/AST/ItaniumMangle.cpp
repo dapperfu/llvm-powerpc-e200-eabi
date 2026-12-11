@@ -7808,6 +7808,7 @@ void ItaniumMangleContextImpl::mangleModuleInitializer(const Module *M,
 }
 
 // Mangles names as the Itanium C++ ABI specifies.
+// Implements: SRS112
 // Implements: IRS035
 ItaniumMangleContext *ItaniumMangleContext::create(ASTContext &Context,
                                                    DiagnosticsEngine &Diags,

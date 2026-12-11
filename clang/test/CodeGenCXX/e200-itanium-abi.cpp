@@ -10,6 +10,7 @@
 // exceptions through __cxa_throw and __gxx_personality_v0. Exceptions and
 // type information can each be disabled.
 /* Verifies: IRS035 */
+/* Verifies: SRS112 */
 
 struct Base {
   virtual int get(int) const;
