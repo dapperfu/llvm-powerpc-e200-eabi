@@ -625,6 +625,9 @@ handleAArch64BAAndGnuProperties(ObjFile<ELFT> *file, Ctx &ctx,
   }
 }
 
+// Reads the sections of a relocatable object, keeping their flags,
+// including SHF_PPC_VLE.
+// Implements: SRS115
 template <class ELFT> void ObjFile<ELFT>::parse(bool ignoreComdats) {
   object::ELFFile<ELFT> obj = this->getObj();
   // Read a section table. justSymbols is usually false.

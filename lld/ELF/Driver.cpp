@@ -234,6 +234,8 @@ std::vector<std::pair<MemoryBufferRef, uint64_t>> static getArchiveMembers(
 // LoadJob. Inside createFiles() jobs batch up and are expanded in parallel at
 // the end. Outside createFiles() (e.g. addDependentLibrary during parseFiles)
 // the single job is expanded immediately.
+// Accepts relocatable objects and archives as inputs.
+// Implements: SRS115
 void LinkerDriver::addFile(StringRef path, bool withLOption) {
   using namespace sys::fs;
 
