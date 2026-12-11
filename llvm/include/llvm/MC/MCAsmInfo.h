@@ -578,6 +578,13 @@ public:
   unsigned getMaxInstLength() const { return MaxInstLength; }
 
   unsigned getMinInstAlignment() const { return MinInstAlignment; }
+  // Purpose: Let a VLE compilation record 2-byte instruction steps in DWARF.
+  // Rationale: The line table and the CFI code alignment are taken from this field.
+  // Assumptions: The value is set before the line-table header and the CIE are emitted.
+  // Constraints: Callers leave 4 in place for a CPU that does not have VLE.
+  // Reference: [Req: SRS095], plans/2026-12-10_open-code-requirements.md
+  // Reference: [Req: SRS149], plans/2026-12-10_open-code-requirements.md
+  void setMinInstAlignment(unsigned Align) { MinInstAlignment = Align; }
   bool getDollarIsPC() const { return DollarIsPC; }
   const char *getSeparatorString() const { return SeparatorString; }
 
