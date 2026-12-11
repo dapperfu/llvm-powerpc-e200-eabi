@@ -78,6 +78,7 @@ clang/test/CodeGen/PowerPC/e200-stack-usage.test	required	SRS096	Checks the -fst
 clang/test/CodeGen/PowerPC/e200-language-modes.test	required	SRS105	Checks that each required C and C++ mode compiles a freestanding program with the compiler's own headers.	
 clang/test/CodeGen/PowerPC/e200-attributes.test	required	SRS110	Checks the section, aligned, weak, used and noinline attributes and #pragma clang section.	
 clang/test/CodeGenCXX/e200-itanium-abi.cpp	required	IRS035,SRS112	Checks Itanium mangling, virtual tables, guarded statics, type information and exceptions, and their disabling.	
+clang/test/CodeGen/PowerPC/e200-eh-tables.test	required	SRS113	Checks the unwind and exception tables with exceptions enabled and their absence without.	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
@@ -201,6 +202,8 @@ llvm/lib/CodeGen/SelectionDAG/SelectionDAG.cpp	required	SRS066	Lowers memory blo
 llvm/lib/CodeGen/CommandFlags.cpp	required	IRS007	Reads -mcpu and -mattr for the code generator.	
 llvm/lib/CodeGen/AsmPrinter/AsmPrinter.cpp	required	IRS038,SRS096	Chooses the section of the call frame information.	
 llvm/lib/TargetParser/TargetDataLayout.cpp	required	SRS009	Computes the PowerPC data layout given to the optimiser.	
+llvm/lib/CodeGen/AsmPrinter/EHStreamer.cpp	required	SRS113	Writes the exception tables.	
+llvm/lib/CodeGen/AsmPrinter/DwarfCFIException.cpp	required	SRS113	Writes the .eh_frame unwind entries.	
 llvm/test/CodeGen/PowerPC/2008-03-05-RegScavengerAssert.ll	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it
 llvm/test/CodeGen/PowerPC/e200-cpus.ll	required	SRS004	Regression test for: Processor model.	SRS212: also runs under e200z1, e200z3, e200z4, e200z6, e200z7
 llvm/test/CodeGen/PowerPC/e200-efp-compare.ll	required	SRS080	Regression test for: Comparisons with NaN operands.	

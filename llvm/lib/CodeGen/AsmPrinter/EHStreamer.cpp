@@ -382,6 +382,9 @@ void EHStreamer::computeCallSiteTable(
 ///     catches in the function.  This tables is reverse indexed base 1.
 ///
 /// Returns the starting symbol of an exception table.
+// Writes the exception table (.gcc_except_table) read by the personality
+// routine.
+// Implements: SRS113
 MCSymbol *EHStreamer::emitExceptionTable() {
   const MachineFunction *MF = Asm->MF;
   const std::vector<const GlobalValue *> &TypeInfos = MF->getTypeInfos();

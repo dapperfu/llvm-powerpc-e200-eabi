@@ -56,6 +56,9 @@ void DwarfCFIException::endModule() {
   Personalities.clear();
 }
 
+// Starts the .eh_frame unwind entry, with the personality routine and the
+// exception table, for a function that needs one.
+// Implements: SRS113
 void DwarfCFIException::beginFunction(const MachineFunction *MF) {
   shouldEmitPersonality = shouldEmitLSDA = false;
   const Function &F = MF->getFunction();
