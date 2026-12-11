@@ -2019,6 +2019,8 @@ def EFSCTSI        : EFXForm_2a<725, (outs gprc:$RT), (ins spe4rc:$RB),
 // EFSCTSIZ is the SPE instruction efsctsiz.
 // [Req: SRS022]
 // [Reference: e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf, p. 320, Table B-1]
+// Converts with rounding toward zero.
+// Implements: SRS082
 def EFSCTSIZ       : EFXForm_2a<730, (outs gprc:$RT), (ins spe4rc:$RB),
                                 "efsctsiz $RT, $RB", IIC_FPSGeneral,
                                 [(set i32:$RT, (any_fp_to_sint f32:$RB))]>;
@@ -2153,6 +2155,8 @@ def EFSCTUI        : EFXForm_2a<724, (outs gprc:$RT), (ins spe4rc:$RB),
 // EFSCTUIZ is the SPE instruction efsctuiz.
 // [Req: SRS022]
 // [Reference: e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf, p. 320, Table B-1]
+// Converts with rounding toward zero.
+// Implements: SRS082
 def EFSCTUIZ       : EFXForm_2a<728, (outs gprc:$RT), (ins spe4rc:$RB),
                                 "efsctuiz $RT, $RB", IIC_FPSGeneral,
                                 [(set i32:$RT, (any_fp_to_uint f32:$RB))]>;
