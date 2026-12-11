@@ -114,7 +114,7 @@ human.md	document	SSS040	Empty file reserved for human commentary.	No requiremen
 lldb/tools/driver/CMakeLists.txt	tooling	SSS040	Drops -static from the lldb driver link when LLVM_BUILD_STATIC is set, so the driver can link the shared liblldb.	No requirement asks for this host-build workaround.
 lld/ELF/Arch/PPC.cpp	required	SRS119,SRS116,SRS117,SRS129,SRS118,SRS127,SRS130,IRS020	Applies the VLE and small-data relocations with overflow checks and merges APU information.	
 lld/ELF/Config.h	required	SRS129,SRS119	Linker state for the small data areas and the merged APU information.	
-lld/ELF/Driver.cpp	required	SRS129,IRS008,SRS115,SRS132	Creates the merged APU information section.	
+lld/ELF/Driver.cpp	required	SRS129,IRS008,SRS115,SRS132,SRS152	Creates the merged APU information section.	
 lld/ELF/OutputSections.cpp	required	SRS120,SRS124,SRS131	Fills gaps in VLE code with a defined instruction and propagates the VLE flag.	
 lld/ELF/Target.h	required	SRS129,SRS119	Declares the PowerPC small data and APU information entry points.	
 lld/ELF/Writer.cpp	required	SRS119,IRS026,SRS120,SRS121,SRS223,SRS131	Defines _SDA_BASE_ and _SDA2_BASE_ and keeps VLE code in VLE-flagged segments. A link of the two MPC5748G processors is a standard PowerPC ELF link.	
@@ -157,6 +157,7 @@ lld/test/ELF/e200-malformed-input.test	required	SRS162	Checks that the linker an
 lld/test/ELF/e200-lto.test	required	SRS076	Checks link-time optimisation of a two-module e200z4251n3 program: cross-module inlining, removal of unused code and VLE-only output.	
 lld/test/ELF/e200-boot-header.s	required	IRS040	Checks that a linker script and section attributes place the MPC5744P boot header and entry address at boot location 0.	
 lld/test/ELF/e200-elf-flags.s	required	SRS130,IRS020	Checks the ELF class, byte order, machine, entry and EF_PPC_EMB flag of linked executables.	
+lld/test/ELF/e200-stale-output.test	required	SRS152	Checks that llc, ld.lld, llvm-objcopy and llvm-strip leave no output file after an error.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -435,7 +436,7 @@ llvm/test/tools/llvm-objcopy/ELF/e200-srec-forceS3.test	required	IRS041	Checks S
 llvm/test/MC/PowerPC/e200-register-names.s	required	IRS014	Checks the r, %r, number, cr and SPR-number register spellings of the assembler.	
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051,IRS007	Disassembles sections that carry the VLE flag as VLE, and reads --mcpu and --mattr.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
-llvm/tools/llc/llc.cpp	required	IRS007	Selects the code generator target, processor and features from -mtriple, -mcpu and -mattr.	
+llvm/tools/llc/llc.cpp	required	IRS007,SRS152	Selects the code generator target, processor and features from -mtriple, -mcpu and -mattr.	
 llvm/tools/llvm-mc/llvm-mc.cpp	required	IRS007	Selects the assembler target, processor and features from -triple, -mcpu and -mattr.	
 llvm/tools/llvm-nm/llvm-nm.cpp	required	SRS146	Lists symbols.	
 llvm/tools/llvm-size/llvm-size.cpp	required	SRS146	Reports section sizes.	
@@ -635,3 +636,4 @@ llvm/lib/ObjCopy/ELF/ELFObject.h	build-dependency	IRS041	Declares the force-S3 s
 llvm/include/llvm/ObjCopy/CommonConfig.h	build-dependency	IRS041	Carries the SRecForceS3 setting from the llvm-objcopy options to the S-record writer for IRS041.	
 llvm/tools/llvm-objcopy/ObjcopyOpts.td	build-dependency	IRS041	Declares the --srec-forceS3 option of llvm-objcopy for IRS041.	
 llvm/tools/llvm-objcopy/ObjcopyOptions.cpp	build-dependency	IRS041	Reads --srec-forceS3 into the objcopy configuration for IRS041.	
+llvm/tools/llvm-objcopy/llvm-objcopy.cpp	required	SRS152	Removes the separate output file of llvm-objcopy and llvm-strip when a run reports an error.	

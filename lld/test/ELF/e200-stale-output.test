@@ -1,0 +1,43 @@
+# REQUIRES: ppc
+# Verifies: SRS152
+## A tool that reports an error returns nonzero and leaves no output file,
+## also when an output from an earlier run existed: llc on an IR parse error,
+## ld.lld on an undefined symbol, llvm-objcopy and llvm-strip on a missing or
+## non-ELF input. llvm-strip and llvm-objcopy without a separate output keep
+## the input they would have rewritten in place.
+
+# RUN: rm -rf %t && split-file %s %t && cd %t
+
+# RUN: echo old > out.o
+# RUN: not llc -mtriple=powerpc-unknown-eabi -filetype=obj bad.ll -o out.o
+# RUN: not test -e out.o
+
+# RUN: llvm-mc -triple=powerpc-unknown-eabi -mcpu=e200z4251n3 -filetype=obj undef.s -o undef.o
+# RUN: echo old > out.elf
+# RUN: not ld.lld undef.o -o out.elf 2>&1 | FileCheck %s --check-prefix=UNDEF
+# RUN: not test -e out.elf
+# UNDEF: error: undefined symbol: nothere
+
+# RUN: echo old > out.bin
+# RUN: not llvm-objcopy missing.o out.bin
+# RUN: not test -e out.bin
+# RUN: echo old > out.bin
+# RUN: not llvm-objcopy bad.ll out.bin
+# RUN: not test -e out.bin
+# RUN: echo old > out.str
+# RUN: not llvm-strip missing.o -o out.str
+# RUN: not test -e out.str
+# RUN: echo old > out.str
+# RUN: not llvm-strip bad.ll -o out.str
+# RUN: not test -e out.str
+
+# RUN: cp bad.ll inplace
+# RUN: not llvm-strip inplace
+# RUN: cmp bad.ll inplace
+
+#--- bad.ll
+this is not IR
+#--- undef.s
+.globl _start
+_start:
+  e_bl nothere

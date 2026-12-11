@@ -368,6 +368,15 @@ GetOutputStream(const cl::LibraryOptionsContext &LibraryOptions,
 
 // main - Entry point for the llc compiler.
 //
+// A failed run leaves no output file: an error found before the output was
+// opened (an IR parse error, for one) would otherwise leave the output of an
+// earlier run in place.
+// Implements: SRS152
+static void removeStaleOutput() {
+  if (!OutputFilename.empty() && OutputFilename != "-")
+    sys::fs::remove(OutputFilename);
+}
+
 int main(int argc, char **argv) {
   InitLLVM X(argc, argv);
 
@@ -459,8 +468,10 @@ int main(int argc, char **argv) {
   // Compile the module TimeCompilations times to give better compile time
   // metrics.
   for (unsigned I = TimeCompilations; I; --I)
-    if (int RetVal = compileModule(argv, PluginList, Context, OutputFilename))
+    if (int RetVal = compileModule(argv, PluginList, Context, OutputFilename)) {
+      removeStaleOutput();
       return RetVal;
+    }
 
   if (RemarksFile)
     RemarksFile->keep();

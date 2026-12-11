@@ -248,6 +248,17 @@ static Error executeObjcopy(ConfigManager &ConfigMgr) {
   return Error::success();
 }
 
+// A run that reports an error leaves no separate output file, not even one
+// left by an earlier run. An output written in place of its input (llvm-strip
+// without -o) is the user's input and stays.
+// Implements: SRS152
+static void removeStaleOutput(const CommonConfig &Config) {
+  StringRef Out = Config.OutputFilename;
+  if (Out.empty() || Out == "-" || Out == Config.InputFilename)
+    return;
+  sys::fs::remove(Out);
+}
+
 int llvm_objcopy_main(int argc, char **argv, const llvm::ToolContext &) {
   ToolName = argv[0];
 
@@ -279,6 +290,7 @@ int llvm_objcopy_main(int argc, char **argv, const llvm::ToolContext &) {
     ConfigMgr.Common.ErrorCallback = reportWarning;
     if (Error E = executeObjcopy(ConfigMgr)) {
       logAllUnhandledErrors(std::move(E), WithColor::error(errs(), ToolName));
+      removeStaleOutput(ConfigMgr.Common);
       ret = 1;
     }
   }

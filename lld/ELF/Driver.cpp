@@ -46,6 +46,7 @@
 #include "lld/Common/TargetOptionsCommandFlags.h"
 #include "lld/Common/Version.h"
 #include "llvm/ADT/STLExtras.h"
+#include "llvm/ADT/ScopeExit.h"
 #include "llvm/ADT/SetVector.h"
 #include "llvm/ADT/StringExtras.h"
 #include "llvm/ADT/StringSwitch.h"
@@ -646,6 +647,7 @@ void LinkerDriver::waitForLTOCleanup() {
     lto->waitForLTOCleanup();
 }
 
+// Implements: SRS152
 void LinkerDriver::linkerMain(ArrayRef<const char *> argsArr) {
   ELFOptTable parser;
   opt::InputArgList args = parser.parse(ctx, argsArr.slice(1));
@@ -715,6 +717,13 @@ void LinkerDriver::linkerMain(ArrayRef<const char *> argsArr) {
 
   {
     llvm::TimeTraceScope timeScope("ExecuteLinker");
+    // A link that reports an error leaves no output file, not even one left
+    // by an earlier run.
+    llvm::scope_exit removeOutputOnError([&] {
+      if (errCount(ctx) && !ctx.arg.outputFile.empty() &&
+          ctx.arg.outputFile != "-")
+        sys::fs::remove(ctx.arg.outputFile);
+    });
 
     createFiles(args);
     if (errCount(ctx))

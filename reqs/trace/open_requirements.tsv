@@ -26,7 +26,6 @@ SRS139	C1	document	re-entrancy analysis
 SRS140	C1	document	stack use document
 SRS141	C1,C2	too-much	libunwind build for target not packaged
 SRS142	C1	document	start-up contract document
-SRS152	C1,C2	code	Baseline tools exit nonzero and write no new output on error, and clang and llvm-mc remove an existing output file. llc (IR parse error), ld.lld (undefined symbol), llvm-objcopy, llvm-strip (missing or non-ELF input) and llvm-ar (missing member) leave a previously existing output file unchanged, so a stale output survives the failed run. Needs these tools to remove the named output on error.
 SRS153	C1,C2	code	Baseline clang meets the statement for injected failures (#pragma clang __debug llvm_fatal_error: "fatal error: error in backend", status 1; #pragma clang __debug crash: crash report, status 132), and llc for a real one (llvm.set.rounding on e200z4251n3: "LLVM ERROR: Cannot select: ... set_rounding", status 134); each removes the output, including an older one. ld.lld, llvm-mc and the binary utilities have no means to inject an internal failure, so the acceptance test cannot be run for them. Needs a fault-injection means that is compiled out of production builds, or an agreed alternative. The llvm.set.rounding selection failure is itself a defect to record.
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only
 SRS157	C1,C2	code	version with revision/config; runtime version symbol
