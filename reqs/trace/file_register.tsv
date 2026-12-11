@@ -5,7 +5,7 @@ clang/include/clang/Basic/BuiltinsPPC.def	build-dependency	SRS240	Clang LSP buil
 clang/include/clang/Basic/DiagnosticCommonKinds.td	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 clang/include/clang/Basic/TargetInfo.h	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
 clang/include/clang/Options/Options.td	required	IRS003,IRS005	Defines the -mvle driver option.	SSS040: also carries vector SPE or SPE2 content that no requirement names
-clang/lib/AST/ASTContext.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	SSS040: also carries vector SPE or SPE2 content that no requirement names
+clang/lib/AST/ASTContext.cpp	required	SRS103,SRS094	Makes the standard-header types and limit macros follow the embedded binary interface.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/AST/FormatString.cpp	required	SRS103	Makes the standard-header types and limit macros follow the embedded binary interface.	
 clang/lib/AST/JSONNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
 clang/lib/AST/TextNodeDumper.cpp	build-dependency	SRS103	ASTContext.cpp names the vector kinds declared here; admitted only if the trial build shows ASTContext.cpp cannot build without it.	SSS040: also carries vector SPE or SPE2 content that no requirement names
@@ -26,7 +26,7 @@ clang/lib/CodeGen/Targets/PPC.cpp	required	SRS087,IRS033	Classifies PPC32 return
 clang/lib/CodeGen/CGDebugInfo.cpp	required	SRS156	Remaps debug information paths so that output does not depend on the build directory.	
 clang/lib/Driver/Driver.cpp	required	IRS001	Computes the target triple from --target.	
 clang/lib/Frontend/CompilerInvocation.cpp	required	IRS006	Reads the optimisation level options.	
-clang/lib/AST/RecordLayoutBuilder.cpp	required	IRS030	Lays out structures, unions, arrays and bit-fields.	
+clang/lib/AST/RecordLayoutBuilder.cpp	required	IRS030,SRS094	Lays out structures, unions, arrays and bit-fields.	
 clang/test/CodeGenCXX/ppc-eabi-mangle.cpp	required	SRS112	Regression test for: C++ binary interface.	
 clang/test/CodeGen/PowerPC/lsp-builtins.c	required	SRS240,STD117	Clang test that the LSP builtins lower to the LSP intrinsics.	
 clang/test/CodeGen/PowerPC/ppc32-sdata.c	required	SRS071,IRS005	Regression test for: Small data areas; Small data options.	SRS212: runs only under e200z4, none of which a requirement names
@@ -70,6 +70,7 @@ clang/test/Driver/e200-target-triple.c	required	IRS001	Checks that powerpc eabi 
 clang/test/Driver/e200-opt-levels.c	required	IRS006	Checks that each -O option is accepted and sets the optimisation level.	
 clang/test/CodeGen/PowerPC/e200-c-types.c	required	IRS028	Checks the sizes, alignments, char signedness and floating formats of the C types.	
 clang/test/CodeGen/PowerPC/e200-aggregate-layout.c	required	IRS030	Checks member offsets, padding, alignment and bit-field allocation of aggregates.	
+clang/test/CodeGen/PowerPC/e200-type-layout.c	required	SRS094	Checks the sizes and alignments of scalars, enumerations, arrays and aggregates.	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	

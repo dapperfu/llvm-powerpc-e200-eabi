@@ -33,7 +33,6 @@ SRS074	C1,C2	code	diagnose time-base read etc.
 SRS075	C1,C2	too-much	equal behaviour across -O levels needs execution testing
 SRS076	C1,C2	baseline	LTO pipeline
 SRS078	C1	code	link SPE/soft-float f32-in-GPR lowering
-SRS094	C1,C2	baseline	clang record layout
 SRS095	C1,C2	code	DEFECT: CIE code_alignment_factor is 4, so DW_CFA_advance_loc cannot express 2-byte VLE offsets (CFA change after e_stwu at 0x6 recorded at 0x8). Same fix and SRS171 trade-off as SRS149.
 SRS096	C1,C2	baseline	-fstack-usage
 SRS102	C1	too-much	needs acquirer benchmark programs
