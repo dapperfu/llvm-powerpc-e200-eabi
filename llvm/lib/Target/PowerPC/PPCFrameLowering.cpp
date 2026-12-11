@@ -363,7 +363,7 @@ bool PPCFrameLowering::hasFPImpl(const MachineFunction &MF) const {
 // needsFP - Return true if the specified function should have a dedicated frame
 // pointer register.  This is true if the function has variable sized allocas or
 // if frame pointer elimination is disabled.
-// [Req: SRS092]
+// Implements: SRS092
 bool PPCFrameLowering::needsFP(const MachineFunction &MF) const {
   const MachineFrameInfo &MFI = MF.getFrameInfo();
 
@@ -619,9 +619,9 @@ bool PPCFrameLowering::stackUpdateCanBeMoved(MachineFunction &MF) const {
 
 // Allocates the frame with a back chain, keeps r1 aligned, and saves the
 // link register in the caller's frame and the nonvolatile registers used.
-// [Req: SRS089]
-// [Req: SRS091]
-// [Req: IRS032]
+// Implements: SRS089
+// Implements: SRS091
+// Implements: IRS032
 void PPCFrameLowering::emitPrologue(MachineFunction &MF,
                                     MachineBasicBlock &MBB) const {
   MachineBasicBlock::iterator MBBI = MBB.begin();
@@ -1570,7 +1570,7 @@ void PPCFrameLowering::inlineStackProbe(MachineFunction &MF,
 }
 
 // Restores the saved registers and the link register before return.
-// [Req: SRS091]
+// Implements: SRS091
 void PPCFrameLowering::emitEpilogue(MachineFunction &MF,
                                     MachineBasicBlock &MBB) const {
   MachineBasicBlock::iterator MBBI = MBB.getFirstTerminator();
