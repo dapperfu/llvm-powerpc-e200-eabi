@@ -5650,5 +5650,7 @@ def : Pat<(int_ppc_dcbtstt ForceXForm:$dst),
 def : Pat<(int_ppc_dcbtt ForceXForm:$dst),
           (DCBT 16, ForceXForm:$dst)>;
 
+include "PPCInstrVLE.td"
+
 def : Pat<(int_ppc_stfiw ForceXForm:$dst, f64:$XT),
           (STFIWX f64:$XT, ForceXForm:$dst)>;
