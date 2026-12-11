@@ -1,0 +1,28 @@
+REQUIRES: powerpc-registered-target
+Verifies: SRS224
+Verifies: STD102
+
+The MPC5748G application has one Make description, at
+llvm/utils/mpc5748g/multicore, and no CMake description; image.mk,
+CMakeLists.txt and start.S are absent from llvm/utils/mpc5748g. An empty
+processor name and the rejected name e200z4 produce no executable.
+
+RUN: rm -rf %t && mkdir -p %t
+RUN: test -f %S/../../../llvm/utils/mpc5748g/multicore/Makefile
+RUN: not ls %S/../../../llvm/utils/mpc5748g/image.mk
+RUN: not ls %S/../../../llvm/utils/mpc5748g/CMakeLists.txt
+RUN: not ls %S/../../../llvm/utils/mpc5748g/start.S
+RUN: not ls %S/../../../llvm/utils/mpc5748g/multicore/CMakeLists.txt
+
+RUN: not make -s -C %S/../../../llvm/utils/mpc5748g/multicore OUT=%t/empty \
+RUN:   CLANG=%clang LLD=ld.lld OBJCOPY=llvm-objcopy E200_CPU= core0 2>&1 \
+RUN:   | FileCheck %s --check-prefix=EMPTY
+RUN: not ls %t/empty/core0/core0.elf
+
+RUN: not make -s -C %S/../../../llvm/utils/mpc5748g/multicore OUT=%t/z4 \
+RUN:   CLANG=%clang LLD=ld.lld OBJCOPY=llvm-objcopy E200_CPU=e200z4 core0 2>&1 \
+RUN:   | FileCheck %s --check-prefix=Z4
+RUN: not ls %t/z4/core0/core0.elf
+
+EMPTY: E200_CPU is empty
+Z4: E200_CPU=e200z4 is not e200z4204n3

@@ -85,6 +85,7 @@ clang/test/Driver/e200-exit-status.c	required	IRS009	Checks the exit status of t
 clang/test/Driver/e200-version.c	required	IRS012	Checks that the compiler driver prints its version and target for --version.	
 clang/test/Driver/e200-malformed-input.c	required	SRS162	Checks that the compiler and assembler reject malformed sources without crashing or writing output.	
 clang/test/CodeGen/PowerPC/e200-runtime-calls.c	required	IRS034	Checks that the undefined symbols of a qualification program are all compiler-rt or C memory function names.	
+clang/test/Driver/mpc5748g-multicore-make.test	required	SRS224,STD102	Checks the single Make description of the MPC5748G application and that an empty or rejected processor name builds no executable (STD102).	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
