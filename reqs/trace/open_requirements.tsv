@@ -7,7 +7,6 @@ IRS014	C1,C2	code	Baseline llvm-mc accepts %r3 and 3 but rejects the bare spelli
 IRS020	C1,C2	code	Baseline writes e_flags 0; PPCEABI and Power-Arch-32-bit-ABI-supp-1.0-Embedded Table 4-1 require EF_PPC_EMB (0x80000000) in object and executable files.
 IRS029	C1,C2	document	long double format plus safety manual statement
 IRS034	C1,C2	baseline	RuntimeLibcalls names
-IRS035	C1,C2	baseline	Itanium C++ ABI
 IRS037	C1,C2	code	Baseline uses GCC DWARF numbers (LR 65, CR fields 68-75, CTR 66); Power-Arch-32-bit-ABI-supp-1.0-Embedded Table 3-34 gives CR 64, SPRs 100+SPR (LR 108, CTR 109), SPE high parts 1200-1231. Changing them breaks GDB compatibility; needs a decision.
 IRS039	C1,C2	baseline	lld ScriptParser
 IRS040	C1	test	demonstration image with boot header (plans/tools/e200_image_example)

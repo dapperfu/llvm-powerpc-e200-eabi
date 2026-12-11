@@ -573,6 +573,9 @@ private:
 };
 }
 
+// Generates C++ code to the Itanium C++ ABI: virtual tables, type
+// information, guard variables and exceptions.
+// Implements: IRS035
 CodeGen::CGCXXABI *CodeGen::CreateItaniumCXXABI(CodeGenModule &CGM) {
   switch (CGM.getContext().getCXXABIKind()) {
   // For IR-generation purposes, there's no significant difference

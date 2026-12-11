@@ -28,6 +28,8 @@ clang/lib/Driver/Driver.cpp	required	IRS001	Computes the target triple from --ta
 clang/lib/Frontend/CompilerInvocation.cpp	required	IRS006	Reads the optimisation level options.	
 clang/lib/AST/RecordLayoutBuilder.cpp	required	IRS030,SRS094	Lays out structures, unions, arrays and bit-fields.	
 clang/lib/Basic/LangOptions.cpp	required	SRS105	Sets the options of each C and C++ language mode.	
+clang/lib/CodeGen/ItaniumCXXABI.cpp	required	IRS035	Generates C++ code to the Itanium C++ ABI.	
+clang/lib/AST/ItaniumMangle.cpp	required	IRS035	Mangles C++ names to the Itanium C++ ABI.	
 clang/test/CodeGenCXX/ppc-eabi-mangle.cpp	required	SRS112	Regression test for: C++ binary interface.	
 clang/test/CodeGen/PowerPC/lsp-builtins.c	required	SRS240,STD117	Clang test that the LSP builtins lower to the LSP intrinsics.	
 clang/test/CodeGen/PowerPC/ppc32-sdata.c	required	SRS071,IRS005	Regression test for: Small data areas; Small data options.	SRS212: runs only under e200z4, none of which a requirement names
@@ -75,6 +77,7 @@ clang/test/CodeGen/PowerPC/e200-type-layout.c	required	SRS094	Checks the sizes a
 clang/test/CodeGen/PowerPC/e200-stack-usage.test	required	SRS096	Checks the -fstack-usage report of static and dynamic frames.	
 clang/test/CodeGen/PowerPC/e200-language-modes.test	required	SRS105	Checks that each required C and C++ mode compiles a freestanding program with the compiler's own headers.	
 clang/test/CodeGen/PowerPC/e200-attributes.test	required	SRS110	Checks the section, aligned, weak, used and noinline attributes and #pragma clang section.	
+clang/test/CodeGenCXX/e200-itanium-abi.cpp	required	IRS035	Checks Itanium mangling, virtual tables, guarded statics, type information and exceptions, and their disabling.	
 CLAUDE.md	document	SSS040,SSS012,SRS001	Project rules carried on this branch. The file quotes Implements and Verifies comments as examples.	No requirement asks for this file. It differs from the LLVM baseline because the branch carries the project rules.
 compiler-rt/lib/builtins/clear_cache.c	required	SRS134	Uses a VLE instruction so that the runtime library holds only VLE code.	
 compiler-rt/lib/builtins/CMakeLists.txt	required	SRS133	Adds the register save and restore functions to the runtime library build.	
