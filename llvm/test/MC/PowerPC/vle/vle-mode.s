@@ -65,8 +65,6 @@ rlwinm 3, 4, 1, 0, 30
 # ERR: [[#@LINE+1]]:1: error: instruction is not available in VLE code
 blr
 # ERR: [[#@LINE+1]]:1: error: instruction is not available in VLE code
-b .+8
-# ERR: [[#@LINE+1]]:1: error: instruction is not available in VLE code
 sc
 # ERR: [[#@LINE+1]]:1: error: instruction is not available in VLE code
 rfi

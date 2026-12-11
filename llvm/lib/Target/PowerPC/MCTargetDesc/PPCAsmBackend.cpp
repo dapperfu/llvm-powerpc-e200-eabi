@@ -224,6 +224,48 @@ public:
   // Records the e200 behavior covered by PPCAsmBackend.
   // [Req: SRS036]
 
+  // A VLE branch written without a size starts as its BD8 form and is
+  // relaxed to the BD24 (e_b, e_bl) or BD15 (e_bc) form when the target is
+  // outside -256..254 bytes or is not resolved at assembly time.
+  // Implements: SRS039
+  bool mayNeedRelaxation(unsigned Opcode, ArrayRef<MCOperand> Operands,
+                         const MCSubtargetInfo &STI) const override {
+    return Opcode == PPC::SE_B_RELAX || Opcode == PPC::SE_BL_RELAX ||
+           Opcode == PPC::SE_BC_RELAX;
+  }
+
+  // Implements: SRS039
+  bool fixupNeedsRelaxationAdvanced(const MCFragment &, const MCFixup &Fixup,
+                                    const MCValue &, uint64_t Value,
+                                    bool Resolved) const override {
+    if (Fixup.getKind() != PPC::fixup_ppc_vle_rel8)
+      return false;
+    if (!Resolved)
+      return true;
+    int64_t V = static_cast<int64_t>(Value);
+    return V < -256 || V > 254;
+  }
+
+  // Implements: SRS039
+  void relaxInstruction(MCInst &Inst,
+                        const MCSubtargetInfo &STI) const override {
+    switch (Inst.getOpcode()) {
+    case PPC::SE_B_RELAX:
+      Inst.setOpcode(PPC::E_B);
+      break;
+    case PPC::SE_BL_RELAX:
+      Inst.setOpcode(PPC::E_BL);
+      break;
+    case PPC::SE_BC_RELAX:
+      // BO16 and BO32 share the values 0 (false) and 1 (true), and a CR0 bit
+      // is a valid BI32, so the operands carry over.
+      Inst.setOpcode(PPC::E_BC);
+      break;
+    default:
+      llvm_unreachable("not a relaxable VLE branch");
+    }
+  }
+
   bool writeNopData(raw_ostream &OS, uint64_t Count,
                     const MCSubtargetInfo *STI) const override {
     // Adds the e200 behavior in writeNopData.

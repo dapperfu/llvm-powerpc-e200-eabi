@@ -5,7 +5,10 @@
 # Branch selection uses the 16-bit BD8 branches se_b and se_bc where they
 # reach: BD8 is a signed halfword displacement from the branch, -256 to +254
 # bytes (VLE Programming Environments Manual, Rev. 0, 2.3.2 and ch. 3). The
-# fillers are 4-byte e_li and 2-byte se_li.
+# fillers are 4-byte e_li and 2-byte se_li. Distances are counted from the
+# start of the 2-byte form, so an e_b shrinks whenever its se_b reaches
+# (SRS039).
+# Verifies: SRS039
 
 --- |
   @g = global i32 0
@@ -167,6 +170,7 @@ body: |
     $r3 = E_LI 0
     $r3 = E_LI 0
     $r3 = E_LI 0
+    $r3 = SE_LI 0
   bb.2:
     SE_BLR implicit $lr, implicit $rm
 ...
@@ -400,6 +404,7 @@ body: |
     $r3 = E_LI 0
     $r3 = E_LI 0
     $r3 = E_LI 0
+    $r3 = SE_LI 0
     $r3 = SE_LI 0
   bb.2:
     SE_BLR implicit $lr, implicit $rm

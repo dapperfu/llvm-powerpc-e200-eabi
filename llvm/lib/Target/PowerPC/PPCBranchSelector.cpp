@@ -56,7 +56,8 @@ namespace {
                           const MachineBasicBlock *Dest,
                           unsigned BrOffset);
     bool reachesBD8(MachineFunction &Fn, const MachineBasicBlock *Src,
-                    const MachineBasicBlock *Dest, unsigned BrOffset);
+                    const MachineBasicBlock *Dest, unsigned BrOffset,
+                    unsigned BrSize);
     bool shrinkVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII);
     bool widenVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII);
 
@@ -305,8 +306,14 @@ static unsigned maxPaddingBefore(const MachineBasicBlock &MBB) {
 }
 
 // Defines reaches BD 8 for the e200 target.
+// BrSize is the present size of the branch at BrOffset. A forward
+// displacement is measured from the start of the branch, so a 4-byte branch
+// that becomes a 2-byte se_b or se_bc moves its target 2 bytes closer, and the
+// shortest form is chosen whenever it reaches.
+// Implements: SRS039
 bool PPCBSel::reachesBD8(MachineFunction &Fn, const MachineBasicBlock *Src,
-                         const MachineBasicBlock *Dest, unsigned BrOffset) {
+                         const MachineBasicBlock *Dest, unsigned BrOffset,
+                         unsigned BrSize) {
   auto CodeSize = [&](unsigned N) {
     return BlockSizes[N].first - BlockSizes[N].second;
   };
@@ -322,7 +329,7 @@ bool PPCBSel::reachesBD8(MachineFunction &Fn, const MachineBasicBlock *Src,
   for (unsigned N = S + 1; N <= D; ++N)
     Dist +=
         maxPaddingBefore(*Fn.getBlockNumbered(N)) + (N < D ? CodeSize(N) : 0);
-  return Dist <= 254;
+  return Dist - (BrSize - 2) <= 254;
 }
 
 /// Return the target block of a VLE branch that has a BD8 form, or nullptr:
@@ -376,7 +383,7 @@ bool PPCBSel::shrinkVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
       for (MachineInstr &MI : make_early_inc_range(MBB)) {
         unsigned Size = TII->getInstSizeInBytes(MI);
         MachineBasicBlock *Dest = getBD8Candidate(MI);
-        if (Dest && reachesBD8(Fn, &MBB, Dest, Offset)) {
+        if (Dest && reachesBD8(Fn, &MBB, Dest, Offset, Size)) {
           if (MI.getOpcode() == PPC::E_B) {
             replaceBranch(MI, TII->get(PPC::SE_B), {MI.getOperand(0)});
           } else {
@@ -427,7 +434,8 @@ bool PPCBSel::widenVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
       unsigned TargetIdx = Opc == PPC::SE_B ? 0 : 2;
       if ((Opc == PPC::SE_B || Opc == PPC::SE_BC) &&
           MI.getOperand(TargetIdx).isMBB() &&
-          !reachesBD8(Fn, &MBB, MI.getOperand(TargetIdx).getMBB(), Offset)) {
+          !reachesBD8(Fn, &MBB, MI.getOperand(TargetIdx).getMBB(), Offset,
+                      Size)) {
         if (Opc == PPC::SE_B)
           replaceBranch(MI, TII->get(PPC::E_B), {MI.getOperand(0)});
         else

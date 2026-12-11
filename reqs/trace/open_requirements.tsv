@@ -6,7 +6,6 @@ IRS045	C1	document	machine state statement in start-up contract
 IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 SRS029	C1	document	inspection of single TableGen source
-SRS039	C1	code	link existing branch relaxation or add
 SRS046	C1,C2	too-much	object identity over all inputs; representative test only
 SRS053	C1,C2	too-much	round trip for every instruction; representative test only
 SRS061	C1	code	link VLE load/store selection

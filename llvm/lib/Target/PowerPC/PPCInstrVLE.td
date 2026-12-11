@@ -7489,6 +7489,27 @@ let isCall = 1, hasSideEffects = 0, Defs = [LR], Uses = [RM] in
 // [Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, p. 44, instruction diagram]
 def SE_BL : VLEForm_BD8_b<1, (outs), (ins vlebrtarget8:$BD8), "se_bl $BD8">;
 
+// Assembler-only twins of se_b, se_bc and se_bl for a branch written without
+// a size (b, bl, and the CR0 forms of beq and the other conditional
+// mnemonics). They encode as se_b, se_bc and se_bl; the assembler backend
+// relaxes them to e_b, e_bc and e_bl when the target is outside the BD8 range
+// or not resolved at assembly time. The code generator never selects them.
+// Implements: SRS039
+let isCodeGenOnly = 1 in {
+let isBranch = 1, isTerminator = 1, hasSideEffects = 0 in {
+let isBarrier = 1 in
+def SE_B_RELAX : VLEForm_BD8_b<0, (outs), (ins vlebrtarget8:$BD8),
+                               "se_b $BD8">;
+def SE_BC_RELAX : VLEForm_BD8_bc<(outs),
+                                 (ins u1imm:$BO16, vlecr0bitrc:$BI16,
+                                      vlebrtarget8:$BD8),
+                                 "se_bc $BO16, $BI16, $BD8">;
+}
+let isCall = 1, hasSideEffects = 0, Defs = [LR], Uses = [RM] in
+def SE_BL_RELAX : VLEForm_BD8_b<1, (outs), (ins vlebrtarget8:$BD8),
+                                "se_bl $BD8">;
+}
+
 //===----------------------------------------------------------------------===//
 // Records the e200 behavior covered by PPCInstrVLE.
 // [Req: SRS025]

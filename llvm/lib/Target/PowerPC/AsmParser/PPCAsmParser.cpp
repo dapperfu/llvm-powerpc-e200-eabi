@@ -112,6 +112,7 @@ class PPCAsmParser : public MCTargetAsmParser {
 
   MCRegister matchRegisterName(int64_t &IntVal);
   bool isBareRegisterOperand();
+  bool rewriteSizelessVLEBranch(OperandVector &Operands);
 
   bool parseRegister(MCRegister &Reg, SMLoc &StartLoc, SMLoc &EndLoc) override;
   ParseStatus tryParseRegister(MCRegister &Reg, SMLoc &StartLoc,
@@ -1580,6 +1581,42 @@ unsigned PPCAsmParser::checkTargetMatchPredicate(MCInst &Inst) {
 // [Req: SRS031]
 // [Req: SRS033]
 
+// In VLE code a branch written without a size, b, bl or a conditional
+// simplified mnemonic such as beq, has no fixed-length form. b, bl and a
+// conditional on CR0 become their BD8 forms (se_b, se_bl, se_beq ...), which
+// the assembler backend relaxes to the BD24 or BD15 form when the target is
+// out of range; a conditional on another CR field, or one that sets LR,
+// becomes its BD15 form (e_beq ...). Returns true when the result may relax.
+// Implements: SRS039
+bool PPCAsmParser::rewriteSizelessVLEBranch(OperandVector &Operands) {
+  if (!getSTI().hasFeature(PPC::FeatureVLE) || Operands.empty())
+    return false;
+  PPCOperand &First = static_cast<PPCOperand &>(*Operands[0]);
+  if (!First.isToken())
+    return false;
+  StringRef Mnem = First.getToken();
+  if (Mnem != "b" && Mnem != "bl") {
+    static const char *const Conds[] = {"lt", "le", "eq", "ge", "gt", "nl",
+                                        "ne", "ng", "so", "ns", "un", "nu"};
+    StringRef Cond = Mnem;
+    if (!Cond.consume_front("b"))
+      return false;
+    bool Link = Cond.consume_back("l") && Cond.size() == 2;
+    if (!Link && Cond.size() != 2)
+      return false;
+    if (!llvm::is_contained(Conds, Cond))
+      return false;
+    bool OnCR0 = Operands.size() == 2;
+    std::string New = (OnCR0 && !Link ? "se_" : "e_") + Mnem.str();
+    Operands[0] = PPCOperand::CreateTokenWithStringCopy(
+        New, First.getStartLoc(), isPPC64(), getContext());
+    return OnCR0 && !Link;
+  }
+  Operands[0] = PPCOperand::CreateTokenWithStringCopy(
+      "se_" + Mnem.str(), First.getStartLoc(), isPPC64(), getContext());
+  return true;
+}
+
 bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
                                            OperandVector &Operands,
                                            MCStreamer &Out, uint64_t &ErrorInfo,
@@ -1606,6 +1643,8 @@ bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
     }
   }
 
+  bool RelaxBranch = rewriteSizelessVLEBranch(Operands);
+
   MCInst Inst;
   const PPCInstrInfo *TII = static_cast<const PPCInstrInfo *>(&MII);
 
@@ -1615,6 +1654,21 @@ bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
       return Error(IDLoc, "invalid operand for instruction");
     // Post-process instructions (typically extended mnemonics)
     processInstruction(Inst, Operands);
+    if (RelaxBranch) {
+      switch (Inst.getOpcode()) {
+      case PPC::SE_B:
+        Inst.setOpcode(PPC::SE_B_RELAX);
+        break;
+      case PPC::SE_BL:
+        Inst.setOpcode(PPC::SE_BL_RELAX);
+        break;
+      case PPC::SE_BC:
+        Inst.setOpcode(PPC::SE_BC_RELAX);
+        break;
+      default:
+        break;
+      }
+    }
     // Adds the e200 behavior in PPCAsmParser::matchAndEmitInstruction.
     if (getSTI().hasFeature(PPC::FeatureVLE) && !isAvailableInVLE(Inst))
       return Error(IDLoc, "instruction is not available in VLE code");
