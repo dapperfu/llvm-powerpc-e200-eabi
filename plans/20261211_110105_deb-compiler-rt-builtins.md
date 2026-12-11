@@ -24,5 +24,11 @@ One hard-float e200z4251n3 archive matches this failure and SRS134. A soft-float
 ## TODOs
 
 - [x] Pass the e200 builtins target and its flags from `make deb`, and install the compiler-rt licence.
-- [ ] Reconfigure, build, and pack without `make clean`, then confirm the archive is in the package and on the path clang prints.
+- [x] Reconfigure, build, and pack without `make clean`, then confirm the archive is in the package and on the path clang prints.
 - [ ] Install the package and rebuild Hello_World_FreeRTOS past the builtins check.
+
+## Result
+
+`make deb` wrote `build/deb/powerpc-vle-llvm~git20261211.ab0743d2b289.deb`. The package contains `lib/clang/24/lib/powerpc-unknown-unknown-eabi/libclang_rt.builtins.a`. `__moddi3` in that archive is big-endian PowerPC and its `.text` section has `SHF_PPC_VLE`. The build-tree clang prints that path from `-print-libgcc-file-name` for the example flags, and the file is there.
+
+Installing the package needs a sudo password, which this session does not have. Pointing Hello_World_FreeRTOS at the staged tree gets past the builtins check and compiles until `src/Vector.c` inline asm `.section .core_exceptions_table, "axv"`. The ELF assembler reports `unknown flag` for `v`. That flag is the GNU VLE section flag. It is a later assembler gap, not a missing builtins archive.
