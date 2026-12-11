@@ -527,6 +527,14 @@ int main(int argc, char **argv) {
     return 1;
   }
 
+  // Purpose: Record 2-byte instruction steps when llvm-mc emits a VLE line table.
+  // Rationale: The ELF asm info starts at 4. A VLE line table must use a minimum instruction length of 2, the same choice llc already makes for a VLE CPU.
+  // Assumptions: The subtarget feature +vle is set for an e200 CPU that defaults to VLE and for an explicit +vle attribute.
+  // Constraints: A 64-bit PowerPC target and a CPU without VLE keep the alignment of 4.
+  // Reference: Req: SRS149, plans/20261210_213234_e200-all-llvm-tools.md
+  if (TheTriple.isPPC() && !TheTriple.isArch64Bit() && STI->checkFeatures("+vle"))
+    MAI->setMinInstAlignment(2);
+
   // FIXME: This is not pretty. MCContext has a ptr to MCObjectFileInfo and
   // MCObjectFileInfo needs a MCContext reference in order to initialize itself.
   MCContext Ctx(TheTriple, *MAI, *MRI, *STI, &SrcMgr);
