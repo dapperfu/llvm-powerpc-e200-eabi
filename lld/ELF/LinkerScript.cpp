@@ -1177,6 +1177,8 @@ void LinkerScript::diagnoseMissingSGSectionAddress() const {
 // returned in the first member of the pair. Otherwise, a nullptr is returned.
 // The second member of the pair is a hint that should be passed to the
 // subsequent call of this method.
+// Places output sections in the memory regions of the script.
+// Implements: SRS122
 std::pair<MemoryRegion *, MemoryRegion *>
 LinkerScript::findMemoryRegion(OutputSection *sec, MemoryRegion *hint) {
   // Non-allocatable sections are not part of the process image.
@@ -1608,6 +1610,8 @@ LinkerScript::AddressState::AddressState(const LinkerScript &script) {
 // we also handle rest commands like symbol assignments and ASSERTs.
 // Return an output section that has changed its address or null, and a symbol
 // that has changed its section or value (or nullptr if no symbol has changed).
+// Assigns run and load addresses and the values of script symbols.
+// Implements: SRS122
 std::pair<const OutputSection *, const Defined *>
 LinkerScript::assignAddresses() {
   if (hasSectionsCommand) {
