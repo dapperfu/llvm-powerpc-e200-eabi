@@ -43,7 +43,7 @@ SRS140	C1	document	stack use document
 SRS141	C1,C2	too-much	libunwind build for target not packaged
 SRS142	C1	document	start-up contract document
 SRS149	C1	code	DEFECT: PPCMCAsmInfo sets MinInstAlignment 4, so the line table min_inst_length is 4 and 2-byte VLE offsets are truncated (lines at odd half-words lost, end_sequence short). Fix needs MinInstAlignment 2 for VLE; MCAsmInfo is per triple, not per CPU, so the fix changes bytes for other 32-bit PowerPC cores on the same triple (SRS171). Awaiting user decision.
-SRS152	C1,C2	baseline	output file removal on error
+SRS152	C1,C2	code	Baseline tools exit nonzero and write no new output on error, and clang and llvm-mc remove an existing output file. llc (IR parse error), ld.lld (undefined symbol), llvm-objcopy, llvm-strip (missing or non-ELF input) and llvm-ar (missing member) leave a previously existing output file unchanged, so a stale output survives the failed run. Needs these tools to remove the named output on error.
 SRS153	C1,C2	baseline	crash handling
 SRS155	C1,C2	too-much	every unsupported construct; representative tests only
 SRS157	C1,C2	code	version with revision/config; runtime version symbol
