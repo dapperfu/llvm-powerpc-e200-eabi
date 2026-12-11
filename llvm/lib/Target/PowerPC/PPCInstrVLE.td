@@ -11,6 +11,211 @@
 // Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix B
 // Reference: Req: SRS049, plans/20261210_211726_vle-decode-split.md
 // Reference: Req: SRS061, plans/20261210_211726_vle-decode-split.md
+/*
+ * Purpose: Give every remaining e_ and se_ encoding one instruction the assembler, disassembler, and printer share.
+ * Rationale: VLEPEM Appendix A uses field layouts the classic D-form class does not describe, including 16-bit instructions.
+ * Assumptions: PPCInstrVLEGen.td is produced by tools/e200/gen_vle_td.py from vle_opcodes.tsv. Register classes and the classic immediate classes already exist.
+ * Constraints: The seven D-form loads and stores stay above the include and keep their selection patterns. New instructions have empty patterns. A 16-bit instruction is Size 2.
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Appendix A and Appendix B
+ * Reference: Req: SRS031, SRS049, SRS050, plans/20261210_213234_e200-all-llvm-tools.md
+ */
+class VLE32<bits<6> opcode, dag OOL, dag IOL, string asmstr, InstrItinClass itin>
+  : I<opcode, OOL, IOL, asmstr, itin> {
+  let Pattern = [];
+}
+
+class VLE16<dag OOL, dag IOL, string asmstr, InstrItinClass itin>
+    : Instruction {
+  field bits<16> Inst;
+  let Size = 2;
+  let Namespace = "PPC";
+  let OutOperandList = OOL;
+  let InOperandList = IOL;
+  let AsmString = asmstr;
+  let Itinerary = itin;
+  let Pattern = [];
+
+  bits<1> PPC970_First = 0;
+  bits<1> PPC970_Single = 0;
+  bits<1> PPC970_Cracked = 0;
+  bits<3> PPC970_Unit = 0;
+  let TSFlags{0} = PPC970_First;
+  let TSFlags{1} = PPC970_Single;
+  let TSFlags{2} = PPC970_Cracked;
+  let TSFlags{5...3} = PPC970_Unit;
+  bits<1> XFormMemOp = 0;
+  let TSFlags{6} = XFormMemOp;
+  bits<1> Prefixed = 0;
+  let TSFlags{7} = Prefixed;
+  bits<1> SExt32To64 = 0;
+  let TSFlags{8} = SExt32To64;
+  bits<1> ZExt32To64 = 0;
+  let TSFlags{9} = ZExt32To64;
+  bits<1> MemriOp = 0;
+  let TSFlags{10} = MemriOp;
+}
+
+def S8Imm : ImmediateAsmOperand<"isSImm<8>">;
+defm s8imm : SignedImmediate<i32, [{ return isInt<8>(Imm); }],
+                             NOOP_SDNodeXForm, "S8Imm", 8>;
+def S20Imm : ImmediateAsmOperand<"isSImm<20>">;
+defm s20imm : SignedImmediate<i32, [{ return isInt<20>(Imm); }],
+                              NOOP_SDNodeXForm, "S20Imm", 20>;
+
+def PPCVLEImm16AsmOperand : ImmediateAsmOperand<"isVLEImm16">;
+def vlesplit16a : Operand<i32> {
+  let PrintMethod = "printS16ImmOperand";
+  let DecoderMethod = "decodeSImmOperand<16>";
+  let EncoderMethod = "getVLESplit16Encoding<PPC::fixup_ppc_vle_split16a>";
+  let ParserMatchClass = PPCVLEImm16AsmOperand;
+  let OperandType = "OPERAND_IMMEDIATE";
+}
+def vlesplit16a_u : Operand<i32> {
+  let PrintMethod = "printU16ImmOperand";
+  let DecoderMethod = "decodeUImmOperand<16>";
+  let EncoderMethod = "getVLESplit16Encoding<PPC::fixup_ppc_vle_split16a>";
+  let ParserMatchClass = PPCVLEImm16AsmOperand;
+  let OperandType = "OPERAND_IMMEDIATE";
+}
+def vlesplit16d : Operand<i32> {
+  let PrintMethod = "printS16ImmOperand";
+  let DecoderMethod = "decodeSImmOperand<16>";
+  let EncoderMethod = "getVLESplit16Encoding<PPC::fixup_ppc_vle_split16d>";
+  let ParserMatchClass = PPCVLEImm16AsmOperand;
+  let OperandType = "OPERAND_IMMEDIATE";
+}
+def vlesplit16d_u : Operand<i32> {
+  let PrintMethod = "printU16ImmOperand";
+  let DecoderMethod = "decodeUImmOperand<16>";
+  let EncoderMethod = "getVLESplit16Encoding<PPC::fixup_ppc_vle_split16d>";
+  let ParserMatchClass = PPCVLEImm16AsmOperand;
+  let OperandType = "OPERAND_IMMEDIATE";
+}
+
+def PPCSCI8AsmOperand : ImmediateAsmOperand<"isSCI8">;
+def vlesci8 : Operand<i32> {
+  let PrintMethod = "printS32ImmOperand";
+  let DecoderMethod = "decodeSCI8Operand";
+  let EncoderMethod = "getSCI8Encoding";
+  let ParserMatchClass = PPCSCI8AsmOperand;
+  let OperandType = "OPERAND_IMMEDIATE";
+}
+def PPCOIM5AsmOperand : ImmediateAsmOperand<"isOIM5">;
+def vleoim5 : Operand<i32> {
+  let PrintMethod = "printUImmOperand<6>";
+  let DecoderMethod = "decodeOIM5Operand";
+  let EncoderMethod = "getOIM5Encoding";
+  let ParserMatchClass = PPCOIM5AsmOperand;
+  let OperandType = "OPERAND_IMMEDIATE";
+}
+def SD4ByteAsm : ImmediateAsmOperand<"isSD4Byte">;
+def sd4byte : Operand<i32> {
+  let PrintMethod = "printUImmOperand<4>";
+  let DecoderMethod = "decodeSD4Operand<0>";
+  let EncoderMethod = "getSD4Encoding<0>";
+  let ParserMatchClass = SD4ByteAsm;
+  let OperandType = "OPERAND_IMMEDIATE";
+}
+def SD4HalfAsm : ImmediateAsmOperand<"isSD4Half">;
+def sd4half : Operand<i32> {
+  let PrintMethod = "printUImmOperand<5>";
+  let DecoderMethod = "decodeSD4Operand<1>";
+  let EncoderMethod = "getSD4Encoding<1>";
+  let ParserMatchClass = SD4HalfAsm;
+  let OperandType = "OPERAND_IMMEDIATE";
+}
+def SD4WordAsm : ImmediateAsmOperand<"isSD4Word">;
+def sd4word : Operand<i32> {
+  let PrintMethod = "printUImmOperand<6>";
+  let DecoderMethod = "decodeSD4Operand<2>";
+  let EncoderMethod = "getSD4Encoding<2>";
+  let ParserMatchClass = SD4WordAsm;
+  let OperandType = "OPERAND_IMMEDIATE";
+}
+
+def PPCVLERegAsmOperand : AsmOperandClass {
+  let Name = "VLEReg";
+  let PredicateMethod = "isVLERegNumber";
+  let RenderMethod = "addVLERegOperands";
+  let SuperClasses = [PPCRegGPRCAsmOperand];
+}
+def vlerx : RegisterOperand<GPRC> {
+  let ParserMatchClass = PPCVLERegAsmOperand;
+  let EncoderMethod = "getVLERegEncoding";
+  let DecoderMethod = "decodeVLERegOperand";
+}
+def PPCVLEAltRegAsmOperand : AsmOperandClass {
+  let Name = "VLEAltReg";
+  let PredicateMethod = "isVLEAltRegNumber";
+  let RenderMethod = "addVLERegOperands";
+  let SuperClasses = [PPCRegGPRCAsmOperand];
+}
+def vleary : RegisterOperand<GPRC> {
+  let ParserMatchClass = PPCVLEAltRegAsmOperand;
+  let EncoderMethod = "getVLEAltRegEncoding";
+  let DecoderMethod = "decodeVLEAltRegOperand";
+}
+
+def PPCVLEBr24AsmOperand : AsmOperandClass {
+  let Name = "VLEBr24";
+  let PredicateMethod = "isVLEBr24";
+  let RenderMethod = "addVLEBranchTargetOperands";
+}
+def vlebr24 : Operand<OtherVT> {
+  let PrintMethod = "printVLEBranchOperand";
+  let EncoderMethod = "getVLEBrEncoding<PPC::fixup_ppc_vle_br24>";
+  let DecoderMethod = "decodeVLEBrTarget<24>";
+  let ParserMatchClass = PPCVLEBr24AsmOperand;
+  let OperandType = "OPERAND_PCREL";
+}
+def PPCVLEBr15AsmOperand : AsmOperandClass {
+  let Name = "VLEBr15";
+  let PredicateMethod = "isVLEBr15";
+  let RenderMethod = "addVLEBranchTargetOperands";
+  let SuperClasses = [PPCVLEBr24AsmOperand];
+}
+def vlebr15 : Operand<OtherVT> {
+  let PrintMethod = "printVLEBranchOperand";
+  let EncoderMethod = "getVLEBrEncoding<PPC::fixup_ppc_vle_br15>";
+  let DecoderMethod = "decodeVLEBrTarget<15>";
+  let ParserMatchClass = PPCVLEBr15AsmOperand;
+  let OperandType = "OPERAND_PCREL";
+}
+def PPCVLEBr8AsmOperand : AsmOperandClass {
+  let Name = "VLEBr8";
+  let PredicateMethod = "isVLEBr8";
+  let RenderMethod = "addVLEBranchTargetOperands";
+  let SuperClasses = [PPCVLEBr15AsmOperand];
+}
+def vlebr8 : Operand<OtherVT> {
+  let PrintMethod = "printVLEBranchOperand";
+  let EncoderMethod = "getVLEBrEncoding<PPC::fixup_ppc_vle_br8>";
+  let DecoderMethod = "decodeVLEBrTarget<8>";
+  let ParserMatchClass = PPCVLEBr8AsmOperand;
+  let OperandType = "OPERAND_PCREL";
+}
+
+def memri8 : Operand<iPTR> {
+  let PrintMethod = "printMemRegImm";
+  let MIOperandInfo = (ops s8imm:$imm, gprc:$reg);
+  let OperandType = "OPERAND_MEMORY";
+}
+def memsd4b : Operand<iPTR> {
+  let PrintMethod = "printMemRegImm";
+  let MIOperandInfo = (ops sd4byte:$imm, vlerx:$reg);
+  let OperandType = "OPERAND_MEMORY";
+}
+def memsd4h : Operand<iPTR> {
+  let PrintMethod = "printMemRegImm";
+  let MIOperandInfo = (ops sd4half:$imm, vlerx:$reg);
+  let OperandType = "OPERAND_MEMORY";
+}
+def memsd4w : Operand<iPTR> {
+  let PrintMethod = "printMemRegImm";
+  let MIOperandInfo = (ops sd4word:$imm, vlerx:$reg);
+  let OperandType = "OPERAND_MEMORY";
+}
+
 let DecoderNamespace = "VLE", Predicates = [HasVLE], AddedComplexity = 20 in {
 def E_LBZ : DForm_1<12, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lbz $RST, $addr", IIC_LdStLoad,
@@ -33,4 +238,5 @@ def E_STW : DForm_1<21, (outs), (ins gprc:$RST, (memri $D, $RA):$dst),
 def E_STH : DForm_1<23, (outs), (ins gprc:$RST, (memri $D, $RA):$dst),
                     "e_sth $RST, $dst", IIC_LdStStore,
                     [(truncstorei16 i32:$RST, DForm:$dst)]>;
+include "PPCInstrVLEGen.td"
 }
