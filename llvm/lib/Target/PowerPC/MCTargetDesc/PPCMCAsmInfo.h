@@ -114,6 +114,16 @@ enum Specifier {
   S_TPREL_HIGHESTA, // symbol@tprel@highesta
   S_TPREL_LO,       // symbol@tprel@l
   S_U,              // symbol@u
+
+  // Purpose: Name the embedded and VLE small-data modifiers.
+  // Rationale: IRS operand modifiers include @sdarel and @sda21, and VLEPIM has a distinct SDA21_LO relocation.
+  // Assumptions: A single @ token carries the whole modifier, matching got@ha.
+  // Constraints: These do not change the meaning of @l, @h, or @ha.
+  // Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, Table 2-4
+  // Reference: Req: IRS022, plans/20261210_213234_e200-all-llvm-tools.md
+  S_SDAREL,    // symbol@sdarel
+  S_SDA21,     // symbol@sda21
+  S_SDA21_LO,  // symbol@sda21@l
 };
 
 bool evaluateAsConstant(const MCSpecifierExpr &Expr, int64_t &Res);
