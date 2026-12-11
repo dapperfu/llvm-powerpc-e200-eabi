@@ -2,13 +2,11 @@ uid	gaps	disposition	note
 IRS010	C1,C2	code	Baseline clang and llvm-mc write "file:line:col: error|warning|note: message". ld.lld and the binary utilities write the tool name and severity first ("ld.lld: error: bad.lds:4: malformed number: }", "llvm-objcopy: error: 'missing.o': No such file or directory"), and ld.lld gives related locations as ">>>" lines, not as "note:" diagnostics. Needs the lld and llvm-objcopy/llvm-nm error handlers to put the location first and emit notes.
 IRS014	C1,C2	code	Baseline llvm-mc accepts %r3 and 3 but rejects the bare spelling r3 ("invalid operand for instruction") on every powerpc ELF CPU; cr0-cr7 and SPR numbers are accepted. Needs PPCAsmParser to accept bare GPR names.
 IRS029	C1,C2	document	long double format plus safety manual statement
-IRS037	C1,C2	code	Baseline uses GCC DWARF numbers (LR 65, CR fields 68-75, CTR 66); Power-Arch-32-bit-ABI-supp-1.0-Embedded Table 3-34 gives CR 64, SPRs 100+SPR (LR 108, CTR 109), SPE high parts 1200-1231. Changing them breaks GDB compatibility; needs a decision.
 IRS041	C1,C2	code	Baseline llvm-objcopy -O srec chooses the smallest record type that holds the highest address, so an image below 16 MiB (for example .text at 0x00F98000, the code flash of the reference devices) is written with S2 records (24-bit addresses) and an S8 termination, not S3/S7; there is no option to force 32-bit records. ELF, Intel HEX and raw binary output work. Needs an llvm-objcopy option or default that writes S3/S7 records.
 IRS043	C1,C2	too-much	needs whole-image instruction audit; partly e200_image_check.py
 IRS045	C1	document	machine state statement in start-up contract
 IRS050	C1	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
 IRS051	C1,C2	blocked-source	MPC5746RRM not in reference/; SSS054 forbids other sources
-SRS018	C1,C2	code	PPCRegisterInfo.td DwarfRegNum values follow GCC, not the IRS (Table 3-34 of the ABI supplement). See IRS037.
 SRS029	C1	document	inspection of single TableGen source
 SRS039	C1	code	link existing branch relaxation or add
 SRS046	C1,C2	too-much	object identity over all inputs; representative test only

@@ -242,13 +242,25 @@ static MCInstrInfo *createPPCMCInstrInfo() {
   return X;
 }
 
+// Implements: SRS018
+// Implements: IRS037
+unsigned PPC::getDwarfFlavour(const Triple &TT) {
+  if (TT.isPPC64())
+    return 0;
+  // The embedded ABI numbers debug registers as its Table 3-34 says.
+  if (TT.getEnvironment() == Triple::EABI ||
+      TT.getEnvironment() == Triple::EABIHF)
+    return 2;
+  return 1;
+}
+
 static MCRegisterInfo *createPPCMCRegisterInfo(const Triple &TT) {
   bool isPPC64 = TT.isPPC64();
-  unsigned Flavour = isPPC64 ? 0 : 1;
+  unsigned EHFlavour = isPPC64 ? 0 : 1;
   unsigned RA = isPPC64 ? PPC::LR8 : PPC::LR;
 
   MCRegisterInfo *X = new MCRegisterInfo();
-  InitPPCMCRegisterInfo(X, RA, Flavour, Flavour);
+  InitPPCMCRegisterInfo(X, RA, PPC::getDwarfFlavour(TT), EHFlavour);
   return X;
 }
 

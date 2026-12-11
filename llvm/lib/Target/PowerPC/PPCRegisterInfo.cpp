@@ -193,7 +193,7 @@ static bool reportAccMoves(const MachineBasicBlock &MBB) {
 ///   Review: Independent review not performed.
 PPCRegisterInfo::PPCRegisterInfo(const PPCTargetMachine &TM)
   : PPCGenRegisterInfo(TM.isPPC64() ? PPC::LR8 : PPC::LR,
-                       TM.isPPC64() ? 0 : 1,
+                       PPC::getDwarfFlavour(TM.getTargetTriple()),
                        TM.isPPC64() ? 0 : 1),
     TM(TM) {
   ImmToIdxMap[PPC::LD]   = PPC::LDX;    ImmToIdxMap[PPC::STD]  = PPC::STDX;

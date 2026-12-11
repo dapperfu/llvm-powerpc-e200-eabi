@@ -182,8 +182,8 @@ llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.cpp	required	SRS037,IRS015,IRS
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.h	required	SRS037	Defines the operand modifiers accepted on VLE instruction fields.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.cpp	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.h	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
-llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.cpp	required	SRS021,SRS035,SRS207,SRS209,IRS054,IRS057,IRS058,IRS059,SRS213,SRS217,SRS223,SRS044,IRS020	Restricts VLE code to VLE instructions and the Book E instructions shared with VLE. The object writer does not record an MPC5748G processor name.	
-llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.h	required	SRS021,SRS035	Restricts VLE code to VLE instructions and the Book E instructions shared with VLE.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.cpp	required	SRS021,SRS035,SRS207,SRS209,IRS054,IRS057,IRS058,IRS059,SRS213,SRS217,SRS223,SRS044,IRS020,SRS018,IRS037	Restricts VLE code to VLE instructions and the Book E instructions shared with VLE. The object writer does not record an MPC5748G processor name.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCTargetDesc.h	required	SRS021,SRS035,SRS018	Restricts VLE code to VLE instructions and the Book E instructions shared with VLE.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCVLESharedInstrs.def	required	SRS021,SRS022	Table of the Book E instructions that VLEPEM lists as shared with VLE.	SRS175, SSS054: its SPE2 encodings come from a black-box probe of the NXP assembler, not from an applicable document
 llvm/lib/Target/PowerPC/PPCAsmPrinter.cpp	required	IRS017,SRS154,SRS220,SRS221	Checks each instruction before emission in VLE code and prints the VLE flag on code sections.	
 llvm/lib/Target/PowerPC/PPCBranchSelector.cpp	required	SRS097,SRS064	Replaces out-of-range VLE conditional branches with an inverted branch around an unconditional branch.	
@@ -429,6 +429,7 @@ llvm/test/Transforms/PartiallyInlineLibCalls/PowerPC/lit.local.cfg	build-depende
 llvm/test/MC/PowerPC/e200-object-utilities.test	required	SRS146	Checks llvm-ar, llvm-nm, llvm-size and llvm-strip on e200 objects.	
 llvm/test/CodeGen/PowerPC/e200z425Bn3-model.test	required	SRS237	Checks the e200z425Bn3 model record and its VLE, scalar SPE and LSP behaviour.	
 llvm/test/MC/PowerPC/e200-elf-flags.s	required	SRS044,IRS020	Checks the ELF class, byte order, machine and EF_PPC_EMB flag of assembler objects.	
+llvm/test/DebugInfo/PowerPC/e200-dwarf-regnums.ll	required	SRS018,IRS037	Checks the DWARF register numbers of debug and EH frames for the embedded ABI.	
 llvm/tools/llvm-objdump/llvm-objdump.cpp	required	SRS144,SRS051,IRS007	Disassembles sections that carry the VLE flag as VLE, and reads --mcpu and --mattr.	
 llvm/tools/llvm-readobj/ELFDumper.cpp	required	SRS143	Shows the VLE section and segment flags by name.	
 llvm/tools/llc/llc.cpp	required	IRS007	Selects the code generator target, processor and features from -mtriple, -mcpu and -mattr.	

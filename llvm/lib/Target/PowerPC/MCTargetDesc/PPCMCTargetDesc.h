@@ -35,8 +35,16 @@ class MCRegisterInfo;
 class MCSubtargetInfo;
 class MCTargetOptions;
 class Target;
+class Triple;
 
 namespace PPC {
+/// getDwarfFlavour - the DWARF register numbering of debug information for
+/// \p TT: 0 for 64-bit PowerPC, 2 for the 32-bit embedded ABI (Power
+/// Architecture 32-bit ABI Supplement 1.0 Embedded, Table 3-34), 1 otherwise.
+/// EH frames keep flavour 0 or 1.
+/// Implements: SRS018
+unsigned getDwarfFlavour(const Triple &TT);
+
 /// stripRegisterPrefix - This method strips the character prefix from a
 /// register name so that only the number is left.  Used by for linux asm.
 const char *stripRegisterPrefix(const char *RegName);

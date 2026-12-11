@@ -1174,7 +1174,7 @@ foreach Index = 0-31 in {
   // Records the e200 behavior covered by PPCRegisterInfo.
   // [Req: SRS012]
 
-  def R#Index : GPR<Index, "r"#Index>, DwarfRegNum<[-2, Index]>;
+  def R#Index : GPR<Index, "r"#Index>, DwarfRegNum<[-2, Index, Index]>;
 }
 
 let isArtificial = 1 in {
@@ -1250,7 +1250,7 @@ foreach Index = 0-31 in {
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 48
   def X#Index : GP8<!cast<GPR>("R"#Index), "r"#Index>,
-                    DwarfRegNum<[Index, -2]>;
+                    DwarfRegNum<[Index, -2, -2]>;
 }
 
 // SPE registers
@@ -1289,7 +1289,8 @@ foreach Index = 0-31 in {
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56, 57
   //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 56, 57
   def S#Index : SPE<"r"#Index, Index, [!cast<GPR>("R"#Index), !cast<GPR>("H"#Index)]>,
-                    DwarfRegNum<[!add(Index, 1200), !add(Index, 1200)]>;
+                    DwarfRegNum<[!add(Index, 1200), !add(Index, 1200),
+                                 !add(Index, 1200)]>;
 
 }
 
@@ -1331,7 +1332,8 @@ foreach Index = 0-31 in {
   //   Evidence: Configuration management of this register description. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
   //   Review: Independent review not performed. File: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf PDF p. 28; e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 47
   def F#Index : FPR<Index, "f"#Index>,
-                DwarfRegNum<[!add(Index, 32), !add(Index, 32)]>;
+                DwarfRegNum<[!add(Index, 32), !add(Index, 32),
+                               !add(Index, 32)]>;
 }
 
 // The FH and VFH registers have been marked as Artifical because there are no
@@ -1536,7 +1538,8 @@ foreach Index = 0-31 in {
   //   Evidence: Configuration management of an LLVM implementation detail. File: none. No architecture PDF defines this object.
   //   Review: Independent review not performed. File: none. No architecture PDF defines this object.
   def VF#Index : VF<Index, "v" #Index>,
-                 DwarfRegNum<[!add(Index, 77), !add(Index, 77)]>;
+                 DwarfRegNum<[!add(Index, 77), !add(Index, 77),
+                               !add(Index, 1124)]>;
 }
 
 let CoveredBySubRegs = 1 in {
@@ -1575,7 +1578,8 @@ let CoveredBySubRegs = 1 in {
     //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 48
     // Defines the VF instruction.
     def V#Index : VR<!cast<VF>("VF"#Index), !cast<VF>("VFH"#Index), "v"#Index>,
-                  DwarfRegNum<[!add(Index, 77), !add(Index, 77)]>;
+                  DwarfRegNum<[!add(Index, 77), !add(Index, 77),
+                               !add(Index, 1124)]>;
   }
   // VSX registers
   foreach Index = 0-31 in {
@@ -2047,7 +2051,7 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
 
   // Records the e200 behavior covered by PPCRegisterInfo.
   // [Req: SRS013]
-  def CR0 : CR<0, "cr0", [CR0LT, CR0GT, CR0EQ, CR0UN]>, DwarfRegNum<[68, 68]>;
+  def CR0 : CR<0, "cr0", [CR0LT, CR0GT, CR0EQ, CR0UN]>, DwarfRegNum<[68, 68, 64]>;
   // CR1 is condition-register field 1. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2087,7 +2091,7 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
 
   // Records the e200 behavior covered by PPCRegisterInfo.
   // [Req: SRS013]
-  def CR1 : CR<1, "cr1", [CR1LT, CR1GT, CR1EQ, CR1UN]>, DwarfRegNum<[69, 69]>;
+  def CR1 : CR<1, "cr1", [CR1LT, CR1GT, CR1EQ, CR1UN]>, DwarfRegNum<[69, 69, 64]>;
   // CR2 is condition-register field 2. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2127,7 +2131,7 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
 
   // Records the e200 behavior covered by PPCRegisterInfo.
   // [Req: SRS013]
-  def CR2 : CR<2, "cr2", [CR2LT, CR2GT, CR2EQ, CR2UN]>, DwarfRegNum<[70, 70]>;
+  def CR2 : CR<2, "cr2", [CR2LT, CR2GT, CR2EQ, CR2UN]>, DwarfRegNum<[70, 70, 64]>;
   // CR3 is condition-register field 3. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2167,7 +2171,7 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
 
   // Records the e200 behavior covered by PPCRegisterInfo.
   // [Req: SRS013]
-  def CR3 : CR<3, "cr3", [CR3LT, CR3GT, CR3EQ, CR3UN]>, DwarfRegNum<[71, 71]>;
+  def CR3 : CR<3, "cr3", [CR3LT, CR3GT, CR3EQ, CR3UN]>, DwarfRegNum<[71, 71, 64]>;
   // CR4 is condition-register field 4. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2207,7 +2211,7 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
 
   // Records the e200 behavior covered by PPCRegisterInfo.
   // [Req: SRS013]
-  def CR4 : CR<4, "cr4", [CR4LT, CR4GT, CR4EQ, CR4UN]>, DwarfRegNum<[72, 72]>;
+  def CR4 : CR<4, "cr4", [CR4LT, CR4GT, CR4EQ, CR4UN]>, DwarfRegNum<[72, 72, 64]>;
   // CR5 is condition-register field 5. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2247,7 +2251,7 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
 
   // Records the e200 behavior covered by PPCRegisterInfo.
   // [Req: SRS013]
-  def CR5 : CR<5, "cr5", [CR5LT, CR5GT, CR5EQ, CR5UN]>, DwarfRegNum<[73, 73]>;
+  def CR5 : CR<5, "cr5", [CR5LT, CR5GT, CR5EQ, CR5UN]>, DwarfRegNum<[73, 73, 64]>;
   // CR6 is condition-register field 6. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2287,7 +2291,7 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
 
   // Records the e200 behavior covered by PPCRegisterInfo.
   // [Req: SRS013]
-  def CR6 : CR<6, "cr6", [CR6LT, CR6GT, CR6EQ, CR6UN]>, DwarfRegNum<[74, 74]>;
+  def CR6 : CR<6, "cr6", [CR6LT, CR6GT, CR6EQ, CR6UN]>, DwarfRegNum<[74, 74, 64]>;
   // CR7 is condition-register field 7. It holds four bits. The fourth bit in this definition is named UN, and the manuals call that bit SO. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
   // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 60, 88; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 46, 67
@@ -2325,7 +2329,7 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
   // Records the e200 behavior covered by PPCRegisterInfo.
   // [Req: SRS013]
 
-  def CR7 : CR<7, "cr7", [CR7LT, CR7GT, CR7EQ, CR7UN]>, DwarfRegNum<[75, 75]>;
+  def CR7 : CR<7, "cr7", [CR7LT, CR7GT, CR7EQ, CR7UN]>, DwarfRegNum<[75, 75, 64]>;
 }
 
 // Link register
@@ -2372,7 +2376,14 @@ let SubRegIndices = [sub_lt, sub_gt, sub_eq, sub_un] in {
 // Core availability: this block does not name an exact e200 core.
 // [Req: SRS013]
 // [Reference: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf, p. 62, section 3.5.2]
-def LR  : SPR<8, "lr">, DwarfRegNum<[-2, 65]>;
+// DWARF flavours: 0 is 64-bit PowerPC, 1 is the 32-bit numbering of GCC,
+// which the EH frames of every 32-bit target keep, and 2 is the debug
+// numbering of the Power Architecture 32-bit ABI Supplement 1.0 Embedded,
+// Table 3-34, for the 32-bit embedded ABI: CR 64, SPRs 100 plus the SPR
+// number (XER 101, LR 108, CTR 109), vector registers 1124 plus n and the
+// SPE high halves 1200 plus n. The table numbers CR as one register, so
+// every CR field maps to 64.
+def LR  : SPR<8, "lr">, DwarfRegNum<[-2, 65, 108]>;
 // LR8 is the 64-bit compiler name of the link register. It is the same SPR 8 as LR. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
@@ -2410,7 +2421,7 @@ def LR  : SPR<8, "lr">, DwarfRegNum<[-2, 65]>;
 // Records the e200 behavior covered by PPCRegisterInfo.
 // [Req: SRS013]
 
-def LR8 : SPR<8, "lr">, DwarfRegNum<[65, -2]> {
+def LR8 : SPR<8, "lr">, DwarfRegNum<[65, -2, -2]> {
   let Aliases = [LR];
 }
 
@@ -2457,7 +2468,7 @@ def LR8 : SPR<8, "lr">, DwarfRegNum<[65, -2]> {
 // Core availability: this block does not name an exact e200 core.
 // [Req: SRS013]
 // [Reference: e200_references/instructions/Book E Enhanced PowerPC Architecture Version 1.0.pdf, p. 62, section 3.5.3]
-def CTR  : SPR<9, "ctr">, DwarfRegNum<[-2, 66]>;
+def CTR  : SPR<9, "ctr">, DwarfRegNum<[-2, 66, 109]>;
 // CTR8 is the 64-bit compiler name of the count register. It is the same SPR 9 as CTR. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
 // Requirements: File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 48
@@ -2495,7 +2506,7 @@ def CTR  : SPR<9, "ctr">, DwarfRegNum<[-2, 66]>;
 // Records the e200 behavior covered by PPCRegisterInfo.
 // [Req: SRS013]
 
-def CTR8 : SPR<9, "ctr">, DwarfRegNum<[66, -2]> {
+def CTR8 : SPR<9, "ctr">, DwarfRegNum<[66, -2, -2]> {
   let Aliases = [CTR];
 }
 
@@ -2534,7 +2545,7 @@ def CTR8 : SPR<9, "ctr">, DwarfRegNum<[66, -2]> {
 //   Evidence: Configuration management of this register description. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35
 // Core availability: this block does not name an exact e200 core.
-def VRSAVE: SPR<256, "vrsave">, DwarfRegNum<[109]>;
+def VRSAVE: SPR<256, "vrsave">, DwarfRegNum<[109, -1, 356]>;
 
 // SPE extra registers
 // SPEFSCR is the SPE floating-point status and control register. Both manuals number it SPR 512. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 65; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 57
@@ -2573,7 +2584,7 @@ def VRSAVE: SPR<256, "vrsave">, DwarfRegNum<[109]>;
 //   Review: Independent review not performed. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 65; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 57
 // Core availability: this block does not name an exact e200 core.
 // [Req: SRS013]
-def SPEFSCR: SPR<512, "spefscr">, DwarfRegNum<[612, 112]>;
+def SPEFSCR: SPR<512, "spefscr">, DwarfRegNum<[612, 112, 612]>;
 
 // XER is the integer exception register. Both manuals number it SPR 1. File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 58
 // File: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf PDF p. 62, 70; e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf PDF p. 35, 58
@@ -2616,7 +2627,7 @@ def SPEFSCR: SPR<512, "spefscr">, DwarfRegNum<[612, 112]>;
 // Core availability: this block does not name an exact e200 core.
 // [Req: SRS013]
 // [Reference: e200_references/instructions/Programmer's Reference Manual for Book E Processors [RM0004].pdf, p. 62, Table 9.]
-def XER: SPR<1, "xer">, DwarfRegNum<[76]>;
+def XER: SPR<1, "xer">, DwarfRegNum<[76, -1, 101]>;
 
 // Carry bit.  In the architecture this is really bit 0 of the XER register
 // (which really is SPR register 1);  this is the only bit interesting to a
