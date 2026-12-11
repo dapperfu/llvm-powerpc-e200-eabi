@@ -376,13 +376,14 @@ def E_STMVDSRRW : VLE32<6, (outs), (ins (memri8 $D, $RA):$addr),
   let MemriOp = 1;
   let mayStore = 1;
 }
+}
 /*
  * Purpose: Accept se_bne as the VLE short branch taken when CR0[EQ] is clear.
  * Rationale: VLEPIM defines that mnemonic as se_bc with BO 0 and BI 2, and the EWL setjmp source uses it.
  * Assumptions: A VLE compare writes the equal result in CR0 the same way a classic compare does.
- * Constraints: The alias is matched only when the processor has VLE.
+ * Constraints: The alias is matched only when the processor has VLE. It is not a new encoding, so it stays outside the decoder namespace.
  * Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, p. 40, section A.5.3
  * Reference: [Req: SRS025], plans/20261211_111737_working-target-runtimes.md
  */
+let Predicates = [HasVLE] in
 def : InstAlias<"se_bne $BD", (SE_BC 0, 2, vlebr8:$BD)>;
-}
