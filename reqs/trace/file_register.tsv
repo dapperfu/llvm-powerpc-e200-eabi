@@ -114,7 +114,7 @@ lld/ELF/Writer.cpp	required	SRS119,IRS026,SRS120,SRS121,SRS223,SRS131	Defines _S
 lld/ELF/InputFiles.cpp	required	SRS115	Reads relocatable objects and their sections, including those that carry the VLE flag.	
 lld/ELF/Relocations.cpp	required	SRS128	Reports undefined strong references.	
 lld/ELF/Symbols.cpp	required	SRS128	Reports duplicate strong definitions.	
-lld/ELF/ScriptParser.cpp	required	IRS039	Parses the linker script language.	
+lld/ELF/ScriptParser.cpp	required	IRS039,IRS040	Parses the linker script language.	
 lld/ELF/LinkerScript.cpp	required	SRS122,SRS123	Applies memory regions, addresses and symbol definitions of the linker script.	
 lld/ELF/MarkLive.cpp	required	SRS125	Removes, under --gc-sections, the input sections not reachable from the roots.	
 lld/ELF/MapFile.cpp	required	IRS042,SRS126	Writes the link map.	
@@ -148,6 +148,7 @@ lld/test/ELF/e200-tool-exit-status.s	required	IRS009	Checks the exit status of t
 lld/test/ELF/e200-tool-version.test	required	IRS012	Checks that the linker and the LLVM tools print their version for --version.	
 lld/test/ELF/e200-malformed-input.test	required	SRS162	Checks that the linker and binary utilities reject truncated and corrupted objects, archives and scripts without crashing or writing output.	
 lld/test/ELF/e200-lto.test	required	SRS076	Checks link-time optimisation of a two-module e200z4251n3 program: cross-module inlining, removal of unused code and VLE-only output.	
+lld/test/ELF/e200-boot-header.s	required	IRS040	Checks that a linker script and section attributes place the MPC5744P boot header and entry address at boot location 0.	
 llvm/include/llvm/BinaryFormat/ELF.h	required	IRS021	Defines the SHF_PPC_VLE section flag and the PF_PPC_VLE segment flag.	
 llvm/include/llvm/BinaryFormat/ELFRelocs/PowerPC.def	required	IRS022	Defines the VLE and embedded relocation type numbers of PPC32ABI-EMB.	
 llvm/include/llvm/IR/IntrinsicsPowerPC.td	build-dependency	SRS022,SRS240	PPCInstrSPE.td selection patterns name these intrinsics; the instruction file does not build without them.	SSS040: also carries vector SPE or SPE2 content that no requirement names

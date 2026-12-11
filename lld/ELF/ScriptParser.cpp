@@ -1037,6 +1037,7 @@ OutputDesc *ScriptParser::readOverlaySectionDescription() {
 
 // Reads an output section, including AT, ALIGN, FILL, KEEP, SORT and the
 // location counter.
+// Implements: IRS040
 // Implements: IRS039
 OutputDesc *ScriptParser::readOutputSectionDescription(StringRef outSec) {
   OutputDesc *cmd =
