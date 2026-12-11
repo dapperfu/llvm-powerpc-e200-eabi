@@ -112,7 +112,7 @@ llvm/lib/Target/PowerPC/MCTargetDesc/PPCELFStreamer.h	required	SRS043	Marks VLE 
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCFixupKinds.h	required	SRS045	Declares the fixup kinds of the VLE instruction fields.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.cpp	required	SRS054,IRS013,SRS055	Prints VLE instructions, their simplified mnemonics and branch targets.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCInstPrinter.h	required	SRS055,SRS054	Prints VLE instructions, their simplified mnemonics and branch targets.	
-llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.cpp	required	SRS037,IRS015	Defines the operand modifiers accepted on VLE instruction fields.	
+llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.cpp	required	SRS037,IRS015,IRS018	Defines the operand modifiers accepted on VLE instruction fields and the comment syntax of the assembler.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCAsmInfo.h	required	SRS037	Defines the operand modifiers accepted on VLE instruction fields.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.cpp	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
 llvm/lib/Target/PowerPC/MCTargetDesc/PPCMCCodeEmitter.h	required	SRS027,SRS032	Encodes each VLE instruction and operand kind as 2 or 4 big-endian bytes.	
@@ -325,6 +325,7 @@ llvm/test/MC/PowerPC/vle/vle-reservations.s	required	SRS021	Regression test for:
 llvm/test/MC/PowerPC/vle/vle-sections.s	required	SRS042,SRS043,IRS024	Regression test for: VLE section marking; APU information; APU information section.	
 llvm/test/MC/PowerPC/vle/vle-simplified.s	required	SRS025,SRS054	Regression test for: Simplified mnemonics; Printing of simplified mnemonics.	
 llvm/test/MC/PowerPC/e200-rela.s	required	IRS023	Checks that e200 relocatable objects carry SHT_RELA relocations with addends.	
+llvm/test/MC/PowerPC/e200-asm-syntax.s	required	IRS018	Checks the comment, statement separator and label syntax of the assembler.	
 llvm/test/tools/llvm-objdump/ELF/PowerPC/address-pairs.yaml	required	SRS055	Regression test for: Branch targets and relocations.	
 llvm/test/tools/llvm-objdump/ELF/PowerPC/vle-sections.yaml	required	SRS144,SRS051	Regression test for: Disassembly utility; Selection of VLE decoding.	
 llvm/test/tools/llvm-readobj/ELF/reloc-types-ppc.test	build-dependency	SRS170	Baseline test whose expected output follows a required code change; the code that changes it is named when the file is restored.	SRS171 to be checked at restore: a changed expectation for a processor other than the e200z4251n3 breaches it

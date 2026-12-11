@@ -197,6 +197,8 @@ PPCELFMCAsmInfo::PPCELFMCAsmInfo(bool is64Bit, const Triple &T,
   // ".comm align is in bytes but .align is pow-2."
   AlignmentIsInBytes = false;
 
+  // "#" starts a comment; ";" separates statements (the MCAsmInfo default).
+  // [Req: IRS018]
   CommentString = "#";
 
   // Debug Information
