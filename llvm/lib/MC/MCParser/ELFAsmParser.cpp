@@ -322,6 +322,19 @@ static unsigned parseSectionFlags(const Triple &TT, StringRef flagsStr,
         return -1U;
       flags |= ELF::SHF_X86_64_LARGE;
       break;
+    /*
+     * Purpose: Accept the gas letter v as the VLE section flag.
+     * Rationale: VLEPIM section 2.2.2 puts SHF_PPC_VLE on a section that contains VLE instructions, and gas spells that bit as v.
+     * Assumptions: 32-bit PowerPC objects use EM_PPC, which is the machine that owns this bit.
+     * Constraints: ppc64 and every other target still reject the letter. The same bit is SHF_MIPS_GPREL and SHF_HEX_GPREL.
+     * Reference: e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [VLEPIM].pdf, section 2.2.2
+     * Reference: Req: IRS021, plans/20261211_123813_vle-section-flag.md
+     */
+    case 'v':
+      if (!TT.isPPC32())
+        return -1U;
+      flags |= ELF::SHF_PPC_VLE;
+      break;
     case 'R':
       if (TT.isOSSolaris())
         flags |= ELF::SHF_SUNW_NODISCARD;
