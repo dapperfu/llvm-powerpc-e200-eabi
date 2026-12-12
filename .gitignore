@@ -71,7 +71,7 @@ autoconf/autom4te.cache
 AGENTS.md
 .codex/
 # Cursor specific files
-.cursor
+#.cursor
 .cursorignore
 .cursorindexingignore
 
