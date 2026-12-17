@@ -1,0 +1,51 @@
+# RUN: split-file %s %t
+# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4251n3 -run-pass=ppc-vle-conversion -verify-machineinstrs %t/good.mir -o - | FileCheck %s --check-prefix=GOOD
+# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z4251n3 -run-pass=ppc-vle-conversion %t/bad.mir -o /dev/null 2>&1 | FileCheck %s --check-prefix=BAD
+
+# GOOD-LABEL: name: fit
+# GOOD: $r1 = E_STWU $r1, -64, $r1
+
+# GOOD-LABEL: name: large
+# GOOD: $r12 = E_LI -1040
+# GOOD-NEXT: $r1 = STWUX $r1, $r1, killed $r12
+# GOOD-NOT: STWU $r1, -1040
+
+# GOOD-LABEL: name: other
+# GOOD: E_STW $r4, 1000, $r3
+# GOOD-NEXT: $r3 = E_ADD16I $r3, 1000
+
+# BAD: LMW has no VLE encoding
+
+#--- good.mir
+---
+name:            fit
+tracksRegLiveness: false
+body:             |
+  bb.0:
+    $r1 = STWU $r1, -64, $r1
+    BLR implicit $lr, implicit $rm
+
+---
+name:            large
+tracksRegLiveness: false
+body:             |
+  bb.0:
+    $r1 = STWU $r1, -1040, $r1
+    BLR implicit $lr, implicit $rm
+
+---
+name:            other
+tracksRegLiveness: false
+body:             |
+  bb.0:
+    $r3 = STWU $r4, 1000, $r3
+    BLR implicit $lr, implicit $rm
+
+#--- bad.mir
+---
+name:            bad
+tracksRegLiveness: false
+body:             |
+  bb.0:
+    $r3 = LMW 1000, $r1
+    BLR implicit $lr, implicit $rm
