@@ -78,7 +78,7 @@ Then run `llvm-lit` on `llvm/test/CodeGen/PowerPC/vle`, the new clang test, and 
 
 ## TODOs
 
-- [ ] pdftotext every e200_references PDF, classify stwu/e_stwu/stwux/back-chain/VLEMI hits, and stop if a manual contradicts the indexed update
+- [x] pdftotext every e200_references PDF, classify stwu/e_stwu/stwux/back-chain/VLEMI hits, and stop if a manual contradicts the indexed update
 - [ ] Rewrite an out-of-range r1 update to e_li plus the VLE-shared indexed store-with-update, and fail the pass when convert returns false for an encoding VLE does not keep
 - [ ] Expect E_LI plus STWUX for the -1040 r1 update, and move unhandled instructions into a failing MIR test
 - [ ] Add full-pipeline C and llc object tests for the 16-byte prologue bytes and a frame larger than 127 bytes
