@@ -244,6 +244,8 @@ void PPCCodeGenPassBuilder::addPreEmitPass2(PassManagerWrapper &PMW) {
   // possibility for other passes to break the requirements for forward
   // progress in the LL/SC block.
   addMachineFunctionPass(PPCExpandAtomicPseudoPass(), PMW);
+  // Rewrite Book E MIR before branch selection extends conditional branches.
+  addMachineFunctionPass(PPCVLEConversionPass(), PMW);
   // Must run branch selection immediately preceding the asm printer.
   // TODO(XFabian): Add PPCBranchSelectionPass
 }
