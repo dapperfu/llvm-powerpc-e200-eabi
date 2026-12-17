@@ -58,6 +58,16 @@ class I<bits<6> opcode, dag OOL, dag IOL, string asmstr, InstrItinClass itin>
   bits<1> MemriOp = 0;
   let TSFlags{10} = MemriOp;
 
+  // Purpose: Record that this encoding is an e_ or se_ instruction.
+  // Rationale: The conversion pass leaves a set bit alone and rewrites a Book E opcode that a VLE page cannot execute.
+  // Assumptions: TSFlags bit 11 matches PPCII::VLE. A shared Book E instruction leaves the bit clear.
+  // Constraints: Class I is the 32-bit instruction. VLE16 sets the same bit in its own flag layout.
+  // Reference: plans/20261216_224711_vle-r1-store-update.md
+  // Reference: Req: SRS061, SRS073
+  // Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 1.3
+  bits<1> VLE = 0;
+  let TSFlags{11} = VLE;
+
   // Fields used for relation models.
   string BaseName = "";
 
