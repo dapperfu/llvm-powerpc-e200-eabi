@@ -28,6 +28,8 @@
 #include "llvm/MC/MCInst.h"
 #include "llvm/Support/MathExtras.h"
 
+#include <optional>
+
 using namespace llvm;
 
 #define DEBUG_TYPE "ppc-vle-conversion"
@@ -123,7 +125,7 @@ bool adoptOpcode(MachineInstr &MI, const PPCInstrInfo &TII, unsigned NewOpc) {
  * Reference: Req: SRS073, plans/20261216_224711_vle-r1-store-update.md
  * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Table B-3
  */
-bool isSharedEncoding(const Conv &C, const MachineInstr &MI) {
+std::optional<uint32_t> encodeWord(const Conv &C, const MachineInstr &MI) {
   MCInst Inst;
   Inst.setOpcode(MI.getOpcode());
   for (const MachineOperand &MO : MI.explicit_operands()) {
@@ -132,13 +134,13 @@ bool isSharedEncoding(const Conv &C, const MachineInstr &MI) {
     else if (MO.isImm())
       Inst.addOperand(MCOperand::createImm(MO.getImm()));
     else
-      return false;
+      return std::nullopt;
   }
   SmallVector<char, 4> Bytes;
   SmallVector<MCFixup, 4> Fixups;
   C.Emitter.encodeInstruction(Inst, Bytes, Fixups, C.STI);
   if (Bytes.size() != 4)
-    return false;
+    return std::nullopt;
   uint32_t Word = 0;
   if (C.STI.isLittleEndian()) {
     for (unsigned I = 0; I < 4; ++I)
@@ -147,7 +149,38 @@ bool isSharedEncoding(const Conv &C, const MachineInstr &MI) {
     for (unsigned I = 0; I < 4; ++I)
       Word = (Word << 8) | static_cast<uint8_t>(Bytes[I]);
   }
-  return PPC::isVLESharedInstr(Word);
+  return Word;
+}
+
+/*
+ * Purpose: Recognize a Book E encoding that VLE keeps.
+ * Rationale: mflr, mr, cmpw, add, and stwux use primary opcode 31 and must not fail the compilation.
+ * Assumptions: Every explicit operand is a register or an immediate. A symbol is not a shared fixed word.
+ * Constraints: The encoded size is four bytes. The shared table supplies the opcode and the mask.
+ * Reference: Req: SRS073, plans/20261216_224711_vle-r1-store-update.md
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Table B-3
+ */
+bool isSharedEncoding(const Conv &C, const MachineInstr &MI) {
+  std::optional<uint32_t> Word = encodeWord(C, MI);
+  return Word && PPC::isVLESharedInstr(*Word);
+}
+
+/*
+ * Purpose: Keep a classic floating-point encoding on a core that has that FPU.
+ * Rationale: VLE does not re-encode the classic floating-point category. A core that implements it executes the Book E word.
+ * Assumptions: Primary opcodes 48 through 55 are the floating-point loads and stores. Primary opcodes 59 and 63 are the arithmetic forms.
+ * Constraints: A core without the classic FPU does not keep these words. Embedded floating-point uses primary opcode 4 and the shared table.
+ * Reference: Req: SRS073, plans/20261216_224711_vle-r1-store-update.md
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.6
+ */
+bool isClassicFPUEncoding(const Conv &C, const MachineInstr &MI) {
+  if (!C.STI.hasFPU())
+    return false;
+  std::optional<uint32_t> Word = encodeWord(C, MI);
+  if (!Word)
+    return false;
+  unsigned Primary = *Word >> 26;
+  return (Primary >= 48 && Primary <= 55) || Primary == 59 || Primary == 63;
 }
 
 /*
@@ -378,7 +411,7 @@ bool convertBranch(const Conv &C, MachineInstr &MI, unsigned NewOpc, bool Scale)
  * Reference: Req: SRS061, SRS073, plans/20261216_224711_vle-r1-store-update.md
  * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.3.2, Table 2-5
  */
-bool convertCondBranch(const Conv &C, MachineInstr &MI) {
+bool convertCondBranch(const Conv &C, MachineInstr &MI, unsigned NewOpc) {
   unsigned Field = crField(MI.getOperand(1).getReg());
   if (Field > 3 || !MI.getOperand(0).isImm())
     return false;
@@ -391,10 +424,216 @@ bool convertCondBranch(const Conv &C, MachineInstr &MI) {
   MachineOperand Target = MI.getOperand(2);
   if (Target.isImm())
     Target.setImm(Target.getImm() * 2);
-  BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), C.TII.get(PPC::E_BC))
+  BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), C.TII.get(NewOpc))
       .addImm(BO == 12 ? 1 : 0)
       .addImm(Field * 4 + Bit)
       .add(Target);
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace a CR-bit branch with e_bc.
+ * Rationale: Instruction selection emits bc and bcn directly. e_bc names the bit with a four-bit field.
+ * Assumptions: The register encoding of a CR bit is its bit number. CR0 is 0 through 3 and CR3 is 12 through 15.
+ * Constraints: Bits of CR4 through CR7 do not fit. A word displacement is doubled so it counts halfwords.
+ * Reference: Req: SRS063, SRS073, plans/20261216_224711_vle-r1-store-update.md
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.3.2, Table 2-5
+ */
+bool convertBitBranch(const Conv &C, MachineInstr &MI, unsigned BO32) {
+  Register Bit = MI.getOperand(0).getReg();
+  unsigned Enc = C.STI.getRegisterInfo()->getEncodingValue(Bit);
+  if (Enc > 15)
+    return false;
+  MachineOperand Target = MI.getOperand(1);
+  if (Target.isImm())
+    Target.setImm(Target.getImm() * 2);
+  BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), C.TII.get(PPC::E_BC))
+      .addImm(BO32)
+      .addImm(Enc)
+      .add(Target);
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Copy a GPR with the shared or instruction.
+ * Rationale: e_and2i., e_add2is, and e_mull2i update one register. A different destination is copied first.
+ * Assumptions: or with both sources equal to the source register is mr. VLE keeps that encoding.
+ * Constraints: The copy is inserted before the instruction being replaced.
+ * Reference: Req: SRS057, SRS073, plans/20261216_224711_vle-r1-store-update.md
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.7
+ */
+void copyReg(const Conv &C, MachineInstr &MI, Register Dst, Register Src,
+             bool Kill) {
+  BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), C.TII.get(PPC::OR), Dst)
+      .addReg(Src, getKillRegState(Kill))
+      .addReg(Src);
+}
+
+/*
+ * Purpose: Replace andi., andis., xori, or xoris with a VLE immediate.
+ * Rationale: Those Book E immediates are not VLE encodings. SCI8 covers one byte, and e_and2i. covers the rest of an and that updates its register.
+ * Assumptions: The immediate is a 16-bit half. A shifted form places that half in the high 16 bits. xor has no in-place 16-bit form.
+ * Constraints: A non-SCI8 xor becomes two SCI8 xors, one per byte. An and that is not SCI8 is copied when the destination differs and then updated in place. The record forms define CR0.
+ * Reference: Req: SRS057, SRS073, plans/20261216_224711_vle-r1-store-update.md
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.7
+ */
+bool convertLogicalImm(const Conv &C, MachineInstr &MI, unsigned SCI8Opc,
+                       unsigned TiedOpc, unsigned Shift, bool CanSplit,
+                       bool Records) {
+  if (!MI.getOperand(2).isImm())
+    return false;
+  Register Dst = MI.getOperand(0).getReg();
+  Register Src = MI.getOperand(1).getReg();
+  uint32_t Half = static_cast<uint32_t>(MI.getOperand(2).getImm()) & 0xFFFF;
+  uint32_t Value = Half << Shift;
+  MachineBasicBlock &MBB = *MI.getParent();
+  DebugLoc DL = MI.getDebugLoc();
+  RegState Kill = getKillRegState(MI.getOperand(1).isKill());
+  RegState CRFlags = RegState::ImplicitDefine;
+  if (Records &&
+      MI.registerDefIsDead(PPC::CR0, C.STI.getRegisterInfo()))
+    CRFlags |= RegState::Dead;
+  auto addCR = [&](MachineInstrBuilder B) {
+    if (Records)
+      B.addReg(PPC::CR0, CRFlags);
+  };
+  if (isSCI8(Value)) {
+    MachineInstrBuilder B = BuildMI(MBB, MI, DL, C.TII.get(SCI8Opc), Dst)
+                                .addReg(Src, Kill)
+                                .addImm(Value);
+    addCR(B);
+    MI.eraseFromParent();
+    return true;
+  }
+  if (CanSplit && !(TiedOpc && Dst == Src)) {
+    MachineInstrBuilder Hi =
+        BuildMI(MBB, MI, DL, C.TII.get(SCI8Opc), Dst)
+            .addReg(Src, Kill)
+            .addImm((Half & 0xFF00) << Shift);
+    addCR(Hi);
+    MachineInstrBuilder Lo =
+        BuildMI(MBB, MI, DL, C.TII.get(SCI8Opc), Dst)
+            .addReg(Dst)
+            .addImm((Half & 0x00FF) << Shift);
+    addCR(Lo);
+    MI.eraseFromParent();
+    return true;
+  }
+  if (!TiedOpc)
+    return false;
+  if (Dst != Src)
+    copyReg(C, MI, Dst, Src, MI.getOperand(1).isKill());
+  MachineInstrBuilder B =
+      BuildMI(MBB, MI, DL, C.TII.get(TiedOpc), Dst).addImm(Half);
+  B.addReg(Dst, RegState::Implicit);
+  addCR(B);
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace addis with e_lis, e_addi, or e_add2is.
+ * Rationale: addis is not a VLE encoding. A zero source is a load-immediate, SCI8 adds the shifted value, and any other half updates the register.
+ * Assumptions: The immediate is the signed 16-bit half. e_add2is adds that half in the high 16 bits of its register.
+ * Constraints: A different destination is copied before e_add2is. r0 as a source means the literal zero, as addi does.
+ * Reference: Req: SRS057, SRS073, plans/20261216_224711_vle-r1-store-update.md
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.4, Table 2-1
+ */
+bool convertAddis(const Conv &C, MachineInstr &MI) {
+  if (!MI.getOperand(2).isImm())
+    return false;
+  Register Dst = MI.getOperand(0).getReg();
+  Register Src = MI.getOperand(1).getReg();
+  int64_t Half = SignExtend64<16>(MI.getOperand(2).getImm());
+  uint32_t Shifted = static_cast<uint32_t>(Half) << 16;
+  MachineBasicBlock &MBB = *MI.getParent();
+  DebugLoc DL = MI.getDebugLoc();
+  if (Src == PPC::ZERO || Src == PPC::R0) {
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_LIS), Dst)
+        .addImm(static_cast<uint16_t>(Half));
+  } else if (isSCI8(Shifted)) {
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_ADDI), Dst)
+        .addReg(Src, getKillRegState(MI.getOperand(1).isKill()))
+        .addImm(SignExtend64<32>(Shifted));
+  } else {
+    if (Dst != Src)
+      copyReg(C, MI, Dst, Src, MI.getOperand(1).isKill());
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_ADD2IS), Dst)
+        .addImm(Half)
+        .addReg(Dst, RegState::Implicit);
+  }
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace mulli with e_mulli or e_mull2i.
+ * Rationale: mulli is not a VLE encoding. SCI8 multiplies from a second register, and the 16-bit form updates its register.
+ * Assumptions: The immediate fits in signed 16 bits.
+ * Constraints: A different destination is copied before e_mull2i.
+ * Reference: Req: SRS057, SRS073, plans/20261216_224711_vle-r1-store-update.md
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.4
+ */
+bool convertMulli(const Conv &C, MachineInstr &MI) {
+  if (!MI.getOperand(2).isImm())
+    return false;
+  Register Dst = MI.getOperand(0).getReg();
+  Register Src = MI.getOperand(1).getReg();
+  int64_t Imm = SignExtend64<16>(MI.getOperand(2).getImm());
+  MachineBasicBlock &MBB = *MI.getParent();
+  DebugLoc DL = MI.getDebugLoc();
+  if (isSCI8(static_cast<uint32_t>(Imm))) {
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_MULLI), Dst)
+        .addReg(Src, getKillRegState(MI.getOperand(1).isKill()))
+        .addImm(Imm);
+  } else {
+    if (Dst != Src)
+      copyReg(C, MI, Dst, Src, MI.getOperand(1).isKill());
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_MULL2I), Dst)
+        .addImm(Imm)
+        .addReg(Dst, RegState::Implicit);
+  }
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace a recording rotate with e_rlwinm or e_rlwimi and a compare of the result with zero.
+ * Rationale: The VLE rotates do not record into CR0. e_cmpi of zero sets the same LT, GT, and EQ bits.
+ * Assumptions: The compare uses CR0. The tied source of rlwimi equals the destination.
+ * Constraints: A tied source that differs from the destination is rejected. CR0 is an implicit definition.
+ * Reference: Req: SRS057, SRS073, plans/20261216_224711_vle-r1-store-update.md
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.4
+ */
+bool convertRecordRotate(const Conv &C, MachineInstr &MI, bool Insert) {
+  Register Dst = MI.getOperand(0).getReg();
+  unsigned RSIndex = Insert ? 2 : 1;
+  if (Insert && Dst != MI.getOperand(1).getReg())
+    return false;
+  for (unsigned I = RSIndex + 1; I < MI.getNumExplicitOperands(); ++I)
+    if (!MI.getOperand(I).isImm())
+      return false;
+  MachineBasicBlock &MBB = *MI.getParent();
+  DebugLoc DL = MI.getDebugLoc();
+  unsigned Opc = Insert ? PPC::E_RLWIMI : PPC::E_RLWINM;
+  MachineInstrBuilder Rot =
+      BuildMI(MBB, MI, DL, C.TII.get(Opc), Dst)
+          .addReg(MI.getOperand(RSIndex).getReg(),
+                  getKillRegState(MI.getOperand(RSIndex).isKill()));
+  for (unsigned I = RSIndex + 1; I < MI.getNumExplicitOperands(); ++I)
+    Rot.addImm(MI.getOperand(I).getImm());
+  if (Insert)
+    Rot.addReg(Dst, RegState::Implicit);
+  RegState CRFlags = RegState::ImplicitDefine;
+  if (MI.registerDefIsDead(PPC::CR0, C.STI.getRegisterInfo()))
+    CRFlags |= RegState::Dead;
+  BuildMI(MBB, MI, DL, C.TII.get(PPC::E_CMPI))
+      .addImm(0)
+      .addReg(Dst)
+      .addImm(0)
+      .addReg(PPC::CR0, CRFlags);
   MI.eraseFromParent();
   return true;
 }
@@ -436,7 +675,10 @@ bool convert(const Conv &C, MachineInstr &MI) {
   case PPC::STH:
     return adoptOpcode(MI, C.TII, PPC::E_STH);
   case PPC::STW:
+  case PPC::SPESTW:
     return adoptOpcode(MI, C.TII, PPC::E_STW);
+  case PPC::SPELWZ:
+    return adoptOpcode(MI, C.TII, PPC::E_LWZ);
   case PPC::LMW:
   case PPC::STMW: {
     const MachineOperand &Disp = MI.getOperand(1);
@@ -448,7 +690,19 @@ bool convert(const Conv &C, MachineInstr &MI) {
   case PPC::ADDI:
     if (!MI.getOperand(2).isImm() || !isInt<16>(MI.getOperand(2).getImm()))
       return false;
+    if (MI.getOperand(1).getReg() == PPC::ZERO ||
+        MI.getOperand(1).getReg() == PPC::R0) {
+      BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), C.TII.get(PPC::E_LI),
+              MI.getOperand(0).getReg())
+          .addImm(MI.getOperand(2).getImm());
+      MI.eraseFromParent();
+      return true;
+    }
     return adoptOpcode(MI, C.TII, PPC::E_ADD16I);
+  case PPC::ADDIS:
+    return convertAddis(C, MI);
+  case PPC::MULLI:
+    return convertMulli(C, MI);
   case PPC::LI:
     if (!MI.getOperand(1).isImm() || !isInt<20>(MI.getOperand(1).getImm()))
       return false;
@@ -462,8 +716,20 @@ bool convert(const Conv &C, MachineInstr &MI) {
     return convertOri(C, MI, false);
   case PPC::ORIS:
     return convertOri(C, MI, true);
+  case PPC::XORI:
+    return convertLogicalImm(C, MI, PPC::E_XORI, 0, 0, true, false);
+  case PPC::XORIS:
+    return convertLogicalImm(C, MI, PPC::E_XORI, 0, 16, true, false);
+  case PPC::ANDI_rec:
+    return convertLogicalImm(C, MI, PPC::E_ANDI_rec, PPC::E_AND2I_rec, 0, false,
+                             true);
+  case PPC::ANDIS_rec:
+    return convertLogicalImm(C, MI, PPC::E_ANDI_rec, PPC::E_AND2IS_rec, 16,
+                             false, true);
   case PPC::RLWINM:
     return adoptOpcode(MI, C.TII, PPC::E_RLWINM);
+  case PPC::RLWINM_rec:
+    return convertRecordRotate(C, MI, false);
   case PPC::RLWIMI: {
     if (MI.getOperand(0).getReg() != MI.getOperand(1).getReg())
       return false;
@@ -481,6 +747,8 @@ bool convert(const Conv &C, MachineInstr &MI) {
     MI.eraseFromParent();
     return true;
   }
+  case PPC::RLWIMI_rec:
+    return convertRecordRotate(C, MI, true);
   case PPC::CMPWI:
     return convertCompare(C, MI, true);
   case PPC::CMPLWI:
@@ -496,9 +764,47 @@ bool convert(const Conv &C, MachineInstr &MI) {
   case PPC::BCTR:
     return convertBranch(C, MI, PPC::SE_BCTR, false);
   case PPC::BCTRL:
+  case PPC::BCTRL_RM:
     return convertBranch(C, MI, PPC::SE_BCTRL, false);
+  case PPC::TAILB:
+    return convertBranch(C, MI, PPC::E_B, true);
+  case PPC::BL_RM:
+    return convertBranch(C, MI, PPC::E_BL, true);
+  case PPC::BC:
+    return convertBitBranch(C, MI, 1);
+  case PPC::BCn:
+    return convertBitBranch(C, MI, 0);
   case PPC::BCC:
-    return convertCondBranch(C, MI);
+    return convertCondBranch(C, MI, PPC::E_BC);
+  case PPC::CTRL_DEP:
+    return convertCondBranch(C, MI, PPC::E_CTRL_DEP);
+  case PPC::ISYNC:
+    return adoptOpcode(MI, C.TII, PPC::SE_ISYNC);
+  case PPC::NOP:
+    BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), C.TII.get(PPC::E_ORI),
+            PPC::R0)
+        .addReg(PPC::R0)
+        .addImm(0);
+    MI.eraseFromParent();
+    return true;
+  case PPC::CRAND:
+    return adoptOpcode(MI, C.TII, PPC::E_CRAND);
+  case PPC::CRANDC:
+    return adoptOpcode(MI, C.TII, PPC::E_CRANDC);
+  case PPC::CREQV:
+    return adoptOpcode(MI, C.TII, PPC::E_CREQV);
+  case PPC::CRNAND:
+    return adoptOpcode(MI, C.TII, PPC::E_CRNAND);
+  case PPC::CRNOR:
+    return adoptOpcode(MI, C.TII, PPC::E_CRNOR);
+  case PPC::CROR:
+    return adoptOpcode(MI, C.TII, PPC::E_CROR);
+  case PPC::CRORC:
+    return adoptOpcode(MI, C.TII, PPC::E_CRORC);
+  case PPC::CRXOR:
+    return adoptOpcode(MI, C.TII, PPC::E_CRXOR);
+  case PPC::MCRF:
+    return adoptOpcode(MI, C.TII, PPC::E_MCRF);
   default:
     return false;
   }
@@ -525,7 +831,7 @@ bool convertFunction(MachineFunction &MF) {
         continue;
       if (MI.getDesc().TSFlags & PPCII::VLE)
         continue;
-      if (isSharedEncoding(C, MI))
+      if (isSharedEncoding(C, MI) || isClassicFPUEncoding(C, MI))
         continue;
       if (!convert(C, MI)) {
         std::string Msg =
