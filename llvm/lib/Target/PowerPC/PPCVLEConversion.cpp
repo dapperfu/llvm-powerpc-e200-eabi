@@ -332,7 +332,7 @@ bool convertCompare(const Conv &C, MachineInstr &MI, bool Signed) {
   Register Src = MI.getOperand(1).getReg();
   MachineBasicBlock &MBB = *MI.getParent();
   DebugLoc DL = MI.getDebugLoc();
-  unsigned DefFlags = RegState::ImplicitDefine;
+  RegState DefFlags = RegState::ImplicitDefine;
   if (MI.getOperand(0).isDead())
     DefFlags |= RegState::Dead;
   if (isSCI8(Bits)) {
