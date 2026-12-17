@@ -170,7 +170,17 @@ enum {
   /// This instruction produced a zero extended result.
   ZExt32To64 = 0x1 << (NewDef_Shift + 3),
   /// This instruction takes a register+immediate memory operand.
-  MemriOp = 0x1 << (NewDef_Shift + 4)
+  MemriOp = 0x1 << (NewDef_Shift + 4),
+  /*
+   * Purpose: Name the bit that marks an e_ or se_ encoding.
+   * Rationale: The conversion pass leaves those encodings alone and rewrites Book E opcodes that a VLE page cannot execute.
+   * Assumptions: Bit 11 is unused. NewDef_Shift is 6, so this flag is NewDef_Shift + 5. The TableGen field VLE writes the same bit.
+   * Constraints: A shared Book E instruction keeps this bit clear.
+   * Reference: plans/20261216_224711_vle-r1-store-update.md
+   * Reference: Req: SRS061, SRS073
+   * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 1.3
+   */
+  VLE = 0x1 << (NewDef_Shift + 5)
 };
 } // end namespace PPCII
 
