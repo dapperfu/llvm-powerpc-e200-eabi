@@ -137,6 +137,7 @@ def E_BC : VLE32<30, (outs ), (ins u2imm:$BO, u4imm:$BI, vlebr15:$BD), "e_bc $BO
   let Inst{12...15} = BI;
   let Inst{16...30} = BD;
   let isBranch = 1;
+  let isTerminator = 1;
 }
 def E_BCL : VLE32<30, (outs ), (ins u2imm:$BO, u4imm:$BI, vlebr15:$BD), "e_bcl $BO, $BI, $BD", IIC_BrB> {
   bits<2> BO;

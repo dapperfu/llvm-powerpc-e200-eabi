@@ -392,7 +392,15 @@ def _branch_flags(name):
         return ["isCall", "isBranch"]
     if name in ("e_b", "se_b"):
         return ["isBranch", "isTerminator", "isBarrier"]
-    if name in ("e_bc", "se_bc"):
+    # Purpose: Keep a converted conditional branch at the end of its block.
+    # Rationale: analyzeBranch does not recognize e_bc. Without the terminator flag the block is a fall-through and the verifier rejects the taken successor.
+    # Assumptions: e_bc replaces Book E BCC. The untaken path still falls through, so e_bc is not a barrier.
+    # Constraints: se_bc is left as a plain branch.
+    # Reference: Req: SRS061, SRS073, plans/20261216_224711_vle-r1-store-update.md
+    # Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.3.2
+    if name == "e_bc":
+        return ["isBranch", "isTerminator"]
+    if name == "se_bc":
         return ["isBranch"]
     return ["isBranch"]
 
