@@ -76,9 +76,10 @@ CMAKE ?= $(shell for c in cmake $(wildcard $(HOME)/.local/share/cmake-*/bin/cmak
 	    command -v $$c; break; fi; done)
 
 # What goes in the package: the compiler, the linker, the debugger and the
-# binutils. lldb is built without Python, Lua, curses, libedit and libxml2, so
-# its run-time libraries are the C library, the C++ standard library, libgcc_s
-# and liblldb.so, which the package ships.
+# binutils. lldb is built without Python, Lua, curses and libedit, and with
+# shared libxml2 so it can read GDB target XML. Its run-time libraries are
+# the C library, the C++ standard library, libgcc_s, libxml2 and liblldb.so,
+# which the package ships.
 DEB_COMPONENTS := clang clang-resource-headers lld lldb \
 	llvm-ar llvm-ranlib llvm-nm llvm-objdump llvm-objcopy llvm-strip \
 	llvm-size llvm-readobj llvm-readelf llvm-strings llvm-cxxfilt \
@@ -89,12 +90,13 @@ space := $(empty) $(empty)
 ifeq ($(DEB_STATIC),ON)
 LINK_ARGS := -DLLVM_BUILD_STATIC=ON -DZLIB_USE_STATIC_LIBS=ON \
 	-DLLVM_USE_STATIC_ZSTD=ON
-# lldb needs these libraries of the build host; the versions are the installed
-# ones. Deferred (=) so that dpkg-query runs only in the deb recipe.
-DEB_DEPENDS = libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libstdc++6 (>= $(shell dpkg-query -W -f='$${Version}\n' libstdc++6 | head -n1)), libgcc-s1 (>= $(shell dpkg-query -W -f='$${Version}\n' libgcc-s1 | head -n1))
+# lldb needs these libraries of the build host, including libxml2; the
+# versions are the installed ones. Deferred (=) so that dpkg-query runs only
+# in the deb recipe.
+DEB_DEPENDS = libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libstdc++6 (>= $(shell dpkg-query -W -f='$${Version}\n' libstdc++6 | head -n1)), libgcc-s1 (>= $(shell dpkg-query -W -f='$${Version}\n' libgcc-s1 | head -n1)), libxml2 (>= $(shell dpkg-query -W -f='$${Version}\n' libxml2 | head -n1))
 else
 LINK_ARGS := -DLLVM_STATIC_LINK_CXX_STDLIB=ON
-DEB_DEPENDS := libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //'))
+DEB_DEPENDS := libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libxml2 (>= $(shell dpkg-query -W -f='$${Version}\n' libxml2 | head -n1))
 endif
 
 # <llvm version>~git<commit date>.<commit>[.dirty]
@@ -111,7 +113,7 @@ DEB_ARCH = $(shell dpkg --print-architecture)
 # Packages "make deb" configures and links against. CMake is separate: the
 # Ubuntu package is too old on the 2x.04 releases, so it comes from Kitware.
 DEB_HOST_PACKAGES := build-essential ninja-build python3 git \
-	zlib1g-dev libzstd-dev
+	zlib1g-dev libzstd-dev libxml2-dev
 
 .PHONY: deb deb-toolchain deb-clean clean
 deb:
@@ -132,7 +134,7 @@ deb:
 	  -DCLANG_PLUGIN_SUPPORT=OFF \
 	  -DLLDB_ENABLE_PYTHON=OFF -DLLDB_ENABLE_LUA=OFF \
 	  -DLLDB_ENABLE_CURSES=OFF -DLLDB_ENABLE_LIBEDIT=OFF \
-	  -DLLDB_ENABLE_LIBXML2=OFF -DLLDB_INCLUDE_TESTS=OFF \
+	  -DLLDB_ENABLE_LIBXML2=ON -DLLDB_INCLUDE_TESTS=OFF \
 	  -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_LIBEDIT=OFF \
 	  -DLLVM_ENABLE_LIBPFM=OFF \
 	  $(LINK_ARGS) $(DEB_CMAKE_ARGS)
