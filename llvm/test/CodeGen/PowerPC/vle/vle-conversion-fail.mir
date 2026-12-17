@@ -1,0 +1,80 @@
+# RUN: not llc -mtriple=powerpc-unknown-eabi -mcpu=e200z446n3 -mattr=+vle \
+# RUN:   -run-pass=ppc-vle-conversion %s -o /dev/null 2>&1 | FileCheck %s
+
+# A Book E instruction PPCVLEConversion cannot rewrite, and whose encoding
+# VLE does not keep, fails the compilation. Opcode 31 forms VLE keeps are
+# covered by vle-conversion.mir and must not take this path.
+
+# CHECK: error: {{.*}}instruction LMW in function lmw_wide has no VLE encoding
+# CHECK: error: {{.*}}instruction ADDIC in function addic_wide has no VLE encoding
+# CHECK: error: {{.*}}instruction CMPWI in function cmpwi_cr1 has no VLE encoding
+# CHECK: error: {{.*}}instruction CMPWI in function cmpwi_cr5 has no VLE encoding
+# CHECK: error: {{.*}}instruction CMPLWI in function cmplwi_cr2 has no VLE encoding
+# CHECK: error: {{.*}}instruction BCC in function bcc_cr5 has no VLE encoding
+
+--- |
+  define void @lmw_wide() { ret void }
+  define void @addic_wide() { ret void }
+  define void @cmpwi_cr1() { ret void }
+  define void @cmpwi_cr5() { ret void }
+  define void @cmplwi_cr2() { ret void }
+  define void @bcc_cr5() { ret void }
+...
+---
+name: lmw_wide
+tracksRegLiveness: false
+body: |
+  bb.0:
+    liveins: $r1
+    $r29 = LMW 128, $r1
+    BLR implicit $lr, implicit $rm
+...
+---
+name: addic_wide
+tracksRegLiveness: false
+body: |
+  bb.0:
+    liveins: $r3
+    $r5 = ADDIC $r3, 1000, implicit-def $carry
+    BLR implicit $lr, implicit $rm
+...
+---
+name: cmpwi_cr1
+tracksRegLiveness: false
+body: |
+  bb.0:
+    liveins: $r3
+    $cr1 = CMPWI $r3, 1000
+    BLR implicit $lr, implicit $rm
+...
+---
+name: cmpwi_cr5
+tracksRegLiveness: false
+body: |
+  bb.0:
+    liveins: $r3
+    $cr5 = CMPWI $r3, 1
+    BLR implicit $lr, implicit $rm
+...
+---
+name: cmplwi_cr2
+tracksRegLiveness: false
+body: |
+  bb.0:
+    liveins: $r3
+    $cr2 = CMPLWI $r3, 4660
+    BLR implicit $lr, implicit $rm
+...
+---
+name: bcc_cr5
+tracksRegLiveness: false
+body: |
+  bb.0:
+    successors: %bb.1
+    liveins: $cr5
+    BCC 12, $cr5, %bb.1
+  bb.1:
+    BLR implicit $lr, implicit $rm
+...
+# Records the e200 behavior covered by vle-conversion-fail.
+# [Req: SRS073]
