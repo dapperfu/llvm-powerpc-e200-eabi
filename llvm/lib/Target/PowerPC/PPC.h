@@ -68,6 +68,15 @@ class ModulePass;
   };
 
   FunctionPass *createPPCExpandAtomicPseudoLegacyPass();
+
+  class PPCVLEConversionPass
+      : public RequiredPassInfoMixin<PPCVLEConversionPass> {
+  public:
+    PreservedAnalyses run(MachineFunction &MF,
+                          MachineFunctionAnalysisManager &MFAM);
+  };
+
+  FunctionPass *createPPCVLEConversionLegacyPass();
   FunctionPass *createPPCCTRLoopsPass();
   ModulePass *createPPCPrepareIFuncsOnAIXPass();
   void LowerPPCMachineInstrToMCInst(const MachineInstr *MI, MCInst &OutMI,
@@ -93,6 +102,7 @@ class ModulePass;
   void initializePPCTLSDynamicCallPass(PassRegistry &);
   void initializePPCMIPeepholePass(PassRegistry&);
   void initializePPCExpandAtomicPseudoLegacyPass(PassRegistry &);
+  void initializePPCVLEConversionLegacyPass(PassRegistry &);
   void initializePPCCTRLoopsPass(PassRegistry &);
   void initializePPCDAGToDAGISelLegacyPass(PassRegistry &);
   void initializePPCPrepareIFuncsOnAIXPass(PassRegistry &);
