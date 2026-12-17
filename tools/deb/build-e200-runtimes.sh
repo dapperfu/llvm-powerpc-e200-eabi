@@ -132,15 +132,16 @@ build_variant() {
         -DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON \
         -DCOMPILER_RT_BUILTINS_ENABLE_PIC=OFF \
         -DCOMPILER_RT_INCLUDE_TESTS=OFF \
-        -DLLVM_CMAKE_DIR="$BUILD/lib/cmake/llvm"
-    run_log "$dir.build.log" ninja -C "$dir"
+        -DLLVM_CMAKE_DIR="$BUILD/lib/cmake/llvm" || return 1
+    # The caller runs this with set +e, so every step returns its own failure.
+    run_log "$dir.build.log" ninja -C "$dir" || return 1
     local archive
     archive=$(find "$dir" -name 'libclang_rt.builtins*.a' -print -quit)
     if [ -z "$archive" ]; then
         echo "$0: $id produced no builtins archive" >&2
         return 1
     fi
-    cp "$archive" "$out/libclang_rt.builtins.a"
+    cp "$archive" "$out/libclang_rt.builtins.a" || return 1
 
     if [ "$enc" = vle ] && [ "$float" = hard ]; then
         local ewl=$WORK/ewl/$cpu
@@ -160,11 +161,11 @@ build_variant() {
             -DCMAKE_CXX_COMPILER_WORKS=ON \
             -DCMAKE_ASM_COMPILER_WORKS=ON \
             -DEWL_TARGET_FLAGS="--target=${TRIPLE};-mcpu=${cpu};-mvle;-mhard-float;-mbig-endian;-mlong-double-64;-D__VLE__=1" \
-            -DEWL_LIB_OUT="$ewl/lib"
-        run_log "$ewl.build.log" ninja -C "$ewl" ewl_c99 ewl_m ewl_rt ewl_hosted ewl_uart_e200
+            -DEWL_LIB_OUT="$ewl/lib" || return 1
+        run_log "$ewl.build.log" ninja -C "$ewl" ewl_c99 ewl_m ewl_rt ewl_hosted ewl_uart_e200 || return 1
         cp "$ewl/lib/libc99.a" "$ewl/lib/libm.a" "$ewl/lib/librt.a" \
-            "$ewl/lib/libhosted.a" "$ewl/lib/libuart_e200.a" "$out/"
-        printf 'GROUP ( libc99.a libm.a librt.a )\n' >"$out/libc.a"
+            "$ewl/lib/libhosted.a" "$ewl/lib/libuart_e200.a" "$out/" || return 1
+        printf 'GROUP ( libc99.a libm.a librt.a )\n' >"$out/libc.a" || return 1
     fi
 }
 
