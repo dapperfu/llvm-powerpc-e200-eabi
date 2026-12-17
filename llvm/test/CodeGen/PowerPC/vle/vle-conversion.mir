@@ -4,9 +4,10 @@
 # RUN:   | FileCheck %s
 
 # PPCVLEConversion rewrites Book E instructions as VLE instructions (VLE
-# Programming Environments Manual, Rev. 0, ch. 3). Instructions it cannot
-# convert without a scratch register stay as they are; the asm printer
-# rejects them.
+# Programming Environments Manual, Rev. 0, ch. 3). An r1 update that does
+# not fit e_stwu becomes e_li and the indexed update. Instructions the pass
+# cannot convert, and that VLE does not keep, fail the compilation
+# (vle-conversion-fail.mir). Opcode 31 forms VLE keeps stay.
 
 --- |
   @g = global i32 0
@@ -42,7 +43,6 @@ body: |
     ; CHECK-NEXT: $r5 = E_LWZ target-flags(ppc-lo) @g, $r3
     ; CHECK-NEXT: $r5 = E_LMW 64, $r3
     ; CHECK-NEXT: E_STMW $r29, -128, $r1
-    ; CHECK-NEXT: $r29 = LMW 128, $r1
     ; CHECK-NEXT: SE_BLR implicit $lr, implicit $rm
     $r5 = LBZ 1, $r3
     $r5 = LHA -2, $r3
@@ -54,7 +54,6 @@ body: |
     $r5 = LWZ target-flags(ppc-lo) @g, $r3
     $r5 = LMW 64, $r3
     STMW $r29, -128, $r1
-    $r29 = LMW 128, $r1
     BLR implicit $lr, implicit $rm
 ...
 ---
@@ -77,7 +76,8 @@ body: |
     ; CHECK-NEXT: $r3 = E_ADD16I $r3, 1000
     ; CHECK-NEXT: $r3 = E_STHU $r4, -2, $r3
     ; CHECK-NEXT: $r1 = E_STWU $r1, -64, $r1
-    ; CHECK-NEXT: $r1 = STWU $r1, -1040, $r1
+    ; CHECK-NEXT: $r0 = E_LI -1040
+    ; CHECK-NEXT: $r1 = STWUX $r1, $r1, killed $r0
     ; CHECK-NEXT: SE_BLR implicit $lr, implicit $rm
     $r5, $r3 = LWZU 127, $r3
     $r5, $r3 = LBZU -128, $r3
@@ -113,7 +113,6 @@ body: |
     ; CHECK-NEXT: $r5 = OR $r3, $r3
     ; CHECK-NEXT: $r5 = E_ADD2IS $r5, target-flags(ppc-ha) @g
     ; CHECK-NEXT: $r5 = E_ADDIC $r3, -1, implicit-def $carry
-    ; CHECK-NEXT: $r5 = ADDIC $r3, 1000, implicit-def $carry
     ; CHECK-NEXT: $r5 = E_SUBFIC $r3, 255, implicit-def $carry
     ; CHECK-NEXT: $r5 = E_MULLI $r3, 100
     ; CHECK-NEXT: $r3 = E_MULL2I $r3, 1000
@@ -135,7 +134,6 @@ body: |
     $r5 = ADDIS $r3, 4660
     $r5 = ADDIS $r3, target-flags(ppc-ha) @g
     $r5 = ADDIC $r3, -1, implicit-def $carry
-    $r5 = ADDIC $r3, 1000, implicit-def $carry
     $r5 = SUBFIC $r3, 255, implicit-def $carry
     $r5 = MULLI $r3, 100
     $r3 = MULLI $r3, 1000
@@ -204,19 +202,13 @@ body: |
     ; CHECK-NEXT: {{  $}}
     ; CHECK-NEXT: $cr1 = E_CMPI $r3, -1
     ; CHECK-NEXT: E_CMP16I $r3, 1000, implicit-def $cr0
-    ; CHECK-NEXT: $cr1 = CMPWI $r3, 1000
-    ; CHECK-NEXT: $cr5 = CMPWI $r3, 1
     ; CHECK-NEXT: $cr3 = E_CMPLI $r3, 65280
     ; CHECK-NEXT: E_CMPL16I $r3, 65535, implicit-def $cr0
-    ; CHECK-NEXT: $cr2 = CMPLWI $r3, 4660
     ; CHECK-NEXT: SE_BLR implicit $lr, implicit $rm
     $cr1 = CMPWI $r3, -1
     $cr0 = CMPWI $r3, 1000
-    $cr1 = CMPWI $r3, 1000
-    $cr5 = CMPWI $r3, 1
     $cr3 = CMPLWI $r3, 65280
     $cr0 = CMPLWI $r3, 65535
-    $cr2 = CMPLWI $r3, 4660
     BLR implicit $lr, implicit $rm
 ...
 ---
@@ -329,7 +321,7 @@ body: |
   ; CHECK-NEXT:   successors: %bb.8(0x40000000), %bb.9(0x40000000)
   ; CHECK-NEXT:   liveins: $cr0, $cr1, $cr5, $ctr
   ; CHECK-NEXT: {{  $}}
-  ; CHECK-NEXT:   BCC 12, $cr5, %bb.9
+  ; CHECK-NEXT:   E_BCC 12, $cr0, %bb.9
   ; CHECK-NEXT: {{  $}}
   ; CHECK-NEXT: bb.8:
   ; CHECK-NEXT:   successors: %bb.9(0x80000000)
@@ -369,7 +361,7 @@ body: |
   bb.8:
     successors: %bb.9, %bb.6
     liveins: $cr0, $cr1, $cr5, $ctr
-    BCC 12, $cr5, %bb.6
+    BCC 12, $cr0, %bb.6
   bb.9:
     successors: %bb.6
     B %bb.6
@@ -441,3 +433,5 @@ body: |
 ...
 # Records the e200 behavior covered by vle-conversion.
 # [Req: SRS057]
+# [Req: SRS061]
+# [Req: SRS073]
