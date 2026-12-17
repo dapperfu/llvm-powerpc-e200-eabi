@@ -39,6 +39,8 @@ namespace PPC {
 /// register name so that only the number is left.  Used by for linux asm.
 const char *stripRegisterPrefix(const char *RegName);
 
+bool isVLESharedInstr(uint32_t Insn);
+
 /// getRegNumForOperand - some operands use different numbering schemes
 /// for the same registers. For example, a VSX instruction may have any of
 /// vs0-vs63 allocated whereas an Altivec instruction could only have

@@ -116,6 +116,31 @@ const char *PPC::stripRegisterPrefix(const char *RegName) {
   return RegName;
 }
 
+/*
+ * Purpose: Recognize a Book E encoding that VLE keeps.
+ * Rationale: mflr, mr, cmpw, and stwux use primary opcode 31 and stay in a VLE section. A Book E stwu does not.
+ * Assumptions: PPCVLESharedInstrs.def is VLEPEM Table B-3 for primary opcodes 4 and 31. The mask ignores register and immediate fields.
+ * Constraints: An e_ or se_ encoding is not in this table. The caller tests the VLE flag before asking.
+ * Reference: plans/20261216_224711_vle-r1-store-update.md
+ * Reference: Req: SRS073
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, Table B-3
+ */
+bool PPC::isVLESharedInstr(uint32_t Insn) {
+  struct SharedInstr {
+    uint32_t Opcode;
+    uint32_t Mask;
+  };
+  static constexpr SharedInstr SharedInstrs[] = {
+#define PPC_VLE_SHARED(Form, Opcode, Mask, Mnemonic) {Opcode, Mask},
+#include "PPCVLESharedInstrs.def"
+#undef PPC_VLE_SHARED
+  };
+  for (const SharedInstr &I : SharedInstrs)
+    if ((Insn & I.Mask) == I.Opcode)
+      return true;
+  return false;
+}
+
 /// getRegNumForOperand - some operands use different numbering schemes
 /// for the same registers. For example, a VSX instruction may have any of
 /// vs0-vs63 allocated whereas an Altivec instruction could only have
