@@ -18,8 +18,9 @@
 //    the pass expands the instruction into VLE instructions that need no
 //    scratch register, such as two SCI8 e_ori.
 // Most instructions with primary opcode 31 keep their encoding in VLE
-// (VLEPEM 2.2.1) and are left alone. So are the instructions that the pass
-// cannot convert; the asm printer rejects those.
+// (VLEPEM 2.2.1) and are left alone. An instruction this pass cannot convert,
+// and whose encoding VLE does not keep, is a diagnostic error. A Book E
+// opcode left in a VLE function is illegal on a VLE-only core (ESR[VLEMI]).
 //
 //===----------------------------------------------------------------------===//
 
@@ -28,9 +29,17 @@
 #include "PPC.h"
 #include "PPCInstrInfo.h"
 #include "PPCSubtarget.h"
+#include "llvm/ADT/BitVector.h"
 #include "llvm/ADT/Statistic.h"
 #include "llvm/CodeGen/MachineFunctionPass.h"
 #include "llvm/CodeGen/MachineInstrBuilder.h"
+#include "llvm/IR/DiagnosticInfo.h"
+#include "llvm/MC/MCCodeEmitter.h"
+#include "llvm/MC/MCContext.h"
+#include "llvm/MC/MCInst.h"
+#include "llvm/MC/MCInstrInfo.h"
+#include "llvm/MC/MCRegister.h"
+#include "llvm/MC/MCSubtargetInfo.h"
 #include "llvm/Support/Debug.h"
 #include "llvm/Support/MathExtras.h"
 
@@ -75,6 +84,9 @@ private:
                          unsigned Shift, bool CanSplit);
   bool convertCompareImm(MachineInstr &MI, unsigned SCI8Opc, unsigned CR0Opc,
                          bool Signed);
+  bool encodingKeptByVLE(const MachineInstr &MI, const MCInstrInfo &MCII,
+                         MCCodeEmitter &Emitter,
+                         const MCSubtargetInfo &STI) const;
 
   // Defines build Before for the e200 target.
   MachineInstrBuilder buildBefore(MachineInstr &MI, unsigned Opc) {
@@ -106,13 +118,15 @@ char PPCVLEConversion::ID = 0;
 /// References:
 ///   NXP/Freescale:
 ///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
-///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
-///     Section 2.2.1 Overview, printed p. 2-3, PDF p. 23. Closest section.
+///     e200_references/instructions/Variable-Length Encoding Programming
+///     Environments Manual [VLEPEM].pdf Section 2.2.1 Overview, printed p. 2-3,
+///     PDF p. 23. Closest section.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=23
 ///   STMicroelectronics:
 ///     UM0438 Rev 1, July 2007 (STMicroelectronics).
-///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
-///     Section 3 Instruction set, printed p. 20, PDF p. 20. Closest section.
+///     e200_references/instructions/Variable-Length Encoding Extension
+///     Programming Interface Manual [UM0438].pdf Section 3 Instruction set,
+///     printed p. 20, PDF p. 20. Closest section.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
 ///     Both pages describe how VLE relates to Book E instructions, which this
 ///     pass converts. Neither page defines LLVM pass registration.
@@ -150,13 +164,15 @@ INITIALIZE_PASS(PPCVLEConversion, DEBUG_TYPE, "PowerPC VLE Conversion", false,
 /// References:
 ///   NXP/Freescale:
 ///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
-///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
-///     Section 2.2.1 Overview, printed p. 2-3, PDF p. 23. Closest section.
+///     e200_references/instructions/Variable-Length Encoding Programming
+///     Environments Manual [VLEPEM].pdf Section 2.2.1 Overview, printed p. 2-3,
+///     PDF p. 23. Closest section.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=23
 ///   STMicroelectronics:
 ///     UM0438 Rev 1, July 2007 (STMicroelectronics).
-///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
-///     Section 3 Instruction set, printed p. 20, PDF p. 20. Closest section.
+///     e200_references/instructions/Variable-Length Encoding Extension
+///     Programming Interface Manual [UM0438].pdf Section 3 Instruction set,
+///     printed p. 20, PDF p. 20. Closest section.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
 ///     Both pages describe how VLE relates to Book E instructions, which this
 ///     pass converts. Neither page defines an LLVM pass factory.
@@ -197,9 +213,9 @@ FunctionPass *llvm::createPPCVLEConversionPass() {
 /// References:
 ///   NXP/Freescale:
 ///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
-///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
-///     2.2.1 Overview, printed p. 2-3, PDF p. 23: same semantics; most
-///     opcode 31 instructions keep their encoding.
+///     e200_references/instructions/Variable-Length Encoding Programming
+///     Environments Manual [VLEPEM].pdf 2.2.1 Overview, printed p. 2-3, PDF p.
+///     23: same semantics; most opcode 31 instructions keep their encoding.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=23
 ///     Table 3-1 Non-VLE Instructions, printed p. 3-3, PDF p. 35: mfspr is
 ///     listed; mftb appears nowhere in VLEPEM.
@@ -228,9 +244,10 @@ FunctionPass *llvm::createPPCVLEConversionPass() {
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=30
 ///   STMicroelectronics:
 ///     UM0438 Rev 1, July 2007 (STMicroelectronics).
-///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
-///     Section 3 Instruction set, printed p. 20, PDF p. 20: same semantics as
-///     Book E; opcode 31 instructions encoded identically.
+///     e200_references/instructions/Variable-Length Encoding Extension
+///     Programming Interface Manual [UM0438].pdf Section 3 Instruction set,
+///     printed p. 20, PDF p. 20: same semantics as Book E; opcode 31
+///     instructions encoded identically.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
 ///     Section 3, printed p. 21, PDF p. 21: e_ prefix where the encoding
 ///     differs; e_stw example.
@@ -351,9 +368,9 @@ static unsigned getVLEOpcodeSameOperands(unsigned Opc) {
 /// References:
 ///   NXP/Freescale:
 ///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
-///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
-///     2.3.1.1 Condition Register, printed p. 2-5, PDF p. 25: some compares
-///     and all branches are limited to CR0-CR3.
+///     e200_references/instructions/Variable-Length Encoding Programming
+///     Environments Manual [VLEPEM].pdf 2.3.1.1 Condition Register, printed p.
+///     2-5, PDF p. 25: some compares and all branches are limited to CR0-CR3.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=25
 ///     2.3.2 Branch Instructions, printed p. 2-7, PDF p. 27: BI32 may name
 ///     CR[32-47] (CR0-CR3); BI16 only CR[32-35].
@@ -365,9 +382,10 @@ static unsigned getVLEOpcodeSameOperands(unsigned Opc) {
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=110
 ///   STMicroelectronics:
 ///     UM0438 Rev 1, July 2007 (STMicroelectronics).
-///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
-///     Section 3 Instruction set, printed p. 20, PDF p. 20: 32-bit VLE
-///     instructions are limited to addressing CR0-CR3.
+///     e200_references/instructions/Variable-Length Encoding Extension
+///     Programming Interface Manual [UM0438].pdf Section 3 Instruction set,
+///     printed p. 20, PDF p. 20: 32-bit VLE instructions are limited to
+///     addressing CR0-CR3.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
 ///     A.4 Branch simplified mnemonics, printed p. 26, PDF p. 26: BI32 values
 ///     0-15 are valid; BI32 tests CR0-CR3, BI16 only CR0.
@@ -390,8 +408,8 @@ static unsigned getVLEOpcodeSameOperands(unsigned Opc) {
 ///
 /// Functional Safety:
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
-///   Evidence: Architectural specification traceability; register operand range.
-///   Review: Independent review not performed.
+///   Evidence: Architectural specification traceability; register operand
+///   range. Review: Independent review not performed.
 // Reports whether is VLECR Field holds for the e200 target.
 static bool isVLECRField(Register Reg) {
   return PPC::VLECRRCRegClass.contains(Reg);
@@ -409,9 +427,9 @@ static bool isVLECRField(Register Reg) {
 /// References:
 ///   NXP/Freescale:
 ///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
-///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
-///     2.3.1.1 Condition Register, printed p. 2-5, PDF p. 25: some compares
-///     and all branches are limited to CR0-CR3.
+///     e200_references/instructions/Variable-Length Encoding Programming
+///     Environments Manual [VLEPEM].pdf 2.3.1.1 Condition Register, printed p.
+///     2-5, PDF p. 25: some compares and all branches are limited to CR0-CR3.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=25
 ///     2.3.2 Branch Instructions, printed p. 2-7, PDF p. 27: BI32 may name
 ///     CR[32-47] (CR0-CR3); BI16 only CR[32-35].
@@ -423,9 +441,10 @@ static bool isVLECRField(Register Reg) {
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=110
 ///   STMicroelectronics:
 ///     UM0438 Rev 1, July 2007 (STMicroelectronics).
-///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
-///     Section 3 Instruction set, printed p. 20, PDF p. 20: 32-bit VLE
-///     instructions are limited to addressing CR0-CR3.
+///     e200_references/instructions/Variable-Length Encoding Extension
+///     Programming Interface Manual [UM0438].pdf Section 3 Instruction set,
+///     printed p. 20, PDF p. 20: 32-bit VLE instructions are limited to
+///     addressing CR0-CR3.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
 ///     A.4 Branch simplified mnemonics, printed p. 26, PDF p. 26: BI32 values
 ///     0-15 are valid; BI32 tests CR0-CR3, BI16 only CR0.
@@ -448,8 +467,8 @@ static bool isVLECRField(Register Reg) {
 ///
 /// Functional Safety:
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
-///   Evidence: Architectural specification traceability; register operand range.
-///   Review: Independent review not performed.
+///   Evidence: Architectural specification traceability; register operand
+///   range. Review: Independent review not performed.
 // Reports whether is VLECR Bit holds for the e200 target.
 static bool isVLECRBit(Register Reg) {
   return PPC::VLECRBITRCRegClass.contains(Reg);
@@ -467,18 +486,18 @@ static bool isVLECRBit(Register Reg) {
 /// References:
 ///   NXP/Freescale:
 ///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
-///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
-///     Table 3-2 F, SCL, UI8 (SCI8 format), printed p. 3-5, PDF p. 37:
-///     imm_value from F, SCL and UI8 for SCL = 0..3.
+///     e200_references/instructions/Variable-Length Encoding Programming
+///     Environments Manual [VLEPEM].pdf Table 3-2 F, SCL, UI8 (SCI8 format),
+///     printed p. 3-5, PDF p. 37: imm_value from F, SCL and UI8 for SCL = 0..3.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=37
 ///     A.16 SCI8 Form, Figure A-15, printed p. A-6, PDF p. 114.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=114
 ///   STMicroelectronics:
 ///     UM0438 Rev 1, July 2007 (STMicroelectronics).
-///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
-///     Section 3 Instruction set, printed p. 20, PDF p. 20. Closest section:
-///     VLE instructions support reduced immediate fields. The page does not
-///     define the SCI8 format.
+///     e200_references/instructions/Variable-Length Encoding Extension
+///     Programming Interface Manual [UM0438].pdf Section 3 Instruction set,
+///     printed p. 20, PDF p. 20. Closest section: VLE instructions support
+///     reduced immediate fields. The page does not define the SCI8 format.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
 ///     UM0438 defers instruction formats to the EREF; no STMicroelectronics
 ///     PDF in the submodule defines SCI8.
@@ -500,18 +519,21 @@ static bool isVLECRBit(Register Reg) {
 ///
 /// Functional Safety:
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
-///   Evidence: Architectural specification traceability; immediate encoding range.
-///   Review: Independent review not performed.
+///   Evidence: Architectural specification traceability; immediate encoding
+///   range. Review: Independent review not performed.
 // Reports whether is SCI 8 holds for the e200 target.
 static bool isSCI8(uint32_t Value) {
   return PPC::encodeVLESCI8(Value).has_value();
 }
 
 /// Converts a Book E load or store with update to the VLE D8 update form when
-/// the displacement fits 8 signed bits; otherwise it emits the D-form access
-/// and then e_add16i on the base. The stack pointer r1 is never split, because
-/// the two steps are not atomic and its update must not leave a window below
-/// the back chain; frame lowering keeps r1 displacements in range.
+/// the displacement fits 8 signed bits. A wider displacement on a base other
+/// than r1 becomes the D-form access and then e_add16i. A wider immediate on
+/// r1 becomes e_li of that displacement into a dead volatile GPR and then the
+/// indexed update VLE keeps (stwux and the other *ux forms). Those two steps
+/// are one update instruction, so the word at r1 stays the back chain. A load
+/// whose destination is r1 is left unconverted: the indexed form is invalid
+/// when rA = rD.
 ///
 /// Requirements:
 ///   MISSING - No requirement names this helper. It supports SRS061 (loads
@@ -521,9 +543,10 @@ static bool isSCI8(uint32_t Value) {
 /// References:
 ///   NXP/Freescale:
 ///     VLEPEM Rev. 0, 07/2007 (Freescale Semiconductor).
-///     e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf
-///     2.4.1 Integer Load Instructions, printed p. 2-8, PDF p. 28: update form
-///     is invalid if rA = 0 or rA = rD, as in the UISA.
+///     e200_references/instructions/Variable-Length Encoding Programming
+///     Environments Manual [VLEPEM].pdf 2.4.1 Integer Load Instructions,
+///     printed p. 2-8, PDF p. 28: update form is invalid if rA = 0 or rA = rD,
+///     as in the UISA.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=28
 ///     Table 3-2 D and D8 fields, printed p. 3-5, PDF p. 37: D8 is an 8-bit
 ///     signed displacement, D a 16-bit signed displacement.
@@ -534,33 +557,99 @@ static bool isSCI8(uint32_t Value) {
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=76
 ///     e_add16i rD,rA,SI, printed p. 3-7, PDF p. 39: GPR(RA) + EXTS(SI).
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=39
+///     e_stwu rS,D8(rA), printed p. 3-70, PDF p. 102: D8-mode. Invalid if
+///     rA = 0. The page does not make rS = rA invalid.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=102
+///     e_li rD,LI20, printed p. 3-42, PDF p. 74: LI20 sign-extended to 32 bits.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=74
+///     Table B-2, PDF p. 136: stwux is X-form 7C00016E, category B (Book E
+///     encoding kept by VLE). Table 3-1, PDF p. 36, lists the same mnemonic
+///     as a non-VLE instruction with that encoding.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=136
+///     Table B-3, PDF p. 159: e_stwu is D8 opcode 18000600.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=159
+///   Power ISA 2.07 B:
+///     e200_references/instructions/Power ISA Version 2.07 B.pdf
+///     Book I, PDF p. 87: stwu is D-form opcode 37, stwux is X-form XO 183.
+///     Both are invalid only if RA = 0.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Power%20ISA%20Version%202.07%20B.pdf#page=87
+///     VLE e_stwu, PDF p. 1322: D8-form, invalid only if RA = 0.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Power%20ISA%20Version%202.07%20B.pdf#page=1322
+///   EREF 2.0:
+///     e200_references/instructions/EREF 2.0 Programmer's Reference Manual for
+///     Freescale Power Architecture Processors [EREFRM].pdf stwux, PDF p. 614:
+///     EA = (rA) + (rB), the word is (rS), rA is set to EA. Invalid if rA = 0.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/EREF%202.0%20Programmer%27s%20Reference%20Manual%20for%20Freescale%20Power%20Architecture%20Processors%20%5BEREFRM%5D.pdf#page=614
+///   Power Architecture 32-bit ABI Supplement 1.0:
+///     e200_references/abi/Power Architecture 32-bit Application Binary
+///     Interface Supplement 1.0 Embedded.pdf PDF p. 34 and PDF p. 64: the word
+///     at r1 is the back chain, and the stack pointer is updated atomically.
+///     The example is stwu 1,-32(1).
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/abi/Power%20Architecture%2032-bit%20Application%20Binary%20Interface%20Supplement%201.0%20Embedded.pdf#page=34
 ///   STMicroelectronics:
 ///     UM0438 Rev 1, July 2007 (STMicroelectronics).
-///     e200_references/instructions/Variable-Length Encoding Extension Programming Interface Manual [UM0438].pdf
-///     Section 3 Instruction set, printed p. 20, PDF p. 20. Closest section:
-///     VLE supports reduced displacements. The page does not define D8.
+///     e200_references/instructions/Variable-Length Encoding Extension
+///     Programming Interface Manual [UM0438].pdf Section 3 Instruction set,
+///     printed p. 20, PDF p. 20. Closest section: VLE supports reduced
+///     displacements. The page does not define D8.
 ///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Extension%20Programming%20Interface%20Manual%20%5BUM0438%5D.pdf#page=20
 ///     UM0438 defers instruction formats to the EREF; no STMicroelectronics
-///     PDF in the submodule defines D8 or the e_*u update forms.
+///     PDF in the submodule defines D8 or the e_*u update forms. RM0004
+///     (and the ST copy of that manual) defines e_stwu as D8, invalid if
+///     rA = 0 (PDF p. 652, PDF p. 775), and defines stwux.
+///     https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Programmer%27s%20Reference%20Manual%20for%20Book%20E%20Processors%20%5BRM0004%5D.pdf#page=652
 ///
 /// Applicability:
 ///   VLE code on every VLE subtarget: lbzu, lhzu, lhau, lwzu, stbu, sthu, stwu.
+///   The indexed r1 form is stwux, sthux, stbux, lwzux, lhzux, lhaux, lbzux.
 ///
 /// Errata:
-///   NOT_ASSESSED
+///   NONE_IDENTIFIED
+///   e200z6RMAD PDF p. 16 and e200z6RMAD1 PDF p. 17 list e_stwu as a 32-bit
+///   VLE opcode. e200z6RMAD PDF p. 21 lists stwux as Book E. Neither changes
+///   the D8 width or the rA = 0 invalid form. The e200z3 column that says
+///   "VLE (16-bit opcodes)" for e_stwu (e200z3coreRM PDF p. 181, UM0434 PDF
+///   p. 153) is the same list, relabeled 32-bit by that errata.
 ///
 /// Reference Assessment:
-///   SINGLE_NXP
-///   VLEPEM defines D8, D and the update semantics; the split keeps the
-///   Book E effect (access at base + D, then base = base + D).
+///   MULTI_VERIFIED
+///   VLEPEM, Power ISA 2.07 B, EREF, and RM0004 agree: e_stwu is D8, stwux is
+///   the wide store-with-update, and a store-with-update is invalid only if
+///   rA = 0. The ABI supplement requires the r1 update to be one instruction.
 ///
 /// Verification:
-///   Comment-only check. Verification gap: no test was run in this session.
+///   vle-conversion.mir expects e_li and stwux for stwu r1, -1040(r1).
+///   prologue-stwu.ll and ppc-vle-stwu.c check the object bytes.
 ///
 /// Functional Safety:
 ///   Objective: ASIL-D / SIL 4 tool qualification support.
 ///   Evidence: Architectural specification traceability; instruction selection.
 ///   Review: Independent review not performed.
+// A dead volatile GPR for the indexed r1 update. r0 first, then the other
+// non-reserved volatile GPRs. r1, r2, r13, the base, and the data register
+// are not candidates. LQR_Unknown is not dead.
+// Reference: plans/double-reference/files/vle-stwu-reference-sweep.md
+static Register findDeadVolatileGPR(MachineInstr &MI, Register Data,
+                                    Register Base) {
+  MachineBasicBlock &MBB = *MI.getParent();
+  const MachineFunction &MF = *MBB.getParent();
+  const TargetRegisterInfo *TRI = MF.getSubtarget().getRegisterInfo();
+  const BitVector Reserved = TRI->getReservedRegs(MF);
+  const unsigned Neighborhood = MBB.size();
+  static const MCPhysReg Candidates[] = {PPC::R0, PPC::R12, PPC::R11, PPC::R3,
+                                         PPC::R4, PPC::R5,  PPC::R6,  PPC::R7,
+                                         PPC::R8, PPC::R9,  PPC::R10};
+  const MachineBasicBlock::const_iterator At(MI);
+  for (MCPhysReg Reg : Candidates) {
+    if (Reg == Data || Reg == Base || Reserved.test(Reg))
+      continue;
+    if (MBB.computeRegisterLiveness(TRI, Reg, At, Neighborhood) ==
+        MachineBasicBlock::LQR_Dead)
+      return Reg;
+  }
+  return Register();
+}
+
 // Defines convert Update Form for the e200 target.
 bool PPCVLEConversion::convertUpdateForm(MachineInstr &MI, unsigned NewOpc) {
   // Loads: RT, EA, D, RA. Stores: EA, RS, D, RA.
@@ -570,37 +659,68 @@ bool PPCVLEConversion::convertUpdateForm(MachineInstr &MI, unsigned NewOpc) {
     MI.setDesc(TII->get(NewOpc));
     return true;
   }
-  if (Base == PPC::R1)
-    return false;
 
   unsigned DFormOpc;
+  unsigned IndexedOpc;
   bool IsLoad = MI.mayLoad();
   switch (NewOpc) {
   default:
     llvm_unreachable("Unexpected update form");
   case PPC::E_LBZU:
     DFormOpc = PPC::E_LBZ;
+    IndexedOpc = PPC::LBZUX;
     break;
   case PPC::E_LHZU:
     DFormOpc = PPC::E_LHZ;
+    IndexedOpc = PPC::LHZUX;
     break;
   case PPC::E_LHAU:
     DFormOpc = PPC::E_LHA;
+    IndexedOpc = PPC::LHAUX;
     break;
   case PPC::E_LWZU:
     DFormOpc = PPC::E_LWZ;
+    IndexedOpc = PPC::LWZUX;
     break;
   case PPC::E_STBU:
     DFormOpc = PPC::E_STB;
+    IndexedOpc = PPC::STBUX;
     break;
   case PPC::E_STHU:
     DFormOpc = PPC::E_STH;
+    IndexedOpc = PPC::STHUX;
     break;
   case PPC::E_STWU:
     DFormOpc = PPC::E_STW;
+    IndexedOpc = PPC::STWUX;
     break;
   }
   Register Data = MI.getOperand(IsLoad ? 0 : 1).getReg();
+  // One indexed update keeps the back chain. Splitting r1 into a store and
+  // an add leaves a window where r1 does not point at that word.
+  if (Base == PPC::R1) {
+    if (!Disp.isImm() || !isInt<20>(Disp.getImm()))
+      return false;
+    // Indexed load-with-update is invalid when rA = rD.
+    if (IsLoad && Data == Base)
+      return false;
+    Register Scratch = findDeadVolatileGPR(MI, Data, Base);
+    if (!Scratch)
+      return false;
+    buildBefore(MI, PPC::E_LI)
+        .addReg(Scratch, RegState::Define)
+        .addImm(Disp.getImm());
+    MachineInstrBuilder Indexed = buildBefore(MI, IndexedOpc);
+    if (IsLoad)
+      Indexed.addReg(Data, RegState::Define).addReg(Base, RegState::Define);
+    else
+      Indexed.addReg(Base, RegState::Define).addReg(Data);
+    Indexed.addReg(Base).addReg(Scratch, RegState::Kill).cloneMemRefs(MI);
+    MI.eraseFromParent();
+    ++NumExpanded;
+    return true;
+  }
+
   buildBefore(MI, DFormOpc)
       .addReg(Data, getDefRegState(IsLoad))
       .add(Disp)
@@ -1095,30 +1215,61 @@ bool PPCVLEConversion::convert(MachineInstr &MI) {
 
 // PPCVLEConversion::runOnMachineFunction is a code-generation pass entry.
 // PPCVLEConversion selects VLE forms of instructions that are already defined.
-// The opcodes it selects are documented on the instruction definitions. This function adds no opcode.
+// The opcodes it selects are documented on the instruction definitions. This
+// function adds no opcode.
 //
 // Requirements:
 //   N/A - Internal LLVM implementation detail.
 //
 // References:
-//   None.
+//   VLEPEM 2.2.1, PDF p. 23: most primary-opcode-31 instructions keep their
+//   encoding. Other Book E encodings are not VLE instructions. ESR[VLEMI]
+//   is set when executing an illegal instruction from VLE storage.
+//   https://github.com/dapperfu/e200_references/blob/7855265b0cd862649fb0209365733d0e4d4dcba9/instructions/Variable-Length%20Encoding%20Programming%20Environments%20Manual%20%5BVLEPEM%5D.pdf#page=23
 //
 // Applicability:
 //   Internal to VLE code generation.
 //
 // Errata:
-//   NOT_ASSESSED
+//   NONE_IDENTIFIED
 //
 // Reference Assessment:
-//   N/A
+//   SINGLE_NXP
+//   VLEPEM 2.2.1 is the statement that opcode 31 stays and other Book E
+//   encodings do not.
 //
 // Verification:
-//   The function was read. llvm-lit was not run.
+//   vle-conversion-fail.mir expects a diagnostic for an instruction the
+//   pass cannot convert. Shared opcode-31 instructions in vle-conversion.mir
+//   stay.
 //
 // Functional Safety:
 //   Objective: ASIL-D / SIL 4 tool qualification support.
 //   Evidence: Pass classification.
 //   Review: AI-assisted reference check only. Independent review outstanding.
+// True when the instruction's encoding is one VLE keeps: a VLE opcode, a
+// pseudo, or a Book E opcode 31 form in VLEPEM Table B-3. Anything else that
+// convert() did not rewrite must not be emitted.
+bool PPCVLEConversion::encodingKeptByVLE(const MachineInstr &MI,
+                                         const MCInstrInfo &MCII,
+                                         MCCodeEmitter &Emitter,
+                                         const MCSubtargetInfo &STI) const {
+  const MCInstrDesc &Desc = MCII.get(MI.getOpcode());
+  MCInst Inst;
+  Inst.setOpcode(MI.getOpcode());
+  for (const MachineOperand &MO : MI.explicit_operands()) {
+    if (MO.isReg())
+      Inst.addOperand(MCOperand::createReg(MO.getReg()));
+    else if (MO.isImm())
+      Inst.addOperand(MCOperand::createImm(MO.getImm()));
+    else
+      return false;
+  }
+  if (Inst.getNumOperands() != Desc.getNumOperands())
+    return false;
+  return PPC::isAvailableInVLE(Inst, MCII, Emitter, STI);
+}
+
 // Runs run On Machine Function for the e200 code generator.
 bool PPCVLEConversion::runOnMachineFunction(MachineFunction &MF) {
   const PPCSubtarget &Subtarget = MF.getSubtarget<PPCSubtarget>();
@@ -1126,6 +1277,13 @@ bool PPCVLEConversion::runOnMachineFunction(MachineFunction &MF) {
   if (!Subtarget.hasVLE())
     return false;
   TII = Subtarget.getInstrInfo();
+
+  const TargetMachine &TM = MF.getTarget();
+  MCContext Ctx(TM.getTargetTriple(), TM.getMCAsmInfo(), TM.getMCRegisterInfo(),
+                Subtarget);
+  std::unique_ptr<MCCodeEmitter> Emitter(
+      createPPCMCCodeEmitter(*TM.getMCInstrInfo(), Ctx));
+  const MCInstrInfo &MCII = *TM.getMCInstrInfo();
 
   bool Changed = false;
   for (MachineBasicBlock &MBB : MF) {
@@ -1138,9 +1296,14 @@ bool PPCVLEConversion::runOnMachineFunction(MachineFunction &MF) {
       if (convert(MI)) {
         Changed = true;
         ++NumConverted;
-      } else {
-        LLVM_DEBUG(dbgs() << "  not converted\n");
+        continue;
       }
+      if (encodingKeptByVLE(MI, MCII, *Emitter, Subtarget))
+        continue;
+      const Function &F = MF.getFunction();
+      F.getContext().diagnose(DiagnosticInfoUnsupported(
+          F, "instruction " + Twine(TII->getName(MI.getOpcode())) +
+                 " in function " + MF.getName() + " has no VLE encoding"));
     }
   }
   return Changed;
