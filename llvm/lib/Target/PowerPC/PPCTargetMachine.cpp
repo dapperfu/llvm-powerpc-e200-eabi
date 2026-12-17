@@ -78,6 +78,7 @@ LLVMInitializePowerPCTarget() {
   initializePPCLowerMASSVEntriesPass(PR);
   initializePPCGenScalarMASSEntriesPass(PR);
   initializePPCExpandAtomicPseudoLegacyPass(PR);
+  initializePPCVLEConversionLegacyPass(PR);
   initializeGlobalISel(PR);
   initializePPCCTRLoopsPass(PR);
   initializePPCDAGToDAGISelLegacyPass(PR);
@@ -495,6 +496,8 @@ void PPCPassConfig::addPreEmitPass2() {
   // possibility for other passes to break the requirements for forward
   // progress in the LL/SC block.
   addPass(createPPCExpandAtomicPseudoLegacyPass());
+  // Rewrite Book E MIR before branch selection extends conditional branches.
+  addPass(createPPCVLEConversionLegacyPass());
   // Must run branch selection immediately preceding the asm printer.
   addPass(createPPCBranchSelectionPass());
 }
