@@ -190,7 +190,7 @@ def : ProcessorModel<"e200z0h", PPCE200Z0Model,
                      [Directive32, FeatureVLE, FeatureISEL, FeatureMSYNC]>;
 def : ProcessorModel<"e200z1", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureISEL]>;
 def : ProcessorModel<"e200z3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
-def : ProcessorModel<"e200z446n3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z446n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
 def : ProcessorModel<"e200z448n3", NoSchedModel, [FeatureVLE, FeatureSPE]>;
 def : ProcessorModel<"e200z4251n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
 def : ProcessorModel<"e200z425n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
