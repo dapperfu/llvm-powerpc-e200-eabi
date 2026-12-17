@@ -79,9 +79,12 @@ void OutputSection::writeHeaderTo(typename ELFT::Shdr *shdr) {
 
 OutputSection::OutputSection(Ctx &ctx, StringRef name, uint32_t type,
                              uint64_t flags)
-    : SectionBase(Output, ctx.internalFile, name, type, flags, /*link=*/0,
-                  /*info=*/0, /*addralign=*/1, /*entsize=*/0),
-      ctx(ctx) {}
+    : ctx(ctx), name(name), flags(flags), type(type),
+      anchor(ctx.internalFile, name, /*type=*/0, /*flags=*/0, /*link=*/0,
+             /*info=*/0, /*addralign=*/1, /*entsize=*/0, {},
+             InputSectionBase::Anchor) {
+  anchor.parent = this;
+}
 
 uint64_t OutputSection::getLMA() const {
   return ptLoad ? addr + ptLoad->lmaOffset : addr;
@@ -113,7 +116,6 @@ static bool canMergeToProgbits(Ctx &ctx, unsigned type) {
 // 2. Add the InputSection to the InputSectionDescription::sections.
 // 3. Call commitSection(isec).
 void OutputSection::recordSection(InputSectionBase *isec) {
-  partition = isec->partition;
   isec->parent = this;
   if (commands.empty() || !isa<InputSectionDescription>(commands.back()))
     commands.push_back(make<InputSectionDescription>(""));
@@ -186,7 +188,7 @@ void OutputSection::commitSection(InputSection *isec) {
   if (nonAlloc)
     flags &= ~(uint64_t)SHF_ALLOC;
 
-  addralign = std::max(addralign, isec->addralign);
+  addralign = std::max(addralign, isec->addralign());
 
   // If this section contains a table of fixed-size entries, sh_entsize
   // holds the element size. If it contains elements of different size we
@@ -243,11 +245,11 @@ void OutputSection::finalizeInputSections() {
         //
         // SHF_STRINGS section with different alignments should not be merged.
         return sec->flags == ms->flags && sec->entsize == ms->entsize &&
-               (sec->addralign == ms->addralign || !(sec->flags & SHF_STRINGS));
+               (sec->p2align == ms->p2align || !(sec->flags & SHF_STRINGS));
       });
       if (i == mergeSections.end()) {
         MergeSyntheticSection *syn = createMergeSynthetic(
-            ctx, s->name, ms->type, ms->flags, ms->addralign);
+            ctx, s->name, ms->type, ms->flags, ms->addralign());
         mergeSections.push_back(syn);
         i = std::prev(mergeSections.end());
         syn->entsize = ms->entsize;
@@ -276,8 +278,8 @@ void OutputSection::finalizeInputSections() {
     if (auto it = script->potentialSpillLists.find(ms);
         it != script->potentialSpillLists.end()) {
       for (PotentialSpillSection *s = it->second.head; s; s = s->next) {
-        s->addralign = std::max(s->addralign, ms->addralign);
-        s->parent->addralign = std::max(s->parent->addralign, s->addralign);
+        s->p2align = std::max(s->p2align, ms->p2align);
+        s->parent->addralign = std::max(s->parent->addralign, s->addralign());
       }
     }
   }
@@ -303,7 +305,6 @@ uint64_t elf::getHeaderSize(Ctx &ctx) {
 }
 
 void OutputSection::sort(llvm::function_ref<int(InputSectionBase *s)> order) {
-  assert(isLive());
   for (SectionCommand *b : commands)
     if (auto *isd = dyn_cast<InputSectionDescription>(b))
       sortByOrder(isd->sections, order);
@@ -646,7 +647,7 @@ encodeOneCrel(Ctx &ctx, raw_svector_ostream &os,
   if (sym.type == STT_SECTION) {
     auto *d = dyn_cast<Defined>(&sym);
     if (d) {
-      SectionBase *section = d->section;
+      InputSectionBase *section = d->section;
       assert(section->isLive());
       addend = sym.getVA(ctx, addend) - section->getOutputSection()->addr;
     } else {

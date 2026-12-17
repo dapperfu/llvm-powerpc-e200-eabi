@@ -19,6 +19,7 @@
 #include "PPCInstrInfo.h"
 #include "PPCSubtarget.h"
 #include "llvm/ADT/Statistic.h"
+#include "llvm/CodeGen/MFPropsModifier.h"
 #include "llvm/CodeGen/MachineFunctionPass.h"
 #include "llvm/CodeGen/MachineRegisterInfo.h"
 #include "llvm/CodeGen/TargetSubtargetInfo.h"
@@ -27,7 +28,7 @@
 #include <algorithm>
 using namespace llvm;
 
-#define DEBUG_TYPE "ppc-branch-select"
+#define DEBUG_TYPE "ppc-branch-selector"
 
 STATISTIC(NumExpanded, "Number of branches expanded to long format");
 STATISTIC(NumVLEShort, "Number of VLE branches using the 16-bit BD8 form");
@@ -36,55 +37,38 @@ STATISTIC(NumPrefixedAligned,
           "Number of prefixed instructions that have been aligned");
 
 namespace {
-  struct PPCBSel : public MachineFunctionPass {
-    static char ID;
-    PPCBSel() : MachineFunctionPass(ID) {}
+struct PPCBranchSelectorLegacy : public MachineFunctionPass {
+  static char ID;
+  PPCBranchSelectorLegacy() : MachineFunctionPass(ID) {}
 
-    // The sizes of the basic blocks in the function (the first
-    // element of the pair); the second element of the pair is the amount of the
-    // size that is due to potential padding.
-    std::vector<std::pair<unsigned, unsigned>> BlockSizes;
+  bool runOnMachineFunction(MachineFunction &MF) override;
 
-    // The first block number which has imprecise instruction address.
-    int FirstImpreciseBlock = -1;
+  MachineFunctionProperties getRequiredProperties() const override {
+    return MachineFunctionProperties().setNoVRegs();
+  }
 
-    unsigned GetAlignmentAdjustment(MachineBasicBlock &MBB, unsigned Offset);
-    unsigned ComputeBlockSizes(MachineFunction &Fn);
-    void modifyAdjustment(MachineFunction &Fn);
-    int computeBranchSize(MachineFunction &Fn,
-                          const MachineBasicBlock *Src,
-                          const MachineBasicBlock *Dest,
-                          unsigned BrOffset);
-    bool reachesBD8(MachineFunction &Fn, const MachineBasicBlock *Src,
-                    const MachineBasicBlock *Dest, unsigned BrOffset);
-    bool shrinkVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII);
-    bool widenVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII);
-
-    bool runOnMachineFunction(MachineFunction &Fn) override;
-
-    MachineFunctionProperties getRequiredProperties() const override {
-      return MachineFunctionProperties().setNoVRegs();
-    }
-
-    StringRef getPassName() const override { return "PowerPC Branch Selector"; }
-  };
-  char PPCBSel::ID = 0;
+  StringRef getPassName() const override { return "PowerPC Branch Selector"; }
+};
+char PPCBranchSelectorLegacy::ID = 0;
 }
 
-INITIALIZE_PASS(PPCBSel, "ppc-branch-select", "PowerPC Branch Selector",
+INITIALIZE_PASS(PPCBranchSelectorLegacy, DEBUG_TYPE, "PowerPC Branch Selector",
                 false, false)
 
-/// createPPCBranchSelectionPass - returns an instance of the Branch Selection
-/// Pass
+/// createPPCBranchSelectorLegacyPass - returns an instance of the Branch
+/// Selection Legacy Pass
 ///
-FunctionPass *llvm::createPPCBranchSelectionPass() {
-  return new PPCBSel();
+FunctionPass *llvm::createPPCBranchSelectorLegacyPass() {
+  return new PPCBranchSelectorLegacy();
 }
+
+using BlockSizeVector = std::vector<std::pair<unsigned, unsigned>>;
 
 /// In order to make MBB aligned, we need to add an adjustment value to the
 /// original Offset.
-unsigned PPCBSel::GetAlignmentAdjustment(MachineBasicBlock &MBB,
-                                         unsigned Offset) {
+static unsigned GetAlignmentAdjustment(MachineBasicBlock &MBB,
+                                       std::optional<int> &FirstImpreciseBlock,
+                                       unsigned Offset) {
   const Align Alignment = MBB.getAlignment();
   if (Alignment == Align(1))
     return 0;
@@ -96,7 +80,7 @@ unsigned PPCBSel::GetAlignmentAdjustment(MachineBasicBlock &MBB,
 
   // The alignment of this MBB is larger than the function's alignment, so we
   // can't tell whether or not it will insert nops. Assume that it will.
-  if (FirstImpreciseBlock < 0)
+  if (!FirstImpreciseBlock)
     FirstImpreciseBlock = MBB.getNumber();
   return Alignment.value() + offsetToAlignment(Offset, Alignment);
 }
@@ -116,7 +100,9 @@ static inline unsigned GetInitialOffset(MachineFunction &Fn) {
 }
 
 /// Measure each MBB and compute a size for the entire function.
-unsigned PPCBSel::ComputeBlockSizes(MachineFunction &Fn) {
+static unsigned ComputeBlockSizes(MachineFunction &Fn,
+                                  BlockSizeVector &BlockSizes,
+                                  std::optional<int> &FirstImpreciseBlock) {
   const PPCInstrInfo *TII =
       static_cast<const PPCInstrInfo *>(Fn.getSubtarget().getInstrInfo());
   unsigned FuncSize = GetInitialOffset(Fn);
@@ -125,7 +111,8 @@ unsigned PPCBSel::ComputeBlockSizes(MachineFunction &Fn) {
     // The end of the previous block may have extra nops if this block has an
     // alignment requirement.
     if (MBB.getNumber() > 0) {
-      unsigned AlignExtra = GetAlignmentAdjustment(MBB, FuncSize);
+      unsigned AlignExtra =
+          GetAlignmentAdjustment(MBB, FirstImpreciseBlock, FuncSize);
 
       auto &BS = BlockSizes[MBB.getNumber()-1];
       BS.first += AlignExtra;
@@ -138,7 +125,7 @@ unsigned PPCBSel::ComputeBlockSizes(MachineFunction &Fn) {
     unsigned UnalignedBytesRemaining = 0;
     for (MachineInstr &MI : MBB) {
       unsigned MINumBytes = TII->getInstSizeInBytes(MI);
-      if (MI.isInlineAsm() && (FirstImpreciseBlock < 0))
+      if (MI.isInlineAsm() && !FirstImpreciseBlock)
         FirstImpreciseBlock = MBB.getNumber();
       if (TII->isPrefixed(MI.getOpcode())) {
         NumPrefixed++;
@@ -177,7 +164,8 @@ unsigned PPCBSel::ComputeBlockSizes(MachineFunction &Fn) {
 }
 
 /// Modify the basic block align adjustment.
-void PPCBSel::modifyAdjustment(MachineFunction &Fn) {
+static void modifyAdjustment(MachineFunction &Fn, BlockSizeVector &BlockSizes,
+                             std::optional<int> FirstImpreciseBlock) {
   unsigned Offset = GetInitialOffset(Fn);
   for (MachineBasicBlock &MBB : Fn) {
     if (MBB.getNumber() > 0) {
@@ -185,7 +173,8 @@ void PPCBSel::modifyAdjustment(MachineFunction &Fn) {
       BS.first -= BS.second;
       Offset -= BS.second;
 
-      unsigned AlignExtra = GetAlignmentAdjustment(MBB, Offset);
+      unsigned AlignExtra =
+          GetAlignmentAdjustment(MBB, FirstImpreciseBlock, Offset);
 
       BS.first += AlignExtra;
       BS.second = AlignExtra;
@@ -199,10 +188,11 @@ void PPCBSel::modifyAdjustment(MachineFunction &Fn) {
 
 /// Determine the offset from the branch in Src block to the Dest block.
 /// BrOffset is the offset of the branch instruction inside Src block.
-int PPCBSel::computeBranchSize(MachineFunction &Fn,
-                               const MachineBasicBlock *Src,
-                               const MachineBasicBlock *Dest,
-                               unsigned BrOffset) {
+static int computeBranchSize(MachineFunction &Fn, const MachineBasicBlock *Src,
+                             const MachineBasicBlock *Dest,
+                             const BlockSizeVector &BlockSizes,
+                             std::optional<int> FirstImpreciseBlock,
+                             unsigned BrOffset) {
   int BranchSize;
   Align MaxAlign = Align(4);
   bool NeedExtraAdjustment = false;
@@ -215,27 +205,27 @@ int PPCBSel::computeBranchSize(MachineFunction &Fn,
 
     int DestBlock = Dest->getNumber();
     BranchSize += BlockSizes[DestBlock].first;
-    for (unsigned i = DestBlock+1, e = Src->getNumber(); i < e; ++i) {
+    for (int i = DestBlock + 1, e = Src->getNumber(); i < e; ++i) {
       BranchSize += BlockSizes[i].first;
       MaxAlign = std::max(MaxAlign, Fn.getBlockNumbered(i)->getAlignment());
     }
 
-    NeedExtraAdjustment = (FirstImpreciseBlock >= 0) &&
-                          (DestBlock >= FirstImpreciseBlock);
+    NeedExtraAdjustment =
+        FirstImpreciseBlock && (DestBlock >= *FirstImpreciseBlock);
   } else {
     // Otherwise, add the size of the blocks between this block and the
     // dest to the number of bytes left in this block.
-    unsigned StartBlock = Src->getNumber();
+    int StartBlock = Src->getNumber();
     BranchSize = BlockSizes[StartBlock].first - BrOffset;
 
     MaxAlign = std::max(MaxAlign, Dest->getAlignment());
-    for (unsigned i = StartBlock+1, e = Dest->getNumber(); i != e; ++i) {
+    for (int i = StartBlock + 1, e = Dest->getNumber(); i != e; ++i) {
       BranchSize += BlockSizes[i].first;
       MaxAlign = std::max(MaxAlign, Fn.getBlockNumbered(i)->getAlignment());
     }
 
-    NeedExtraAdjustment = (FirstImpreciseBlock >= 0) &&
-                          (Src->getNumber() >= FirstImpreciseBlock);
+    NeedExtraAdjustment =
+        FirstImpreciseBlock && (StartBlock >= *FirstImpreciseBlock);
   }
 
   // We tend to over estimate code size due to large alignment and
@@ -305,8 +295,9 @@ static unsigned maxPaddingBefore(const MachineBasicBlock &MBB) {
 }
 
 // Defines reaches BD 8 for the e200 target.
-bool PPCBSel::reachesBD8(MachineFunction &Fn, const MachineBasicBlock *Src,
-                         const MachineBasicBlock *Dest, unsigned BrOffset) {
+static bool reachesBD8(MachineFunction &Fn, const BlockSizeVector &BlockSizes,
+                       const MachineBasicBlock *Src,
+                       const MachineBasicBlock *Dest, unsigned BrOffset) {
   auto CodeSize = [&](unsigned N) {
     return BlockSizes[N].first - BlockSizes[N].second;
   };
@@ -366,7 +357,8 @@ static MachineInstr *replaceBranch(MachineInstr &MI, const MCInstrDesc &Desc,
 
 // Records the e200 behavior covered by PPCBranchSelector.
 // [Req: SRS097]
-bool PPCBSel::shrinkVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
+static bool shrinkVLEBranches(MachineFunction &Fn, BlockSizeVector &BlockSizes,
+                              const PPCInstrInfo *TII) {
   bool EverChanged = false;
   bool Changed = true;
   while (Changed) {
@@ -376,7 +368,7 @@ bool PPCBSel::shrinkVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
       for (MachineInstr &MI : make_early_inc_range(MBB)) {
         unsigned Size = TII->getInstSizeInBytes(MI);
         MachineBasicBlock *Dest = getBD8Candidate(MI);
-        if (Dest && reachesBD8(Fn, &MBB, Dest, Offset)) {
+        if (Dest && reachesBD8(Fn, BlockSizes, &MBB, Dest, Offset)) {
           if (MI.getOpcode() == PPC::E_B) {
             replaceBranch(MI, TII->get(PPC::SE_B), {MI.getOperand(0)});
           } else {
@@ -417,7 +409,8 @@ bool PPCBSel::shrinkVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
 
 // Records the e200 behavior covered by PPCBranchSelector.
 // [Req: SRS064]
-bool PPCBSel::widenVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
+static bool widenVLEBranches(MachineFunction &Fn, BlockSizeVector &BlockSizes,
+                             const PPCInstrInfo *TII) {
   bool Changed = false;
   for (MachineBasicBlock &MBB : Fn) {
     unsigned Offset = 0;
@@ -427,7 +420,8 @@ bool PPCBSel::widenVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
       unsigned TargetIdx = Opc == PPC::SE_B ? 0 : 2;
       if ((Opc == PPC::SE_B || Opc == PPC::SE_BC) &&
           MI.getOperand(TargetIdx).isMBB() &&
-          !reachesBD8(Fn, &MBB, MI.getOperand(TargetIdx).getMBB(), Offset)) {
+          !reachesBD8(Fn, BlockSizes, &MBB,
+                      MI.getOperand(TargetIdx).getMBB(), Offset)) {
         if (Opc == PPC::SE_B)
           replaceBranch(MI, TII->get(PPC::E_B), {MI.getOperand(0)});
         else
@@ -444,23 +438,27 @@ bool PPCBSel::widenVLEBranches(MachineFunction &Fn, const PPCInstrInfo *TII) {
   return Changed;
 }
 
-bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
+static bool runPPCBranchSelector(MachineFunction &Fn) {
   const PPCInstrInfo *TII =
       static_cast<const PPCInstrInfo *>(Fn.getSubtarget().getInstrInfo());
   // Give the blocks of the function a dense, in-order, numbering.
   Fn.RenumberBlocks();
-  BlockSizes.resize(Fn.getNumBlockIDs());
-  FirstImpreciseBlock = -1;
+  // The sizes of the basic blocks in the function (the first
+  // element of the pair); the second element of the pair is the amount of the
+  // size that is due to potential padding.
+  BlockSizeVector BlockSizes(Fn.getNumBlockIDs());
+  // The first block number which has imprecise instruction address.
+  std::optional<int> FirstImpreciseBlock;
 
   // Measure each MBB and compute a size for the entire function.
-  unsigned FuncSize = ComputeBlockSizes(Fn);
+  unsigned FuncSize = ComputeBlockSizes(Fn, BlockSizes, FirstImpreciseBlock);
 
   // Use the 16-bit VLE branches where they reach.
   // Use the 16-bit VLE branches where they reach.
   bool IsVLE = Fn.getSubtarget<PPCSubtarget>().hasVLE();
   bool EverMadeChange = false;
-  if (IsVLE && shrinkVLEBranches(Fn, TII)) {
-    modifyAdjustment(Fn);
+  if (IsVLE && shrinkVLEBranches(Fn, BlockSizes, TII)) {
+    modifyAdjustment(Fn, BlockSizes, FirstImpreciseBlock);
     EverMadeChange = true;
   }
 
@@ -468,7 +466,6 @@ bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
   // we know we don't need to shrink any branches in this function.  This is a
   // common case.
   if (FuncSize < (1 << 15)) {
-    BlockSizes.clear();
     // Adds the e200 behavior in PPCBSel::runOnMachineFunction.
     return EverMadeChange;
   }
@@ -516,7 +513,8 @@ bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
 
         // Determine the offset from the current branch to the destination
         // block.
-        int BranchSize = computeBranchSize(Fn, &MBB, Dest, MBBStartOffset);
+        int BranchSize = computeBranchSize(Fn, &MBB, Dest, BlockSizes,
+                                           FirstImpreciseBlock, MBBStartOffset);
 
         // If this branch is in range, ignore it.
         if (isInt<16>(BranchSize)) {
@@ -596,18 +594,31 @@ bool PPCBSel::runOnMachineFunction(MachineFunction &Fn) {
     // Adds the e200 behavior in PPCBSel::runOnMachineFunction.
     // Long branches move code apart: lengthen the BD8 branches that no
     // longer reach.
-    if (IsVLE && widenVLEBranches(Fn, TII))
+    if (IsVLE && widenVLEBranches(Fn, BlockSizes, TII))
       MadeChange = true;
 
     if (MadeChange) {
       // If we're going to iterate again, make sure we've updated our
       // padding-based contributions to the block sizes.
-      modifyAdjustment(Fn);
+      modifyAdjustment(Fn, BlockSizes, FirstImpreciseBlock);
     }
 
     EverMadeChange |= MadeChange;
   }
 
-  BlockSizes.clear();
   return EverMadeChange;
+}
+
+bool PPCBranchSelectorLegacy::runOnMachineFunction(MachineFunction &MF) {
+  return runPPCBranchSelector(MF);
+}
+
+PreservedAnalyses
+PPCBranchSelectorPass::run(MachineFunction &MF,
+                           MachineFunctionAnalysisManager &MFAM) {
+  MFPropsModifier _(*this, MF);
+  if (!runPPCBranchSelector(MF))
+    return PreservedAnalyses::all();
+
+  return getMachineFunctionPassPreservedAnalyses();
 }
