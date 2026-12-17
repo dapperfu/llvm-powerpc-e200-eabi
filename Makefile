@@ -114,11 +114,17 @@ DEB_ARCH = $(shell dpkg --print-architecture)
 # Ubuntu package is too old on the 2x.04 releases, so it comes from Kitware.
 DEB_HOST_PACKAGES := build-essential ninja-build python3 git \
 	zlib1g-dev libzstd-dev libxml2-dev
+# LLVM_BUILD_STATIC removes shared suffixes from find_library, so CMake would
+# link libxml2.a into liblldb. LLDB uses the shared library, which is what
+# the package depends on. Keep the libxml2.so symlink, not the versioned
+# file realpath would print. Deferred (=) so g++ runs only in the deb recipe.
+LIBXML2_SHARED = $(shell p=$$(g++ -print-file-name=libxml2.so); echo "$$(dirname "$$(realpath "$$p")")/$$(basename "$$p")")
 
 .PHONY: deb deb-toolchain deb-clean clean
 deb:
 	@[ -n "$(CMAKE)" ] || { echo "make deb: need CMake >= $(CMAKE_MIN); set CMAKE=/path/to/cmake" >&2; exit 1; }
 	@[ -f $(ROOT)/third-party/e200_ewl2/CMakeLists.txt ] || { echo "make deb: third-party/e200_ewl2 is not checked out; run git submodule update --init third-party/e200_ewl2" >&2; exit 1; }
+	@[ -f "$(LIBXML2_SHARED)" ] || { echo "make deb: shared libxml2 was not found ($(LIBXML2_SHARED))" >&2; exit 1; }
 	$(CMAKE) -G Ninja -S $(ROOT)/llvm -B $(BUILD) \
 	  -DCMAKE_BUILD_TYPE=Release \
 	  -DCMAKE_INSTALL_PREFIX=$(DEB_LLVM_DIR) \
@@ -134,7 +140,8 @@ deb:
 	  -DCLANG_PLUGIN_SUPPORT=OFF \
 	  -DLLDB_ENABLE_PYTHON=OFF -DLLDB_ENABLE_LUA=OFF \
 	  -DLLDB_ENABLE_CURSES=OFF -DLLDB_ENABLE_LIBEDIT=OFF \
-	  -DLLDB_ENABLE_LIBXML2=ON -DLLDB_INCLUDE_TESTS=OFF \
+	  -DLLDB_ENABLE_LIBXML2=ON -DLIBXML2_LIBRARY=$(LIBXML2_SHARED) \
+	  -DLLDB_INCLUDE_TESTS=OFF \
 	  -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_LIBEDIT=OFF \
 	  -DLLVM_ENABLE_LIBPFM=OFF \
 	  $(LINK_ARGS) $(DEB_CMAKE_ARGS)
