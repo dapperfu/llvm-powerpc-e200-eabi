@@ -751,9 +751,6 @@ def SE_BCTRL : VLE16<(outs ), (ins ), "se_bctrl", IIC_BrB> {
   bits<16> Fixed0 = 7;
   let Inst{0...15} = Fixed0;
   let isCall = 1;
-  let isTerminator = 1;
-  let isBarrier = 1;
-  let isIndirectBranch = 1;
 }
 def SE_BGENI : VLE16<(outs vlerx:$RX), (ins u5imm:$UI), "se_bgeni $RX, $UI", IIC_IntGeneral> {
   bits<4> RX;
@@ -776,9 +773,6 @@ def SE_BLRL : VLE16<(outs ), (ins ), "se_blrl", IIC_BrB> {
   bits<16> Fixed0 = 5;
   let Inst{0...15} = Fixed0;
   let isCall = 1;
-  let isTerminator = 1;
-  let isBarrier = 1;
-  let isIndirectBranch = 1;
 }
 def SE_BMASKI : VLE16<(outs vlerx:$RX), (ins u5imm:$UI), "se_bmaski $RX, $UI", IIC_IntGeneral> {
   bits<4> RX;

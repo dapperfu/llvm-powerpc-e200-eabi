@@ -409,11 +409,11 @@ def _c_flags(name):
     if name == "se_blr":
         return ["isReturn", "isTerminator", "isBarrier", "isBranch", "isIndirectBranch"]
     if name == "se_blrl":
-        return ["isCall", "isTerminator", "isBarrier", "isIndirectBranch"]
+        return ["isCall"]
     if name == "se_bctr":
         return ["isBranch", "isTerminator", "isBarrier", "isIndirectBranch"]
     if name == "se_bctrl":
-        return ["isCall", "isTerminator", "isBarrier", "isIndirectBranch"]
+        return ["isCall"]
     if name in ("se_rfi", "se_rfci", "se_rfdi", "se_rfmci"):
         return ["isReturn", "isTerminator", "isBarrier"]
     if name == "se_sc":
