@@ -1,0 +1,211 @@
+# RUN: llc -mtriple=powerpc-unknown-eabi -mcpu=e200z760 -run-pass=ppc-vle-conversion -verify-machineinstrs %s -o - | FileCheck %s
+
+# CHECK-LABEL: name: subfic
+# CHECK: $r3 = E_SUBFIC $r3, 32, implicit-def $carry
+# CHECK-NEXT: $r5 = E_LI 1000
+# CHECK-NEXT: $r5 = SUBFC $r4, killed $r5, implicit-def $carry
+# CHECK-NEXT: $r12 = E_LI 1000
+# CHECK-NEXT: $r4 = SUBFC $r4, killed $r12, implicit-def $carry
+
+# CHECK-LABEL: name: addic
+# CHECK: $r3 = E_ADDIC $r3, -1, implicit-def $carry
+# CHECK-NEXT: $r4 = E_ADDIC $r4, -225, implicit-def $carry
+
+# CHECK-LABEL: name: cmp_wide
+# CHECK: $r12 = E_LI 2049
+# CHECK-NEXT: $cr1 = CMPLW $r3, killed $r12
+# CHECK-NEXT: E_CMPI 2, $r3, 4294965247, implicit-def $cr2
+
+# CHECK-LABEL: name: crops
+# CHECK: $cr1lt = E_CREQV undef $cr1lt, undef $cr1lt
+# CHECK-NEXT: $cr1gt = E_CRXOR undef $cr1gt, undef $cr1gt
+# CHECK-NEXT: $cr1eq = E_CRNOR $cr0eq, $cr0eq
+
+# CHECK-LABEL: name: addlow
+# CHECK: $r3 = E_ADD16I $r4, target-flags(ppc-lo) @g
+# CHECK-NEXT: $r4 = E_ADD2IS target-flags(ppc-ha) @g, implicit $r4
+# CHECK-NEXT: $r5 = E_LI 0
+# CHECK-NEXT: $r5 = E_ADD16I killed $r5, target-flags(ppc-lo) @g
+
+# CHECK-LABEL: name: ctr
+# CHECK: E_BC 2, 0, %bb.1, implicit-def $ctr, implicit $ctr
+
+# CHECK-LABEL: name: condret
+# CHECK: $cr0 = CMPLW $r3, $r4
+# CHECK-NEXT: E_BC 1, 0, %bb.2
+# CHECK: bb.1:
+# CHECK: E_BC 1, 2, %bb.3
+# CHECK-NEXT: SE_BLR
+# CHECK: bb.2:
+# CHECK: SE_BLR implicit $lr, implicit $rm, implicit $r3
+# CHECK: bb.3:
+# CHECK: SE_BLR implicit $lr, implicit $rm, implicit $r3
+
+# CHECK-LABEL: name: cr6
+# CHECK: $cr1eq = E_CREQV undef $cr1eq, undef $cr1eq
+# CHECK-NEXT: $cr1eq = E_CRXOR undef $cr1eq, undef $cr1eq
+
+# CHECK-LABEL: name: symupdate
+# CHECK: E_STW $r4, target-flags(ppc-lo) @g, $r5
+# CHECK-NEXT: $r5 = E_ADD16I $r5, target-flags(ppc-lo) @g
+# CHECK-NEXT: $r27 = E_LWZ target-flags(ppc-lo) @g, $r3
+# CHECK-NEXT: $r3 = E_ADD16I $r3, target-flags(ppc-lo) @g
+
+# CHECK-LABEL: name: rlwnm
+# CHECK: $r3 = E_RLW $r3, $r4
+# CHECK-NEXT: $r5 = E_RLW $r6, $r4
+# CHECK-NEXT: $r5 = E_RLWINM killed $r5, 0, 24, 31
+
+# CHECK-LABEL: name: addi_unsigned
+# CHECK: $r3 = E_ADD16I $r3, -8
+
+# CHECK-LABEL: name: bdzlr
+# CHECK: E_BC 3, 0, %bb.1, implicit-def $ctr, implicit $ctr
+# CHECK: bb.1:
+# CHECK: SE_BLR implicit $lr, implicit $rm, implicit $r3
+
+--- |
+  @g = global i32 0
+  define void @subfic() { ret void }
+  define void @addic() { ret void }
+  define void @cmp_wide() { ret void }
+  define void @crops() { ret void }
+  define void @addlow() { ret void }
+  define void @ctr() { ret void }
+  define void @condret() { ret void }
+  define void @cr6() { ret void }
+  define void @symupdate() { ret void }
+  define void @rlwnm() { ret void }
+  define void @addi_unsigned() { ret void }
+  define void @bdzlr() { ret void }
+...
+
+---
+name:            subfic
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    liveins: $r3, $r4
+    $r3 = SUBFIC $r3, 32, implicit-def $carry
+    $r5 = SUBFIC $r4, 1000, implicit-def $carry
+    $r4 = SUBFIC $r4, 1000, implicit-def $carry
+    BLR implicit $lr, implicit $rm, implicit $r3, implicit $r4, implicit $r5
+...
+---
+name:            addic
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    liveins: $r3, $r4
+    $r3 = ADDIC $r3, -1, implicit-def $carry
+    $r4 = ADDIC $r4, -225, implicit-def $carry
+    BLR implicit $lr, implicit $rm, implicit $r3, implicit $r4
+...
+---
+name:            cmp_wide
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    liveins: $r3
+    $cr1 = CMPLWI $r3, 2049
+    $cr2 = CMPWI $r3, -2049
+    BLR implicit $lr, implicit $rm, implicit $cr1, implicit $cr2
+...
+---
+name:            crops
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    liveins: $cr0
+    $cr1lt = CRSET
+    $cr1gt = CRUNSET
+    $cr1eq = CRNOT $cr0eq
+    BLR implicit $lr, implicit $rm, implicit $cr1
+...
+---
+name:            addlow
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    liveins: $r4
+    $r3 = LA $r4, target-flags(ppc-lo) @g
+    $r4 = ADDIS $r4, target-flags(ppc-ha) @g
+    $r5 = LI target-flags(ppc-lo) @g
+    BLR implicit $lr, implicit $rm, implicit $r3, implicit $r4, implicit $r5
+...
+---
+name:            ctr
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    successors: %bb.1
+    liveins: $r3
+    MTCTR $r3, implicit-def $ctr
+  bb.1:
+    successors: %bb.1, %bb.2
+    liveins: $ctr
+    BDNZ %bb.1, implicit-def $ctr, implicit $ctr
+  bb.2:
+    BLR implicit $lr, implicit $rm
+...
+---
+name:            condret
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    successors: %bb.1
+    liveins: $r3, $r4
+    $cr0 = CMPLW $r3, $r4
+    BCCLR 12, $cr0, implicit $lr, implicit $rm, implicit $r3
+  bb.1:
+    liveins: $cr0, $r3
+    BCLR $cr0eq, implicit $lr, implicit $rm, implicit $r3
+    BLR implicit $lr, implicit $rm, implicit $r3
+...
+---
+name:            cr6
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    CR6SET implicit-def $cr1eq
+    CR6UNSET implicit-def $cr1eq
+    BLR implicit $lr, implicit $rm, implicit $cr1eq
+...
+---
+name:            symupdate
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    liveins: $r3, $r4, $r5
+    $r5 = STWU $r4, target-flags(ppc-lo) @g, $r5
+    $r27, $r3 = LWZU target-flags(ppc-lo) @g, $r3
+    BLR implicit $lr, implicit $rm, implicit $r3, implicit $r5, implicit $r27
+...
+---
+name:            rlwnm
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    liveins: $r3, $r4, $r6
+    $r3 = RLWNM $r3, $r4, 0, 31
+    $r5 = RLWNM $r6, $r4, 24, 31
+    BLR implicit $lr, implicit $rm, implicit $r3, implicit $r5
+...
+---
+name:            addi_unsigned
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    liveins: $r3
+    $r3 = ADDI $r3, 65528
+    BLR implicit $lr, implicit $rm, implicit $r3
+...
+---
+name:            bdzlr
+tracksRegLiveness: true
+body:             |
+  bb.0:
+    liveins: $r3, $ctr
+    BDZLR implicit $lr, implicit $rm, implicit-def $ctr, implicit $ctr, implicit $r3
+    BLR implicit $lr, implicit $rm, implicit $r3
+...

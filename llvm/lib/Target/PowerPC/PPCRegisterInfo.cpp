@@ -393,6 +393,12 @@ BitVector PPCRegisterInfo::getReservedRegs(const MachineFunction &MF) const {
     }
   }
 
+  // VLE compares and e_bc address CR0 through CR3 only.
+  if (Subtarget.hasVLE())
+    for (MCRegister Reg : {PPC::CR4, PPC::CR5, PPC::CR6, PPC::CR7})
+      for (MCRegAliasIterator AI(Reg, this, true); AI.isValid(); ++AI)
+        Reserved.set(*AI);
+
   assert(checkAllSuperRegsMarked(Reserved));
   return Reserved;
 }

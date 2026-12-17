@@ -248,27 +248,29 @@ bool materializeDisp(const Conv &C, MachineInstr &MI, Register Scratch,
 /*
  * Purpose: Replace one Book E update with a VLE update that keeps the base and the stored word consistent.
  * Rationale: An r1 update that does not fit in eight bits becomes one indexed update. Splitting r1 would expose a broken back chain.
- * Assumptions: The updated base is tied to the address register. The displacement is an immediate.
- * Constraints: A non-r1 update inside 16 bits becomes the plain e_ form plus e_add16i. Outside that, or for r1, the indexed form is used. No dead scratch fails the update.
+ * Assumptions: The updated base is tied to the address register. The displacement is an immediate or a symbolic low half.
+ * Constraints: A symbolic displacement on a non-r1 base, and a non-r1 update inside 16 bits, become the plain e_ form plus e_add16i. Outside that, or for r1, the indexed form is used. No dead scratch fails the update.
  * Reference: Req: SRS061, SRS073, plans/20261216_224711_vle-r1-store-update.md
  * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 1.3, Table 3-1, Table B-3
  */
 bool convertUpdate(const Conv &C, MachineInstr &MI, unsigned D8, unsigned Indexed,
                    unsigned Plain, bool IsLoad) {
   const MachineOperand &DispOp = MI.getOperand(2);
-  if (!DispOp.isImm())
-    return false;
-  int64_t Disp = DispOp.getImm();
   Register Updated = IsLoad ? MI.getOperand(1).getReg() : MI.getOperand(0).getReg();
   Register Base = MI.getOperand(3).getReg();
   if (Updated != Base)
     return false;
-  if (isInt<8>(Disp))
+  // A symbolic low half cannot be materialized in a scratch before r1 moves,
+  // so only a non-r1 base takes it, through the split form below.
+  if (!DispOp.isImm() && Base == PPC::R1)
+    return false;
+  int64_t Disp = DispOp.isImm() ? DispOp.getImm() : 0;
+  if (DispOp.isImm() && isInt<8>(Disp))
     return adoptOpcode(MI, C.TII, D8);
 
   MachineBasicBlock &MBB = *MI.getParent();
   DebugLoc DL = MI.getDebugLoc();
-  if (Base == PPC::R1 || !isInt<16>(Disp)) {
+  if (DispOp.isImm() && (Base == PPC::R1 || !isInt<16>(Disp))) {
     Register Scratch = findScratch(C, MI);
     if (!Scratch || !materializeDisp(C, MI, Scratch, Disp))
       return false;
@@ -291,18 +293,20 @@ bool convertUpdate(const Conv &C, MachineInstr &MI, unsigned D8, unsigned Indexe
 
   if (IsLoad) {
     BuildMI(MBB, MI, DL, C.TII.get(Plain), MI.getOperand(0).getReg())
-        .addImm(Disp)
-        .addReg(Base);
+        .add(DispOp)
+        .addReg(Base)
+        .cloneMemRefs(MI);
   } else {
     BuildMI(MBB, MI, DL, C.TII.get(Plain))
         .addReg(MI.getOperand(1).getReg(),
                 getKillRegState(MI.getOperand(1).isKill()))
-        .addImm(Disp)
-        .addReg(Base);
+        .add(DispOp)
+        .addReg(Base)
+        .cloneMemRefs(MI);
   }
   BuildMI(MBB, MI, DL, C.TII.get(PPC::E_ADD16I), Updated)
       .addReg(Base)
-      .addImm(Disp);
+      .add(DispOp);
   MI.eraseFromParent();
   return true;
 }
@@ -348,7 +352,7 @@ bool convertOri(const Conv &C, MachineInstr &MI, bool High) {
  * Purpose: Replace cmpwi or cmplwi with a VLE compare.
  * Rationale: Book E cmpwi is not a VLE encoding. SCI8 reaches CR0 through CR3, and the 16-bit form reaches CR0.
  * Assumptions: The immediate fits in 16 bits. The first operand is the CR field the compare defines.
- * Constraints: CR4 through CR7 are rejected. A non-SCI8 immediate on CR1 through CR3 is rejected.
+ * Constraints: CR4 through CR7 are rejected. A non-SCI8 immediate on CR1 through CR3 is loaded into a dead scratch and compared with cmpw or cmplw.
  * Reference: Req: SRS061, SRS073, plans/20261216_224711_vle-r1-store-update.md
  * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.3.1.1
  */
@@ -383,7 +387,15 @@ bool convertCompare(const Conv &C, MachineInstr &MI, bool Signed) {
         .addImm(FieldImm)
         .addReg(CR, DefFlags);
   } else {
-    return false;
+    Register Tmp = findScratch(C, MI);
+    if (!Tmp)
+      return false;
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_LI), Tmp)
+        .addImm(Signed ? SignExtend64<16>(Imm)
+                       : static_cast<int64_t>(Imm & 0xFFFF));
+    BuildMI(MBB, MI, DL, C.TII.get(Signed ? PPC::CMPW : PPC::CMPLW), CR)
+        .addReg(Src, getKillRegState(MI.getOperand(1).isKill()))
+        .addReg(Tmp, RegState::Kill);
   }
   MI.eraseFromParent();
   return true;
@@ -542,10 +554,21 @@ bool convertLogicalImm(const Conv &C, MachineInstr &MI, unsigned SCI8Opc,
  * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.4, Table 2-1
  */
 bool convertAddis(const Conv &C, MachineInstr &MI) {
-  if (!MI.getOperand(2).isImm())
-    return false;
   Register Dst = MI.getOperand(0).getReg();
   Register Src = MI.getOperand(1).getReg();
+  if (!MI.getOperand(2).isImm()) {
+    // A symbolic high half keeps its relocation through the split16 field.
+    if (Src == PPC::ZERO || Src == PPC::R0)
+      return false;
+    if (Dst != Src)
+      copyReg(C, MI, Dst, Src, MI.getOperand(1).isKill());
+    BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), C.TII.get(PPC::E_ADD2IS),
+            Dst)
+        .add(MI.getOperand(2))
+        .addReg(Dst, RegState::Implicit);
+    MI.eraseFromParent();
+    return true;
+  }
   int64_t Half = SignExtend64<16>(MI.getOperand(2).getImm());
   uint32_t Shifted = static_cast<uint32_t>(Half) << 16;
   MachineBasicBlock &MBB = *MI.getParent();
@@ -597,6 +620,238 @@ bool convertMulli(const Conv &C, MachineInstr &MI) {
   }
   MI.eraseFromParent();
   return true;
+}
+
+/*
+ * Purpose: Replace addic with e_addic, or with e_li and addc.
+ * Rationale: addic is not a VLE encoding. SCI8 covers one byte, and addc is an X-form shared with Book E.
+ * Assumptions: The immediate fits in signed 16 bits. Both forms write CA.
+ * Constraints: A non-SCI8 immediate goes into the destination when it differs from the source, otherwise into a dead scratch. No scratch fails the conversion.
+ * Reference: Req: SRS057, SRS073
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.4
+ */
+bool convertAddic(const Conv &C, MachineInstr &MI) {
+  if (!MI.getOperand(2).isImm())
+    return false;
+  Register Dst = MI.getOperand(0).getReg();
+  Register Src = MI.getOperand(1).getReg();
+  bool SrcKill = MI.getOperand(1).isKill();
+  int64_t Imm = SignExtend64<16>(MI.getOperand(2).getImm());
+  MachineBasicBlock &MBB = *MI.getParent();
+  DebugLoc DL = MI.getDebugLoc();
+  if (isSCI8(static_cast<uint32_t>(Imm))) {
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_ADDIC), Dst)
+        .addReg(Src, getKillRegState(SrcKill))
+        .addImm(Imm)
+        .addReg(PPC::CARRY, RegState::ImplicitDefine);
+  } else {
+    Register Tmp = Dst != Src ? Dst : findScratch(C, MI);
+    if (!Tmp)
+      return false;
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_LI), Tmp).addImm(Imm);
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::ADDC), Dst)
+        .addReg(Src, getKillRegState(SrcKill))
+        .addReg(Tmp, RegState::Kill);
+  }
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace subfic with e_subfic, or with e_li and subfc.
+ * Rationale: subfic is not a VLE encoding. SCI8 covers one byte, and subfc is an X-form shared with Book E.
+ * Assumptions: The immediate fits in signed 16 bits. Both forms write CA.
+ * Constraints: A non-SCI8 immediate goes into the destination when it differs from the source, otherwise into a dead scratch. No scratch fails the conversion.
+ * Reference: Req: SRS057, SRS073
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.4
+ */
+bool convertSubfic(const Conv &C, MachineInstr &MI) {
+  if (!MI.getOperand(2).isImm())
+    return false;
+  Register Dst = MI.getOperand(0).getReg();
+  Register Src = MI.getOperand(1).getReg();
+  bool SrcKill = MI.getOperand(1).isKill();
+  int64_t Imm = SignExtend64<16>(MI.getOperand(2).getImm());
+  MachineBasicBlock &MBB = *MI.getParent();
+  DebugLoc DL = MI.getDebugLoc();
+  if (isSCI8(static_cast<uint32_t>(Imm))) {
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_SUBFIC), Dst)
+        .addReg(Src, getKillRegState(SrcKill))
+        .addImm(Imm)
+        .addReg(PPC::CARRY, RegState::ImplicitDefine);
+  } else {
+    Register Tmp = Dst != Src ? Dst : findScratch(C, MI);
+    if (!Tmp)
+      return false;
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_LI), Tmp).addImm(Imm);
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::SUBFC), Dst)
+        .addReg(Src, getKillRegState(SrcKill))
+        .addReg(Tmp, RegState::Kill);
+  }
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace rlwnm with e_rlw, followed by e_rlwinm when the mask is not the full word.
+ * Rationale: rlwnm is not a VLE encoding. e_rlw rotates by a register amount without a mask.
+ * Assumptions: The mask bounds are immediates.
+ * Constraints: A full mask, 0 through 31, needs only e_rlw.
+ * Reference: Req: SRS057, SRS073
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.9
+ */
+bool convertRlwnm(const Conv &C, MachineInstr &MI) {
+  if (!MI.getOperand(3).isImm() || !MI.getOperand(4).isImm())
+    return false;
+  Register Dst = MI.getOperand(0).getReg();
+  int64_t MB = MI.getOperand(3).getImm(), ME = MI.getOperand(4).getImm();
+  MachineBasicBlock &MBB = *MI.getParent();
+  DebugLoc DL = MI.getDebugLoc();
+  BuildMI(MBB, MI, DL, C.TII.get(PPC::E_RLW), Dst)
+      .add(MI.getOperand(1))
+      .add(MI.getOperand(2));
+  if (MB != 0 || ME != 31)
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_RLWINM), Dst)
+        .addReg(Dst, RegState::Kill)
+        .addImm(0)
+        .addImm(MB)
+        .addImm(ME);
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace the SysV varargs flag set or clear with e_creqv or e_crxor on CR bit 6.
+ * Rationale: creqv 6,6,6 and crxor 6,6,6 are Book E words. CR bit 6 is CR1[EQ], which VLE reaches.
+ * Assumptions: The caller sets the bit before a variadic call to say whether floating-point arguments are in registers.
+ * Constraints: The bit is only written, so its reads are undef. The original implicit operands are kept.
+ * Reference: Req: SRS057, SRS073
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.8
+ */
+bool convertCR6(const Conv &C, MachineInstr &MI, unsigned NewOpc) {
+  MachineInstrBuilder B = BuildMI(*MI.getParent(), MI, MI.getDebugLoc(),
+                                  C.TII.get(NewOpc), PPC::CR1EQ)
+                              .addReg(PPC::CR1EQ, RegState::Undef)
+                              .addReg(PPC::CR1EQ, RegState::Undef);
+  for (const MachineOperand &MO : MI.implicit_operands())
+    if (!(MO.isReg() && MO.isDef() && MO.getReg() == PPC::CR1EQ))
+      B.add(MO);
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace crset, crunset, or crnot with e_creqv, e_crxor, or e_crnor.
+ * Rationale: The Book E CR logical encodings are not VLE. The VLE forms compute the same bit.
+ * Assumptions: crset is creqv of the bit with itself, crunset is crxor, and crnot is crnor of the source with itself.
+ * Constraints: The destination bit is read as well as written by crset and crunset, so it is marked undef.
+ * Reference: Req: SRS057, SRS073
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.8
+ */
+bool convertCRLogical(const Conv &C, MachineInstr &MI, unsigned NewOpc) {
+  Register Dst = MI.getOperand(0).getReg();
+  MachineInstrBuilder B =
+      BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), C.TII.get(NewOpc), Dst);
+  if (MI.getNumExplicitOperands() == 1) {
+    B.addReg(Dst, RegState::Undef).addReg(Dst, RegState::Undef);
+  } else {
+    Register Src = MI.getOperand(1).getReg();
+    B.addReg(Src).addReg(Src, getKillRegState(MI.getOperand(1).isKill()));
+  }
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace la or li with a symbolic low half by e_add16i.
+ * Rationale: la and li are D-form Book E words. e_add16i keeps the 16-bit field at the same halfword, so the low-half relocation applies unchanged.
+ * Assumptions: li adds to zero. VLE reads r0 as a register, so the destination is cleared with e_li first.
+ * Constraints: A numeric li outside 20 bits is rejected.
+ * Reference: Req: SRS057, SRS073
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.4
+ */
+bool convertAddLow(const Conv &C, MachineInstr &MI, bool FromZero) {
+  Register Dst = MI.getOperand(0).getReg();
+  MachineBasicBlock &MBB = *MI.getParent();
+  DebugLoc DL = MI.getDebugLoc();
+  if (FromZero) {
+    const MachineOperand &Imm = MI.getOperand(1);
+    if (Imm.isImm()) {
+      if (!isInt<20>(Imm.getImm()))
+        return false;
+      return adoptOpcode(MI, C.TII, PPC::E_LI);
+    }
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_LI), Dst).addImm(0);
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_ADD16I), Dst)
+        .addReg(Dst, RegState::Kill)
+        .add(Imm);
+  } else {
+    BuildMI(MBB, MI, DL, C.TII.get(PPC::E_ADD16I), Dst)
+        .add(MI.getOperand(1))
+        .add(MI.getOperand(2));
+  }
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace bdnz or bdz with e_bc on the CTR condition.
+ * Rationale: Book E bdnz is not a VLE encoding. BO32 of 2 decrements CTR and branches when it is nonzero, and 3 branches when it is zero.
+ * Assumptions: The BI field is ignored by the CTR forms and is written as zero.
+ * Constraints: A word displacement is doubled. The CTR operands are kept.
+ * Reference: Req: SRS063, SRS073
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.3.2, Table 2-5
+ */
+bool convertCtrBranch(const Conv &C, MachineInstr &MI, unsigned BO32) {
+  MachineOperand Target = MI.getOperand(0);
+  if (Target.isImm())
+    Target.setImm(Target.getImm() * 2);
+  BuildMI(*MI.getParent(), MI, MI.getDebugLoc(), C.TII.get(PPC::E_BC))
+      .addImm(BO32)
+      .addImm(0)
+      .add(Target)
+      .addReg(PPC::CTR, RegState::ImplicitDefine)
+      .addReg(PPC::CTR, RegState::Implicit);
+  MI.eraseFromParent();
+  return true;
+}
+
+/*
+ * Purpose: Replace a conditional return with e_bc to a block that holds se_blr.
+ * Rationale: VLE has no conditional branch to LR. The new block at the end of the function keeps the fall-through layout.
+ * Assumptions: The return's implicit uses are the values live out of the function, and LR is among them.
+ * Constraints: The branch becomes BC, BCn, BCC, BDZ, or BDNZ and is then converted as a branch. CR4 through CR7 are rejected there.
+ * Reference: Req: SRS063, SRS073
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.3.2
+ */
+bool convertCondReturn(const Conv &C, MachineInstr &MI, unsigned BranchOpc) {
+  MachineBasicBlock &MBB = *MI.getParent();
+  MachineFunction &MF = *MBB.getParent();
+  MachineBasicBlock *Ret = MF.CreateMachineBasicBlock(MBB.getBasicBlock());
+  MF.push_back(Ret);
+  MachineInstrBuilder BLR =
+      BuildMI(Ret, MI.getDebugLoc(), C.TII.get(PPC::SE_BLR));
+  for (const MachineOperand &MO : MI.implicit_operands()) {
+    // CTR is the branch condition of bdzlr, not a value the return passes out.
+    if (!MO.isReg() || MO.isDef() || MO.getReg() == PPC::CTR)
+      continue;
+    BLR.addReg(MO.getReg(), RegState::Implicit);
+    if (!Ret->isLiveIn(MO.getReg()))
+      Ret->addLiveIn(MO.getReg());
+  }
+  MBB.addSuccessor(Ret);
+  MachineInstrBuilder B =
+      BuildMI(MBB, MI, MI.getDebugLoc(), C.TII.get(BranchOpc));
+  for (unsigned I = 0; I < MI.getNumExplicitOperands(); ++I)
+    B.add(MI.getOperand(I));
+  B.addMBB(Ret);
+  MachineInstr &Br = *B;
+  MI.eraseFromParent();
+  if (BranchOpc == PPC::BCC)
+    return convertCondBranch(C, Br, PPC::E_BC);
+  if (BranchOpc == PPC::BDZ || BranchOpc == PPC::BDNZ)
+    return convertCtrBranch(C, Br, BranchOpc == PPC::BDZ ? 3 : 2);
+  return convertBitBranch(C, Br, BranchOpc == PPC::BC ? 1 : 0);
 }
 
 /*
@@ -688,7 +943,12 @@ bool convert(const Conv &C, MachineInstr &MI) {
                        MI.getOpcode() == PPC::LMW ? PPC::E_LMW : PPC::E_STMW);
   }
   case PPC::ADDI:
-    if (!MI.getOperand(2).isImm() || !isInt<16>(MI.getOperand(2).getImm()))
+    if (!MI.getOperand(2).isImm())
+      return false;
+    // The 16-bit field may arrive as its unsigned bit pattern, 65528 for -8.
+    if (isUInt<16>(MI.getOperand(2).getImm()))
+      MI.getOperand(2).setImm(SignExtend64<16>(MI.getOperand(2).getImm()));
+    if (!isInt<16>(MI.getOperand(2).getImm()))
       return false;
     if (MI.getOperand(1).getReg() == PPC::ZERO ||
         MI.getOperand(1).getReg() == PPC::R0) {
@@ -703,10 +963,12 @@ bool convert(const Conv &C, MachineInstr &MI) {
     return convertAddis(C, MI);
   case PPC::MULLI:
     return convertMulli(C, MI);
+  case PPC::ADDIC:
+    return convertAddic(C, MI);
+  case PPC::SUBFIC:
+    return convertSubfic(C, MI);
   case PPC::LI:
-    if (!MI.getOperand(1).isImm() || !isInt<20>(MI.getOperand(1).getImm()))
-      return false;
-    return adoptOpcode(MI, C.TII, PPC::E_LI);
+    return convertAddLow(C, MI, true);
   case PPC::LIS:
     if (MI.getOperand(1).isImm())
       MI.getOperand(1).setImm(
@@ -726,6 +988,8 @@ bool convert(const Conv &C, MachineInstr &MI) {
   case PPC::ANDIS_rec:
     return convertLogicalImm(C, MI, PPC::E_ANDI_rec, PPC::E_AND2IS_rec, 16,
                              false, true);
+  case PPC::RLWNM:
+    return convertRlwnm(C, MI);
   case PPC::RLWINM:
     return adoptOpcode(MI, C.TII, PPC::E_RLWINM);
   case PPC::RLWINM_rec:
@@ -776,6 +1040,32 @@ bool convert(const Conv &C, MachineInstr &MI) {
     return convertBitBranch(C, MI, 0);
   case PPC::BCC:
     return convertCondBranch(C, MI, PPC::E_BC);
+  case PPC::BCCLR:
+    return convertCondReturn(C, MI, PPC::BCC);
+  case PPC::BCLR:
+    return convertCondReturn(C, MI, PPC::BC);
+  case PPC::BCLRn:
+    return convertCondReturn(C, MI, PPC::BCn);
+  case PPC::BDNZ:
+    return convertCtrBranch(C, MI, 2);
+  case PPC::BDZLR:
+    return convertCondReturn(C, MI, PPC::BDZ);
+  case PPC::BDNZLR:
+    return convertCondReturn(C, MI, PPC::BDNZ);
+  case PPC::BDZ:
+    return convertCtrBranch(C, MI, 3);
+  case PPC::CRSET:
+    return convertCRLogical(C, MI, PPC::E_CREQV);
+  case PPC::CRUNSET:
+    return convertCRLogical(C, MI, PPC::E_CRXOR);
+  case PPC::CR6SET:
+    return convertCR6(C, MI, PPC::E_CREQV);
+  case PPC::CR6UNSET:
+    return convertCR6(C, MI, PPC::E_CRXOR);
+  case PPC::CRNOT:
+    return convertCRLogical(C, MI, PPC::E_CRNOR);
+  case PPC::LA:
+    return convertAddLow(C, MI, false);
   case PPC::CTRL_DEP:
     return convertCondBranch(C, MI, PPC::E_CTRL_DEP);
   case PPC::ISYNC:
