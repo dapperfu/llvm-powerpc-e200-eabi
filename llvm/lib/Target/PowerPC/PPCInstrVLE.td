@@ -263,6 +263,29 @@ def E_STH : DForm_1<23, (outs), (ins gprc:$RST, (memri $D, $RA):$dst),
 } // VLE = 1
 include "PPCInstrVLEGen.td"
 
+/*
+ * Purpose: Encode the control dependency that a compare-and-isync fence uses.
+ * Rationale: e_bc is a terminator. The fence branches to the next instruction and then executes se_isync, so the branch cannot end the block.
+ * Assumptions: The bit layout matches e_bc. The displacement counts halfwords.
+ * Constraints: Code generation only. The disassembler keeps the single e_bc entry.
+ * Reference: Req: SRS063, SRS073, plans/20261216_224711_vle-r1-store-update.md
+ * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.3.2, Table 2-5
+ */
+def E_CTRL_DEP : VLE32<30, (outs), (ins u2imm:$BO, u4imm:$BI, vlebr15:$BD),
+                       "e_bc $BO, $BI, $BD", IIC_BrB> {
+  bits<2> BO;
+  bits<4> BI;
+  bits<15> BD;
+  bits<4> Fixed0 = 8;
+  let Inst{6...9} = Fixed0;
+  let Inst{31} = 0;
+  let Inst{10...11} = BO;
+  let Inst{12...15} = BI;
+  let Inst{16...30} = BD;
+  let isCodeGenOnly = 1;
+  let hasSideEffects = 1;
+}
+
 // Purpose: Encode the EB696 volatile-register load and store instructions.
 // Rationale: Those ten mnemonics are not in the VLEPEM opcode table. Table 2 prints the primary opcode, the register-set field, the base, the extended opcode, and D8.
 // Assumptions: Assembly syntax is D8(RA), as section 5 prints it. rA of 0 means the displacement alone, which the processor does and this description does not model beyond the encoding.
