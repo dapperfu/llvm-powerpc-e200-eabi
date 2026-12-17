@@ -1250,11 +1250,19 @@ bool PPCVLEConversion::convert(MachineInstr &MI) {
 // True when the instruction's encoding is one VLE keeps: a VLE opcode, a
 // pseudo, or a Book E opcode 31 form in VLEPEM Table B-3. Anything else that
 // convert() did not rewrite must not be emitted.
+//
+// A size other than one instruction word never reaches the object as that
+// opcode. Size 0 prints as a comment (TCRETURNdi). PseudoEIEIO is 12 bytes
+// and the asm printer lowers it to two e_ori and eieio, checking each one.
+// Those descriptions are not MCID::Pseudo, and their operands are not all
+// registers or immediates, so they cannot be re-encoded here.
 bool PPCVLEConversion::encodingKeptByVLE(const MachineInstr &MI,
                                          const MCInstrInfo &MCII,
                                          MCCodeEmitter &Emitter,
                                          const MCSubtargetInfo &STI) const {
   const MCInstrDesc &Desc = MCII.get(MI.getOpcode());
+  if (Desc.isPseudo() || (Desc.getSize() != 2 && Desc.getSize() != 4))
+    return true;
   MCInst Inst;
   Inst.setOpcode(MI.getOpcode());
   for (const MachineOperand &MO : MI.explicit_operands()) {
