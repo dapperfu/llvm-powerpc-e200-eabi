@@ -1050,12 +1050,33 @@ void PPCAsmPrinter::emitInstruction(const MachineInstr *MI) {
     // This will return the pointer to _GLOBAL_OFFSET_TABLE_@local
     MCSymbol *GOTSymbol =
       OutContext.getOrCreateSymbol(StringRef("_GLOBAL_OFFSET_TABLE_"));
+    // Book E bl encodes @local as R_PPC_LOCAL24PC, a 4-byte displacement.
+    // VLE e_bl has no @local form (VLEPEM, e_bl). Its relocation is
+    // R_PPC_VLE_REL24, which is S + A - P and accepts a halfword target.
+    // e_bl is 4 bytes, so the -4 addend still names the instruction before
+    // the GOT.
+    const MCExpr *GOTRef =
+        Subtarget->hasVLE()
+            ? MCSymbolRefExpr::create(GOTSymbol, OutContext)
+            : MCSymbolRefExpr::create(GOTSymbol, PPC::S_LOCAL, OutContext);
     const MCExpr *OffsExpr = MCBinaryExpr::createSub(
-        MCSymbolRefExpr::create(GOTSymbol, PPC::S_LOCAL, OutContext),
-        MCConstantExpr::create(4, OutContext), OutContext);
+        GOTRef, MCConstantExpr::create(4, OutContext), OutContext);
 
-    // Emit the 'bl'.
-    EmitToStreamer(*OutStreamer, MCInstBuilder(PPC::BL).addExpr(OffsExpr));
+    /*
+     * Purpose: Emit e_bl for the VLE copy of the GOT address into LR.
+     * Rationale: Book E bl is R_PPC_REL24. That field cannot encode bit 1 of
+     *   the displacement, so a halfword target fails the link. e_bl is the
+     *   VLE branch and link.
+     * Assumptions: e_bl is four bytes, matching the -4 addend of this
+     *   sequence. The instruction before the GOT is still the one that
+     *   returns into the GOT.
+     * Constraints: A VLE branch relocation rejects the @local modifier, so
+     *   the VLE reference is a plain symbol.
+     * Reference: vle_rel24_alignment plan, emit E_BL from MoveGOTtoLR
+     */
+    EmitToStreamer(*OutStreamer,
+                   MCInstBuilder(Subtarget->hasVLE() ? PPC::E_BL : PPC::BL)
+                       .addExpr(OffsExpr));
     return;
   }
   case PPC::MovePCtoLR:
@@ -1473,10 +1494,22 @@ void PPCAsmPrinter::emitInstruction(const MachineInstr *MI) {
     MCSymbol *GOTRef = OutContext.createTempSymbol();
     MCSymbol *NextInstr = OutContext.createTempSymbol();
 
-    EmitToStreamer(*OutStreamer, MCInstBuilder(PPC::BL)
-      // FIXME: We would like an efficient form for this, so we don't have to do
-      // a lot of extra uniquing.
-      .addExpr(MCSymbolRefExpr::create(NextInstr, OutContext)));
+    /*
+     * Purpose: Emit e_bl for the VLE medium-PIC address of the next
+     *   instruction.
+     * Rationale: Book E bl is R_PPC_REL24 and is not a VLE instruction. e_bl
+     *   is R_PPC_VLE_REL24. The following label is a local symbol, so the
+     *   relocation has no modifier.
+     * Assumptions: e_bl is four bytes, so the word stored between this branch
+     *   and its label stays where the Book E sequence put it.
+     * Reference: vle_rel24_alignment plan, emit E_BL from PPC32PICGOT
+     */
+    EmitToStreamer(
+        *OutStreamer,
+        MCInstBuilder(Subtarget->hasVLE() ? PPC::E_BL : PPC::BL)
+            // FIXME: We would like an efficient form for this, so we don't have to do
+            // a lot of extra uniquing.
+            .addExpr(MCSymbolRefExpr::create(NextInstr, OutContext)));
     const MCExpr *OffsExpr =
       MCBinaryExpr::createSub(MCSymbolRefExpr::create(GOTSymbol, OutContext),
                                 MCSymbolRefExpr::create(GOTRef, OutContext),
