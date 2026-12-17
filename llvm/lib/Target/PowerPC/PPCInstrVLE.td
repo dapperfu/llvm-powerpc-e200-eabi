@@ -22,6 +22,13 @@
 class VLE32<bits<6> opcode, dag OOL, dag IOL, string asmstr, InstrItinClass itin>
   : I<opcode, OOL, IOL, asmstr, itin> {
   let Pattern = [];
+  // Purpose: Mark every generated 32-bit VLE encoding.
+  // Rationale: The conversion pass skips an instruction whose VLE bit is set.
+  // Assumptions: Class I defines the VLE field as TSFlags bit 11.
+  // Constraints: This class does not cover the seven hand-written D-form loads and stores.
+  // Reference: plans/20261216_224711_vle-r1-store-update.md
+  // Reference: Req: SRS061, SRS073
+  let VLE = 1;
 }
 
 class VLE16<dag OOL, dag IOL, string asmstr, InstrItinClass itin>
@@ -53,6 +60,14 @@ class VLE16<dag OOL, dag IOL, string asmstr, InstrItinClass itin>
   let TSFlags{9} = ZExt32To64;
   bits<1> MemriOp = 0;
   let TSFlags{10} = MemriOp;
+  // Purpose: Mark every 16-bit se_ encoding.
+  // Rationale: VLE16 does not inherit class I, so it has to write TSFlags bit 11 itself.
+  // Assumptions: PPCII::VLE is that bit. A shared Book E instruction does not use this class.
+  // Constraints: The rest of the flag layout matches class I through bit 10.
+  // Reference: plans/20261216_224711_vle-r1-store-update.md
+  // Reference: Req: SRS073
+  bits<1> VLE = 1;
+  let TSFlags{11} = VLE;
 }
 
 def S8Imm : ImmediateAsmOperand<"isSImm<8>">;
@@ -217,6 +232,13 @@ def memsd4w : Operand<iPTR> {
 }
 
 let DecoderNamespace = "VLE", Predicates = [HasVLE], AddedComplexity = 20 in {
+// Purpose: Mark the hand-written D-form VLE loads and stores.
+// Rationale: These seven inherit DForm_1, not VLE32, so the VLE32 class bit does not cover them.
+// Assumptions: The surrounding let already limits them to a VLE subtarget.
+// Constraints: The include of PPCInstrVLEGen.td stays outside this let, because VLE16 has its own flag field.
+// Reference: plans/20261216_224711_vle-r1-store-update.md
+// Reference: Req: SRS061, SRS073
+let VLE = 1 in {
 def E_LBZ : DForm_1<12, (outs gprc:$RST), (ins (memri $D, $RA):$addr),
                     "e_lbz $RST, $addr", IIC_LdStLoad,
                     [(set i32:$RST, (zextloadi8 DForm:$addr))]>;
@@ -238,6 +260,7 @@ def E_STW : DForm_1<21, (outs), (ins gprc:$RST, (memri $D, $RA):$dst),
 def E_STH : DForm_1<23, (outs), (ins gprc:$RST, (memri $D, $RA):$dst),
                     "e_sth $RST, $dst", IIC_LdStStore,
                     [(truncstorei16 i32:$RST, DForm:$dst)]>;
+} // VLE = 1
 include "PPCInstrVLEGen.td"
 
 // Purpose: Encode the EB696 volatile-register load and store instructions.
