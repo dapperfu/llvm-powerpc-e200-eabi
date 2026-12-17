@@ -20,6 +20,15 @@ EXISTING = {
     "e_sth",
     "e_stw",
 }
+# Purpose: Give a D8 update form the tied base result Book E uses.
+# Rationale: setDesc from stwu onto e_stwu drops the r1 definition unless e_stwu defines that base.
+# Assumptions: Only these seven write rA. e_lmw and e_stmw do not.
+# Constraints: A load's first result stays the data register. The tie is the address sub-operand.
+# Reference: plans/20261216_224711_vle-r1-store-update.md
+# Reference: Req: SRS061, SRS073
+# Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 2.4.1
+D8_UPDATE_LOAD = {"e_lbzu", "e_lhzu", "e_lhau", "e_lwzu"}
+D8_UPDATE_STORE = {"e_stbu", "e_sthu", "e_stwu"}
 WIDTH16 = {"C", "BD8", "SD4", "IM5", "OIM5", "IM7", "R", "RR"}
 RC_BIT = {"SCI8": 20, "RR": 7, "OIM5": 6, "X": 31}
 SCI8_LOGICAL = {"e_andi", "e_ori", "e_xori"}
@@ -125,6 +134,7 @@ def layout(asm, form):
     itin = "IIC_IntGeneral"
     asm_ops = ""
     mem = None
+    tied_base = None
 
     if form == "D":
         fields = [
@@ -145,6 +155,10 @@ def layout(asm, form):
         asm_ops = "$%s, $addr" % reg
         itin = "IIC_LdStStore" if store else "IIC_LdStLoad"
         flags.append("mayStore" if store else "mayLoad")
+        if name in D8_UPDATE_LOAD:
+            tied_base = "ea_result"
+        elif name in D8_UPDATE_STORE:
+            tied_base = "ea_res"
     elif form == "SCI8" and name in SCI8_COMPARE:
         fields = [
             contig("BF", "u2imm", 2, 9, 10, "in"),
@@ -369,6 +383,7 @@ def layout(asm, form):
         "itin": itin,
         "flags": flags,
         "mem": mem,
+        "tied_base": tied_base,
     }
 
 
@@ -477,15 +492,24 @@ def render(asm, form, word, width, spec):
             for field in spec["fields"]
             if field["role"] == "in"
         ]
+    tied = spec.get("tied_base")
+    if tied == "ea_result":
+        out_text.append("ptr_rc_nor0:$ea_result")
+    elif tied == "ea_res":
+        out_text.insert(0, "ptr_rc_nor0:$ea_res")
     text = '"%s%s"' % (asm, (" " + spec["asm"]) if spec["asm"] else "")
+    constraint = ""
+    if tied:
+        constraint = ', RegConstraint<"$addr.reg = $%s">' % tied
     if width == 32:
-        header = "def %s : VLE32<%d, (outs %s), (ins %s), %s, %s> {" % (
+        header = "def %s : VLE32<%d, (outs %s), (ins %s), %s, %s>%s {" % (
             def_name(asm),
             opcode,
             ", ".join(out_text),
             ", ".join(ins_text),
             text,
             spec["itin"],
+            constraint,
         )
         skip_through = 5
     else:

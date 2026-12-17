@@ -315,7 +315,7 @@ def E_CRXOR : VLE32<31, (outs crbitrc:$CRBD), (ins crbitrc:$CRBA, crbitrc:$CRBB)
   let Inst{11...15} = CRBA;
   let Inst{16...20} = CRBB;
 }
-def E_LBZU : VLE32<6, (outs gprc:$RD), (ins (memri8 $D, $RA):$addr), "e_lbzu $RD, $addr", IIC_LdStLoad> {
+def E_LBZU : VLE32<6, (outs gprc:$RD, ptr_rc_nor0:$ea_result), (ins (memri8 $D, $RA):$addr), "e_lbzu $RD, $addr", IIC_LdStLoad>, RegConstraint<"$addr.reg = $ea_result"> {
   bits<5> RD;
   bits<8> D;
   bits<5> RA;
@@ -327,7 +327,7 @@ def E_LBZU : VLE32<6, (outs gprc:$RD), (ins (memri8 $D, $RA):$addr), "e_lbzu $RD
   let MemriOp = 1;
   let mayLoad = 1;
 }
-def E_LHAU : VLE32<6, (outs gprc:$RD), (ins (memri8 $D, $RA):$addr), "e_lhau $RD, $addr", IIC_LdStLoad> {
+def E_LHAU : VLE32<6, (outs gprc:$RD, ptr_rc_nor0:$ea_result), (ins (memri8 $D, $RA):$addr), "e_lhau $RD, $addr", IIC_LdStLoad>, RegConstraint<"$addr.reg = $ea_result"> {
   bits<5> RD;
   bits<8> D;
   bits<5> RA;
@@ -339,7 +339,7 @@ def E_LHAU : VLE32<6, (outs gprc:$RD), (ins (memri8 $D, $RA):$addr), "e_lhau $RD
   let MemriOp = 1;
   let mayLoad = 1;
 }
-def E_LHZU : VLE32<6, (outs gprc:$RD), (ins (memri8 $D, $RA):$addr), "e_lhzu $RD, $addr", IIC_LdStLoad> {
+def E_LHZU : VLE32<6, (outs gprc:$RD, ptr_rc_nor0:$ea_result), (ins (memri8 $D, $RA):$addr), "e_lhzu $RD, $addr", IIC_LdStLoad>, RegConstraint<"$addr.reg = $ea_result"> {
   bits<5> RD;
   bits<8> D;
   bits<5> RA;
@@ -381,7 +381,7 @@ def E_LMW : VLE32<6, (outs gprc:$RD), (ins (memri8 $D, $RA):$addr), "e_lmw $RD, 
   let MemriOp = 1;
   let mayLoad = 1;
 }
-def E_LWZU : VLE32<6, (outs gprc:$RD), (ins (memri8 $D, $RA):$addr), "e_lwzu $RD, $addr", IIC_LdStLoad> {
+def E_LWZU : VLE32<6, (outs gprc:$RD, ptr_rc_nor0:$ea_result), (ins (memri8 $D, $RA):$addr), "e_lwzu $RD, $addr", IIC_LdStLoad>, RegConstraint<"$addr.reg = $ea_result"> {
   bits<5> RD;
   bits<8> D;
   bits<5> RA;
@@ -566,7 +566,7 @@ def E_SRWI_rec : VLE32<31, (outs gprc:$RA), (ins gprc:$RS, u5imm:$SH), "e_srwi. 
   let Inst{11...15} = RA;
   let Inst{16...20} = SH;
 }
-def E_STBU : VLE32<6, (outs ), (ins gprc:$RS, (memri8 $D, $RA):$addr), "e_stbu $RS, $addr", IIC_LdStStore> {
+def E_STBU : VLE32<6, (outs ptr_rc_nor0:$ea_res), (ins gprc:$RS, (memri8 $D, $RA):$addr), "e_stbu $RS, $addr", IIC_LdStStore>, RegConstraint<"$addr.reg = $ea_res"> {
   bits<5> RS;
   bits<8> D;
   bits<5> RA;
@@ -578,7 +578,7 @@ def E_STBU : VLE32<6, (outs ), (ins gprc:$RS, (memri8 $D, $RA):$addr), "e_stbu $
   let MemriOp = 1;
   let mayStore = 1;
 }
-def E_STHU : VLE32<6, (outs ), (ins gprc:$RS, (memri8 $D, $RA):$addr), "e_sthu $RS, $addr", IIC_LdStStore> {
+def E_STHU : VLE32<6, (outs ptr_rc_nor0:$ea_res), (ins gprc:$RS, (memri8 $D, $RA):$addr), "e_sthu $RS, $addr", IIC_LdStStore>, RegConstraint<"$addr.reg = $ea_res"> {
   bits<5> RS;
   bits<8> D;
   bits<5> RA;
@@ -602,7 +602,7 @@ def E_STMW : VLE32<6, (outs ), (ins gprc:$RS, (memri8 $D, $RA):$addr), "e_stmw $
   let MemriOp = 1;
   let mayStore = 1;
 }
-def E_STWU : VLE32<6, (outs ), (ins gprc:$RS, (memri8 $D, $RA):$addr), "e_stwu $RS, $addr", IIC_LdStStore> {
+def E_STWU : VLE32<6, (outs ptr_rc_nor0:$ea_res), (ins gprc:$RS, (memri8 $D, $RA):$addr), "e_stwu $RS, $addr", IIC_LdStStore>, RegConstraint<"$addr.reg = $ea_res"> {
   bits<5> RS;
   bits<8> D;
   bits<5> RA;
