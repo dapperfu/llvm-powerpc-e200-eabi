@@ -66,6 +66,11 @@ class LLVM_LIBRARY_VISIBILITY PPCTargetInfo : public TargetInfo {
   bool HasHTM = false;
   bool HasP9Vector = false;
   bool HasSPE = false;
+  // Purpose: Record scalar embedded floating point and VLE from the processor features.
+  // Rationale: Scalar embedded floating point has no FPRs and the SPE long double, and VLE sources test __VLE__.
+  // Reference: e200_references/instructions/AN4802.pdf, Table 3
+  bool HasScalarEFP = false;
+  bool HasVLE = false;
   bool HasFrsqrte = false;
   bool HasFrsqrtes = false;
   bool HasP10Vector = false;

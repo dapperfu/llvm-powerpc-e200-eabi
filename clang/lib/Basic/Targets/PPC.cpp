@@ -63,6 +63,13 @@ bool PPCTargetInfo::handleTargetFeatures(std::vector<std::string> &Features,
       HasFutureVector = true;
     } else if (Feature == "+pcrelative-memops") {
       HasPCRelativeMemops = true;
+    } else if (Feature == "+vle") {
+      HasVLE = true;
+    } else if (Feature == "+scalar-efp") {
+      HasStrictFP = false;
+      HasScalarEFP = true;
+      LongDoubleWidth = LongDoubleAlign = 64;
+      LongDoubleFormat = &llvm::APFloat::IEEEdouble();
     } else if (Feature == "+spe" || Feature == "+efpu2") {
       HasStrictFP = false;
       HasSPE = true;
@@ -405,8 +412,12 @@ void PPCTargetInfo::getTargetDefines(const LangOptions &Opts,
   }
   if (HasSPE)
     Builder.defineMacro("__SPE__");
-  if (HasSPE || FloatABI == SoftFloat)
+  if (HasSPE || HasScalarEFP || FloatABI == SoftFloat)
     Builder.defineMacro("__NO_FPRS__");
+  if (HasVLE) {
+    Builder.defineMacro("__VLE__", "1");
+    Builder.defineMacro("__PPC_VLE__", "1");
+  }
   if (FloatABI == SoftFloat) {
     Builder.defineMacro("_SOFT_FLOAT");
     Builder.defineMacro("_SOFT_DOUBLE");
@@ -618,6 +629,8 @@ bool PPCTargetInfo::hasFeature(StringRef Feature) const {
       .Case("power10-vector", HasP10Vector)
       .Case("pcrelative-memops", HasPCRelativeMemops)
       .Case("spe", HasSPE)
+      .Case("scalar-efp", HasScalarEFP)
+      .Case("vle", HasVLE)
       .Case("mma", HasMMA)
       .Case("rop-protect", HasROPProtect)
       .Case("quadword-atomics", HasQuadwordAtomics)
