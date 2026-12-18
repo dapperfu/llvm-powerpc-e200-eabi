@@ -76,7 +76,7 @@ void ppc::getPPCTargetFeatures(const Driver &D, const llvm::Triple &Triple,
     StringRef Why = llvm::PPC::e200RejectedCPU(Requested);
     if (!Why.empty()) {
       D.Diag(diag::err_drv_unsupported_opt_for_target)
-          << (CPUArg->getAsString(Args) + " (" + Why.str() + ")").c_str()
+          << (CPUArg->getAsString(Args) + " (" + Why.str() + ")")
           << Triple.str();
     }
     StringRef CPU = llvm::PPC::normalizeCPUName(Requested);

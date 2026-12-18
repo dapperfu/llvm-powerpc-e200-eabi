@@ -37,9 +37,9 @@
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5554 2>&1 | FileCheck --check-prefix=Z6 %s
 // Z6: "-target-cpu" "e200z6"
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5777c 2>&1 | FileCheck --check-prefix=Z759 %s
+// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5676r 2>&1 | FileCheck --check-prefix=Z759 %s
 // Z759: "-target-cpu" "e200z759n3"
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5674f 2>&1 | FileCheck --check-prefix=Z760 %s
-// RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5676r 2>&1 | FileCheck --check-prefix=Z760 %s
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z760n3 2>&1 | FileCheck --check-prefix=Z760 %s
 // Z760: "-target-cpu" "e200z760"
 // RUN: %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=spc56el60 2>&1 | FileCheck --check-prefix=Z4D %s
@@ -49,7 +49,7 @@
 // Z6VLE: "-target-cpu" "e200z6vle"
 
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4 2>&1 | FileCheck --check-prefix=FAM4 %s
-// FAM4: e200z4204n3
+// FAM4: error: unsupported option '-mcpu={{e200z4|e200z420}} (use the full core name, such as -mcpu=e200z4204n3)'
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z420 2>&1 | FileCheck --check-prefix=FAM4 %s
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z2 2>&1 | FileCheck --check-prefix=FAM2 %s
 // FAM2: e200z210n3
@@ -57,3 +57,12 @@
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=mpc5748g 2>&1 | FileCheck --check-prefix=AMBIG %s
 // RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z7 2>&1 | FileCheck --check-prefix=Z7 %s
 // Z7: e200z760
+
+// The name e200z4d covers the SPC56EL60 core, the MPC5744P e200z4251n3, and the SPC58 e200z420n3 and e200z425n3.
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z4d 2>&1 | FileCheck --check-prefix=Z4DNAME %s
+// Z4DNAME: error: unsupported option '-mcpu=e200z4d (e200z4d names different cores; use -mcpu=spc56el60, -mcpu=e200z4251n3, or -mcpu=e200z425n3)'
+
+// AN4802 Table 3 gives e200z710n3 and e200z425Bn3 no Book E.
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z710n3 -mno-vle 2>&1 | FileCheck --check-prefix=NOBOOKE %s
+// RUN: not %clang -### -c --target=powerpc-unknown-eabi %s -mcpu=e200z425Bn3 -mno-vle 2>&1 | FileCheck --check-prefix=NOBOOKE %s
+// NOBOOKE: error: unsupported option '-mno-vle'

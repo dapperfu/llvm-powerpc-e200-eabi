@@ -82,7 +82,8 @@ StringRef normalizeCPUName(StringRef CPUName) {
       .Case("spc58nh92", "e200z4256n3")
       .Cases({"mpc5553", "mpc5554"}, "e200z6")
       .Case("mpc5777c", "e200z759n3")
-      .Cases({"mpc5674f", "mpc5676r", "e200z760n3"}, "e200z760")
+      .Case("mpc5676r", "e200z759n3")
+      .Cases({"mpc5674f", "e200z760n3"}, "e200z760")
       .Case("spc56el60", "e200z4d")
       .Cases({"mpc5565", "mpc5566"}, "e200z6vle")
       .Default(CPUName);
@@ -197,7 +198,7 @@ bool e200VLEProhibited(StringRef CPU) { return CPU == "e200z6"; }
 bool e200ClassicProhibited(StringRef CPU) {
   return isNamed(CPU, {"e200z0",      "e200z0h",     "e200z4251n3", "e200z425n3",
                        "e200z4256n3", "e200z4204n3", "e200z4201n3", "e200z210n3",
-                       "e200z7260n3"});
+                       "e200z7260n3", "e200z710n3",  "e200z425Bn3"});
 }
 
 bool e200HardFloatProhibited(StringRef CPU) {
@@ -212,6 +213,9 @@ StringRef e200RejectedCPU(StringRef CPU) {
              "use the full core name, such as -mcpu=e200z4204n3")
       .Cases({"e200z2", "e200z210"}, "use -mcpu=e200z210n3")
       .Case("e200z7", "not an alias of e200z760 or e200z759n3")
+      .Case("e200z4d",
+            "e200z4d names different cores; use -mcpu=spc56el60, "
+            "-mcpu=e200z4251n3, or -mcpu=e200z425n3")
       .Cases({"e200z4246", "e200z758", "e200z424", "e200z709", "e200z719"},
              "a lockstep checker is not a selectable processor")
       .Case("s32r372", "s32r372 is not a confirmed alias")
