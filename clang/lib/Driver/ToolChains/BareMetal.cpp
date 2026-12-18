@@ -335,6 +335,21 @@ std::string BareMetal::getCompilerRTPath() const {
     llvm::sys::path::append(Path, "lib");
     return std::string(Path.str());
   }
+  /*
+   * Purpose: Name the e200 variant directory when its builtins archive is missing.
+   * Rationale: The fallback path is what -print-libgcc-file-name and the link line show, and the flat directory hides which variant was expected.
+   * Assumptions: findPPCMultilibs selected a non-default multilib only for an e200 CPU.
+   * Constraints: Other targets keep the upstream path.
+   * Reference: [Req: SRS108], plans/20261211_111737_working-target-runtimes.md
+   */
+  if (isPPCBareMetal(getTriple()) && !SelectedMultilibs.empty() &&
+      !SelectedMultilibs.back().isDefault()) {
+    if (std::optional<std::string> RuntimeDir = getRuntimePath()) {
+      SmallString<128> Path(*RuntimeDir);
+      llvm::sys::path::append(Path, SelectedMultilibs.back().gccSuffix());
+      return std::string(Path.str());
+    }
+  }
   return ToolChain::getCompilerRTPath();
 }
 
@@ -423,6 +438,12 @@ void BareMetal::findMultilibs(const Driver &D, const llvm::Triple &Triple,
                                    std::string(LibPath));
           ++Insert;
         }
+        // Purpose: Keep a flat archive out of an e200 link.
+        // Rationale: A builtins archive in the plain triple directory was built without the core's encoding and float ABI, and it was found ahead of a missing variant.
+        // Constraints: Only applies when a non-default e200 variant was selected.
+        // Reference: [Req: SRS108], plans/20261211_111737_working-target-runtimes.md
+        if (Insert)
+          llvm::erase(getLibraryPaths(), *RuntimeDir);
       }
     }
   } else if (isRISCVBareMetal(Triple) && !detectGCCToolchainAdjacent(D)) {

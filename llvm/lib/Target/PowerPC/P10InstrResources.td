@@ -872,10 +872,10 @@ def : InstRW<[P10W_FX_2C, P10W_DISP_ANY, P10FX_Read],
 def : InstRW<[P10W_FX_3C, P10W_DISP_ANY],
       (instrs
     DSS, DSSALL,
-    MCRXRX,
+    MCRXR, MCRXRX,
     MFCTR, MFCTR8,
     MFLR, MFLR8,
-    WAIT, WAITP10
+    WAIT, WAIT_E200, WAITP10
 )>;
 
 // 3 Cycles ALU operations, 1 input operands
@@ -1968,6 +1968,9 @@ def : InstRW<[P10W_SX, P10W_DISP_ANY],
     DCCCI,
     ICBLC,
     ICBLQ,
+    DCBLC,
+    DCBTLS,
+    DCBTSTLS,
     ICBTLS,
     ICCCI,
     LA, LA8,

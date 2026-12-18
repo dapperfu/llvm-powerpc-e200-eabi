@@ -1352,12 +1352,12 @@ void PPCAsmParser::processInstruction(MCInst &Inst,
     /*
      * Purpose: Reject a time-base read on a processor that does not implement it.
      * Rationale: VLEPEM leaves mftb to the EREF, and a core without that facility must not emit the instruction.
-     * Assumptions: FeatureMFTB is set only on processors whose manual defines the time base.
+     * Assumptions: FeatureNoTimeBase marks the cores without one. FeatureMFTB only selects the mfspr spelling, as upstream.
      * Constraints: The diagnostic replaces the instruction. It does not invent a runtime call.
      * Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, section 1.3
      * Reference: [Req: SRS074], plans/2026-12-10_open-code-requirements.md
      */
-    if (!getSTI().hasFeature(PPC::FeatureMFTB)) {
+    if (getSTI().hasFeature(PPC::FeatureNoTimeBase)) {
       Error(((PPCOperand &)*Operands[0]).getStartLoc(),
             "time base is not implemented on this processor");
       return;
@@ -1378,15 +1378,15 @@ static std::string PPCMnemonicSpellCheck(StringRef S, const FeatureBitset &FBS,
  * Purpose: Accept a VLE memory operand either as the whole instruction or after one register.
  * Rationale: EB696 load and store multiple mnemonics are written D8(RA), while a normal load is written RT, D(RA). The base register is the last operand in both forms.
  * Assumptions: A memory instruction has one base register and it is the last parsed operand. The mnemonic occupies index 0.
- * Constraints: The base is accepted at index 2 or index 3 only. An instruction that is not MemriOp still rejects a parenthesized base.
+ * Constraints: The base is accepted at index 3, as upstream, or at index 2 when it is the last operand. A prefixed load such as pld RT, D(RA), R keeps a trailing operand after the base. An instruction that is not MemriOp still rejects a parenthesized base.
  * Reference: e200_references/instructions/New VLE Instructions for Improving Interrupt Handler Efficiency [EB696].pdf, section 5
  * Reference: Req: SRS031, plans/20261210_213234_e200-all-llvm-tools.md
  */
 static bool validateMemOp(const OperandVector &Operands, bool isMemriOp) {
   for (size_t idx = 0; idx < Operands.size(); ++idx) {
     const PPCOperand &Op = static_cast<const PPCOperand &>(*Operands[idx]);
-    bool ExpectBase = isMemriOp && idx + 1 == Operands.size() &&
-                      (idx == 2 || idx == 3);
+    bool ExpectBase =
+        isMemriOp && (idx == 3 || (idx == 2 && idx + 1 == Operands.size()));
     if (Op.isMemOpBase() != ExpectBase)
       return false;
   }
@@ -1404,6 +1404,24 @@ bool PPCAsmParser::matchAndEmitInstruction(SMLoc IDLoc, unsigned &Opcode,
   case Match_Success:
     if (!validateMemOp(Operands, TII->isMemriOp(Inst.getOpcode())))
       return Error(IDLoc, "invalid operand for instruction");
+    {
+      /*
+       * Purpose: Reject SPE on an e200 core that has no SPE, and efs on one with no embedded floating point.
+       * Rationale: AN4802 Table 3 gives the LSP and scalar-only e200 cores no SPE, yet e200z4251n3 assembled efdadd and evfscfui. HasSPE has no assembler predicate, so processors that are not e200 keep assembling SPE without +spe.
+       * Assumptions: The SPE definitions are named BRINC, EV*, and EF*. The efs forms are named EFS*.
+       * Constraints: Only e200 is affected. The disassembler gates the same words by FeatureSPE and FeatureScalarEFP.
+       * Reference: e200_references/instructions/AN4802.pdf, Table 3
+       */
+      const MCSubtargetInfo &STI = getSTI();
+      if (STI.hasFeature(PPC::FeatureE200) && !STI.hasFeature(PPC::FeatureSPE)) {
+        StringRef Name = MII.getName(Inst.getOpcode());
+        bool IsEFS = Name.starts_with("EFS");
+        bool IsSPE = Name == "BRINC" || Name.starts_with("EV") ||
+                     Name.starts_with("EF");
+        if (IsSPE && !(IsEFS && STI.hasFeature(PPC::FeatureScalarEFP)))
+          return Error(IDLoc, "instruction use requires an option to be enabled");
+      }
+    }
     // Post-process instructions (typically extended mnemonics)
     processInstruction(Inst, Operands);
     Inst.setLoc(IDLoc);

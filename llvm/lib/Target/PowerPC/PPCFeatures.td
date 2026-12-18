@@ -129,6 +129,14 @@ def FeatureSPE2 : SubtargetFeature<"spe2", "HasSPE2", "true",
 // Constraints: The feature does not imply FeatureFPU or FeatureLSP.
 // Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
 // Reference: e200_references/cores/e200z760n3.pdf, Table 5-15
+// Purpose: Mark every e200 core so the assembler and disassembler reject what no e200 manual defines.
+// Rationale: The e200 manuals define no AltiVec, VSX, classic FPU, Power ISA 2.06 or later, or embedded double-precision instruction, and they trap these opcodes as illegal.
+// Assumptions: Every e200 ProcessorModel in PPCProcessors.td sets this feature, and no other processor does.
+// Constraints: The feature changes matching and decoding only. It implies no other feature.
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-15
+// Reference: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf, Table 5-15
+def FeatureE200 : SubtargetFeature<"e200", "IsE200", "true",
+                                   "Freescale/NXP e200 core">;
 def FeatureE200Z760 : SubtargetFeature<"e200z760", "IsE200Z760", "true",
                                        "e200z760n3 core from e200z760RM Rev. 2">;
 def FeatureMFOCRF    : SubtargetFeature<"mfocrf","HasMFOCRF", "true",
@@ -232,6 +240,13 @@ def FeatureHTM : SubtargetFeature<"htm", "HasHTM", "true",
                                   "Enable Hardware Transactional Memory instructions">;
 def FeatureMFTB   : SubtargetFeature<"", "IsFeatureMFTB", "true",
                                         "Implement mftb using the mfspr instruction">;
+// Purpose: Mark a core that has no time base.
+// Rationale: FeatureMFTB only chooses the mfspr spelling, so it cannot say whether TBL and TBU exist.
+// Assumptions: e200z0 and e200z0h are the cores whose manual lists TBU and TBL as not implemented.
+// Constraints: mftb and mfspr of the time base are rejected only when this feature is set.
+// Reference: e200_references/cores/E200Z0.pdf, Table 3-3
+def FeatureNoTimeBase : SubtargetFeature<"no-time-base", "HasNoTimeBase", "true",
+                                         "The core does not implement the time base">;
 def FeatureFusion : SubtargetFeature<"fusion", "HasFusion", "true",
                                      "Target supports instruction fusion">;
 def FeatureAddiLoadFusion : SubtargetFeature<"fuse-addi-load",
@@ -431,16 +446,42 @@ def IsBookE  : Predicate<"Subtarget->isBookE()">;
 def IsNotBookE  : Predicate<"!Subtarget->isBookE()">;
 def HasOnlyMSYNC : Predicate<"Subtarget->hasOnlyMSYNC()">;
 def HasSYNC   : Predicate<"!Subtarget->hasOnlyMSYNC()">;
+// Purpose: Apply the msync-only rule in the assembler for the mnemonics whose encoding differs from msync.
+// Rationale: A plain Predicate is not checked by the assembly matcher, so lwsync parsed on e200z0.
+// Assumptions: sync and msync are the same word, so sync stays accepted everywhere.
+// Constraints: Only the msync, lwsync, and ptesync aliases use these.
+// Reference: e200_references/cores/E200Z0.pdf, section 3.4
+def HasSYNCAsm : Predicate<"!Subtarget->hasOnlyMSYNC()">,
+                 AssemblerPredicate<(none_of FeatureMSYNC)>;
+def HasOnlyMSYNCAsm : Predicate<"Subtarget->hasOnlyMSYNC()">,
+                      AssemblerPredicate<(all_of FeatureMSYNC)>;
 def IsPPC4xx  : Predicate<"Subtarget->isPPC4xx()">;
 def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
 def HasSPE  : Predicate<"Subtarget->hasSPE()">;
+// Purpose: Match the embedded double-precision instructions and efscfd only off e200.
+// Rationale: The e200z4, e200z759n3, and e200z760n3 manuals reserve the efd opcodes as illegal and mark efscfd optional and not implemented. The e200z3 and e200z6 manuals define neither.
+// Constraints: e500 keeps efd and efscfd.
+// Reference: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf, Table 5-15 and the efscfd row of the EFPU opcode table
+def NotE200 : Predicate<"!Subtarget->isE200()">,
+              AssemblerPredicate<(none_of FeatureE200)>;
+def IsE200 : Predicate<"Subtarget->isE200()">,
+             AssemblerPredicate<(all_of FeatureE200)>;
+// Purpose: Match mcrxr on Book E and e200, where the manuals define it.
+// Rationale: Every e200 Book E table and VLEPEM Table B-2 list mcrxr as 31/512. Power ISA 2.0x server processors removed it.
+// Reference: e200_references/cores/e200z760n3.pdf, Table 3-2
+def HasMCRXR : Predicate<"Subtarget->isBookE() || Subtarget->isE200()">,
+               AssemblerPredicate<(any_of FeatureBookE, FeatureE200)>;
 // Purpose: Select efs and the f32 GPR forms on SPE and on scalar embedded floating point.
 // Rationale: The scalar cores of AN4802 Table 3 run the efs instructions without the 64-bit SPE registers.
 // Assumptions: The vector and double-precision forms keep HasSPE.
-// Constraints: This is a selection predicate only. It does not change the assembler.
+// Constraints: This is a selection predicate only. PPCAsmParser rejects efs on an e200 core with neither SPE nor scalar embedded floating point.
 def HasEFPScalar : Predicate<"Subtarget->hasEFPScalar()">;
-def HasLSP : Predicate<"Subtarget->hasLSP()">;
+// Purpose: Gate the LSP mnemonics in the assembler as well as in selection.
+// Rationale: Without an AssemblerPredicate, e200z710n3 assembled zvaddih although AN4802 Table 3 gives it no LSP.
+// Reference: e200_references/instructions/AN4802.pdf, Table 3
+def HasLSP : Predicate<"Subtarget->hasLSP()">,
+             AssemblerPredicate<(all_of FeatureLSP)>;
 def HasSPE2 : Predicate<"Subtarget->hasSPE2()">;
 // Purpose: Match or reject an encoding from the e200z760n3 manual only on that processor.
 // Rationale: A nested Predicates list replaces the surrounding list, so NotE200Z760 is paired with HasSPE on the double-precision definitions.
@@ -466,38 +507,67 @@ def NoVLE : Predicate<"!Subtarget->hasVLE()">;
 def HasICBT : Predicate<"Subtarget->hasICBT()">;
 def HasPartwordAtomics : Predicate<"Subtarget->hasPartwordAtomics()">;
 def HasQuadwordAtomics : Predicate<"Subtarget->hasQuadwordAtomics()">;
-def HasBPERMD : Predicate<"Subtarget->hasBPERMD()">;
-def HasExtDiv : Predicate<"Subtarget->hasExtDiv()">;
-def HasFPU : Predicate<"Subtarget->hasFPU()">;
-def HasHTM : Predicate<"Subtarget->hasHTM()">;
-def HasDirectMove : Predicate<"Subtarget->hasDirectMove()">;
-def HasP8Crypto : Predicate<"Subtarget->hasP8Crypto()">;
-def PCRelativeMemops : Predicate<"Subtarget->hasPCRelativeMemops()">;
-def PrefixInstrs : Predicate<"Subtarget->hasPrefixInstrs()">;
-def PairedVectorMemops : Predicate<"Subtarget->pairedVectorMemops()">;
-def MMA : Predicate<"Subtarget->hasMMA()">;
+def HasBPERMD : Predicate<"Subtarget->hasBPERMD()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def HasExtDiv : Predicate<"Subtarget->hasExtDiv()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+// Purpose: Reject the classic FPU, AltiVec, VSX, and Power ISA 2.06 and later instructions on e200.
+// Rationale: These share primary opcodes 4, 59, and 63 with SPE and LSP, and every e200 manual treats them as illegal. Without an assembler predicate they assembled, and the disassembler decoded SPE words as AltiVec names.
+// Constraints: A processor that is not e200 matches these as before.
+// Reference: e200_references/cores/e200z760n3.pdf, Table 5-15
+def HasFPU : Predicate<"Subtarget->hasFPU()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def HasHTM : Predicate<"Subtarget->hasHTM()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def HasDirectMove : Predicate<"Subtarget->hasDirectMove()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def HasP8Crypto : Predicate<"Subtarget->hasP8Crypto()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def PCRelativeMemops : Predicate<"Subtarget->hasPCRelativeMemops()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def PrefixInstrs : Predicate<"Subtarget->hasPrefixInstrs()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def PairedVectorMemops : Predicate<"Subtarget->pairedVectorMemops()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def MMA : Predicate<"Subtarget->hasMMA()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
 
 // Vector support predicates
-def HasVSX : Predicate<"Subtarget->hasVSX()">;
+def HasVSX : Predicate<"Subtarget->hasVSX()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
 def NoP8Vector : Predicate<"!Subtarget->hasP8Vector()">;
-def HasP8Vector : Predicate<"Subtarget->hasP8Vector()">;
-def HasAltivec : Predicate<"Subtarget->hasAltivec()">;
-def HasP8Altivec : Predicate<"Subtarget->hasP8Altivec()">;
+def HasP8Vector : Predicate<"Subtarget->hasP8Vector()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def HasAltivec : Predicate<"Subtarget->hasAltivec()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def HasP8Altivec : Predicate<"Subtarget->hasP8Altivec()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
 def NoP9Vector : Predicate<"!Subtarget->hasP9Vector()">;
-def HasP9Vector : Predicate<"Subtarget->hasP9Vector()">;
+def HasP9Vector : Predicate<"Subtarget->hasP9Vector()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
 def NoP9Altivec : Predicate<"!Subtarget->hasP9Altivec()">;
-def HasP9Altivec : Predicate<"Subtarget->hasP9Altivec()">;
+def HasP9Altivec : Predicate<"Subtarget->hasP9Altivec()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
 def HasOnlySwappingMemOps : Predicate<"!Subtarget->hasP9Vector()">;
 def NoP10Vector : Predicate<"!Subtarget->hasP10Vector()">;
-def HasP10Vector : Predicate<"Subtarget->hasP10Vector()">;
-def HasFutureVector : Predicate<"Subtarget->hasFutureVector()">;
+def HasP10Vector : Predicate<"Subtarget->hasP10Vector()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def HasFutureVector : Predicate<"Subtarget->hasFutureVector()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
 
 // Predicates used to differenciate between different ISAs.
-def IsISA2_06 : Predicate<"Subtarget->isISA2_06()">;
-def IsISA2_07 : Predicate<"Subtarget->isISA2_07()">;
-def IsISA3_0 : Predicate<"Subtarget->isISA3_0()">;
-def IsNotISA3_0 : Predicate<"!Subtarget->isISA3_0()">;
-def IsISA3_1 : Predicate<"Subtarget->isISA3_1()">;
+def IsISA2_06 : Predicate<"Subtarget->isISA2_06()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def IsISA2_07 : Predicate<"Subtarget->isISA2_07()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def IsISA3_0 : Predicate<"Subtarget->isISA3_0()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+// Purpose: Keep tlbie, the only user of this predicate, off e200 and keep its alias ranked with the ISA 3.0 form.
+// Rationale: No e200 manual defines tlbie; Book E uses tlbivax. With an assembler predicate on IsISA3_0 only, the ISA 3.0 alias outranked the one-operand form on ppc64.
+def IsNotISA3_0 : Predicate<"!Subtarget->isISA3_0()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
+def IsISA3_1 : Predicate<"Subtarget->isISA3_1()">,
+  AssemblerPredicate<(none_of FeatureE200)>;
 def IsNotISA3_1 : Predicate<"!Subtarget->isISA3_1()">;
 def IsISAFuture : Predicate<"Subtarget->isISAFuture()">;
 def IsNotISAFuture : Predicate<"!Subtarget->isISAFuture()">;

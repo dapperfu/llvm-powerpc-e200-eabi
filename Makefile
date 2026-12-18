@@ -27,6 +27,10 @@ DEB_DIR ?= $(ROOT)/build/deb
 LINK_JOBS ?= 1
 JOBS ?= $(shell nproc)
 CMAKE ?= cmake
+# Purpose: Give clang and llc a default target whose backend is built.
+# Rationale: LLVM sets the default triple only when the native target is built, so a PowerPC-only build defaulted to "unknown". The host triple has no backend here, so tests that generate code for the default target failed.
+# Constraints: The installed tools are prefixed powerpc-unknown-eabi-, so clang takes its target from the name. This default covers unprefixed use and the test suites. The triple is written in its four-field normalized form, because lit appends an environment field to a three-field triple.
+DEFAULT_TRIPLE ?= powerpc-unknown-unknown-eabi
 
 .DEFAULT_GOAL := deb
 
@@ -39,6 +43,7 @@ deb:
 		-DCMAKE_INSTALL_PREFIX='$(PREFIX)' \
 		-DLLVM_ENABLE_PROJECTS='clang;lld' \
 		-DLLVM_TARGETS_TO_BUILD=PowerPC \
+		-DLLVM_DEFAULT_TARGET_TRIPLE='$(DEFAULT_TRIPLE)' \
 		-DLLVM_BUILTIN_TARGETS='' \
 		-DLLVM_PARALLEL_LINK_JOBS='$(LINK_JOBS)'
 	'$(CMAKE)' --build '$(BUILD_DIR)' --parallel '$(JOBS)'

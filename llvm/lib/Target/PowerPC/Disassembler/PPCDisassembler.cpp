@@ -492,7 +492,7 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
 
   /*
    * Purpose: Decode the e200z760 chapter 5 encodings before the shared SPE table.
-   * Rationale: Extended opcode 650 is evfsnmadd on this core and evfscfui in the shared SPE table.
+   * Rationale: Extended opcode 650 is evfsnmadd on this core and is undefined in the shared SPE table.
    * Assumptions: DecoderTableE200Z76032 is generated from DecoderNamespace E200Z760.
    * Constraints: A miss falls through to the SPE table. Other processors do not consult this table.
    * Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
@@ -555,6 +555,16 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
     if (Opcode == 6 || Opcode == 7 || Opcode == 12 || Opcode == 13 ||
         Opcode == 14 || (Opcode >= 20 && Opcode <= 23) || Opcode == 28 ||
         Opcode == 29 || Opcode == 30 || Opcode >= 60)
+      return MCDisassembler::Fail;
+  }
+
+  // Purpose: Keep an e200 word with primary opcode 4, 59, or 63 from decoding as AltiVec, Power ISA, or classic FPU.
+  // Rationale: Every e200 manual treats those opcodes as illegal outside SPE, EFPU, LSP, and VLE, which were tried above.
+  // Constraints: Processors that are not e200 still use the classic table for these opcodes.
+  // Reference: e200_references/cores/e200z760n3.pdf, Table 5-15
+  if (STI.hasFeature(PPC::FeatureE200)) {
+    unsigned Primary = Inst >> 26;
+    if (Primary == 4 || Primary == 59 || Primary == 63)
       return MCDisassembler::Fail;
   }
 

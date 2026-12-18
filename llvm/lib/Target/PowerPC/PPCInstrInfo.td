@@ -2032,6 +2032,21 @@ def ICBT  : XForm_icbt<31, 22, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr),
 def ICBTLS : XForm_icbt<31, 486, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr),
                        "icbtls $CT, $addr", IIC_LdStLoad>, Requires<[HasICBT]>;
 
+// Purpose: Define the data cache locking instructions of the cache locking category.
+// Rationale: The e200z4, e200z6, e200z759n3, and e200z760n3 Book E tables list dcbtls 31/166, dcbtstls 31/134, and dcblc 31/390, and LLVM defined only the instruction cache forms.
+// Assumptions: The operands follow icbtls: CT, then rA and rB.
+// Constraints: The predicate matches icbtls, so every processor that accepts icbtls accepts these.
+// Reference: e200_references/cores/e200z760n3.pdf, Table 3-2
+// Reference: e200_references/instructions/EREF 2.0 Programmer's Reference Manual for Freescale Power Architecture Processors [EREFRM].pdf
+let hasSideEffects = 1 in {
+def DCBTLS : XForm_icbt<31, 166, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr),
+                       "dcbtls $CT, $addr", IIC_LdStLoad>, Requires<[HasICBT]>;
+def DCBTSTLS : XForm_icbt<31, 134, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr),
+                       "dcbtstls $CT, $addr", IIC_LdStLoad>, Requires<[HasICBT]>;
+def DCBLC  : XForm_icbt<31, 390, (outs), (ins u4imm:$CT, (memrr $RA, $RB):$addr),
+                       "dcblc $CT, $addr", IIC_LdStStore>, Requires<[HasICBT]>;
+}
+
 def : Pat<(int_ppc_dcbt xoaddr:$dst),
           (DCBT 0, xoaddr:$dst)>;
 def : Pat<(int_ppc_dcbtst xoaddr:$dst),
@@ -3056,6 +3071,13 @@ def MFCR : XFXForm_3<31, 19, (outs gprc:$RT), (ins),
 
 def MCRXRX : X_BF3<31, 576, (outs crrc:$BF), (ins),
                    "mcrxrx $BF", IIC_BrMCRX>, Requires<[IsISA3_0]>;
+// Purpose: Define mcrxr for Book E and e200.
+// Rationale: Every e200 Book E table and VLEPEM Table B-2 list mcrxr as 31/512, and LLVM did not define it.
+// Assumptions: mcrxr copies XER[32:35] to the CR field and clears them.
+// Reference: e200_references/cores/e200z760n3.pdf, Table 3-2
+let Defs = [XER], Uses = [XER] in
+def MCRXR : X_BF3<31, 512, (outs crrc:$BF), (ins),
+                  "mcrxr $BF", IIC_BrMCRX>, Requires<[HasMCRXR]>;
 } // hasSideEffects = 0
 
 def : InstAlias<"mtcr $rA", (MTCRF 255, gprc:$rA)>;
@@ -4519,7 +4541,14 @@ def ICBI : XForm_1a<31, 982, (outs), (ins (memrr $RA, $RB):$addr),
                     "icbi $addr", IIC_LdStICBI, []>;
 
 def WAIT : XForm_24_sync<31, 30, (outs), (ins u2imm:$L),
-                         "wait $L", IIC_LdStLoad, []>;
+                         "wait $L", IIC_LdStLoad, []>, Requires<[NotE200]>;
+
+// Purpose: Encode the e200 wait instruction.
+// Rationale: Section 3.12 of the e200 manuals encodes wait as 31/62 with no operand. The Power ISA 3.0 wait above is 31/30 and is illegal on e200.
+// Constraints: Only e200 matches this definition, and only processors that are not e200 match WAIT.
+// Reference: e200_references/cores/e200z760n3.pdf, section 3.12
+def WAIT_E200 : XForm_24_eieio<31, 62, (outs), (ins),
+                               "wait", IIC_LdStLoad, []>, Requires<[IsE200]>;
 
 def MBAR : XForm_mbar<31, 854, (outs), (ins u5imm:$MO),
                          "mbar $MO", IIC_LdStLoad>, Requires<[IsBookE]>;
@@ -4802,20 +4831,20 @@ def : InstAlias<"sc", (SC 0)>;
 
 def : InstAlias<"sync", (SYNC 0)>, Requires<[HasSYNC]>;
 def : InstAlias<"hwsync", (SYNC 0), 0>, Requires<[HasSYNC]>;
-def : InstAlias<"msync", (SYNC 0), 0>, Requires<[HasSYNC]>;
+def : InstAlias<"msync", (SYNC 0), 0>, Requires<[HasSYNCAsm]>;
 // Purpose: Accept msync on a core whose only synchronization instruction is msync.
 // Rationale: The HasSYNC alias above is off when HasOnlyMSYNC is set, and the MSYNC opcode is codegen-only, so the assembler would otherwise reject the mnemonic.
 // Assumptions: HasOnlyMSYNC and HasSYNC are mutually exclusive.
 // Constraints: lwsync stays on the HasSYNC alias, so this core does not accept it.
 // Reference: e200_references/cores/E200Z0.pdf, section 3.4, printed p. 3-2, PDF p. 56
 // Reference: Req: SRS255, plans/2026-12-10_e200z0-core.md
-def : InstAlias<"msync", (MSYNC)>, Requires<[HasOnlyMSYNC]>;
-def : InstAlias<"lwsync", (SYNC 1)>, Requires<[HasSYNC]>;
-def : InstAlias<"ptesync", (SYNC 2)>, Requires<[HasSYNC]>;
+def : InstAlias<"msync", (MSYNC)>, Requires<[HasOnlyMSYNCAsm]>;
+def : InstAlias<"lwsync", (SYNC 1)>, Requires<[HasSYNCAsm]>;
+def : InstAlias<"ptesync", (SYNC 2)>, Requires<[HasSYNCAsm]>;
 
-def : InstAlias<"wait", (WAIT 0)>;
-def : InstAlias<"waitrsv", (WAIT 1)>;
-def : InstAlias<"waitimpl", (WAIT 2)>;
+def : InstAlias<"wait", (WAIT 0)>, Requires<[NotE200]>;
+def : InstAlias<"waitrsv", (WAIT 1)>, Requires<[NotE200]>;
+def : InstAlias<"waitimpl", (WAIT 2)>, Requires<[NotE200]>;
 
 def : InstAlias<"mbar", (MBAR 0)>, Requires<[IsBookE]>;
 

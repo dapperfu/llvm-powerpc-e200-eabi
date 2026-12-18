@@ -1,0 +1,38 @@
+# Purpose: Check e200 decoding of wait, evfscfui, mcrxr, data cache locking, and the
+#   rejection of AltiVec, classic FPU, and efd words on e200.
+# Reference: e200_references/cores/e200z760n3.pdf, section 3.12, Table 5-15
+# RUN: llvm-mc --disassemble -triple powerpc-unknown-unknown-eabi -mcpu=e200z6 %s 2>/dev/null | FileCheck --check-prefixes=CHECK,SPE %s
+# RUN: llvm-mc --disassemble -triple powerpc-unknown-unknown-eabi -mcpu=e200z760n3 -mattr=-vle %s 2>/dev/null | FileCheck --check-prefixes=CHECK,SPE %s
+# RUN: llvm-mc --disassemble -triple powerpc-unknown-unknown-eabi -mcpu=e200z4201n3 -mattr=-vle %s 2>/dev/null | FileCheck --check-prefixes=CHECK %s
+# RUN: llvm-mc --disassemble -triple powerpc-unknown-unknown-eabi -mcpu=e200z6 %s 2>&1 >/dev/null | FileCheck --check-prefix=INV %s
+# RUN: llvm-mc --disassemble -triple powerpc-unknown-unknown-eabi -mcpu=e200z4201n3 -mattr=-vle %s 2>&1 >/dev/null | FileCheck --check-prefix=INVNOSPE %s
+
+# CHECK: wait
+0x7c 0x00 0x00 0x7c
+# CHECK: mcrxr 2
+0x7d 0x00 0x04 0x00
+# CHECK: dcbtls 0, 3, 4
+0x7c 0x03 0x21 0x4c
+# CHECK: dcbtstls 0, 3, 4
+0x7c 0x03 0x21 0x0c
+# CHECK: dcblc 0, 3, 4
+0x7c 0x03 0x23 0x0c
+# SPE: evfscfui 3, 4
+# INVNOSPE: [[@LINE+1]]:1: warning: invalid instruction encoding
+0x10 0x60 0x22 0x90
+# efdabs
+# INV: [[@LINE+2]]:1: warning: invalid instruction encoding
+# INVNOSPE: [[@LINE+1]]:1: warning: invalid instruction encoding
+0x10 0x00 0x02 0xe4
+# efscfd
+# INV: [[@LINE+2]]:1: warning: invalid instruction encoding
+# INVNOSPE: [[@LINE+1]]:1: warning: invalid instruction encoding
+0x10 0x00 0x02 0xcf
+# fadds
+# INV: [[@LINE+2]]:1: warning: invalid instruction encoding
+# INVNOSPE: [[@LINE+1]]:1: warning: invalid instruction encoding
+0xec 0x00 0x00 0x2a
+# vaddubm
+# INV: [[@LINE+2]]:1: warning: invalid instruction encoding
+# INVNOSPE: [[@LINE+1]]:1: warning: invalid instruction encoding
+0x10 0x00 0x00 0x00

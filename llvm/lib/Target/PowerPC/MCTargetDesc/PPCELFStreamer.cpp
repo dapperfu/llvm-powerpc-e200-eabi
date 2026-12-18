@@ -100,6 +100,11 @@ void PPCELFStreamer::markVLE(const MCSubtargetInfo &STI) {
   if (EmittedApuInfo)
     return;
   EmittedApuInfo = true;
+  // The note words must not take the pending .loc, or the line table of the
+  // code section would end in the note section.
+  bool LocSeen = getContext().getDwarfLocSeen();
+  MCDwarfLoc Loc = getContext().getCurrentDwarfLoc();
+  getContext().clearDwarfLocSeen();
   pushSection();
   switchSection(getContext().getELFSection(".PPC.EMB.apuinfo", ELF::SHT_NOTE, 0));
   emitInt32(8);
@@ -108,6 +113,10 @@ void PPCELFStreamer::markVLE(const MCSubtargetInfo &STI) {
   emitBytes(StringRef("APUinfo\0", 8));
   emitInt32(0x01040001);
   popSection();
+  if (LocSeen)
+    getContext().setCurrentDwarfLoc(Loc.getFileNum(), Loc.getLine(),
+                                    Loc.getColumn(), Loc.getFlags(),
+                                    Loc.getIsa(), Loc.getDiscriminator());
 }
 
 void PPCELFStreamer::emitInstruction(const MCInst &Inst,

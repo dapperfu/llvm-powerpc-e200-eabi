@@ -149,13 +149,13 @@ let DecoderNamespace = "SPE", Predicates = [HasSPE] in {
 def BRINC          : EVXForm_1<527, (outs gprc:$RT), (ins gprc:$RA, gprc:$RB),
                                "brinc $RT, $RA, $RB", IIC_IntSimple, []>;
 
-// Purpose: Keep double-precision embedded floating point off e200z760.
-// Rationale: Table 5-15 reserves that opcode space and says a defined double-precision instruction is unimplemented.
-// Assumptions: NotE200Z760 is true for every processor except e200z760.
+// Purpose: Keep double-precision embedded floating point off every e200 core.
+// Rationale: Table 5-15 of the e200z4, e200z759n3, and e200z760n3 manuals reserves that opcode space as illegal, and the e200z3 and e200z6 manuals define no efd instruction.
+// Assumptions: NotE200 is true for every processor that is not e200.
 // Constraints: A nested Predicates list replaces the surrounding HasSPE list, so HasSPE is repeated.
 // Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
 // Reference: e200_references/cores/e200z760n3.pdf, Table 5-15
-let Predicates = [HasSPE, NotE200Z760] in {
+let Predicates = [HasSPE, NotE200] in {
 // Double-precision floating point
 def EFDABS         : EFXForm_2<740, (outs sperc:$RT), (ins sperc:$RA),
                                 "efdabs $RT, $RA", IIC_FPDGeneral,
@@ -282,7 +282,8 @@ def EFSADD         : EFXForm_1<704, (outs spe4rc:$RT), (ins spe4rc:$RA, spe4rc:$
 // Constraints: HasSPE is repeated because the nested predicate list replaces the outer one.
 // Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
 // Reference: e200_references/cores/e200z760n3.pdf, Table 5-17
-let Predicates = [HasSPE, NotE200Z760] in {
+// Reference: e200_references/cores/e200z759n3 Core Reference Manual [e200z759n3CRM].pdf, efscfd row "optional, not implemented"
+let Predicates = [HasSPE, NotE200] in {
 def EFSCFD         : EFXForm_2a<719, (outs spe4rc:$RT), (ins sperc:$RB),
                                 "efscfd $RT, $RB", IIC_FPSGeneral,
                                 [(set f32:$RT, (any_fpround f64:$RB))]>;
@@ -440,17 +441,13 @@ def EVFSCFSI       : EVXForm_2a<657, (outs sperc:$RT), (ins sperc:$RB),
                                 []>;
 def EVFSCFUF       : EVXForm_2a<658, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfscfuf $RT, $RB", IIC_VecComplex, []>;
-// Purpose: Keep the historical evfscfui encoding for processors other than e200z760.
-// Rationale: Table 5-16 puts evfscfui at extended opcode 656 and evfsnmadd at 650. This definition uses 650, so e200z760 does not assemble it.
-// Assumptions: e500 and e200z759n3 already accept this encoding.
-// Constraints: The corrected 656 encoding is a separate definition under IsE200Z760.
-// Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
+// Purpose: Encode evfscfui at extended opcode 656 on every SPE processor.
+// Rationale: SPEPEM Table B-1, the e200z759n3 manual, and e200z760n3 Table 5-16 all give 656. The earlier definition used 650, which is evfsnmadd on e200z760n3.
+// Reference: e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf, Table B-1
 // Reference: e200_references/cores/e200z760n3.pdf, Table 5-16
-let Predicates = [HasSPE, NotE200Z760] in {
-def EVFSCFUI       : EVXForm_2a<650, (outs sperc:$RT), (ins sperc:$RB),
+def EVFSCFUI       : EVXForm_2a<656, (outs sperc:$RT), (ins sperc:$RB),
                                 "evfscfui $RT, $RB", IIC_VecComplex,
                                 []>;
-}
 let isCompare = 1 in {
 def EVFSCMPEQ      : EVXForm_3<654, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB),
                                "evfscmpeq $crD, $RA, $RB", IIC_FPSGeneral, []>;
@@ -998,15 +995,13 @@ def : Pat<(i32 (PPCextract_spe f64:$rA, 0)),
 
 
 // Purpose: Give e200z760 the Table 5-16 encodings that collide with the shared SPE table.
-// Rationale: Extended opcode 650 is evfsnmadd in the manual and evfscfui in the shared table. The disassembler tries this namespace first on e200z760.
+// Rationale: Extended opcode 650 is evfsnmadd in the manual. The disassembler tries this namespace first on e200z760.
 // Assumptions: IsE200Z760 is set only by the e200z760 processor.
-// Constraints: These definitions do not replace the shared encoding used by e500 and e200z759n3.
+// Constraints: evfscfui is the shared definition at 656 and is not repeated here.
 // Reference: Req: SRS277, plans/2026-12-10_e200z760n3-core.md
 // Reference: e200_references/cores/e200z760n3.pdf, Table 5-16
 let DecoderNamespace = "E200Z760", Predicates = [HasSPE, IsE200Z760] in {
 def EVFSNMADD      : EVXForm_1<650, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB),
                                "evfsnmadd $RT, $RA, $RB", IIC_FPSGeneral, []>;
-def EVFSCFUI_Z760  : EVXForm_2a<656, (outs sperc:$RT), (ins sperc:$RB),
-                                "evfscfui $RT, $RB", IIC_FPSGeneral, []>;
 }
 }

@@ -195,27 +195,36 @@ def : ProcessorModel<"ppc64le", P8Model, ProcessorFeatures.P8Features>;
 // Reference: e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf, section 15.1
 // Reference: e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf, chapter 1: e200z7260n3 has EFP2 with SPE2
 def : ProcessorModel<"e200z0", PPCE200Z0Model,
-                     [Directive32, FeatureVLE, FeatureISEL, FeatureMSYNC]>;
+                     [FeatureE200, Directive32, FeatureVLE, FeatureISEL, FeatureMSYNC,
+                      FeatureNoTimeBase]>;
 def : ProcessorModel<"e200z0h", PPCE200Z0Model,
-                     [Directive32, FeatureVLE, FeatureISEL, FeatureMSYNC]>;
-def : ProcessorModel<"e200z1", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureISEL]>;
-def : ProcessorModel<"e200z3", NoSchedModel, [FeatureVLE, FeatureSPE, FeatureSPFPOnly]>;
-def : ProcessorModel<"e200z446n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
-def : ProcessorModel<"e200z448n3", NoSchedModel, [FeatureVLE, FeatureSPE, FeatureSPFPOnly]>;
-def : ProcessorModel<"e200z4251n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
-def : ProcessorModel<"e200z425n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
-def : ProcessorModel<"e200z4256n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
-def : ProcessorModel<"e200z4204n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
-def : ProcessorModel<"e200z4201n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
-def : ProcessorModel<"e200z210n3", NoSchedModel, [FeatureVLE]>;
-def : ProcessorModel<"e200z6", NoSchedModel, [FeatureBookE, FeatureSPE, FeatureSPFPOnly]>;
-def : ProcessorModel<"e200z759n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
+                     [FeatureE200, Directive32, FeatureVLE, FeatureISEL, FeatureMSYNC,
+                      FeatureNoTimeBase]>;
+def : ProcessorModel<"e200z1", NoSchedModel, [FeatureE200, FeatureVLE, FeatureBookE, FeatureISEL]>;
+def : ProcessorModel<"e200z3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureSPE, FeatureSPFPOnly]>;
+def : ProcessorModel<"e200z446n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureEFPU2]>;
+def : ProcessorModel<"e200z448n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureSPE, FeatureSPFPOnly]>;
+def : ProcessorModel<"e200z4251n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
+def : ProcessorModel<"e200z425n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
+def : ProcessorModel<"e200z4256n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
+def : ProcessorModel<"e200z4204n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureScalarEFP]>;
+def : ProcessorModel<"e200z4201n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureScalarEFP]>;
+def : ProcessorModel<"e200z210n3", NoSchedModel, [FeatureE200, FeatureVLE]>;
+def : ProcessorModel<"e200z6", NoSchedModel, [FeatureE200, FeatureBookE, FeatureSPE, FeatureSPFPOnly]>;
+def : ProcessorModel<"e200z759n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureEFPU2]>;
 def : ProcessorModel<"e200z760", PPCE200Z760Model,
-                     [FeatureVLE, FeatureEFPU2, FeatureSPE2, FeatureE200Z760,
+                     [FeatureE200, FeatureVLE, FeatureEFPU2, FeatureSPE2, FeatureE200Z760,
                       FeatureBookE, FeatureISEL, FeatureMSYNC,
                       FeaturePartwordAtomic]>;
-def : ProcessorModel<"e200z7260n3", NoSchedModel, [FeatureVLE, FeatureSPE2, FeatureScalarEFP]>;
-def : ProcessorModel<"e200z4d", NoSchedModel, [FeatureVLE, FeatureSPE, FeatureSPFPOnly]>;
-def : ProcessorModel<"e200z6vle", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureSPE, FeatureSPFPOnly]>;
-def : ProcessorModel<"e200z710n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
-def : ProcessorModel<"e200z425Bn3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
+// Purpose: Accept the manual's own name for e200z760 in llc and llvm-mc.
+// Rationale: The clang driver maps e200z760n3 to e200z760, but the backend tools take -mcpu directly.
+// Reference: e200_references/cores/e200z760n3.pdf, section 1.1
+def : ProcessorModel<"e200z760n3", PPCE200Z760Model,
+                     [FeatureE200, FeatureVLE, FeatureEFPU2, FeatureSPE2, FeatureE200Z760,
+                      FeatureBookE, FeatureISEL, FeatureMSYNC,
+                      FeaturePartwordAtomic]>;
+def : ProcessorModel<"e200z7260n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureSPE2, FeatureScalarEFP]>;
+def : ProcessorModel<"e200z4d", NoSchedModel, [FeatureE200, FeatureVLE, FeatureSPE, FeatureSPFPOnly]>;
+def : ProcessorModel<"e200z6vle", NoSchedModel, [FeatureE200, FeatureVLE, FeatureBookE, FeatureSPE, FeatureSPFPOnly]>;
+def : ProcessorModel<"e200z710n3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureScalarEFP]>;
+def : ProcessorModel<"e200z425Bn3", NoSchedModel, [FeatureE200, FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
