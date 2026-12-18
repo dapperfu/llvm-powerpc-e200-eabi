@@ -505,7 +505,16 @@ DecodeStatus PPCDisassembler::getInstruction(MCInst &MI, uint64_t &Size,
       return result;
   }
 
-  if (STI.hasFeature(PPC::FeatureSPE)) {
+  // Purpose: Decode the scalar single-precision efs words on scalar embedded floating point as well as on SPE.
+  // Rationale: AN4802 Table 3 scalar cores run efs without the 64-bit SPE registers, so the vector and double forms stay SPE only.
+  // Assumptions: The efs words are primary opcode 4 with extended opcodes 704 through 735.
+  // Constraints: This check runs before LSP, which rejects every other opcode-4 word.
+  // Reference: e200_references/instructions/Signal Processing Engine Programming Environments Manual [SPEPEM].pdf
+  // Reference: e200_references/instructions/AN4802.pdf, Table 3
+  unsigned XO = Inst & 0x7FF;
+  bool ScalarEFS = (Inst >> 26) == 4 && XO >= 704 && XO <= 735;
+  if (STI.hasFeature(PPC::FeatureSPE) ||
+      (STI.hasFeature(PPC::FeatureScalarEFP) && ScalarEFS)) {
     DecodeStatus result =
         decodeInstruction(DecoderTableSPE32, MI, Inst, Address, this, STI);
     if (result != MCDisassembler::Fail)
