@@ -260,6 +260,7 @@ def EFDTSTLT       : EFXForm_3<765, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
 }
 }
 
+let Predicates = [HasEFPScalar] in {
 // Single-precision floating point
 // Purpose: Select embedded single-precision operations in general-purpose registers.
 // Rationale: The SPE manual defines these scalar operations on GPRs, which is the soft-or-embedded f32 lowering.
@@ -361,6 +362,7 @@ def EFSTSTLT       : EFXForm_3<733, (outs crrc:$crD), (ins sperc:$RA, sperc:$RB)
                                "efststlt $crD, $RA, $RB", IIC_FPCompare>;
 }
 
+} // HasEFPScalar
 // SPE Vector operations
 
 def EVABS          : EVXForm_2<520, (outs sperc:$RT), (ins sperc:$RA),
@@ -842,6 +844,7 @@ def EVXOR          : EVXForm_1<534, (outs sperc:$RT), (ins sperc:$RA, sperc:$RB)
 
 let isAsmParserOnly = 1 in {
 // Identical to the integer Load/Stores, but to handle floats
+let Predicates = [HasEFPScalar] in {
 def SPELWZ        : DForm_1<32, (outs spe4rc:$RST), (ins (memri $D, $RA):$addr),
                             "lwz $RST, $addr", IIC_LdStLoad,
                             [(set f32:$RST, (load iaddr:$addr))]>;
@@ -855,6 +858,7 @@ def SPESTWX       : XForm_8<31, 151, (outs), (ins spe4rc:$RST, (memrr $RA, $RB):
                            "stwx $RST, $addr", IIC_LdStStore,
                            [(store f32:$RST, xaddr:$addr)]>;
 }
+} // HasEFPScalar
 
 // Purpose: Add the single-precision opcodes Table 5-16 and Table 5-17 print that this file did not define.
 // Rationale: Those rows name an extended opcode. The SPE decoder namespace keeps them off the Altivec table, which also uses primary opcode 4.
@@ -925,7 +929,7 @@ def EFSCTH         : EFXForm_RA4<725, (outs spe4rc:$RT), (ins spe4rc:$RB),
 
 } // HasSPE
 
-let Predicates = [HasSPE] in {
+let Predicates = [HasEFPScalar] in {
 def SELECT_CC_SPE4 : PPCCustomInserterPseudo<(outs spe4rc:$dst),
                             (ins crrc:$cond, spe4rc:$T, spe4rc:$F,
                             i32imm:$BROPC), "#SELECT_CC_SPE4",

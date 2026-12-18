@@ -88,9 +88,16 @@ def FeatureSPE       : SubtargetFeature<"spe","HasSPE", "true",
 // Reference: [Req: SRS258], plans/2026-12-10_open-code-requirements.md
 def FeatureVLE : SubtargetFeature<"vle", "HasVLE", "true",
                                   "Enable VLE variable-length encoding">;
+// Purpose: Name embedded floating point that has no double-precision instructions.
+// Rationale: No e200 core reference manual defines efd instructions, so f64 is computed in software.
+// Assumptions: f32 stays in the 32-bit GPRs, as for EFPU2.
+// Constraints: This feature does not enable any instruction.
+// Reference: e200_references/cores, e200z3, e200z4, e200z6, e200z759n3, and e200z760n3 manuals: efsadd is defined and efdadd is not
+def FeatureSPFPOnly : SubtargetFeature<"spfp-only", "HasSPFPOnly", "true",
+                                       "Embedded floating point is single precision only">;
 def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
                                         "Enable Embedded Floating-Point APU 2 instructions",
-                                        [FeatureSPE]>;
+                                        [FeatureSPE, FeatureSPFPOnly]>;
 // Purpose: Name scalar embedded floating point that does not include SPE.
 // Rationale: FeatureEFPU2 implies FeatureSPE, and AN4802 Table 3 lists scalar floating point with signal processing absent or LSP.
 // Assumptions: Instruction selection for the scalar embedded operations is unchanged.
@@ -98,7 +105,8 @@ def FeatureEFPU2 : SubtargetFeature<"efpu2", "HasEFPU2", "true",
 // Reference: [Req: SRS272], plans/2026-12-10_an4802-scalar-fp.md
 // Reference: e200_references/instructions/AN4802.pdf, Table 3
 def FeatureScalarEFP : SubtargetFeature<"scalar-efp", "HasScalarEFP", "true",
-                                        "Scalar embedded floating point in general-purpose registers">;
+                                        "Scalar embedded floating point in general-purpose registers",
+                                        [FeatureHardFloat, FeatureSPFPOnly]>;
 // Purpose: Name the lightweight signal processing unit as its own subtarget feature.
 // Rationale: LSP shares primary opcode 4 with AltiVec and is not the SPE instruction set.
 // Assumptions: Encodings are the ones printed in LSPAPURM Table 15.
@@ -427,6 +435,11 @@ def IsPPC4xx  : Predicate<"Subtarget->isPPC4xx()">;
 def IsPPC6xx  : Predicate<"Subtarget->isPPC6xx()">;
 def IsE500  : Predicate<"Subtarget->isE500()">;
 def HasSPE  : Predicate<"Subtarget->hasSPE()">;
+// Purpose: Select efs and the f32 GPR forms on SPE and on scalar embedded floating point.
+// Rationale: The scalar cores of AN4802 Table 3 run the efs instructions without the 64-bit SPE registers.
+// Assumptions: The vector and double-precision forms keep HasSPE.
+// Constraints: This is a selection predicate only. It does not change the assembler.
+def HasEFPScalar : Predicate<"Subtarget->hasEFPScalar()">;
 def HasLSP : Predicate<"Subtarget->hasLSP()">;
 def HasSPE2 : Predicate<"Subtarget->hasSPE2()">;
 // Purpose: Match or reject an encoding from the e200z760n3 manual only on that processor.

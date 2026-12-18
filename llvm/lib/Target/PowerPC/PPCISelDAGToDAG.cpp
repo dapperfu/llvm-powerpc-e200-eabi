@@ -4187,7 +4187,7 @@ SDValue PPCDAGToDAGISel::SelectCC(SDValue LHS, SDValue RHS, ISD::CondCode CC,
       Opc = PPC::CMPD;
     }
   } else if (LHS.getValueType() == MVT::f32) {
-    if (Subtarget->hasSPE()) {
+    if (Subtarget->hasEFPScalar()) {
       switch (CC) {
         default:
         case ISD::SETEQ:
@@ -4214,7 +4214,7 @@ SDValue PPCDAGToDAGISel::SelectCC(SDValue LHS, SDValue RHS, ISD::CondCode CC,
     } else
       Opc = PPC::FCMPUS;
   } else if (LHS.getValueType() == MVT::f64) {
-    if (Subtarget->hasSPE()) {
+    if (Subtarget->hasEFPScalar()) {
       switch (CC) {
         default:
         case ISD::SETEQ:
@@ -4256,7 +4256,7 @@ SDValue PPCDAGToDAGISel::SelectCC(SDValue LHS, SDValue RHS, ISD::CondCode CC,
 static PPC::Predicate getPredicateForSetCC(ISD::CondCode CC, const EVT &VT,
                                            const PPCSubtarget *Subtarget) {
   // For SPE instructions, the result is in GT bit of the CR
-  bool UseSPE = Subtarget->hasSPE() && VT.isFloatingPoint();
+  bool UseSPE = Subtarget->hasEFPScalar() && VT.isFloatingPoint();
 
   switch (CC) {
   case ISD::SETUEQ:
@@ -4540,7 +4540,7 @@ bool PPCDAGToDAGISel::trySETCC(SDNode *N) {
   // Altivec Vector compare instructions do not set any CR register by default and
   // vector compare operations return the same type as the operands.
   if (!IsStrict && LHS.getValueType().isVector()) {
-    if (Subtarget->hasSPE())
+    if (Subtarget->hasEFPScalar())
       return false;
 
     EVT VecVT = LHS.getValueType();
@@ -4588,7 +4588,7 @@ bool PPCDAGToDAGISel::trySETCC(SDNode *N) {
 
   // SPE e*cmp* instructions only set the 'gt' bit, so hard-code that
   // The correct compare instruction is already set by SelectCC()
-  if (Subtarget->hasSPE() && LHS.getValueType().isFloatingPoint()) {
+  if (Subtarget->hasEFPScalar() && LHS.getValueType().isFloatingPoint()) {
     Idx = 1;
   }
 
@@ -5915,20 +5915,20 @@ void PPCDAGToDAGISel::Select(SDNode *N) {
     else if (N->getValueType(0) == MVT::f32) {
       if (Subtarget->hasP8Vector())
         SelectCCOp = PPC::SELECT_CC_VSSRC;
-      else if (Subtarget->hasSPE())
+      else if (Subtarget->hasEFPScalar())
         SelectCCOp = PPC::SELECT_CC_SPE4;
       else
         SelectCCOp = PPC::SELECT_CC_F4;
     } else if (N->getValueType(0) == MVT::f64) {
       if (Subtarget->hasVSX())
         SelectCCOp = PPC::SELECT_CC_VSFRC;
-      else if (Subtarget->hasSPE())
+      else if (Subtarget->hasEFPScalar())
         SelectCCOp = PPC::SELECT_CC_SPE;
       else
         SelectCCOp = PPC::SELECT_CC_F8;
     } else if (N->getValueType(0) == MVT::f128)
       SelectCCOp = PPC::SELECT_CC_F16;
-    else if (Subtarget->hasSPE())
+    else if (Subtarget->hasEFPScalar())
       SelectCCOp = PPC::SELECT_CC_SPE;
     else if (N->getValueType(0) == MVT::v2f64 ||
              N->getValueType(0) == MVT::v2i64)

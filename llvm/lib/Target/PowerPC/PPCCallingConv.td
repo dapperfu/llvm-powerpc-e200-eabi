@@ -77,13 +77,13 @@ def RetCC_PPC : CallingConv<[
 
   // Floating point types returned as "direct" go into F1 .. F8; note that
   // only the ELFv2 ABI fully utilizes all these registers.
-  CCIfNotSubtarget<"hasSPE()",
+  CCIfNotSubtarget<"hasEFPScalar()",
        CCIfType<[f32], CCAssignToReg<[F1, F2, F3, F4, F5, F6, F7, F8]>>>,
-  CCIfNotSubtarget<"hasSPE()",
+  CCIfNotSubtarget<"hasEFPScalar()",
        CCIfType<[f64], CCAssignToReg<[F1, F2, F3, F4, F5, F6, F7, F8]>>>,
-  CCIfSubtarget<"hasSPE()",
+  CCIfSubtarget<"hasEFPScalar()",
        CCIfType<[f32], CCAssignToReg<[R3, R4, R5, R6, R7, R8, R9, R10]>>>,
-  CCIfSubtarget<"hasSPE()",
+  CCIfSubtarget<"hasEFPScalar()",
        CCIfType<[f64], CCCustom<"CC_PPC32_SPE_RetF64">>>,
 
   // For P9, f128 are passed in vector registers.
@@ -206,7 +206,7 @@ def CC_PPC32_SVR4_Common : CallingConv<[
   CCIfSplit<CCIfNotSubtarget<"useSoftFloat()", 
                             CCCustom<"CC_PPC32_SVR4_Custom_AlignArgRegs">>>>,
   CCIfType<[f64],
-  CCIfSubtarget<"hasSPE()",
+  CCIfSubtarget<"hasEFPScalar()",
                 CCCustom<"CC_PPC32_SVR4_Custom_AlignArgRegs">>>,
   CCIfSplit<CCIfSubtarget<"useSoftFloat()",
                           CCIfOrigArgWasPPCF128<CCCustom<
@@ -224,13 +224,13 @@ def CC_PPC32_SVR4_Common : CallingConv<[
   
   // FP values are passed in F1 - F8.
   CCIfType<[f32, f64],
-           CCIfNotSubtarget<"hasSPE()",
+           CCIfNotSubtarget<"hasEFPScalar()",
                             CCAssignToReg<[F1, F2, F3, F4, F5, F6, F7, F8]>>>,
   CCIfType<[f64],
-           CCIfSubtarget<"hasSPE()",
+           CCIfSubtarget<"hasEFPScalar()",
                          CCCustom<"CC_PPC32_SPE_CustomSplitFP64">>>,
   CCIfType<[f32],
-           CCIfSubtarget<"hasSPE()",
+           CCIfSubtarget<"hasEFPScalar()",
                          CCAssignToReg<[R3, R4, R5, R6, R7, R8, R9, R10]>>>,
 
   // Split arguments have an alignment of 8 bytes on the stack.

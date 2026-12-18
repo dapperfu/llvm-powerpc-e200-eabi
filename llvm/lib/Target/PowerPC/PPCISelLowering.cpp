@@ -137,10 +137,10 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
   // Set up the register classes.
   addRegisterClass(MVT::i32, &PPC::GPRCRegClass);
   if (!useSoftFloat()) {
-    if (hasSPE()) {
+    if (Subtarget.hasEFPScalar()) {
       addRegisterClass(MVT::f32, &PPC::GPRCRegClass);
-      // EFPU2 APU only supports f32
-      if (!Subtarget.hasEFPU2())
+      // No e200 core has efd, so f64 stays in software there.
+      if (!Subtarget.hasSPFPOnly())
         addRegisterClass(MVT::f64, &PPC::SPERCRegClass);
     } else {
       addRegisterClass(MVT::f32, &PPC::F4RCRegClass);
@@ -216,7 +216,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
   setIndexedStoreAction(ISD::PRE_INC, MVT::i16, Legal);
   setIndexedStoreAction(ISD::PRE_INC, MVT::i32, Legal);
   setIndexedStoreAction(ISD::PRE_INC, MVT::i64, Legal);
-  if (!Subtarget.hasSPE()) {
+  if (!Subtarget.hasEFPScalar()) {
     setIndexedLoadAction(ISD::PRE_INC, MVT::f32, Legal);
     setIndexedLoadAction(ISD::PRE_INC, MVT::f64, Legal);
     setIndexedStoreAction(ISD::PRE_INC, MVT::f32, Legal);
@@ -327,7 +327,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
   setOperationAction(ISD::STRICT_FMUL, MVT::f64, Legal);
   setOperationAction(ISD::STRICT_FDIV, MVT::f64, Legal);
 
-  if (!Subtarget.hasSPE()) {
+  if (!Subtarget.hasEFPScalar()) {
     setOperationAction(ISD::STRICT_FMA, MVT::f32, Legal);
     setOperationAction(ISD::STRICT_FMA, MVT::f64, Legal);
   }
@@ -383,7 +383,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
     setOperationAction(ISD::FEXP, MVT::f32, Custom);
   }
 
-  if (Subtarget.hasSPE()) {
+  if (Subtarget.hasEFPScalar()) {
     setOperationAction(ISD::FMA  , MVT::f64, Expand);
     setOperationAction(ISD::FMA  , MVT::f32, Expand);
   } else {
@@ -393,7 +393,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
     setOperationAction(ISD::SET_ROUNDING, MVT::Other, Custom);
   }
 
-  if (Subtarget.hasSPE())
+  if (Subtarget.hasEFPScalar())
     setLoadExtAction(ISD::EXTLOAD, MVT::f64, MVT::f32, Expand);
 
   // If we're enabling GP optimizations, use hardware square root
@@ -489,7 +489,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
 
   setOperationAction(ISD::BR_JT,  MVT::Other, Expand);
 
-  if (Subtarget.hasSPE()) {
+  if (Subtarget.hasEFPScalar()) {
     // SPE has built-in conversions
     setOperationAction(ISD::STRICT_FP_TO_SINT, MVT::i32, Legal);
     setOperationAction(ISD::STRICT_SINT_TO_FP, MVT::i32, Legal);
@@ -648,7 +648,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
   setOperationAction(ISD::INTRINSIC_VOID, MVT::Other, Custom);
 
   // Comparisons that require checking two conditions.
-  if (Subtarget.hasSPE()) {
+  if (Subtarget.hasEFPScalar()) {
     setCondCodeAction(ISD::SETO, MVT::f32, Expand);
     setCondCodeAction(ISD::SETO, MVT::f64, Expand);
     setCondCodeAction(ISD::SETUO, MVT::f32, Expand);
@@ -691,7 +691,7 @@ PPCTargetLowering::PPCTargetLowering(const PPCTargetMachine &TM,
     }
   } else {
     // PowerPC does not have FP_TO_UINT on 32-bit implementations.
-    if (Subtarget.hasSPE()) {
+    if (Subtarget.hasEFPScalar()) {
       setOperationAction(ISD::STRICT_FP_TO_UINT, MVT::i32, Legal);
       setOperationAction(ISD::FP_TO_UINT, MVT::i32, Legal);
     } else {
@@ -1633,7 +1633,7 @@ bool PPCTargetLowering::useSoftFloat() const {
 }
 
 bool PPCTargetLowering::hasSPE() const {
-  return Subtarget.hasSPE();
+  return Subtarget.hasEFPScalar();
 }
 
 bool PPCTargetLowering::preferIncOfAddToSubOfNot(EVT VT) const {
@@ -3561,7 +3561,7 @@ SDValue PPCTargetLowering::LowerSETCC(SDValue Op, SelectionDAG &DAG) const {
 
   // Soften the setcc with libcall if it is fp128 or it is SPE and fp32/fp64.
   if (LHSVT == MVT::f128 ||
-      (Subtarget.hasSPE() && (LHSVT == MVT::f32 || LHSVT == MVT::f64) &&
+      (Subtarget.hasEFPScalar() && (LHSVT == MVT::f32 || LHSVT == MVT::f64) &&
        (!Flags.hasNoNaNs() || !Flags.hasNoInfs()))) {
     assert(!Subtarget.hasP9Vector() &&
            "SETCC for f128 is already legal under Power9!");
@@ -4215,7 +4215,7 @@ SDValue PPCTargetLowering::LowerFormalArguments_32SVR4(
         case MVT::f32:
           if (Subtarget.hasP8Vector())
             RC = &PPC::VSSRCRegClass;
-          else if (Subtarget.hasSPE())
+          else if (Subtarget.hasEFPScalar())
             RC = &PPC::GPRCRegClass;
           else
             RC = &PPC::F4RCRegClass;
@@ -4223,7 +4223,7 @@ SDValue PPCTargetLowering::LowerFormalArguments_32SVR4(
         case MVT::f64:
           if (Subtarget.hasVSX())
             RC = &PPC::VSFRCRegClass;
-          else if (Subtarget.hasSPE())
+          else if (Subtarget.hasEFPScalar())
             // SPE passes doubles in GPR pairs.
             RC = &PPC::GPRCRegClass;
           else
@@ -4243,7 +4243,7 @@ SDValue PPCTargetLowering::LowerFormalArguments_32SVR4(
       SDValue ArgValue;
       // Transform the arguments stored in physical registers into
       // virtual ones.
-      if (VA.getLocVT() == MVT::f64 && Subtarget.hasSPE()) {
+      if (VA.getLocVT() == MVT::f64 && Subtarget.hasEFPScalar()) {
         assert(i + 1 < e && "No second half of double precision argument");
         Register RegLo = MF.addLiveIn(VA.getLocReg(), RC);
         Register RegHi = MF.addLiveIn(ArgLocs[++i].getLocReg(), RC);
@@ -4323,7 +4323,7 @@ SDValue PPCTargetLowering::LowerFormalArguments_32SVR4(
     };
     unsigned NumFPArgRegs = std::size(FPArgRegs);
 
-    if (useSoftFloat() || hasSPE())
+    if (useSoftFloat() || Subtarget.hasEFPScalar())
        NumFPArgRegs = 0;
 
     FuncInfo->setVarArgsNumGPR(CCInfo.getFirstUnallocated(GPArgRegs));
@@ -5276,7 +5276,7 @@ SDValue PPCTargetLowering::LowerCallResult(
 
     SDValue Val;
 
-    if (Subtarget.hasSPE() && VA.getLocVT() == MVT::f64) {
+    if (Subtarget.hasEFPScalar() && VA.getLocVT() == MVT::f64) {
       SDValue Lo = DAG.getCopyFromReg(Chain, dl, VA.getLocReg(), MVT::i32,
                                       InGlue);
       Chain = Lo.getValue(1);
@@ -6093,7 +6093,7 @@ SDValue PPCTargetLowering::LowerCall_32SVR4(
     if (VA.isRegLoc()) {
       seenFloatArg |= VA.getLocVT().isFloatingPoint();
       // Put argument in a physical register.
-      if (Subtarget.hasSPE() && Arg.getValueType() == MVT::f64) {
+      if (Subtarget.hasEFPScalar() && Arg.getValueType() == MVT::f64) {
         bool IsLE = Subtarget.isLittleEndian();
         SDValue SVal = DAG.getNode(PPCISD::EXTRACT_SPE, dl, MVT::i32, Arg,
                         DAG.getIntPtrConstant(IsLE ? 0 : 1, dl));
@@ -7881,7 +7881,7 @@ PPCTargetLowering::LowerReturn(SDValue Chain, CallingConv::ID CallConv,
       Arg = DAG.getNode(ISD::SIGN_EXTEND, dl, VA.getLocVT(), Arg);
       break;
     }
-    if (Subtarget.hasSPE() && VA.getLocVT() == MVT::f64) {
+    if (Subtarget.hasEFPScalar() && VA.getLocVT() == MVT::f64) {
       bool isLittleEndian = Subtarget.isLittleEndian();
       // Legalize ret f64 -> ret 2 x i32.
       SDValue SVal =
@@ -8207,7 +8207,7 @@ SDValue PPCTargetLowering::LowerSELECT_CC(SDValue Op, SelectionDAG &DAG) const {
 
   // Not FP, or using SPE? Not a fsel.
   if (!CmpVT.isFloatingPoint() || !TV.getValueType().isFloatingPoint() ||
-      Subtarget.hasSPE())
+      Subtarget.hasEFPScalar())
     return Op;
 
   SDNodeFlags Flags = Op.getNode()->getFlags();
@@ -18991,7 +18991,7 @@ PPCTargetLowering::getRegForInlineAsmConstraint(const TargetRegisterInfo *TRI,
     // really care overly much here so just give them all the same reg classes.
     case 'd':
     case 'f':
-      if (Subtarget.hasSPE()) {
+      if (Subtarget.hasEFPScalar()) {
         if (VT == MVT::f32 || VT == MVT::i32)
           return std::make_pair(0U, &PPC::GPRCRegClass);
         if (VT == MVT::f64 || VT == MVT::i64)
@@ -19060,11 +19060,11 @@ PPCTargetLowering::getRegForInlineAsmConstraint(const TargetRegisterInfo *TRI,
       if (RegNum > 31 || RegNum < 0)
         report_fatal_error("Invalid floating point register number");
       if (VT == MVT::f32 || VT == MVT::i32)
-        return Subtarget.hasSPE()
+        return Subtarget.hasEFPScalar()
                    ? std::make_pair(PPC::R0 + RegNum, &PPC::GPRCRegClass)
                    : std::make_pair(PPC::F0 + RegNum, &PPC::F4RCRegClass);
       if (VT == MVT::f64 || VT == MVT::i64)
-        return Subtarget.hasSPE()
+        return Subtarget.hasEFPScalar()
                    ? std::make_pair(PPC::S0 + RegNum, &PPC::SPERCRegClass)
                    : std::make_pair(PPC::F0 + RegNum, &PPC::F8RCRegClass);
     }
@@ -19690,7 +19690,7 @@ bool PPCTargetLowering::isFMAFasterThanFMulAndFAdd(const MachineFunction &MF,
 
 bool PPCTargetLowering::isFMAFasterThanFMulAndFAdd(const Function &F,
                                                    Type *Ty) const {
-  if (Subtarget.hasSPE() || Subtarget.useSoftFloat())
+  if (Subtarget.hasEFPScalar() || Subtarget.useSoftFloat())
     return false;
   switch (Ty->getScalarType()->getTypeID()) {
   case Type::FloatTyID:
@@ -20630,7 +20630,7 @@ unsigned PPCTargetLowering::computeMOFlags(const SDNode *Parent, SDValue N,
   if (Subtarget.hasPrefixInstrs())
     FlagSet |= PPC::MOF_SubtargetP10;
 
-  if (Subtarget.hasSPE())
+  if (Subtarget.hasEFPScalar())
     FlagSet |= PPC::MOF_SubtargetSPE;
 
   // Check if we have a PCRel node and return early.

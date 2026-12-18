@@ -207,6 +207,12 @@ public:
   // isLittleEndian - True if generating little-endian code
   bool isLittleEndian() const { return IsLittleEndian; }
 
+  /// Purpose: Report embedded single-precision floating point in the GPRs.
+  /// Rationale: SPE, EFPU2, and the scalar embedded floating point of AN4802 Table 3 all run efs instructions on f32 in GPRs.
+  /// Assumptions: Only SPE has 64-bit GPRs, so evldd, evstdd, and 64-bit register saves stay on hasSPE().
+  /// Constraints: f64 uses SPE registers only when hasSPFPOnly() is false.
+  bool hasEFPScalar() const { return hasSPE() || hasScalarEFP(); }
+
 // Getters for SubtargetFeatures defined in tablegen.
 #define GET_SUBTARGETINFO_MACRO(ATTRIBUTE, DEFAULT, GETTER)                    \
   bool GETTER() const { return ATTRIBUTE; }

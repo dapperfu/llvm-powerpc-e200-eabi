@@ -184,28 +184,38 @@ def : ProcessorModel<"ppc64le", P8Model, ProcessorFeatures.P8Features>;
 // Reference: e200_references/cores/E200Z0.pdf, Table 4-2
 // Reference: Req: SRS263, plans/2026-12-10_e200z0-core.md
 // Reference: Req: SRS264, plans/2026-12-10_e200z0-core.md
+// Purpose: Give each e200 core the encodings and floating point its reference manual describes.
+// Rationale: e200z3, e200z6, e200z448n3, and e200z4d have SPE with single-precision embedded floating point and no classic FPU. e200z4256n3 has EFPU2 and LSP on 32-bit GPRs, so it is scalar.
+// Assumptions: FeatureSPFPOnly keeps f64 in software, because no e200 manual defines efd instructions.
+// Constraints: e200z4d stays a processor model for the spc56el60 alias. The driver rejects -mcpu=e200z4d because the name covers different cores.
+// Reference: e200_references/cores/e200z3 Power Architecture Core Reference Manual [e200z3coreRM].pdf, chapter 1
+// Reference: e200_references/cores/e200z6 PowerPC Core Reference Manual [e200z6RM].pdf, chapter 1
+// Reference: e200_references/chips/MPC5644A Microcontroller Reference Manual [MPC5644ARM].pdf, section 1.4
+// Reference: e200_references/chips/SPC56EL60 Reference Manual [RM0032].pdf, section 2.5.1
+// Reference: e200_references/chips/SPC58 H Line Reference Manual [RM0452].pdf, section 15.1
+// Reference: e200_references/instructions/Enhanced SPE and Embedded Floating-Point Version 2 APU Programming Interface Manual [SPE2PIM].pdf, chapter 1: e200z7260n3 has EFP2 with SPE2
 def : ProcessorModel<"e200z0", PPCE200Z0Model,
                      [Directive32, FeatureVLE, FeatureISEL, FeatureMSYNC]>;
 def : ProcessorModel<"e200z0h", PPCE200Z0Model,
                      [Directive32, FeatureVLE, FeatureISEL, FeatureMSYNC]>;
 def : ProcessorModel<"e200z1", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureISEL]>;
-def : ProcessorModel<"e200z3", NoSchedModel, [FeatureVLE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z3", NoSchedModel, [FeatureVLE, FeatureSPE, FeatureSPFPOnly]>;
 def : ProcessorModel<"e200z446n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
-def : ProcessorModel<"e200z448n3", NoSchedModel, [FeatureVLE, FeatureSPE]>;
+def : ProcessorModel<"e200z448n3", NoSchedModel, [FeatureVLE, FeatureSPE, FeatureSPFPOnly]>;
 def : ProcessorModel<"e200z4251n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
 def : ProcessorModel<"e200z425n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
-def : ProcessorModel<"e200z4256n3", NoSchedModel, [FeatureVLE, FeatureEFPU2, FeatureLSP]>;
+def : ProcessorModel<"e200z4256n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;
 def : ProcessorModel<"e200z4204n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
 def : ProcessorModel<"e200z4201n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
 def : ProcessorModel<"e200z210n3", NoSchedModel, [FeatureVLE]>;
-def : ProcessorModel<"e200z6", NoSchedModel, [FeatureBookE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z6", NoSchedModel, [FeatureBookE, FeatureSPE, FeatureSPFPOnly]>;
 def : ProcessorModel<"e200z759n3", NoSchedModel, [FeatureVLE, FeatureEFPU2]>;
 def : ProcessorModel<"e200z760", PPCE200Z760Model,
                      [FeatureVLE, FeatureEFPU2, FeatureSPE2, FeatureE200Z760,
                       FeatureBookE, FeatureISEL, FeatureMSYNC,
                       FeaturePartwordAtomic]>;
-def : ProcessorModel<"e200z7260n3", NoSchedModel, [FeatureVLE, FeatureSPE2]>;
-def : ProcessorModel<"e200z4d", NoSchedModel, [FeatureVLE, FeatureSPE]>;
-def : ProcessorModel<"e200z6vle", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureHardFloat]>;
+def : ProcessorModel<"e200z7260n3", NoSchedModel, [FeatureVLE, FeatureSPE2, FeatureScalarEFP]>;
+def : ProcessorModel<"e200z4d", NoSchedModel, [FeatureVLE, FeatureSPE, FeatureSPFPOnly]>;
+def : ProcessorModel<"e200z6vle", NoSchedModel, [FeatureVLE, FeatureBookE, FeatureSPE, FeatureSPFPOnly]>;
 def : ProcessorModel<"e200z710n3", NoSchedModel, [FeatureVLE, FeatureScalarEFP]>;
 def : ProcessorModel<"e200z425Bn3", NoSchedModel, [FeatureVLE, FeatureScalarEFP, FeatureLSP]>;

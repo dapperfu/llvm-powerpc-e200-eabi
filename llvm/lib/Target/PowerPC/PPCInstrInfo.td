@@ -4248,7 +4248,7 @@ defm : FSetCCPat<strict_fsetccs, f128, XSCMPOQP>;
 
 // This must be in this file because it relies on patterns defined in this file
 // after the inclusion of the instruction sets.
-let Predicates = [HasSPE] in {
+let Predicates = [HasEFPScalar] in {
 // SETCC for f32.
 def : Pat<(i1 (any_fsetccs f32:$s1, f32:$s2, SETOLT)),
           (EXTRACT_SUBREG (EFSCMPLT $s1, $s2), sub_gt)>;
