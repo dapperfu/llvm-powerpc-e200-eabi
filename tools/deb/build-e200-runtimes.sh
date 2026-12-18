@@ -2,7 +2,7 @@
 # Purpose: Build compiler-rt and the EWL C library for every working e200 target and install them into the staged toolchain.
 # Rationale: The driver prints libclang_rt.builtins.a under lib/clang/<major>/lib/powerpc-unknown-unknown-eabi/<cpu>/<encoding>/<float>, and one unsuffixed archive cannot satisfy that lookup.
 # Assumptions: The first argument is an LLVM build whose bin/clang already accepts these processors. The second argument is the staged install prefix.
-# Constraints: Soft and hard float for every working processor. Classic Book E only for e200z446n3, e200z448n3, e200z759n3, and e200z760. EWL is built for VLE hard float only.
+# Constraints: Every e200 processor model, with each encoding and float mode its reference manual allows. e200z0, e200z0h, e200z1, and e200z210n3 have no floating point, e200z6 has no VLE, and the AN4802 Table 3 cores without Book E are VLE only. EWL is built for VLE hard float only. e200z4d is compiled through its spc56el60 alias because the driver rejects -mcpu=e200z4d.
 # Reference: [Req: SRS108], plans/20261211_111737_working-target-runtimes.md
 # Reference: [Req: SRS133], plans/20261211_111737_working-target-runtimes.md
 # Reference: [Req: SRS229], plans/20261211_111737_working-target-runtimes.md
@@ -45,6 +45,15 @@ mkdir -p "$WORK/failed.d"
 
 # cpu encoding float. encoding is vle or booke. float is hard or soft.
 VARIANTS='
+e200z0 vle soft
+e200z0h vle soft
+e200z1 vle soft
+e200z1 booke soft
+e200z210n3 vle soft
+e200z3 vle hard
+e200z3 vle soft
+e200z3 booke hard
+e200z3 booke soft
 e200z4201n3 vle hard
 e200z4201n3 vle soft
 e200z4204n3 vle hard
@@ -65,6 +74,16 @@ e200z448n3 vle hard
 e200z448n3 vle soft
 e200z448n3 booke hard
 e200z448n3 booke soft
+e200z4d vle hard
+e200z4d vle soft
+e200z4d booke hard
+e200z4d booke soft
+e200z6 booke hard
+e200z6 booke soft
+e200z6vle vle hard
+e200z6vle vle soft
+e200z6vle booke hard
+e200z6vle booke soft
 e200z710n3 vle hard
 e200z710n3 vle soft
 e200z7260n3 vle hard
@@ -94,7 +113,10 @@ run_log() {
 build_variant() {
     local cpu=$1 enc=$2 float=$3
     local id=${cpu}_${enc}_${float}
-    local flags="-mcpu=${cpu} -mbig-endian -mregnames -ffreestanding"
+    # The driver rejects the ambiguous name e200z4d, and spc56el60 resolves to that model.
+    local mcpu=$cpu
+    [ "$cpu" = e200z4d ] && mcpu=spc56el60
+    local flags="-mcpu=${mcpu} -mbig-endian -mregnames -ffreestanding"
     local dir=$WORK/builtins/$id
     local out=$DEST/$cpu/$enc/$float
     if [ "$enc" = vle ]; then
@@ -160,7 +182,7 @@ build_variant() {
             -DCMAKE_C_COMPILER_WORKS=ON \
             -DCMAKE_CXX_COMPILER_WORKS=ON \
             -DCMAKE_ASM_COMPILER_WORKS=ON \
-            -DEWL_TARGET_FLAGS="--target=${TRIPLE};-mcpu=${cpu};-mvle;-mhard-float;-mbig-endian;-mlong-double-64;-D__VLE__=1" \
+            -DEWL_TARGET_FLAGS="--target=${TRIPLE};-mcpu=${mcpu};-mvle;-mhard-float;-mbig-endian;-mlong-double-64;-D__VLE__=1" \
             -DEWL_LIB_OUT="$ewl/lib" || return 1
         run_log "$ewl.build.log" ninja -C "$ewl" ewl_c99 ewl_m ewl_rt ewl_hosted ewl_uart_e200 || return 1
         cp "$ewl/lib/libc99.a" "$ewl/lib/libm.a" "$ewl/lib/librt.a" \
