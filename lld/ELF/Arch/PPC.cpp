@@ -1096,8 +1096,8 @@ void PPC32APUInfoSection::writeTo(uint8_t *buf) {
 // 2.2.1).
 // Defines merge PPC 32 APU Info Sections for the e200 target.
 void elf::mergePPC32APUInfoSections(Ctx &ctx) {
-  auto isAPUInfo = [](const InputSectionBase *s) {
-    return s->type == SHT_NOTE && s->name == ".PPC.EMB.apuinfo";
+  auto isAPUInfo = [](const InputSection *s) {
+    return s->type == SHT_NOTE && s->name() == ".PPC.EMB.apuinfo";
   };
   size_t place =
       llvm::find_if(ctx.inputSections, isAPUInfo) - ctx.inputSections.begin();
@@ -1106,7 +1106,7 @@ void elf::mergePPC32APUInfoSections(Ctx &ctx) {
 
   ctx.in.ppc32APUInfo = std::make_unique<PPC32APUInfoSection>(ctx);
   auto &merged = static_cast<PPC32APUInfoSection &>(*ctx.in.ppc32APUInfo);
-  llvm::erase_if(ctx.inputSections, [&](InputSectionBase *sec) {
+  llvm::erase_if(ctx.inputSections, [&](InputSection *sec) {
     if (!isAPUInfo(sec))
       return false;
     ArrayRef<uint8_t> data = sec->content();

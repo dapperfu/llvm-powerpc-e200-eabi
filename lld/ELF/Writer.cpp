@@ -934,7 +934,7 @@ void Writer::setReservedSymbolSections() {
       if (!sym)
         continue;
       if (OutputSection *sec = getPPC32SmallDataSection(ctx, reg)) {
-        sym->section = sec;
+        sym->section = &sec->anchor;
         sym->value = 0x8000;
       }
     }
