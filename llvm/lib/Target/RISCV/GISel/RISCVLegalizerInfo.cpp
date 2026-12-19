@@ -160,6 +160,7 @@ RISCVLegalizerInfo::RISCVLegalizerInfo(const RISCVSubtarget &ST)
   getActionDefinitionsBuilder({G_AND, G_OR, G_XOR})
       .legalFor({sXLen})
       .legalIf(typeIsLegalIntOrFPVec(0, IntOrFPVecTys, ST))
+      .legalIf(typeIsLegalBoolVec(0, BoolVecTys, ST))
       .widenScalarToNextPow2(0)
       .clampScalar(0, sXLen, sXLen);
 
@@ -368,6 +369,9 @@ RISCVLegalizerInfo::RISCVLegalizerInfo(const RISCVSubtarget &ST)
   getActionDefinitionsBuilder(G_SELECT)
       .legalFor({{s32, sXLen}, {p0, sXLen}})
       .legalIf(all(typeIsLegalIntOrFPVec(0, IntOrFPVecTys, ST),
+                   typeIsLegalBoolVec(1, BoolVecTys, ST)))
+      // Selects of mask vectors are done with mask logic operations.
+      .lowerIf(all(typeIsLegalBoolVec(0, BoolVecTys, ST),
                    typeIsLegalBoolVec(1, BoolVecTys, ST)))
       .legalFor(XLen == 64 || ST.hasStdExtD(), {{s64, sXLen}})
       .widenScalarToNextPow2(0)
@@ -1450,11 +1454,36 @@ buildSplatPartsS64WithVL(const DstOp &Dst, const SrcOp &Passthru, Register Lo,
   // introduced a case where we're build a s64 where the upper bits are undef
   // yet.
 
-  // Fall back to a stack store and stride x0 vector load.
-  // TODO: need to lower G_SPLAT_VECTOR_SPLIT_I64. This is done in
-  // preprocessDAG in SDAG.
-  return MIB.buildInstr(RISCV::G_SPLAT_VECTOR_SPLIT_I64_VL, {Dst},
-                        {Passthru, Lo, Hi, VL});
+  // Fall back to two scalar stores to a stack temporary and a stride x0 vector
+  // load.
+  MachineFunction &MF = MIB.getMF();
+  int FI =
+      MF.getFrameInfo().CreateStackObject(8, Align(8), /*isSpillSlot=*/false);
+  MachinePointerInfo MPI = MachinePointerInfo::getFixedStack(MF, FI);
+  LLT PtrTy = LLT::pointer(0, MF.getDataLayout().getPointerSizeInBits(0));
+  LLT I32 = LLT::integer(32);
+
+  auto StackSlot = MIB.buildFrameIndex(PtrTy, FI);
+  MIB.buildStore(
+      Lo, StackSlot,
+      *MF.getMachineMemOperand(MPI, MachineMemOperand::MOStore, I32, Align(8)));
+  auto OffsetSlot =
+      MIB.buildObjectPtrOffset(PtrTy, StackSlot, MIB.buildConstant(I32, 4));
+  MIB.buildStore(Hi, OffsetSlot,
+                 *MF.getMachineMemOperand(MPI.getWithOffset(4),
+                                          MachineMemOperand::MOStore, I32,
+                                          Align(4)));
+
+  auto Stride = MIB.buildConstant(I32, 0);
+  auto Load = MIB.buildIntrinsic(Intrinsic::riscv_vlse, {Dst},
+                                 /*HasSideEffects=*/true,
+                                 /*isConvergent=*/false);
+  Passthru.addSrcToMIB(Load);
+  Load.addUse(StackSlot.getReg(0)).addUse(Stride.getReg(0));
+  VL.addSrcToMIB(Load);
+  Load.addMemOperand(MF.getMachineMemOperand(MPI, MachineMemOperand::MOLoad,
+                                             LLT::integer(64), Align(8)));
+  return Load;
 }
 
 static MachineInstrBuilder
