@@ -5,6 +5,8 @@
 #                       (<llvm>~git<YYYYMMDD>.<commit>[.dirty])
 #   make deb-toolchain  install the host packages that build needs, on
 #                       Ubuntu 20.04, 22.04, 24.04 and any later 2x.04
+#   make deb-deps       same as deb-toolchain: apt install every package
+#                       needed to build LLVM and the package
 #   make deb-clean      remove the package and its staging tree (keeps the build)
 #   make clean          remove the build tree and the packages
 #   make windows-toolchain        build the Windows installer in a Windows
@@ -120,7 +122,7 @@ DEB_HOST_PACKAGES := build-essential ninja-build python3 git \
 # file realpath would print. Deferred (=) so g++ runs only in the deb recipe.
 LIBXML2_SHARED = $(shell p=$$(g++ -print-file-name=libxml2.so); echo "$$(dirname "$$(realpath "$$p")")/$$(basename "$$p")")
 
-.PHONY: deb deb-toolchain deb-clean clean
+.PHONY: deb deb-deps deb-toolchain deb-clean clean
 deb:
 	@[ -n "$(CMAKE)" ] || { echo "make deb: need CMake >= $(CMAKE_MIN); set CMAKE=/path/to/cmake" >&2; exit 1; }
 	@[ -f $(ROOT)/third-party/e200_ewl2/CMakeLists.txt ] || { echo "make deb: third-party/e200_ewl2 is not checked out; run git submodule update --init third-party/e200_ewl2" >&2; exit 1; }
@@ -142,7 +144,7 @@ deb:
 	  -DLLDB_ENABLE_CURSES=OFF -DLLDB_ENABLE_LIBEDIT=OFF \
 	  -DLLDB_ENABLE_LIBXML2=ON -DLIBXML2_LIBRARY=$(LIBXML2_SHARED) \
 	  -DLLDB_INCLUDE_TESTS=OFF \
-	  -DLLVM_ENABLE_LIBXML2=OFF -DLLVM_ENABLE_LIBEDIT=OFF \
+	  -DLLVM_ENABLE_LIBXML2=ON -DLLVM_ENABLE_LIBEDIT=OFF \
 	  -DLLVM_ENABLE_LIBPFM=OFF \
 	  $(LINK_ARGS) $(DEB_CMAKE_ARGS)
 	$(NINJA) -C $(BUILD) distribution
@@ -206,6 +208,8 @@ deb:
 	# xz: read by every dpkg, unlike the zstd default of newer Ubuntu.
 	dpkg-deb --root-owner-group -Zxz --build $(STAGE) $(DEB_OUT)
 	@echo "wrote $(DEB_OUT) ($(DEB_NAME) $(DEB_VERSION) $(DEB_ARCH))"
+
+deb-deps: deb-toolchain
 
 # Ubuntu 2x.04, or a derivative of one. Kitware publishes CMake per codename.
 deb-toolchain:
