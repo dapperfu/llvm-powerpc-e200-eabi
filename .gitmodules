@@ -7,3 +7,7 @@
 [submodule ".cursor/rules"]
 	path = .cursor/rules
 	url = https://github.com/dapperfu/cursor_rules.git
+[submodule ".rules"]
+	path = .rules
+	url = https://github.com/dapperfu/agentic-rules.git
+	branch = vibe
