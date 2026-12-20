@@ -62,6 +62,9 @@ DEB_MAINTAINER ?= $(shell id -un) <$(shell id -un)@$(shell hostname)>
 # Extra arguments for the LLVM configure step, e.g.
 #   make deb DEB_CMAKE_ARGS="-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLLVM_USE_LINKER=lld"
 DEB_CMAKE_ARGS ?=
+# Compiler launcher for the LLVM build: ccache when it is on PATH. Set
+# DEB_CCACHE= to build without it, or to another launcher such as sccache.
+DEB_CCACHE ?= $(shell command -v ccache 2>/dev/null)
 
 ROOT  := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 BUILD := $(abspath $(DEB_BUILD))
@@ -115,7 +118,7 @@ DEB_ARCH = $(shell dpkg --print-architecture)
 # Packages "make deb" configures and links against. CMake is separate: the
 # Ubuntu package is too old on the 2x.04 releases, so it comes from Kitware.
 DEB_HOST_PACKAGES := build-essential ninja-build python3 git \
-	zlib1g-dev libzstd-dev libxml2-dev
+	zlib1g-dev libzstd-dev libxml2-dev ccache
 # LLVM_BUILD_STATIC removes shared suffixes from find_library, so CMake would
 # link libxml2.a into liblldb. LLDB uses the shared library, which is what
 # the package depends on. Keep the libxml2.so symlink, not the versioned
@@ -146,6 +149,7 @@ deb:
 	  -DLLDB_INCLUDE_TESTS=OFF \
 	  -DLLVM_ENABLE_LIBXML2=ON -DLLVM_ENABLE_LIBEDIT=OFF \
 	  -DLLVM_ENABLE_LIBPFM=OFF \
+	  $(if $(DEB_CCACHE),-DCMAKE_C_COMPILER_LAUNCHER=$(DEB_CCACHE) -DCMAKE_CXX_COMPILER_LAUNCHER=$(DEB_CCACHE),-UCMAKE_C_COMPILER_LAUNCHER -UCMAKE_CXX_COMPILER_LAUNCHER) \
 	  $(LINK_ARGS) $(DEB_CMAKE_ARGS)
 	$(NINJA) -C $(BUILD) distribution
 	rm -rf $(STAGE)
