@@ -25,6 +25,9 @@ env:
   TRIPLE: powerpc-unknown-eabi
   BUILD: D:\b
   STAGE: D:\stage\e200-toolchain
+  CCACHE_DIR: D:\ccache
+  CCACHE_MAXSIZE: 5G
+  CCACHE_COMPRESS: 'true'
 
 jobs:
   windows:
@@ -44,8 +47,17 @@ jobs:
       - name: Check out the EWL submodule
         run: git submodule update --init --depth 1 third-party/e200_ewl2
 
-      - name: Install Ninja
-        run: pip install ninja
+      - name: Install Ninja and ccache
+        run: |
+          pip install ninja
+          choco install ccache --no-progress -y
+
+      - name: Restore the ccache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: D:\ccache
+          key: ccache-win-${{ runner.os }}-${{ github.sha }}
+          restore-keys: ccache-win-${{ runner.os }}-
 
       # Put the x64 MSVC tools on PATH for every later step.
       - name: Set up MSVC
@@ -65,6 +77,8 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl `
             -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache `
+            -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=Embedded `
             "-DCMAKE_INSTALL_PREFIX=$env:STAGE" `
             "-DLLVM_ENABLE_PROJECTS=clang;lld;lldb" `
             -DLLVM_TARGETS_TO_BUILD=PowerPC `
@@ -82,7 +96,10 @@ jobs:
             -DLLVM_ENABLE_ZSTD=OFF -DLLVM_ENABLE_LIBEDIT=OFF
 
       - name: Build
-        run: ninja -C ${{ env.BUILD }} distribution
+        run: |
+          ccache -z
+          ninja -C ${{ env.BUILD }} distribution
+          ccache -s
 
       - name: Install
         run: ninja -C ${{ env.BUILD }} install-distribution-stripped
