@@ -25,6 +25,8 @@ BIN=$BUILD/bin
 RUNTIMES=$BUILD/lib/clang-runtimes
 TRIPLE=powerpc-unknown-eabi
 EWL=$ROOT/third-party/e200_ewl2
+# On a Windows host (Git Bash) the tools end in .exe, which CMake needs.
+X=; [ -f "$BIN/clang.exe" ] && X=.exe
 
 [ -f "$EWL/CMakeLists.txt" ] || {
   echo "$0: $EWL is not checked out;" \
@@ -95,9 +97,9 @@ echo "$VARIANTS" | while read -r name cpu vle float; do
   dir=$WORK/$name
   run "$dir.cmake.log" cmake -G Ninja -S "$ROOT/compiler-rt/lib/builtins" -B "$dir" \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_C_COMPILER="$BIN/clang" -DCMAKE_ASM_COMPILER="$BIN/clang" \
-    -DCMAKE_AR="$BIN/llvm-ar" -DCMAKE_RANLIB="$BIN/llvm-ranlib" \
-    -DCMAKE_NM="$BIN/llvm-nm" \
+    -DCMAKE_C_COMPILER="$BIN/clang$X" -DCMAKE_ASM_COMPILER="$BIN/clang$X" \
+    -DCMAKE_AR="$BIN/llvm-ar$X" -DCMAKE_RANLIB="$BIN/llvm-ranlib$X" \
+    -DCMAKE_NM="$BIN/llvm-nm$X" \
     -DCMAKE_C_COMPILER_TARGET=$TRIPLE -DCMAKE_ASM_COMPILER_TARGET=$TRIPLE \
     -DCMAKE_C_FLAGS="$flags" -DCMAKE_ASM_FLAGS="$flags" \
     -DCMAKE_SYSTEM_NAME=Generic -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
