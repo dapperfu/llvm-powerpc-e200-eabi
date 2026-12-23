@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e200 and VLE plans</title>
+<meta name="description" content="The plans that drove the e200 and VLE LLVM fork, and a development log of the hackathon that built it.">
+<style>
+  :root {
+    --bg: #f7f8fa; --panel: #ffffff; --ink: #1c2330; --muted: #5a6475;
+    --accent: #0b6e8a; --accent-2: #b4441f; --rule: #d9dee7;
+    --bar: #14202e; --bar-ink: #e9eef5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141b; --panel: #171e28; --ink: #e6ebf2; --muted: #9aa6b8;
+      --accent: #5fc3dd; --accent-2: #f08a5d; --rule: #2a3442;
+      --bar: #0a0f15; --bar-ink: #e6ebf2;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); }
+  .topbar { position: sticky; top: 0; background: var(--bar); color: var(--bar-ink);
+    display: flex; gap: 18px; align-items: center; padding: 10px 16px; }
+  .topbar strong { margin-right: auto; font-size: 15px; }
+  .topbar a { color: var(--bar-ink); text-decoration: none; font-size: 14px; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 6px; }
+  h2 { font-size: 22px; margin: 36px 0 10px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+  h3 { font-size: 18px; margin: 28px 0 4px; }
+  .sub, .when { color: var(--muted); }
+  .when { font-size: 14px; margin: 0 0 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  blockquote { margin: 12px 0; padding: 8px 14px; border-left: 3px solid var(--accent-2);
+    background: var(--panel); color: var(--muted); }
+  code { font-size: 0.92em; }
+  .post { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 4px 20px 16px; margin-top: 16px; }
+  footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <strong>e200 and VLE LLVM toolchain</strong>
+  <a href="../index.html">Docs index</a>
+  <a href="#devlog">Development log</a>
+</nav>
+<main>
+
+<h1>Plans</h1>
+<p class="sub">The plan files in <code>plans/</code> that drove the e200 and VLE work on the <code>powerpc-unknown-eabi</code> branch, in the order they landed.</p>
+
+<table>
+  <thead><tr><th>Added</th><th>Plan</th><th>What it covers</th></tr></thead>
+  <tbody>
+    <tr><td>Dec 7</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/mpc5748g-independent-cores.md">mpc5748g-independent-cores</a>, <a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/mpc5748g-multicore.md">mpc5748g-multicore</a></td><td>The two MPC5748G cores as separate CPUs.</td></tr>
+    <tr><td>Dec 7</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/e200z6-rm-review.md">e200z6-rm-review</a></td><td>Review of the e200z6 reference manual against the tree.</td></tr>
+    <tr><td>Dec 8</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/catepillar_ecms.md">catepillar_ecms</a></td><td>ChatGPT plan for the chips used in Caterpillar ECMs.</td></tr>
+    <tr><td>Dec 8</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/automotive.md">automotive</a></td><td>ChatGPT spec: expand e200 support to every listed NXP and ST automotive MCU.</td></tr>
+    <tr><td>Dec 8</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/e200-comprehensive-automotive-support.md">e200-comprehensive-automotive-support</a> and status files</td><td>Execution plan, capability matrix, SPE2, ABI, scheduling status.</td></tr>
+    <tr><td>Dec 8</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/lsp-encodings-unblock.md">lsp-encodings-unblock</a></td><td>Getting LSP encodings out of LSPAPURM.</td></tr>
+    <tr><td>Dec 8</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/mpc5777m-production-rev2-scope.md">mpc5777m-production-rev2-scope</a>, <a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/s32r274-s32r372-architecture.md">s32r274-s32r372-architecture</a>, <a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/spc570_plan.md">spc570_plan</a></td><td>Per-family scope: MPC5777M, S32R, SPC570S.</td></tr>
+    <tr><td>Dec 8</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/double-reference.md">double-reference</a></td><td>ChatGPT charter: trace every implementation to NXP and ST manuals.</td></tr>
+    <tr><td>Dec 8</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/single-reference.md">single-reference</a></td><td>Charter: at least one reference for every core-specific instruction.</td></tr>
+    <tr><td>Dec 9</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/core_annotate_plan.md">core_annotate_plan</a>, <a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/commit-untracked-recovered-work.md">commit-untracked-recovered-work</a></td><td>Comment format for core references; recovering uncommitted work.</td></tr>
+    <tr><td>Dec 10</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/e200-branch-documentation-traceability.md">e200-branch-documentation-traceability</a></td><td>Traceability comments across every touched file.</td></tr>
+    <tr><td>Dec 16</td><td><a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/20261216_213049_enable-lldb-xml.md">enable-lldb-xml</a>, <a href="https://github.com/dapperfu/llvm-powerpc-e200-eabi/blob/powerpc-unknown-eabi/plans/20261216_213238_vle-stwu-encoding.md">vle-stwu-encoding</a></td><td>LLDB with libxml2; the out-of-range VLE stack update.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="devlog">Development log: building the e200 toolchain in a hackathon</h2>
+<p class="sub">A look back at how the branch came together, from the commit history (about 3,900 fork commits between Dec 5 and Dec 23, 2026). Times are local (UTC−5). Hour 0 is the first commit, Dec 5 at 20:06.</p>
+
+<div class="post">
+<h3>Where it started: the prompt and the ChatGPT specs</h3>
+<p class="when">Before hour 0</p>
+<p>The branch does not start from an empty tree. An earlier branch, <code>ppc-e200-vle-claude</code>, already had VLE codegen, the e200 cores, lld support and a StrictDoc requirements set, but it had grown without discipline. The very first commit on this branch carries the prompt that set the tone for everything after it:</p>
+<blockquote>Cherry pick / git restore files from ppc-e200-vle-claude into powerpc-unknown-eabi using ONLY the requirments. Every file must have a justificication. Every single requirement must have linkage to the code and vice versa.</blockquote>
+<p>So the rule from minute one: nothing comes back unless a requirement asks for it, and each commit says which one.</p>
+<p>The design specs came later, written in ChatGPT and dropped into <code>plans/</code> by hand. <code>automotive.md</code> (marked "this is from ChatGPT") asks for full support of each listed NXP, Freescale and ST automotive MCU: exact cores, ISA, extensions, scheduling and ABI taken from the reference manuals. Part numbers become CPU aliases only when they name exactly one core. It also says to stay idiomatic LLVM, add no parallel backend and no wrapper tools. <code>catepillar_ecms.md</code> did the same for the Caterpillar ECM chips. Then came two "burning platform" charters. <em>Double Reference</em> asks for every implementation to be traced to NXP and ST documents. <em>Single Reference</em> asks for at least one authoritative reference per core-specific instruction. Their line "engineering evidence shall take precedence over … the method by which the source code was originally generated" sums up the project.</p>
+
+<h3>Hours 1–12: rebuild from requirements</h3>
+<p class="when">Dec 5 20:06 → Dec 6 08:00 · about 170 commits · mostly Claude Fable 5.2</p>
+<p>The first hour was all StrictDoc: config, the requirement rule checker, make targets, a pre-commit hook and a two-way trace check. The PowerISA and VLEPIM manuals came back into <code>reference/</code>. At 21:11, after a trial build, the admission plan was updated and roughly a hundred files came back <em>one commit each</em>: lld VLE support, VLE codegen, MC, disassembler and obj2yaml tests. Each carried a justification naming the requirement that let it in.</p>
+<p>Late evening went to filling gaps the trace check found. New tests covered the e200z4251n3 register classes, the switch that turns off 16-bit VLE forms, the bare-metal driver, and reproducible output. Options that contradict the e200z4251n3 now error out, and DWARF 4 became its default. Upstream <code>main</code> was merged twice before the session stopped around 01:40.</p>
+<p><strong>Design decisions:</strong> one file per commit; requirements first, then code. The trace check has to account for every open requirement, not only the ones that pass.</p>
+
+<h3>Hours 13–24: rules and the first new cores</h3>
+<p class="when">Dec 6 08:00 → 20:00 · a handful of commits</p>
+<p>A quiet stretch. <code>CLAUDE.md</code> was tracked, with an explicit-request rule for commits, and <code>human.md</code> became the place for human-only comments. The evening merge of upstream brought in the first new hardware: the MPC5748G cores, e200z4204n3 and e200z210n3.</p>
+
+<h3>Day 2: one processor per core</h3>
+<p class="when">Dec 6 20:00 → Dec 7 20:00 · about 30 commits · Grok 4.7 joins</p>
+<p>The e200z760 and e200z759n3 manuals were added, then both cores were required. They became separate processors with their 64-bit GPR file recorded. The generic <em>e200z7 runtime variant was dropped</em>; the e200z425n3 got its own processor and runtime variant. The MPC5748G cores began generating VLE code. The image helper and core-mix link check built for them were removed again, as tooling beyond what the spec allowed.</p>
+<p>Around midday the project turned outward. The EWL C library went in ("every project is going to need it"), a GitHub Pages index went up for the requirements and notes, and the Caterpillar, BMW and DMEDI Black Belt briefs were written. The day closed with trace housekeeping: register the files that differ from the baseline, and account for the open multicore requirements.</p>
+
+<h3>Day 3: the automotive sprint</h3>
+<p class="when">Dec 7 20:00 → Dec 8 21:00 · about 50 commits · Opus 5.5, Grok 4.7, Auto</p>
+<p>The morning went to reference manuals. At 11:58 the ChatGPT Caterpillar plan landed, and by 14:07 the automotive execution plan and capability matrix were committed. The afternoon moved fast:</p>
+<ul>
+  <li>e200z0, e200z4256n3 and e200z448n3, plus exact silicon aliases. Ambiguous CPU names, where one part has mixed cores, are now <em>rejected</em> with a diagnostic instead of guessed.</li>
+  <li>LLD handling for the EMB SPE relocations and the other EMB relocations.</li>
+  <li>Reference apps for MPC5744P lockstep and SPC58NH92 (the second also logged a gap in <code>srec_cat</code>).</li>
+  <li>A Phase 0 audit of <code>e200_references/</code> rewrote the capability matrix, followed by SPE2 inventory, ABI, scheduling and coverage status files.</li>
+  <li>MPC5777M production rev 2.0: e200z710n3 supported, the Bn3 core stubbed.</li>
+</ul>
+<p><strong>Stopping points and honesty:</strong> where manuals ran out, the commits say so. The e200z4204 and z210 got issue-width-only schedules, titled "(educated guess)". Some MPC5777M CPUs were stubbed with their reference blockers written down. The README was rewritten as a product document, and the Debian package was named <code>powerpc-vle-llvm-&lt;version&gt;</code>.</p>
+
+<h3>Day 4: Project Double / Single Reference</h3>
+<p class="when">Dec 8 21:00 → Dec 9 03:00 · about 3,000 commits in six hours</p>
+<p>This was the peak. The Double Reference charter landed at 21:04 with its registers: discrepancies, errata, verification gaps, independent review and qualification gaps. An undocumented-header baseline count came with it. The agents then went object by object through the PowerPC backend, the Clang driver and the builtins, and wrote one <code>[PowerPC][e200][NFC] Document …</code> commit per object. Itinerary classes (<code>IIC_*</code>) per core, VLE <code>se_*</code>/<code>e_*</code> mnemonics, SPE <code>evm*</code> ops, chip-name normalization and VLE passes were all covered. The e200z4201n3 scheduling model and S32R runtime variants also arrived that evening.</p>
+<p>At 23:09 Single Reference started with an instruction census and an out-of-scope feature list. Its Phase 1 checkpoint landed at 23:41 and its engineering report at 02:17.</p>
+<p><strong>Design decision:</strong> when no manual defined an object, as with many generic PowerPC register classes, the comment says so ("No architecture PDF defines this object"). Inventing a citation was never allowed. The cost was a git history thousands of commits deep. The rules accepted that cost on purpose.</p>
+
+<h3>Day 5: LSP and recovered work</h3>
+<p class="when">Dec 9 · about 30 commits after a long pause</p>
+<p>Work left uncommitted overnight was recovered under its own plan. The LSP extension then landed end to end in one run. The steps were: record the LSPAPURM Rev. 3 opcode inventory, extract the encodings, <em>generate</em> the intrinsics, Clang builtins and round-trip tests, then assemble and disassemble every mnemonic. Mnemonics are rejected without <code>FeatureLSP</code>, builtins lower on LSP CPUs, and intrinsics select to opcodes. Generating from the manual's table rather than writing by hand is the project's rule at work. The double-reference comments were then unwrapped and tidied.</p>
+
+<h3>Day 6: traceability sweep</h3>
+<p class="when">Dec 10 · about 465 commits</p>
+<p>Starting at midnight, every file the fork touches got a traceability comment, one commit per file. That covered Clang, LLVM MC, CodeGen, lld and the tests. The plan was <code>e200-branch-documentation-traceability.md</code>. Later in the day, hit counters were added to the published requirements HTML. This was the end of the high-volume phase.</p>
+
+<h3>Days 7–18: slowing down, shipping</h3>
+<p class="when">Dec 11 → Dec 23 · a few commits a day · Grok 4.7, then Opus 5.5</p>
+<p>With the code in place, the work turned into fixing real bugs and getting it to users:</p>
+<ul>
+  <li><strong>Dec 12–16:</strong> submodules and refreshed rules. The plan files now got timestamps. LLDB was built against shared libxml2 so it can read GDB target XML. A real VLE bug was fixed: a Book E <code>stwu</code> with an out-of-range r1 offset could stay in a VLE object. A sweep of 116 reference PDFs found no manual against the fix, which emits <code>e_li</code> plus <code>stwux</code>. Prologue bytes are locked by tests. The last Book E <code>bl</code> paths now emit <code>e_bl</code>, with an lld link test.</li>
+  <li><strong>Dec 18–19:</strong> <code>make deb-deps</code>, and the e200 lld code fixed after an upstream InputSection rename. This is the price of tracking <code>main</code>, which the branch merged nearly every day.</li>
+  <li><strong>Dec 20–21:</strong> GitHub Actions builds the deb and publishes it as a release; local builds use ccache.</li>
+  <li><strong>Dec 22–23:</strong> a portable Windows x64 zip, built in CI with ccache. A Git Bash bug where <code>clang</code> and <code>clang.exe</code> count as one file was fixed. LLDB gained Python scripting in both the deb and the Windows zip, which ships its own Python 3.12.</li>
+</ul>
+
+<h3>What carried through</h3>
+<ul>
+  <li><strong>Requirements first.</strong> Code came back or went in only when a requirement or plan named it, and the commit says which.</li>
+  <li><strong>Evidence over guesswork.</strong> Guesses are labeled, gaps go in registers, and objects with no reference say so.</li>
+  <li><strong>Idiomatic LLVM.</strong> One CPU per core and aliases only when unambiguous. No parallel backend, and helper tools were removed when they went beyond the spec.</li>
+  <li><strong>Several models, one rulebook.</strong> Fable 5.2 did the rebuild, Opus 5.5 and Grok 4.7 split the automotive and reference sprints, and Opus 5.5 did the packaging, all under the same commit rules.</li>
+</ul>
+</div>
+
+<footer>
+  <p>This page does not say that any software or toolchain is IEC 61508 or ISO 26262 compliant, certified, or qualified.</p>
+</footer>
+
+</main>
+</body>
+</html>
