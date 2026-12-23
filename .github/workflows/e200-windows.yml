@@ -104,14 +104,10 @@ jobs:
       - name: Install
         run: ninja -C ${{ env.BUILD }} install-distribution-stripped
 
-      # The EWL build names bin/clang, bin/clang++, bin/llvm-ar and
-      # bin/llvm-ranlib without .exe; give it those names in the build tree
-      # only. The runtimes are target code, the same on every host.
+      # The runtimes are target code, the same on every host.
       - name: Build the e200 runtimes
         shell: bash
         run: |
-          bin=$(cygpath -u "$BUILD")/bin
-          for t in clang clang++ llvm-ar llvm-ranlib; do cp "$bin/$t.exe" "$bin/$t"; done
           plans/tools/build_e200_runtimes.sh "$(cygpath -m "$BUILD")" "$(cygpath -m "$BUILD")/e200-rt"
 
       - name: Stage the runtimes and configuration
