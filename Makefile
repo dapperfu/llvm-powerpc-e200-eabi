@@ -41,7 +41,9 @@
 # "make deb-toolchain" installs that host side on Ubuntu 20.04, 22.04, 24.04
 # and any later Ubuntu 2x.04 release, and on a derivative of one of those.
 # Linux Mint records the Ubuntu base in /etc/upstream-release/lsb-release.
-# The packages are a C++ compiler, Ninja, Python 3.8 or newer, Git, and the
+# The packages are a C++ compiler, Ninja, Python 3.8 or newer with its
+# headers and shared library (python3-dev), SWIG for the lldb Python
+# bindings, Git, and the
 # static zlib and zstd the link uses. The CMake in those Ubuntu archives is
 # older than 3.31, which LLVM rejects, so when cmake is older than that the
 # target adds the Kitware archive for the Ubuntu release and installs CMake
@@ -81,11 +83,12 @@ CMAKE ?= $(shell for c in cmake $(wildcard $(HOME)/.local/share/cmake-*/bin/cmak
 	    command -v $$c; break; fi; done)
 
 # What goes in the package: the compiler, the linker, the debugger and the
-# binutils. lldb is built without Python, Lua, curses and libedit, and with
-# shared libxml2 so it can read GDB target XML. Its run-time libraries are
-# the C library, the C++ standard library, libgcc_s, libxml2 and liblldb.so,
-# which the package ships.
-DEB_COMPONENTS := clang clang-resource-headers lld lldb \
+# binutils. lldb is built with Python scripting, without Lua, curses and
+# libedit, and with shared libxml2 so it can read GDB target XML. Its
+# run-time libraries are the C library, the C++ standard library, libgcc_s,
+# libxml2, the libpython3.X of the build host and liblldb.so, which the
+# package ships with the lldb Python module (lldb-python-scripts).
+DEB_COMPONENTS := clang clang-resource-headers lld lldb lldb-python-scripts \
 	llvm-ar llvm-ranlib llvm-nm llvm-objdump llvm-objcopy llvm-strip \
 	llvm-size llvm-readobj llvm-readelf llvm-strings llvm-cxxfilt \
 	llvm-symbolizer llvm-addr2line llvm-dwarfdump llvm-mc llc opt
@@ -98,10 +101,10 @@ LINK_ARGS := -DLLVM_BUILD_STATIC=ON -DZLIB_USE_STATIC_LIBS=ON \
 # lldb needs these libraries of the build host, including libxml2; the
 # versions are the installed ones. Deferred (=) so that dpkg-query runs only
 # in the deb recipe.
-DEB_DEPENDS = libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libstdc++6 (>= $(shell dpkg-query -W -f='$${Version}\n' libstdc++6 | head -n1)), libgcc-s1 (>= $(shell dpkg-query -W -f='$${Version}\n' libgcc-s1 | head -n1)), libxml2 (>= $(shell dpkg-query -W -f='$${Version}\n' libxml2 | head -n1))
+DEB_DEPENDS = libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libstdc++6 (>= $(shell dpkg-query -W -f='$${Version}\n' libstdc++6 | head -n1)), libgcc-s1 (>= $(shell dpkg-query -W -f='$${Version}\n' libgcc-s1 | head -n1)), libxml2 (>= $(shell dpkg-query -W -f='$${Version}\n' libxml2 | head -n1)), $(DEB_PYTHON_DEPENDS)
 else
 LINK_ARGS := -DLLVM_STATIC_LINK_CXX_STDLIB=ON
-DEB_DEPENDS := libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libxml2 (>= $(shell dpkg-query -W -f='$${Version}\n' libxml2 | head -n1))
+DEB_DEPENDS := libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libxml2 (>= $(shell dpkg-query -W -f='$${Version}\n' libxml2 | head -n1)), $(DEB_PYTHON_DEPENDS)
 endif
 
 # <llvm version>~git<commit date>.<commit>[.dirty]
@@ -117,8 +120,21 @@ DEB_ARCH = $(shell dpkg --print-architecture)
 
 # Packages "make deb" configures and links against. CMake is separate: the
 # Ubuntu package is too old on the 2x.04 releases, so it comes from Kitware.
-DEB_HOST_PACKAGES := build-essential ninja-build python3 git \
+DEB_HOST_PACKAGES := build-essential ninja-build python3 python3-dev swig git \
 	zlib1g-dev libzstd-dev libxml2-dev ccache
+
+# Python that lldb embeds: the system python3 of the build host. As with libxml2,
+# LLVM_BUILD_STATIC would make FindPython3 take libpython3.X.a; pass the
+# shared library, which the package depends on. Deferred (=) so python3 and
+# dpkg-query run only in the deb recipe.
+DEB_PYTHON ?= /usr/bin/python3
+DEB_PYTHON_EXE = $(shell command -v $(DEB_PYTHON))
+DEB_PYTHON_VER = $(shell $(DEB_PYTHON) -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+DEB_PYTHON_LIB = $(shell $(DEB_PYTHON) -c 'import sysconfig as s; print(s.get_config_var("LIBDIR") + "/" + s.get_config_var("LDLIBRARY"))')
+DEB_PYTHON_INC = $(shell $(DEB_PYTHON) -c 'import sysconfig as s; print(s.get_paths()["include"])')
+# The package that owns the real library: libpython3.12t64 on 24.04.
+DEB_PYTHON_PKG = $(shell dpkg-query -S "$$(realpath $(DEB_PYTHON_LIB))" | head -n1 | cut -d: -f1)
+DEB_PYTHON_DEPENDS = $(DEB_PYTHON_PKG) (>= $(shell dpkg-query -W -f='$${Version}\n' $(DEB_PYTHON_PKG) | head -n1))
 # LLVM_BUILD_STATIC removes shared suffixes from find_library, so CMake would
 # link libxml2.a into liblldb. LLDB uses the shared library, which is what
 # the package depends on. Keep the libxml2.so symlink, not the versioned
@@ -130,6 +146,8 @@ deb:
 	@[ -n "$(CMAKE)" ] || { echo "make deb: need CMake >= $(CMAKE_MIN); set CMAKE=/path/to/cmake" >&2; exit 1; }
 	@[ -f $(ROOT)/third-party/e200_ewl2/CMakeLists.txt ] || { echo "make deb: third-party/e200_ewl2 is not checked out; run git submodule update --init third-party/e200_ewl2" >&2; exit 1; }
 	@[ -f "$(LIBXML2_SHARED)" ] || { echo "make deb: shared libxml2 was not found ($(LIBXML2_SHARED))" >&2; exit 1; }
+	@[ -f "$(DEB_PYTHON_LIB)" ] && [ -f "$(DEB_PYTHON_INC)/Python.h" ] || { echo "make deb: Python $(DEB_PYTHON_VER) headers or shared library not found; run make deb-deps" >&2; exit 1; }
+	@command -v swig >/dev/null 2>&1 || { echo "make deb: swig was not found; run make deb-deps" >&2; exit 1; }
 	$(CMAKE) -G Ninja -S $(ROOT)/llvm -B $(BUILD) \
 	  -DCMAKE_BUILD_TYPE=Release \
 	  -DCMAKE_INSTALL_PREFIX=$(DEB_LLVM_DIR) \
@@ -143,7 +161,9 @@ deb:
 	  -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_DOCS=OFF \
 	  -DLLVM_ENABLE_BINDINGS=OFF -DLLVM_ENABLE_PLUGINS=OFF \
 	  -DCLANG_PLUGIN_SUPPORT=OFF \
-	  -DLLDB_ENABLE_PYTHON=OFF -DLLDB_ENABLE_LUA=OFF \
+	  -DLLDB_ENABLE_PYTHON=ON -DPython3_EXECUTABLE=$(DEB_PYTHON_EXE) \
+	  -DPython3_LIBRARY=$(DEB_PYTHON_LIB) -DPython3_INCLUDE_DIR=$(DEB_PYTHON_INC) \
+	  -DLLDB_ENABLE_LUA=OFF \
 	  -DLLDB_ENABLE_CURSES=OFF -DLLDB_ENABLE_LIBEDIT=OFF \
 	  -DLLDB_ENABLE_LIBXML2=ON -DLIBXML2_LIBRARY=$(LIBXML2_SHARED) \
 	  -DLLDB_INCLUDE_TESTS=OFF \
@@ -292,6 +312,9 @@ deb-toolchain:
 	  echo "make deb-toolchain: g++ $$gv is older than 7.4" >&2; exit 1; }; \
 	python3 -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 8) else 1)' || { \
 	  echo "make deb-toolchain: python3 must be 3.8 or newer" >&2; exit 1; }; \
+	[ -f "$$(python3 -c 'import sysconfig; print(sysconfig.get_paths()["include"])')/Python.h" ] || { \
+	  echo "make deb-toolchain: Python.h was not installed (python3-dev)" >&2; exit 1; }; \
+	command -v swig >/dev/null 2>&1 || { echo "make deb-toolchain: swig was not installed" >&2; exit 1; }; \
 	command -v git >/dev/null 2>&1 || { echo "make deb-toolchain: git was not installed" >&2; exit 1; }; \
 	command -v dpkg-deb >/dev/null 2>&1 || { echo "make deb-toolchain: dpkg-deb was not found" >&2; exit 1; }; \
 	for lib in libz.a libzstd.a libstdc++.a libc.a libgcc.a; do \
