@@ -121,6 +121,9 @@ $options = @(
   '-DLLDB_INCLUDE_TESTS=OFF'
   '-DLLVM_ENABLE_LIBXML2=OFF', '-DLLVM_ENABLE_ZLIB=OFF'
   '-DLLVM_ENABLE_ZSTD=OFF', '-DLLVM_ENABLE_LIBEDIT=OFF'
+  # The DIA reader of PDB files needs ATL, an optional part of Visual Studio,
+  # and msdia140.dll at run time. The e200 tools use DWARF.
+  '-DLLVM_ENABLE_DIA_SDK=OFF'
 )
 Invoke-Tool $cmake -G Ninja -S "$root\llvm" -B $BuildDir @launcher @options
 Invoke-Tool $ninja -C $BuildDir distribution
