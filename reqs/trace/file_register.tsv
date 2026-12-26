@@ -444,6 +444,7 @@ plans/single-reference/verification-gap-register.tsv	document	SSS040	Planning or
 plans/spc570_plan.md	document	SSS040	Planning or traceability record for the e200 branch.	
 plans/tools/apply_lsp_wiring.py	tooling	SRS237,SRS238,SRS239,SRS240	Idempotent script that wires FeatureLSP, the e200z425Bn3 model, and the LSP disassembler.	
 plans/tools/build_e200_runtimes.sh	tooling	SRS134,SRS138,SRS229,SRS231	Builds the runtime library variants for the processor with the toolchain itself, and the EWL C library with its -lc linker script for the VLE variants with hardware floating point.	SRS212: also defines or enables e200z1/z3/z4/z6/z7 processors, which no requirement names
+plans/tools/build_win.ps1	tooling	SRS178	Builds the tools, runtime library variants and headers into one install tree on Windows and packs it into a self-extracting .exe, for make win.	SRS168: names only a 64-bit x86 Linux host; this runs on Windows
 plans/tools/check_e200_ewl.sh	required	SRS229,SRS230,SRS231,SRS178	Checks the EWL archives, the compile and link commands of the driver, and a copy of an installed tree at another path; make deb runs it on the staged tree.	
 plans/tools/double_reference_check.py	tooling	SSS040	Tool used to check or annotate the e200 traceability records.	
 plans/tools/e200_ewl.cfg	required	SRS230	Default configuration file of clang for its target: the EWL headers before clang's own, __PPC_EABI__ and the C99 configuration prefix.	
@@ -453,12 +454,14 @@ plans/tools/e200_image_example/main.c	tooling	IRS040,SRS142	Minimal image that p
 plans/tools/e200_image_example/run.sh	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	SSS038: also drives or compares against NXP GCC when it is present
 plans/tools/e200_image_example/startup.S	tooling	IRS040,SRS142	Minimal image that places the boot header with a linker script and states the start-up contract in code.	
 plans/tools/e200_isa_audit.py	tooling	SRS026	Compares the defined instruction set against the manual tables to show nothing unimplemented is available.	
+plans/tools/e200_win.nsi	tooling	SRS178	Unpacks the Windows install tree into a folder the user chooses.	SRS168: names only a 64-bit x86 Linux host; this runs on Windows
 plans/tools/extract_lsp_encodings.py	build-dependency	SSS037	Differs from the pinned baseline because upstream/main was merged. It is not an e200 requirement change.	SSS037: the file is an upstream change, not a change made for this specification
 plans/tools/gen_lsp_intrinsics.py	tooling	SRS240	Generates the LSP intrinsic and builtin definitions.	
 plans/tools/gen_lsp_mc_tests.py	tooling	SRS239,STD116	Generates the LSP encoding and invalid-encoding tests.	
 plans/tools/gen_lsp_td.py	tooling	SRS239,SRS240	Generates PPCInstrLSP.td encodings and intrinsic selection patterns from the LSPAPURM inventory.	
 plans/tools/gen_vle_shared.py	tooling	SRS021	Generates PPCVLESharedInstrs.def from the VLEPEM shared-instruction list.	Its optional second input, plans/spe2-encodings.tsv, is excluded, so a regenerated table lacks the SPE2 rows and the link comment of the committed one
 plans/tools/mpc5744p_access_rules.tsv	tooling	SRS109	Access-width rules of the device registers, read by the image checker.	
+plans/tools/win_deps.ps1	tooling	SRS178	Fetches the pinned Python and SWIG the Windows build of lldb needs.	SRS168: names only a 64-bit x86 Linux host; this runs on Windows
 plans/tools/_redo_blame_pdf.py	tooling	SSS040	Tool used to check or annotate the e200 traceability records.	
 README.md	document	SSS040	Links the published requirements and traceability matrix from the repository front page.	Kept by the user's decision of 2026-12-06 to merge powerpc-unknown-eabi into this branch; no requirement asks for this content. Beyond the links, it carries a project description.
 reference/abi/Power-Arch-32-bit-ABI-supp-1.0-Embedded.pdf	document	SRS175	Applicable document PPC32ABI-EMB of SSS 2.1; the source that instruction, relocation and binary interface definitions cite.	
