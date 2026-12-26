@@ -9,6 +9,11 @@
 #                       needed to build LLVM and the package
 #   make deb-clean      remove the package and its staging tree (keeps the build)
 #   make clean          remove the build tree and the packages
+#   make win            on Windows, build the toolchain and write the
+#                       self-extracting $(WIN_OUT)/powerpc-vle-llvm-<version>-windows-x64.exe;
+#                       see "Windows package" below
+#   make win-deps       fetch the x64 Python and the SWIG "make win" needs
+#   make win-clean      remove the .exe and its staging tree (keeps the build)
 #   make windows-toolchain        build the Windows installer in a Windows
 #                                 container; see "Windows installer" below
 #   make windows-toolchain-clean  remove the installer and the zip
@@ -329,11 +334,48 @@ deb-clean:
 
 # The build tree holds the Ninja build, the staged package and the e200
 # runtimes. Refuse a DEB_BUILD that is the source tree or the root.
-clean: deb-clean windows-toolchain-clean
+clean: deb-clean win-clean windows-toolchain-clean
 	@case "$(BUILD)" in \
 	  ""|"/"|"$(ROOT)") echo "make clean: refusing to remove '$(BUILD)'" >&2; exit 1;; \
 	esac
 	rm -rf "$(BUILD)"
+
+# Windows package
+#
+# "make win" builds the toolchain natively, without a container, and packs it
+# into one self-extracting .exe, default folder C:\e200-toolchain. /S unpacks
+# without a window and /D=<folder>, last and unquoted, chooses the folder. It
+# holds what the .deb holds, with the tools under their plain names in bin,
+# and it changes nothing outside its folder.
+#
+# It needs Visual Studio with the C++ tools, CMake, Ninja, NSIS and Git for
+# Windows. "make win-deps" fetches the rest, an x64 Python and SWIG, into
+# $(WIN_DEPS) and installs nothing. Run make from any shell; it needs a POSIX
+# sh on PATH, such as the one of Git for Windows or w64devkit.
+
+WIN_BUILD   ?= build-win
+WIN_DEPS    ?= build-win-deps
+WIN_EXE     ?= $(WIN_OUT)/$(DEB_NAME)-$(DEB_VERSION)-windows-x64.exe
+WIN_PYTHON  ?= $(WIN_DEPS)/python/tools/python.exe
+WIN_SWIG    ?= $(WIN_DEPS)/swig/swig/data/bin/swig.exe
+# makensis.exe and the bash.exe of Git for Windows, when they are not found.
+WIN_NSIS    ?=
+WIN_BASH    ?=
+POWERSHELL  ?= powershell -NoProfile -ExecutionPolicy Bypass
+
+.PHONY: win win-deps win-clean
+win:
+	$(POWERSHELL) -File plans/tools/build_win.ps1 -BuildDir "$(WIN_BUILD)" \
+	  -Output "$(WIN_EXE)" -Version "$(DEB_VERSION)" -Triple $(DEB_TRIPLE) \
+	  -Python "$(WIN_PYTHON)" -Swig "$(WIN_SWIG)" \
+	  $(if $(WIN_NSIS),-MakeNsis "$(WIN_NSIS)") $(if $(WIN_BASH),-Bash "$(WIN_BASH)")
+
+win-deps:
+	$(POWERSHELL) -File plans/tools/win_deps.ps1 -DepsDir "$(WIN_DEPS)"
+
+win-clean:
+	rm -rf $(WIN_BUILD)/win-root $(WIN_BUILD)/win-smoke
+	rm -f $(WIN_OUT)/$(DEB_NAME)-*-windows-x64.exe
 
 # Windows installer
 #
