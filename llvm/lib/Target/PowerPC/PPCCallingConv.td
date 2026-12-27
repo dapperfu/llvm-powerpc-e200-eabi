@@ -249,7 +249,11 @@ def CC_PPC32_SVR4_Common : CallingConv<[
   CCIfType<[v2i32, v4i16, v8i8, v1i64, v2f32],
            CCIfSubtarget<"hasSPE()", CCAssignToStack<8, 8>>>,
 
-  // Split arguments have an alignment of 8 bytes on the stack.
+  // Split arguments have an alignment of 8 bytes on the stack, except for a
+  // soft-float long double, which GCC aligns to a word.
+  CCIfType<[i32],
+           CCIfSplit<CCIfSubtarget<"useSoftFloat()",
+                                   CCIfOrigArgWasPPCF128<CCAssignToStack<4, 4>>>>>,
   CCIfType<[i32], CCIfSplit<CCAssignToStack<4, 8>>>,
   
   CCIfType<[i32], CCAssignToStack<4, 4>>,
