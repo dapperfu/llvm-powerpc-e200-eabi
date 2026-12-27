@@ -86,8 +86,19 @@ jobs:
       - name: Configure
         shell: pwsh
         run: |
+          # MSVC 14.52 miscompiles clang at /O2; plans/tools/build_win.ps1 has
+          # the details. A cl that does not know the switch stops with an error.
+          $release = '/O2 /Ob2 /DNDEBUG'
+          $workaround = '-d2mbcopyprop-multiuse-'
+          $probe = "$env:RUNNER_TEMP\probe"
+          Set-Content "$probe.cpp" 'int main() { return 0; }'
+          cl /nologo /c /O2 $workaround "$probe.cpp" "/Fo$probe.obj" *> $null
+          if ($LASTEXITCODE -eq 0) { $release += " $workaround" }
+          Write-Host "Release flags: $release"
           cmake -G Ninja -S llvm -B $env:BUILD `
             -DCMAKE_BUILD_TYPE=Release `
+            "-DCMAKE_C_FLAGS_RELEASE=$release" `
+            "-DCMAKE_CXX_FLAGS_RELEASE=$release" `
             -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl `
             -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache `
