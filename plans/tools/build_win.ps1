@@ -98,8 +98,22 @@ $launcher = if (Get-Command ccache -ErrorAction SilentlyContinue) {
 } else {
   '-UCMAKE_C_COMPILER_LAUNCHER', '-UCMAKE_CXX_COMPILER_LAUNCHER'
 }
+# MSVC 14.52 miscompiles "x = c ? a : b" on small structs at /O2: it reads the
+# stack copies of a and b but drops the stores that fill them. The clang it
+# builds crashes in PPCDAGToDAGISel::foldBoolExts. Turning off this one copy
+# propagation step avoids it. The switch is undocumented and a compiler that
+# does not know it stops with an error, so ask the compiler first.
+$release = '/O2 /Ob2 /DNDEBUG'
+$workaround = '-d2mbcopyprop-multiuse-'
+$probe = "$BuildDir\win-probe"
+Set-Content -Encoding ascii "$probe.cpp" 'int main() { return 0; }'
+cmd /c "cl /nologo /c /O2 $workaround `"$probe.cpp`" `"/Fo$probe.obj`" >nul 2>nul"
+if ($LASTEXITCODE -eq 0) { $release += " $workaround" }
+Write-Host "Release flags: $release"
+
 $options = @(
   '-DCMAKE_BUILD_TYPE=Release'
+  "-DCMAKE_C_FLAGS_RELEASE=$release", "-DCMAKE_CXX_FLAGS_RELEASE=$release"
   '-DCMAKE_C_COMPILER=cl', '-DCMAKE_CXX_COMPILER=cl'
   '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded'
   '-DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=Embedded'
