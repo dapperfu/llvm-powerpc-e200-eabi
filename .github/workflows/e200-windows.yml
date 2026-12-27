@@ -82,6 +82,7 @@ jobs:
       # Python ones lldb embeds. lldb therefore cannot read GDB target XML
       # descriptions. LLDB_PYTHON_HOME is relative to liblldb.dll (bin), so
       # lldb finds the bundled standard library in the python folder.
+      # Its quotes matter: PowerShell splits a bare -Dx=../y at the first dot.
       - name: Configure
         shell: pwsh
         run: |
@@ -103,7 +104,7 @@ jobs:
             -DCLANG_PLUGIN_SUPPORT=OFF `
             -DLLDB_ENABLE_PYTHON=ON `
             "-DPython3_EXECUTABLE=${{ steps.python.outputs.python-path }}" `
-            -DLLDB_EMBED_PYTHON_HOME=ON -DLLDB_PYTHON_HOME=../python `
+            -DLLDB_EMBED_PYTHON_HOME=ON "-DLLDB_PYTHON_HOME=../python" `
             -DLLDB_ENABLE_LUA=OFF `
             -DLLDB_ENABLE_CURSES=OFF -DLLDB_ENABLE_LIBEDIT=OFF `
             -DLLDB_ENABLE_LIBXML2=OFF -DLLDB_INCLUDE_TESTS=OFF `
