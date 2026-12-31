@@ -235,8 +235,8 @@ jobs:
 
       - name: Remove all but the newest two releases
         run: |
-          gh release list --limit 100 --json tagName,createdAt \
-            --jq '[.[] | select(.tagName | startswith("win-"))] | sort_by(.createdAt) | reverse | .[2:] | .[].tagName' |
+          gh release list --limit 100 --json tagName,publishedAt \
+            --jq '[.[] | select(.tagName | startswith("win-"))] | sort_by(.publishedAt) | reverse | .[2:] | .[].tagName' |
           while read -r tag; do
             gh release delete "$tag" --yes --cleanup-tag
           done
