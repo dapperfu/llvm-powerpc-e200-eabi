@@ -1,10 +1,10 @@
 # e200 / VLE LLVM toolchain
 
-**GitHub Pages:** [https://dapperfu.github.io/llvm-project/](https://dapperfu.github.io/llvm-project/)
+**GitHub Pages:** [https://dapperfu.github.io/llvm-powerpc-e200-eabi/](https://dapperfu.github.io/llvm-powerpc-e200-eabi/)
 
-**Requirements (hosted):** [https://dapperfu.github.io/llvm-project/requirements_html/html/index.html](https://dapperfu.github.io/llvm-project/requirements_html/html/index.html)
+**Requirements (hosted):** [https://dapperfu.github.io/llvm-powerpc-e200-eabi/requirements_html/html/index.html](https://dapperfu.github.io/llvm-powerpc-e200-eabi/requirements_html/html/index.html)
 
-Also: [Elevator speech](https://dapperfu.github.io/llvm-project/elevator-speech.html) · [Security elevator speech](https://dapperfu.github.io/llvm-project/security-elevator-speech.html) · [Fork vs mainline](https://dapperfu.github.io/llvm-project/fork-vs-mainline.html)
+Also: [Elevator speech](https://dapperfu.github.io/llvm-powerpc-e200-eabi/elevator-speech.html) · [Security elevator speech](https://dapperfu.github.io/llvm-powerpc-e200-eabi/security-elevator-speech.html) · [Fork vs mainline](https://dapperfu.github.io/llvm-powerpc-e200-eabi/fork-vs-mainline.html)
 
 ## Downloads
 
@@ -29,7 +29,7 @@ The usecase is absurdly narrow. There are probably dozens of people on Earth who
 ## Best practices we actually practice
 
 - **Reference files in-tree.** ISA and chip authority lives in the [`e200_references/`](e200_references/) submodule. We refuse to invent encodings from family labels. Some production cores (notably `e200z710n3`) are documented only inside the device RM; that is enough when the chapter is complete.
-- **Requirements on GitHub Pages.** Published requirements: [https://dapperfu.github.io/llvm-project/requirements_html/html/index.html](https://dapperfu.github.io/llvm-project/requirements_html/html/index.html). Index and notes: [https://dapperfu.github.io/llvm-project/](https://dapperfu.github.io/llvm-project/).
+- **Requirements on GitHub Pages.** Published requirements: [https://dapperfu.github.io/llvm-powerpc-e200-eabi/requirements_html/html/index.html](https://dapperfu.github.io/llvm-powerpc-e200-eabi/requirements_html/html/index.html). Index and notes: [https://dapperfu.github.io/llvm-powerpc-e200-eabi/](https://dapperfu.github.io/llvm-powerpc-e200-eabi/).
 - **Comments that link.** Source cites manuals and carries `Implements:` / `Verifies:` UIDs so a search finds the requirement and the code that claims it.
 - **Traceability artifact.** [`plans/e200-traceability-index.tsv`](plans/e200-traceability-index.tsv) ties work to references and status.
 - **Living capability matrix.** [`plans/e200-capability-matrix.md`](plans/e200-capability-matrix.md) (also [`plans/e200-scheduling-status.md`](plans/e200-scheduling-status.md), [`plans/e200-final-implementation-report.md`](plans/e200-final-implementation-report.md)).
