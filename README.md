@@ -6,6 +6,18 @@
 
 Also: [Elevator speech](https://dapperfu.github.io/llvm-project/elevator-speech.html) · [Security elevator speech](https://dapperfu.github.io/llvm-project/security-elevator-speech.html) · [Fork vs mainline](https://dapperfu.github.io/llvm-project/fork-vs-mainline.html)
 
+## Downloads
+
+Prebuilt packages are on the [releases page](https://github.com/dapperfu/llvm-powerpc-e200-eabi/releases). Each push to `powerpc-unknown-eabi` builds all three, and the newest two of each are kept.
+
+| System | Release tag | File |
+|---|---|---|
+| Ubuntu 26.04 amd64 | `deb-26.04-…` | `powerpc-vle-llvm-ubuntu26.04-….deb` |
+| Ubuntu 24.04 amd64 | `deb-24.04-…` | `powerpc-vle-llvm-ubuntu24.04-….deb` |
+| Windows 10/11 x64 | `win-…` | `powerpc-vle-llvm-…-windows-x64.zip` |
+
+Install the `.deb` for your Ubuntu release with `sudo apt install ./<file>.deb`; the tools are in `/opt/e200-toolchain/bin`. On Windows, unzip anywhere and add `e200-toolchain\bin` to `PATH`.
+
 ## Agentic Engineered product
 
 This fork is an **Agentic Engineered** product: agents write and revise under human direction, against real manuals, requirements, and measured tests. It is not a drive-by prompt dump, and generated code earns no credit by itself.
