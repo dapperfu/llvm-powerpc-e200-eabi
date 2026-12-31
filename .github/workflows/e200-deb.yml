@@ -19,7 +19,7 @@ concurrency:
 jobs:
   deb:
     name: make deb
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 360
     steps:
       - name: Free disk space
@@ -44,8 +44,8 @@ jobs:
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: ~/.cache/ccache
-          key: ccache-deb-${{ runner.os }}-${{ github.sha }}
-          restore-keys: ccache-deb-${{ runner.os }}-
+          key: ccache-deb-ubuntu-26.04-${{ github.sha }}
+          restore-keys: ccache-deb-ubuntu-26.04-
 
       - name: Build the package
         env:
@@ -65,12 +65,28 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      # The runner has far more installed than a base system, so install the
+      # package in a clean image. apt fails if a dependency cannot be met.
+      - name: Install the package on a base Ubuntu 26.04
+        run: |
+          docker run --rm -i -v "$PWD:/src:ro" ubuntu:26.04 bash -eux <<'EOF'
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends /src/powerpc-vle-llvm*.deb </dev/null
+          bin=/opt/e200-toolchain/bin/powerpc-unknown-eabi
+          $bin-clang --version
+          $bin-ld.lld --version
+          bash /src/plans/tools/check_e200_ewl.sh /opt/e200-toolchain </dev/null
+          $bin-lldb -b -o 'version -v' -o 'script print("python", 6 * 7)' </dev/null | tee /tmp/lldb.log
+          grep -qx 'python 42' /tmp/lldb.log
+          EOF
+
   # Publish each branch build as a GitHub release, keeping only the newest two.
   release:
     name: Publish release
     needs: deb
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/powerpc-unknown-eabi'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     concurrency:
@@ -92,7 +108,7 @@ jobs:
           gh release create "$tag" "$deb" \
             --target "$GITHUB_SHA" \
             --title "powerpc-vle-llvm ${deb#powerpc-vle-llvm-}" \
-            --notes "Built by run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} from ${GITHUB_SHA}." \
+            --notes "For Ubuntu 26.04 amd64. Built by run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} from ${GITHUB_SHA}." \
             --latest
 
       - name: Remove all but the newest two releases
