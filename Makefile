@@ -49,10 +49,10 @@
 # The packages are a C++ compiler, Ninja, Python 3.8 or newer with its
 # headers and shared library (python3-dev), SWIG for the lldb Python
 # bindings, Git, and the
-# static zlib and zstd the link uses. The CMake in those Ubuntu archives is
-# older than 3.31, which LLVM rejects, so when cmake is older than that the
-# target adds the Kitware archive for the Ubuntu release and installs CMake
-# from there. It needs root, or sudo.
+# static zlib and zstd the link uses. The CMake in the Ubuntu archives before
+# 26.04 is older than 3.31, which LLVM rejects, so when cmake is older than
+# that the target adds the Kitware archive for the Ubuntu release and
+# installs CMake from there. It needs root, or sudo.
 
 DEB_NAME    ?= powerpc-vle-llvm
 DEB_PREFIX  ?= /opt/e200-toolchain
@@ -100,16 +100,23 @@ DEB_COMPONENTS := clang clang-resource-headers lld lldb lldb-python-scripts \
 empty :=
 space := $(empty) $(empty)
 
+# deb_dep: "PACKAGE (>= VERSION)" for an installed package. The Debian
+# revision is dropped, so a package built on a host with updates applied also
+# installs on the Ubuntu release as it was first published.
+deb_dep = $(1) (>= $(shell dpkg-query -W -f='$${Version}\n' $(1) | head -n1 | sed 's/-[^-]*$$//'))
+# deb_owner: the package that owns a file.
+deb_owner = $(shell dpkg-query -S "$$(realpath $(1))" | head -n1 | cut -d: -f1)
+DEB_LIBC_DEPENDS = libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //'))
+
 ifeq ($(DEB_STATIC),ON)
 LINK_ARGS := -DLLVM_BUILD_STATIC=ON -DZLIB_USE_STATIC_LIBS=ON \
 	-DLLVM_USE_STATIC_ZSTD=ON
-# lldb needs these libraries of the build host, including libxml2; the
-# versions are the installed ones. Deferred (=) so that dpkg-query runs only
-# in the deb recipe.
-DEB_DEPENDS = libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libstdc++6 (>= $(shell dpkg-query -W -f='$${Version}\n' libstdc++6 | head -n1)), libgcc-s1 (>= $(shell dpkg-query -W -f='$${Version}\n' libgcc-s1 | head -n1)), libxml2 (>= $(shell dpkg-query -W -f='$${Version}\n' libxml2 | head -n1)), $(DEB_PYTHON_DEPENDS)
+# lldb needs these libraries of the build host. Deferred (=) so that
+# dpkg-query runs only in the deb recipe.
+DEB_DEPENDS = $(DEB_LIBC_DEPENDS), $(call deb_dep,libstdc++6), $(call deb_dep,libgcc-s1), $(call deb_dep,$(DEB_LIBXML2_PKG)), $(DEB_PYTHON_DEPENDS)
 else
 LINK_ARGS := -DLLVM_STATIC_LINK_CXX_STDLIB=ON
-DEB_DEPENDS := libc6 (>= $(shell getconf GNU_LIBC_VERSION | sed 's/.* //')), libxml2 (>= $(shell dpkg-query -W -f='$${Version}\n' libxml2 | head -n1)), $(DEB_PYTHON_DEPENDS)
+DEB_DEPENDS = $(DEB_LIBC_DEPENDS), $(call deb_dep,$(DEB_LIBXML2_PKG)), $(DEB_PYTHON_DEPENDS)
 endif
 
 # <llvm version>~git<commit date>.<commit>[.dirty]
@@ -124,7 +131,7 @@ DEB_VERSION ?= $(LLVM_VERSION)$(if $(GIT_STAMP),~git$(GIT_STAMP)$(GIT_DIRTY))
 DEB_ARCH = $(shell dpkg --print-architecture)
 
 # Packages "make deb" configures and links against. CMake is separate: the
-# Ubuntu package is too old on the 2x.04 releases, so it comes from Kitware.
+# Ubuntu package is too old before 26.04, so there it comes from Kitware.
 DEB_HOST_PACKAGES := build-essential ninja-build python3 python3-dev swig git \
 	zlib1g-dev libzstd-dev libxml2-dev ccache
 
@@ -137,20 +144,24 @@ DEB_PYTHON_EXE = $(shell command -v $(DEB_PYTHON))
 DEB_PYTHON_VER = $(shell $(DEB_PYTHON) -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 DEB_PYTHON_LIB = $(shell $(DEB_PYTHON) -c 'import sysconfig as s; print(s.get_config_var("LIBDIR") + "/" + s.get_config_var("LDLIBRARY"))')
 DEB_PYTHON_INC = $(shell $(DEB_PYTHON) -c 'import sysconfig as s; print(s.get_paths()["include"])')
-# The package that owns the real library: libpython3.12t64 on 24.04.
-DEB_PYTHON_PKG = $(shell dpkg-query -S "$$(realpath $(DEB_PYTHON_LIB))" | head -n1 | cut -d: -f1)
-DEB_PYTHON_DEPENDS = $(DEB_PYTHON_PKG) (>= $(shell dpkg-query -W -f='$${Version}\n' $(DEB_PYTHON_PKG) | head -n1))
+# The package that owns the real library: libpython3.12t64 on 24.04,
+# libpython3.14 on 26.04.
+DEB_PYTHON_PKG = $(call deb_owner,$(DEB_PYTHON_LIB))
+DEB_PYTHON_DEPENDS = $(call deb_dep,$(DEB_PYTHON_PKG))
 # LLVM_BUILD_STATIC removes shared suffixes from find_library, so CMake would
 # link libxml2.a into liblldb. LLDB uses the shared library, which is what
 # the package depends on. Keep the libxml2.so symlink, not the versioned
 # file realpath would print. Deferred (=) so g++ runs only in the deb recipe.
 LIBXML2_SHARED = $(shell p=$$(g++ -print-file-name=libxml2.so); echo "$$(dirname "$$(realpath "$$p")")/$$(basename "$$p")")
+# The package that owns it: libxml2 up to 24.04, libxml2-16 on 26.04.
+DEB_LIBXML2_PKG = $(call deb_owner,$(LIBXML2_SHARED))
 
 .PHONY: deb deb-deps deb-toolchain deb-clean clean
 deb:
 	@[ -n "$(CMAKE)" ] || { echo "make deb: need CMake >= $(CMAKE_MIN); set CMAKE=/path/to/cmake" >&2; exit 1; }
 	@[ -f $(ROOT)/third-party/e200_ewl2/CMakeLists.txt ] || { echo "make deb: third-party/e200_ewl2 is not checked out; run git submodule update --init third-party/e200_ewl2" >&2; exit 1; }
 	@[ -f "$(LIBXML2_SHARED)" ] || { echo "make deb: shared libxml2 was not found ($(LIBXML2_SHARED))" >&2; exit 1; }
+	@[ -n "$(DEB_LIBXML2_PKG)" ] && [ -n "$(DEB_PYTHON_PKG)" ] || { echo "make deb: no package owns the shared libxml2 or libpython, so Depends cannot name it" >&2; exit 1; }
 	@[ -f "$(DEB_PYTHON_LIB)" ] && [ -f "$(DEB_PYTHON_INC)/Python.h" ] || { echo "make deb: Python $(DEB_PYTHON_VER) headers or shared library not found; run make deb-deps" >&2; exit 1; }
 	@command -v swig >/dev/null 2>&1 || { echo "make deb: swig was not found; run make deb-deps" >&2; exit 1; }
 	$(CMAKE) -G Ninja -S $(ROOT)/llvm -B $(BUILD) \
